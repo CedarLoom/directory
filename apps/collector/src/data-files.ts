@@ -1,9 +1,8 @@
 import { isDeepStrictEqual } from 'node:util';
-import { historyFile, indexFile, type PopularityFile, popularityFile } from '@directory/contracts';
+import { historyFile, indexFile, officialMarketplace, type PopularityFile, popularityFile } from '@directory/contracts';
 import { nextHistory } from '@directory/scoring';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
-import { officialMarketplace } from './item-signals.ts';
 import { starsGained30d, withSnapshot } from './popularity-file.ts';
 import type { ItemRecord } from './records.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
