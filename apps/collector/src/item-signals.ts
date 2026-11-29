@@ -1,4 +1,4 @@
-import type { Pin, SourceKind } from '@directory/contracts';
+import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
 import type { Scorable } from '@directory/scoring';
 import type { HookFacts, HookFileFacts } from './hook-analyzer.ts';
 import { isLicenseValue } from './license-class.ts';
@@ -12,8 +12,6 @@ export interface Assessment {
   signals: Record<string, number | boolean>;
   flags: Flag[];
 }
-
-export const officialMarketplace = 'gh.anthropics.claude-plugins-official';
 
 const kebabCase = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
