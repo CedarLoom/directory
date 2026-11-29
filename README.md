@@ -6,7 +6,7 @@
 
 The CedarLoom Directory lists plugins, skills and other extensions for Claude Code with links to their sources, published facts and a score from an open rubric, so you can find one that fits and see why it scored as it did.
 
-Browse it at [cedarloom.github.io/directory](https://cedarloom.github.io/directory/); its Method page explains the score.
+Browse it at [cedarloom.github.io/directory](https://cedarloom.github.io/directory/); its [Method page](https://cedarloom.github.io/directory/method/) explains the score.
 
 The repository holds:
 
