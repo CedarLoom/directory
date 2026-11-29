@@ -6,6 +6,10 @@
 
 The CedarLoom Directory lists plugins, skills and other extensions for Claude Code with links to their sources, published facts and a score from an open rubric, so you can find one that fits and see why it scored as it did.
 
+Browse it at [cedarloom.github.io/directory](https://cedarloom.github.io/directory/); its [Method page](https://cedarloom.github.io/directory/method/) explains the score.
+
+The repository holds:
+
 | Path                 | Holds                                             |
 | -------------------- | ------------------------------------------------- |
 | `packages/contracts` | record schemas, canonical JSON and content hash   |
@@ -14,4 +18,5 @@ The CedarLoom Directory lists plugins, skills and other extensions for Claude Co
 | `apps/site`          | the site                                          |
 | `rubrics`            | the released rubric of each kind and their hashes |
 
-Development: [AGENTS.md](AGENTS.md) lists the commands and rules. Licenses: [REUSE.toml](REUSE.toml).
+- Development: [AGENTS.md](AGENTS.md) lists the commands and rules
+- Licenses: [REUSE.toml](REUSE.toml)
