@@ -151,7 +151,7 @@ program
   .requiredOption('--published <folder>', 'the published data folder of the last run')
   .option(
     '--allow-removals <kinds>',
-    'accepts a run that lost more than 20 percent and more than 2 of the published items of these kinds, for an intended removal; repeatable or a comma list',
+    'accepts a run that lost every published item, or more than 20 percent and more than 2 of them, in these kinds, for an intended removal; repeatable or a comma list',
     allowedKinds,
     [],
   )
