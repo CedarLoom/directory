@@ -1,8 +1,8 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Container, Text } from '@mantine/core';
+import { Anchor, Container, Text } from '@mantine/core';
 import { runMeta } from '../meta-data.ts';
 
-/** The data date and the independence statement on every page. */
+/** The data date, the independence statement and the link to the CedarLoom docs on every page. */
 export function SiteFooter() {
   const { i18n } = useLingui();
   const runDate = i18n.date(runMeta.runAt, { dateStyle: 'long', timeZone: 'UTC' });
@@ -15,6 +15,11 @@ export function SiteFooter() {
             The CedarLoom Directory is not affiliated with or endorsed by Anthropic.
           </Trans>
         </Text>
+        <div className="link-row">
+          <Anchor href="https://cedarloom.github.io/cedarloom/" size="sm" underline="always">
+            <Trans id="footer.docs">CedarLoom docs</Trans>
+          </Anchor>
+        </div>
       </Container>
     </footer>
   );

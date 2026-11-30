@@ -54,6 +54,7 @@ declare module '@lingui/core' {
       | 'flag.unpinned-source'
       | 'flag.workflow-code'
       | 'footer.affiliation'
+      | 'footer.docs'
       | 'footer.run'
       | 'glance.flags'
       | 'glance.notScored'
