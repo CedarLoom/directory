@@ -79,12 +79,17 @@ const noMcpServers = {
 
 it('refuses a run in which every published MCP server vanished', () =>
   expect(refusals(noMcpServers)).toEqual([
-    'index.json: 3 of 3 published mcp-server items vanished, more than 20 percent',
+    'index.json: 3 of 3 published mcp-server items vanished, more than 20 percent and more than 2',
   ]));
+
+it('accepts a run in which one of the 4 published skills vanished, 25 percent but within the floor', () =>
+  expect(refusals({ candidate: candidate(indexWithout([6])), reportedItems: { ...fixtureCounts, skill: 3 } })).toEqual(
+    [],
+  ));
 
 it('refuses the vanished items of a kind whose removals are not allowed', () =>
   expect(refusals({ ...noMcpServers, allowRemovals: new Set(['skill']) })).toEqual([
-    'index.json: 3 of 3 published mcp-server items vanished, more than 20 percent',
+    'index.json: 3 of 3 published mcp-server items vanished, more than 20 percent and more than 2',
   ]));
 
 // 59 of 300 items vanished, under 20 percent of all of them.
@@ -104,12 +109,14 @@ const sixtyToOne = {
 };
 
 it('refuses a run in which a kind fell from 60 items to 1', () =>
-  expect(refusals(sixtyToOne)).toEqual(['index.json: 59 of 60 published skill items vanished, more than 20 percent']));
+  expect(refusals(sixtyToOne)).toEqual([
+    'index.json: 59 of 60 published skill items vanished, more than 20 percent and more than 2',
+  ]));
 
 it('accepts a kind that fell from 60 items to 1 when its removals are allowed, and names the loss', () =>
   expect(check({ ...sixtyToOne, allowRemovals: new Set(['skill']) })).toEqual({
     refused: [],
-    accepted: ['index.json: 59 of 60 published skill items vanished, more than 20 percent'],
+    accepted: ['index.json: 59 of 60 published skill items vanished, more than 20 percent and more than 2'],
   }));
 
 it('refuses a run report whose item counts differ from the index', () =>
