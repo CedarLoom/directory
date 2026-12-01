@@ -40,12 +40,13 @@ import { analyzeSkill } from './skill-analyzer.ts';
 
 export type ItemKind = Candidate['kind'];
 
-/** A record that passed its contract, the repository whose popularity file it points to and that repository's owner. */
+/** A record that passed its contract, the repository whose popularity file it points to and that repository's owner and name. */
 export interface ItemRecord {
   kind: ItemKind;
   id: string;
   repository: string;
   owner: string;
+  repo: string;
   value: RecordValue & { score: Score };
 }
 
@@ -292,6 +293,7 @@ export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
     id,
     repository: repositoryId(location),
     owner: location.owner,
+    repo: location.repo,
     value: recordValue(input, runDate),
   };
 }
