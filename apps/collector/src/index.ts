@@ -125,10 +125,7 @@ program
   )
   .option('--dry-run', 'print the run report as JSON and write nothing')
   .option('--out <folder>', 'writes every data file of the run into this folder')
-  .option(
-    '--previous <folder>',
-    'the published data folder: the run keeps the bytes of unchanged files and the checkpoints',
-  )
+  .option('--previous <folder>', 'the published data folder: the run keeps the bytes of unchanged files')
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
   .action(async ({ dryRun, out, previous: previousFolder, exclusions }) => {
     if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');

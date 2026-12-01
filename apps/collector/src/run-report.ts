@@ -1,16 +1,9 @@
 import { count, dateTime, kind, sourceId, summaryModel } from '@directory/contracts';
 import { z } from 'zod';
 
-/** How an adapter that keeps a checkpoint read its source; `readAt` is the checkpoint of its next read. */
+/** How an adapter with a client of its own read its source. */
 const sourceRead = z.strictObject({
   id: sourceId,
-  /** Absent when a read that stopped leaves no checkpoint, so the next run reads the whole source. */
-  readAt: dateTime.optional(),
-  crawl: z.enum(['full', 'incremental']),
-  /** Why a full crawl ran: no checkpoint or nothing kept from the last run, a data reset, or too many items vanished. */
-  reason: z.enum(['no-checkpoint', 'reset', 'vanished']).optional(),
-  /** Why the read stopped before its last page; the items and the checkpoint of the last run are kept. */
-  stopped: z.enum(['request-cap', 'request-error']).optional(),
   /** Items without a GitHub repository to rank them by; they get no record. */
   withoutRepository: count,
   /** Requests sent to this source, which has a client of its own. */
@@ -54,7 +47,7 @@ export const runReport = z.strictObject({
   discovered: byKind,
   /** Records built. */
   items: byKind,
-  /** How each source with a checkpoint was read; the publishing step keeps `readAt` in `meta.json`. */
+  /** How each source with a client of its own was read. */
   sources: z.array(sourceRead),
   summaries: summaryRun,
 });

@@ -98,8 +98,22 @@ const registryEntries = [
   },
 ];
 
+const publishedEntry = z.object({
+  _meta: z.object({ 'io.modelcontextprotocol.registry/official': z.object({ publishedAt: z.string() }) }),
+});
+
+function publishedAt(server: unknown): number {
+  const { _meta } = publishedEntry.parse(server);
+  return Date.parse(_meta['io.modelcontextprotocol.registry/official'].publishedAt);
+}
+
+/** A registry that lists `servers` on one page; with `updated_since`, only the entries published from then on. */
 function registryFetch(servers: readonly unknown[]) {
-  return async (): Promise<Response> => Response.json({ servers, metadata: { count: servers.length } });
+  return async (input: string | URL | Request): Promise<Response> => {
+    const since = new URL(new Request(input).url).searchParams.get('updated_since');
+    const listed = since === null ? servers : servers.filter((server) => publishedAt(server) >= Date.parse(since));
+    return Response.json({ servers: listed, metadata: { count: listed.length } });
+  };
 }
 
 function marketplaceRepository(index: number): FakeRepository {
@@ -326,7 +340,7 @@ const firstItems = {
 
 it('builds a first batch of each kind in under 300 requests', async () => {
   const { report } = await run(fakeWorld(), '2026-11-16');
-  const sources = report.sources.map(({ id, readAt, crawl, reason }) => ({ id, readAt, crawl, reason }));
+  const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
     schemaVersion: 5,
@@ -344,7 +358,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       'output-style': 5,
     },
     items: firstItems,
-    sources: [{ id: 'mcp-registry', readAt: '2026-11-16T06:00:00Z', crawl: 'full', reason: 'no-checkpoint' }],
+    sources: ['mcp-registry'],
     summaries: {
       model: 'claude-haiku-5-5',
       calls: 0,
@@ -526,19 +540,44 @@ it('refuses only the marketplace of a topic repository whose marketplace file pa
 });
 
 it('refuses a skill with more than 64 frontmatter fields before selection, so the next skill takes its place', async () => {
-  const skills = Object.fromEntries(
-    Array.from({ length: 60 }, (_, index) => [`skills/skill-${String(index).padStart(2, '0')}/SKILL.md`, marker]),
-  );
-  const { report, files, refusals } = await runWithTop({ 'skills/a-wide/SKILL.md': wideFrontmatter, ...skills });
+  // 30 topic repositories with 10 skills each take every place, the refused skill one of them.
+  const world = fakeWorld();
+  const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
+    const skills = Object.fromEntries(
+      Array.from({ length: repository === 0 ? 9 : 10 }, (_skill, index) => [`skills/skill-${index}/SKILL.md`, marker]),
+    );
+    world.set(`example-org/top-${repository}`, {
+      stars: 99_999 - repository,
+      files: repository === 0 ? { 'skills/a-wide/SKILL.md': wideFrontmatter, ...skills } : skills,
+    });
+    return `example-org/top-${repository}`;
+  });
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories,
+    log: (line) => lines.push(line),
+  });
   expect({
     skills: report.items.skill,
-    last: files.has('records/skill/gh.example-org.top.skills.skill-59.json'),
-    refusals,
+    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    refusals: lines.filter((line) => line.includes(': refused: ')),
   }).toEqual({
-    skills: 60,
-    last: true,
-    refusals: ['gh.example-org.top.skills.a-wide: refused: frontmatterFields too_big'],
+    skills: 300,
+    next: true,
+    refusals: ['gh.example-org.top-0.skills.a-wide: refused: frontmatterFields too_big'],
   });
+});
+
+it('lists at most 10 skills of one repository, so the skills of other repositories keep their places', async () => {
+  const skills = Object.fromEntries(
+    Array.from({ length: 12 }, (_, index) => [`skills/skill-${String(index).padStart(2, '0')}/SKILL.md`, marker]),
+  );
+  const { report, files } = await runWithTop(skills);
+  expect({
+    skills: report.items.skill,
+    tenth: files.has('records/skill/gh.example-org.top.skills.skill-09.json'),
+    eleventh: files.has('records/skill/gh.example-org.top.skills.skill-10.json'),
+  }).toEqual({ skills: 69, tenth: true, eleventh: false });
 });
 
 it('refuses an output style with more than 64 frontmatter fields before selection, so the next one takes its place', async () => {
@@ -1686,6 +1725,16 @@ it('changes only meta.json on a second run on the same run date without upstream
     license: 'MIT License',
   });
   expect({ changed: [...files.keys()], removed }).toEqual({ changed: ['meta.json'], removed: [] });
+});
+
+it('reads the whole registry again after a published run, whose data holds only the selected servers', async () => {
+  const first = await run(fakeWorld(), '2026-11-16');
+  const { files } = publication(first.files, new Map(), first.report, { excluded: new Set(), license: 'MIT License' });
+  const second = await run(fakeWorld(), '2026-11-17', files);
+  expect({
+    published: first.report.items['mcp-server'],
+    discovered: second.report.discovered['mcp-server'],
+  }).toEqual({ published: 25, discovered: 26 });
 });
 
 function registryPage(nextCursor?: string) {

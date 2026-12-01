@@ -7,6 +7,17 @@ on:
     - cron: "17 4 * * *"
       timezone: Europe/Berlin
   workflow_dispatch:
+    inputs:
+      allow-removals:
+        description: >-
+          Lets this one run publish removals beyond the validate guard, for a planned change such as a cap change or a
+          rollback
+        type: boolean
+        default: false
+      removal-kinds:
+        description: The kinds whose removals allow-removals accepts, a comma list such as skill
+        type: string
+        required: false
 
 permissions: {}
 
@@ -59,9 +70,16 @@ jobs:
           node apps/collector/src/index.ts collect --out "$RUNNER_TEMP/run/candidate" --previous "$RUNNER_TEMP/published"
           > "$RUNNER_TEMP/run/report.json"
       - name: Validate
-        run: >-
-          node apps/collector/src/index.ts validate --candidate "$RUNNER_TEMP/run/candidate"
-          --report "$RUNNER_TEMP/run/report.json" --published "$RUNNER_TEMP/published"
+        env:
+          # Only a manual run sets it; a scheduled run has no inputs.
+          ALLOW_REMOVALS: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-removals }}
+          REMOVAL_KINDS: ${{ inputs.removal-kinds }}
+        # validate refuses an empty or unknown kind, so allow-removals without removal-kinds stops the run.
+        run: |
+          set --
+          if [ "$ALLOW_REMOVALS" = true ]; then set -- --allow-removals "$REMOVAL_KINDS"; fi
+          node apps/collector/src/index.ts validate --candidate "$RUNNER_TEMP/run/candidate" \
+            --report "$RUNNER_TEMP/run/report.json" --published "$RUNNER_TEMP/published" "$@"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: run
