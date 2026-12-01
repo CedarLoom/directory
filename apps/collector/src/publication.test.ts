@@ -247,3 +247,19 @@ it('marks the history an item kept after it left the index and reports a correct
     uncorrected: [{ kind: 'agent', id: 'gh.acme.helper', date: '2026-11-16', total: 39 }],
   });
 });
+
+it('keeps a published mark when a later run brings the same history without it', () => {
+  const path = 'history/skill/gh.acme.skills.kept.json';
+  const entries = [{ date: '2026-11-16', rubric: '1.0.0', total: 40 }];
+  const run = new Map([
+    ...candidate,
+    [path, JSON.stringify({ schemaVersion: 2, id: 'gh.acme.skills.kept', kind: 'skill', entries })],
+  ]);
+  const options = {
+    excluded: new Set<string>(),
+    license,
+    corrections: [{ kind: 'skill' as const, id: 'gh.acme.skills.kept', date: '2026-11-16', total: 40 }],
+  };
+  const first = publication(run, published, report, options).files;
+  expect(publication(run, new Map([...published, ...first]), report, options).files.has(path)).toBe(false);
+});

@@ -192,15 +192,16 @@ export function publication(
   // The histories the data keeps after this run: the run's own and those kept for items that left the index.
   const kept = new Map([...published, ...candidate].filter(([path]) => !gone.has(path)));
   const corrected = correctedHistories(kept, corrections);
-  const files = [
+  // A Map first, so a marked history replaces the candidate's before unchanged files drop out.
+  const files = new Map([
     ...candidate,
     ...corrected.files,
     ['meta.json', metaText(report, candidate)] as const,
     ['departures.json', departuresText] as const,
     ['LICENSE', license] as const,
-  ];
+  ]);
   return {
-    files: new Map(files.filter(([path, text]) => published.get(path) !== text)),
+    files: new Map([...files].filter(([path, text]) => published.get(path) !== text)),
     removed,
     uncorrected: corrected.unmatched,
   };
