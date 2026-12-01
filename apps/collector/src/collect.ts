@@ -17,6 +17,7 @@ import {
 import { readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
+import { type SummarySettings, summarize } from './item-summaries.ts';
 import { detectedLicenseFileNames, licenseFileNames, UnknownLicenseError } from './license-class.ts';
 import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
@@ -25,6 +26,7 @@ import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { type Inspection, inspectLocations, manifestPath } from './repository-tree.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
+import { readSummarySources } from './summary-sources.ts';
 import { searchTopics } from './topic-search.ts';
 
 export interface CollectOptions {
@@ -38,6 +40,7 @@ export interface CollectOptions {
   previous: DataFiles;
   /** The run's start as an ISO date-time; its date is the run date. */
   runAt: string;
+  summaries: SummarySettings;
   log: (line: string) => void;
 }
 
@@ -703,6 +706,21 @@ async function itemRecords(
   ];
 }
 
+/** The records with their summaries, whose source texts the run's client reads. */
+function withSummaries(
+  client: HttpClient,
+  records: readonly ItemRecord[],
+  { summaries, previous, runAt, log }: CollectOptions,
+) {
+  return summarize(records, {
+    settings: summaries,
+    previous,
+    generatedAt: runAt,
+    readSources: (items) => readSummarySources(client, items),
+    log,
+  });
+}
+
 /** Leaves out, with a log line, a candidate that points into a makers' repository off its default branch head. */
 function fromMakersOrOthers(log: (line: string) => void): (candidate: Candidate) => boolean {
   return (candidate) => {
@@ -750,10 +768,11 @@ export async function collect(
   ]);
   const all = mergeCandidates([...sourced, ...found, ...topics]);
   const kept = applyExclusions(all, excluded);
-  const records = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
+  const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
+  const { records, run: summaries } = await withSummaries(client, built, options);
   const report: RunReport = {
     format: 'directory-run-report',
-    schemaVersion: 5,
+    schemaVersion: 6,
     runAt,
     requests: client.requests + options.registryClient.requests,
     refused: counter.refused,
@@ -761,11 +780,14 @@ export async function collect(
     discovered: countByKind(kept),
     items: countByKind(records),
     sources: results.flatMap(({ read }) => (read === undefined ? [] : [read])),
+    summaries,
   };
   return { report, files: dataFiles(records, facts, options.previous, runDate) };
 }
 
-export function summaryLine({ items, discovered, excluded, refused, requests }: RunReport): string {
+export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {
   const counts = kinds.map((kind) => `${items[kind]} of ${discovered[kind]} ${kind}`).join(', ');
-  return `collect: ${counts} items; ${excluded} excluded, ${refused} refused; ${requests} requests`;
+  const { calls, generated, reused, kept, dropped, truncated, stopped } = summaries;
+  const summaryCounts = `summaries: ${generated} generated, ${reused} reused, ${kept} kept, ${dropped} dropped, ${truncated} truncated in ${calls} calls${stopped === undefined ? '' : `, stopped: ${stopped}`}`;
+  return `collect: ${counts} items; ${excluded} excluded, ${refused} refused; ${requests} requests; ${summaryCounts}`;
 }

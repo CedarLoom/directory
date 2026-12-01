@@ -6,6 +6,7 @@ import { MakersMark } from '../glance/GlanceValues.tsx';
 import { flagLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
+import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { ItemSummary } from './ItemSummary.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
@@ -61,7 +62,7 @@ function Flags({ flags }: { flags: ItemRecord['flags'] }) {
   );
 }
 
-/** One item: its facts at a glance, why it has its score, links, all facts, score breakdown, flags and score history. */
+/** One item: its generated summary, its facts at a glance, why it has its score, links, all facts, score breakdown, flags and score history. */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
   const { record, history, popularity, rubric } = item;
@@ -71,6 +72,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
     <Stack gap="lg">
       <Title order={1}>{record.name}</Title>
       {record.fromMakers === true && <MakersMark />}
+      {record.summary !== undefined && <GeneratedSummary kind={record.kind} summary={record.summary} />}
       <ItemSummary record={record} />
       <Links links={record.links} />
       {record.score !== undefined && rubric !== undefined && (

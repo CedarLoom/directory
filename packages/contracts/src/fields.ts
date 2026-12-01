@@ -2,7 +2,8 @@ import deprecatedSpdxIds from 'spdx-license-ids/deprecated.json' with { type: 'j
 import spdxIds from 'spdx-license-ids/index.json' with { type: 'json' };
 import { z } from 'zod';
 
-// Records hold no third-party prose: every string is an id, a name, a URL, a date or a value of an own vocabulary.
+// Records hold no third-party prose: every string is an id, a name, a URL, a date, a value of an own vocabulary or a
+// generated summary in the Directory's own words.
 
 const kinds = ['marketplace', 'plugin', 'skill', 'agent', 'hook', 'mcp-server', 'output-style'] as const;
 export const kind = z.enum(kinds);

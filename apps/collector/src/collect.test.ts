@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { collect } from './collect.ts';
 import { createHttpClient } from './http-client.ts';
+import type { SummaryAnswer, SummaryRequest, SummarySettings } from './item-summaries.ts';
 import { makersAdapter } from './makers.ts';
 import { marketplaceAdapter } from './marketplace-adapter.ts';
 import { publication } from './publication.ts';
@@ -277,6 +278,7 @@ interface RunOptions {
   log?: (line: string) => void;
   time?: string;
   excluded?: ReadonlySet<string>;
+  summaries?: SummarySettings;
   adapters?: readonly SourceAdapter[];
 }
 
@@ -293,6 +295,8 @@ function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
   });
 }
 
+const noApiKey: SummarySettings = { generate: undefined, model: 'gemini-3.1-flash-lite', maxCalls: 50 };
+
 async function run(
   world: World,
   runDate: string,
@@ -303,6 +307,7 @@ async function run(
     log = () => undefined,
     time = '06:00:00',
     excluded = new Set(['gh.example-org.plugin-1']),
+    summaries = noApiKey,
     adapters = [],
   }: RunOptions = {},
 ) {
@@ -326,6 +331,7 @@ async function run(
     excluded,
     previous,
     runAt: `${runDate}T${time}Z`,
+    summaries,
     log,
   });
 }
@@ -345,7 +351,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 5,
+    schemaVersion: 6,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -361,6 +367,16 @@ it('builds a first batch of each kind in under 300 requests', async () => {
     },
     items: firstItems,
     sources: ['mcp-registry'],
+    summaries: {
+      model: 'gemini-3.1-flash-lite',
+      calls: 0,
+      generated: 0,
+      reused: 0,
+      kept: 0,
+      dropped: 0,
+      truncated: 0,
+      stopped: 'no-api-key',
+    },
   });
 });
 
@@ -1233,6 +1249,45 @@ it('writes records, popularity files and the index, and no third-party text', as
   }).toEqual({ records: 254, history: 254, popularity: 111, others: ['index.json'], quoting: [] });
 });
 
+it('writes the summary of each item from its README, its SKILL.md or its own file', async () => {
+  const world = fakeWorld();
+  const plugin = world.get('example-org/plugin-0');
+  if (plugin === undefined) throw new Error('The world has plugin-0.');
+  plugin.files['README.md'] = 'Readme of plugin-0.';
+  const prompts = new Map<string, string>();
+  const generate = async ({ prompt }: SummaryRequest): Promise<SummaryAnswer> => {
+    prompts.set(prompt.slice(0, prompt.indexOf(':')), prompt);
+    return { text: 'Reviews code.' };
+  };
+  const { files, report } = await run(world, '2026-11-16', new Map(), {
+    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000 },
+  });
+  const summary = (path: string) =>
+    z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
+  expect({
+    plugin: prompts.get('The plugin plugin-0 and its README')?.includes('<source>\nReadme of plugin-0.\n</source>'),
+    hook: prompts.get('The hook plugin-0 and its README')?.includes('<source>\nReadme of plugin-0.\n</source>'),
+    skill: prompts.get('The skill skill-0 and its SKILL.md')?.includes('<source>\n---\nname: skill-0\n'),
+    agent: prompts.get('The agent agent-0 and its agent file')?.includes('<source>\n---\nname: agent-0\n'),
+    calls: report.summaries.calls,
+    record: summary('records/plugin/gh.example-org.plugin-0.json'),
+    withoutReadme: summary('records/plugin/gh.example-org.plugin-2.json'),
+  }).toEqual({
+    plugin: true,
+    hook: true,
+    skill: true,
+    agent: true,
+    calls: 125,
+    record: {
+      text: 'Reviews code.',
+      model: 'gemini-3.1-flash-lite',
+      sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
+      generatedAt: '2026-11-16T06:00:00Z',
+    },
+    withoutReadme: undefined,
+  });
+});
+
 it('leaves every file byte-identical on a later run with unchanged star counts', async () => {
   const first = await run(fakeWorld(), '2026-11-16');
   const second = await run(fakeWorld(), '2026-11-25', first.files);
@@ -1721,6 +1776,7 @@ it('reads no further registry page once another source has failed', async () => 
     excluded: new Set(),
     previous: new Map(),
     runAt: '2026-11-16T06:00:00Z',
+    summaries: noApiKey,
     log: () => undefined,
   });
   await expect(collecting).rejects.toThrow('source failed');
