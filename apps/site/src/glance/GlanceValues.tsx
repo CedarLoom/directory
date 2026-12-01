@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
+import { Text } from '@mantine/core';
 import { scoreBandLabels } from '../labels.ts';
 import { scoreBand } from '../score-band.ts';
 
@@ -28,4 +29,13 @@ export function OfficialListing({ listed }: { listed: boolean }) {
 /** The safety flags as a short line; the official listing is not counted, as it adds points. */
 export function SafetyLine({ flagCount }: { flagCount: number }) {
   return <Plural id="glance.flags" value={flagCount} _0="No flags" one="# flag" other="# flags" />;
+}
+
+/** The mark of an item from a repository of the makers, which the Directory lists whatever its rank. */
+export function MakersMark() {
+  return (
+    <Text component="span" size="sm" fw={600}>
+      <Trans id="glance.fromMakers">From the makers of this Directory</Trans>
+    </Text>
+  );
 }
