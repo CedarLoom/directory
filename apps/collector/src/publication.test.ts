@@ -224,3 +224,26 @@ it('marks a history entry of a correction by its date and total and leaves a lat
     ],
   });
 });
+
+it('marks the history an item kept after it left the index and reports a correction that names no entry', () => {
+  const path = 'history/agent/gh.acme.helper.json';
+  const entries = [{ date: '2026-11-16', rubric: '1.0.0', total: 40 }];
+  const kept = new Map([
+    ...published,
+    [path, JSON.stringify({ schemaVersion: 1, id: 'gh.acme.helper', kind: 'agent', entries })],
+  ]);
+  const corrections = [
+    { kind: 'agent' as const, id: 'gh.acme.helper', date: '2026-11-16', total: 40 },
+    { kind: 'agent' as const, id: 'gh.acme.helper', date: '2026-11-16', total: 39 },
+  ];
+  const { files, uncorrected } = publication(candidate, kept, report, { excluded: new Set(), license, corrections });
+  expect({ history: JSON.parse(files.get(path) ?? ''), uncorrected }).toEqual({
+    history: {
+      schemaVersion: 2,
+      id: 'gh.acme.helper',
+      kind: 'agent',
+      entries: [{ date: '2026-11-16', rubric: '1.0.0', total: 40, measurementError: true }],
+    },
+    uncorrected: [{ kind: 'agent', id: 'gh.acme.helper', date: '2026-11-16', total: 39 }],
+  });
+});

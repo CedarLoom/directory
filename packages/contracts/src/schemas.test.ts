@@ -1,6 +1,7 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import committedCorrections from '../../../curation/corrections.json' with { type: 'json' };
 import correctionsFixture from '../fixtures/corrections.json' with { type: 'json' };
 import departuresFixture from '../fixtures/departures.json' with { type: 'json' };
 import exclusionsFixture from '../fixtures/exclusions.json' with { type: 'json' };
@@ -64,6 +65,10 @@ describe.each(files)('%s', (name, schema, fixture) => {
 
   it('accepts its fixture', () => expect(schema.safeParse(fixture).error).toBeUndefined());
 });
+
+// Only `publish`, the last step of a refresh, reads it, so a pull request finds an invalid entry here.
+it('accepts the committed corrections file', () =>
+  expect(correctionsFile.safeParse(committedCorrections).error).toBeUndefined());
 
 describe.each(records)('%s record', (_kind, schema, fixture) => {
   it('refuses a free-text field', () =>

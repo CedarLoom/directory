@@ -165,6 +165,8 @@ export interface Publication {
   files: Map<string, string>;
   /** Paths of the published files to remove: those the run drops and those past their retention period. */
   removed: string[];
+  /** The corrections that name no entry of a history the data keeps, so they mark nothing. */
+  uncorrected: CorrectionsFile['points'];
 }
 
 /**
@@ -185,15 +187,21 @@ export function publication(
     departed,
     runDate: report.runAt.slice(0, 10),
   });
+  const removed = [...dropped, ...expired];
+  const gone = new Set(removed);
+  // The histories the data keeps after this run: the run's own and those kept for items that left the index.
+  const kept = new Map([...published, ...candidate].filter(([path]) => !gone.has(path)));
+  const corrected = correctedHistories(kept, corrections);
   const files = [
     ...candidate,
-    ...correctedHistories(candidate, corrections),
+    ...corrected.files,
     ['meta.json', metaText(report, candidate)] as const,
     ['departures.json', departuresText] as const,
     ['LICENSE', license] as const,
   ];
   return {
     files: new Map(files.filter(([path, text]) => published.get(path) !== text)),
-    removed: [...dropped, ...expired],
+    removed,
+    uncorrected: corrected.unmatched,
   };
 }
