@@ -681,7 +681,7 @@ export async function collect(
   const failed = new AbortController();
   const results = await Promise.all([
     ...options.adapters.map((adapter) => adapter.collect(client, log)),
-    mcpRegistryAdapter(options.previous, runAt, failed.signal).collect(options.registryClient, log),
+    mcpRegistryAdapter(failed.signal).collect(options.registryClient, log),
   ]).catch((error: unknown) => {
     failed.abort();
     throw error;
@@ -707,7 +707,7 @@ export async function collect(
   const records = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
   const report: RunReport = {
     format: 'directory-run-report',
-    schemaVersion: 4,
+    schemaVersion: 5,
     runAt,
     requests: client.requests + options.registryClient.requests,
     refused: counter.refused,
