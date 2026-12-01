@@ -32,7 +32,6 @@ function oneOf<T>(selected: readonly T[], value: T): boolean {
 export function filterRows(rows: readonly Row[], filters: ListFilters, runAt: string): Row[] {
   const tests: ((row: Row) => boolean)[] = [
     (row) => matchesText(row, filters.q),
-    (row) => oneOf(filters.kinds, row.kind),
     (row) => filters.tag === '' || row.tags.includes(filters.tag),
     (row) => oneOf(filters.license, row.licenseClass),
     (row) => oneOf(filters.maintenance, maintenanceOf(row, runAt)),

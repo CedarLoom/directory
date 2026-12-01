@@ -2,19 +2,26 @@ import { expect, test } from '@playwright/test';
 import { hydrated } from './site-pages.ts';
 
 const pages = [
-  { name: 'list', path: '/' },
+  { name: 'list', path: '/plugin/' },
   { name: 'item', path: '/plugin/gh.example-org.plugins.code-review/' },
   { name: 'method', path: '/method/' },
 ];
 
-for (const { name, path } of pages) {
-  for (const width of [390, 1280]) {
-    test(`${name} at ${width} px looks as recorded @visual`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme: 'light' });
-      await page.goto(path);
-      await hydrated(page);
-      await expect(page).toHaveScreenshot(`${name}-${width}.png`, { fullPage: true });
-    });
-  }
+// The front page also at the narrowest phone width and in the dark scheme.
+const shots = [
+  ...pages.flatMap((shown) => [390, 1280].map((width) => ({ ...shown, width, scheme: 'light' as const }))),
+  { name: 'home', path: '/', width: 375, scheme: 'light' as const },
+  { name: 'home', path: '/', width: 1280, scheme: 'light' as const },
+  { name: 'home', path: '/', width: 1280, scheme: 'dark' as const },
+];
+
+for (const { name, path, width, scheme } of shots) {
+  const shot = scheme === 'light' ? `${name}-${width}` : `${name}-${width}-${scheme}`;
+  test(`${shot} looks as recorded @visual`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(path);
+    await hydrated(page);
+    await expect(page).toHaveScreenshot(`${shot}.png`, { fullPage: true });
+  });
 }

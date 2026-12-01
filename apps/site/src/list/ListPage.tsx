@@ -14,8 +14,6 @@ import { pageSize } from './table-features.ts';
 interface Props {
   title: ReactNode;
   rows: readonly Row[];
-  /** False on a kind's own list, whose rows are all of one kind. */
-  showKinds: boolean;
   runAt: string;
   search: ListSearch;
   /** Sets search parameters; `replace` keeps typing in the search field out of the history. */
@@ -36,12 +34,10 @@ function parseSort(sort: string): SortingState[number] {
 
 /** The filter fields of the search, as an object that a sort, column or page change leaves as it is. */
 function useFilters(search: ListSearch): Filters {
-  const { q, kinds, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } =
-    search;
+  const { q, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } = search;
   return useMemo(
     () => ({
       q,
-      kinds,
       tag,
       license,
       maintenance,
@@ -53,12 +49,12 @@ function useFilters(search: ListSearch): Filters {
       noFlags,
       official,
     }),
-    [q, kinds, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
+    [q, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
   );
 }
 
 /** A list page: filters, column choice, the table and its pages, all held in the search parameters. */
-export function ListPage({ title, rows, showKinds, runAt, search, onSearchChange }: Props) {
+export function ListPage({ title, rows, runAt, search, onSearchChange }: Props) {
   const { t, i18n } = useLingui();
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search);
@@ -79,7 +75,7 @@ export function ListPage({ title, rows, showKinds, runAt, search, onSearchChange
         <summary>
           <Trans id="list.filters">Filters</Trans>
         </summary>
-        <ListFilters filters={search} tags={tags} showKinds={showKinds} onChange={onFilterChange} />
+        <ListFilters filters={search} tags={tags} onChange={onFilterChange} />
       </details>
       <details className="disclosure">
         <summary>
