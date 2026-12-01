@@ -1,4 +1,4 @@
-import { makersRepositories } from './makers.ts';
+import { makersAdapter } from './makers.ts';
 import { marketplaceAdapter } from './marketplace-adapter.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 
@@ -10,6 +10,5 @@ export const sourceAdapters: readonly SourceAdapter[] = [
     { owner: 'anthropics', repo: 'skills' },
     { owner: 'anthropics', repo: 'knowledge-work-plugins' },
   ]),
-  // The makers' marketplace is read from GitHub like a topic repository, so it names no source of its own.
-  marketplaceAdapter('github', makersRepositories),
+  makersAdapter,
 ];

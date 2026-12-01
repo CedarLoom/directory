@@ -18,7 +18,7 @@ import { readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
 import { detectedLicenseFileNames, licenseFileNames, UnknownLicenseError } from './license-class.ts';
-import { isMakersRepository, makersRepositories } from './makers.ts';
+import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
@@ -71,8 +71,8 @@ function isLocated(candidate: Candidate): candidate is Located {
 /** The candidates of the makers' repositories and the others, which alone compete for the places of each kind. */
 function byMakers(candidates: readonly Located[]): { makers: Located[]; others: Located[] } {
   return {
-    makers: candidates.filter(({ location }) => isMakersRepository(location)),
-    others: candidates.filter(({ location }) => !isMakersRepository(location)),
+    makers: candidates.filter(({ location }) => isFromMakers(location)),
+    others: candidates.filter(({ location }) => !isFromMakers(location)),
   };
 }
 
@@ -703,6 +703,15 @@ async function itemRecords(
   ];
 }
 
+/** Leaves out, with a log line, a candidate that points into a makers' repository off its default branch head. */
+function fromMakersOrOthers(log: (line: string) => void): (candidate: Candidate) => boolean {
+  return (candidate) => {
+    if (!pinsMakersRepository(candidate)) return true;
+    log(`${candidate.id}: left out, it points into the makers' repository off its default branch head`);
+    return false;
+  };
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -722,7 +731,7 @@ export async function collect(
     throw error;
   });
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0);
-  const sourced = joinRootPlugins(results.flatMap((result) => result.candidates));
+  const sourced = joinRootPlugins(results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log)));
   const merged = mergeCandidates(sourced);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
