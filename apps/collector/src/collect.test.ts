@@ -1729,7 +1729,10 @@ it('reads no further registry page once another source has failed', async () => 
   expect(urls).toEqual(['https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100']);
 });
 
-/** The world with the makers' marketplace, which lists one plugin of 11 skills, an agent, a hooks file and an output style. */
+/**
+ * The world with the makers' marketplace, which lists one plugin of 11 skills, an agent, a hooks file and an output style,
+ * and an agent at the root of the makers' repository.
+ */
 function makersWorld(stars: number): World {
   const world = fakeWorld();
   const plugin = pluginRepository(2);
@@ -1749,6 +1752,7 @@ function makersWorld(stars: number): World {
         plugins: [{ name: 'own', source: './plugins/own' }],
       }),
       ...Object.fromEntries(files),
+      'agents/root.md': agent('root'),
     },
   });
   return world;
@@ -1769,6 +1773,7 @@ it("lists every item of the makers' repositories outside the places of each kind
   const { files } = await makersRun(makersWorld(1));
   const own = 'gh.cedarloom.cedarloom.plugins.own';
   expect(makersFiles(files).toSorted(byCodeUnits)).toEqual([
+    'records/agent/gh.cedarloom.cedarloom.agents.root_2emd.json',
     'records/agent/gh.cedarloom.cedarloom.plugins.own.agents.agent-2_2emd.json',
     'records/hook/gh.cedarloom.cedarloom.plugins.own.hooks.hooks_2ejson.json',
     'records/marketplace/gh.cedarloom.cedarloom.json',
@@ -1778,14 +1783,14 @@ it("lists every item of the makers' repositories outside the places of each kind
     `records/skill/${own}.skills.skill-2.json`,
   ]);
   const marked = makersFiles(files).filter((path) => mark.safeParse(JSON.parse(files.get(path) ?? '')).success);
-  expect(marked).toHaveLength(17);
+  expect(marked).toHaveLength(18);
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(17);
+  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(18);
 });
 
 it('takes no place from another item for an item of the makers', async () => {
   const without = await run(makersWorld(99_999), '2026-11-16');
   const { files } = await makersRun(makersWorld(99_999));
   expect(otherFiles(files)).toEqual(otherFiles(without.files));
-  expect(makersFiles(files)).toHaveLength(17);
+  expect(makersFiles(files)).toHaveLength(18);
 });

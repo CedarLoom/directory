@@ -18,7 +18,7 @@ import { readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
 import { detectedLicenseFileNames, licenseFileNames, UnknownLicenseError } from './license-class.ts';
-import { isMakersRepository } from './makers.ts';
+import { isMakersRepository, makersRepositories } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
@@ -725,8 +725,10 @@ export async function collect(
   const sourced = joinRootPlugins(results.flatMap((result) => result.candidates));
   const merged = mergeCandidates(sourced);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
+  // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
+  const searched = identified(await searchTopics(client, options.topics, perTopic), refuse);
   // An excluded repository found by topic is not inspected, so the items it holds stay out too.
-  const topicRepositories = identified(await searchTopics(client, options.topics, perTopic), refuse).filter(
+  const topicRepositories = uniqueRepositories([...searched, ...makersRepositories]).filter(
     (repository) => !excluded.has(repositoryId(repository)),
   );
   const facts = await readFacts(client, factsRepositories(listed, topicRepositories, log), runDate);
