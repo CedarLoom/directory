@@ -79,8 +79,8 @@ export async function updateDataFolder(folder: string, files: DataFiles, removed
 
 /**
  * The files in the three stages to write one after another: every other file, then `index.json`, then `meta.json`. A
- * stop never leaves a new index listing a file not yet written, nor the new checkpoint of `meta.json` beside the earlier
- * index, from which a next run would take the servers known at that checkpoint.
+ * stop never leaves a new index listing a file not yet written, nor the `meta.json` of the new run beside the earlier
+ * index.
  */
 function writeStages(files: DataFiles): [DataFiles, DataFiles, DataFiles] {
   const entries = [...files];
