@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Group, List, Stack, Text, Title } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
 import type { Item } from '../item-data.ts';
+import { MakersMark } from '../glance/GlanceValues.tsx';
 import { flagLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
@@ -69,6 +70,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   return (
     <Stack gap="lg">
       <Title order={1}>{record.name}</Title>
+      {record.fromMakers === true && <MakersMark />}
       <ItemSummary record={record} />
       <Links links={record.links} />
       {record.score !== undefined && rubric !== undefined && (

@@ -19,6 +19,7 @@ import { repositoryId } from './github-location.ts';
 import type { ComponentReads } from './component-reads.ts';
 import type { HookFileFacts } from './hook-analyzer.ts';
 import type { SkillFolders } from './item-files.ts';
+import { isMakersRepository } from './makers.ts';
 import {
   type Assessment,
   agentAssessment,
@@ -103,6 +104,7 @@ function baseFields(
     links: candidate.links,
     ...(candidate.container === undefined ? {} : { container: candidate.container }),
     listedIn: candidate.listedIn,
+    ...(isMakersRepository(candidate.location) ? { fromMakers: true as const } : {}),
     license: licenseOf(facts.license, {
       ...license,
       container: containerLicense,

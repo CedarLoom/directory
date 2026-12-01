@@ -19,6 +19,7 @@ const row = z.strictObject({
     .describe('The class of the license; `withheld` where the license field of the item withholds the license.'),
   fit: fitLabel,
   listedOfficial: z.boolean(),
+  fromMakers: z.literal(true).optional().describe('The item lives in a repository of the makers of this Directory.'),
   pushedAt: dateTime.optional(),
   archived: z.boolean(),
   flagCount: count,
