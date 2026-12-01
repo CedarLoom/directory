@@ -429,15 +429,8 @@
         "text": {
           "type": "string",
           "maxLength": 300,
-          "allOf": [
-            {
-              "pattern": "^[\\u0020-\\u007E\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u017F]*$"
-            },
-            {
-              "pattern": "^[^\\s<>[\\]`*_#|~\\\\](?:[^<>[\\]`*_#|~\\\\]*[^\\s<>[\\]`*_#|~\\\\])?$"
-            }
-          ],
-          "description": "At most two sentences and 300 characters of plain English text in printable ASCII and Latin letters: no line break, Markdown or HTML, no link, mail address, host name, IP address or dotted name such as a file name, each sentence starting with a capital letter, and no word that claims safety, trust, official status, endorsement or rank."
+          "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+          "description": "At most two sentences and 300 characters of plain English text: only the letters A to Z and a to z, digits, spaces and the marks , . ' ( ) - ! ? ;, a full stop, question or exclamation mark only at the end of a sentence and each further sentence starting with a capital letter, no run of seven digits and no hexadecimal number, and no word that claims safety, trust, official status, endorsement or rank."
         },
         "model": {
           "type": "string",
