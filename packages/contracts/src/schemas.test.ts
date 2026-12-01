@@ -131,7 +131,7 @@ const commonObjects: Path[] = [
 const maintenanceObjects: Path[] = [['maintenance'], ['maintenance', 'latestRelease']];
 const objects: [string, z.ZodType, unknown, Path[]][] = [
   ['marketplace', marketplaceRecord, marketplace, [...commonObjects, ...maintenanceObjects]],
-  ['plugin', pluginRecord, plugin, [...commonObjects, ...maintenanceObjects, ['components']]],
+  ['plugin', pluginRecord, plugin, [...commonObjects, ...maintenanceObjects, ['components'], ['summary']]],
   ['skill', skillRecord, skill, [...commonObjects, ...maintenanceObjects, ['tokens'], ['files']]],
   ['agent', agentRecord, agent, [...commonObjects, ...maintenanceObjects, ['tokens']]],
   ['hook', hookRecord, hook, [...commonObjects, ...maintenanceObjects]],
