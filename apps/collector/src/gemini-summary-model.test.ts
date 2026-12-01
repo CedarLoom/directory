@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { geminiSummaryModel } from './gemini-summary-model.ts';
-import { SummaryRateLimitError, type SummaryRequest } from './item-summaries.ts';
+import { SummaryApiError, type SummaryRequest } from './item-summaries.ts';
 
 const apiKey = 'test-gemini-key-0123456789';
 const request: SummaryRequest = {
@@ -75,9 +75,15 @@ it('starts the requests at least six seconds apart, at most ten a minute', async
   expect(sent.map(({ at }) => at)).toEqual([0, 6000, 12_000]);
 });
 
-it('throws a rate limit error on a 429', async () => {
-  const { generate } = gemini(new Response('{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}', { status: 429 }));
-  await expect(generate(request)).rejects.toBeInstanceOf(SummaryRateLimitError);
+it.each([
+  ['a 429', [new Response('{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}', { status: 429 })], 429],
+  ['a 404 for a retired model', [new Response('{"error":{"code":404}}', { status: 404 })], 404],
+  ['a 503 after two retries', [503, 503, 503].map((status) => new Response('', { status })), 503],
+  ['an answer of an unknown shape', [new Response('not JSON', { status: 200 })], undefined],
+])('throws an API error with the status on %s', async (_name, responses, status) => {
+  const { generate } = gemini(...responses);
+  const error = await generate(request).catch((thrown: unknown) => thrown);
+  expect([error instanceof SummaryApiError, error instanceof SummaryApiError && error.status]).toEqual([true, status]);
 });
 
 it.each([

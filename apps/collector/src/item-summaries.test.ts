@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import {
   type SummaryAnswer,
   type SummaryModel,
-  SummaryRateLimitError,
+  SummaryApiError,
   type SummaryRequest,
   summarize,
 } from './item-summaries.ts';
@@ -49,15 +49,18 @@ const earlier = {
   generatedAt: '2026-11-20T06:00:00Z',
 };
 
-/** The data files of a last run whose record of `name` holds `summary`. */
+/** The data files of a last run whose record of `name` holds the summary fields `fields`. */
 function previousRun(entries: readonly [string, object][]): Map<string, string> {
   return new Map(
-    entries.map(([name, summary]) => {
+    entries.map(([name, summaryFields]) => {
       const { kind, id, value } = record(name);
-      return [`records/${kind}/${id}.json`, JSON.stringify({ ...value, summary })];
+      return [`records/${kind}/${id}.json`, JSON.stringify({ ...value, ...summaryFields })];
     }),
   );
 }
+
+// The summary of the source text of `lint` by an earlier model, which the run neither reuses nor drops.
+const byEarlierModel = { summary: { ...earlier, model: 'gemini-2.5-flash-lite' } };
 
 /** A model that answers every request with `answer` and keeps the requests. */
 function model(answer: SummaryAnswer): SummaryModel & { requests: SummaryRequest[] } {
@@ -95,7 +98,7 @@ async function run(
 it('reuses the summary of the last run when the source text and the model are unchanged', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),
-    previous: previousRun([['lint', earlier]]),
+    previous: previousRun([['lint', { summary: earlier }]]),
   });
   expect(result).toEqual({
     summaries: ['Runs ESLint on each file Claude edits.'],
@@ -107,17 +110,20 @@ it('writes a new summary when the source text changed', async () => {
   const generate = model(written);
   const result = await run([record('lint')], [`${source} It also fixes them.`], {
     generate,
-    previous: previousRun([['lint', earlier]]),
+    previous: previousRun([['lint', { summary: earlier }]]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each edited file.']);
 });
 
-it('sends no request past the call cap and keeps the summaries of the last run', async () => {
+it('sends no request past the call cap and keeps only the summaries of an unchanged source text', async () => {
   const generate = model(written);
-  const result = await run([record('format'), record('lint'), record('test')], ['Format.', 'Lint.', 'Test.'], {
+  const result = await run([record('format'), record('lint'), record('test')], ['Format.', source, 'Test.'], {
     generate,
     maxCalls: 1,
-    previous: previousRun([['lint', earlier]]),
+    previous: previousRun([
+      ['lint', byEarlierModel],
+      ['test', { summary: earlier }],
+    ]),
   });
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each file Claude edits.', undefined],
@@ -135,7 +141,9 @@ it('sends no request past the call cap and keeps the summaries of the last run',
 });
 
 it('keeps the summaries of the last run and adds none without an API key', async () => {
-  const result = await run([record('format'), record('lint')], [], { previous: previousRun([['lint', earlier]]) });
+  const result = await run([record('format'), record('lint')], [], {
+    previous: previousRun([['lint', { summary: earlier }]]),
+  });
   expect(result).toEqual({
     summaries: [undefined, 'Runs ESLint on each file Claude edits.'],
     run: {
@@ -173,7 +181,7 @@ it.each([
 ])('drops the summary of an item, also its earlier one, on %s', async (_name, answer) => {
   const result = await run([record('lint')], [`${source} Now with fixes.`], {
     generate: model(answer),
-    previous: previousRun([['lint', earlier]]),
+    previous: previousRun([['lint', { summary: earlier }]]),
   });
   expect([result.summaries, result.run.dropped]).toEqual([[undefined], 1]);
 });
@@ -204,19 +212,31 @@ it('sends a hostile README only inside the delimiters and drops the summary its 
   }).toEqual({ opening: 1, closing: 1, endsInside: true, beginsInside: true, summaries: [undefined], dropped: 1 });
 });
 
-it('stops at a rate limit and keeps the summaries of the last run', async () => {
+it.each([
+  ['a rate limit', 429, { stopped: 'rate-limit', status: 429 }],
+  ['a server error', 503, { stopped: 'api-error', status: 503 }],
+  ['a revoked key', 403, { stopped: 'api-error', status: 403 }],
+  ['a timeout', undefined, { stopped: 'api-error' }],
+])('stops at %s and keeps only the summaries of an unchanged source text', async (_name, status, stop) => {
   let requests = 0;
   const generate: SummaryModel = async () => {
     requests += 1;
-    if (requests > 1) throw new SummaryRateLimitError('Gemini API answered 429');
+    if (requests > 1) throw new SummaryApiError('Gemini API failed', status);
     return written;
   };
-  const result = await run([record('format'), record('lint'), record('test')], ['Format.', 'Lint.', 'Test.'], {
-    generate,
-    previous: previousRun([['lint', earlier]]),
-  });
+  const result = await run(
+    [record('format'), record('lint'), record('test'), record('check')],
+    ['Format.', 'Lint.', source, 'Check.'],
+    {
+      generate,
+      previous: previousRun([
+        ['test', byEarlierModel],
+        ['check', { summary: earlier }],
+      ]),
+    },
+  );
   expect(result).toEqual({
-    summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each file Claude edits.', undefined],
+    summaries: ['Runs ESLint on each edited file.', undefined, 'Runs ESLint on each file Claude edits.', undefined],
     run: {
       model: 'gemini-3.1-flash-lite',
       calls: 2,
@@ -225,7 +245,47 @@ it('stops at a rate limit and keeps the summaries of the last run', async () => 
       kept: 1,
       dropped: 0,
       truncated: 0,
-      stopped: 'rate-limit',
+      ...stop,
     },
+  });
+});
+
+/** The options of a run of `lint` and `format`, whose source text changed since the last run. */
+function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
+  return {
+    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 50 },
+    previous,
+    generatedAt: '2026-12-01T06:00:00Z',
+    readSources: async () => [source, `${source} It also fixes them.`],
+    log: () => undefined,
+  };
+}
+
+it('sends a text whose answer was dropped to the same model only once it changes', async () => {
+  const dropped = { droppedSummary: { model: 'gemini-3.1-flash-lite', sourceHash } };
+  const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
+  const second = await summarize(
+    [record('lint'), record('format')],
+    lintAndFormat(
+      model(written),
+      previousRun([
+        ['lint', dropped],
+        ['format', dropped],
+      ]),
+    ),
+  );
+  expect({
+    first: first.records.map(({ value }) => value.droppedSummary),
+    second: second.records.map(({ value }) => [value.summary?.text, value.droppedSummary]),
+    calls: second.run.calls,
+    dropped: second.run.dropped,
+  }).toEqual({
+    first: [{ model: 'gemini-3.1-flash-lite', sourceHash }],
+    second: [
+      [undefined, { model: 'gemini-3.1-flash-lite', sourceHash }],
+      ['Runs ESLint on each edited file.', undefined],
+    ],
+    calls: 1,
+    dropped: 1,
   });
 });

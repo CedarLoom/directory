@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Clock } from './clock.ts';
-import { AnswerStatusError, createHttpClient } from './http-client.ts';
-import { type SummaryAnswer, type SummaryModel, SummaryRateLimitError } from './item-summaries.ts';
+import { AnswerStatusError, createHttpClient, RequestError } from './http-client.ts';
+import { type SummaryAnswer, SummaryApiError, type SummaryModel } from './item-summaries.ts';
 
 // https://ai.google.dev/api/generate-content
 const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -89,9 +89,11 @@ export function geminiSummaryModel({ apiKey, fetch: send, clock, log }: GeminiOp
       });
       return summaryAnswer(answer);
     } catch (error) {
-      if (error instanceof AnswerStatusError && error.status === 429)
-        throw new SummaryRateLimitError(`${label} answered 429`, { cause: error });
-      throw error;
+      // Every failure ends the summary step, not the run; an unreadable answer is not quoted, as it may echo the source.
+      const message = error instanceof RequestError ? error.message : `${label} gave an answer of an unknown shape`;
+      throw new SummaryApiError(message, error instanceof AnswerStatusError ? error.status : undefined, {
+        cause: error,
+      });
     }
   };
 }

@@ -17,20 +17,31 @@ const byKind = z.record(kind, count);
 /** What the summary step did in the run. */
 const summaryRun = z.strictObject({
   model: summaryModel,
-  /** Requests sent to the model. */
+  /** Items sent to the model; the retries of a request are not counted. */
   calls: count,
   /** Summaries written in this run. */
   generated: count,
   /** Summaries of the last run whose source text and model are unchanged. */
   reused: count,
-  /** Summaries of the last run kept unchecked, without an API key, past the call cap or after a rate limit. */
+  /**
+   * Summaries of the last run kept unchecked: for an unchanged source text past the call cap or after a refused or
+   * failed request, and every one without an API key.
+   */
   kept: count,
-  /** Items whose answer was blocked, cut, empty or failed the summary contract; they get no summary. */
+  /**
+   * Items whose answer, in this run or for the same source text and model in an earlier one, was blocked, cut, empty or
+   * failed the summary contract; they get no summary.
+   */
   dropped: count,
   /** Source texts cut to the input cap before they were sent. */
   truncated: count,
-  /** Why no further request was sent: no API key, the call cap was reached or the model's rate limit refused one. */
-  stopped: z.enum(['no-api-key', 'call-cap', 'rate-limit']).optional(),
+  /**
+   * Why no further request was sent: no API key, the call cap was reached, the model's rate limit refused one (429) or
+   * the API answered another error status, timed out, failed or gave an answer of an unknown shape.
+   */
+  stopped: z.enum(['no-api-key', 'call-cap', 'rate-limit', 'api-error']).optional(),
+  /** The HTTP status of the answer that stopped the step; absent when no answer came. */
+  status: z.int().min(100).max(599).optional(),
 });
 
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
