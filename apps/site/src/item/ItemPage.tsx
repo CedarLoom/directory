@@ -1,8 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Group, List, Stack, Text, Title } from '@mantine/core';
-import type { ItemRecord } from '../data-types.ts';
+import { Group, Stack, Text, Title } from '@mantine/core';
+import type { ItemRecord, Rubric } from '../data-types.ts';
+import { flagSeverity, severityOrder } from '../flag-severity.ts';
+import { SeverityBadge } from '../glance/GlanceValues.tsx';
 import type { Item } from '../item-data.ts';
-import { flagLabels } from '../labels.ts';
+import { flagLabels, severityLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { ItemFacts } from './ItemFacts.tsx';
@@ -33,8 +35,12 @@ function Links({ links }: { links: ItemRecord['links'] }) {
   );
 }
 
-function Flags({ flags }: { flags: ItemRecord['flags'] }) {
+/** Each flag with its severity under the rubric that scored the item, the most serious first. */
+function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
+  const graded = flags
+    .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
+    .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
   return (
     <section aria-labelledby="flags-heading">
       <Title order={2} id="flags-heading">
@@ -50,17 +56,20 @@ function Flags({ flags }: { flags: ItemRecord['flags'] }) {
           <Trans id="item.noFlags">The collector raised no safety flag.</Trans>
         </Text>
       ) : (
-        <List>
-          {flags.map((flag) => (
-            <List.Item key={flag}>{i18n._(flagLabels[flag])}</List.Item>
+        <ul className="flag-list">
+          {graded.map(({ flag, severity }) => (
+            <li key={flag}>
+              <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
+              <span>{i18n._(flagLabels[flag])}</span>
+            </li>
           ))}
-        </List>
+        </ul>
       )}
     </section>
   );
 }
 
-/** One item: its facts at a glance, why it has its score, links, all facts, score breakdown, flags and score history. */
+/** One item: its facts at a glance, its flags, links, why it has its score, all facts, score breakdown and score history. */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
   const { record, history, popularity, rubric } = item;
@@ -69,7 +78,8 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   return (
     <Stack gap="lg">
       <Title order={1}>{record.name}</Title>
-      <ItemSummary record={record} />
+      <ItemSummary record={record} rubric={rubric} />
+      <Flags flags={record.flags} rubric={rubric} />
       <Links links={record.links} />
       {record.score !== undefined && rubric !== undefined && (
         <WhyScore record={record} score={record.score} rubric={rubric} />
@@ -82,7 +92,6 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
       ) : (
         <ScoreBreakdown record={record} score={record.score} />
       )}
-      <Flags flags={record.flags} />
       {history !== undefined && history.entries.length > 0 && <ScoreHistory history={history} />}
       <Text size="sm" c="dimmed">
         <Trans id="item.dataAsOf">

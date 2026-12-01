@@ -71,7 +71,12 @@ export const columns = helper.columns([
   }),
   helper.accessor('flagCount', {
     header: () => <Label descriptor={columnLabels.flagCount} />,
-    cell: ({ getValue }) => <SafetyLine flagCount={getValue()} />,
+    cell: ({ row: { original } }) => (
+      <SafetyLine
+        flagCount={original.flagCount}
+        top={import.meta.env.FLAG_SUMMARIES[`${original.kind}/${original.id}`]}
+      />
+    ),
     sortFn: 'basic',
   }),
   helper.accessor('stars', {

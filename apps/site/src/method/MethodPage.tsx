@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, List, Stack, Text, Title } from '@mantine/core';
 import type { MetaFile, Rubric } from '../data-types.ts';
+import { highPenalty } from '../flag-severity.ts';
 import { scoreBandLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
@@ -270,6 +271,20 @@ function LicenseFacts() {
   );
 }
 
+function FlagSeverities() {
+  const { i18n } = useLingui();
+  const points = i18n.number(highPenalty);
+  return (
+    <Text>
+      <Trans id="method.flagSeverity">
+        Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it: high
+        from {points} points, medium below that, a good sign when the rubric gives points back, and info when it takes
+        none or the item has no score.
+      </Trans>
+    </Text>
+  );
+}
+
 function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
   return (
     <section aria-labelledby="rubrics-heading">
@@ -279,6 +294,7 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
       <Text>
         <LicenseFacts />
       </Text>
+      <FlagSeverities />
       <Stack gap="md">
         {rubrics.map((rubric) => (
           <RubricTable key={rubric.kind} rubric={rubric} />

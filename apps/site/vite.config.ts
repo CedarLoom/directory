@@ -5,6 +5,7 @@ import { lingui } from '@lingui/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { flagSummaries } from './scripts/flag-summaries.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
@@ -50,7 +51,10 @@ const facts = token === undefined ? {} : await repoFacts('CedarLoom/directory', 
 export default defineConfig({
   // GitHub Pages serves the site under /directory/.
   base: process.env['BASE_URL'] ?? '/',
-  define: { 'import.meta.env.REPO_FACTS': JSON.stringify(facts) },
+  define: {
+    'import.meta.env.REPO_FACTS': JSON.stringify(facts),
+    'import.meta.env.FLAG_SUMMARIES': JSON.stringify(flagSummaries(dataFolder)),
+  },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },
   // The prerender fetches pages from the preview server; `localhost` can resolve to an address it does not listen on.

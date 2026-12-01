@@ -1,6 +1,7 @@
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { Flag, ItemRecord, Kind, LicenseClass, Maintenance, RecentCommits, Rubric } from './data-types.ts';
+import type { FlagSeverity } from './flag-severity.ts';
 import type { ColumnId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
@@ -124,6 +125,22 @@ export const flagLabels = {
     message: 'Listed in the official Anthropic marketplace.',
   }),
 } satisfies Record<Flag, MessageDescriptor>;
+
+/** How serious a flag is, from its penalty in the rubric that scored the item. */
+export const severityLabels = {
+  high: msg({ id: 'severity.high', message: 'High' }),
+  medium: msg({ id: 'severity.medium', message: 'Medium' }),
+  info: msg({ id: 'severity.info', message: 'Info' }),
+  positive: msg({ id: 'severity.positive', message: 'Good sign' }),
+} satisfies Record<FlagSeverity, MessageDescriptor>;
+
+/** How many flags have the most serious severity of an item, with `count` the number. */
+export const severityCountLabels = {
+  high: msg({ id: 'severityCount.high', message: '{count} high' }),
+  medium: msg({ id: 'severityCount.medium', message: '{count} medium' }),
+  info: msg({ id: 'severityCount.info', message: '{count} info' }),
+  positive: msg({ id: 'severityCount.positive', message: '{count, plural, one {# good sign} other {# good signs}}' }),
+} satisfies Record<FlagSeverity, MessageDescriptor>;
 
 /** The rubric signals by id; a signal of a newer rubric without a label shows its id. */
 const signalLabels: Readonly<Record<string, MessageDescriptor>> = {

@@ -1,9 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
-import type { ItemRecord } from '../data-types.ts';
+import type { ItemRecord, Rubric } from '../data-types.ts';
+import { topSeverity } from '../flag-severity.ts';
 import { LastPush, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { columnLabels, kindLabels, licenseClassLabels } from '../labels.ts';
-import { summaryFacts } from './summary-facts.ts';
+import { countedFlags, summaryFacts } from './summary-facts.ts';
 
 function Fact({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
@@ -15,7 +16,7 @@ function Fact({ label, children }: { label: ReactNode; children: ReactNode }) {
 }
 
 /** The facts the list shows for the item, read from its record the way the collector writes its list row. */
-export function ItemSummary({ record }: { record: ItemRecord }) {
+export function ItemSummary({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
   const { licenseClass, listedOfficial, flagCount } = summaryFacts(record);
   return (
@@ -32,7 +33,7 @@ export function ItemSummary({ record }: { record: ItemRecord }) {
         <OfficialListing listed={listedOfficial} />
       </Fact>
       <Fact label={i18n._(columnLabels.flagCount)}>
-        <SafetyLine flagCount={flagCount} />
+        <SafetyLine flagCount={flagCount} top={topSeverity(countedFlags(record.flags), rubric)} />
       </Fact>
     </dl>
   );
