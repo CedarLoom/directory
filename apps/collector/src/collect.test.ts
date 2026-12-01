@@ -1058,6 +1058,21 @@ it('shows a topic marketplace of one plugin as that plugin, whatever its rank, a
   });
 });
 
+it.each([
+  { name: 'from npm', entry: { name: 'solo', source: { source: 'npm', package: 'solo-pkg', version: '1.0.0' } } },
+  { name: 'that the contracts refuse', entry: { name: 'solo' } },
+])('keeps the record of a topic marketplace of one plugin $name, which gets no record', async ({ entry }) => {
+  const world = fakeWorld();
+  world.set('example-org/solo', {
+    stars: 1,
+    files: { '.claude-plugin/marketplace.json': JSON.stringify({ name: 'solo-market', plugins: [entry] }) },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
+  expect([...files.keys()].filter((path) => path.startsWith('records/') && path.includes('solo'))).toEqual([
+    'records/marketplace/gh.example-org.solo.json',
+  ]);
+});
+
 /** The fake world without the listed plugins' agents, so the agent of `example-org/market` is selected though its plugin is not inspected. */
 function marketAgentWorld(): Map<string, FakeRepository> {
   const world = fakeWorld();

@@ -74,8 +74,8 @@ function Sources({ meta }: { meta: MetaFile }) {
         <Trans id="method.catalogs">
           Catalogs are Claude Code plugin marketplaces: the marketplace files that /plugin marketplace add reads. A
           marketplace that lists one plugin is listed as that plugin, scored by the plugin rubric, and its page shows
-          the marketplace's install commands; one that lists two or more is a catalog, and each plugin's page names the
-          catalogs that list it with their install commands.
+          the marketplace's install commands; when that plugin gets no record, such as one installed from npm, the
+          marketplace stays a catalog. Each plugin's page names the catalogs that list it with their install commands.
         </Trans>
       </Text>
     </section>

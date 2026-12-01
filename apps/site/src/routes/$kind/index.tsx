@@ -46,8 +46,8 @@ function KindItems() {
       intro={
         kind === 'marketplace' ? (
           <Trans id="kindList.catalogIntro">
-            A catalog is a Claude Code plugin marketplace that lists two or more plugins; a marketplace of one plugin is
-            listed as that plugin.
+            A catalog is a Claude Code plugin marketplace. A marketplace of one plugin is listed as that plugin when the
+            Directory lists the plugin.
           </Trans>
         ) : undefined
       }

@@ -108,7 +108,7 @@ function itemPaths(place: InspectedPlace, inspection: Inspection, components: Co
  * The marketplace and, when it lists one plugin, that entry's plugin and the skills it lists, as a marketplace of one
  * plugin is shown as that plugin.
  */
-function marketplaceCandidates(place: InspectedPlace, text: string): Candidate[] {
+function marketplaceCandidates(place: InspectedPlace, text: string, refuse: Refuse): Candidate[] {
   const file = jsonText.pipe(marketplaceFile).parse(text);
   const id = repositoryId(place.location);
   const marketplace: Candidate = {
@@ -124,7 +124,8 @@ function marketplaceCandidates(place: InspectedPlace, text: string): Candidate[]
   const [entry, ...others] = file.plugins;
   if (entry === undefined || others.length > 0) return [marketplace];
   const listing = { source: 'github' as const, marketplace: place.location, marketplaceId: id, name: file.name };
-  return [marketplace, ...entryCandidates(entry, listing)];
+  // An entry the contracts refuse refuses only its plugin; the marketplace stays a candidate.
+  return [marketplace, ...attempt(`${id} plugins[0]`, refuse, () => entryCandidates(entry, listing)).flat()];
 }
 
 /** The hooks file of the place as one item, named after the plugin folder or repository that holds it. */
@@ -184,7 +185,7 @@ export function inspectionCandidates(
   ];
   if (marketplace === undefined || place.container !== undefined) return items;
   return [
-    ...attempt(repositoryId(place.location), refuse, () => marketplaceCandidates(place, marketplace)).flat(),
+    ...attempt(repositoryId(place.location), refuse, () => marketplaceCandidates(place, marketplace, refuse)).flat(),
     ...items,
   ];
 }

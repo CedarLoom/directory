@@ -540,16 +540,21 @@ function fileReader(reading: Reading, kind: FileKind) {
   };
 }
 
+/**
+ * The marketplace records, but none of a one-plugin marketplace whose plugin has a record, as that plugin is shown in its
+ * place; one whose plugin gets no record keeps its own, so it stays listed.
+ */
 function marketplaceRecords(
   candidates: readonly Located[],
   facts: ReadonlyMap<string, RepositoryFacts>,
-  build: Build,
+  { build, plugins }: { build: Build; plugins: readonly ItemRecord[] },
 ): ItemRecord[] {
+  const shownAsPlugin = new Set(plugins.flatMap(({ value }) => value.listedIn));
   return candidates.flatMap((candidate): ItemRecord[] => {
     const found = facts.get(repositoryId(candidate.location));
     const { entries } = candidate;
-    if (candidate.kind !== 'marketplace' || entries === undefined || entries.count === 1 || found === undefined)
-      return [];
+    if (candidate.kind !== 'marketplace' || entries === undefined || found === undefined) return [];
+    if (entries.count === 1 && shownAsPlugin.has(candidate.id)) return [];
     const record = build({ kind: 'marketplace', candidate, facts: found, entries });
     return record === 'refused' ? [] : [record];
   });
@@ -693,9 +698,9 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
 }
 
 /**
- * The run's records: every marketplace of two or more plugins, the selected plugins and the most starred items of the other kinds, skills up to
- * a limit per repository, and every item of the makers' repositories, outside those places; a refused item frees its
- * place.
+ * The run's records: every marketplace but a one-plugin one whose plugin has a record, the selected plugins and the most
+ * starred items of the other kinds, skills up to a limit per repository, and every item of the makers' repositories,
+ * outside those places; a refused item frees its place.
  */
 async function itemRecords(
   reading: Reading,
@@ -722,7 +727,7 @@ async function itemRecords(
     ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
   return [
-    ...marketplaceRecords(candidates, facts, reading.build),
+    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins }),
     ...plugins,
     ...skills,
     ...agents,
