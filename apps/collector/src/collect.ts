@@ -44,6 +44,10 @@ export interface CollectOptions {
 const perKind = 60;
 // Hooks and output styles are fewer; v1 keeps up to 20 of each.
 const perSmallKind = 20;
+// Skills are found by the thousand, at 25 skill files a request.
+const perSkill = 300;
+// A few repositories hold most of the skills found; the limit leaves room for 30 repositories or more.
+const skillsPerRepository = 10;
 const perTopic = 30;
 // The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests.
 const serverRepositories = 500;
@@ -81,6 +85,17 @@ function ranked(candidates: readonly Located[], kind: ItemKind, facts: ReadonlyM
     .toSorted(
       (first, second) => second.facts.stars - first.facts.stars || (first.candidate.id < second.candidate.id ? -1 : 1),
     );
+}
+
+/** The first `limit` ranked items of each repository, in ranked order. */
+function firstOfEachRepository(items: readonly Ranked[], limit: number): Ranked[] {
+  const counts = new Map<string, number>();
+  return items.filter(({ candidate }) => {
+    const id = repositoryId(candidate.location);
+    const count = (counts.get(id) ?? 0) + 1;
+    counts.set(id, count);
+    return count <= limit;
+  });
 }
 
 /** What was read for a selected item: its record, nothing (it keeps its place without a record) or a refusal. */
@@ -617,8 +632,8 @@ async function topicItems(
 }
 
 /**
- * The run's records: every marketplace, the selected plugins and the most starred items of the other kinds; a refused
- * item frees its place.
+ * The run's records: every marketplace, the selected plugins and the most starred items of the other kinds, skills up to
+ * a limit per repository; a refused item frees its place.
  */
 async function itemRecords(
   reading: Reading,
@@ -628,13 +643,15 @@ async function itemRecords(
     plugins,
   }: { candidates: readonly Located[]; facts: ReadonlyMap<string, RepositoryFacts>; plugins: readonly ItemRecord[] },
 ): Promise<ItemRecord[]> {
-  const select = (kind: ItemKind, limit: number) =>
-    kind === 'skill' || kind === 'agent' || kind === 'output-style'
-      ? fill(ranked(candidates, kind, facts), limit, fileReader(reading, kind))
+  const select = (kind: ItemKind, limit: number, perRepository = Number.POSITIVE_INFINITY) => {
+    const items = firstOfEachRepository(ranked(candidates, kind, facts), perRepository);
+    return kind === 'skill' || kind === 'agent' || kind === 'output-style'
+      ? fill(items, limit, fileReader(reading, kind))
       : // A refill reads only manifests not read before, each once, so it needs no bound.
-        fill(ranked(candidates, kind, facts), limit, listedReader(reading), Number.POSITIVE_INFINITY);
+        fill(items, limit, listedReader(reading), Number.POSITIVE_INFINITY);
+  };
   const [skills, agents, hooks, mcpServers, outputStyles] = await Promise.all([
-    select('skill', perKind),
+    select('skill', perSkill, skillsPerRepository),
     select('agent', perKind),
     select('hook', perSmallKind),
     select('mcp-server', perKind),
