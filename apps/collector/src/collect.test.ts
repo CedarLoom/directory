@@ -97,8 +97,22 @@ const registryEntries = [
   },
 ];
 
+const publishedEntry = z.object({
+  _meta: z.object({ 'io.modelcontextprotocol.registry/official': z.object({ publishedAt: z.string() }) }),
+});
+
+function publishedAt(server: unknown): number {
+  const { _meta } = publishedEntry.parse(server);
+  return Date.parse(_meta['io.modelcontextprotocol.registry/official'].publishedAt);
+}
+
+/** A registry that lists `servers` on one page; with `updated_since`, only the entries published from then on. */
 function registryFetch(servers: readonly unknown[]) {
-  return async (): Promise<Response> => Response.json({ servers, metadata: { count: servers.length } });
+  return async (input: string | URL | Request): Promise<Response> => {
+    const since = new URL(new Request(input).url).searchParams.get('updated_since');
+    const listed = since === null ? servers : servers.filter((server) => publishedAt(server) >= Date.parse(since));
+    return Response.json({ servers: listed, metadata: { count: listed.length } });
+  };
 }
 
 function marketplaceRepository(index: number): FakeRepository {
@@ -324,10 +338,10 @@ const firstItems = {
 
 it('builds a first batch of each kind in under 300 requests', async () => {
   const { report } = await run(fakeWorld(), '2026-11-16');
-  const sources = report.sources.map(({ id, readAt, crawl, reason }) => ({ id, readAt, crawl, reason }));
+  const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 4,
+    schemaVersion: 5,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -342,7 +356,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       'output-style': 5,
     },
     items: firstItems,
-    sources: [{ id: 'mcp-registry', readAt: '2026-11-16T06:00:00Z', crawl: 'full', reason: 'no-checkpoint' }],
+    sources: ['mcp-registry'],
   });
 });
 
@@ -1635,6 +1649,16 @@ it('changes only meta.json on a second run on the same run date without upstream
     license: 'MIT License',
   });
   expect({ changed: [...files.keys()], removed }).toEqual({ changed: ['meta.json'], removed: [] });
+});
+
+it('reads the whole registry again after a published run, whose data holds only the selected servers', async () => {
+  const first = await run(fakeWorld(), '2026-11-16');
+  const { files } = publication(first.files, new Map(), first.report, { excluded: new Set(), license: 'MIT License' });
+  const second = await run(fakeWorld(), '2026-11-17', files);
+  expect({
+    published: first.report.items['mcp-server'],
+    discovered: second.report.discovered['mcp-server'],
+  }).toEqual({ published: 25, discovered: 26 });
 });
 
 function registryPage(nextCursor?: string) {
