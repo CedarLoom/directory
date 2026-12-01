@@ -45,6 +45,7 @@ const sourceHash = '3af691fd03a0adf5af78c7e7398ea5b953cebed466c2d0de47b758d2569e
 const earlier = {
   text: 'Runs ESLint on each file Claude edits.',
   model: 'gemini-3.1-flash-lite',
+  promptVersion: 2,
   sourceHash,
   generatedAt: '2026-11-20T06:00:00Z',
 };
@@ -262,7 +263,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'gemini-3.1-flash-lite', sourceHash } };
+  const dropped = { droppedSummary: { model: 'gemini-3.1-flash-lite', promptVersion: 2, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -280,12 +281,23 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'gemini-3.1-flash-lite', sourceHash }],
+    first: [{ model: 'gemini-3.1-flash-lite', promptVersion: 2, sourceHash }],
     second: [
-      [undefined, { model: 'gemini-3.1-flash-lite', sourceHash }],
+      [undefined, { model: 'gemini-3.1-flash-lite', promptVersion: 2, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
     dropped: 1,
   });
+});
+
+it('asks again for a summary or a dropped answer of an earlier prompt, though the source text and model are unchanged', async () => {
+  const result = await run([record('lint'), record('format')], [source, source], {
+    generate: model(written),
+    previous: previousRun([
+      ['lint', { summary: { ...earlier, promptVersion: 1 } }],
+      ['format', { droppedSummary: { model: 'gemini-3.1-flash-lite', promptVersion: 1, sourceHash } }],
+    ]),
+  });
+  expect(result.summaries).toEqual(['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.']);
 });

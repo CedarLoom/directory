@@ -44,10 +44,17 @@ const sourceHash = z
 
 const model = summaryModel.describe('The model asked for the summary, as its API names it.');
 
+const promptVersion = z
+  .number()
+  .int()
+  .min(1)
+  .describe('The version of the instructions the model got with the source text.');
+
 export const itemSummary = z
   .strictObject({
     text: summaryText,
     model,
+    promptVersion,
     sourceHash,
     generatedAt: dateTime,
   })
@@ -58,9 +65,9 @@ export const itemSummary = z
 export type ItemSummary = z.infer<typeof itemSummary>;
 
 export const droppedSummary = z
-  .strictObject({ model, sourceHash })
+  .strictObject({ model, promptVersion, sourceHash })
   .describe(
-    'The model and source text of an item whose answer was dropped, so the same text goes to the same model again only once it changes.',
+    'The model, instructions and source text of an item whose answer was dropped, so the same text goes to the same model with the same instructions again only once one of them changes.',
   );
 
 export type DroppedSummary = z.infer<typeof droppedSummary>;

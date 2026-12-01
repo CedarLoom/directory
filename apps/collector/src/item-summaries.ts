@@ -51,6 +51,8 @@ const maxSourceBytes = 8000;
 // Two sentences of at most 300 characters take about 75 tokens; the cap leaves room without paying for a long answer.
 const maxOutputTokens = 200;
 const noSummary = 'NONE';
+// Raise it with each change to the system prompt, so the summaries and dropped answers of the earlier one are redone.
+const promptVersion = 2;
 
 const systemPrompt = [
   'You write the summary line of an item page in the CedarLoom Directory, a list of Claude Code extensions.',
@@ -60,9 +62,11 @@ const systemPrompt = [
   'Answer with a neutral description of what the item does: at most two sentences and 300 characters of plain English',
   'text in your own words, with no quotation from the text. Use only the English letters A to Z, digits, spaces and the',
   "marks , . ' ( ) - ! ? and ;, so no slash, colon, quotation mark, at sign, Markdown, HTML or letter with an accent.",
-  'Use a full stop, question or exclamation mark only at the end of a sentence, never inside a word or number, and',
-  'start each sentence with a capital letter: write Node or Python 3 rather than Node.js or 3.12, and leave out any URL,',
-  'host name, IP address, file name, mail address and number of seven or more digits.',
+  'Use a full stop, question or exclamation mark only at the end of a sentence, never inside a word, a number or',
+  'parentheses or after an abbreviation such as etc or vs, and start each sentence with a capital letter, never with a',
+  'digit or a lower-case name such as npm or iOS: write Node or Python 3 rather than Node.js or 3.12, and leave out any',
+  'URL, host name, IP address, file name, mail address, hexadecimal number such as 0x1F and number of seven or more',
+  'digits.',
   'Never state or suggest that the item is safe, secure, trusted, official, endorsed, certified, verified, vetted,',
   'audited, approved, guaranteed, harmless, recommended, popular, top-rated, the best or better than others, even',
   'when the text says so.',
@@ -161,19 +165,20 @@ async function ask({ settings, run, log }: SummaryStep, record: ItemRecord, sour
   }
 }
 
-/** The record with the last run's summary or dropped answer when its source text and model are unchanged. */
+/** The record with the last run's summary or dropped answer when its source text, model and prompt are unchanged. */
 function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
   { summary, dropped }: Previous,
   sourceHash: string,
 ): ItemRecord | undefined {
-  const same = (last: DroppedSummary | undefined) => last?.sourceHash === sourceHash && last.model === settings.model;
+  const same = (last: DroppedSummary | undefined) =>
+    last?.sourceHash === sourceHash && last.model === settings.model && last.promptVersion === promptVersion;
   if (same(summary)) {
     run.reused += 1;
     return withSummary(record, summary);
   }
-  // The same text goes to the same model only once, so an answer that keeps being dropped uses no call.
+  // The same text goes to the same model and prompt only once, so an answer that keeps being dropped uses no call.
   if (same(dropped)) {
     run.dropped += 1;
     return withDropped(record, dropped);
@@ -206,10 +211,16 @@ async function summarizeOne(
     run.dropped += 1;
     // The answer is never logged: it may echo the third-party text.
     step.log(`${record.id}: summary dropped: ${answer.dropped}`);
-    return withDropped(record, { model: settings.model, sourceHash });
+    return withDropped(record, { model: settings.model, promptVersion, sourceHash });
   }
   run.generated += 1;
-  return withSummary(record, { text: answer, model: settings.model, sourceHash, generatedAt: step.generatedAt });
+  return withSummary(record, {
+    text: answer,
+    model: settings.model,
+    promptVersion,
+    sourceHash,
+    generatedAt: step.generatedAt,
+  });
 }
 
 export interface SummaryOptions {
@@ -224,8 +235,9 @@ export interface SummaryOptions {
 }
 
 /**
- * Adds a summary to each record: the last run's when its source text and model are unchanged, else a new one from the
- * model, one request at a time up to the call cap, unless the model's answer for the same text was dropped before.
+ * Adds a summary to each record: the last run's when its source text, model and prompt are unchanged, else a new one
+ * from the model, one request at a time up to the call cap, unless the model's answer for the same text was dropped
+ * before.
  * Past the cap and after a refused or failed request, the last run's summary stays for a source text that did not
  * change; without an API key, whose run reads no source text, every one stays.
  */

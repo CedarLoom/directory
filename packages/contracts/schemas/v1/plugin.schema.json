@@ -437,6 +437,12 @@
           "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
           "description": "The model asked for the summary, as its API names it."
         },
+        "promptVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The version of the instructions the model got with the source text."
+        },
         "sourceHash": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
@@ -451,6 +457,7 @@
       "required": [
         "text",
         "model",
+        "promptVersion",
         "sourceHash",
         "generatedAt"
       ],
@@ -465,6 +472,12 @@
           "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
           "description": "The model asked for the summary, as its API names it."
         },
+        "promptVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The version of the instructions the model got with the source text."
+        },
         "sourceHash": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
@@ -473,10 +486,11 @@
       },
       "required": [
         "model",
+        "promptVersion",
         "sourceHash"
       ],
       "additionalProperties": false,
-      "description": "The model and source text of an item whose answer was dropped, so the same text goes to the same model again only once it changes."
+      "description": "The model, instructions and source text of an item whose answer was dropped, so the same text goes to the same model with the same instructions again only once one of them changes."
     },
     "changedAt": {
       "type": "string",
