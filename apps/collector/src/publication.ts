@@ -1,9 +1,18 @@
-import { count, departuresFile, metaFile, recordContracts, type SourceId, sourceId } from '@directory/contracts';
+import {
+  type CorrectionsFile,
+  count,
+  departuresFile,
+  metaFile,
+  recordContracts,
+  type SourceId,
+  sourceId,
+} from '@directory/contracts';
 import { currentRubric } from '@directory/scoring';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { type DataFiles, jsonFile } from './data-files.ts';
 import { type Exclusions, isExcluded } from './exclusions.ts';
+import { correctedHistories } from './history-corrections.ts';
 import { dayMs } from './popularity-file.ts';
 import type { RunReport } from './run-report.ts';
 
@@ -165,13 +174,13 @@ export interface Publication {
 
 /**
  * The files `publish` writes into the published data folder, with `meta.json`, `departures.json` and the license text as
- * `LICENSE`, and the ones it removes; any other file stays as it is.
+ * `LICENSE`, and the ones it removes; any other file stays as it is. A history entry a correction names is marked.
  */
 export function publication(
   candidate: DataFiles,
   published: DataFiles,
   report: RunReport,
-  { excluded, license }: { excluded: Exclusions; license: string },
+  { excluded, license, corrections }: { excluded: Exclusions; license: string; corrections: CorrectionsFile['points'] },
 ): Publication {
   const before = published.get('departures.json');
   const departed = new Map(Object.entries(before === undefined ? {} : departuresFile.parse(JSON.parse(before)).files));
@@ -183,6 +192,7 @@ export function publication(
   });
   const files = [
     ...candidate,
+    ...correctedHistories(candidate, corrections),
     ['meta.json', metaText(report, candidate)] as const,
     ['departures.json', departuresText] as const,
     ['LICENSE', license] as const,

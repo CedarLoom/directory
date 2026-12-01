@@ -1,6 +1,7 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import correctionsFixture from '../fixtures/corrections.json' with { type: 'json' };
 import departuresFixture from '../fixtures/departures.json' with { type: 'json' };
 import exclusionsFixture from '../fixtures/exclusions.json' with { type: 'json' };
 import historyFixture from '../fixtures/history.json' with { type: 'json' };
@@ -17,6 +18,7 @@ import skill from '../fixtures/records/skill.json' with { type: 'json' };
 import rubricFixture from '../fixtures/rubric.json' with { type: 'json' };
 import {
   agentRecord,
+  correctionsFile,
   departuresFile,
   exclusionsFile,
   historyFile,
@@ -48,6 +50,7 @@ const files = [
   ['meta', metaFile, metaFixture],
   ['rubric', rubricFile, rubricFixture],
   ['exclusions', exclusionsFile, exclusionsFixture],
+  ['corrections', correctionsFile, correctionsFixture],
   ['departures', departuresFile, departuresFixture],
   ['history', historyFile, historyFixture],
   ['popularity', popularityFile, popularityFixture],

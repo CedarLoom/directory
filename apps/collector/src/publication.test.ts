@@ -45,6 +45,7 @@ const published = new Map([
 const { removed } = publication(candidate, published, report, {
   excluded: new Set(['gh.acme.skills.dropped', 'gh.acme.tool']),
   license,
+  corrections: [],
 });
 
 it('removes the record, history and popularity file of an excluded item whose id is its repository', () =>
@@ -65,7 +66,9 @@ it('keeps the popularity file of an excluded item while an item that stays point
 
 it('removes the history and popularity file of an item in an excluded repository', () => {
   const files = new Map([...itemFiles('skill', 'gh.acme.tool.lint', 'gh.acme.tool'), popularity('gh.acme.tool')]);
-  expect(publication(candidate, files, report, { excluded: new Set(['gh.acme.tool']), license }).removed).toEqual([
+  expect(
+    publication(candidate, files, report, { excluded: new Set(['gh.acme.tool']), license, corrections: [] }).removed,
+  ).toEqual([
     'records/skill/gh.acme.tool.lint.json',
     'history/skill/gh.acme.tool.lint.json',
     'popularity/gh.acme.tool.json',
@@ -74,14 +77,16 @@ it('removes the history and popularity file of an item in an excluded repository
 
 it('removes the history an item kept after it left the index once its repository is excluded', () => {
   const files = new Map([['history/skill/gh.acme.tool.lint.json', '{}']]);
-  expect(publication(candidate, files, report, { excluded: new Set(['gh.acme.tool']), license }).removed).toEqual([
-    'history/skill/gh.acme.tool.lint.json',
-  ]);
+  expect(
+    publication(candidate, files, report, { excluded: new Set(['gh.acme.tool']), license, corrections: [] }).removed,
+  ).toEqual(['history/skill/gh.acme.tool.lint.json']);
 });
 
 it('keeps a file outside the data layout whose name is an excluded id', () => {
   const files = new Map([['notes/gh.acme.tool.json', '{}']]);
-  expect(publication(candidate, files, report, { excluded: new Set(['gh.acme.tool']), license }).removed).toEqual([]);
+  expect(
+    publication(candidate, files, report, { excluded: new Set(['gh.acme.tool']), license, corrections: [] }).removed,
+  ).toEqual([]);
 });
 
 type Departure = { since: string; ids: string[] };
@@ -92,6 +97,7 @@ it('dates the files kept for an item that left the index and forgets an item tha
   const { files } = publication(candidate, new Map([...published, ['departures.json', before]]), report, {
     excluded: new Set(),
     license,
+    corrections: [],
   });
   expect(JSON.parse(files.get('departures.json') ?? '')).toEqual({
     schemaVersion: 1,
@@ -107,7 +113,7 @@ it('dates the files kept for an item that left the index and forgets an item tha
 
 /** Publishes a run without the item of `files`, then a week later a run that excludes `excludedId`. */
 function excludeAfterDeparture(files: [string, string][], excludedId: string): string[] {
-  const left = publication(candidate, new Map(files), report, { excluded: new Set(), license });
+  const left = publication(candidate, new Map(files), report, { excluded: new Set(), license, corrections: [] });
   const departed = new Map([...files.filter(([path]) => !path.startsWith('records/')), ...left.files]);
   return publication(
     candidate,
@@ -116,6 +122,7 @@ function excludeAfterDeparture(files: [string, string][], excludedId: string): s
     {
       excluded: new Set([excludedId]),
       license,
+      corrections: [],
     },
   ).removed;
 }
@@ -141,12 +148,12 @@ const [leaving, excludedSkill] = [
   itemFiles('skill', 'gh.acme.kit.b', 'gh.acme.kit'),
 ];
 const kit = new Map([...leaving, ...excludedSkill, popularity('gh.acme.kit')]);
-const excludeSkill = { excluded: new Set(['gh.acme.kit.b']), license };
+const excludeSkill = { excluded: new Set(['gh.acme.kit.b']), license, corrections: [] };
 
 it('keeps the popularity file when one item of its repository leaves the index and another is excluded, in one run or in two', () => {
   const oneRun = publication(candidate, kit, report, excludeSkill).removed;
   const withSkill = new Map([...candidate, ...excludedSkill, popularity('gh.acme.kit')]);
-  const left = publication(withSkill, kit, report, { excluded: new Set(), license });
+  const left = publication(withSkill, kit, report, { excluded: new Set(), license, corrections: [] });
   const afterLeft = new Map([...withSkill, ...leaving.filter(([path]) => path.startsWith('history/')), ...left.files]);
   const twoRuns = publication(candidate, afterLeft, { ...report, runAt: '2026-11-30T06:00:00Z' }, excludeSkill).removed;
   expect({ oneRun, twoRuns }).toEqual({
@@ -178,9 +185,41 @@ it('removes the history and popularity file of an item 90 days after it left the
       }),
     ],
   ]);
-  const { files: written, removed: expired } = publication(candidate, files, report, { excluded: new Set(), license });
+  const { files: written, removed: expired } = publication(candidate, files, report, {
+    excluded: new Set(),
+    license,
+    corrections: [],
+  });
   expect({ expired, departures: JSON.parse(written.get('departures.json') ?? '').files }).toEqual({
     expired: ['history/agent/gh.acme.old.json', 'popularity/gh.acme.old.json'],
     departures: { 'history/agent/gh.acme.recent.json': { since: '2026-08-26', ids: [] } },
+  });
+});
+
+it('marks a history entry of a correction by its date and total and leaves a later total of that date unmarked', () => {
+  const path = 'history/skill/gh.acme.skills.kept.json';
+  const entries = [
+    { date: '2026-11-02', rubric: '1.0.0', total: 81 },
+    { date: '2026-11-16', rubric: '1.0.0', total: 40 },
+    { date: '2026-11-17', rubric: '1.0.0', total: 79 },
+  ];
+  const run = new Map([
+    ...candidate,
+    [path, JSON.stringify({ schemaVersion: 1, id: 'gh.acme.skills.kept', kind: 'skill', entries })],
+  ]);
+  const corrections = [
+    { kind: 'skill' as const, id: 'gh.acme.skills.kept', date: '2026-11-16', total: 40 },
+    { kind: 'skill' as const, id: 'gh.acme.skills.kept', date: '2026-11-17', total: 38 },
+  ];
+  const { files } = publication(run, published, report, { excluded: new Set(), license, corrections });
+  expect(JSON.parse(files.get(path) ?? '')).toEqual({
+    schemaVersion: 2,
+    id: 'gh.acme.skills.kept',
+    kind: 'skill',
+    entries: [
+      { date: '2026-11-02', rubric: '1.0.0', total: 81 },
+      { date: '2026-11-16', rubric: '1.0.0', total: 40, measurementError: true },
+      { date: '2026-11-17', rubric: '1.0.0', total: 79 },
+    ],
   });
 });
