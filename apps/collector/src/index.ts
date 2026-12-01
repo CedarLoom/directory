@@ -62,7 +62,7 @@ function setting(name: string): string | undefined {
 
 /**
  * The summary step as the environment sets it: `GEMINI_API_KEY` turns it on, `SUMMARY_MODEL` names the model and
- * `SUMMARY_MAX_CALLS` caps the requests of one run.
+ * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries.
  */
 function summarySettings(): SummarySettings {
   const model = setting('SUMMARY_MODEL') ?? defaultSummaryModel;
