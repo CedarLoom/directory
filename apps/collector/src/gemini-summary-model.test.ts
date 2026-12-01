@@ -1,0 +1,98 @@
+import { expect, it } from 'vitest';
+import { geminiSummaryModel } from './gemini-summary-model.ts';
+import { SummaryRateLimitError, type SummaryRequest } from './item-summaries.ts';
+
+const apiKey = 'test-gemini-key-0123456789';
+const request: SummaryRequest = {
+  model: 'gemini-3.1-flash-lite',
+  system: 'Describe the item.',
+  prompt: 'The plugin lint and its README:\n<source>\nRuns ESLint.\n</source>',
+  maxTokens: 200,
+};
+
+interface Sent {
+  url: string;
+  headers: Record<string, string>;
+  body: unknown;
+  at: number;
+}
+
+/** The Gemini model over a fetch that answers with `responses` in turn and a clock whose sleeps end at once. */
+function gemini(...responses: Response[]) {
+  const clock = { time: 0, now: () => clock.time, sleep: async (ms: number) => void (clock.time += ms) };
+  const sent: Sent[] = [];
+  const lines: string[] = [];
+  const fetch = async (input: string | URL | Request, init?: RequestInit) => {
+    sent.push({
+      url: input instanceof Request ? input.url : input.toString(),
+      headers: Object.fromEntries(new Headers(init?.headers).entries()),
+      body: JSON.parse(typeof init?.body === 'string' ? init.body : 'null'),
+      at: clock.time,
+    });
+    const response = responses.shift();
+    if (response === undefined) throw new Error('No response left.');
+    return response;
+  };
+  const generate = geminiSummaryModel({ apiKey, fetch, clock, log: (line) => lines.push(line) });
+  return { generate, sent, lines };
+}
+
+function answer(body: object): Response {
+  return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+}
+
+function finished(finishReason: string, text = 'Runs ESLint on each edited file.'): Response {
+  return answer({ candidates: [{ content: { role: 'model', parts: [{ text }] }, finishReason }] });
+}
+
+it('sends the key in the x-goog-api-key header and never in the URL or the log', async () => {
+  const { generate, sent, lines } = gemini(finished('STOP'));
+  await generate(request);
+  expect({
+    url: sent[0]?.url,
+    key: sent[0]?.headers['x-goog-api-key'],
+    body: sent[0]?.body,
+    keyInLog: lines.some((line) => line.includes(apiKey)),
+  }).toEqual({
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',
+    key: 'test-gemini-key-0123456789',
+    body: {
+      systemInstruction: { parts: [{ text: 'Describe the item.' }] },
+      contents: [
+        { role: 'user', parts: [{ text: 'The plugin lint and its README:\n<source>\nRuns ESLint.\n</source>' }] },
+      ],
+      generationConfig: { maxOutputTokens: 200 },
+    },
+    keyInLog: false,
+  });
+});
+
+it('starts the requests at least six seconds apart, at most ten a minute', async () => {
+  const { generate, sent } = gemini(finished('STOP'), finished('STOP'), finished('STOP'));
+  await generate(request);
+  await generate(request);
+  await generate(request);
+  expect(sent.map(({ at }) => at)).toEqual([0, 6000, 12_000]);
+});
+
+it('throws a rate limit error on a 429', async () => {
+  const { generate } = gemini(new Response('{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}', { status: 429 }));
+  await expect(generate(request)).rejects.toBeInstanceOf(SummaryRateLimitError);
+});
+
+it.each([
+  ['a finished answer', finished('STOP'), { text: 'Runs ESLint on each edited file.' }],
+  ['an answer at the output cap', finished('MAX_TOKENS', 'Runs ESLint on'), { dropped: 'cut at the output cap' }],
+  ['a safety stop', finished('SAFETY', ''), { dropped: 'the answer was blocked: SAFETY' }],
+  [
+    'a blocked prompt',
+    answer({ promptFeedback: { blockReason: 'SAFETY' } }),
+    { dropped: 'the request was blocked: SAFETY' },
+  ],
+  ['no candidate', answer({ candidates: [] }), { dropped: 'no candidate' }],
+  ['an empty candidate', answer({ candidates: [{ finishReason: 'STOP' }] }), { dropped: 'an empty answer' }],
+  ['another finish reason', finished('OTHER'), { dropped: 'stopped at OTHER' }],
+])('maps %s', async (_name, response, expected) => {
+  const { generate } = gemini(response);
+  expect(await generate(request)).toEqual(expected);
+});

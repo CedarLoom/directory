@@ -12,16 +12,18 @@ export interface SummaryRequest {
   maxTokens: number;
 }
 
-/** Why the model stopped, as the Messages API states it, and the text it wrote. */
-export interface SummaryAnswer {
-  stopReason: string | null;
-  text: string;
+/** The text the model wrote, or why it wrote none: blocked, cut at the output cap, empty or stopped otherwise. */
+export type SummaryAnswer = { text: string } | { dropped: string };
+
+/** The model's rate limit refused a request; the run sends no further request. */
+export class SummaryRateLimitError extends Error {
+  override name = 'SummaryRateLimitError';
 }
 
 export type SummaryModel = (request: SummaryRequest) => Promise<SummaryAnswer>;
 
 export interface SummarySettings {
-  /** The Messages API; absent without an API key, so the run keeps the summaries of the last run and adds none. */
+  /** The Gemini API; absent without an API key, so the run keeps the summaries of the last run and adds none. */
   generate: SummaryModel | undefined;
   model: string;
   /** The most requests to the model in one run. */
@@ -90,10 +92,9 @@ function withSummary(record: ItemRecord, summary: ItemSummary | undefined): Item
 }
 
 /** The summary text of an answer, or why it is dropped. */
-function answerText({ stopReason, text }: SummaryAnswer): string | { dropped: string } {
-  if (stopReason === 'refusal') return { dropped: 'refused' };
-  if (stopReason !== 'end_turn') return { dropped: `stopped at ${stopReason ?? 'no stop reason'}` };
-  const trimmed = text.trim();
+function answerText(answer: SummaryAnswer): string | { dropped: string } {
+  if ('dropped' in answer) return answer;
+  const trimmed = answer.text.trim();
   if (trimmed.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
   const parsed = summaryText.safeParse(trimmed);
   return parsed.success ? parsed.data : { dropped: 'the answer fails the summary contract' };
@@ -104,6 +105,29 @@ interface SummaryStep {
   run: SummaryRun;
   generatedAt: string;
   log: (line: string) => void;
+}
+
+/** The record with the last run's summary, unchecked, once the step sends no further request. */
+function kept({ run }: SummaryStep, record: ItemRecord, before: ItemSummary | undefined): ItemRecord {
+  if (before !== undefined) run.kept += 1;
+  return withSummary(record, before);
+}
+
+/** The model's answer for the record, or undefined once its rate limit stops the step. */
+async function ask({ settings, run, log }: SummaryStep, record: ItemRecord, source: string) {
+  try {
+    return await settings.generate({
+      model: settings.model,
+      system: systemPrompt,
+      prompt: summaryPrompt(record, source),
+      maxTokens: maxOutputTokens,
+    });
+  } catch (error) {
+    if (!(error instanceof SummaryRateLimitError)) throw error;
+    run.stopped = 'rate-limit';
+    log(`summaries: stopped: ${error.message}`);
+    return undefined;
+  }
 }
 
 /** The record with a summary reused, generated or kept, or without one when its answer is dropped. */
@@ -120,21 +144,13 @@ async function summarizeOne(
     run.reused += 1;
     return withSummary(record, before);
   }
-  if (run.calls >= settings.maxCalls) {
-    run.stopped = 'call-cap';
-    if (before !== undefined) run.kept += 1;
-    return withSummary(record, before);
-  }
+  if (run.stopped === undefined && run.calls >= settings.maxCalls) run.stopped = 'call-cap';
+  if (run.stopped !== undefined) return kept(step, record, before);
   run.calls += 1;
   if (truncated) run.truncated += 1;
-  const answer = answerText(
-    await settings.generate({
-      model: settings.model,
-      system: systemPrompt,
-      prompt: summaryPrompt(record, source),
-      maxTokens: maxOutputTokens,
-    }),
-  );
+  const generated = await ask(step, record, source);
+  if (generated === undefined) return kept(step, record, before);
+  const answer = answerText(generated);
   if (typeof answer !== 'string') {
     run.dropped += 1;
     // The answer is never logged: it may echo the third-party text.
@@ -158,7 +174,8 @@ export interface SummaryOptions {
 
 /**
  * Adds a summary to each record: the last run's when its source text and model are unchanged, else a new one from the
- * model, one request at a time up to the call cap; past the cap and without an API key the last run's stays as it is.
+ * model, one request at a time up to the call cap; past the cap, after a rate limit and without an API key the last
+ * run's stays as it is.
  */
 export async function summarize(
   records: readonly ItemRecord[],

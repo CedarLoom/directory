@@ -278,7 +278,7 @@ interface RunOptions {
   summaries?: SummarySettings;
 }
 
-const noApiKey: SummarySettings = { generate: undefined, model: 'claude-haiku-5-5', maxCalls: 50 };
+const noApiKey: SummarySettings = { generate: undefined, model: 'gemini-3.1-flash-lite', maxCalls: 50 };
 
 /** A client setting that waits for nothing and retries nothing. */
 const immediate = {
@@ -343,7 +343,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 5,
+    schemaVersion: 6,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -360,7 +360,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
     items: firstItems,
     sources: ['mcp-registry'],
     summaries: {
-      model: 'claude-haiku-5-5',
+      model: 'gemini-3.1-flash-lite',
       calls: 0,
       generated: 0,
       reused: 0,
@@ -1249,10 +1249,10 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
   const prompts = new Map<string, string>();
   const generate = async ({ prompt }: SummaryRequest): Promise<SummaryAnswer> => {
     prompts.set(prompt.slice(0, prompt.indexOf(':')), prompt);
-    return { stopReason: 'end_turn', text: 'Reviews code.' };
+    return { text: 'Reviews code.' };
   };
   const { files, report } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'claude-haiku-5-5', maxCalls: 1000 },
+    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000 },
   });
   const summary = (path: string) =>
     z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
@@ -1272,7 +1272,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     calls: 125,
     record: {
       text: 'Reviews code.',
-      model: 'claude-haiku-5-5',
+      model: 'gemini-3.1-flash-lite',
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },

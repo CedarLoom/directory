@@ -35,7 +35,7 @@ export const summaryModel = z.string().regex(/^[a-z0-9][a-z0-9.-]{0,63}$/);
 export const itemSummary = z
   .strictObject({
     text: summaryText,
-    model: summaryModel.describe('The Claude model that wrote the summary.'),
+    model: summaryModel.describe('The model that wrote the summary, as its API names it.'),
     sourceHash: z
       .string()
       .regex(/^[0-9a-f]{64}$/)

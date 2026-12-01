@@ -8,11 +8,11 @@ import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
+import { geminiSummaryModel } from './gemini-summary-model.ts';
 import { gitHubHeaders } from './github-contents.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
 import type { SummarySettings } from './item-summaries.ts';
 import { registryHeaders } from './mcp-registry-adapter.ts';
-import { messagesSummaryModel } from './messages-summary-model.ts';
 import { publication } from './publication.ts';
 import { readRubricFiles } from './rubric-files.ts';
 import { runReport } from './run-report.ts';
@@ -30,7 +30,8 @@ const requestIntervalMs = 1000;
 // A full crawl reads 100 servers a page, and 200 pages reached only names starting with `dev.`: 2,000 pages leave room
 // for the whole registry and its growth, at one request a second, and still stop a cursor that never ends.
 const registryRequestCap = 2000;
-const defaultSummaryModel = 'claude-haiku-5-5';
+// The cheapest text model the Gemini API free tier offers new projects: https://ai.google.dev/gemini-api/docs/pricing
+const defaultSummaryModel = 'gemini-3.1-flash-lite';
 const defaultSummaryCalls = 50;
 
 /** sysexits codes: usage 64, bad data 65, missing input 66, internal error 70; 1 when a source stopped the run. */
@@ -60,7 +61,7 @@ function setting(name: string): string | undefined {
 }
 
 /**
- * The summary step as the environment sets it: `ANTHROPIC_API_KEY` turns it on, `SUMMARY_MODEL` names the model and
+ * The summary step as the environment sets it: `GEMINI_API_KEY` turns it on, `SUMMARY_MODEL` names the model and
  * `SUMMARY_MAX_CALLS` caps the requests of one run.
  */
 function summarySettings(): SummarySettings {
@@ -68,9 +69,9 @@ function summarySettings(): SummarySettings {
   if (!summaryModel.safeParse(model).success) program.error('collect: SUMMARY_MODEL is no model id');
   const calls = setting('SUMMARY_MAX_CALLS') ?? String(defaultSummaryCalls);
   if (!/^\d{1,4}$/.test(calls)) program.error('collect: SUMMARY_MAX_CALLS is no count from 0 to 9999');
-  const apiKey = setting('ANTHROPIC_API_KEY');
+  const apiKey = setting('GEMINI_API_KEY');
   return {
-    generate: apiKey === undefined ? undefined : messagesSummaryModel(apiKey),
+    generate: apiKey === undefined ? undefined : geminiSummaryModel({ apiKey, fetch, clock: systemClock, log }),
     model,
     maxCalls: Number(calls),
   };

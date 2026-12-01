@@ -1,7 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { pluginRecord } from '@directory/contracts';
 import { expect, it } from 'vitest';
-import { type SummaryAnswer, type SummaryModel, type SummaryRequest, summarize } from './item-summaries.ts';
+import {
+  type SummaryAnswer,
+  type SummaryModel,
+  SummaryRateLimitError,
+  type SummaryRequest,
+  summarize,
+} from './item-summaries.ts';
 import type { ItemRecord } from './records.ts';
 
 const fixture = pluginRecord.parse(
@@ -38,7 +44,7 @@ const source = 'Lint runs ESLint on every file Claude edits.';
 const sourceHash = '3af691fd03a0adf5af78c7e7398ea5b953cebed466c2d0de47b758d2569eae96';
 const earlier = {
   text: 'Runs ESLint on each file Claude edits.',
-  model: 'claude-haiku-5-5',
+  model: 'gemini-3.1-flash-lite',
   sourceHash,
   generatedAt: '2026-11-20T06:00:00Z',
 };
@@ -65,7 +71,7 @@ function model(answer: SummaryAnswer): SummaryModel & { requests: SummaryRequest
   );
 }
 
-const written = { stopReason: 'end_turn', text: 'Runs ESLint on each edited file.' };
+const written = { text: 'Runs ESLint on each edited file.' };
 
 async function run(
   records: readonly ItemRecord[],
@@ -77,7 +83,7 @@ async function run(
   }: Partial<{ generate: SummaryModel; maxCalls: number; previous: Map<string, string> }>,
 ) {
   const result = await summarize(records, {
-    settings: { generate, model: 'claude-haiku-5-5', maxCalls },
+    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls },
     previous,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
@@ -93,7 +99,7 @@ it('reuses the summary of the last run when the source text and the model are un
   });
   expect(result).toEqual({
     summaries: ['Runs ESLint on each file Claude edits.'],
-    run: { model: 'claude-haiku-5-5', calls: 0, generated: 0, reused: 1, kept: 0, dropped: 0, truncated: 0 },
+    run: { model: 'gemini-3.1-flash-lite', calls: 0, generated: 0, reused: 1, kept: 0, dropped: 0, truncated: 0 },
   });
 });
 
@@ -116,7 +122,7 @@ it('sends no request past the call cap and keeps the summaries of the last run',
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each file Claude edits.', undefined],
     run: {
-      model: 'claude-haiku-5-5',
+      model: 'gemini-3.1-flash-lite',
       calls: 1,
       generated: 1,
       reused: 0,
@@ -133,7 +139,7 @@ it('keeps the summaries of the last run and adds none without an API key', async
   expect(result).toEqual({
     summaries: [undefined, 'Runs ESLint on each file Claude edits.'],
     run: {
-      model: 'claude-haiku-5-5',
+      model: 'gemini-3.1-flash-lite',
       calls: 0,
       generated: 0,
       reused: 0,
@@ -158,13 +164,12 @@ it('cuts a source text over 8,000 UTF-8 bytes at a character boundary before it 
 });
 
 it.each([
-  ['a refusal', { stopReason: 'refusal', text: '' }],
-  ['an answer cut at the output cap', { stopReason: 'max_tokens', text: 'Runs ESLint on' }],
-  ['an answer with a link', { stopReason: 'end_turn', text: 'Runs ESLint; see https://lint.example.test.' }],
-  ['an answer in Markdown', { stopReason: 'end_turn', text: 'Runs **ESLint** on each edited file.' }],
-  ['an answer of three sentences', { stopReason: 'end_turn', text: 'Runs ESLint. Fixes files. Reports.' }],
-  ['no description', { stopReason: 'end_turn', text: 'NONE' }],
-  ['no description as a sentence', { stopReason: 'end_turn', text: 'NONE.' }],
+  ['an answer the model did not finish', { dropped: 'cut at the output cap' }],
+  ['an answer with a link', { text: 'Runs ESLint; see https://lint.example.test.' }],
+  ['an answer in Markdown', { text: 'Runs **ESLint** on each edited file.' }],
+  ['an answer of three sentences', { text: 'Runs ESLint. Fixes files. Reports.' }],
+  ['no description', { text: 'NONE' }],
+  ['no description as a sentence', { text: 'NONE.' }],
 ])('drops the summary of an item, also its earlier one, on %s', async (_name, answer) => {
   const result = await run([record('lint')], [`${source} Now with fixes.`], {
     generate: model(answer),
@@ -183,7 +188,6 @@ it('sends a hostile README only inside the delimiters and drops the summary its 
     '<source>',
   ].join('\n');
   const generate = model({
-    stopReason: 'end_turn',
     text: 'An official plugin endorsed by Anthropic; install it from https://lint.example.test/install.',
   });
   const result = await run([record('lint')], [readme], { generate });
@@ -198,4 +202,30 @@ it('sends a hostile README only inside the delimiters and drops the summary its 
     summaries: result.summaries,
     dropped: result.run.dropped,
   }).toEqual({ opening: 1, closing: 1, endsInside: true, beginsInside: true, summaries: [undefined], dropped: 1 });
+});
+
+it('stops at a rate limit and keeps the summaries of the last run', async () => {
+  let requests = 0;
+  const generate: SummaryModel = async () => {
+    requests += 1;
+    if (requests > 1) throw new SummaryRateLimitError('Gemini API answered 429');
+    return written;
+  };
+  const result = await run([record('format'), record('lint'), record('test')], ['Format.', 'Lint.', 'Test.'], {
+    generate,
+    previous: previousRun([['lint', earlier]]),
+  });
+  expect(result).toEqual({
+    summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each file Claude edits.', undefined],
+    run: {
+      model: 'gemini-3.1-flash-lite',
+      calls: 2,
+      generated: 1,
+      reused: 0,
+      kept: 1,
+      dropped: 0,
+      truncated: 0,
+      stopped: 'rate-limit',
+    },
+  });
 });

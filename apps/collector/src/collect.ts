@@ -726,7 +726,7 @@ export async function collect(
   const { records, run: summaries } = await withSummaries(client, built, options);
   const report: RunReport = {
     format: 'directory-run-report',
-    schemaVersion: 5,
+    schemaVersion: 6,
     runAt,
     requests: client.requests + options.registryClient.requests,
     refused: counter.refused,

@@ -12,6 +12,16 @@ export class RequestCapError extends RequestError {
   override name = 'RequestCapError';
 }
 
+/** A request the server answered with an error status, after any retries. */
+export class AnswerStatusError extends RequestError {
+  override name = 'AnswerStatusError';
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 /** An answer body over its size cap. */
 export class BodyCapError extends RequestError {
   override name = 'BodyCapError';
@@ -116,7 +126,7 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
     await response.body?.cancel();
     const delay = retry < options.maxRetries ? retryDelay(response, retry, clock.now()) : undefined;
     if (delay === undefined || delay > options.maxDelayMs)
-      throw new RequestError(`${callLine(call)} answered ${response.status}`);
+      throw new AnswerStatusError(`${callLine(call)} answered ${response.status}`, response.status);
     limiter.hold(delay);
     await clock.sleep(delay);
     return attempt(call, textRequest, retry + 1);
