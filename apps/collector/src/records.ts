@@ -195,7 +195,9 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
 }
 
 function skill(input: InputOf<'skill'>, runDate: string) {
-  const analysis = analyzeSkill(input.text);
+  // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
+  const folderName = input.candidate.location.path === '' ? undefined : input.candidate.name;
+  const analysis = analyzeSkill(input.text, folderName);
   // The scoring-only facts stay out of the record.
   const {
     name,
@@ -205,11 +207,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     unrestrictedBash: _unrestrictedBash,
     ...facts
   } = analysis;
-  const assessment = skillAssessment(
-    { ...analysis, scripts: input.folders.scripts, tests: input.tests },
-    // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
-    input.candidate.location.path === '' ? undefined : input.candidate.name,
-  );
+  const assessment = skillAssessment({ ...analysis, scripts: input.folders.scripts, tests: input.tests }, folderName);
   return scored(
     skillRecord,
     {

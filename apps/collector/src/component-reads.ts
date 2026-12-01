@@ -11,7 +11,7 @@ import { expression } from './repository-tree.ts';
 export interface ComponentReads {
   /** The files of each folder location, by path relative to it, three levels deep; a location that is a file holds the empty path. */
   files: ReadonlyMap<string, readonly string[]>;
-  /** The text of each configuration file the manifest names. */
+  /** The text of each configuration file the manifest names and, once read, of each skill's SKILL.md and agent file. */
   texts: ReadonlyMap<string, string>;
 }
 
@@ -122,4 +122,33 @@ function folderFiles(answer: unknown): string[] | undefined {
   const found = folderAnswer.parse(answer)?.path;
   if (found === null || found === undefined) return undefined;
   return found.entries === undefined ? [''] : blobPaths(found.entries, '');
+}
+
+type ComponentRead = ComponentReads | 'too-large' | RequestError;
+
+/**
+ * Adds the text of the files at each plugin's paths to its reads, 25 to a query; a file that GitHub cuts, that passes
+ * the size cap or that is missing gets no text, and a plugin whose component reads failed keeps its failure.
+ */
+export async function readComponentFiles(
+  client: HttpClient,
+  reads: readonly ComponentRead[],
+  plugins: readonly { location: GitHubLocation; paths: readonly string[] }[],
+): Promise<ComponentRead[]> {
+  const targets = plugins.flatMap(({ location, paths }, plugin) => paths.map((path) => ({ plugin, location, path })));
+  const files = await readItemFiles(
+    client,
+    targets.map(({ location, path }) => ({ location, file: path })),
+    false,
+  );
+  const added = plugins.map(() => new Map<string, string>());
+  for (const [index, { plugin, path }] of targets.entries()) {
+    const file = files[index]?.file;
+    if (typeof file === 'object' && file.text !== undefined) added[plugin]?.set(path, file.text);
+  }
+  return reads.map((read, plugin) =>
+    read === 'too-large' || read instanceof Error
+      ? read
+      : { ...read, texts: new Map([...read.texts, ...(added[plugin] ?? [])]) },
+  );
 }

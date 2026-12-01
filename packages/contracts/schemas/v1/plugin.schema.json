@@ -512,6 +512,85 @@
       ],
       "additionalProperties": false
     },
+    "componentNames": {
+      "description": "The first ten names in code unit order of each kind of component that passes the item name pattern: the folder of each skill, the file stem of each agent and command, the key of a command in a `commands` map, and the key of each MCP server.",
+      "type": "object",
+      "properties": {
+        "skills": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$"
+          }
+        },
+        "agents": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$"
+          }
+        },
+        "commands": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$"
+          }
+        },
+        "mcpServers": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$"
+          }
+        }
+      },
+      "required": [
+        "skills",
+        "agents",
+        "commands",
+        "mcpServers"
+      ],
+      "additionalProperties": false
+    },
+    "requestedTools": {
+      "description": "The tool classes the `allowed-tools` of the plugin skills and the `tools` of its agents name, together; absent when a SKILL.md or agent file of the plugin could not be read.",
+      "type": "object",
+      "properties": {
+        "toolClasses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "bash",
+              "web",
+              "mcp",
+              "agent",
+              "other"
+            ]
+          }
+        },
+        "agentInheritsAllTools": {
+          "type": "boolean",
+          "description": "An agent of the plugin declares no `tools`, so it inherits every tool of the session."
+        }
+      },
+      "required": [
+        "toolClasses",
+        "agentInheritsAllTools"
+      ],
+      "additionalProperties": false
+    },
+    "codexSupport": {
+      "description": "The plugin folder holds `.codex-plugin/plugin.json`, the Codex plugin manifest (https://developers.openai.com/plugins/build/plugins).",
+      "type": "boolean"
+    },
     "dependencies": {
       "type": "array",
       "items": {

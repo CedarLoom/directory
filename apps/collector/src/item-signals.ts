@@ -20,7 +20,7 @@ function raised(checks: readonly (readonly [Flag, boolean])[]): Flag[] {
 }
 
 /** Lowercase letters, digits and single hyphens, up to 64 characters. */
-function validName(name: string | undefined): name is string {
+export function validName(name: string | undefined): name is string {
   return name !== undefined && name.length <= 64 && kebabCase.test(name);
 }
 

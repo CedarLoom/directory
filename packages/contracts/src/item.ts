@@ -115,6 +115,11 @@ const common = {
 // Token figures are estimates: characters divided by 4.
 const tokens = z.strictObject({ metadata: count, body: count });
 const toolClass = z.enum(['read', 'write', 'bash', 'web', 'mcp', 'agent', 'other']);
+// Ten names keep a record and its item page short; the component counts hold the full number.
+export const maxComponentNames = 10;
+const componentNames = z.array(itemName).max(maxComponentNames);
+const codexSkillRule =
+  'The SKILL.md frontmatter follows the Agent Skills specification (https://agentskills.io/specification), the skill format Codex reads (https://developers.openai.com/codex/skills): a `name` of 1 to 64 lowercase letters, digits and single inner hyphens that matches the skill folder, where the skill has one; a `description` of 1 to 1024 characters; a `compatibility` of at most 500 characters; and no field beyond name, description, license, compatibility, metadata and allowed-tools.';
 
 export const marketplaceRecord = z.strictObject({
   ...common,
@@ -140,6 +145,34 @@ export const pluginRecord = z.strictObject({
     monitors: count,
     binFiles: count,
   }),
+  componentNames: z
+    .strictObject({
+      skills: componentNames,
+      agents: componentNames,
+      commands: componentNames,
+      mcpServers: componentNames,
+    })
+    .optional()
+    .describe(
+      'The first ten names in code unit order of each kind of component that passes the item name pattern: the folder of each skill, the file stem of each agent and command, the key of a command in a `commands` map, and the key of each MCP server.',
+    ),
+  requestedTools: z
+    .strictObject({
+      toolClasses: z.array(toolClass),
+      agentInheritsAllTools: z
+        .boolean()
+        .describe('An agent of the plugin declares no `tools`, so it inherits every tool of the session.'),
+    })
+    .optional()
+    .describe(
+      'The tool classes the `allowed-tools` of the plugin skills and the `tools` of its agents name, together; absent when a SKILL.md or agent file of the plugin could not be read.',
+    ),
+  codexSupport: z
+    .boolean()
+    .optional()
+    .describe(
+      'The plugin folder holds `.codex-plugin/plugin.json`, the Codex plugin manifest (https://developers.openai.com/plugins/build/plugins).',
+    ),
   dependencies: z.array(itemId),
   hasEvals: z.boolean(),
   sourceKind,
@@ -153,6 +186,7 @@ export const skillRecord = z.strictObject({
   bodyLines: count,
   tokens,
   allowedTools: z.array(toolClass),
+  codexSupport: z.boolean().optional().describe(codexSkillRule),
   files: z.strictObject({ scripts: count, references: count, assets: count }),
 });
 

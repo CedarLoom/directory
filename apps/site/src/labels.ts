@@ -1,6 +1,15 @@
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import type { Flag, ItemRecord, Kind, LicenseClass, Maintenance, RecentCommits, Rubric } from './data-types.ts';
+import type {
+  Flag,
+  ItemRecord,
+  Kind,
+  LicenseClass,
+  Maintenance,
+  RecentCommits,
+  Rubric,
+  ToolClass,
+} from './data-types.ts';
 import type { ColumnId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
@@ -70,6 +79,16 @@ export const maintenanceLabels = {
   archived: msg({ id: 'maintenance.archived', message: 'Archived' }),
   unknown: msg({ id: 'maintenance.unknown', message: 'Not known' }),
 } satisfies Record<Maintenance, MessageDescriptor>;
+
+export const toolClassLabels = {
+  read: msg({ id: 'toolClass.read', message: 'Read files' }),
+  write: msg({ id: 'toolClass.write', message: 'Edit files' }),
+  bash: msg({ id: 'toolClass.bash', message: 'Run shell commands' }),
+  web: msg({ id: 'toolClass.web', message: 'Web access' }),
+  mcp: msg({ id: 'toolClass.mcp', message: 'MCP tools' }),
+  agent: msg({ id: 'toolClass.agent', message: 'Start subagents' }),
+  other: msg({ id: 'toolClass.other', message: 'Other tools' }),
+} satisfies Record<ToolClass, MessageDescriptor>;
 
 /** Each safety flag in plain words. */
 export const flagLabels = {

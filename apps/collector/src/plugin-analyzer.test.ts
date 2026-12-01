@@ -367,3 +367,69 @@ it('refuses a wrapped MCP file with one malformed server instead of reading it a
   });
   expect(() => analyze({ directories: {}, files: { mcp } }, none)).toThrow(ZodError);
 });
+
+const skillText = (tools: string) => `---\nname: x\ndescription: y\n${tools}---\nBody.\n`;
+
+it('joins the tool classes of the skills and agents and reads an agent without tools as inheriting all', () => {
+  const reads = holding(
+    { skills: ['lint/SKILL.md', 'fix/SKILL.md'], agents: ['scout.md', 'free.md'] },
+    {
+      'skills/lint/SKILL.md': skillText('allowed-tools: Read Grep\n'),
+      'skills/fix/SKILL.md': skillText('allowed-tools: Bash(git diff:*) WebFetch\n'),
+      'agents/scout.md': skillText('tools: Read, mcp__docs__search\n'),
+      'agents/free.md': skillText(''),
+    },
+  );
+  expect(analyzeManifest({}, reads).requestedTools).toEqual({
+    toolClasses: ['read', 'bash', 'web', 'mcp'],
+    agentInheritsAllTools: true,
+  });
+});
+
+it('gives no requested tools when the file of a skill, also a root SKILL.md, was not read', () =>
+  expect(
+    [
+      analyzeManifest({}, holding({ skills: ['lint/SKILL.md'] })),
+      analyzeManifest({}, none, { root: [{ name: 'SKILL.md', type: 'blob' }] }),
+      analyzeManifest({}, holding({}, { 'SKILL.md': skillText('allowed-tools: Write\n') }), {
+        root: [{ name: 'SKILL.md', type: 'blob' }],
+      }),
+    ].map(({ requestedTools }) => requestedTools),
+  ).toEqual([undefined, undefined, { toolClasses: ['write'], agentInheritsAllTools: false }]));
+
+it('names the first ten components of a kind in code unit order and leaves out a name past the item name pattern', () => {
+  const folders = ['b', 'a', 'Z', 'k', 'j', 'i', 'h', 'g', 'f', 'e', 'd', 'c', '-bad'].map(
+    (name) => `${name}/SKILL.md`,
+  );
+  const { componentNames, components } = analyzeManifest(
+    { commands: { 'git/commit': { content: 'x' } }, mcpServers: { docs: {}, 'my server': {} } },
+    holding({ skills: folders, agents: ['lead.md', 'qa/tester.md'] }),
+  );
+  expect([components.skills, componentNames]).toEqual([
+    13,
+    {
+      skills: ['Z', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'],
+      agents: ['lead'],
+      commands: ['git/commit'],
+      mcpServers: ['docs'],
+    },
+  ]);
+});
+
+it('reads Codex support from a plugin.json in the .codex-plugin folder only', () =>
+  expect(
+    [
+      holding({ '.codex-plugin': ['plugin.json'] }),
+      holding({ '.codex-plugin': ['README.md'] }),
+      holding({ '.codex-plugin': [''] }),
+      none,
+    ].map((reads) => analyzeManifest({}, reads).codexSupport),
+  ).toEqual([true, false, false, false]));
+
+it('reads the .codex-plugin folder only where the plugin root holds it', () =>
+  expect(
+    [['.codex-plugin', 'skills'], ['skills']].map(
+      (names) =>
+        targets({ directories: { root: names.map((name) => ({ name, type: 'tree' as const })) }, files: {} }).folders,
+    ),
+  ).toEqual([['skills', '.codex-plugin'], ['skills']]));

@@ -151,6 +151,43 @@ function NotMeasured() {
   );
 }
 
+function ContentFacts() {
+  return (
+    <section aria-labelledby="content-facts-heading">
+      <Title order={2} id="content-facts-heading">
+        <Trans id="method.contentFactsHeading">What a plugin holds and Codex support</Trans>
+      </Title>
+      <List>
+        <List.Item>
+          <Trans id="method.contentFacts.names">
+            Component names: the folder name of each skill, the file name of each agent and command without .md, the key
+            of a command in the manifest's commands map and of each MCP server in its configuration, read at the
+            component locations the plugin manifest names; ten per kind in code unit order, and the count gives the
+            rest.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.contentFacts.tools">
+            Tools its skills and agents name: the tool classes that the allowed-tools field of each skill's SKILL.md and
+            the tools field of each agent file name, together, and whether an agent names no tools and so can use every
+            tool of the session; not shown when one of these files cannot be read.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.contentFacts.codex">
+            Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, and a skill whose
+            SKILL.md frontmatter follows the Agent Skills specification, the skill format Codex reads: a name of
+            lowercase letters, digits and single hyphens up to 64 characters that matches its folder, a description of 1
+            to 1024 characters, a compatibility of at most 500 and no field other than name, description, license,
+            compatibility, metadata and allowed-tools. Nothing is installed or run, so an item without this fact may
+            still work in Codex.
+          </Trans>
+        </List.Item>
+      </List>
+    </section>
+  );
+}
+
 function OwnInterest() {
   return (
     <section aria-labelledby="own-interest-heading">
@@ -307,6 +344,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       </Text>
       <Sources meta={meta} />
       <Rubrics rubrics={rubrics} />
+      <ContentFacts />
       <NotMeasured />
       <OwnInterest />
       <Policies />
