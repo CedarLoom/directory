@@ -1,4 +1,4 @@
-import type { Kind } from '../data-types.ts';
+import type { HistoryFile, ItemRecord, Kind, Row } from '../data-types.ts';
 
 /** What the front page tiles read of one item, gathered at build time from its index row, record and score history. */
 export interface TileItem {
@@ -7,14 +7,14 @@ export interface TileItem {
   name: string;
   /** The repository's popularity file id; the item's own id when the item has none. */
   repo: string;
-  score?: number;
-  stars?: number;
-  starsGained30d?: number;
+  score: number | undefined;
+  stars: number | undefined;
+  starsGained30d: number | undefined;
   archived: boolean;
   flagCount: number;
   /** The score history, oldest first. */
   history: readonly { date: string; total: number }[];
-  latestRelease?: { tag: string; date: string };
+  latestRelease: { tag: string; date: string } | undefined;
 }
 
 /** An item as a tile row names it. */
@@ -44,20 +44,40 @@ interface Candidate<R> {
   row: R;
 }
 
+/** What the tiles read of an item; `history` is undefined when the item has no score history file. */
+export function tileItem(row: Row, record: ItemRecord, history: HistoryFile | undefined): TileItem {
+  const stars = record.popularity.find((entry) => entry.signal === 'stars');
+  return {
+    kind: row.kind,
+    id: row.id,
+    name: row.name,
+    repo: stars !== undefined && 'ref' in stars ? stars.ref : row.id,
+    score: row.score,
+    stars: row.stars,
+    starsGained30d: row.starsGained30d,
+    archived: row.archived,
+    flagCount: row.flagCount,
+    history: history?.entries ?? [],
+    latestRelease: record.maintenance?.latestRelease,
+  };
+}
+
 function daysBefore(date: string, days: number): string {
   const day = new Date(`${date}T00:00:00Z`);
   day.setUTCDate(day.getUTCDate() - days);
   return day.toISOString().slice(0, 10);
 }
 
-/** Highest key first, then highest score, then id; one row per repository, at most six, none under three. */
+/** Highest key first, then highest score, then id. */
+function byRank(a: Candidate<unknown>, b: Candidate<unknown>): number {
+  return b.key - a.key || (b.item.score ?? -1) - (a.item.score ?? -1) || (a.item.id < b.item.id ? -1 : 1);
+}
+
+/** The rows of a tile in rank order: one per repository, at most six, none under three. */
 function tileRows<R>(candidates: Candidate<R>[]): R[] {
-  const sorted = candidates.toSorted(
-    (a, b) => b.key - a.key || (b.item.score ?? -1) - (a.item.score ?? -1) || (a.item.id < b.item.id ? -1 : 1),
-  );
   const repos = new Set<string>();
   const rows: R[] = [];
-  for (const { item, row } of sorted) {
+  for (const { item, row } of candidates.toSorted(byRank)) {
     if (rows.length === maxRows) break;
     if (repos.has(item.repo)) continue;
     repos.add(item.repo);
@@ -70,63 +90,83 @@ function ref({ kind, id, name }: TileItem): TileRow {
   return { kind, id, name };
 }
 
-/** The total in effect on a date: the newest entry on or before it; undefined when the history starts later. */
-function totalOn(history: TileItem['history'], date: string): number | undefined {
-  return history.findLast((entry) => entry.date <= date)?.total;
+function rising(items: readonly TileItem[]): FrontTiles['rising'] {
+  return tileRows(
+    items.flatMap((item) => {
+      const { stars, starsGained30d: gain } = item;
+      if (stars === undefined || gain === undefined || stars - gain < 50 || gain < 20) return [];
+      return [{ item, key: gain, row: { ...ref(item), gain } }];
+    }),
+  );
+}
+
+function safety(items: readonly TileItem[]): FrontTiles['safety'] {
+  return tileRows(
+    items.flatMap((item) => {
+      if (item.flagCount === 0) return [];
+      return [{ item, key: item.flagCount, row: { ...ref(item), flagCount: item.flagCount } }];
+    }),
+  );
+}
+
+function newItems(items: readonly TileItem[], runDate: string): FrontTiles['new'] {
+  const since = daysBefore(runDate, 7);
+  // Every item counts as first listed on the first run, so the tile waits until a history starts before its window.
+  if (!items.some((item) => item.history[0] !== undefined && item.history[0].date <= since)) return [];
+  return tileRows(
+    items.flatMap((item) => {
+      const first = item.history[0]?.date;
+      if (first === undefined || first <= since) return [];
+      const row: FrontTiles['new'][number] = { ...ref(item), listed: first };
+      if (item.score !== undefined) row.score = item.score;
+      return [{ item, key: item.score ?? -1, row }];
+    }),
+  );
+}
+
+function movers(items: readonly TileItem[], runDate: string): FrontTiles['movers'] {
+  const from = daysBefore(runDate, 30);
+  return tileRows(
+    items.flatMap((item) => {
+      // The total in effect at the window start; none when the history starts later.
+      const before = item.history.findLast((entry) => entry.date <= from)?.total;
+      const now = item.history.at(-1)?.total;
+      if (before === undefined || now === undefined || Math.abs(now - before) < 5) return [];
+      return [{ item, key: Math.abs(now - before), row: { ...ref(item), change: now - before } }];
+    }),
+  );
+}
+
+function releases(items: readonly TileItem[], runDate: string): FrontTiles['releases'] {
+  const since = daysBefore(runDate, 14);
+  return tileRows(
+    items.flatMap((item) => {
+      const release = item.latestRelease;
+      if (release === undefined || release.date <= since) return [];
+      return [{ item, key: Date.parse(release.date), row: { ...ref(item), ...release } }];
+    }),
+  );
+}
+
+function top(items: readonly TileItem[]): FrontTiles['top'] {
+  return tileRows(
+    items.flatMap((item) => {
+      if (item.score === undefined) return [];
+      return [{ item, key: item.score, row: { ...ref(item), score: item.score } }];
+    }),
+  );
 }
 
 /** Selects the rows of every front page tile; `runAt` is the run's date and time. Archived items enter no tile. */
 export function frontTiles(items: readonly TileItem[], runAt: string): FrontTiles {
   const runDate = runAt.slice(0, 10);
   const listed = items.filter((item) => !item.archived);
-  const firstDates = items.flatMap((item) => item.history.slice(0, 1).map((entry) => entry.date));
-  const newSince = daysBefore(runDate, 7);
-  // Every item counts as first listed on the first run, so New waits until the history reaches past its window.
-  const listedLongEnough = firstDates.some((date) => date <= newSince);
-  const moversFrom = daysBefore(runDate, 30);
-  const releasesSince = daysBefore(runDate, 14);
-
   return {
-    rising: tileRows(
-      listed.flatMap((item) => {
-        const { stars, starsGained30d: gain } = item;
-        if (stars === undefined || gain === undefined || stars - gain < 50 || gain < 20) return [];
-        return [{ item, key: gain, row: { ...ref(item), gain } }];
-      }),
-    ),
-    safety: tileRows(
-      listed
-        .filter((item) => item.flagCount > 0)
-        .map((item) => ({ item, key: item.flagCount, row: { ...ref(item), flagCount: item.flagCount } })),
-    ),
-    new: tileRows(
-      listed.flatMap((item) => {
-        const first = item.history[0]?.date;
-        if (!listedLongEnough || first === undefined || first <= newSince) return [];
-        const row: FrontTiles['new'][number] = { ...ref(item), listed: first };
-        if (item.score !== undefined) row.score = item.score;
-        return [{ item, key: item.score ?? -1, row }];
-      }),
-    ),
-    movers: tileRows(
-      listed.flatMap((item) => {
-        const before = totalOn(item.history, moversFrom);
-        const now = item.history.at(-1)?.total;
-        if (before === undefined || now === undefined || Math.abs(now - before) < 5) return [];
-        return [{ item, key: Math.abs(now - before), row: { ...ref(item), change: now - before } }];
-      }),
-    ),
-    releases: tileRows(
-      listed.flatMap((item) => {
-        const release = item.latestRelease;
-        if (release === undefined || release.date <= releasesSince) return [];
-        return [{ item, key: Date.parse(release.date), row: { ...ref(item), ...release } }];
-      }),
-    ),
-    top: tileRows(
-      listed.flatMap((item) =>
-        item.score === undefined ? [] : [{ item, key: item.score, row: { ...ref(item), score: item.score } }],
-      ),
-    ),
+    rising: rising(listed),
+    safety: safety(listed),
+    new: newItems(listed, runDate),
+    movers: movers(listed, runDate),
+    releases: releases(listed, runDate),
+    top: top(listed),
   };
 }

@@ -6,7 +6,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { repoFacts } from './scripts/repo-facts.ts';
-import { frontTiles, type TileItem } from './src/home/front-tiles.ts';
+import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
 
@@ -27,25 +27,11 @@ function validatedData() {
   const used = new Set<string>();
   const tileItems: TileItem[] = [];
   for (const row of index.items) {
-    const { kind, id } = row;
-    const record = recordContracts[kind].parse(readJson(`records/${kind}/${id}.json`));
-    const historyPath = `history/${kind}/${id}.json`;
+    const record = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
     for (const entry of record.popularity) if ('ref' in entry) used.add(`popularity/${entry.ref}.json`);
-    const stars = record.popularity.find((entry) => entry.signal === 'stars');
-    const item: TileItem = {
-      kind,
-      id,
-      name: row.name,
-      repo: stars !== undefined && 'ref' in stars ? stars.ref : id,
-      archived: row.archived,
-      flagCount: row.flagCount,
-      history: paths.includes(historyPath) ? historyFile.parse(readJson(historyPath)).entries : [],
-    };
-    if (row.score !== undefined) item.score = row.score;
-    if (row.stars !== undefined) item.stars = row.stars;
-    if (row.starsGained30d !== undefined) item.starsGained30d = row.starsGained30d;
-    if (record.maintenance?.latestRelease !== undefined) item.latestRelease = record.maintenance.latestRelease;
-    tileItems.push(item);
+    const historyPath = `history/${row.kind}/${row.id}.json`;
+    const history = paths.includes(historyPath) ? historyFile.parse(readJson(historyPath)) : undefined;
+    tileItems.push(tileItem(row, record, history));
   }
   for (const path of paths) {
     const contract = dataFileContract(path);

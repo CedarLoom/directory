@@ -9,7 +9,7 @@ const pages = [
 
 // The front page also at the narrowest phone width and in the dark scheme.
 const shots = [
-  ...pages.flatMap((shown) => [390, 1280].map((width) => ({ ...shown, width, scheme: 'light' as const }))),
+  ...pages.flatMap(({ name, path }) => [390, 1280].map((width) => ({ name, path, width, scheme: 'light' as const }))),
   { name: 'home', path: '/', width: 375, scheme: 'light' as const },
   { name: 'home', path: '/', width: 1280, scheme: 'light' as const },
   { name: 'home', path: '/', width: 1280, scheme: 'dark' as const },
