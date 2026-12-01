@@ -41,7 +41,7 @@ export interface SummarySettings {
   model: string;
   /** The most requests to the model in one run. */
   maxCalls: number;
-  /** Minutes from the step's start after which it starts no request, so a slow model cannot outlast the run's job. */
+  /** Minutes from the step's start after which it starts no request, so a slow model leaves time for the later steps. */
   maxMinutes: number;
   /** The current time in milliseconds. */
   now: () => number;
