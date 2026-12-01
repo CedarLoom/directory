@@ -1945,3 +1945,23 @@ it("leaves out an entry of another marketplace that pins the makers' repository 
     listedIn: ['gh.cedarloom.cedarloom'],
   });
 });
+
+it("leaves out the plugin of a topic marketplace of one plugin that pins the makers' repository at a commit", async () => {
+  const world = makersWorld(1);
+  world.set('example-org/solo', {
+    stars: 1,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'solo-market',
+        plugins: [pinned('forked', 'plugins/forked')],
+      }),
+    },
+  });
+  const makers = world.get('CedarLoom/cedarloom');
+  world.set('CedarLoom/cedarloom', {
+    stars: 1,
+    files: { ...makers?.files, 'plugins/forked/agents/forked.md': agent('forked') },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
+  expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
+});

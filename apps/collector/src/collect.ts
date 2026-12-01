@@ -783,13 +783,15 @@ async function withTopicListings(
     fromSources,
     topics,
     facts,
+    log,
   }: {
     fromSources: readonly Candidate[];
     topics: { found: readonly Candidate[] };
     facts: Map<string, RepositoryFacts>;
+    log: (line: string) => void;
   },
 ): Promise<Candidate[]> {
-  const topicListings = topics.found.filter(isListing);
+  const topicListings = topics.found.filter(isListing).filter(fromMakersOrOthers(log));
   const elsewhere = uniqueRepositories(topicListings.filter(isLocated).map(({ location }) => location)).filter(
     (repository) => !facts.has(repositoryId(repository)),
   );
@@ -821,7 +823,7 @@ export async function collect(
   const sourceListed = applyExclusions(mergeCandidates(fromSources), excluded).filter(isLocated);
   const facts = await readFacts(client, factsRepositories(sourceListed, topicRepositories, log), runDate);
   const topics = await inspectTopics(client, refuse, topicPlaces(topicRepositories, facts));
-  const sourced = await withTopicListings(client, runDate, { fromSources, topics, facts });
+  const sourced = await withTopicListings(client, runDate, { fromSources, topics, facts, log });
   const merged = mergeCandidates(sourced);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   const containers = listedContainers(listed, merged);
