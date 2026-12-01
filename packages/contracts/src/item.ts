@@ -23,6 +23,7 @@ import {
 } from './fields.ts';
 import { pin, sourceKind } from './plugin-source.ts';
 import { spdxExpression } from './spdx-expression.ts';
+import { itemSummary } from './summary.ts';
 
 // Strict objects throughout: a key outside the contract, such as a copied description, is refused.
 
@@ -109,6 +110,7 @@ const common = {
     .optional()
     .describe('Stored apart from the raw signals; optional, and absent while no rubric has scored the record.'),
   provenance: z.array(sourceId),
+  summary: itemSummary.optional(),
   changedAt: date,
 };
 

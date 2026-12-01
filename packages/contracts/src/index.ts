@@ -43,3 +43,4 @@ export {
   spdxExpression,
   spdxText,
 } from './spdx-expression.ts';
+export { type ItemSummary, itemSummary, summaryModel, summaryText } from './summary.ts';
