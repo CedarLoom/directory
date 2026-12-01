@@ -2,7 +2,7 @@
 
 /** The Mantine theme of the tokens, for Mantine's `createTheme`. */
 export const theme = {
-  "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+  "fontFamily": "\"Albert Sans\", \"Albert Sans Fallback\", system-ui, sans-serif",
   "fontSizes": {
     "xs": "0.75rem",
     "sm": "0.8125rem",
@@ -18,18 +18,18 @@ export const theme = {
     "xl": "2rem"
   },
   "radius": {
-    "xs": "0px",
-    "sm": "0px",
-    "md": "0px",
-    "lg": "0px",
-    "xl": "0px"
+    "xs": "0.6rem",
+    "sm": "0.6rem",
+    "md": "0.6rem",
+    "lg": "0.6rem",
+    "xl": "0.6rem"
   },
   "headings": {
-    "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+    "fontFamily": "\"Albert Sans\", \"Albert Sans Fallback\", system-ui, sans-serif",
     "sizes": {
       "h1": {
         "fontSize": "1.5rem",
-        "fontWeight": "650",
+        "fontWeight": "600",
         "lineHeight": "1.25"
       },
       "h2": {
@@ -59,8 +59,8 @@ export const theme = {
     ]
   },
   "primaryColor": "accent",
-  "white": "#ffffff",
-  "black": "#10121b",
+  "white": "#f6f5f3",
+  "black": "#121416",
   "respectReducedMotion": true
 } as const;
 

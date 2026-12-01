@@ -22,7 +22,11 @@ export const Route = createRootRoute({
         }),
       },
       { title: t({ id: 'site.title', message: 'CedarLoom Directory' }) },
+      // The browser bar takes the page color, as on the other CedarLoom sites.
+      { name: 'theme-color', content: '#f6f5f3', media: '(prefers-color-scheme: light)' },
+      { name: 'theme-color', content: '#121416', media: '(prefers-color-scheme: dark)' },
     ],
+    links: [{ rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' }],
   }),
   shellComponent: Shell,
   component: Outlet,

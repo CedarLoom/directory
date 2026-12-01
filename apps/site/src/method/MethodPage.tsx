@@ -248,8 +248,8 @@ function Policies() {
       </Text>
       <Text>
         <Trans id="method.fontLicense">
-          The site's font, Inter, is copyright 2016 The Inter Project Authors and licensed under the{' '}
-          <Anchor href={`${import.meta.env.BASE_URL}licenses/inter-ofl.txt`} underline="always">
+          The site's font, Albert Sans, is copyright 2021 The Albert Sans Project Authors and licensed under the{' '}
+          <Anchor href={`${import.meta.env.BASE_URL}licenses/albert-sans-ofl.txt`} underline="always">
             SIL Open Font License 1.1
           </Anchor>
           .
