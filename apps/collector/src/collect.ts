@@ -19,6 +19,7 @@ import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
 import { detectedLicenseFileNames, licenseFileNames, UnknownLicenseError } from './license-class.ts';
+import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
@@ -63,9 +64,19 @@ const kinds = [
   'mcp-server',
   'output-style',
 ] as const satisfies readonly ItemKind[];
+// The kinds read after the marketplaces and plugins, ranked by the stars of their repository.
+const rankedKinds = ['skill', 'agent', 'hook', 'mcp-server', 'output-style'] as const satisfies readonly ItemKind[];
 
 function isLocated(candidate: Candidate): candidate is Located {
   return candidate.location !== undefined;
+}
+
+/** The candidates of the makers' repositories and the others, which alone compete for the places of each kind. */
+function byMakers(candidates: readonly Located[]): { makers: Located[]; others: Located[] } {
+  return {
+    makers: candidates.filter(({ location }) => isFromMakers(location)),
+    others: candidates.filter(({ location }) => !isFromMakers(location)),
+  };
 }
 
 function uniqueRepositories(repositories: readonly Repository[]): Repository[] {
@@ -635,8 +646,29 @@ async function topicItems(
 }
 
 /**
+ * The records of the most starred listed plugins and of every plugin of the makers' repositories, outside those places;
+ * the items each plugin holds are added to `found`.
+ */
+async function pluginRecords(
+  reading: Reading,
+  {
+    listed,
+    facts,
+    found,
+  }: { listed: readonly Located[]; facts: ReadonlyMap<string, RepositoryFacts>; found: Candidate[] },
+): Promise<ItemRecord[]> {
+  const { makers, others } = byMakers(listed);
+  const [selected, own] = await Promise.all([
+    fill(ranked(others, 'plugin', facts), perKind, pluginReader(reading, found)),
+    fill(ranked(makers, 'plugin', facts), Number.POSITIVE_INFINITY, pluginReader(reading, found)),
+  ]);
+  return [...selected, ...own];
+}
+
+/**
  * The run's records: every marketplace, the selected plugins and the most starred items of the other kinds, skills up to
- * a limit per repository; a refused item frees its place.
+ * a limit per repository, and every item of the makers' repositories, outside those places; a refused item frees its
+ * place.
  */
 async function itemRecords(
   reading: Reading,
@@ -646,19 +678,21 @@ async function itemRecords(
     plugins,
   }: { candidates: readonly Located[]; facts: ReadonlyMap<string, RepositoryFacts>; plugins: readonly ItemRecord[] },
 ): Promise<ItemRecord[]> {
-  const select = (kind: ItemKind, limit: number, perRepository = Number.POSITIVE_INFINITY) => {
-    const items = firstOfEachRepository(ranked(candidates, kind, facts), perRepository);
-    return kind === 'skill' || kind === 'agent' || kind === 'output-style'
+  const read = (kind: ItemKind, items: readonly Ranked[], limit: number) =>
+    kind === 'skill' || kind === 'agent' || kind === 'output-style'
       ? fill(items, limit, fileReader(reading, kind))
       : // A refill reads only manifests not read before, each once, so it needs no bound.
         fill(items, limit, listedReader(reading), Number.POSITIVE_INFINITY);
-  };
-  const [skills, agents, hooks, mcpServers, outputStyles] = await Promise.all([
+  const { makers, others } = byMakers(candidates);
+  const select = (kind: ItemKind, limit: number, perRepository = Number.POSITIVE_INFINITY) =>
+    read(kind, firstOfEachRepository(ranked(others, kind, facts), perRepository), limit);
+  const [skills, agents, hooks, mcpServers, outputStyles, ...makersItems] = await Promise.all([
     select('skill', perSkill, skillsPerRepository),
     select('agent', perKind),
     select('hook', perSmallKind),
     select('mcp-server', perKind),
     select('output-style', perSmallKind),
+    ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
   return [
     ...marketplaceRecords(candidates, facts, reading.build),
@@ -668,6 +702,7 @@ async function itemRecords(
     ...hooks,
     ...mcpServers,
     ...outputStyles,
+    ...makersItems.flat(),
   ];
 }
 
@@ -684,6 +719,15 @@ function withSummaries(
     readSources: (items) => readSummarySources(client, items),
     log,
   });
+}
+
+/** Leaves out, with a log line, a candidate that points into a makers' repository off its default branch head. */
+function fromMakersOrOthers(log: (line: string) => void): (candidate: Candidate) => boolean {
+  return (candidate) => {
+    if (!pinsMakersRepository(candidate)) return true;
+    log(`${candidate.id}: left out, it points into the makers' repository off its default branch head`);
+    return false;
+  };
 }
 
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
@@ -705,11 +749,13 @@ export async function collect(
     throw error;
   });
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0);
-  const sourced = joinRootPlugins(results.flatMap((result) => result.candidates));
+  const sourced = joinRootPlugins(results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log)));
   const merged = mergeCandidates(sourced);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
+  // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
+  const searched = identified(await searchTopics(client, options.topics, perTopic), refuse);
   // An excluded repository found by topic is not inspected, so the items it holds stay out too.
-  const topicRepositories = identified(await searchTopics(client, options.topics, perTopic), refuse).filter(
+  const topicRepositories = uniqueRepositories([...searched, ...makersRepositories]).filter(
     (repository) => !excluded.has(repositoryId(repository)),
   );
   const facts = await readFacts(client, factsRepositories(listed, topicRepositories, log), runDate);
@@ -717,7 +763,7 @@ export async function collect(
   const reading: Reading = { client, refuse, build: recordBuilder(runDate, refuse, containers), containers };
   const found: Candidate[] = [];
   const [plugins, topics] = await Promise.all([
-    fill(ranked(listed, 'plugin', facts), perKind, pluginReader(reading, found)),
+    pluginRecords(reading, { listed, facts, found }),
     topicItems(reading, topicPlaces(topicRepositories, facts)),
   ]);
   const all = mergeCandidates([...sourced, ...found, ...topics]);

@@ -177,8 +177,9 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.ownItems">
-            Items of CedarLoom's maker get no exception: they are read from the same sources and scored with the same
-            rubric as every other item, and no score is set by hand.
+            The items of CedarLoom's own repository are included regardless of rank, in addition to the items each kind
+            keeps, so they take no place from any other item. They are scored with the same rubric as every other item,
+            no score is set by hand, and the list and the item pages mark them as from the makers of this Directory.
           </Trans>
         </List.Item>
       </List>

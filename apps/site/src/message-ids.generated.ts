@@ -55,6 +55,7 @@ declare module '@lingui/core' {
       | 'footer.affiliation'
       | 'footer.run'
       | 'glance.flags'
+      | 'glance.fromMakers'
       | 'glance.notScored'
       | 'group.evals'
       | 'group.license'
