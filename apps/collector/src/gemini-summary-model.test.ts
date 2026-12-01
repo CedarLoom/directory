@@ -95,8 +95,14 @@ it.each([429, 503])('retries a %i after the delay its RetryInfo asks for', async
   expect(sent.map(({ at }) => at)).toEqual([0, 37_000]);
 });
 
-it('retries a timed-out request at its next turn, six seconds after the last start', async () => {
-  const { generate, sent } = gemini(timeout(), finished('STOP'));
+/** An answer whose body fails with a timeout once read, as after its headers the connection stalls. */
+const stalled = () => new Response(new ReadableStream({ start: (controller) => controller.error(timeout()) }));
+
+it.each([
+  ['before the answer', timeout],
+  ['while reading its body', stalled],
+])('retries a request timed out %s at its next turn, six seconds after the last start', async (_name, failure) => {
+  const { generate, sent } = gemini(failure(), finished('STOP'));
   expect(await generate(request)).toEqual({ text: 'Runs ESLint on each edited file.' });
   expect(sent.map(({ at }) => at)).toEqual([0, 6000]);
 });
