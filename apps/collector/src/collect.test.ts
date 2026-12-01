@@ -528,19 +528,44 @@ it('refuses only the marketplace of a topic repository whose marketplace file pa
 });
 
 it('refuses a skill with more than 64 frontmatter fields before selection, so the next skill takes its place', async () => {
-  const skills = Object.fromEntries(
-    Array.from({ length: 60 }, (_, index) => [`skills/skill-${String(index).padStart(2, '0')}/SKILL.md`, marker]),
-  );
-  const { report, files, refusals } = await runWithTop({ 'skills/a-wide/SKILL.md': wideFrontmatter, ...skills });
+  // 30 topic repositories with 10 skills each take every place, the refused skill one of them.
+  const world = fakeWorld();
+  const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
+    const skills = Object.fromEntries(
+      Array.from({ length: repository === 0 ? 9 : 10 }, (_skill, index) => [`skills/skill-${index}/SKILL.md`, marker]),
+    );
+    world.set(`example-org/top-${repository}`, {
+      stars: 99_999 - repository,
+      files: repository === 0 ? { 'skills/a-wide/SKILL.md': wideFrontmatter, ...skills } : skills,
+    });
+    return `example-org/top-${repository}`;
+  });
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories,
+    log: (line) => lines.push(line),
+  });
   expect({
     skills: report.items.skill,
-    last: files.has('records/skill/gh.example-org.top.skills.skill-59.json'),
-    refusals,
+    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    refusals: lines.filter((line) => line.includes(': refused: ')),
   }).toEqual({
-    skills: 60,
-    last: true,
-    refusals: ['gh.example-org.top.skills.a-wide: refused: frontmatterFields too_big'],
+    skills: 300,
+    next: true,
+    refusals: ['gh.example-org.top-0.skills.a-wide: refused: frontmatterFields too_big'],
   });
+});
+
+it('lists at most 10 skills of one repository, so the skills of other repositories keep their places', async () => {
+  const skills = Object.fromEntries(
+    Array.from({ length: 12 }, (_, index) => [`skills/skill-${String(index).padStart(2, '0')}/SKILL.md`, marker]),
+  );
+  const { report, files } = await runWithTop(skills);
+  expect({
+    skills: report.items.skill,
+    tenth: files.has('records/skill/gh.example-org.top.skills.skill-09.json'),
+    eleventh: files.has('records/skill/gh.example-org.top.skills.skill-10.json'),
+  }).toEqual({ skills: 69, tenth: true, eleventh: false });
 });
 
 it('refuses an output style with more than 64 frontmatter fields before selection, so the next one takes its place', async () => {
