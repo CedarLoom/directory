@@ -1,13 +1,14 @@
 import { z } from 'zod';
 import type { Clock } from './clock.ts';
-import { AnswerStatusError, createHttpClient, RequestError } from './http-client.ts';
+import { AnswerStatusError, createHttpClient, type ErrorAnswer, RequestError } from './http-client.ts';
 import { type SummaryAnswer, SummaryApiError, type SummaryModel } from './item-summaries.ts';
+import { jsonText } from './json-text.ts';
 
 // https://ai.google.dev/api/generate-content
 const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models';
 // The free tier's limits are per project and shown only in Google AI Studio; 10 requests a minute stays under them.
 const summaryIntervalMs = 6000;
-// A summary answer is short; a request that hangs longer than this fails.
+// A summary answer is short; a request that hangs longer than this is retried as a server error is.
 const requestTimeoutMs = 60_000;
 // The answer holds at most 200 output tokens next to its safety ratings and token counts.
 const maxAnswerBytes = 65_536;
@@ -27,6 +28,41 @@ const generateContentResponse = z.looseObject({
     .optional(),
   promptFeedback: z.looseObject({ blockReason: z.string().optional() }).optional(),
 });
+
+// The error details of https://github.com/googleapis/googleapis/blob/master/google/rpc/error_details.proto: the reason of
+// ErrorInfo, the quota ids of QuotaFailure and the delay of RetryInfo, a Duration as JSON maps it, such as "37s".
+const errorResponse = jsonText.pipe(
+  z.looseObject({
+    error: z.looseObject({
+      status: z.string().optional(),
+      details: z
+        .array(
+          z.looseObject({
+            reason: z.string().optional(),
+            violations: z.array(z.looseObject({ quotaId: z.string().optional() })).optional(),
+            retryDelay: z.string().optional(),
+          }),
+        )
+        .optional(),
+    }),
+  }),
+);
+
+/** The error status, reasons and quota ids of an error answer, and the wait its RetryInfo asks for; never its message. */
+function errorAnswer(body: string): ErrorAnswer {
+  const parsed = errorResponse.safeParse(body);
+  if (!parsed.success) return {};
+  const { status, details = [] } = parsed.data.error;
+  const names = details.flatMap(({ reason, violations = [] }) => [reason, ...violations.map(({ quotaId }) => quotaId)]);
+  const reasons = [status, ...names].filter((name) => name !== undefined);
+  const seconds = /^(\d+(?:\.\d+)?)s$/.exec(
+    details.find(({ retryDelay }) => retryDelay !== undefined)?.retryDelay ?? '',
+  );
+  return {
+    ...(reasons.length === 0 ? {} : { reason: reasons.join(' ') }),
+    ...(seconds === null ? {} : { delayMs: Math.ceil(Number(seconds[1]) * 1000) }),
+  };
+}
 
 // https://ai.google.dev/api/generate-content#FinishReason: a stop for the content's sake rather than the output cap.
 const blockedReasons = new Set(['SAFETY', 'RECITATION', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'LANGUAGE']);
@@ -69,10 +105,12 @@ export function geminiSummaryModel({ apiKey, fetch: send, clock, log }: GeminiOp
     headers: { 'x-goog-api-key': apiKey },
     cap: Number.POSITIVE_INFINITY,
     intervalMs: summaryIntervalMs,
-    // Two quick retries for a server error; a rate limit, whose wait passes the delay cap, stops at once.
+    // Two retries of a timeout, a rate limit or a server error, after the wait the answer asks for, up to the minute
+    // the Gemini SDKs wait at most: https://ai.google.dev/gemini-api/docs/troubleshooting#retry-strategy
     maxRetries: 2,
-    maxDelayMs: 4000,
+    maxDelayMs: 60_000,
     log,
+    errorAnswer,
   });
   return async ({ model, system, prompt, maxTokens }) => {
     const body = JSON.stringify({
