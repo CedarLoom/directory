@@ -29,10 +29,12 @@ const marketplacePath = '.claude-plugin/marketplace.json';
 // The largest file read, the community marketplace, has about 1.6 MB.
 const marketplaceMaxBytes = 8 * 1024 * 1024;
 
+/** A marketplace file as its entries see it: the source that read it, where it lives, its id and its `name`. */
 interface Listing {
   source: SourceId;
   marketplace: GitHubLocation;
   marketplaceId: string;
+  name: string;
 }
 
 function skillCandidate(location: GitHubLocation, container: string, listing: Listing): Candidate {
@@ -58,7 +60,7 @@ function ownLicense(value: unknown, location: GitHubLocation | undefined, listin
 }
 
 /** The plugin of one entry and the skills it lists; a plugin without a location of its own is identified by its name. */
-function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
+export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   const entry = marketplaceEntry.parse(raw);
   const source = classifySource(entry.source);
   const location = locateSource(entry.source, source.kind, listing.marketplace);
@@ -78,6 +80,14 @@ function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
     ...(location === undefined ? {} : { location }),
     listedIn: [listing.marketplaceId],
     provenance: [listing.source],
+    installs: [
+      {
+        marketplace: listing.marketplaceId,
+        repository: `${listing.marketplace.owner}/${listing.marketplace.repo}`,
+        name: listing.name,
+        plugin: entry.name,
+      },
+    ],
     source,
     ...(license === undefined ? {} : { entryLicense: license }),
   };
@@ -98,8 +108,8 @@ async function readMarketplace(
 ): Promise<SourceResult> {
   const text = await readRepositoryFile(client, repository, marketplacePath, marketplaceMaxBytes);
   const marketplace = { ...repository, path: '', ref: 'HEAD' };
-  const listing = { source, marketplace, marketplaceId: locationId(marketplace) };
   const file = jsonText.pipe(marketplaceFile).parse(text);
+  const listing = { source, marketplace, marketplaceId: locationId(marketplace), name: file.name };
   const candidates: Candidate[] = [
     {
       kind: 'marketplace',

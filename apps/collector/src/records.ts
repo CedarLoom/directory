@@ -195,6 +195,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       dependencies: [],
       sourceKind: input.source.kind,
       pin: input.source.pin,
+      ...(input.candidate.installs === undefined ? {} : { installs: input.candidate.installs }),
     },
     runDate,
   );

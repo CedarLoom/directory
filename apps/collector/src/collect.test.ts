@@ -1028,6 +1028,36 @@ it('keeps the pinned manifest of a listed plugin that is also a topic repository
   ).toEqual({ container: 'gh.example-org.pinned', license: withheld });
 });
 
+it('shows a topic marketplace of one plugin as that plugin, whatever its rank, and one of two plugins as itself', async () => {
+  const world = fakeWorld();
+  world.set('example-org/solo', {
+    stars: 1,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'solo-market',
+        plugins: [{ name: 'solo', source: './' }],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'solo' }),
+    },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
+  const plugin = files.get('records/plugin/gh.example-org.solo._.solo.json');
+  expect({
+    oneMarketplace: files.has('records/marketplace/gh.example-org.solo.json'),
+    twoMarketplace: files.has('records/marketplace/gh.example-org.market-0.json'),
+    plugin: z.object({ listedIn: z.unknown(), installs: z.unknown() }).parse(JSON.parse(plugin ?? '')),
+  }).toEqual({
+    oneMarketplace: false,
+    twoMarketplace: true,
+    plugin: {
+      listedIn: ['gh.example-org.solo'],
+      installs: [
+        { marketplace: 'gh.example-org.solo', repository: 'example-org/solo', name: 'solo-market', plugin: 'solo' },
+      ],
+    },
+  });
+});
+
 /** The fake world without the listed plugins' agents, so the agent of `example-org/market` is selected though its plugin is not inspected. */
 function marketAgentWorld(): Map<string, FakeRepository> {
   const world = fakeWorld();
@@ -1381,6 +1411,15 @@ const expectedFacts = [
     hasEvals: true,
     sourceKind: 'github',
     pin: 'none',
+    installs: [
+      {
+        marketplace: 'gh.anthropics.claude-plugins-official',
+        repository: 'anthropics/claude-plugins-official',
+        name: 'claude-plugins-official',
+        plugin: 'plugin-0',
+      },
+      { marketplace: 'gh.example-org.market', repository: 'example-org/market', name: 'market', plugin: 'plugin-0' },
+    ],
   },
   {
     id: 'gh.example-org.plugin-0.skills.skill-0',

@@ -12,12 +12,12 @@ import { RubricTable } from './RubricTable.tsx';
 const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   'official-marketplace': msg({
     id: 'source.official-marketplace',
-    message: 'The official Claude Code plugin marketplace',
+    message: 'The official Claude Code plugin catalog',
   }),
-  'community-marketplace': msg({ id: 'source.community-marketplace', message: 'The community plugin marketplace' }),
+  'community-marketplace': msg({ id: 'source.community-marketplace', message: 'The community plugin catalog' }),
   'anthropic-marketplaces': msg({
     id: 'source.anthropic-marketplaces',
-    message: 'The marketplaces of two more Anthropic repositories',
+    message: 'The catalogs of two more Anthropic repositories',
   }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
   'mcp-registry': msg({ id: 'source.mcp-registry', message: 'The MCP Registry' }),
@@ -70,6 +70,14 @@ function Sources({ meta }: { meta: MetaFile }) {
           );
         })}
       </List>
+      <Text>
+        <Trans id="method.catalogs">
+          Catalogs are Claude Code plugin marketplaces: the marketplace files that /plugin marketplace add reads. A
+          marketplace that lists one plugin is listed as that plugin, scored by the plugin rubric, and its page shows
+          the marketplace's install commands; one that lists two or more is a catalog, and each plugin's page names the
+          catalogs that list it with their install commands.
+        </Trans>
+      </Text>
     </section>
   );
 }
