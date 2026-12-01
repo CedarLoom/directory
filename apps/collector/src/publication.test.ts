@@ -6,7 +6,7 @@ const license = 'MIT License';
 const none = { marketplace: 0, plugin: 0, skill: 0, agent: 0, hook: 0, 'mcp-server': 0, 'output-style': 0 };
 const report: RunReport = {
   format: 'directory-run-report',
-  schemaVersion: 4,
+  schemaVersion: 5,
   runAt: '2026-11-23T06:00:00Z',
   requests: 0,
   refused: 0,
