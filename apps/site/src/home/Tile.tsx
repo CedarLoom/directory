@@ -8,7 +8,7 @@ import type { TileRow } from './front-tiles.ts';
 const AnchorLink = createLink(Anchor);
 
 /** A tile row as the page shows it. */
-export interface ShownRow {
+interface ShownRow {
   row: TileRow;
   /** The tile's figure, shown at the row's end. */
   figure: ReactNode;
