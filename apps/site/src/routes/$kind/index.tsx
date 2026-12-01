@@ -16,7 +16,8 @@ export const Route = createFileRoute('/$kind/')({
   // Default values stay out of the address, so the plain list has a plain link.
   search: { middlewares: [stripSearchParams(defaultSearch)] },
   loader: ({ params }) => {
-    if (params.kind === formerCatalogPath) throw redirect({ to: '/$kind/', params: { kind: kindPaths.marketplace } });
+    if (params.kind === formerCatalogPath)
+      throw redirect({ to: '/$kind/', params: { kind: kindPaths.marketplace }, search: true });
     const kind = kindOfPath(params.kind);
     if (kind === undefined) throw notFound();
     return kind;
