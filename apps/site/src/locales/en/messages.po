@@ -15,7 +15,7 @@ msgstr "{0} (new rubric)"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: i18n._(kindPluralLabels[loaderData])
-#: src/routes/$kind/index.tsx:35
+#: src/routes/$kind/index.tsx:29
 msgid "kindList.title"
 msgstr "{0} | CedarLoom Directory"
 
@@ -35,14 +35,24 @@ msgstr "{0} below {1}"
 #. js-lingui-explicit-id
 #. placeholder {0}: shown.length
 #. placeholder {1}: rows.length
-#: src/list/ListPage.tsx:74
+#: src/list/ListPage.tsx:70
 msgid "list.count"
 msgstr "{0} of {1} items"
+
+#. js-lingui-explicit-id
+#: src/home/HomePage.tsx:116
+msgid "home.movers.change"
+msgstr "{change} points"
 
 #. js-lingui-explicit-id
 #: src/glance/GlanceValues.tsx:30
 msgid "glance.flags"
 msgstr "{flagCount, plural, =0 {No flags} one {# flag} other {# flags}}"
+
+#. js-lingui-explicit-id
+#: src/home/HomePage.tsx:65
+msgid "home.rising.gain"
+msgstr "{gain} stars"
 
 #. js-lingui-explicit-id
 #: src/method/RubricTable.tsx:45
@@ -140,11 +150,6 @@ msgid "kinds.agent"
 msgstr "Agents"
 
 #. js-lingui-explicit-id
-#: src/routes/index.tsx:14
-msgid "list.title"
-msgstr "All items | CedarLoom Directory"
-
-#. js-lingui-explicit-id
 #: src/labels.ts:106
 msgid "flag.allowed-tools-unrestricted-bash"
 msgstr "Allows any shell command without asking."
@@ -160,7 +165,7 @@ msgid "signal.alwaysOnComponents"
 msgstr "Always-on components"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:99
+#: src/list/ListFilters.tsx:97
 msgid "filter.anyTag"
 msgstr "Any tag"
 
@@ -185,7 +190,7 @@ msgid "signal.bodyTokens"
 msgstr "Body tokens (estimate)"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:96
+#: src/list/ListFilters.tsx:94
 msgid "filter.tag"
 msgstr "Category tag"
 
@@ -195,8 +200,8 @@ msgid "site.title"
 msgstr "CedarLoom Directory"
 
 #. js-lingui-explicit-id
-#: src/layout/SiteHeader.tsx:24
-msgid "nav.home"
+#: src/layout/SiteHeader.tsx:27
+msgid "nav.brand"
 msgstr "CedarLoom Directory"
 
 #. js-lingui-explicit-id
@@ -205,9 +210,9 @@ msgid "license.classNotKnown"
 msgstr "Class not known"
 
 #. js-lingui-explicit-id
-#: src/routes/index.tsx:23
-msgid "list.heading"
-msgstr "Claude Code extensions"
+#: src/home/HomePage.tsx:26
+msgid "home.heading"
+msgstr "Claude Code extensions, scored"
 
 #. js-lingui-explicit-id
 #: src/routes/__root.tsx:18
@@ -220,7 +225,7 @@ msgid "columns.label"
 msgstr "Columns"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:86
+#: src/list/ListPage.tsx:82
 msgid "list.columns"
 msgstr "Columns"
 
@@ -255,9 +260,19 @@ msgid "item.dataAsOf"
 msgstr "Data as of {changedAt}; last collector run {runDate}."
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:44
+msgid "home.tiles.rules"
+msgstr "Data as of {dataDate}. Each tile lists a repository once, with at most 6 items."
+
+#. js-lingui-explicit-id
 #: src/layout/SiteFooter.tsx:13
 msgid "footer.run"
 msgstr "Data collected on {runDate}."
+
+#. js-lingui-explicit-id
+#: src/home/Tile.tsx:42
+msgid "home.tile.empty"
+msgstr "Data for this tile is still being collected."
 
 #. js-lingui-explicit-id
 #: src/item/ScoreHistory.tsx:20
@@ -305,12 +320,17 @@ msgid "signal.versionPinned"
 msgstr "Exact package versions"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:80
+#: src/list/ListPage.tsx:76
 msgid "list.filters"
 msgstr "Filters"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:26
+#: src/home/HomePage.tsx:94
+msgid "home.new.window"
+msgstr "First listed in the 7 days to {dataDate}, by score."
+
+#. js-lingui-explicit-id
+#: src/list/ListPage.tsx:24
 msgid "list.firstPage"
 msgstr "First page"
 
@@ -320,14 +340,29 @@ msgid "item.flagsNote"
 msgstr "Flags point at patterns that need care. They are no audit: an item without flags is not proven safe."
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:80
+msgid "home.safety.note"
+msgstr "Flags point at patterns that need care. They are no audit: an item without flags is not proven safe."
+
+#. js-lingui-explicit-id
 #: src/layout/RepoWidget.tsx:44
 msgid "repo.forks"
 msgstr "Forks"
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:127
+msgid "home.releases.title"
+msgstr "Fresh releases"
+
+#. js-lingui-explicit-id
 #: src/labels.ts:54
 msgid "licenseSource.github-detected"
 msgstr "GitHub at the repository root"
+
+#. js-lingui-explicit-id
+#: src/home/HomePage.tsx:128
+msgid "home.releases.window"
+msgstr "GitHub releases in the 14 days to {dataDate}."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:22
@@ -380,6 +415,16 @@ msgid "band.high"
 msgstr "High"
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:142
+msgid "home.top.window"
+msgstr "Highest score on {dataDate}."
+
+#. js-lingui-explicit-id
+#: src/layout/SiteHeader.tsx:31
+msgid "nav.home"
+msgstr "Home"
+
+#. js-lingui-explicit-id
 #: src/labels.ts:12
 msgid "kind.hook"
 msgstr "Hook"
@@ -420,7 +465,12 @@ msgid "method.ownInterest.ownItems"
 msgstr "Items of CedarLoom's maker get no exception: they are read from the same sources and scored with the same rubric as every other item, and no score is set by hand."
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:92
+#: src/home/HomePage.tsx:77
+msgid "home.safety.window"
+msgstr "Items with safety flags on {dataDate}, most flags first."
+
+#. js-lingui-explicit-id
+#: src/list/ListPage.tsx:88
 msgid "list.caption"
 msgstr "Items, sorted by the chosen column"
 
@@ -430,17 +480,12 @@ msgid "column.kind"
 msgstr "Kind"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:127
-msgid "filter.kinds"
-msgstr "Kind"
-
-#. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:65
 msgid "item.kind"
 msgstr "Kind"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:29
+#: src/list/ListPage.tsx:27
 msgid "list.lastPage"
 msgstr "Last page"
 
@@ -480,7 +525,7 @@ msgid "group.license"
 msgstr "License"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:135
+#: src/list/ListFilters.tsx:124
 msgid "filter.license"
 msgstr "License"
 
@@ -498,6 +543,11 @@ msgstr "License, corrections and removal"
 #: src/glance/GlanceValues.tsx:25
 msgid "list.listed"
 msgstr "listed"
+
+#. js-lingui-explicit-id
+#: src/home/HomePage.tsx:100
+msgid "home.new.listed"
+msgstr "listed {listed}"
 
 #. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:78
@@ -520,7 +570,7 @@ msgid "band.low"
 msgstr "Low"
 
 #. js-lingui-explicit-id
-#: src/layout/SiteHeader.tsx:20
+#: src/layout/SiteHeader.tsx:23
 msgid "nav.label"
 msgstr "Main"
 
@@ -530,7 +580,7 @@ msgid "group.maintenance"
 msgstr "Maintenance"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:142
+#: src/list/ListFilters.tsx:131
 msgid "filter.maintenance"
 msgstr "Maintenance"
 
@@ -580,7 +630,7 @@ msgid "method.heading"
 msgstr "Method"
 
 #. js-lingui-explicit-id
-#: src/layout/SiteHeader.tsx:38
+#: src/layout/SiteHeader.tsx:44
 msgid "nav.method"
 msgstr "Method"
 
@@ -605,7 +655,12 @@ msgid "flag.mcp-secrets-required"
 msgstr "Needs secrets such as API keys."
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:28
+#: src/home/HomePage.tsx:93
+msgid "home.new.title"
+msgstr "New"
+
+#. js-lingui-explicit-id
+#: src/list/ListPage.tsx:26
 msgid "list.nextPage"
 msgstr "Next page"
 
@@ -711,12 +766,12 @@ msgid "column.listedOfficial"
 msgstr "Official listing"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:111
+#: src/list/ListFilters.tsx:109
 msgid "filter.official"
 msgstr "Only items listed in the official marketplace"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:106
+#: src/list/ListFilters.tsx:104
 msgid "filter.noFlags"
 msgstr "Only items without safety flags"
 
@@ -736,7 +791,7 @@ msgid "kinds.output-style"
 msgstr "Output styles"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:105
+#: src/list/ListPage.tsx:101
 msgid "list.page"
 msgstr "Page {item}"
 
@@ -781,7 +836,7 @@ msgid "method.notMeasured.stars"
 msgstr "Popularity: stars count for the whole repository, not for one item in it, and do not change the score."
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:27
+#: src/list/ListPage.tsx:25
 msgid "list.previousPage"
 msgstr "Previous page"
 
@@ -801,9 +856,19 @@ msgid "group.quality"
 msgstr "Quality"
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:131
+msgid "home.releases.date"
+msgstr "released {released}"
+
+#. js-lingui-explicit-id
 #: src/item/ItemPage.tsx:92
 msgid "item.report"
 msgstr "Report a problem with this entry"
+
+#. js-lingui-explicit-id
+#: src/home/HomePage.tsx:57
+msgid "home.rising.title"
+msgstr "Rising"
 
 #. js-lingui-explicit-id
 #: src/item/ScoreHistory.tsx:23
@@ -861,6 +926,11 @@ msgid "method.penalties"
 msgstr "Safety points lost per flag:"
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:76
+msgid "home.safety.title"
+msgstr "Safety watch"
+
+#. js-lingui-explicit-id
 #: src/labels.ts:171
 msgid "column.score"
 msgstr "Score"
@@ -876,7 +946,12 @@ msgid "item.scoreHeading"
 msgstr "Score {total} of 100, rubric {version}"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:47
+#: src/home/HomePage.tsx:113
+msgid "home.movers.window"
+msgstr "Score changed by 5 points or more in the 30 days to {dataDate}."
+
+#. js-lingui-explicit-id
+#: src/list/ListFilters.tsx:45
 msgid "filter.scoreMin"
 msgstr "Score from"
 
@@ -886,12 +961,17 @@ msgid "item.historyHeading"
 msgstr "Score history"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:55
+#: src/home/HomePage.tsx:112
+msgid "home.movers.title"
+msgstr "Score movers"
+
+#. js-lingui-explicit-id
+#: src/list/ListFilters.tsx:53
 msgid "filter.scoreMax"
 msgstr "Score to"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:91
+#: src/list/ListFilters.tsx:89
 msgid "filter.q"
 msgstr "Search names, owners and tags"
 
@@ -961,7 +1041,7 @@ msgid "kinds.skill"
 msgstr "Skills"
 
 #. js-lingui-explicit-id
-#: src/layout/SiteHeader.tsx:16
+#: src/layout/SiteHeader.tsx:19
 msgid "nav.skip"
 msgstr "Skip to content"
 
@@ -991,6 +1071,11 @@ msgid "signal.matchersSpecific"
 msgstr "Specific matchers"
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:59
+msgid "home.rising.window"
+msgstr "Star gain of the item's repository in the 30 days to {dataDate}, from 50 stars or more at the start."
+
+#. js-lingui-explicit-id
 #: src/layout/RepoWidget.tsx:35
 msgid "repo.stars"
 msgstr "Stars"
@@ -1011,17 +1096,17 @@ msgid "method.short.stars"
 msgstr "Stars are shown, but never counted in the score."
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:65
+#: src/list/ListFilters.tsx:63
 msgid "filter.starsMin"
 msgstr "Stars from"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:78
+#: src/list/ListFilters.tsx:76
 msgid "filter.gainMin"
 msgstr "Stars gained in 30 days, at least"
 
 #. js-lingui-explicit-id
-#: src/list/ListFilters.tsx:71
+#: src/list/ListFilters.tsx:69
 msgid "filter.starsMax"
 msgstr "Stars to"
 
@@ -1076,6 +1161,11 @@ msgid "method.ownInterest.maker"
 msgstr "The Directory is run by the maker of CedarLoom. CedarLoom is its maker's own Claude Code plugin, so the maker has an interest of its own in how other items compare with it."
 
 #. js-lingui-explicit-id
+#: src/home/HomePage.tsx:29
+msgid "home.lead"
+msgstr "The Directory lists Claude Code plugins, skills, agents, hooks, MCP servers and output styles and scores each by an open rubric on maintenance, license, structure and safety."
+
+#. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:196
 msgid "method.license"
 msgstr "The Directory's own data is released under the MIT license. Names and descriptions of listed items belong to their authors; the Directory links to them and copies no description."
@@ -1126,7 +1216,7 @@ msgid "notFound.body"
 msgstr "This page does not exist."
 
 #. js-lingui-explicit-id
-#: src/layout/SiteHeader.tsx:46
+#: src/layout/SiteHeader.tsx:52
 msgid "nav.fixtureData"
 msgstr "This site shows sample data until the Directory publishes its first collected data."
 
@@ -1149,6 +1239,11 @@ msgstr "Token counts are estimates: characters divided by four."
 #: src/labels.ts:152
 msgid "signal.tokens"
 msgstr "Tokens (estimate)"
+
+#. js-lingui-explicit-id
+#: src/home/HomePage.tsx:141
+msgid "home.top.title"
+msgstr "Top rated"
 
 #. js-lingui-explicit-id
 #: src/labels.ts:134
