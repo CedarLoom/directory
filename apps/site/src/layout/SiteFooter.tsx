@@ -19,7 +19,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <Container size="xl" py="lg">
         <nav aria-labelledby="footer-sites">
-          <Group gap="md" wrap="wrap" mb="xs">
+          <Group className="link-row" gap="md" wrap="wrap" mb="xs">
             <Text id="footer-sites" fw={600}>
               <Trans id="footer.sites">More from CedarLoom</Trans>
             </Text>
