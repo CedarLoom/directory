@@ -212,7 +212,7 @@ function Summaries() {
           <Trans id="method.summaries.checked">
             A summary is published only as plain text of at most two sentences and 300 characters, with no link,
             Markdown, HTML or word that claims the item is safe, official or endorsed; one that fails these checks is
-            left out. A summary is written again only when that text or the model changes.
+            left out. A summary is written again only when that text, the model or the model's instructions change.
           </Trans>
         </List.Item>
         <List.Item>
@@ -242,7 +242,8 @@ function Policies() {
       <Text>
         <Trans id="method.license">
           The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items
-          belong to their authors; the Directory links to them and copies none of their text.
+          belong to their authors; the Directory shows their names, links to them and copies no description or README
+          text.
         </Trans>
       </Text>
       <Text>

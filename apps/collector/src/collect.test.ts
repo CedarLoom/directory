@@ -1281,6 +1281,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     record: {
       text: 'Reviews code.',
       model: 'gemini-3.1-flash-lite',
+      promptVersion: 2,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },
