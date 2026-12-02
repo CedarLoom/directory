@@ -1068,7 +1068,8 @@ it('shows a topic marketplace of one plugin as that plugin, whatever its rank, a
   });
 });
 
-it('keys a renamed repository by its current name, as a listing under its old name and topic search find it', async () => {
+/** Understand-Anything, renamed from Lum1104 to Egonex-AI, listed under its old name and found by topic under the new. */
+async function renamedRepository(excluded?: ReadonlySet<string>) {
   const world = fakeWorld();
   const repository: FakeRepository = {
     stars: 95_096,
@@ -1090,7 +1091,13 @@ it('keys a renamed repository by its current name, as a listing under its old na
   });
   const { files } = await run(world, '2026-11-16', new Map(), {
     topicRepositories: ['Egonex-AI/Understand-Anything'],
+    ...(excluded === undefined ? {} : { excluded }),
   });
+  return files;
+}
+
+it('keys a renamed repository by its current name, as a listing under its old name and topic search find it', async () => {
+  const files = await renamedRepository();
   const plugin = files.get('records/plugin/gh.egonex-ai.understand-anything.json');
   expect({
     paths: [...files.keys()].filter((path) => path.includes('understand-anything') && !path.startsWith('history/')),
@@ -1108,6 +1115,27 @@ it('keys a renamed repository by its current name, as a listing under its old na
     },
   });
 });
+
+it.each([
+  { name: 'a repository', excluded: 'gh.lum1104.understand-anything', kept: [] },
+  {
+    name: 'a plugin',
+    excluded: 'gh.lum1104.understand-anything.understand-anything-plugin',
+    kept: [
+      'records/marketplace/gh.egonex-ai.understand-anything.json',
+      'records/plugin/gh.egonex-ai.understand-anything.json',
+      'popularity/gh.egonex-ai.understand-anything.json',
+    ],
+  },
+])(
+  'keeps out $name excluded under its old name after a rename, with the items it holds',
+  async ({ excluded, kept }) => {
+    const files = await renamedRepository(new Set([excluded]));
+    expect(
+      [...files.keys()].filter((path) => path.includes('understand-anything') && !path.startsWith('history/')),
+    ).toEqual(kept);
+  },
+);
 
 it.each([
   { name: 'from npm', entry: { name: 'solo', source: { source: 'npm', package: 'solo-pkg', version: '1.0.0' } } },

@@ -23,7 +23,7 @@ import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
-import { currentNames, currentRepository, type Renames } from './repository-renames.ts';
+import { currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, inspectLocations, manifestPath } from './repository-tree.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
@@ -578,20 +578,36 @@ function listedReader(reading: Reading) {
 }
 
 /**
- * The repositories to read facts of: each listed and topic repository, and the MCP server repositories up to the budget
- * in the registry adapter's name order; a server past the budget gets no facts, so no record.
+ * Reads the facts of each repository the sources list and topic search found, excluded ones too, as their current name
+ * keeps an exclusion under the old name, and of the MCP server repositories not excluded up to the budget in the
+ * registry adapter's name order; a server past the budget gets no facts, so no record.
  */
-function factsRepositories(
-  listed: readonly Located[],
+function readListedFacts(
+  client: HttpClient,
+  fromSources: readonly Candidate[],
   topicRepositories: readonly Repository[],
-  log: (line: string) => void,
+  { excluded, log, runAt }: CollectOptions,
 ) {
-  const locations = (servers: boolean) =>
-    listed.filter(({ kind }) => (kind === 'mcp-server') === servers).map(({ location }) => location);
-  const servers = uniqueRepositories(locations(true));
+  const listed = mergeCandidates(fromSources);
+  const servers = repositoriesOf(applyExclusions(listed, excluded), true);
   if (servers.length > serverRepositories)
     log(`mcp-registry: facts of the first ${serverRepositories} of ${servers.length} server repositories`);
-  return uniqueRepositories([...locations(false), ...topicRepositories, ...servers.slice(0, serverRepositories)]);
+  const repositories = [
+    ...repositoriesOf(listed, false),
+    ...topicRepositories,
+    ...servers.slice(0, serverRepositories),
+  ];
+  return readFacts(client, uniqueRepositories(repositories), runAt.slice(0, 10));
+}
+
+/** The repositories of the located candidates that are MCP servers, or of the others. */
+function repositoriesOf(candidates: readonly Candidate[], servers: boolean): Repository[] {
+  return uniqueRepositories(
+    candidates
+      .filter(isLocated)
+      .filter(({ kind }) => (kind === 'mcp-server') === servers)
+      .map(({ location }) => location),
+  );
 }
 
 /** Each topic repository GitHub found as a place to inspect, under its current name. */
@@ -812,7 +828,7 @@ export async function collect(
   client: HttpClient,
   options: CollectOptions,
 ): Promise<{ report: RunReport; files: Map<string, string> }> {
-  const { log, runAt, excluded } = options;
+  const { log, runAt } = options;
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
@@ -828,12 +844,12 @@ export async function collect(
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0);
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
   const topicRepositories = await topicSearch(client, options, refuse);
-  const sourceListed = applyExclusions(mergeCandidates(fromSources), excluded).filter(isLocated);
-  const { facts, renames } = await readFacts(client, factsRepositories(sourceListed, topicRepositories, log), runDate);
+  const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
   const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, { facts, renames }));
   const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
   const sourced = await withTopicListings(client, runDate, { fromSources, topics, facts, renames });
   const merged = mergeCandidates(sourced);
+  const excluded = withEarlierNames(options.excluded, renames);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   const containers = listedContainers(listed, merged);
   const reading: Reading = { client, refuse, build: recordBuilder(runDate, refuse, containers), containers };
