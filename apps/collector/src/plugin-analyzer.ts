@@ -1,5 +1,7 @@
-import { pluginRecord, versionLabel } from '@directory/contracts';
+import { itemName, maxComponentNames, pluginRecord, versionLabel } from '@directory/contracts';
 import { z } from 'zod';
+import { agentTools } from './agent-analyzer.ts';
+import { byCodeUnits } from './code-unit-order.ts';
 import {
   type HookEvents,
   handledEvents,
@@ -10,11 +12,14 @@ import {
 } from './hook-analyzer.ts';
 import { componentLocations, isObject, pluginPath } from './component-locations.ts';
 import type { ComponentReads } from './component-reads.ts';
+import { readFrontmatter } from './frontmatter.ts';
 import { joinPath } from './github-location.ts';
 import { jsonText } from './json-text.ts';
 import { isLicenseValue } from './license-class.ts';
 import { unpinnedPackage } from './package-pin.ts';
 import { type Entry, type Inspection, filePaths } from './repository-tree.ts';
+import { skillToolClasses } from './skill-analyzer.ts';
+import { classUnion } from './tool-classes.ts';
 
 const userConfig = z
   .record(z.string(), z.object({ sensitive: z.boolean().optional(), default: z.unknown().optional() }))
@@ -105,11 +110,12 @@ function hooksByEvent(configs: readonly HookEvents[]): Record<string, number> {
   return components.parse({ hooksByEvent: Object.fromEntries(counts) }).hooksByEvent;
 }
 
-function mcpServers(configs: readonly unknown[]): Server[] {
+/** Each server by its key. */
+function mcpServers(configs: readonly unknown[]): [string, Server][] {
   return configs.flatMap((config) => {
     // With the `mcpServers` key the map is read from it alone, so one malformed server refuses the record.
     const wrapped = typeof config === 'object' && config !== null && 'mcpServers' in config;
-    return Object.values(wrapped ? wrappedServers.parse(config).mcpServers : serverMap.parse(config));
+    return Object.entries(wrapped ? wrappedServers.parse(config).mcpServers : serverMap.parse(config));
   });
 }
 
@@ -189,13 +195,91 @@ export function componentItems(plugin: PluginManifest, reads: ComponentReads): C
 const rootSkill = (plugin: PluginManifest, { root, skills }: Inspection['directories']): boolean =>
   plugin.skills === undefined &&
   skills === undefined &&
-  (root?.some((entry) => entry.type === 'blob' && entry.name === 'SKILL.md') ?? false);
+  (root?.some((entry) => entry.type === 'blob' && entry.name === skillFile) ?? false);
 
-/** The valid commands of an object map, which replaces the `commands/` folder, or the command files. */
-function commandCount(plugin: PluginManifest, reads: ComponentReads, locations: readonly string[]): number {
+/** The skill folders of the plugin, its own folder for a plugin that loads as one skill. */
+const skillFoldersOf = (plugin: PluginManifest, directories: Inspection['directories'], items: ComponentItems) =>
+  rootSkill(plugin, directories) ? [''] : items.skills;
+
+// A README in an agents folder describes the agents: it gives no agent name and names no tools of its own.
+const agentFilesOf = (items: ComponentItems) =>
+  items.agents.filter((path) => stem(path, '.md').toLowerCase() !== 'readme');
+
+// At 25 files a request, four requests per plugin at most, so a plugin's own size cannot spend the run's request cap.
+const maxDocuments = 100;
+
+/**
+ * The SKILL.md of each skill and each agent file of the plugin, by path relative to its folder, to read into `reads`;
+ * none past `maxDocuments`, which leaves the plugin without requested tools.
+ */
+export function componentDocuments(
+  plugin: PluginManifest,
+  directories: Inspection['directories'],
+  reads: ComponentReads,
+): string[] {
+  const items = componentItems(plugin, reads);
+  const documents = [
+    ...skillFoldersOf(plugin, directories, items).map((folder) => joinPath(folder, skillFile)),
+    ...agentFilesOf(items),
+  ];
+  return documents.length > maxDocuments ? [] : documents;
+}
+
+/** The keys of the valid commands of an object map, which replaces the `commands/` folder, or the command files. */
+function commands(plugin: PluginManifest, reads: ComponentReads, locations: readonly string[]): string[] {
   return isObject(plugin.commands)
-    ? Object.values(plugin.commands).filter(validCommand).length
-    : filesAt(reads, locations, '.md').length;
+    ? Object.entries(plugin.commands).flatMap(([key, entry]) => (validCommand(entry) ? [key] : []))
+    : filesAt(reads, locations, '.md');
+}
+
+/** The last segment of a path without the extension. */
+function stem(path: string, extension: string): string {
+  const base = path.split('/').at(-1) ?? '';
+  return base.slice(0, base.length - extension.length);
+}
+
+/** The names that pass the item name pattern, each once, the first in code unit order up to the cap. */
+const nameList = (names: readonly string[]): string[] =>
+  unique(names.filter((name) => itemName.safeParse(name).success))
+    .toSorted(byCodeUnits)
+    .slice(0, maxComponentNames);
+
+const skillFile = 'SKILL.md';
+
+/** The names of the skill folders, agent files, commands and MCP servers by their keys, up to the cap of each kind. */
+function componentNames(
+  plugin: PluginManifest,
+  paths: { skills: string[]; agents: string[]; commands: string[]; servers: [string, Server][] },
+) {
+  return {
+    skills: nameList(paths.skills.map((folder) => stem(folder, ''))),
+    agents: nameList(paths.agents.map((path) => stem(path, '.md'))),
+    // A key of a `commands` map is the command's name as it is.
+    commands: nameList(isObject(plugin.commands) ? paths.commands : paths.commands.map((path) => stem(path, '.md'))),
+    // Only the transports that `mcpServersByTransport` counts, so the names never outnumber the count.
+    mcpServers: nameList(paths.servers.flatMap(([key, { type = 'stdio' }]) => (isTransport(type) ? [key] : []))),
+  };
+}
+
+/**
+ * The tool classes the plugin's skills and agents name and whether an agent inherits every tool, read from their files
+ * in `reads`; none when one of the files has no text there.
+ */
+function requestedTools(reads: ComponentReads, skills: readonly string[], agents: readonly string[]) {
+  const texts = (paths: readonly string[]) =>
+    paths.flatMap((path) => {
+      const text = reads.texts.get(path);
+      return text === undefined ? [] : [readFrontmatter(text)];
+    });
+  const skillFiles = texts(skills.map((folder) => joinPath(folder, skillFile)));
+  const agentFiles = texts(agents).map(agentTools);
+  if (skillFiles.length < skills.length || agentFiles.length < agents.length) return {};
+  return {
+    requestedTools: {
+      toolClasses: classUnion([...skillFiles.map(skillToolClasses), ...agentFiles.map((agent) => agent.toolClasses)]),
+      agentInheritsAllTools: agentFiles.some((agent) => !agent.toolsDeclared),
+    },
+  };
 }
 
 function countEntries(entries: readonly Entry[] | undefined): number {
@@ -250,6 +334,10 @@ function manifestLocations(plugin: z.infer<typeof manifest>) {
 }
 
 const layoutPaths: ReadonlySet<string> = new Set(Object.values(filePaths));
+// The folder of the Codex plugin manifest, https://developers.openai.com/plugins/build/plugins.
+const codexFolder = '.codex-plugin';
+const codexManifest = (reads: ComponentReads): boolean =>
+  reads.files.get(codexFolder)?.includes('plugin.json') ?? false;
 
 /** The component folders and the configuration files beyond the layout files that the manifest names and the plugin's root holds. */
 export function componentTargets(
@@ -261,7 +349,7 @@ export function componentTargets(
   const rootNames = new Set(directories.root?.map((entry) => entry.name));
   const held = (path: string) => path === '' || rootNames.has(path.split('/')[0] ?? '');
   return {
-    folders: [...new Set(Object.values(folders).flat())].filter(held),
+    folders: [...new Set([...Object.values(folders).flat(), codexFolder])].filter(held),
     texts: [...new Set(Object.values(configs).flat())].filter((path) => !layoutPaths.has(path) && held(path)),
   };
 }
@@ -297,15 +385,18 @@ export function analyzePlugin(
     (config) => config !== undefined,
   );
   const parsed = (paths: readonly string[]) => texts(paths).map((file) => jsonText.parse(file));
-  const serverList = mcpServers([...parsed(configs.mcpServers), ...inline(plugin.mcpServers)]);
+  const servers = mcpServers([...parsed(configs.mcpServers), ...inline(plugin.mcpServers)]);
+  const serverList = servers.map(([, config]) => config);
   const items = componentItems(plugin, reads);
+  const [skills, agents, agentFiles] = [skillFoldersOf(plugin, directories, items), items.agents, agentFilesOf(items)];
+  const commandList = commands(plugin, reads, folders.commands);
   const workflowCode = filesAt(reads, folders.workflows, '.js', true).length > 0;
   return {
     ...(version.success ? { version: version.data } : {}),
     components: {
-      skills: rootSkill(plugin, directories) ? 1 : items.skills.length,
-      agents: items.agents.length,
-      commands: commandCount(plugin, reads, folders.commands),
+      skills: skills.length,
+      agents: agents.length,
+      commands: commandList.length,
       hooksByEvent: hooksByEvent(hookConfigs),
       mcpServersByTransport: mcpServersByTransport(serverList),
       lspServers: lspServers([...parsed(configs.lspServers), ...inline(plugin.lspServers)]),
@@ -313,6 +404,9 @@ export function analyzePlugin(
       monitors: monitors([plugin.monitors, experimentalValues.monitors], parsed(configs.monitors)),
       binFiles: countEntries(directories.bin),
     },
+    componentNames: componentNames(plugin, { skills, agents: agentFiles, commands: commandList, servers }),
+    ...requestedTools(reads, skills, agentFiles),
+    codexSupport: codexManifest(reads),
     modules: hookModules([...parsed(configs.hooks), ...inlineHooks]),
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
     workflowCode,
