@@ -123,7 +123,7 @@ function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
           <Trans id="item.codexPlugin">The plugin ships a Codex plugin manifest, .codex-plugin/plugin.json.</Trans>
         ) : (
           <Trans id="item.codexSkill">
-            The SKILL.md frontmatter follows the Agent Skills specification, the skill format Codex reads.
+            The SKILL.md frontmatter has a name and a description, the two fields Codex requires.
           </Trans>
         )}
       </Text>

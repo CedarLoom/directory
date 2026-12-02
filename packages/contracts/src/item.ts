@@ -127,9 +127,6 @@ const toolClass = z.enum(['read', 'write', 'bash', 'web', 'mcp', 'agent', 'other
 // Ten names keep a record and its item page short; the component counts hold the full number.
 export const maxComponentNames = 10;
 const componentNames = z.array(itemName).max(maxComponentNames);
-const codexSkillRule =
-  'The SKILL.md frontmatter follows the Agent Skills specification (https://agentskills.io/specification), the skill format Codex reads (https://developers.openai.com/codex/skills): a `name` of 1 to 64 lowercase letters, digits and single inner hyphens that matches the skill folder, where the skill has one; a `description` of 1 to 1024 characters; a `compatibility` of at most 500 characters; and no field beyond name, description, license, compatibility, metadata and allowed-tools.';
-
 export const marketplaceRecord = z.strictObject({
   ...common,
   kind: z.literal('marketplace'),
@@ -195,7 +192,12 @@ export const skillRecord = z.strictObject({
   bodyLines: count,
   tokens,
   allowedTools: z.array(toolClass),
-  codexSupport: z.boolean().optional().describe(codexSkillRule),
+  codexSupport: z
+    .boolean()
+    .optional()
+    .describe(
+      'The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.',
+    ),
   files: z.strictObject({ scripts: count, references: count, assets: count }),
 });
 

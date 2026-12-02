@@ -176,11 +176,8 @@ function ContentFacts() {
         <List.Item>
           <Trans id="method.contentFacts.codex">
             Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, and a skill whose
-            SKILL.md frontmatter follows the Agent Skills specification, the skill format Codex reads: a name of
-            lowercase letters, digits and single hyphens up to 64 characters that matches its folder, a description of 1
-            to 1024 characters, a compatibility of at most 500 and no field other than name, description, license,
-            compatibility, metadata and allowed-tools. Nothing is installed or run, so an item without this fact may
-            still work in Codex.
+            SKILL.md frontmatter has a name and a description, the two fields Codex requires. Nothing is installed or
+            run, so an item without this fact may still work in Codex.
           </Trans>
         </List.Item>
       </List>
