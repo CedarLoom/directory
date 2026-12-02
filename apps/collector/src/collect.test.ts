@@ -1501,6 +1501,9 @@ const expectedFacts = [
       monitors: 0,
       binFiles: 0,
     },
+    componentNames: { skills: ['skill-0'], agents: ['agent-0'], commands: ['review'], mcpServers: ['api', 'docs'] },
+    requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
+    codexSupport: false,
     dependencies: [],
     hasEvals: true,
     sourceKind: 'github',
@@ -1528,6 +1531,7 @@ const expectedFacts = [
     bodyLines: 3,
     tokens: { metadata: 38, body: 18 },
     allowedTools: ['read', 'bash'],
+    codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
   },
   {

@@ -9,12 +9,14 @@ import type { HttpClient } from './http-client.ts';
 import { type FileKind, type InspectedPlace, inspectionCandidates } from './inspection-candidates.ts';
 import {
   type ComponentItems,
+  componentDocuments,
   componentItems,
   componentTargets,
   manifestLicense,
+  type PluginManifest,
   readManifest,
 } from './plugin-analyzer.ts';
-import { readComponents } from './component-reads.ts';
+import { readComponentFiles, readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
@@ -382,6 +384,39 @@ function unshare(
 }
 
 /**
+ * Reads the component locations of each plugin with a manifest and then the files of its skills and agents, which give
+ * its requested tools, where the locations were read.
+ */
+async function readPluginComponents(
+  client: HttpClient,
+  batch: readonly Ranked[],
+  inspections: Inspected,
+  manifests: readonly (PluginManifest | undefined)[],
+): Promise<ComponentRead[]> {
+  const locations = await readComponents(
+    client,
+    batch.map(({ candidate: { location } }, index) => {
+      const [inspection, manifest] = [inspections[index], manifests[index]];
+      const read = typeof inspection === 'object' && manifest !== undefined;
+      return { location, ...(read ? componentTargets(inspection, manifest) : { folders: [], texts: [] }) };
+    }),
+  );
+  return readComponentFiles(
+    client,
+    locations,
+    batch.map(({ candidate: { location } }, index) => {
+      const [inspection, manifest, read] = [inspections[index], manifests[index], locations[index]];
+      const located =
+        typeof inspection === 'object' &&
+        manifest !== undefined &&
+        typeof read === 'object' &&
+        !(read instanceof Error);
+      return { location, paths: located ? componentDocuments(manifest, inspection.directories, read) : [] };
+    }),
+  );
+}
+
+/**
  * Inspects a batch of plugins and adds the items they hold to `found` and their manifest licenses to the containers,
  * also those of a plugin refused for its own facts.
  */
@@ -403,14 +438,7 @@ function pluginReader(reading: Reading, found: Candidate[]) {
       const manifest = manifests[index];
       return candidate.source !== undefined && manifest?.success === true ? manifest.data : undefined;
     });
-    const components = await readComponents(
-      client,
-      batch.map(({ candidate: { location } }, index) => {
-        const [inspection, manifest] = [inspections[index], readable[index]];
-        const read = typeof inspection === 'object' && manifest !== undefined;
-        return { location, ...(read ? componentTargets(inspection, manifest) : { folders: [], texts: [] }) };
-      }),
-    );
+    const components = await readPluginComponents(client, batch, inspections, readable);
     const items = readable.map((manifest, index) => {
       const read = components[index];
       return manifest !== undefined && typeof read === 'object' && !(read instanceof Error)
