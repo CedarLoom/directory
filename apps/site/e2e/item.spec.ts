@@ -23,3 +23,17 @@ test('on an item page the link to its kind list is not marked as the current pag
   await expect(plugins).toBeVisible();
   await expect(plugins).not.toHaveAttribute('aria-current');
 });
+
+test.describe('a former catalog address', () => {
+  for (const { from, to } of [
+    { from: '/marketplace/', to: '/catalog/' },
+    { from: '/marketplace/?q=plugins', to: '/catalog/?q=plugins' },
+    { from: '/marketplace/gh.example-org.plugins/', to: '/catalog/gh.example-org.plugins/' },
+    // The fixture lists no catalog of ci-helper's own one-plugin marketplace: it is shown as the plugin.
+    { from: '/marketplace/gh.nightly-build.ci-helper/', to: '/plugin/gh.nightly-build.ci-helper/' },
+  ])
+    test(`${from} leads to ${to}`, async ({ page }) => {
+      await page.goto(from);
+      await expect(page).toHaveURL(to);
+    });
+});

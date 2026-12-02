@@ -12,6 +12,14 @@ export interface Item {
   popularity: PopularityFile | undefined;
   /** The rubric that scored the record. */
   rubric: Rubric | undefined;
+  /** The ids of the catalogs in a plugin's installs that have a page. */
+  catalogs: string[];
+}
+
+/** The page a former catalog address leads to: the catalog, or the plugin a one-plugin marketplace is shown as. */
+export function formerCatalogPage(id: string): { kind: Kind; id: string } {
+  const plugin = import.meta.env.MOVED_CATALOGS[id];
+  return plugin === undefined ? { kind: 'marketplace', id } : { kind: 'plugin', id: plugin };
 }
 
 /** The record of an item with its score history, star snapshots and scoring rubric; undefined for an id the data does not hold. */
@@ -28,5 +36,9 @@ export async function loadItem(kind: Kind, id: string): Promise<Item | undefined
       : popularity[`/data/v1/popularity/${starsRef.ref}.json`]?.(),
     scoredBy === undefined ? undefined : loadRubric(scoredBy.kind, scoredBy.version),
   ]);
-  return { record, history, popularity: stars, rubric };
+  const installs = record.kind === 'plugin' ? (record.installs ?? []) : [];
+  const catalogs = installs
+    .map(({ marketplace }) => marketplace)
+    .filter((marketplace) => records[`/data/v1/records/marketplace/${marketplace}.json`] !== undefined);
+  return { record, history, popularity: stars, rubric, catalogs };
 }

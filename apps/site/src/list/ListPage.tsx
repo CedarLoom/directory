@@ -13,6 +13,8 @@ import { pageSize } from './table-features.ts';
 
 interface Props {
   title: ReactNode;
+  /** What the items of the list are, under the title. */
+  intro?: ReactNode;
   rows: readonly Row[];
   runAt: string;
   search: ListSearch;
@@ -54,7 +56,7 @@ function useFilters(search: ListSearch): Filters {
 }
 
 /** A list page: filters, column choice, the table and its pages, all held in the search parameters. */
-export function ListPage({ title, rows, runAt, search, onSearchChange }: Props) {
+export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: Props) {
   const { t, i18n } = useLingui();
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search);
@@ -66,6 +68,7 @@ export function ListPage({ title, rows, runAt, search, onSearchChange }: Props) 
   return (
     <Stack gap="md">
       <Title order={1}>{title}</Title>
+      {intro !== undefined && <Text>{intro}</Text>}
       <Text c="dimmed" role="status">
         <Trans id="list.count">
           {shown.length} of {rows.length} items

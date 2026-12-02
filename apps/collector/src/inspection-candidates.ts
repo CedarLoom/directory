@@ -4,6 +4,7 @@ import type { Candidate } from './candidate.ts';
 import { type GitHubLocation, joinPath, locationId, locationLink, repositoryId } from './github-location.ts';
 import { analyzeHooks } from './hook-analyzer.ts';
 import { jsonText } from './json-text.ts';
+import { entryCandidates } from './marketplace-adapter.ts';
 import { entrySources } from './marketplace-analyzer.ts';
 import type { ComponentItems } from './plugin-analyzer.ts';
 import { type DirectoryKey, directoryPaths, hooksPath, type Inspection } from './repository-tree.ts';
@@ -103,11 +104,16 @@ function itemPaths(place: InspectedPlace, inspection: Inspection, components: Co
   ];
 }
 
-function marketplaceCandidate(place: InspectedPlace, text: string): Candidate {
+/**
+ * The marketplace and, when it lists one plugin, that entry's plugin and the skills it lists, as a marketplace of one
+ * plugin is shown as that plugin.
+ */
+function marketplaceCandidates(place: InspectedPlace, text: string, refuse: Refuse): Candidate[] {
   const file = jsonText.pipe(marketplaceFile).parse(text);
-  return {
+  const id = repositoryId(place.location);
+  const marketplace: Candidate = {
     kind: 'marketplace',
-    id: repositoryId(place.location),
+    id,
     name: file.name,
     links: { source: locationLink(place.location) },
     location: place.location,
@@ -115,6 +121,11 @@ function marketplaceCandidate(place: InspectedPlace, text: string): Candidate {
     provenance: place.provenance,
     entries: entrySources(file.plugins),
   };
+  const [entry, ...others] = file.plugins;
+  if (entry === undefined || others.length > 0) return [marketplace];
+  const listing = { source: 'github' as const, marketplace: place.location, marketplaceId: id, name: file.name };
+  // An entry the contracts refuse refuses only its plugin; the marketplace stays a candidate.
+  return [marketplace, ...attempt(`${id} plugins[0]`, refuse, () => entryCandidates(entry, listing)).flat()];
 }
 
 /** The hooks file of the place as one item, named after the plugin folder or repository that holds it. */
@@ -173,5 +184,8 @@ export function inspectionCandidates(
     ...(hooks === undefined ? [] : hookCandidates(place, hooks, refuse)),
   ];
   if (marketplace === undefined || place.container !== undefined) return items;
-  return [...attempt(repositoryId(place.location), refuse, () => marketplaceCandidate(place, marketplace)), ...items];
+  return [
+    ...attempt(repositoryId(place.location), refuse, () => marketplaceCandidates(place, marketplace, refuse)).flat(),
+    ...items,
+  ];
 }

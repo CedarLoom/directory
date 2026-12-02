@@ -3,6 +3,8 @@ interface ImportMetaEnv {
   readonly REPO_FACTS?: { readonly stars?: number; readonly forks?: number };
   /** The rows of each front page tile, selected once per build by src/home/front-tiles.ts. */
   readonly FRONT_TILES: import('./home/front-tiles.ts').FrontTiles;
+  /** The plugin each marketplace without a catalog page is shown as, by marketplace id, from src/moved-catalogs.ts. */
+  readonly MOVED_CATALOGS: Readonly<Record<string, string>>;
   /** `true` when the build shows the fixture data, as no collected data is published yet. */
   readonly VITE_FIXTURE_DATA?: string;
 }
