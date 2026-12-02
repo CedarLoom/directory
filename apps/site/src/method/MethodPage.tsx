@@ -325,9 +325,9 @@ function FlagSeverities() {
   return (
     <Text>
       <Trans id="method.flagSeverity">
-        Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it: high
-        from {points} points, medium below that, a good sign when the rubric gives points back, and info when it takes
-        none or the item has no score.
+        Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it:
+        serious from {points} points, moderate below that, a good sign when the rubric gives points back, and info when
+        it takes none or the item has no score.
       </Trans>
     </Text>
   );

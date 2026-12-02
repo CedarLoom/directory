@@ -5,8 +5,9 @@ import { lingui } from '@lingui/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { flagSummaries } from './scripts/flag-summaries.ts';
+import { flagSummary } from './scripts/flag-summaries.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
+import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
@@ -17,7 +18,7 @@ function readJson(path: string): unknown {
 
 /**
  * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
- * and selects the front page tiles from them.
+ * and selects the front page tiles and grades the flags from them.
  */
 function validatedData() {
   const paths = readdirSync(dataFolder, { recursive: true, encoding: 'utf8' })
@@ -27,12 +28,15 @@ function validatedData() {
   // An item that left the index keeps its history and popularity file, which no page loads: the build checks only its path.
   const used = new Set<string>();
   const tileItems: TileItem[] = [];
+  const summaries: Record<string, TopSeverity> = {};
   for (const row of index.items) {
     const record = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
     for (const entry of record.popularity) if ('ref' in entry) used.add(`popularity/${entry.ref}.json`);
     const historyPath = `history/${row.kind}/${row.id}.json`;
     const history = paths.includes(historyPath) ? historyFile.parse(readJson(historyPath)) : undefined;
-    tileItems.push(tileItem(row, record, history));
+    const top = flagSummary(record);
+    if (top !== undefined) summaries[`${row.kind}/${row.id}`] = top;
+    tileItems.push(tileItem(row, record, history, top));
   }
   for (const path of paths) {
     const contract = dataFileContract(path);
@@ -40,10 +44,10 @@ function validatedData() {
     if (used.has(path)) contract.parse(readJson(path));
   }
   const { runAt } = metaFile.parse(readJson('meta.json'));
-  return { index, tiles: frontTiles(tileItems, runAt) };
+  return { index, tiles: frontTiles(tileItems, runAt), summaries };
 }
 
-const { index, tiles } = validatedData();
+const { index, tiles, summaries } = validatedData();
 const kinds = Object.keys(recordContracts);
 const pages = [
   '/',
@@ -61,7 +65,7 @@ export default defineConfig({
   base: process.env['BASE_URL'] ?? '/',
   define: {
     'import.meta.env.REPO_FACTS': JSON.stringify(facts),
-    'import.meta.env.FLAG_SUMMARIES': JSON.stringify(flagSummaries(dataFolder)),
+    'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.

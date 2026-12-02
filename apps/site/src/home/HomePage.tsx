@@ -74,11 +74,12 @@ function SafetyTile({ rows, dataDate }: { rows: FrontTiles['safety']; dataDate: 
     <Tile
       id="safety"
       title={<Trans id="home.safety.title">Safety watch</Trans>}
-      scope={<Trans id="home.safety.window">Items with safety flags on {dataDate}, most flags first.</Trans>}
-      rows={rows.map((row) => ({
-        row,
-        figure: <SafetyLine flagCount={row.flagCount} top={import.meta.env.FLAG_SUMMARIES[`${row.kind}/${row.id}`]} />,
-      }))}
+      scope={
+        <Trans id="home.safety.window">
+          Items with safety flags on {dataDate}, the most serious first, then the most flags.
+        </Trans>
+      }
+      rows={rows.map((row) => ({ row, figure: <SafetyLine flagCount={row.flagCount} top={row.top} /> }))}
       note={
         <Trans id="home.safety.note">
           Flags point at patterns that need care. They are no audit: an item without flags is not proven safe.
