@@ -257,8 +257,10 @@ function requestedTools(reads: ComponentReads, skills: readonly string[], agents
       return text === undefined ? [] : [readFrontmatter(text)];
     });
   const skillFiles = texts(skills.map((folder) => joinPath(folder, skillFile)));
-  const agentFiles = texts(agents).map(agentTools);
-  if (skillFiles.length < skills.length || agentFiles.length < agents.length) return {};
+  // A README in an agents folder describes the agents and names no tools of its own.
+  const agentPaths = agents.filter((path) => stem(path, '.md').toLowerCase() !== 'readme');
+  const agentFiles = texts(agentPaths).map(agentTools);
+  if (skillFiles.length < skills.length || agentFiles.length < agentPaths.length) return {};
   return {
     requestedTools: {
       toolClasses: classUnion([...skillFiles.map(skillToolClasses), ...agentFiles.map((agent) => agent.toolClasses)]),

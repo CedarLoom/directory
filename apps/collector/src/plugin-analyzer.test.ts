@@ -386,6 +386,14 @@ it('joins the tool classes of the skills and agents and reads an agent without t
   });
 });
 
+it('leaves a README in the agents folder out of the requested tools', () => {
+  const reads = holding(
+    { agents: ['scout.md', 'README.md'] },
+    { 'agents/scout.md': skillText('tools: Read\n'), 'agents/README.md': '# Agents\n\nWhat each agent does.\n' },
+  );
+  expect(analyzeManifest({}, reads).requestedTools).toEqual({ toolClasses: ['read'], agentInheritsAllTools: false });
+});
+
 it('gives no requested tools when the file of a skill, also a root SKILL.md, was not read', () =>
   expect(
     [
