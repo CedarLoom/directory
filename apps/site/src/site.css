@@ -24,11 +24,34 @@ body {
 
 .site-header,
 .site-footer {
-  background: var(--surface);
-  border-block: 1px solid var(--line);
+  background: var(--page);
+}
+
+.site-header {
+  border-block-end: 1px solid var(--line);
+}
+
+.site-footer {
+  border-block-start: 1px solid var(--line);
+}
+
+/* Header links take the text color and the current page the accent, as on the other CedarLoom sites. */
+.site-header nav a {
+  gap: var(--space-xs);
+  color: var(--ink);
+}
+
+.site-header nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* The site name keeps the text color on its own page too. */
+.site-header nav strong {
+  color: var(--ink);
 }
 
 .site-header a,
+.site-footer a,
 .disclosure summary,
 .sort-button,
 .link-row a,
@@ -49,6 +72,11 @@ body {
 /* The label toggles its checkbox, so the label is the tap target. */
 .mantine-Checkbox-body {
   align-items: center;
+}
+
+/* At the radius of the boxes a checkbox would read as a radio button. */
+.mantine-Checkbox-input {
+  --checkbox-radius: var(--space-2xs);
 }
 
 .mantine-Checkbox-label {
@@ -125,14 +153,20 @@ body {
   color: var(--error-text);
 }
 
+/* The boxed blocks: a raised surface with the rounded corners of the CedarLoom sites. */
+.glance,
+.tile {
+  padding: var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+  background: var(--surface);
+}
+
 .glance {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
   gap: var(--space-sm) var(--space-md);
   margin: 0;
-  padding: var(--space-md);
-  border: 1px solid var(--line);
-  background: var(--surface);
 }
 
 /* A long repository or plugin name scrolls inside the block, never the page. */
@@ -206,9 +240,6 @@ body {
   flex-direction: column;
   gap: var(--space-sm);
   min-inline-size: 0;
-  padding: var(--space-md);
-  border: 1px solid var(--line);
-  background: var(--surface);
 }
 
 .tile-list {

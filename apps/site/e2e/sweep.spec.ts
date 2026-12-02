@@ -32,6 +32,18 @@ for (const path of sitePages) {
   }
 }
 
+test('a page carries the theme color of each scheme', async ({ page }) => {
+  await page.goto('/');
+  await hydrated(page);
+  const tags = await page
+    .locator('meta[name="theme-color"]')
+    .evaluateAll((metas) => metas.map((meta) => [meta.getAttribute('media'), meta.getAttribute('content')]));
+  expect(tags).toEqual([
+    ['(prefers-color-scheme: light)', '#f6f5f3'],
+    ['(prefers-color-scheme: dark)', '#121416'],
+  ]);
+});
+
 test('a link from the list opens an item page without a data request', async ({ page }) => {
   const { problems } = await watch(page);
   await page.goto('/plugin/');

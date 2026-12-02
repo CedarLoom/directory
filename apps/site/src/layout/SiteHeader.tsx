@@ -24,6 +24,7 @@ export function SiteHeader() {
           <nav aria-label={t({ id: 'nav.label', message: 'Main' })}>
             <Group gap="md" wrap="wrap">
               <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
+                <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={24} height={24} />
                 <strong>
                   <Trans id="nav.brand">CedarLoom Directory</Trans>
                 </strong>
