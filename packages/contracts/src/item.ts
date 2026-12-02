@@ -23,6 +23,7 @@ import {
 } from './fields.ts';
 import { pin, sourceKind } from './plugin-source.ts';
 import { spdxExpression } from './spdx-expression.ts';
+import { droppedSummary, itemSummary } from './summary.ts';
 
 // Strict objects throughout: a key outside the contract, such as a copied description, is refused.
 
@@ -52,6 +53,12 @@ const common = {
   links,
   container: itemId.optional(),
   listedIn: z.array(itemId),
+  fromMakers: z
+    .literal(true)
+    .optional()
+    .describe(
+      'The item lives in a repository of the makers of this Directory, which lists its items whatever their rank and outside the places of each kind.',
+    ),
   // Two strict objects, so the JSON Schema carries the withheld rule too: a withheld license has a manifest or frontmatter source, class `none` and no `spdx`.
   license: z.union([
     z.strictObject({
@@ -109,6 +116,8 @@ const common = {
     .optional()
     .describe('Stored apart from the raw signals; optional, and absent while no rubric has scored the record.'),
   provenance: z.array(sourceId),
+  summary: itemSummary.optional(),
+  droppedSummary: droppedSummary.optional(),
   changedAt: date,
 };
 

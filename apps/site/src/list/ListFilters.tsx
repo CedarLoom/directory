@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Checkbox, Group, NativeSelect, SimpleGrid, Stack } from '@mantine/core';
 import type { ReactNode } from 'react';
-import { kindLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
+import { licenseClassLabels, maintenanceLabels } from '../labels.ts';
 import type { ListFilters as Filters } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
@@ -11,8 +11,6 @@ import { SearchInput } from './SearchInput.tsx';
 interface Props {
   filters: Filters;
   tags: readonly string[];
-  /** False on a kind's own list, which filters by its path. */
-  showKinds: boolean;
   onChange: (patch: Partial<Filters>) => void;
 }
 
@@ -83,7 +81,7 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
   );
 }
 
-function SearchAndToggles({ filters, tags, onChange }: Omit<Props, 'showKinds'>) {
+function SearchAndToggles({ filters, tags, onChange }: Props) {
   const { t } = useLingui();
   return (
     <Stack gap="xs">
@@ -117,20 +115,11 @@ function SearchAndToggles({ filters, tags, onChange }: Omit<Props, 'showKinds'>)
 }
 
 /** The filter fields of the list; each change reports only the fields it sets. */
-export function ListFilters({ filters, tags, showKinds, onChange }: Props) {
+export function ListFilters({ filters, tags, onChange }: Props) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
       <SearchAndToggles filters={filters} tags={tags} onChange={onChange} />
       <Bounds filters={filters} onChange={onChange} />
-      {showKinds && (
-        <Choices
-          label={<Trans id="filter.kinds">Kind</Trans>}
-          options={vocabulary.kinds}
-          labels={kindLabels}
-          value={filters.kinds}
-          onChange={(kinds) => onChange({ kinds })}
-        />
-      )}
       <Choices
         label={<Trans id="filter.license">License</Trans>}
         options={vocabulary.licenseClasses}

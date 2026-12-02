@@ -1,16 +1,9 @@
-import { count, dateTime, kind, sourceId } from '@directory/contracts';
+import { count, dateTime, kind, sourceId, summaryModel } from '@directory/contracts';
 import { z } from 'zod';
 
-/** How an adapter that keeps a checkpoint read its source; `readAt` is the checkpoint of its next read. */
+/** How an adapter with a client of its own read its source. */
 const sourceRead = z.strictObject({
   id: sourceId,
-  /** Absent when a read that stopped leaves no checkpoint, so the next run reads the whole source. */
-  readAt: dateTime.optional(),
-  crawl: z.enum(['full', 'incremental']),
-  /** Why a full crawl ran: no checkpoint or nothing kept from the last run, a data reset, or too many items vanished. */
-  reason: z.enum(['no-checkpoint', 'reset', 'vanished']).optional(),
-  /** Why the read stopped before its last page; the items and the checkpoint of the last run are kept. */
-  stopped: z.enum(['request-cap', 'request-error']).optional(),
   /** Items without a GitHub repository to rank them by; they get no record. */
   withoutRepository: count,
   /** Requests sent to this source, which has a client of its own. */
@@ -21,10 +14,40 @@ export type SourceRead = z.infer<typeof sourceRead>;
 
 const byKind = z.record(kind, count);
 
+/** What the summary step did in the run. */
+const summaryRun = z.strictObject({
+  model: summaryModel,
+  /** Items sent to the model; the retries of a request are not counted. */
+  calls: count,
+  /** Summaries written in this run. */
+  generated: count,
+  /** Summaries of the last run whose source text and model are unchanged. */
+  reused: count,
+  /**
+   * Summaries of the last run kept unchecked: for an unchanged source text past the call cap or after a refused or
+   * failed request, and every one without an API key.
+   */
+  kept: count,
+  /**
+   * Items whose answer, in this run or for the same source text and model in an earlier one, was blocked, cut, empty or
+   * failed the summary contract; they get no summary.
+   */
+  dropped: count,
+  /** Source texts cut to the input cap before they were sent. */
+  truncated: count,
+  /**
+   * Why no further request was sent: no API key, the call cap was reached, the model's rate limit refused one (429) or
+   * the API answered another error status, timed out, failed or gave an answer of an unknown shape.
+   */
+  stopped: z.enum(['no-api-key', 'call-cap', 'rate-limit', 'api-error']).optional(),
+  /** The HTTP status of the answer that stopped the step; absent when no answer came. */
+  status: z.int().min(100).max(599).optional(),
+});
+
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(4),
+  schemaVersion: z.literal(6),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and the MCP Registry, retries included. */
@@ -35,8 +58,9 @@ export const runReport = z.strictObject({
   discovered: byKind,
   /** Records built. */
   items: byKind,
-  /** How each source with a checkpoint was read; the publishing step keeps `readAt` in `meta.json`. */
+  /** How each source with a client of its own was read. */
   sources: z.array(sourceRead),
+  summaries: summaryRun,
 });
 
 export type RunReport = z.infer<typeof runReport>;

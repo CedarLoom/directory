@@ -55,6 +55,11 @@
         "pattern": "^[a-z0-9][a-z0-9._-]*$"
       }
     },
+    "fromMakers": {
+      "description": "The item lives in a repository of the makers of this Directory, which lists its items whatever their rank and outside the places of each kind.",
+      "type": "boolean",
+      "const": true
+    },
     "license": {
       "anyOf": [
         {
@@ -417,6 +422,75 @@
           "seeds"
         ]
       }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+          "description": "At most two sentences and 300 characters of plain English text: only the letters A to Z and a to z, digits, spaces and the marks , . ' ( ) - ! ? ;, a full stop, question or exclamation mark only at the end of a sentence and each further sentence starting with a capital letter, no run of seven digits and no hexadecimal number, and no word that claims safety, trust, official status, endorsement or rank."
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+          "description": "The model asked for the summary, as its API names it."
+        },
+        "promptVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The version of the instructions the model got with the source text."
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The content hash of the source text the model read, after it was cut to the input cap."
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        }
+      },
+      "required": [
+        "text",
+        "model",
+        "promptVersion",
+        "sourceHash",
+        "generatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file; never copied."
+    },
+    "droppedSummary": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+          "description": "The model asked for the summary, as its API names it."
+        },
+        "promptVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The version of the instructions the model got with the source text."
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The content hash of the source text the model read, after it was cut to the input cap."
+        }
+      },
+      "required": [
+        "model",
+        "promptVersion",
+        "sourceHash"
+      ],
+      "additionalProperties": false,
+      "description": "The model, instructions and source text of an item whose answer was dropped, so the same text goes to the same model with the same instructions again only once one of them changes."
     },
     "changedAt": {
       "type": "string",

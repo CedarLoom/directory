@@ -6,13 +6,12 @@ import { runMeta } from '../meta-data.ts';
 import { ListPage } from './ListPage.tsx';
 
 // The route keeps the search in the URL; a story keeps it in state.
-function StatefulListPage({ initial, showKinds }: { initial: ListSearch; showKinds: boolean }) {
+function StatefulListPage({ initial }: { initial: ListSearch }) {
   const [search, setSearch] = useState(initial);
   return (
     <ListPage
       title="Directory"
       rows={rows}
-      showKinds={showKinds}
       runAt={runMeta.runAt}
       search={search}
       onSearchChange={(patch) => setSearch((previous) => ({ ...previous, ...patch }))}
@@ -22,7 +21,7 @@ function StatefulListPage({ initial, showKinds }: { initial: ListSearch; showKin
 
 const meta = {
   component: StatefulListPage,
-  args: { initial: listSearch.parse({}), showKinds: true },
+  args: { initial: listSearch.parse({}) },
 } satisfies Meta<typeof StatefulListPage>;
 
 export default meta;
@@ -54,5 +53,3 @@ export const EveryColumn: Story = {
 };
 
 export const NoMatch: Story = { args: { initial: listSearch.parse({ q: 'no item has this name' }) } };
-
-export const OneKind: Story = { args: { showKinds: false } };

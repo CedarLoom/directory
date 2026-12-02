@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
-import { dataFileContract, indexFile, recordContracts } from '@directory/contracts';
+import { dataFileContract, historyFile, indexFile, metaFile, recordContracts } from '@directory/contracts';
 import { lingui } from '@lingui/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { repoFacts } from './scripts/repo-facts.ts';
+import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
 
@@ -13,7 +14,10 @@ function readJson(path: string): unknown {
   return JSON.parse(readFileSync(join(dataFolder, path), 'utf8'));
 }
 
-/** Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code. */
+/**
+ * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
+ * and selects the front page tiles from them.
+ */
 function validatedData() {
   const paths = readdirSync(dataFolder, { recursive: true, encoding: 'utf8' })
     .filter((path) => path.endsWith('.json'))
@@ -21,20 +25,24 @@ function validatedData() {
   const index = indexFile.parse(readJson('index.json'));
   // An item that left the index keeps its history and popularity file, which no page loads: the build checks only its path.
   const used = new Set<string>();
-  for (const { kind, id } of index.items) {
-    const record = recordContracts[kind].parse(readJson(`records/${kind}/${id}.json`));
-    used.add(`history/${kind}/${id}.json`);
+  const tileItems: TileItem[] = [];
+  for (const row of index.items) {
+    const record = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
     for (const entry of record.popularity) if ('ref' in entry) used.add(`popularity/${entry.ref}.json`);
+    const historyPath = `history/${row.kind}/${row.id}.json`;
+    const history = paths.includes(historyPath) ? historyFile.parse(readJson(historyPath)) : undefined;
+    tileItems.push(tileItem(row, record, history));
   }
   for (const path of paths) {
     const contract = dataFileContract(path);
     if (contract === undefined) throw new Error(`${path} is not a file of the data layout`);
-    if (path === 'meta.json' || used.has(path)) contract.parse(readJson(path));
+    if (used.has(path)) contract.parse(readJson(path));
   }
-  return index;
+  const { runAt } = metaFile.parse(readJson('meta.json'));
+  return { index, tiles: frontTiles(tileItems, runAt) };
 }
 
-const index = validatedData();
+const { index, tiles } = validatedData();
 const kinds = Object.keys(recordContracts);
 const pages = [
   '/',
@@ -50,7 +58,10 @@ const facts = token === undefined ? {} : await repoFacts('CedarLoom/directory', 
 export default defineConfig({
   // GitHub Pages serves the site under /directory/.
   base: process.env['BASE_URL'] ?? '/',
-  define: { 'import.meta.env.REPO_FACTS': JSON.stringify(facts) },
+  define: {
+    'import.meta.env.REPO_FACTS': JSON.stringify(facts),
+    'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
+  },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },
   // The prerender fetches pages from the preview server; `localhost` can resolve to an address it does not listen on.

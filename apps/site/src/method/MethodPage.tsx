@@ -214,9 +214,56 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.ownItems">
-            Items of CedarLoom's maker get no exception: they are read from the same sources and scored with the same
-            rubric as every other item, and no score is set by hand.
+            The items of CedarLoom's own repository are included regardless of rank, in addition to the items each kind
+            keeps, so they take no place from any other item. They are scored with the same rubric as every other item,
+            no score is set by hand, and the list and the item pages mark them as from the makers of this Directory.
           </Trans>
+        </List.Item>
+      </List>
+    </section>
+  );
+}
+
+function Summaries() {
+  return (
+    <section aria-labelledby="summaries-heading">
+      <Title order={2} id="summaries-heading">
+        <Trans id="method.summariesHeading">Item summaries</Trans>
+      </Title>
+      <List>
+        <List.Item>
+          <Trans id="method.summaries.made">
+            An item page can open with a summary of what the item does: one or two sentences in the Directory's own
+            words, which a Gemini model writes from the item's README, from the SKILL.md of a skill or from the own file
+            of an agent or output style. The page names the model.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.summaries.prompt">
+            The model reads at most the first 8,000 bytes of that text, as data rather than instructions. It is asked
+            for a neutral description of what the item does, never for a judgment of its safety, its quality or an
+            endorsement.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.summaries.checked">
+            A summary is published only as plain text of at most two sentences and 300 characters, with no link,
+            Markdown, HTML or word that claims the item is safe, official or endorsed; one that fails these checks is
+            left out. A summary is written again only when that text, the model or the model's instructions change.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.summaries.wrong">
+            A summary can be wrong. It is no review, and it is not part of the score.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.summaries.removal">
+            To have a summary corrected or removed, open an issue with the correction or removal form.
+          </Trans>{' '}
+          <ExternalLink href={newIssueUrl}>
+            <Trans id="method.openIssue">Open an issue</Trans>
+          </ExternalLink>
         </List.Item>
       </List>
     </section>
@@ -231,8 +278,9 @@ function Policies() {
       </Title>
       <Text>
         <Trans id="method.license">
-          The Directory's own data is released under the MIT license. Names and descriptions of listed items belong to
-          their authors; the Directory links to them and copies no description.
+          The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items
+          belong to their authors; the Directory shows their names, links to them and copies no description or README
+          text.
         </Trans>
       </Text>
       <Text>
@@ -347,6 +395,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <ContentFacts />
       <NotMeasured />
       <OwnInterest />
+      <Summaries />
       <Policies />
     </Stack>
   );
