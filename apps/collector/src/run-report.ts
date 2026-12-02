@@ -36,10 +36,11 @@ const summaryRun = z.strictObject({
   /** Source texts cut to the input cap before they were sent. */
   truncated: count,
   /**
-   * Why no further request was sent: no API key, the call cap was reached, the model's rate limit refused one (429) or
-   * the API answered another error status, timed out, failed or gave an answer of an unknown shape.
+   * Why no further request was sent: no API key, the call cap was reached, the time budget was spent, the model's rate
+   * limit refused one (429) or the API answered another error status, timed out, failed or gave an answer of an unknown
+   * shape.
    */
-  stopped: z.enum(['no-api-key', 'call-cap', 'rate-limit', 'api-error']).optional(),
+  stopped: z.enum(['no-api-key', 'call-cap', 'time-budget', 'rate-limit', 'api-error']).optional(),
   /** The HTTP status of the answer that stopped the step; absent when no answer came. */
   status: z.int().min(100).max(599).optional(),
 });
@@ -47,7 +48,7 @@ const summaryRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(6),
+  schemaVersion: z.literal(7),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and the MCP Registry, retries included. */
