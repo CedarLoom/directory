@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { ZodError } from 'zod';
 import type { ComponentReads } from './component-reads.ts';
-import { analyzePlugin, componentTargets, readManifest } from './plugin-analyzer.ts';
+import { analyzePlugin, componentDocuments, componentTargets, readManifest } from './plugin-analyzer.ts';
 import type { Inspection } from './repository-tree.ts';
 
 const none: ComponentReads = { files: new Map(), texts: new Map() };
@@ -386,18 +386,26 @@ it('joins the tool classes of the skills and agents and reads an agent without t
   });
 });
 
-it('leaves a README in the agents folder out of the agents, their names and the requested tools', () => {
+it('leaves a README in the agents folder out of the agent names and the requested tools', () => {
   const reads = holding(
     { agents: ['scout.md', 'README.md'] },
     { 'agents/scout.md': skillText('tools: Read\n'), 'agents/README.md': '# Agents\n\nWhat each agent does.\n' },
   );
-  const { components, componentNames, requestedTools } = analyzeManifest({}, reads);
-  expect([components.agents, componentNames.agents, requestedTools]).toEqual([
-    1,
+  const { componentNames, requestedTools } = analyzeManifest({}, reads);
+  expect([componentNames.agents, requestedTools]).toEqual([
     ['scout'],
     { toolClasses: ['read'], agentInheritsAllTools: false },
   ]);
 });
+
+const skillsHeld = (count: number) =>
+  holding({ skills: Array.from({ length: count }, (_, index) => `s${index}/SKILL.md`) });
+
+it('reads no skill or agent file of a plugin with more than 100 of them', () =>
+  expect([componentDocuments({}, {}, skillsHeld(100)).length, componentDocuments({}, {}, skillsHeld(101))]).toEqual([
+    100,
+    [],
+  ]));
 
 it('gives no requested tools when the file of a skill, also a root SKILL.md, was not read', () =>
   expect(

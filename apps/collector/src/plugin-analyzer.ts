@@ -201,21 +201,28 @@ const rootSkill = (plugin: PluginManifest, { root, skills }: Inspection['directo
 const skillFoldersOf = (plugin: PluginManifest, directories: Inspection['directories'], items: ComponentItems) =>
   rootSkill(plugin, directories) ? [''] : items.skills;
 
-// A README in an agents folder describes the agents and is no agent of its own.
+// A README in an agents folder describes the agents: it gives no agent name and names no tools of its own.
 const agentFilesOf = (items: ComponentItems) =>
   items.agents.filter((path) => stem(path, '.md').toLowerCase() !== 'readme');
 
-/** The SKILL.md of each skill and each agent file of the plugin, by path relative to its folder, to read into `reads`. */
+// At 25 files a request, four requests per plugin at most, so a plugin's own size cannot spend the run's request cap.
+const maxDocuments = 100;
+
+/**
+ * The SKILL.md of each skill and each agent file of the plugin, by path relative to its folder, to read into `reads`;
+ * none past `maxDocuments`, which leaves the plugin without requested tools.
+ */
 export function componentDocuments(
   plugin: PluginManifest,
   directories: Inspection['directories'],
   reads: ComponentReads,
 ): string[] {
   const items = componentItems(plugin, reads);
-  return [
+  const documents = [
     ...skillFoldersOf(plugin, directories, items).map((folder) => joinPath(folder, skillFile)),
     ...agentFilesOf(items),
   ];
+  return documents.length > maxDocuments ? [] : documents;
 }
 
 /** The keys of the valid commands of an object map, which replaces the `commands/` folder, or the command files. */
@@ -381,7 +388,7 @@ export function analyzePlugin(
   const servers = mcpServers([...parsed(configs.mcpServers), ...inline(plugin.mcpServers)]);
   const serverList = servers.map(([, config]) => config);
   const items = componentItems(plugin, reads);
-  const [skills, agents] = [skillFoldersOf(plugin, directories, items), agentFilesOf(items)];
+  const [skills, agents, agentFiles] = [skillFoldersOf(plugin, directories, items), items.agents, agentFilesOf(items)];
   const commandList = commands(plugin, reads, folders.commands);
   const workflowCode = filesAt(reads, folders.workflows, '.js', true).length > 0;
   return {
@@ -397,8 +404,8 @@ export function analyzePlugin(
       monitors: monitors([plugin.monitors, experimentalValues.monitors], parsed(configs.monitors)),
       binFiles: countEntries(directories.bin),
     },
-    componentNames: componentNames(plugin, { skills, agents, commands: commandList, servers }),
-    ...requestedTools(reads, skills, agents),
+    componentNames: componentNames(plugin, { skills, agents: agentFiles, commands: commandList, servers }),
+    ...requestedTools(reads, skills, agentFiles),
     codexSupport: codexManifest(reads),
     modules: hookModules([...parsed(configs.hooks), ...inlineHooks]),
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
