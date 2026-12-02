@@ -2002,42 +2002,52 @@ it('takes no place from another item for an item of the makers', async () => {
   expect(makersFiles(files)).toHaveLength(18);
 });
 
-/** An entry of another marketplace that pins a folder of the makers' repository at a commit. */
-const pinned = (name: string, path: string) => ({
+/** An entry of another marketplace that pins a folder of the makers' repository, under the name given, at a commit. */
+const pinned = (name: string, path: string, repository = 'CedarLoom/cedarloom') => ({
   name,
-  source: { source: 'url', url: 'https://github.com/CedarLoom/cedarloom.git', path, sha },
+  source: { source: 'url', url: `https://github.com/${repository}.git`, path, sha },
 });
 
-it("leaves out an entry of another marketplace that pins the makers' repository at a commit, which a fork may hold", async () => {
-  const world = makersWorld(1);
-  const market = z
-    .object({ name: z.string(), plugins: z.array(z.unknown()) })
-    .parse(JSON.parse(world.get('example-org/market')?.files['.claude-plugin/marketplace.json'] ?? ''));
-  world.set('example-org/market', {
-    stars: 10,
-    files: {
-      '.claude-plugin/marketplace.json': JSON.stringify({
-        ...market,
-        plugins: [pinned('own', 'plugins/own'), pinned('forked', 'plugins/forked'), ...market.plugins],
-      }),
-    },
-  });
-  const makers = world.get('CedarLoom/cedarloom');
-  world.set('CedarLoom/cedarloom', {
-    stars: 1,
-    files: { ...makers?.files, 'plugins/forked/agents/forked.md': agent('forked') },
-    pinned: { 'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own', version: '9.9.9' }) },
-  });
-  const { files } = await makersRun(world);
-  expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
-  const own = z
-    .object({ links: z.object({ source: z.string() }), listedIn: z.array(z.string()) })
-    .parse(JSON.parse(files.get('records/plugin/gh.cedarloom.cedarloom.plugins.own.json') ?? ''));
-  expect(own).toEqual({
-    links: { source: 'https://github.com/CedarLoom/cedarloom/tree/HEAD/plugins/own' },
-    listedIn: ['gh.cedarloom.cedarloom'],
-  });
-});
+it.each(['CedarLoom/cedarloom', 'Earlier-Org/cedarloom'])(
+  "leaves out an entry of another marketplace that pins the makers' repository as %s at a commit, which a fork may hold",
+  async (repository) => {
+    const world = makersWorld(1);
+    const market = z
+      .object({ name: z.string(), plugins: z.array(z.unknown()) })
+      .parse(JSON.parse(world.get('example-org/market')?.files['.claude-plugin/marketplace.json'] ?? ''));
+    world.set('example-org/market', {
+      stars: 10,
+      files: {
+        '.claude-plugin/marketplace.json': JSON.stringify({
+          ...market,
+          plugins: [
+            pinned('own', 'plugins/own', repository),
+            pinned('forked', 'plugins/forked', repository),
+            ...market.plugins,
+          ],
+        }),
+      },
+    });
+    const makers = world.get('CedarLoom/cedarloom');
+    world.set('CedarLoom/cedarloom', {
+      stars: 1,
+      files: { ...makers?.files, 'plugins/forked/agents/forked.md': agent('forked') },
+      pinned: { 'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own', version: '9.9.9' }) },
+    });
+    const current = world.get('CedarLoom/cedarloom');
+    if (repository !== 'CedarLoom/cedarloom' && current !== undefined)
+      world.set(repository, { ...current, renamedTo: 'CedarLoom/cedarloom' });
+    const { files } = await makersRun(world);
+    expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
+    const own = z
+      .object({ links: z.object({ source: z.string() }), listedIn: z.array(z.string()) })
+      .parse(JSON.parse(files.get('records/plugin/gh.cedarloom.cedarloom.plugins.own.json') ?? ''));
+    expect(own).toEqual({
+      links: { source: 'https://github.com/CedarLoom/cedarloom/tree/HEAD/plugins/own' },
+      listedIn: ['gh.cedarloom.cedarloom'],
+    });
+  },
+);
 
 it("leaves out the plugin and listed skills of a topic marketplace of one plugin that pins the makers' repository at a commit", async () => {
   const world = makersWorld(1);

@@ -783,6 +783,11 @@ function fromMakersOrOthers(log: (line: string) => void): (candidate: Candidate)
   };
 }
 
+/** The candidates under their current names, guarded again, as a listing may name a makers' repository by an old name. */
+function underCurrentNames(candidates: readonly Candidate[], renames: Renames, log: (line: string) => void) {
+  return currentNames(candidates, renames).filter(fromMakersOrOthers(log));
+}
+
 /** The repositories to inspect at their root: those topic search finds and the makers', none of them excluded. */
 async function topicSearch(client: HttpClient, { topics, excluded }: CollectOptions, refuse: Refuse) {
   // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
@@ -800,7 +805,7 @@ async function topicSearch(client: HttpClient, { topics, excluded }: CollectOpti
  */
 async function withTopicListings(
   client: HttpClient,
-  runDate: string,
+  { runAt, log }: CollectOptions,
   {
     fromSources,
     topics,
@@ -817,10 +822,10 @@ async function withTopicListings(
   const elsewhere = uniqueRepositories(topicListings.filter(isLocated).map(({ location }) => location)).filter(
     (repository) => !facts.has(repositoryId(repository)) && !renames.has(repositoryId(repository)),
   );
-  const read = await readFacts(client, elsewhere, runDate);
+  const read = await readFacts(client, elsewhere, runAt.slice(0, 10));
   for (const [id, found] of read.facts) facts.set(id, found);
   for (const [id, current] of read.renames) renames.set(id, current);
-  return joinRootPlugins(currentNames([...fromSources, ...topicListings], renames));
+  return joinRootPlugins(underCurrentNames([...fromSources, ...topicListings], renames, log));
 }
 
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
@@ -847,14 +852,14 @@ export async function collect(
   const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
   const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, { facts, renames }));
   const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
-  const sourced = await withTopicListings(client, runDate, { fromSources, topics, facts, renames });
+  const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
   const merged = mergeCandidates(sourced);
   const excluded = withEarlierNames(options.excluded, renames);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   const containers = listedContainers(listed, merged);
   const reading: Reading = { client, refuse, build: recordBuilder(runDate, refuse, containers), containers };
   const found: Candidate[] = [];
-  const topicFound = topicItems(containers, { ...topics, found: currentNames(topics.found, renames) });
+  const topicFound = topicItems(containers, { ...topics, found: underCurrentNames(topics.found, renames, log) });
   const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
   const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
   const all = mergeCandidates([...sourced, ...found, ...topicFound]);
