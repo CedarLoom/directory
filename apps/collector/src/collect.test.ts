@@ -1428,6 +1428,9 @@ const expectedFacts = [
       monitors: 0,
       binFiles: 0,
     },
+    componentNames: { skills: ['skill-0'], agents: ['agent-0'], commands: ['review'], mcpServers: ['api', 'docs'] },
+    requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
+    codexSupport: false,
     dependencies: [],
     hasEvals: true,
     sourceKind: 'github',
@@ -1455,6 +1458,7 @@ const expectedFacts = [
     bodyLines: 3,
     tokens: { metadata: 38, body: 18 },
     allowedTools: ['read', 'bash'],
+    codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
   },
   {
@@ -1637,6 +1641,14 @@ it('counts the concern flags in the index row and shows the official listing on 
     flagCount: 5,
     listedOfficial: true,
   });
+});
+
+it('names the repository that holds an item in its index row', async () => {
+  const { files } = await run(fakeWorld(), '2026-11-16');
+  const row = indexFile
+    .parse(JSON.parse(files.get('index.json') ?? '{}'))
+    .items.find(({ id }) => id === 'gh.example-org.plugin-0.skills.skill-0');
+  expect({ owner: row?.owner, repo: row?.repo }).toEqual({ owner: 'example-org', repo: 'plugin-0' });
 });
 
 // Runs every tool through a shell command that fetches a script.
