@@ -62,6 +62,19 @@ function client() {
 const official = 'gh.anthropics.claude-plugins-official';
 const community = 'gh.anthropics.claude-plugins-community';
 
+/** The installs of a plugin that only the official or only the community marketplace lists. */
+const officialInstall = (plugin: string) => [
+  { marketplace: official, repository: 'anthropics/claude-plugins-official', name: 'claude-plugins-official', plugin },
+];
+const communityInstall = (plugin: string) => [
+  {
+    marketplace: community,
+    repository: 'anthropics/claude-plugins-community',
+    name: 'claude-plugins-community',
+    plugin,
+  },
+];
+
 it('reads the official marketplace and refuses an entry with an invalid name', async () => {
   const [adapter] = sourceAdapters;
   expect(await adapter?.collect(client(), () => undefined)).toEqual({
@@ -92,6 +105,7 @@ it('reads the official marketplace and refuses an entry with an invalid name', a
         links: { source: 'https://github.com/anthropics/claude-plugins-official/tree/HEAD/plugins/code-review' },
         listedIn: [official],
         provenance: ['official-marketplace'],
+        installs: officialInstall('code-review'),
         location: { owner: 'anthropics', repo: 'claude-plugins-official', path: 'plugins/code-review', ref: 'HEAD' },
         source: { kind: 'path', pin: 'marketplace-commit' },
       },
@@ -102,6 +116,7 @@ it('reads the official marketplace and refuses an entry with an invalid name', a
         links: { source: 'https://github.com/example-org/lint', homepage: 'https://claude.com/lint' },
         listedIn: [official],
         provenance: ['official-marketplace'],
+        installs: officialInstall('lint'),
         location: { owner: 'example-org', repo: 'lint', path: '', ref: sha },
         source: { kind: 'github', pin: 'sha' },
       },
@@ -121,6 +136,7 @@ it('reads the community marketplace and refuses a path out of the repository', a
       links: { source: 'https://github.com/example-org/lint' },
       listedIn: [community],
       provenance: ['community-marketplace'],
+      installs: communityInstall('lint'),
       location: { owner: 'example-org', repo: 'lint', path: '', ref: 'HEAD' },
       source: { kind: 'url', pin: 'none' },
     },
@@ -131,6 +147,7 @@ it('reads the community marketplace and refuses a path out of the repository', a
       links: { source: 'https://github.com/example-org/tools/tree/v1/plugins/deploy' },
       listedIn: [community],
       provenance: ['community-marketplace'],
+      installs: communityInstall('deploy'),
       location: { owner: 'example-org', repo: 'tools', path: 'plugins/deploy', ref: 'v1' },
       source: { kind: 'git-subdir', pin: 'ref' },
     },
@@ -141,6 +158,7 @@ it('reads the community marketplace and refuses a path out of the repository', a
       links: {},
       listedIn: [community],
       provenance: ['community-marketplace'],
+      installs: communityInstall('helper'),
       source: { kind: 'npm', pin: 'version' },
     },
   ]);

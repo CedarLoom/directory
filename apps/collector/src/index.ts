@@ -34,6 +34,9 @@ const registryRequestCap = 2000;
 // The cheapest text model the Gemini API free tier offers new projects: https://ai.google.dev/gemini-api/docs/pricing
 const defaultSummaryModel = 'gemini-3.1-flash-lite';
 const defaultSummaryCalls = 50;
+// Half of the collect job's 120 minutes: the sources take about 20, a call started before the budget ends up to 5 with
+// its retries, and validate and the upload a few, which leaves a margin of more than half an hour.
+const defaultSummaryMinutes = 60;
 
 /** sysexits codes: usage 64, bad data 65, missing input 66, internal error 70; 1 when a source stopped the run. */
 function exitCode(error: unknown): number {
@@ -62,19 +65,24 @@ function setting(name: string): string | undefined {
 }
 
 /**
- * The summary step as the environment sets it: `GEMINI_API_KEY` turns it on, `SUMMARY_MODEL` names the model and
- * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries.
+ * The summary step as the environment sets it: `GEMINI_API_KEY` turns it on, `SUMMARY_MODEL` names the model,
+ * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries, and
+ * `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
  */
 function summarySettings(): SummarySettings {
   const model = setting('SUMMARY_MODEL') ?? defaultSummaryModel;
   if (!summaryModel.safeParse(model).success) program.error('collect: SUMMARY_MODEL is no model id');
   const calls = setting('SUMMARY_MAX_CALLS') ?? String(defaultSummaryCalls);
   if (!/^\d{1,4}$/.test(calls)) program.error('collect: SUMMARY_MAX_CALLS is no count from 0 to 9999');
+  const minutes = setting('SUMMARY_MAX_MINUTES') ?? String(defaultSummaryMinutes);
+  if (!/^\d{1,4}$/.test(minutes)) program.error('collect: SUMMARY_MAX_MINUTES is no count from 0 to 9999');
   const apiKey = setting('GEMINI_API_KEY');
   return {
     generate: apiKey === undefined ? undefined : geminiSummaryModel({ apiKey, fetch, clock: systemClock, log }),
     model,
     maxCalls: Number(calls),
+    maxMinutes: Number(minutes),
+    now: () => systemClock.now(),
   };
 }
 

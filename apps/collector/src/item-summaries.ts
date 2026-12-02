@@ -41,6 +41,10 @@ export interface SummarySettings {
   model: string;
   /** The most requests to the model in one run. */
   maxCalls: number;
+  /** Minutes from the step's start after which it starts no request, so a slow model leaves time for the later steps. */
+  maxMinutes: number;
+  /** The current time in milliseconds. */
+  now: () => number;
 }
 
 /** What the summary step did in one run. */
@@ -139,6 +143,15 @@ interface SummaryStep {
   run: SummaryRun;
   generatedAt: string;
   log: (line: string) => void;
+  /** The time after which the step starts no request. */
+  deadline: number;
+}
+
+/** Why the step sends no further request: an earlier stop, the call cap or the spent time budget. */
+function stopReason({ settings, run, deadline }: SummaryStep): SummaryRun['stopped'] {
+  if (run.stopped !== undefined) return run.stopped;
+  if (run.calls >= settings.maxCalls) return 'call-cap';
+  return settings.now() >= deadline ? 'time-budget' : undefined;
 }
 
 /** The record with the last run's summary, unchecked, once the step sends no further request. */
@@ -200,8 +213,11 @@ async function summarizeOne(
   if (last !== undefined) return last;
   // A summary of an earlier source text no longer describes the item.
   const current = before.summary?.sourceHash === sourceHash ? before.summary : undefined;
-  if (run.stopped === undefined && run.calls >= settings.maxCalls) run.stopped = 'call-cap';
-  if (run.stopped !== undefined) return kept(step, record, current);
+  const stopped = stopReason(step);
+  if (stopped !== undefined) {
+    run.stopped = stopped;
+    return kept(step, record, current);
+  }
   run.calls += 1;
   if (truncated) run.truncated += 1;
   const generated = await ask(step, record, source);
@@ -236,10 +252,10 @@ export interface SummaryOptions {
 
 /**
  * Adds a summary to each record: the last run's when its source text, model and prompt are unchanged, else a new one
- * from the model, one request at a time up to the call cap, unless the model's answer for the same text was dropped
- * before.
- * Past the cap and after a refused or failed request, the last run's summary stays for a source text that did not
- * change; without an API key, whose run reads no source text, every one stays.
+ * from the model, one request at a time up to the call cap and the time budget, unless the model's answer for the same
+ * text was dropped before.
+ * Past the cap or the budget and after a refused or failed request, the last run's summary stays for a source text that
+ * did not change; without an API key, whose run reads no source text, every one stays.
  */
 export async function summarize(
   records: readonly ItemRecord[],
@@ -264,8 +280,9 @@ export async function summarize(
     });
     return { records: withLastRun, run };
   }
+  const deadline = settings.now() + settings.maxMinutes * 60_000;
   const sources = await readSources(records);
-  const step: SummaryStep = { settings: { ...settings, generate }, run, generatedAt, log };
+  const step: SummaryStep = { settings: { ...settings, generate }, run, generatedAt, log, deadline };
   // One request at a time, so the call cap holds and the run stays within the rate limit.
   const summarized = await records.reduce<Promise<ItemRecord[]>>(async (earlier, record, index) => {
     const done = await earlier;

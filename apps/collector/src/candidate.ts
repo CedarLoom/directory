@@ -4,6 +4,14 @@ import type { HookFileFacts } from './hook-analyzer.ts';
 import type { MarketplaceEntries } from './marketplace-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 
+/** A marketplace that lists a plugin: its id, its repository, the `name` of its file and the name of the plugin's entry. */
+interface Install {
+  marketplace: string;
+  repository: string;
+  name: string;
+  plugin: string;
+}
+
 /** A candidate GitHub holds; only these get records. */
 export type Located = Candidate & { location: GitHubLocation };
 
@@ -20,6 +28,8 @@ export interface Candidate {
   /** Ids of the marketplaces that list the item. */
   listedIn: string[];
   provenance: SourceId[];
+  /** A plugin's marketplaces on GitHub with what their install commands name, by marketplace id. */
+  installs?: Install[];
   /** A plugin's source kind and pin as its marketplace entry sets them. */
   source?: { kind: SourceKind; pin: Pin };
   /**
@@ -39,6 +49,12 @@ function union<T>(first: readonly T[], second: readonly T[]): T[] {
   return [...new Set([...first, ...second])];
 }
 
+/** The installs of both, one per marketplace, ordered by marketplace id so a change in source order changes no record. */
+function installUnion(first: readonly Install[], second: readonly Install[]): Install[] {
+  const byMarketplace = new Map([...second, ...first].map((install) => [install.marketplace, install]));
+  return [...byMarketplace.values()].toSorted((one, other) => (one.marketplace < other.marketplace ? -1 : 1));
+}
+
 /**
  * Joins candidates of one kind and id, such as a plugin two marketplaces list, keeping the first one's facts but an entry
  * license, which only the entry in the plugin's own repository carries.
@@ -49,6 +65,7 @@ export function mergeCandidates(candidates: readonly Candidate[]): Candidate[] {
     const key = `${candidate.kind} ${candidate.id}`;
     const seen = merged.get(key);
     const entryLicense = seen?.entryLicense ?? candidate.entryLicense;
+    const installs = installUnion(seen?.installs ?? [], candidate.installs ?? []);
     merged.set(
       key,
       seen === undefined
@@ -58,6 +75,7 @@ export function mergeCandidates(candidates: readonly Candidate[]): Candidate[] {
             listedIn: union(seen.listedIn, candidate.listedIn),
             provenance: union(seen.provenance, candidate.provenance),
             ...(entryLicense === undefined ? {} : { entryLicense }),
+            ...(installs.length === 0 ? {} : { installs }),
           },
     );
   }

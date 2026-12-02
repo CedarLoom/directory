@@ -5,7 +5,7 @@ import type { ColumnId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
 export const kindLabels = {
-  marketplace: msg({ id: 'kind.marketplace', message: 'Marketplace' }),
+  marketplace: msg({ id: 'kind.marketplace', message: 'Catalog' }),
   plugin: msg({ id: 'kind.plugin', message: 'Plugin' }),
   skill: msg({ id: 'kind.skill', message: 'Skill' }),
   agent: msg({ id: 'kind.agent', message: 'Agent' }),
@@ -15,7 +15,7 @@ export const kindLabels = {
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const kindPluralLabels = {
-  marketplace: msg({ id: 'kinds.marketplace', message: 'Marketplaces' }),
+  marketplace: msg({ id: 'kinds.marketplace', message: 'Catalogs' }),
   plugin: msg({ id: 'kinds.plugin', message: 'Plugins' }),
   skill: msg({ id: 'kinds.skill', message: 'Skills' }),
   agent: msg({ id: 'kinds.agent', message: 'Agents' }),
@@ -121,7 +121,7 @@ export const flagLabels = {
   }),
   'listed-official-marketplace': msg({
     id: 'flag.listed-official-marketplace',
-    message: 'Listed in the official Anthropic marketplace.',
+    message: 'Listed in the official Anthropic catalog.',
   }),
 } satisfies Record<Flag, MessageDescriptor>;
 

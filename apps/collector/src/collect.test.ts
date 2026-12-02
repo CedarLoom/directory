@@ -295,7 +295,13 @@ function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
   });
 }
 
-const noApiKey: SummarySettings = { generate: undefined, model: 'gemini-3.1-flash-lite', maxCalls: 50 };
+const noApiKey: SummarySettings = {
+  generate: undefined,
+  model: 'gemini-3.1-flash-lite',
+  maxCalls: 50,
+  maxMinutes: 60,
+  now: () => 0,
+};
 
 async function run(
   world: World,
@@ -351,7 +357,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 6,
+    schemaVersion: 7,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -1028,6 +1034,51 @@ it('keeps the pinned manifest of a listed plugin that is also a topic repository
   ).toEqual({ container: 'gh.example-org.pinned', license: withheld });
 });
 
+it('shows a topic marketplace of one plugin as that plugin, whatever its rank, and one of two plugins as itself', async () => {
+  const world = fakeWorld();
+  world.set('example-org/solo', {
+    stars: 1,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'solo-market',
+        plugins: [{ name: 'solo', source: './' }],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'solo' }),
+    },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
+  const plugin = files.get('records/plugin/gh.example-org.solo._.solo.json');
+  expect({
+    oneMarketplace: files.has('records/marketplace/gh.example-org.solo.json'),
+    twoMarketplace: files.has('records/marketplace/gh.example-org.market-0.json'),
+    plugin: z.object({ listedIn: z.unknown(), installs: z.unknown() }).parse(JSON.parse(plugin ?? '')),
+  }).toEqual({
+    oneMarketplace: false,
+    twoMarketplace: true,
+    plugin: {
+      listedIn: ['gh.example-org.solo'],
+      installs: [
+        { marketplace: 'gh.example-org.solo', repository: 'example-org/solo', name: 'solo-market', plugin: 'solo' },
+      ],
+    },
+  });
+});
+
+it.each([
+  { name: 'from npm', entry: { name: 'solo', source: { source: 'npm', package: 'solo-pkg', version: '1.0.0' } } },
+  { name: 'that the contracts refuse', entry: { name: 'solo' } },
+])('keeps the record of a topic marketplace of one plugin $name, which gets no record', async ({ entry }) => {
+  const world = fakeWorld();
+  world.set('example-org/solo', {
+    stars: 1,
+    files: { '.claude-plugin/marketplace.json': JSON.stringify({ name: 'solo-market', plugins: [entry] }) },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
+  expect([...files.keys()].filter((path) => path.startsWith('records/') && path.includes('solo'))).toEqual([
+    'records/marketplace/gh.example-org.solo.json',
+  ]);
+});
+
 /** The fake world without the listed plugins' agents, so the agent of `example-org/market` is selected though its plugin is not inspected. */
 function marketAgentWorld(): Map<string, FakeRepository> {
   const world = fakeWorld();
@@ -1260,7 +1311,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     return { text: 'Reviews code.' };
   };
   const { files, report } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000 },
+    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
   });
   const summary = (path: string) =>
     z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
@@ -1381,6 +1432,15 @@ const expectedFacts = [
     hasEvals: true,
     sourceKind: 'github',
     pin: 'none',
+    installs: [
+      {
+        marketplace: 'gh.anthropics.claude-plugins-official',
+        repository: 'anthropics/claude-plugins-official',
+        name: 'claude-plugins-official',
+        plugin: 'plugin-0',
+      },
+      { marketplace: 'gh.example-org.market', repository: 'example-org/market', name: 'market', plugin: 'plugin-0' },
+    ],
   },
   {
     id: 'gh.example-org.plugin-0.skills.skill-0',
@@ -1896,4 +1956,28 @@ it("leaves out an entry of another marketplace that pins the makers' repository 
     links: { source: 'https://github.com/CedarLoom/cedarloom/tree/HEAD/plugins/own' },
     listedIn: ['gh.cedarloom.cedarloom'],
   });
+});
+
+it("leaves out the plugin and listed skills of a topic marketplace of one plugin that pins the makers' repository at a commit", async () => {
+  const world = makersWorld(1);
+  world.set('example-org/solo', {
+    stars: 1,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'solo-market',
+        plugins: [{ ...pinned('forked', 'plugins/forked'), skills: ['./skills/listed'] }],
+      }),
+    },
+  });
+  const makers = world.get('CedarLoom/cedarloom');
+  world.set('CedarLoom/cedarloom', {
+    stars: 1,
+    files: {
+      ...makers?.files,
+      'plugins/forked/agents/forked.md': agent('forked'),
+      'plugins/forked/skills/listed/SKILL.md': `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
+  expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
 });
