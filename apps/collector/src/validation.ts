@@ -27,6 +27,8 @@ const fileCap = 64 * 1024;
 const indexCap = 2 * 1024 * 1024;
 // More vanished items than this share of the published ones of a kind points to a broken source, not to upstream removals.
 const vanishedShare = 0.2;
+// Vanished items a kind may always lose, so that ordinary churn of a small kind passes the share.
+const vanishedFloor = 2;
 // Files that only publish writes, from the run and the published data.
 const publishedOnly = new Set(['meta.json', 'departures.json', 'LICENSE']);
 
@@ -93,7 +95,7 @@ function reportRefusals(items: readonly IndexRow[], reported: RunReport['items']
   });
 }
 
-/** Each kind that lost more than the vanished share of its published items, which a source that changed its format can empty, with its line. */
+/** Each kind that lost every published item, or more than the vanished share and the vanished floor of them, which a source that changed its format can empty, with its line. */
 function vanishedKinds(
   items: readonly IndexRow[],
   publishedIndex: string | undefined,
@@ -104,11 +106,15 @@ function vanishedKinds(
   const byKind = Map.groupBy(published, (key) => key.slice(0, key.indexOf('/')));
   return [...byKind].flatMap(([itemKind, keys]) => {
     const vanished = keys.filter((key) => !after.has(key)).length;
-    return vanished > keys.length * vanishedShare
+    // An emptied kind is refused however small, as the floor would let a source that broke empty a kind of 1 or 2.
+    if (vanished === keys.length) {
+      return [{ kind: itemKind, line: `index.json: all ${vanished} published ${itemKind} items vanished` }];
+    }
+    return vanished > vanishedFloor && vanished > keys.length * vanishedShare
       ? [
           {
             kind: itemKind,
-            line: `index.json: ${vanished} of ${keys.length} published ${itemKind} items vanished, more than ${vanishedShare * 100} percent`,
+            line: `index.json: ${vanished} of ${keys.length} published ${itemKind} items vanished, more than ${vanishedShare * 100} percent and more than ${vanishedFloor}`,
           },
         ]
       : [];

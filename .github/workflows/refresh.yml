@@ -7,6 +7,17 @@ on:
     - cron: "17 4 * * *"
       timezone: Europe/Berlin
   workflow_dispatch:
+    inputs:
+      allow-removals:
+        description: >-
+          Lets this one run publish removals beyond the validate guard, for a planned change such as a cap change or a
+          rollback
+        type: boolean
+        default: false
+      removal-kinds:
+        description: The kinds whose removals allow-removals accepts, a comma list such as skill
+        type: string
+        required: false
 
 permissions: {}
 
@@ -23,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     # The request caps allow 2,600 requests at one a second, plus the waits of the retries.
     timeout-minutes: 120
-    # Holds EXCLUSIONS_KEY.
+    # Holds EXCLUSIONS_KEY and GEMINI_API_KEY.
     environment: refresh
     permissions:
       contents: read
@@ -55,13 +66,25 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EXCLUSIONS_KEY: ${{ secrets.EXCLUSIONS_KEY }}
+          # Turns on the item summaries; without it, each record keeps its last summary.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Optional; an unset variable reaches the collector as an empty value, which keeps its default.
+          SUMMARY_MODEL: ${{ vars.SUMMARY_MODEL }}
+          SUMMARY_MAX_CALLS: ${{ vars.SUMMARY_MAX_CALLS }}
         run: >-
           node apps/collector/src/index.ts collect --out "$RUNNER_TEMP/run/candidate" --previous "$RUNNER_TEMP/published"
           > "$RUNNER_TEMP/run/report.json"
       - name: Validate
-        run: >-
-          node apps/collector/src/index.ts validate --candidate "$RUNNER_TEMP/run/candidate"
-          --report "$RUNNER_TEMP/run/report.json" --published "$RUNNER_TEMP/published"
+        env:
+          # Only a manual run sets it; a scheduled run has no inputs.
+          ALLOW_REMOVALS: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-removals }}
+          REMOVAL_KINDS: ${{ inputs.removal-kinds }}
+        # validate refuses an empty or unknown kind, so allow-removals without removal-kinds stops the run.
+        run: |
+          set --
+          if [ "$ALLOW_REMOVALS" = true ]; then set -- --allow-removals "$REMOVAL_KINDS"; fi
+          node apps/collector/src/index.ts validate --candidate "$RUNNER_TEMP/run/candidate" \
+            --report "$RUNNER_TEMP/run/report.json" --published "$RUNNER_TEMP/published" "$@"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: run
