@@ -83,11 +83,19 @@ async function run(
   {
     generate,
     maxCalls = 50,
+    maxMinutes = 60,
+    now = () => 0,
     previous = new Map<string, string>(),
-  }: Partial<{ generate: SummaryModel; maxCalls: number; previous: Map<string, string> }>,
+  }: Partial<{
+    generate: SummaryModel;
+    maxCalls: number;
+    maxMinutes: number;
+    now: () => number;
+    previous: Map<string, string>;
+  }>,
 ) {
   const result = await summarize(records, {
-    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls },
+    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls, maxMinutes, now },
     previous,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
@@ -137,6 +145,34 @@ it('sends no request past the call cap and keeps only the summaries of an unchan
       dropped: 0,
       truncated: 0,
       stopped: 'call-cap',
+    },
+  });
+});
+
+it('starts no request once the time budget is spent and keeps what it generated', async () => {
+  const clock = { time: 0 };
+  // Each answer takes two minutes, as a request with its retries may on a slow day.
+  const slow: SummaryModel = async () => {
+    clock.time += 120_000;
+    return written;
+  };
+  const result = await run([record('format'), record('test'), record('lint')], ['Format.', 'Test.', source], {
+    generate: slow,
+    maxMinutes: 3,
+    now: () => clock.time,
+    previous: previousRun([['lint', byEarlierModel]]),
+  });
+  expect(result).toEqual({
+    summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.', earlier.text],
+    run: {
+      model: 'gemini-3.1-flash-lite',
+      calls: 2,
+      generated: 2,
+      reused: 0,
+      kept: 1,
+      dropped: 0,
+      truncated: 0,
+      stopped: 'time-budget',
     },
   });
 });
@@ -254,7 +290,7 @@ it.each([
 /** The options of a run of `lint` and `format`, whose source text changed since the last run. */
 function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
   return {
-    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 50 },
+    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 50, maxMinutes: 60, now: () => 0 },
     previous,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [source, `${source} It also fixes them.`],
