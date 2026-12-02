@@ -58,12 +58,13 @@ function popularityFiles(
   return { files, popularity };
 }
 
-function indexRow({ value, owner }: ItemRecord, popularity: Popularity | undefined) {
+function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity | undefined) {
   return {
     id: value.id,
     kind: value.kind,
     name: value.name,
     owner,
+    repo: location.repo,
     score: value.score.total,
     ...(popularity === undefined ? {} : { stars: popularity.stars }),
     ...(popularity?.gained === undefined ? {} : { starsGained30d: popularity.gained }),

@@ -8,6 +8,7 @@ z.config({ jitless: true });
 export const columnIds = [
   'score',
   'name',
+  'repository',
   'kind',
   'licenseClass',
   'pushedAt',
@@ -31,7 +32,16 @@ export const defaultSearch = {
   noFlags: false,
   official: false,
   sort: 'score.desc',
-  cols: ['score', 'name', 'kind', 'licenseClass', 'pushedAt', 'listedOfficial', 'flagCount'] as ColumnId[],
+  cols: [
+    'score',
+    'name',
+    'repository',
+    'kind',
+    'licenseClass',
+    'pushedAt',
+    'listedOfficial',
+    'flagCount',
+  ] as ColumnId[],
   page: 1,
 };
 

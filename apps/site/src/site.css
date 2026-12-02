@@ -104,6 +104,48 @@ body {
   flex-direction: row-reverse;
 }
 
+.list-row {
+  position: relative;
+}
+
+/* Part of the item link that covers its row, so the whole row opens the item. */
+.row-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.list-row:hover .row-name {
+  text-decoration: underline;
+}
+
+.list-row:has(:focus-visible) {
+  background-color: var(--tr-hover-bg);
+}
+
+/* Above the item link's cover, so the repository link stays a link of its own. */
+.row-aside {
+  position: relative;
+  z-index: 1;
+}
+
+.row-aside a {
+  color: var(--muted);
+}
+
+.cell-text {
+  max-inline-size: 20rem;
+}
+
+/* One line per row where the screen is wide enough; the title holds the full text. */
+@media (min-width: 48em) {
+  .cell-text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 /* Mantine's default input size reads this variable. */
 .mantine-Input-wrapper {
   --input-height-sm: max(2.25rem, var(--size-field));
