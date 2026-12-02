@@ -7,7 +7,7 @@ import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
 import { columnLabels, kindLabels, licenseClassLabels } from '../labels.ts';
 import type { ColumnId } from '../list-search.ts';
-import { LastPush, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
+import { LastPush, MakersMark, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { features } from './table-features.ts';
 
@@ -17,12 +17,20 @@ const AnchorLink = createLink(Anchor);
 // The item link covers its whole row (site.css), so a click anywhere in the row opens the item.
 function NameCell({ row }: { row: Row }) {
   return (
-    <AnchorLink to="/$kind/$id/" params={{ kind: row.kind, id: row.id }}>
-      <span className="row-name cell-text" title={row.name}>
-        {row.name}
-      </span>
-      <span className="row-cover" />
-    </AnchorLink>
+    <>
+      <AnchorLink to="/$kind/$id/" params={{ kind: row.kind, id: row.id }}>
+        <span className="row-name cell-text" title={row.name}>
+          {row.name}
+        </span>
+        <span className="row-cover" />
+      </AnchorLink>
+      {row.fromMakers === true && (
+        <>
+          <br />
+          <MakersMark />
+        </>
+      )}
+    </>
   );
 }
 

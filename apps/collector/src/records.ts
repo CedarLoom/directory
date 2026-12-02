@@ -15,10 +15,11 @@ import { currentRubric, type Scorable, type Score, score } from '@directory/scor
 import type { z } from 'zod';
 import { analyzeAgent } from './agent-analyzer.ts';
 import type { Candidate, Located } from './candidate.ts';
-import { repositoryId } from './github-location.ts';
+import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { ComponentReads } from './component-reads.ts';
 import type { HookFileFacts } from './hook-analyzer.ts';
 import type { SkillFolders } from './item-files.ts';
+import { isFromMakers } from './makers.ts';
 import {
   type Assessment,
   agentAssessment,
@@ -40,13 +41,16 @@ import { analyzeSkill } from './skill-analyzer.ts';
 
 export type ItemKind = Candidate['kind'];
 
-/** A record that passed its contract, the repository whose popularity file it points to and that repository's owner and name. */
+/**
+ * A record that passed its contract, where the item lives, the repository whose popularity file it points to and that
+ * repository's owner.
+ */
 export interface ItemRecord {
   kind: ItemKind;
   id: string;
+  location: GitHubLocation;
   repository: string;
   owner: string;
-  repo: string;
   value: RecordValue & { score: Score };
 }
 
@@ -104,6 +108,7 @@ function baseFields(
     links: candidate.links,
     ...(candidate.container === undefined ? {} : { container: candidate.container }),
     listedIn: candidate.listedIn,
+    ...(isFromMakers(candidate.location) ? { fromMakers: true as const } : {}),
     license: licenseOf(facts.license, {
       ...license,
       container: containerLicense,
@@ -291,9 +296,9 @@ export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   return {
     kind: input.kind,
     id,
+    location,
     repository: repositoryId(location),
     owner: location.owner,
-    repo: location.repo,
     value: recordValue(input, runDate),
   };
 }

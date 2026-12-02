@@ -58,19 +58,20 @@ function popularityFiles(
   return { files, popularity };
 }
 
-function indexRow({ value, owner, repo }: ItemRecord, popularity: Popularity | undefined) {
+function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity | undefined) {
   return {
     id: value.id,
     kind: value.kind,
     name: value.name,
     owner,
-    repo,
+    repo: location.repo,
     score: value.score.total,
     ...(popularity === undefined ? {} : { stars: popularity.stars }),
     ...(popularity?.gained === undefined ? {} : { starsGained30d: popularity.gained }),
     licenseClass: value.license.withheld === true ? 'withheld' : value.license.class,
     fit: value.cedarloomFit.label,
     listedOfficial: value.listedIn.includes(officialMarketplace),
+    ...(value.fromMakers === undefined ? {} : { fromMakers: value.fromMakers }),
     ...(value.maintenance === undefined ? {} : { pushedAt: value.maintenance.pushedAt }),
     archived: value.maintenance?.archived ?? false,
     // The official listing is a flag that adds points, shown as listedOfficial rather than counted as a concern.

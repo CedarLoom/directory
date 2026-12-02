@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { Kind, LicenseClass, Maintenance } from './data-types.ts';
-import { kinds, licenseClasses, maintenanceStates } from './vocabulary.ts';
+import type { LicenseClass, Maintenance } from './data-types.ts';
+import { licenseClasses, maintenanceStates } from './vocabulary.ts';
 
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
@@ -21,7 +21,6 @@ export type ColumnId = (typeof columnIds)[number];
 
 export const defaultSearch = {
   q: '',
-  kinds: [] as Kind[],
   tag: '',
   license: [] as LicenseClass[],
   maintenance: [] as Maintenance[],
@@ -58,7 +57,6 @@ function bound(schema: z.ZodNumber) {
 /** The list route's search parameters: the whole table state, so a reload or a shared link restores it. */
 export const listSearch = z.object({
   q: field(z.string().max(200), defaultSearch.q),
-  kinds: field(z.array(z.enum(kinds)), defaultSearch.kinds),
   tag: field(z.string().max(64), defaultSearch.tag),
   license: field(z.array(z.enum(licenseClasses)), defaultSearch.license),
   maintenance: field(z.array(z.enum(maintenanceStates)), defaultSearch.maintenance),
