@@ -1,13 +1,16 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Container, Group, Text } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
+import type { Kind } from '../data-types.ts';
 import { kindPluralLabels } from '../labels.ts';
-import { kinds } from '../vocabulary.ts';
 import { RepoWidget } from './RepoWidget.tsx';
 
 const NavLink = createLink(Anchor);
 
-/** The site name, the links to every list and the method page, and the repository link. */
+// Marketplaces and output styles stay reachable from the front page's counts.
+const navKinds: readonly Kind[] = ['skill', 'plugin', 'agent', 'hook', 'mcp-server'];
+
+/** The site name, the links to the front page, the main lists and the method page, and the repository link. */
 export function SiteHeader() {
   const { i18n, t } = useLingui();
   return (
@@ -21,10 +24,13 @@ export function SiteHeader() {
             <Group gap="md" wrap="wrap">
               <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
                 <strong>
-                  <Trans id="nav.home">CedarLoom Directory</Trans>
+                  <Trans id="nav.brand">CedarLoom Directory</Trans>
                 </strong>
               </NavLink>
-              {kinds.map((kind) => (
+              <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
+                <Trans id="nav.home">Home</Trans>
+              </NavLink>
+              {navKinds.map((kind) => (
                 <NavLink
                   key={kind}
                   to="/$kind/"

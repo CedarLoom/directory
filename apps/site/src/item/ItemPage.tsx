@@ -2,11 +2,12 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Group, Stack, Text, Title } from '@mantine/core';
 import type { ItemRecord, Rubric } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
-import { SeverityBadge } from '../glance/GlanceValues.tsx';
+import { MakersMark, SeverityBadge } from '../glance/GlanceValues.tsx';
 import type { Item } from '../item-data.ts';
 import { flagLabels, severityLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
+import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { ItemSummary } from './ItemSummary.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
@@ -69,7 +70,7 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
   );
 }
 
-/** One item: its facts at a glance, its flags, links, why it has its score, all facts, score breakdown and score history. */
+/** One item: its generated summary, its facts at a glance, its flags, links, why it has its score, all facts, score breakdown and score history. */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
   const { record, history, popularity, rubric } = item;
@@ -78,6 +79,8 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   return (
     <Stack gap="lg">
       <Title order={1}>{record.name}</Title>
+      {record.fromMakers === true && <MakersMark />}
+      {record.summary !== undefined && <GeneratedSummary kind={record.kind} summary={record.summary} />}
       <ItemSummary record={record} rubric={rubric} />
       <Flags flags={record.flags} rubric={rubric} />
       <Links links={record.links} />

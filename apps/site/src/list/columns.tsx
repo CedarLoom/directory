@@ -7,7 +7,7 @@ import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
 import { columnLabels, kindLabels, licenseClassLabels } from '../labels.ts';
 import type { ColumnId } from '../list-search.ts';
-import { LastPush, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
+import { LastPush, MakersMark, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { features } from './table-features.ts';
 
 const helper = createColumnHelper<typeof features, Row>();
@@ -15,9 +15,17 @@ const AnchorLink = createLink(Anchor);
 
 function NameCell({ row }: { row: Row }) {
   return (
-    <AnchorLink to="/$kind/$id/" params={{ kind: row.kind, id: row.id }}>
-      {row.name}
-    </AnchorLink>
+    <>
+      <AnchorLink to="/$kind/$id/" params={{ kind: row.kind, id: row.id }}>
+        {row.name}
+      </AnchorLink>
+      {row.fromMakers === true && (
+        <>
+          <br />
+          <MakersMark />
+        </>
+      )}
+    </>
   );
 }
 

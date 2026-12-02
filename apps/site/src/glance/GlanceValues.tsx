@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
+import { Text } from '@mantine/core';
 import { CircleAlert, CircleCheck, Info, type LucideIcon, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { FlagSeverity, TopSeverity } from '../flag-severity.ts';
@@ -58,5 +59,14 @@ export function SafetyLine({ flagCount, top }: { flagCount: number; top: TopSeve
         {i18n._({ ...severityCountLabels[top.severity], values: { count: top.count } })}
       </SeverityBadge>
     </span>
+  );
+}
+
+/** The mark of an item from a repository of the makers, which the Directory lists whatever its rank. */
+export function MakersMark() {
+  return (
+    <Text component="span" size="sm" fw={600}>
+      <Trans id="glance.fromMakers">From the makers of this Directory</Trans>
+    </Text>
   );
 }

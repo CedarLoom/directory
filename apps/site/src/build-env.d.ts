@@ -3,6 +3,8 @@ interface ImportMetaEnv {
   readonly REPO_FACTS?: { readonly stars?: number; readonly forks?: number };
   /** The most serious counted flags of each listed item with any, by `kind/id`, read by scripts/flag-summaries.ts. */
   readonly FLAG_SUMMARIES: Readonly<Record<string, import('./flag-severity.ts').TopSeverity>>;
+  /** The rows of each front page tile, selected once per build by src/home/front-tiles.ts. */
+  readonly FRONT_TILES: import('./home/front-tiles.ts').FrontTiles;
   /** `true` when the build shows the fixture data, as no collected data is published yet. */
   readonly VITE_FIXTURE_DATA?: string;
 }

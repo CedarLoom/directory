@@ -12,14 +12,9 @@ const recordFacts = z.looseObject({
   sourceKinds: z.looseObject({ other: count }).optional(),
 });
 
-/** The sources the run's records come from, each with its read time: a source with a checkpoint keeps it, as the next run reads from there. */
+/** The sources the run's records come from, each read at the run's time. */
 function sourcesRead(report: RunReport, provenance: ReadonlySet<SourceId>) {
-  const checkpoints = new Map(report.sources.map(({ id, readAt }) => [id, readAt]));
-  return sourceId.options.flatMap((id) => {
-    // A checkpointed read that stopped without a checkpoint leaves the source out, so the next run reads all of it.
-    const readAt = checkpoints.has(id) ? checkpoints.get(id) : report.runAt;
-    return provenance.has(id) && readAt !== undefined ? [{ id, readAt }] : [];
-  });
+  return sourceId.options.filter((id) => provenance.has(id)).map((id) => ({ id, readAt: report.runAt }));
 }
 
 /** `meta.json` of the run: its time, the schema and rubric versions, the sources read and the run statistics. */
