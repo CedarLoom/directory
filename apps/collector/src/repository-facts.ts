@@ -2,11 +2,16 @@ import { gitSha, versionLabel } from '@directory/contracts';
 import { z } from 'zod';
 import type { Repository } from './github-contents.ts';
 import { queryEach } from './github-graphql.ts';
-import { repositoryId } from './github-location.ts';
+import { parseRepository, repositoryId } from './github-location.ts';
 import type { HttpClient } from './http-client.ts';
+import type { Renames } from './repository-renames.ts';
 
 const factsAnswer = z
   .object({
+    nameWithOwner: z
+      .string()
+      .transform((value) => parseRepository(value))
+      .pipe(z.object({ owner: z.string(), repo: z.string() })),
     stargazerCount: z.int().nonnegative(),
     pushedAt: z.iso.datetime().nullable(),
     isArchived: z.boolean(),
@@ -75,14 +80,17 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
   };
 }
 
-const fragments = `fragment Facts on Repository { stargazerCount pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } }`;
+const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } }`;
 
-/** Reads the facts of each repository, keyed by repository id; a repository GitHub does not find has none. */
+/**
+ * Reads the facts of each repository, keyed by the id of its current name, as GitHub answers for a renamed repository
+ * under its old name too, and the current names of the renamed ones; a repository GitHub does not find has none.
+ */
 export async function readFacts(
   client: HttpClient,
   repositories: readonly Repository[],
   runDate: string,
-): Promise<Map<string, RepositoryFacts>> {
+): Promise<{ facts: Map<string, RepositoryFacts>; renames: Renames }> {
   const since = new Date(Date.parse(runDate) - recentDays * 86_400_000).toISOString();
   const answers = await queryEach(client, repositories, {
     name: 'Facts',
@@ -94,9 +102,13 @@ export async function readFacts(
     batchSize: 50,
   });
   const facts = new Map<string, RepositoryFacts>();
+  const renames: Renames = new Map();
   for (const [index, repository] of repositories.entries()) {
     const answer = factsAnswer.parse(answers[index]);
-    if (answer !== null) facts.set(repositoryId(repository), toFacts(answer));
+    if (answer === null) continue;
+    const current = repositoryId(answer.nameWithOwner);
+    facts.set(current, toFacts(answer));
+    if (repositoryId(repository) !== current) renames.set(repositoryId(repository), answer.nameWithOwner);
   }
-  return facts;
+  return { facts, renames };
 }
