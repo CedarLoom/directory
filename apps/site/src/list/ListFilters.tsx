@@ -106,7 +106,7 @@ function SearchAndToggles({ filters, tags, onChange }: Props) {
         onChange={(event) => onChange({ noFlags: event.currentTarget.checked })}
       />
       <Checkbox
-        label={<Trans id="filter.official">Only items listed in the official marketplace</Trans>}
+        label={<Trans id="filter.official">Only items listed in the official catalog</Trans>}
         checked={filters.official}
         onChange={(event) => onChange({ official: event.currentTarget.checked })}
       />

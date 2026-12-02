@@ -619,6 +619,43 @@
         "marketplace-commit",
         "none"
       ]
+    },
+    "installs": {
+      "description": "The marketplaces on GitHub that list the plugin, by id, with what their install commands name.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "marketplace": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "description": "The id of the marketplace, as `listedIn` holds it."
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]{1,39}\\/[A-Za-z0-9._-]{1,100}$",
+            "description": "The repository that `/plugin marketplace add` names."
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$",
+            "description": "The `name` of the marketplace file, which `/plugin install <plugin>@<name>` names."
+          },
+          "plugin": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$",
+            "description": "The name of the marketplace entry, which `/plugin install <plugin>@<name>` names."
+          }
+        },
+        "required": [
+          "marketplace",
+          "repository",
+          "name",
+          "plugin"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

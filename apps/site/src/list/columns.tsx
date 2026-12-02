@@ -6,6 +6,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
 import { columnLabels, kindLabels, licenseClassLabels } from '../labels.ts';
+import { kindPaths } from '../vocabulary.ts';
 import type { ColumnId } from '../list-search.ts';
 import { LastPush, MakersMark, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { features } from './table-features.ts';
@@ -16,7 +17,7 @@ const AnchorLink = createLink(Anchor);
 function NameCell({ row }: { row: Row }) {
   return (
     <>
-      <AnchorLink to="/$kind/$id/" params={{ kind: row.kind, id: row.id }}>
+      <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[row.kind], id: row.id }}>
         {row.name}
       </AnchorLink>
       {row.fromMakers === true && (

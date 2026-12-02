@@ -23,6 +23,7 @@ export const Route = createRootRoute({
       },
       { title: t({ id: 'site.title', message: 'CedarLoom Directory' }) },
     ],
+    links: [{ rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' }],
   }),
   shellComponent: Shell,
   component: Outlet,
@@ -34,6 +35,9 @@ function Shell({ children }: { children: ReactNode }) {
     <html lang="en" {...mantineHtmlProps}>
       <head>
         <HeadContent />
+        {/* The browser bar takes the page color, as on the other CedarLoom sites. Not in head(): HeadContent keeps one meta per name. */}
+        <meta name="theme-color" content="#f6f5f3" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)" />
         <ColorSchemeScript defaultColorScheme="auto" />
       </head>
       <body>

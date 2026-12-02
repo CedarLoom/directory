@@ -4,7 +4,7 @@ import { createLink } from '@tanstack/react-router';
 import type { MetaFile } from '../data-types.ts';
 import { SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { kindPluralLabels } from '../labels.ts';
-import { kinds } from '../vocabulary.ts';
+import { kindPaths, kinds } from '../vocabulary.ts';
 import type { FrontTiles } from './front-tiles.ts';
 import { Tile } from './Tile.tsx';
 
@@ -34,7 +34,7 @@ function Intro({ meta, dataDate }: { meta: MetaFile; dataDate: string }) {
       <ul className="kind-counts">
         {kinds.map((kind) => (
           <li key={kind}>
-            <AnchorLink to="/$kind/" params={{ kind }}>
+            <AnchorLink to="/$kind/" params={{ kind: kindPaths[kind] }}>
               <strong>{i18n.number(meta.stats.itemsByKind[kind])}</strong>&nbsp;{i18n._(kindPluralLabels[kind])}
             </AnchorLink>
           </li>

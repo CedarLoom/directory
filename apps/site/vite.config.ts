@@ -9,6 +9,8 @@ import { flagSummary } from './scripts/flag-summaries.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
+import { movedCatalogs } from './src/moved-catalogs.ts';
+import { kindPaths } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
 
@@ -29,8 +31,10 @@ function validatedData() {
   const used = new Set<string>();
   const tileItems: TileItem[] = [];
   const summaries: Record<string, TopSeverity> = {};
+  const records = [];
   for (const row of index.items) {
     const record = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
+    records.push(record);
     for (const entry of record.popularity) if ('ref' in entry) used.add(`popularity/${entry.ref}.json`);
     const historyPath = `history/${row.kind}/${row.id}.json`;
     const history = paths.includes(historyPath) ? historyFile.parse(readJson(historyPath)) : undefined;
@@ -44,16 +48,15 @@ function validatedData() {
     if (used.has(path)) contract.parse(readJson(path));
   }
   const { runAt } = metaFile.parse(readJson('meta.json'));
-  return { index, tiles: frontTiles(tileItems, runAt), summaries };
+  return { index, tiles: frontTiles(tileItems, runAt), summaries, moved: movedCatalogs(index.items, records) };
 }
 
-const { index, tiles, summaries } = validatedData();
-const kinds = Object.keys(recordContracts);
+const { index, tiles, summaries, moved } = validatedData();
 const pages = [
   '/',
   '/method/',
-  ...kinds.map((kind) => `/${kind}/`),
-  ...index.items.map((item) => `/${item.kind}/${item.id}/`),
+  ...Object.values(kindPaths).map((path) => `/${path}/`),
+  ...index.items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),
 ].map((path) => ({ path, prerender: { enabled: true } }));
 
 // Anonymous requests from shared runner addresses hit GitHub's rate limit; the test builds run without a token and show no counts.
@@ -67,6 +70,7 @@ export default defineConfig({
     'import.meta.env.REPO_FACTS': JSON.stringify(facts),
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
+    'import.meta.env.MOVED_CATALOGS': JSON.stringify(moved),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },
