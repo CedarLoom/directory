@@ -74,7 +74,8 @@ export function ItemFacts({ record, popularity }: { record: ItemRecord; populari
         <Fact label={<Trans id="item.popularity">Popularity</Trans>}>
           <Stars popularity={popularity} />
         </Fact>
-        {record.listedIn.length > 0 && (
+        {/* A plugin's catalogs are named with their install commands. */}
+        {record.listedIn.length > 0 && !(record.kind === 'plugin' && record.installs !== undefined) && (
           <Fact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</Fact>
         )}
         {record.tags.length > 0 && <Fact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</Fact>}

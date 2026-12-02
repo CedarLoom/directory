@@ -23,6 +23,9 @@ export const registryName = z
   .max(200)
   .regex(/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
 
+/** A GitHub repository as `<owner>/<repo>`. */
+export const githubRepository = z.string().regex(/^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/);
+
 /** A field, event or signal name of an upstream format or a rubric. */
 export const keyword = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,63}$/);
 

@@ -45,6 +45,9 @@ it('links a plugin only to the repository its id names', async () => {
         links: {},
         listedIn: ['gh.example-org.market'],
         provenance: ['community-marketplace'],
+        installs: [
+          { marketplace: 'gh.example-org.market', repository: 'example-org/market', name: 'market', plugin: 'dots' },
+        ],
         source: { kind: 'github', pin: 'none' },
       },
     ],

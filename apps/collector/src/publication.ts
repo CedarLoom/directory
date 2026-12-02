@@ -1,9 +1,18 @@
-import { count, departuresFile, metaFile, recordContracts, type SourceId, sourceId } from '@directory/contracts';
+import {
+  type CorrectionsFile,
+  count,
+  departuresFile,
+  metaFile,
+  recordContracts,
+  type SourceId,
+  sourceId,
+} from '@directory/contracts';
 import { currentRubric } from '@directory/scoring';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { type DataFiles, jsonFile } from './data-files.ts';
 import { type Exclusions, isExcluded } from './exclusions.ts';
+import { correctedHistories } from './history-corrections.ts';
 import { dayMs } from './popularity-file.ts';
 import type { RunReport } from './run-report.ts';
 
@@ -156,17 +165,19 @@ export interface Publication {
   files: Map<string, string>;
   /** Paths of the published files to remove: those the run drops and those past their retention period. */
   removed: string[];
+  /** The corrections that name no entry of a history the data keeps, so they mark nothing. */
+  uncorrected: CorrectionsFile['points'];
 }
 
 /**
  * The files `publish` writes into the published data folder, with `meta.json`, `departures.json` and the license text as
- * `LICENSE`, and the ones it removes; any other file stays as it is.
+ * `LICENSE`, and the ones it removes; any other file stays as it is. A history entry a correction names is marked.
  */
 export function publication(
   candidate: DataFiles,
   published: DataFiles,
   report: RunReport,
-  { excluded, license }: { excluded: Exclusions; license: string },
+  { excluded, license, corrections }: { excluded: Exclusions; license: string; corrections: CorrectionsFile['points'] },
 ): Publication {
   const before = published.get('departures.json');
   const departed = new Map(Object.entries(before === undefined ? {} : departuresFile.parse(JSON.parse(before)).files));
@@ -176,14 +187,22 @@ export function publication(
     departed,
     runDate: report.runAt.slice(0, 10),
   });
-  const files = [
+  const removed = [...dropped, ...expired];
+  const gone = new Set(removed);
+  // The histories the data keeps after this run: the run's own and those kept for items that left the index.
+  const kept = new Map([...published, ...candidate].filter(([path]) => !gone.has(path)));
+  const corrected = correctedHistories(kept, corrections);
+  // A Map first, so a marked history replaces the candidate's before unchanged files drop out.
+  const files = new Map([
     ...candidate,
+    ...corrected.files,
     ['meta.json', metaText(report, candidate)] as const,
     ['departures.json', departuresText] as const,
     ['LICENSE', license] as const,
-  ];
+  ]);
   return {
-    files: new Map(files.filter(([path, text]) => published.get(path) !== text)),
-    removed: [...dropped, ...expired],
+    files: new Map([...files].filter(([path, text]) => published.get(path) !== text)),
+    removed,
+    uncorrected: corrected.unmatched,
   };
 }

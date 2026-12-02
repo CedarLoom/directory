@@ -3,6 +3,7 @@ import { Anchor, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { kindLabels } from '../labels.ts';
+import { kindPaths } from '../vocabulary.ts';
 import type { TileRow } from './front-tiles.ts';
 
 const AnchorLink = createLink(Anchor);
@@ -46,7 +47,7 @@ export function Tile({ id, title, scope, rows, span = 4, note }: Props) {
           {rows.map(({ row, figure, detail }) => (
             <li key={row.id} className="tile-row">
               <div className="tile-item">
-                <AnchorLink to="/$kind/$id/" params={{ kind: row.kind, id: row.id }}>
+                <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[row.kind], id: row.id }}>
                   {row.name}
                 </AnchorLink>
                 <span className="tile-meta">

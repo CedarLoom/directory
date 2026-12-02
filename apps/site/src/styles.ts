@@ -1,4 +1,4 @@
-import '@fontsource-variable/inter/index.css';
+import './albert-sans.css';
 import '@mantine/core/styles/baseline.css';
 import '@mantine/core/styles/default-css-variables.css';
 import '@mantine/core/styles/global.css';

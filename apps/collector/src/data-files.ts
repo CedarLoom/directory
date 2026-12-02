@@ -28,7 +28,7 @@ function historyText({ kind, id, value }: ItemRecord, previous: string | undefin
   const entries = previous === undefined ? [] : historyFile.parse(JSON.parse(previous)).entries;
   const next = nextHistory(entries, value.score, runDate);
   if (previous !== undefined && next === entries) return previous;
-  return jsonFile(historyFile.parse({ schemaVersion: 1, id, kind, entries: next }));
+  return jsonFile(historyFile.parse({ schemaVersion: 2, id, kind, entries: next }));
 }
 
 interface Popularity {
