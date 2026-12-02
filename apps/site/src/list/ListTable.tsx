@@ -29,7 +29,7 @@ function useListTable({ rows, sort, cols, page, onSortChange }: Omit<Props, 'cap
     features,
     columns,
     data: rows,
-    // An id is unique within its kind only: a marketplace and a root skill of one repository share it.
+    // An id is unique within its kind only: a catalog and a root skill of one repository share it.
     getRowId: (row) => `${row.kind}/${row.id}`,
     state: {
       sorting: [sort],

@@ -568,15 +568,22 @@ function fileReader(reading: Reading, kind: FileKind) {
   };
 }
 
+/**
+ * The marketplace records, but none of a one-plugin marketplace whose plugin has a record, as that plugin is shown in its
+ * place; one whose plugin gets no record keeps its own, so it stays listed.
+ */
 function marketplaceRecords(
   candidates: readonly Located[],
   facts: ReadonlyMap<string, RepositoryFacts>,
-  build: Build,
+  { build, plugins }: { build: Build; plugins: readonly ItemRecord[] },
 ): ItemRecord[] {
+  const shownAsPlugin = new Set(plugins.flatMap(({ value }) => value.listedIn));
   return candidates.flatMap((candidate): ItemRecord[] => {
     const found = facts.get(repositoryId(candidate.location));
-    if (candidate.kind !== 'marketplace' || candidate.entries === undefined || found === undefined) return [];
-    const record = build({ kind: 'marketplace', candidate, facts: found, entries: candidate.entries });
+    const { entries } = candidate;
+    if (candidate.kind !== 'marketplace' || entries === undefined || found === undefined) return [];
+    if (entries.count === 1 && shownAsPlugin.has(candidate.id)) return [];
+    const record = build({ kind: 'marketplace', candidate, facts: found, entries });
     return record === 'refused' ? [] : [record];
   });
 }
@@ -648,16 +655,20 @@ function topicHolder(
   return sole(listed) ?? { location, license: manifestLicense(files.manifest, undefined) };
 }
 
-/** The items found in the topic repositories, with the plugin that holds them as their container, like a listed plugin's. */
-async function topicItems(
-  { client, refuse, containers }: Reading,
-  places: readonly InspectedPlace[],
-): Promise<Candidate[]> {
+/** The topic repositories' inspections and the items they hold, before any is given the plugin that holds it. */
+async function inspectTopics(client: HttpClient, refuse: Refuse, places: readonly InspectedPlace[]) {
   const inspections = await inspectLocations(
     client,
     places.map((place) => place.location),
   );
-  const found = placeItems(places, inspections, refuse);
+  return { places, inspections, found: placeItems(places, inspections, refuse) };
+}
+
+/**
+ * The items found in the topic repositories, with the plugin that holds them as their container, like a listed plugin's;
+ * the plugin of a one-plugin marketplace and the skills its entry lists keep the ids and container of their listing.
+ */
+function topicItems(containers: Containers, { places, inspections, found }: Awaited<ReturnType<typeof inspectTopics>>) {
   const holders = new Map<string, string | Holder>();
   for (const [index, { location }] of places.entries()) {
     const inspection = inspections[index];
@@ -666,16 +677,21 @@ async function topicItems(
   }
   for (const candidate of found) {
     const holder = candidate.location === undefined ? undefined : holders.get(repositoryId(candidate.location));
-    if (candidate.kind === 'marketplace' || holder === undefined) continue;
+    if (isListing(candidate) || candidate.kind === 'marketplace' || holder === undefined) continue;
     if (typeof holder === 'string') candidate.container = holder;
     else containers.shared.set(candidate.id, holder);
   }
   return found;
 }
 
+/** A plugin a marketplace entry names or a skill it lists, as opposed to an item found in a folder. */
+function isListing({ kind, listedIn }: Candidate): boolean {
+  return kind === 'plugin' || (kind !== 'marketplace' && listedIn.length > 0);
+}
+
 /**
- * The records of the most starred listed plugins and of every plugin of the makers' repositories, outside those places;
- * the items each plugin holds are added to `found`.
+ * The records of the most starred listed plugins and, outside those places, of every plugin of the makers' repositories
+ * and of a one-plugin marketplace; the items each plugin holds are added to `found`.
  */
 async function pluginRecords(
   reading: Reading,
@@ -683,20 +699,36 @@ async function pluginRecords(
     listed,
     facts,
     found,
-  }: { listed: readonly Located[]; facts: ReadonlyMap<string, RepositoryFacts>; found: Candidate[] },
+    soleListings,
+  }: {
+    listed: readonly Located[];
+    facts: ReadonlyMap<string, RepositoryFacts>;
+    found: Candidate[];
+    soleListings: ReadonlySet<string>;
+  },
 ): Promise<ItemRecord[]> {
-  const { makers, others } = byMakers(listed);
+  // A one-plugin marketplace gets no record of its own, so its plugin is listed whatever its rank, like the makers'.
+  const unranked = ({ location, listedIn }: Located) =>
+    isFromMakers(location) || listedIn.some((id) => soleListings.has(id));
+  const others = listed.filter((candidate) => !unranked(candidate));
   const [selected, own] = await Promise.all([
     fill(ranked(others, 'plugin', facts), perKind, pluginReader(reading, found)),
-    fill(ranked(makers, 'plugin', facts), Number.POSITIVE_INFINITY, pluginReader(reading, found)),
+    fill(ranked(listed.filter(unranked), 'plugin', facts), Number.POSITIVE_INFINITY, pluginReader(reading, found)),
   ]);
   return [...selected, ...own];
 }
 
+/** The ids of the marketplaces that list one plugin, which is shown in place of the marketplace. */
+function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
+  return new Set(
+    candidates.flatMap(({ kind, id, entries }) => (kind === 'marketplace' && entries?.count === 1 ? [id] : [])),
+  );
+}
+
 /**
- * The run's records: every marketplace, the selected plugins and the most starred items of the other kinds, skills up to
- * a limit per repository, and every item of the makers' repositories, outside those places; a refused item frees its
- * place.
+ * The run's records: every marketplace but a one-plugin one whose plugin has a record, the selected plugins and the most
+ * starred items of the other kinds, skills up to a limit per repository, and every item of the makers' repositories,
+ * outside those places; a refused item frees its place.
  */
 async function itemRecords(
   reading: Reading,
@@ -723,7 +755,7 @@ async function itemRecords(
     ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
   return [
-    ...marketplaceRecords(candidates, facts, reading.build),
+    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins }),
     ...plugins,
     ...skills,
     ...agents,
@@ -758,6 +790,41 @@ function fromMakersOrOthers(log: (line: string) => void): (candidate: Candidate)
   };
 }
 
+/** The repositories to inspect at their root: those topic search finds and the makers', none of them excluded. */
+async function topicSearch(client: HttpClient, { topics, excluded }: CollectOptions, refuse: Refuse) {
+  // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
+  const searched = identified(await searchTopics(client, topics, perTopic), refuse);
+  // An excluded repository found by topic is not inspected, so the items it holds stay out too.
+  return uniqueRepositories([...searched, ...makersRepositories]).filter(
+    (repository) => !excluded.has(repositoryId(repository)),
+  );
+}
+
+/**
+ * The source candidates with the plugin of each topic repository's one-plugin marketplace and the skills its entry lists,
+ * after adding the facts of a repository such a plugin lives in that no other candidate named.
+ */
+async function withTopicListings(
+  client: HttpClient,
+  runDate: string,
+  {
+    fromSources,
+    topics,
+    facts,
+  }: {
+    fromSources: readonly Candidate[];
+    topics: { found: readonly Candidate[] };
+    facts: Map<string, RepositoryFacts>;
+  },
+): Promise<Candidate[]> {
+  const topicListings = topics.found.filter(isListing);
+  const elsewhere = uniqueRepositories(topicListings.filter(isLocated).map(({ location }) => location)).filter(
+    (repository) => !facts.has(repositoryId(repository)),
+  );
+  for (const [id, read] of await readFacts(client, elsewhere, runDate)) facts.set(id, read);
+  return joinRootPlugins([...fromSources, ...topicListings]);
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -777,24 +844,22 @@ export async function collect(
     throw error;
   });
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0);
-  const sourced = joinRootPlugins(results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log)));
+  const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
+  const topicRepositories = await topicSearch(client, options, refuse);
+  const sourceListed = applyExclusions(mergeCandidates(fromSources), excluded).filter(isLocated);
+  const facts = await readFacts(client, factsRepositories(sourceListed, topicRepositories, log), runDate);
+  const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, facts));
+  const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
+  const sourced = await withTopicListings(client, runDate, { fromSources, topics, facts });
   const merged = mergeCandidates(sourced);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
-  // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
-  const searched = identified(await searchTopics(client, options.topics, perTopic), refuse);
-  // An excluded repository found by topic is not inspected, so the items it holds stay out too.
-  const topicRepositories = uniqueRepositories([...searched, ...makersRepositories]).filter(
-    (repository) => !excluded.has(repositoryId(repository)),
-  );
-  const facts = await readFacts(client, factsRepositories(listed, topicRepositories, log), runDate);
   const containers = listedContainers(listed, merged);
   const reading: Reading = { client, refuse, build: recordBuilder(runDate, refuse, containers), containers };
   const found: Candidate[] = [];
-  const [plugins, topics] = await Promise.all([
-    pluginRecords(reading, { listed, facts, found }),
-    topicItems(reading, topicPlaces(topicRepositories, facts)),
-  ]);
-  const all = mergeCandidates([...sourced, ...found, ...topics]);
+  const topicFound = topicItems(containers, topics);
+  const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
+  const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
+  const all = mergeCandidates([...sourced, ...found, ...topicFound]);
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
   const { records, run: summaries } = await withSummaries(client, built, options);
