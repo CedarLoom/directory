@@ -9,16 +9,19 @@ import { columnLabels, kindLabels, licenseClassLabels } from '../labels.ts';
 import { kindPaths } from '../vocabulary.ts';
 import type { ColumnId } from '../list-search.ts';
 import { LastPush, MakersMark, OfficialListing, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
+import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { features } from './table-features.ts';
 
 const helper = createColumnHelper<typeof features, Row>();
 const AnchorLink = createLink(Anchor);
 
+// The item link covers its whole row (site.css), so a click anywhere in the row opens the item.
 function NameCell({ row }: { row: Row }) {
   return (
     <>
       <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[row.kind], id: row.id }}>
-        {row.name}
+        <span className="row-name cell-text">{row.name}</span>
+        <span className="row-cover" title={row.name} aria-hidden="true" />
       </AnchorLink>
       {row.fromMakers === true && (
         <>
@@ -27,6 +30,17 @@ function NameCell({ row }: { row: Row }) {
         </>
       )}
     </>
+  );
+}
+
+function RepositoryCell({ repository }: { repository: string | undefined }) {
+  if (repository === undefined) return null;
+  return (
+    <span className="row-aside" title={repository}>
+      <ExternalLink href={`https://github.com/${repository}`}>
+        <span className="cell-text">{repository}</span>
+      </ExternalLink>
+    </span>
   );
 }
 
@@ -55,6 +69,16 @@ export const columns = helper.columns([
     cell: ({ row }) => <NameCell row={row.original} />,
     sortFn: 'text',
   }),
+  helper.accessor(
+    (row) => (row.owner === undefined || row.repo === undefined ? undefined : `${row.owner}/${row.repo}`),
+    {
+      id: 'repository',
+      header: () => <Label descriptor={columnLabels.repository} />,
+      cell: ({ getValue }) => <RepositoryCell repository={getValue()} />,
+      sortFn: 'text',
+      sortUndefined: 'last',
+    },
+  ),
   helper.accessor('kind', {
     header: () => <Label descriptor={columnLabels.kind} />,
     cell: ({ getValue }) => <Label descriptor={kindLabels[getValue()]} />,

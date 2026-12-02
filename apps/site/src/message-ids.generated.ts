@@ -13,6 +13,7 @@ declare module '@lingui/core' {
       | 'column.listedOfficial'
       | 'column.name'
       | 'column.pushedAt'
+      | 'column.repository'
       | 'column.score'
       | 'column.stars'
       | 'column.starsGained30d'
