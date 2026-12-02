@@ -6,6 +6,11 @@ const row = z.strictObject({
   kind,
   name: itemName,
   owner: itemName.optional(),
+  repo: z
+    .string()
+    .regex(/^[A-Za-z0-9._-]{1,100}$/)
+    .optional()
+    .describe('The name of the GitHub repository that holds the item, whose owner is `owner`.'),
   score: z.number().min(0).max(100).optional(),
   stars: count.optional(),
   starsGained30d: z

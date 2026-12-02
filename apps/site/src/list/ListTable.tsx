@@ -88,7 +88,7 @@ export function ListTable({ caption, ...view }: Props) {
           </Table.Thead>
           <Table.Tbody>
             {table.getRowModel().rows.map((row) => (
-              <Table.Tr key={row.id}>
+              <Table.Tr key={row.id} className="list-row">
                 {row.getVisibleCells().map((cell) => (
                   <Table.Td key={cell.id} data-numeric={numericColumns.has(cell.column.id) || undefined}>
                     <table.FlexRender cell={cell} />

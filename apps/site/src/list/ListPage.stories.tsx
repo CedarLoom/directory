@@ -40,6 +40,7 @@ export const EveryColumn: Story = {
       cols: [
         'score',
         'name',
+        'repository',
         'kind',
         'licenseClass',
         'pushedAt',
