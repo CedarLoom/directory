@@ -57,7 +57,7 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
           <Trans id="item.noFlags">The collector raised no safety flag.</Trans>
         </Text>
       ) : (
-        <ul className="flag-list">
+        <ul className="flag-list" role="list">
           {graded.map(({ flag, severity }) => (
             <li key={flag}>
               <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
