@@ -1,11 +1,18 @@
 {
   "$schema": "https://cedarloom.github.io/cedarloom/schema/cedarloom.json",
   "schemaVersion": 3,
+  "minPlugin": "0.3.0",
+  "workersPerProject": 2,
+  "hostWorkerLimit": 5,
   "startLabel": "cedarloom:ready-for-agent",
   "trustedAuthors": [],
+  "review": {
+    "reviewer": "eikelandin",
+    "soloOwner": true
+  },
   "merge": {
     "allowed": true,
-    "requiredChecks": ["check"],
+    "requiredChecks": ["check", "gates / pr-title", "gates / text", "gates / workflows"],
     "mode": "strict"
   },
   "closeIssue": true
