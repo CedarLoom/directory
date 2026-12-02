@@ -131,6 +131,12 @@ function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
   );
 }
 
+/** The places that list the item; a plugin's catalogs are named with their install commands instead. */
+function ListedIn({ record }: { record: ItemRecord }) {
+  if (record.listedIn.length === 0 || (record.kind === 'plugin' && record.installs !== undefined)) return null;
+  return <Fact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</Fact>;
+}
+
 /** The newest star count of the repository; the record holds only a pointer to it. */
 function Stars({ popularity }: { popularity: PopularityFile | undefined }) {
   const { i18n } = useLingui();
@@ -165,10 +171,7 @@ export function ItemFacts({ record, popularity }: { record: ItemRecord; populari
         <Fact label={<Trans id="item.popularity">Popularity</Trans>}>
           <Stars popularity={popularity} />
         </Fact>
-        {/* A plugin's catalogs are named with their install commands. */}
-        {record.listedIn.length > 0 && !(record.kind === 'plugin' && record.installs !== undefined) && (
-          <Fact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</Fact>
-        )}
+        <ListedIn record={record} />
         {record.tags.length > 0 && <Fact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</Fact>}
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
         {record.kind === 'plugin' && <PluginContents record={record} />}
