@@ -84,6 +84,7 @@ test('a shift-click on a column header sorts by that column', async ({ page }) =
 
 test('the pointer on an item name reaches an element that titles it with the whole name', async ({ page }) => {
   await openList(page);
+  await expect(page.getByRole('link', { name: 'release-notes', exact: true })).toBeVisible();
   const box = await page.getByText('release-notes', { exact: true }).boundingBox();
   if (box === null) throw new Error('the item name is not shown');
   const title = await page.evaluate(
