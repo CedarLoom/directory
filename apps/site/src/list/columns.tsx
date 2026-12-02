@@ -20,10 +20,8 @@ function NameCell({ row }: { row: Row }) {
   return (
     <>
       <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[row.kind], id: row.id }}>
-        <span className="row-name cell-text" title={row.name}>
-          {row.name}
-        </span>
-        <span className="row-cover" />
+        <span className="row-name cell-text">{row.name}</span>
+        <span className="row-cover" title={row.name} />
       </AnchorLink>
       {row.fromMakers === true && (
         <>

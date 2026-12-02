@@ -82,6 +82,17 @@ test('a shift-click on a column header sorts by that column', async ({ page }) =
   await expect(header(page, 'Name')).toHaveAttribute('aria-sort', 'ascending');
 });
 
+test('the pointer on an item name reaches an element that titles it with the whole name', async ({ page }) => {
+  await openList(page);
+  const box = await page.getByText('release-notes', { exact: true }).boundingBox();
+  if (box === null) throw new Error('the item name is not shown');
+  const title = await page.evaluate(
+    ({ x, y }) => document.elementFromPoint(x, y)?.closest('[title]')?.getAttribute('title'),
+    { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+  );
+  expect(title).toBe('release-notes');
+});
+
 test('typing in the search field keeps every character and the caret', async ({ page }) => {
   await openList(page);
   await page.locator('summary', { hasText: 'Filters' }).click();
