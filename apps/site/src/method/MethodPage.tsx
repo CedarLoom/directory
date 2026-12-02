@@ -102,7 +102,9 @@ function InShort() {
     <List>
       <List.Item>
         <Trans id="method.short.rubric">
-          The collector scores every item by the same published rubric of its kind, shown below.
+          Every item in the Directory, such as a plugin, skill or MCP server for Claude Code, gets a score from 0 to
+          100. A program computes it from public facts with the rubric of the item's kind: a published list of what is
+          measured and how many points each measurement is worth, shown below.
         </Trans>
       </List.Item>
       <List.Item>
@@ -333,13 +335,30 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
         <Trans id="method.rubricsHeading">Rubrics</Trans>
       </Title>
       <Text>
-        <LicenseFacts />
+        <Trans id="method.rubricsIntro">
+          Each table below is the rubric of one kind: what is measured and the most points each measurement can give.
+        </Trans>
       </Text>
       <Stack gap="md">
         {rubrics.map((rubric) => (
           <RubricTable key={rubric.kind} rubric={rubric} />
         ))}
       </Stack>
+      <Text>
+        <Trans id="method.licenseShort">
+          An item's license comes from a skill's own license field first, then from the license GitHub detects for the
+          repository, then from the plugin's manifest, then from a license file in the item's folder. "No license
+          detected" means none of these was found, not that the item has no license.
+        </Trans>
+      </Text>
+      <details className="disclosure">
+        <summary>
+          <Trans id="method.licenseRules">The exact license rules</Trans>
+        </summary>
+        <Text>
+          <LicenseFacts />
+        </Text>
+      </details>
     </section>
   );
 }
@@ -356,9 +375,9 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <InShort />
       <Text>
         <Trans id="method.intro">
-          A collector reads public sources once a week, records published facts about each item and scores it with the
-          open rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is not affiliated with or
-          endorsed by Anthropic.
+          The program, called the collector, reads the public sources below every day, records published facts about
+          each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is
+          not affiliated with or endorsed by Anthropic.
         </Trans>
       </Text>
       <Sources meta={meta} />
