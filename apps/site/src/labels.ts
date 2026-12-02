@@ -186,6 +186,7 @@ export function signalName(i18n: I18n, id: string): string {
 
 export const columnLabels = {
   name: msg({ id: 'column.name', message: 'Name' }),
+  repository: msg({ id: 'column.repository', message: 'Repository' }),
   kind: msg({ id: 'column.kind', message: 'Kind' }),
   score: msg({ id: 'column.score', message: 'Score' }),
   stars: msg({ id: 'column.stars', message: 'Stars (repository)' }),
