@@ -3,11 +3,12 @@ import { Anchor, Container, Group, Text } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { Kind } from '../data-types.ts';
 import { kindPluralLabels } from '../labels.ts';
+import { kindPaths } from '../vocabulary.ts';
 import { RepoWidget } from './RepoWidget.tsx';
 
 const NavLink = createLink(Anchor);
 
-// Marketplaces and output styles stay reachable from the front page's counts.
+// Catalogs and output styles stay reachable from the front page's counts.
 const navKinds: readonly Kind[] = ['skill', 'plugin', 'agent', 'hook', 'mcp-server'];
 
 /** The site name, the links to the front page, the main lists and the method page, and the repository link. */
@@ -35,7 +36,7 @@ export function SiteHeader() {
                 <NavLink
                   key={kind}
                   to="/$kind/"
-                  params={{ kind }}
+                  params={{ kind: kindPaths[kind] }}
                   activeOptions={{ exact: true, includeSearch: false }}
                 >
                   {i18n._(kindPluralLabels[kind])}

@@ -8,6 +8,7 @@ import {
   fitLabel,
   flag,
   gitSha,
+  githubRepository,
   httpsUrl,
   itemId,
   itemName,
@@ -153,6 +154,17 @@ export const pluginRecord = z.strictObject({
   hasEvals: z.boolean(),
   sourceKind,
   pin,
+  installs: z
+    .array(
+      z.strictObject({
+        marketplace: itemId.describe('The id of the marketplace, as `listedIn` holds it.'),
+        repository: githubRepository.describe('The repository that `/plugin marketplace add` names.'),
+        name: itemName.describe('The `name` of the marketplace file, which `/plugin install <plugin>@<name>` names.'),
+        plugin: itemName.describe('The name of the marketplace entry, which `/plugin install <plugin>@<name>` names.'),
+      }),
+    )
+    .optional()
+    .describe('The marketplaces on GitHub that list the plugin, by id, with what their install commands name.'),
 });
 
 export const skillRecord = z.strictObject({

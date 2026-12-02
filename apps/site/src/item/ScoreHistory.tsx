@@ -3,12 +3,13 @@ import { Table, Title } from '@mantine/core';
 import type { HistoryFile } from '../data-types.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
 
-/** The score history, newest first, with each change of rubric version marked. */
+/** The score history, newest first, with each change of rubric version and each measurement error marked. */
 export function ScoreHistory({ history }: { history: HistoryFile }) {
   const { i18n } = useLingui();
   const entries = history.entries.map((entry, index) => ({
     ...entry,
     rubricChanged: index > 0 && history.entries[index - 1]?.rubric !== entry.rubric,
+    score: i18n.number(entry.total),
   }));
   return (
     <section aria-labelledby="history-heading">
@@ -34,7 +35,13 @@ export function ScoreHistory({ history }: { history: HistoryFile }) {
             <Table.Td className={entry.rubricChanged ? 'history-change' : undefined}>
               {entry.rubricChanged ? <Trans id="item.rubricChanged">{entry.rubric} (new rubric)</Trans> : entry.rubric}
             </Table.Td>
-            <Table.Td data-numeric>{i18n.number(entry.total)}</Table.Td>
+            {'measurementError' in entry ? (
+              <Table.Td data-numeric className="history-change">
+                <Trans id="item.measurementError">{entry.score} (measurement error, corrected later)</Trans>
+              </Table.Td>
+            ) : (
+              <Table.Td data-numeric>{entry.score}</Table.Td>
+            )}
           </Table.Tr>
         ))}
       </ScrollTable>

@@ -9,6 +9,7 @@ import { newIssueUrl } from '../new-issue-url.ts';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { ItemSummary } from './ItemSummary.tsx';
+import { PluginInstalls } from './PluginInstalls.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
 import { ScoreHistory } from './ScoreHistory.tsx';
 import { WhyScore } from './WhyScore.tsx';
@@ -62,10 +63,13 @@ function Flags({ flags }: { flags: ItemRecord['flags'] }) {
   );
 }
 
-/** One item: its generated summary, its facts at a glance, why it has its score, links, all facts, score breakdown, flags and score history. */
+/**
+ * One item: its generated summary, its facts at a glance, links, a plugin's catalogs with their install commands, why it
+ * has its score, all facts, score breakdown, flags and score history.
+ */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
-  const { record, history, popularity, rubric } = item;
+  const { record, history, popularity, rubric, catalogs } = item;
   const changedAt = i18n.date(record.changedAt, { dateStyle: 'long', timeZone: 'UTC' });
   const runDate = i18n.date(runAt, { dateStyle: 'long', timeZone: 'UTC' });
   return (
@@ -75,6 +79,9 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
       {record.summary !== undefined && <GeneratedSummary kind={record.kind} summary={record.summary} />}
       <ItemSummary record={record} />
       <Links links={record.links} />
+      {record.kind === 'plugin' && record.installs !== undefined && (
+        <PluginInstalls installs={record.installs} catalogs={catalogs} />
+      )}
       {record.score !== undefined && rubric !== undefined && (
         <WhyScore record={record} score={record.score} rubric={rubric} />
       )}
