@@ -24,6 +24,8 @@ interface FakeRepository {
   license?: string;
   /** Files that differ at a commit other than HEAD, by path. */
   pinned?: Record<string, string>;
+  /** The name GitHub answers with for a repository renamed from the name it is asked by. */
+  renamedTo?: string;
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -211,8 +213,9 @@ function listingDepth(query: string): number {
   return entrySelections(fields.split(' a1: ')[0] ?? '') + entrySelections(fragments);
 }
 
-function facts(repository: FakeRepository) {
+function facts(repository: FakeRepository, name: string) {
   return {
+    nameWithOwner: repository.renamedTo ?? name,
     stargazerCount: repository.stars,
     pushedAt: '2026-11-10T09:00:00Z',
     isArchived: false,
@@ -240,13 +243,14 @@ function graphql(world: World, body: string): unknown {
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
   const data: Record<string, unknown> = {};
   for (let index = 0; `owner${index}` in variables; index += 1) {
-    const repository = world.get(`${variables[`owner${index}`]}/${variables[`name${index}`]}`);
+    const name = `${variables[`owner${index}`]}/${variables[`name${index}`]}`;
+    const repository = world.get(name);
     const own = Object.entries(variables).filter(
       ([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key),
     );
     data[`a${index}`] =
       repository === undefined || query.startsWith('query Facts')
-        ? repository && facts(repository)
+        ? repository && facts(repository, name)
         : Object.fromEntries(
             own.map(([key, value]) => [
               key.slice(0, -String(index).length),
@@ -1060,6 +1064,47 @@ it('shows a topic marketplace of one plugin as that plugin, whatever its rank, a
       installs: [
         { marketplace: 'gh.example-org.solo', repository: 'example-org/solo', name: 'solo-market', plugin: 'solo' },
       ],
+    },
+  });
+});
+
+it('keys a renamed repository by its current name, as a listing under its old name and topic search find it', async () => {
+  const world = fakeWorld();
+  const repository: FakeRepository = {
+    stars: 95_096,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'understand-anything',
+        plugins: [{ name: 'understand-anything', source: './understand-anything-plugin' }],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'understand-anything' }),
+      'understand-anything-plugin/.claude-plugin/plugin.json': JSON.stringify({ name: 'understand-anything' }),
+      'understand-anything-plugin/agents/article-analyzer.md': `---\nname: article-analyzer\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  };
+  world.set('Egonex-AI/Understand-Anything', repository);
+  world.set('Lum1104/Understand-Anything', { ...repository, renamedTo: 'Egonex-AI/Understand-Anything' });
+  listInMarket(world, {
+    name: 'understand-anything',
+    source: { source: 'url', url: 'https://github.com/Lum1104/Understand-Anything' },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['Egonex-AI/Understand-Anything'],
+  });
+  const plugin = files.get('records/plugin/gh.egonex-ai.understand-anything.json');
+  expect({
+    paths: [...files.keys()].filter((path) => path.includes('understand-anything') && !path.startsWith('history/')),
+    plugin: z.object({ links: z.unknown(), listedIn: z.unknown() }).parse(JSON.parse(plugin ?? '')),
+  }).toEqual({
+    paths: [
+      'records/agent/gh.egonex-ai.understand-anything.understand-anything-plugin.agents.article-analyzer_2emd.json',
+      'records/plugin/gh.egonex-ai.understand-anything.json',
+      'records/plugin/gh.egonex-ai.understand-anything.understand-anything-plugin.json',
+      'popularity/gh.egonex-ai.understand-anything.json',
+    ],
+    plugin: {
+      links: { source: 'https://github.com/Egonex-AI/Understand-Anything' },
+      listedIn: ['gh.example-org.market'],
     },
   });
 });
