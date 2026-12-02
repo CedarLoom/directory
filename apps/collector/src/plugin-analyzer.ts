@@ -201,6 +201,10 @@ const rootSkill = (plugin: PluginManifest, { root, skills }: Inspection['directo
 const skillFoldersOf = (plugin: PluginManifest, directories: Inspection['directories'], items: ComponentItems) =>
   rootSkill(plugin, directories) ? [''] : items.skills;
 
+// A README in an agents folder describes the agents and is no agent of its own.
+const agentFilesOf = (items: ComponentItems) =>
+  items.agents.filter((path) => stem(path, '.md').toLowerCase() !== 'readme');
+
 /** The SKILL.md of each skill and each agent file of the plugin, by path relative to its folder, to read into `reads`. */
 export function componentDocuments(
   plugin: PluginManifest,
@@ -208,7 +212,10 @@ export function componentDocuments(
   reads: ComponentReads,
 ): string[] {
   const items = componentItems(plugin, reads);
-  return [...skillFoldersOf(plugin, directories, items).map((folder) => joinPath(folder, skillFile)), ...items.agents];
+  return [
+    ...skillFoldersOf(plugin, directories, items).map((folder) => joinPath(folder, skillFile)),
+    ...agentFilesOf(items),
+  ];
 }
 
 /** The keys of the valid commands of an object map, which replaces the `commands/` folder, or the command files. */
@@ -242,7 +249,8 @@ function componentNames(
     agents: nameList(paths.agents.map((path) => stem(path, '.md'))),
     // A key of a `commands` map is the command's name as it is.
     commands: nameList(isObject(plugin.commands) ? paths.commands : paths.commands.map((path) => stem(path, '.md'))),
-    mcpServers: nameList(paths.servers.map(([key]) => key)),
+    // Only the transports that `mcpServersByTransport` counts, so the names never outnumber the count.
+    mcpServers: nameList(paths.servers.flatMap(([key, { type = 'stdio' }]) => (isTransport(type) ? [key] : []))),
   };
 }
 
@@ -257,10 +265,8 @@ function requestedTools(reads: ComponentReads, skills: readonly string[], agents
       return text === undefined ? [] : [readFrontmatter(text)];
     });
   const skillFiles = texts(skills.map((folder) => joinPath(folder, skillFile)));
-  // A README in an agents folder describes the agents and names no tools of its own.
-  const agentPaths = agents.filter((path) => stem(path, '.md').toLowerCase() !== 'readme');
-  const agentFiles = texts(agentPaths).map(agentTools);
-  if (skillFiles.length < skills.length || agentFiles.length < agentPaths.length) return {};
+  const agentFiles = texts(agents).map(agentTools);
+  if (skillFiles.length < skills.length || agentFiles.length < agents.length) return {};
   return {
     requestedTools: {
       toolClasses: classUnion([...skillFiles.map(skillToolClasses), ...agentFiles.map((agent) => agent.toolClasses)]),
@@ -375,7 +381,7 @@ export function analyzePlugin(
   const servers = mcpServers([...parsed(configs.mcpServers), ...inline(plugin.mcpServers)]);
   const serverList = servers.map(([, config]) => config);
   const items = componentItems(plugin, reads);
-  const [skills, agents] = [skillFoldersOf(plugin, directories, items), items.agents];
+  const [skills, agents] = [skillFoldersOf(plugin, directories, items), agentFilesOf(items)];
   const commandList = commands(plugin, reads, folders.commands);
   const workflowCode = filesAt(reads, folders.workflows, '.js', true).length > 0;
   return {

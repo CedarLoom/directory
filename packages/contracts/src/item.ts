@@ -178,7 +178,7 @@ export const pluginRecord = z.strictObject({
     .boolean()
     .optional()
     .describe(
-      'The plugin folder holds `.codex-plugin/plugin.json`, the Codex plugin manifest (https://developers.openai.com/plugins/build/plugins).',
+      'The plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest (https://developers.openai.com/plugins/build/plugins); false means only that this was not shown, as the portable root `plugin.json` that Codex also reads is not counted.',
     ),
   dependencies: z.array(itemId),
   hasEvals: z.boolean(),
