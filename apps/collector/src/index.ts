@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, InvalidArgumentError } from '@commander-js/extra-typings';
-import { itemId, kind, summaryModel } from '@directory/contracts';
+import { correctionsFile, itemId, kind, summaryModel } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
@@ -21,6 +21,7 @@ import { topics } from './topic-search.ts';
 import { checkRun } from './validation.ts';
 
 const defaultExclusions = fileURLToPath(new URL('../../../curation/exclusions.json', import.meta.url));
+const correctionsPath = fileURLToPath(new URL('../../../curation/corrections.json', import.meta.url));
 const rubricsFolder = fileURLToPath(new URL('../../../rubrics', import.meta.url));
 const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
 // A hard cap well under the 1,000 requests per hour of the workflow token; repository facts take one request per 50 registry servers.
@@ -224,14 +225,22 @@ program
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
   .action(async ({ candidate, report: reportFile, data, exclusions }) => {
     const report = await readReport(reportFile);
-    const [candidateFiles, published, excluded, license] = await Promise.all([
+    const [candidateFiles, published, excluded, license, corrections] = await Promise.all([
       readDataFolder(candidate),
       readDataFolder(data),
       readExclusions(exclusions),
       readFile(dataLicense, 'utf8'),
+      readFile(correctionsPath, 'utf8'),
     ]);
     if (!candidateFiles.has('index.json')) program.error(`publish: ${candidate} holds no index.json`);
-    const { files, removed } = publication(candidateFiles, published, report, { excluded, license });
+    const { files, removed, uncorrected } = publication(candidateFiles, published, report, {
+      excluded,
+      license,
+      corrections: correctionsFile.parse(JSON.parse(corrections)).points,
+    });
+    for (const point of uncorrected) {
+      log(`publish: correction names no history entry: ${point.kind} ${point.id} ${point.date} ${point.total}`);
+    }
     await updateDataFolder(data, files, removed);
     // Also commits what an earlier publish wrote but failed to commit.
     const committed = await commitDataFolder(data, `chore(data): refresh of ${report.runAt}`);

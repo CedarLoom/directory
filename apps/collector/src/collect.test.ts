@@ -1727,7 +1727,7 @@ it('adds a history entry once the push age crosses a step and keeps the history 
   }).toEqual({
     same: true,
     later: {
-      schemaVersion: 1,
+      schemaVersion: 2,
       id: 'gh.example-org.plugin-0.hooks.hooks_2ejson',
       kind: 'hook',
       entries: [
@@ -1754,7 +1754,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
       files,
       new Map(),
       { ...report, requests: 123 },
-      { excluded: new Set(), license: 'MIT License' },
+      { excluded: new Set(), license: 'MIT License', corrections: [] },
     ).files.get('meta.json') ?? '',
   );
   const versions = (version: unknown) => Object.fromEntries(Object.keys(firstItems).map((kind) => [kind, version]));
@@ -1787,18 +1787,24 @@ it('changes only meta.json on a second run on the same run date without upstream
   const published = publication(first.files, new Map(), first.report, {
     excluded: new Set(),
     license: 'MIT License',
+    corrections: [],
   }).files;
   const second = await run(fakeWorld(), '2026-11-16', published, { time: '18:00:00' });
   const { files, removed } = publication(second.files, published, second.report, {
     excluded: new Set(),
     license: 'MIT License',
+    corrections: [],
   });
   expect({ changed: [...files.keys()], removed }).toEqual({ changed: ['meta.json'], removed: [] });
 });
 
 it('reads the whole registry again after a published run, whose data holds only the selected servers', async () => {
   const first = await run(fakeWorld(), '2026-11-16');
-  const { files } = publication(first.files, new Map(), first.report, { excluded: new Set(), license: 'MIT License' });
+  const { files } = publication(first.files, new Map(), first.report, {
+    excluded: new Set(),
+    license: 'MIT License',
+    corrections: [],
+  });
   const second = await run(fakeWorld(), '2026-11-17', files);
   expect({
     published: first.report.items['mcp-server'],

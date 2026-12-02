@@ -114,6 +114,7 @@ declare module '@lingui/core' {
       | 'item.licenseSource'
       | 'item.listedIn'
       | 'item.measured'
+      | 'item.measurementError'
       | 'item.no'
       | 'item.noFlags'
       | 'item.noRelease'
