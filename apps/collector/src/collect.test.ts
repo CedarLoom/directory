@@ -295,7 +295,13 @@ function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
   });
 }
 
-const noApiKey: SummarySettings = { generate: undefined, model: 'gemini-3.1-flash-lite', maxCalls: 50 };
+const noApiKey: SummarySettings = {
+  generate: undefined,
+  model: 'gemini-3.1-flash-lite',
+  maxCalls: 50,
+  maxMinutes: 60,
+  now: () => 0,
+};
 
 async function run(
   world: World,
@@ -351,7 +357,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 6,
+    schemaVersion: 7,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -1260,7 +1266,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     return { text: 'Reviews code.' };
   };
   const { files, report } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000 },
+    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
   });
   const summary = (path: string) =>
     z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
