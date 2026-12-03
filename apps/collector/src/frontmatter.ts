@@ -1,4 +1,4 @@
-import { authorKeys, keyword } from '@directory/contracts';
+import { authorKeys, itemName, keyword } from '@directory/contracts';
 import { z } from 'zod';
 
 /** A Markdown file split into its YAML frontmatter fields and its body. */
@@ -126,6 +126,13 @@ export function bodyLines({ body }: Frontmatter): number {
 export function textField(frontmatter: Frontmatter, key: string): string | undefined {
   const value = frontmatter.fields.get(key);
   return typeof value === 'string' && value !== '' ? value : undefined;
+}
+
+/** The `name` field as declared and, when it passes the item name pattern, as the item's name. */
+export function nameFields(frontmatter: Frontmatter) {
+  const declaredName = textField(frontmatter, 'name');
+  const name = itemName.safeParse(declaredName);
+  return { ...(name.success ? { name: name.data } : {}), declaredName };
 }
 
 const fieldsInRecord = z.object({ frontmatterFields: authorKeys });

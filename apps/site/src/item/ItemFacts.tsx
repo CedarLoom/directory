@@ -2,7 +2,17 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Table, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
 import type { ItemRecord, PopularityFile } from '../data-types.ts';
-import { kindLabels, licenseClassOfId, licenseSourceLabels, licenseWithoutId, recentCommitsLabels } from '../labels.ts';
+import {
+  kindLabels,
+  kindPluralLabels,
+  licenseClassOfId,
+  licenseSourceLabels,
+  licenseWithoutId,
+  recentCommitsLabels,
+  toolClassLabels,
+} from '../labels.ts';
+
+type PluginRecord = Extract<ItemRecord, { kind: 'plugin' }>;
 
 function Fact({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
@@ -40,6 +50,93 @@ function MaintenanceFacts({ maintenance }: { maintenance: NonNullable<ItemRecord
   );
 }
 
+/** Up to ten names of a kind of component and how many more the plugin holds; only the count for a record without names. */
+function Names({ names, count }: { names: readonly string[] | undefined; count: number }) {
+  const { i18n } = useLingui();
+  if (names === undefined || names.length === 0) return i18n.number(count);
+  const list = names.join(', ');
+  const more = count - names.length;
+  return more > 0 ? (
+    <Trans id="item.namesAndMore">
+      {list} and {more} more
+    </Trans>
+  ) : (
+    list
+  );
+}
+
+/** The skills, agents, commands and MCP servers a plugin holds, by name, and the tools its skills and agents name. */
+function PluginContents({ record }: { record: PluginRecord }) {
+  const { i18n } = useLingui();
+  const { components, componentNames, requestedTools } = record;
+  const servers = Object.values(components.mcpServersByTransport).reduce((sum, count) => sum + count, 0);
+  const rows = [
+    { key: 'skills', label: i18n._(kindPluralLabels.skill), names: componentNames?.skills, count: components.skills },
+    { key: 'agents', label: i18n._(kindPluralLabels.agent), names: componentNames?.agents, count: components.agents },
+    {
+      key: 'commands',
+      label: <Trans id="item.commands">Commands</Trans>,
+      names: componentNames?.commands,
+      count: components.commands,
+    },
+    {
+      key: 'mcpServers',
+      label: i18n._(kindPluralLabels['mcp-server']),
+      names: componentNames?.mcpServers,
+      count: servers,
+    },
+  ];
+  const classes = requestedTools?.toolClasses.map((toolClass) => i18n._(toolClassLabels[toolClass])).join(', ');
+  return (
+    <>
+      {rows.map(
+        ({ key, label, names, count }) =>
+          count > 0 && (
+            <Fact key={key} label={label}>
+              <Names names={names} count={count} />
+            </Fact>
+          ),
+      )}
+      {requestedTools !== undefined && components.skills + components.agents > 0 && (
+        <Fact label={<Trans id="item.requestedTools">Tools its skills and agents name</Trans>}>
+          {classes === '' ? <Trans id="item.noToolsNamed">none</Trans> : classes}
+          {requestedTools.agentInheritsAllTools && (
+            <Text size="sm" c="dimmed">
+              <Trans id="item.agentInheritsAllTools">
+                An agent names no tools, so it can use every tool of the session.
+              </Trans>
+            </Text>
+          )}
+        </Fact>
+      )}
+    </>
+  );
+}
+
+/** Codex support, shown only where a file proves it, with the rule it was read by. */
+function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
+  return (
+    <Fact label={<Trans id="item.codex">Codex</Trans>}>
+      <Trans id="item.yes">yes</Trans>
+      <Text size="sm" c="dimmed">
+        {kind === 'plugin' ? (
+          <Trans id="item.codexPlugin">The plugin ships a Codex plugin manifest, .codex-plugin/plugin.json.</Trans>
+        ) : (
+          <Trans id="item.codexSkill">
+            The SKILL.md frontmatter has a name and a description, the two fields Codex requires.
+          </Trans>
+        )}
+      </Text>
+    </Fact>
+  );
+}
+
+/** The places that list the item; a plugin's catalogs are named with their install commands instead. */
+function ListedIn({ record }: { record: ItemRecord }) {
+  if (record.listedIn.length === 0 || (record.kind === 'plugin' && record.installs !== undefined)) return null;
+  return <Fact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</Fact>;
+}
+
 /** The newest star count of the repository; the record holds only a pointer to it. */
 function Stars({ popularity }: { popularity: PopularityFile | undefined }) {
   const { i18n } = useLingui();
@@ -54,7 +151,7 @@ function Stars({ popularity }: { popularity: PopularityFile | undefined }) {
   );
 }
 
-/** Kind, license, popularity and maintenance of one item. */
+/** Kind, license, popularity, maintenance and, for a plugin or skill, its contents and Codex support. */
 export function ItemFacts({ record, popularity }: { record: ItemRecord; popularity: PopularityFile | undefined }) {
   const { i18n } = useLingui();
   const { spdx, source } = record.license;
@@ -74,12 +171,13 @@ export function ItemFacts({ record, popularity }: { record: ItemRecord; populari
         <Fact label={<Trans id="item.popularity">Popularity</Trans>}>
           <Stars popularity={popularity} />
         </Fact>
-        {/* A plugin's catalogs are named with their install commands. */}
-        {record.listedIn.length > 0 && !(record.kind === 'plugin' && record.installs !== undefined) && (
-          <Fact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</Fact>
-        )}
+        <ListedIn record={record} />
         {record.tags.length > 0 && <Fact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</Fact>}
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
+        {record.kind === 'plugin' && <PluginContents record={record} />}
+        {(record.kind === 'plugin' || record.kind === 'skill') && record.codexSupport === true && (
+          <CodexSupport kind={record.kind} />
+        )}
       </Table.Tbody>
     </Table>
   );

@@ -10,6 +10,7 @@ export type LicenseClass = Row['licenseClass'];
 export type MetaFile = z.infer<typeof metaFile>;
 export type Flag = ItemRecord['flags'][number];
 export type RecentCommits = NonNullable<ItemRecord['maintenance']>['recentCommits'];
+export type ToolClass = Extract<ItemRecord, { kind: 'skill' }>['allowedTools'][number];
 export type { HistoryFile, ItemRecord, PopularityFile, Rubric };
 
 /** Maintenance as the list filters it: a push in the 90 days before the run date counts as active. */

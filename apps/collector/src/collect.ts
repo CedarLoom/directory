@@ -9,12 +9,14 @@ import type { HttpClient } from './http-client.ts';
 import { type FileKind, type InspectedPlace, inspectionCandidates } from './inspection-candidates.ts';
 import {
   type ComponentItems,
+  componentDocuments,
   componentItems,
   componentTargets,
   manifestLicense,
+  type PluginManifest,
   readManifest,
 } from './plugin-analyzer.ts';
-import { readComponents } from './component-reads.ts';
+import { readComponentFiles, readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
@@ -23,6 +25,7 @@ import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
+import { currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, inspectLocations, manifestPath } from './repository-tree.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
@@ -381,6 +384,39 @@ function unshare(
 }
 
 /**
+ * Reads the component locations of each plugin with a manifest and then the files of its skills and agents, which give
+ * its requested tools, where the locations were read.
+ */
+async function readPluginComponents(
+  client: HttpClient,
+  batch: readonly Ranked[],
+  inspections: Inspected,
+  manifests: readonly (PluginManifest | undefined)[],
+): Promise<ComponentRead[]> {
+  const locations = await readComponents(
+    client,
+    batch.map(({ candidate: { location } }, index) => {
+      const [inspection, manifest] = [inspections[index], manifests[index]];
+      const read = typeof inspection === 'object' && manifest !== undefined;
+      return { location, ...(read ? componentTargets(inspection, manifest) : { folders: [], texts: [] }) };
+    }),
+  );
+  return readComponentFiles(
+    client,
+    locations,
+    batch.map(({ candidate: { location } }, index) => {
+      const [inspection, manifest, read] = [inspections[index], manifests[index], locations[index]];
+      const located =
+        typeof inspection === 'object' &&
+        manifest !== undefined &&
+        typeof read === 'object' &&
+        !(read instanceof Error);
+      return { location, paths: located ? componentDocuments(manifest, inspection.directories, read) : [] };
+    }),
+  );
+}
+
+/**
  * Inspects a batch of plugins and adds the items they hold to `found` and their manifest licenses to the containers,
  * also those of a plugin refused for its own facts.
  */
@@ -402,14 +438,7 @@ function pluginReader(reading: Reading, found: Candidate[]) {
       const manifest = manifests[index];
       return candidate.source !== undefined && manifest?.success === true ? manifest.data : undefined;
     });
-    const components = await readComponents(
-      client,
-      batch.map(({ candidate: { location } }, index) => {
-        const [inspection, manifest] = [inspections[index], readable[index]];
-        const read = typeof inspection === 'object' && manifest !== undefined;
-        return { location, ...(read ? componentTargets(inspection, manifest) : { folders: [], texts: [] }) };
-      }),
-    );
+    const components = await readPluginComponents(client, batch, inspections, readable);
     const items = readable.map((manifest, index) => {
       const read = components[index];
       return manifest !== undefined && typeof read === 'object' && !(read instanceof Error)
@@ -577,25 +606,45 @@ function listedReader(reading: Reading) {
 }
 
 /**
- * The repositories to read facts of: each listed and topic repository, and the MCP server repositories up to the budget
- * in the registry adapter's name order; a server past the budget gets no facts, so no record.
+ * Reads the facts of each repository the sources list and topic search found, excluded ones too, as their current name
+ * keeps an exclusion under the old name, and of the MCP server repositories not excluded up to the budget in the
+ * registry adapter's name order; a server past the budget gets no facts, so no record.
  */
-function factsRepositories(
-  listed: readonly Located[],
+function readListedFacts(
+  client: HttpClient,
+  fromSources: readonly Candidate[],
   topicRepositories: readonly Repository[],
-  log: (line: string) => void,
+  { excluded, log, runAt }: CollectOptions,
 ) {
-  const locations = (servers: boolean) =>
-    listed.filter(({ kind }) => (kind === 'mcp-server') === servers).map(({ location }) => location);
-  const servers = uniqueRepositories(locations(true));
+  const listed = mergeCandidates(fromSources);
+  const servers = repositoriesOf(applyExclusions(listed, excluded), true);
   if (servers.length > serverRepositories)
     log(`mcp-registry: facts of the first ${serverRepositories} of ${servers.length} server repositories`);
-  return uniqueRepositories([...locations(false), ...topicRepositories, ...servers.slice(0, serverRepositories)]);
+  const repositories = [
+    ...repositoriesOf(listed, false),
+    ...topicRepositories,
+    ...servers.slice(0, serverRepositories),
+  ];
+  return readFacts(client, uniqueRepositories(repositories), runAt.slice(0, 10));
 }
 
-/** Each topic repository GitHub found as a place to inspect. */
-function topicPlaces(topicRepositories: readonly Repository[], facts: ReadonlyMap<string, RepositoryFacts>) {
+/** The repositories of the located candidates that are MCP servers, or of the others. */
+function repositoriesOf(candidates: readonly Candidate[], servers: boolean): Repository[] {
+  return uniqueRepositories(
+    candidates
+      .filter(isLocated)
+      .filter(({ kind }) => (kind === 'mcp-server') === servers)
+      .map(({ location }) => location),
+  );
+}
+
+/** Each topic repository GitHub found as a place to inspect, under its current name. */
+function topicPlaces(
+  topicRepositories: readonly Repository[],
+  { facts, renames }: { facts: ReadonlyMap<string, RepositoryFacts>; renames: Renames },
+) {
   return topicRepositories
+    .map((repository) => currentRepository(repository, renames))
     .filter((repository) => facts.has(repositoryId(repository)))
     .map(
       (repository): InspectedPlace => ({
@@ -762,6 +811,11 @@ function fromMakersOrOthers(log: (line: string) => void): (candidate: Candidate)
   };
 }
 
+/** The candidates under their current names, guarded again, as a listing may name a makers' repository by an old name. */
+function underCurrentNames(candidates: readonly Candidate[], renames: Renames, log: (line: string) => void) {
+  return currentNames(candidates, renames).filter(fromMakersOrOthers(log));
+}
+
 /** The repositories to inspect at their root: those topic search finds and the makers', none of them excluded. */
 async function topicSearch(client: HttpClient, { topics, excluded }: CollectOptions, refuse: Refuse) {
   // The makers' repositories are inspected at their root like a topic repository, whether topic search finds them or not.
@@ -774,27 +828,32 @@ async function topicSearch(client: HttpClient, { topics, excluded }: CollectOpti
 
 /**
  * The source candidates with the plugin of each topic repository's one-plugin marketplace and the skills its entry lists,
- * after adding the facts of a repository such a plugin lives in that no other candidate named.
+ * after adding the facts and current name of a repository such a plugin lives in that no other candidate named; each
+ * repository goes by its current name, so the listings of a renamed one join.
  */
 async function withTopicListings(
   client: HttpClient,
-  runDate: string,
+  { runAt, log }: CollectOptions,
   {
     fromSources,
     topics,
     facts,
+    renames,
   }: {
     fromSources: readonly Candidate[];
     topics: { found: readonly Candidate[] };
     facts: Map<string, RepositoryFacts>;
+    renames: Renames;
   },
 ): Promise<Candidate[]> {
   const topicListings = topics.found.filter(isListing);
   const elsewhere = uniqueRepositories(topicListings.filter(isLocated).map(({ location }) => location)).filter(
-    (repository) => !facts.has(repositoryId(repository)),
+    (repository) => !facts.has(repositoryId(repository)) && !renames.has(repositoryId(repository)),
   );
-  for (const [id, read] of await readFacts(client, elsewhere, runDate)) facts.set(id, read);
-  return joinRootPlugins([...fromSources, ...topicListings]);
+  const read = await readFacts(client, elsewhere, runAt.slice(0, 10));
+  for (const [id, found] of read.facts) facts.set(id, found);
+  for (const [id, current] of read.renames) renames.set(id, current);
+  return joinRootPlugins(underCurrentNames([...fromSources, ...topicListings], renames, log));
 }
 
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
@@ -802,7 +861,7 @@ export async function collect(
   client: HttpClient,
   options: CollectOptions,
 ): Promise<{ report: RunReport; files: Map<string, string> }> {
-  const { log, runAt, excluded } = options;
+  const { log, runAt } = options;
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
@@ -818,17 +877,17 @@ export async function collect(
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0);
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
   const topicRepositories = await topicSearch(client, options, refuse);
-  const sourceListed = applyExclusions(mergeCandidates(fromSources), excluded).filter(isLocated);
-  const facts = await readFacts(client, factsRepositories(sourceListed, topicRepositories, log), runDate);
-  const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, facts));
+  const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
+  const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, { facts, renames }));
   const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
-  const sourced = await withTopicListings(client, runDate, { fromSources, topics, facts });
+  const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
   const merged = mergeCandidates(sourced);
+  const excluded = withEarlierNames(options.excluded, renames);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   const containers = listedContainers(listed, merged);
   const reading: Reading = { client, refuse, build: recordBuilder(runDate, refuse, containers), containers };
   const found: Candidate[] = [];
-  const topicFound = topicItems(containers, topics);
+  const topicFound = topicItems(containers, { ...topics, found: underCurrentNames(topics.found, renames, log) });
   const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
   const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
   const all = mergeCandidates([...sourced, ...found, ...topicFound]);

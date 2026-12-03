@@ -21,11 +21,18 @@ const answer = z.object({
  * Sends one query; a missing or blocked repository reads as null, any other error stops the run unless `apart` and the
  * caller handles an error answer or a body over the cap.
  */
-async function query(client: HttpClient, text: string, variables: Record<string, unknown>, apart: boolean) {
-  const body = await client.postText(endpoint, JSON.stringify({ query: text, variables }), {
+async function query(
+  client: HttpClient,
+  name: string,
+  request: { query: string; variables: Record<string, unknown> },
+  apart: boolean,
+) {
+  const body = await client.postText(endpoint, JSON.stringify(request), {
     accept: 'application/json',
     maxBytes,
     oversizeStops: !apart,
+    label: `${endpoint} (query ${name})`,
+    json: true,
   });
   const { data, errors = [] } = answer.parse(JSON.parse(body));
   const fatal = errors.filter(({ type }) => type !== 'NOT_FOUND' && type !== 'FORBIDDEN');
@@ -79,8 +86,8 @@ async function queryBatch<T>(
   };
   const data = await query(
     client,
-    `query ${spec.name}(${declarations.join(', ')}) { ${fields.join(' ')} } ${spec.fragments}`,
-    variables,
+    spec.name,
+    { query: `query ${spec.name}(${declarations.join(', ')}) { ${fields.join(' ')} } ${spec.fragments}`, variables },
     apart,
   );
   return batch.map((_, index) => data[`a${index}`] ?? null);

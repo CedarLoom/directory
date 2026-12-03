@@ -35,6 +35,11 @@ export function toolClasses(value: string | string[] | undefined): ToolClass[] {
   return order.filter((toolClass) => found.has(toolClass));
 }
 
+/** The classes of any of the lists, in the fixed order. */
+export function classUnion(lists: readonly (readonly ToolClass[])[]): ToolClass[] {
+  return order.filter((toolClass) => lists.some((list) => list.includes(toolClass)));
+}
+
 // A bare or quoted `Bash`, `Bash()`, `Bash(*)` or `Bash(*:*)` allows every command; `Bash(git diff:*)` limits it.
 // The brackets delimit a flow list over several lines, which reads as one text.
 const anyBash = /(?:^|[\s,[])(["']?)Bash(?:\((?:\*(?::\*)?)?\))?\1(?=[\s,\]]|$)/;
