@@ -1,4 +1,5 @@
 import type { HistoryFile, ItemRecord, Kind, Row } from '../data-types.ts';
+import { severityOrder, type TopSeverity } from '../flag-severity.ts';
 
 /** What the front page tiles read of one item, gathered at build time from its index row, record and score history. */
 export interface TileItem {
@@ -12,6 +13,8 @@ export interface TileItem {
   starsGained30d: number | undefined;
   archived: boolean;
   flagCount: number;
+  /** The most serious of the counted flags; undefined without them. */
+  top: TopSeverity | undefined;
   /** The score history, oldest first. */
   history: readonly { date: string; total: number }[];
   latestRelease: { tag: string; date: string } | undefined;
@@ -27,7 +30,7 @@ export interface TileRow {
 /** The rows of each tile with the figures it shows; an empty list stands for the tile's empty state. */
 export interface FrontTiles {
   rising: (TileRow & { gain: number })[];
-  safety: (TileRow & { flagCount: number })[];
+  safety: (TileRow & { flagCount: number; top: TopSeverity })[];
   new: (TileRow & { listed: string; score?: number })[];
   movers: (TileRow & { change: number })[];
   releases: (TileRow & { tag: string; date: string })[];
@@ -45,7 +48,12 @@ interface Candidate<R> {
 }
 
 /** What the tiles read of an item; `history` is undefined when the item has no score history file. */
-export function tileItem(row: Row, record: ItemRecord, history: HistoryFile | undefined): TileItem {
+export function tileItem(
+  row: Row,
+  record: ItemRecord,
+  history: HistoryFile | undefined,
+  flags: TopSeverity | undefined,
+): TileItem {
   const stars = record.popularity.find((entry) => entry.signal === 'stars');
   return {
     kind: row.kind,
@@ -57,6 +65,7 @@ export function tileItem(row: Row, record: ItemRecord, history: HistoryFile | un
     starsGained30d: row.starsGained30d,
     archived: row.archived,
     flagCount: row.flagCount,
+    top: flags,
     history: history?.entries ?? [],
     latestRelease: record.maintenance?.latestRelease,
   };
@@ -103,8 +112,12 @@ function rising(items: readonly TileItem[]): FrontTiles['rising'] {
 function safety(items: readonly TileItem[]): FrontTiles['safety'] {
   return tileRows(
     items.flatMap((item) => {
-      if (item.flagCount === 0) return [];
-      return [{ item, key: item.flagCount, row: { ...ref(item), flagCount: item.flagCount } }];
+      const { top: flags, flagCount } = item;
+      if (flags === undefined) return [];
+      // The most serious severity first, then how many flags have it, then all flags; an item has far fewer than 100 flags.
+      const key =
+        (severityOrder.length - severityOrder.indexOf(flags.severity)) * 10_000 + flags.count * 100 + flagCount;
+      return [{ item, key, row: { ...ref(item), flagCount, top: flags } }];
     }),
   );
 }

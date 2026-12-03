@@ -38,6 +38,7 @@ const contrastPairs = [
     ['on-accent', 'accent'],
     ['on-accent', 'accent-hover'],
     ['warn-text', 'warn-fill'],
+    ['error-text', 'warn-fill'],
     ['error-text', 'page'],
     ['error-text', 'surface'],
   ].map(([fg, bg]) => ({ foreground: `color.${fg}`, background: `color.${bg}` })),

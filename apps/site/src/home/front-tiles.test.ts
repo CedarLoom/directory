@@ -14,6 +14,7 @@ function item(id: string, fields: Partial<TileItem> = {}): TileItem {
     starsGained30d: undefined,
     archived: false,
     flagCount: 0,
+    top: undefined,
     history: [],
     latestRelease: undefined,
     ...fields,
@@ -56,21 +57,38 @@ test('shows one item per repository, the highest-scoring one, and at most 6 rows
 });
 
 test('shows the empty state when fewer than 3 items qualify', () => {
-  const tiles = frontTiles([item('a', { flagCount: 2 }), item('b', { flagCount: 1 }), item('c', { score: 50 })], runAt);
-  expect(tiles.safety).toEqual([]);
-});
-
-test('orders Safety watch by flag count and leaves archived items out', () => {
   const tiles = frontTiles(
     [
-      item('a', { flagCount: 1 }),
-      item('b', { flagCount: 4 }),
-      item('c', { flagCount: 2 }),
-      item('d', { flagCount: 9, archived: true }),
+      item('a', { flagCount: 2, top: { severity: 'medium', count: 2 } }),
+      item('b', { flagCount: 1, top: { severity: 'info', count: 1 } }),
+      item('c', { score: 50 }),
     ],
     runAt,
   );
-  expect(ids(tiles.safety)).toEqual(['b', 'c', 'a']);
+  expect(tiles.safety).toEqual([]);
+});
+
+test('orders Safety watch by severity, then its count, then all flags, and leaves archived items out', () => {
+  const tiles = frontTiles(
+    [
+      item('a', { flagCount: 3, top: { severity: 'medium', count: 3 } }),
+      item('b', { flagCount: 3, top: { severity: 'high', count: 3 } }),
+      item('c', { flagCount: 4, top: { severity: 'high', count: 1 } }),
+      item('d', { flagCount: 2, top: { severity: 'high', count: 2 } }),
+      item('e', { flagCount: 5, top: { severity: 'info', count: 5 } }),
+      item('f', { flagCount: 2, top: { severity: 'high', count: 1 } }),
+      item('g', { flagCount: 9, top: { severity: 'high', count: 9 }, archived: true }),
+    ],
+    runAt,
+  );
+  expect(tiles.safety.map((row) => [row.id, row.flagCount, row.top.severity, row.top.count])).toEqual([
+    ['b', 3, 'high', 3],
+    ['d', 2, 'high', 2],
+    ['c', 4, 'high', 1],
+    ['f', 2, 'high', 1],
+    ['a', 3, 'medium', 3],
+    ['e', 5, 'info', 5],
+  ]);
 });
 
 test('moves items by 5 points or more over 30 days and leaves out a history shorter than the window', () => {

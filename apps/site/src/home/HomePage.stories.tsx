@@ -17,9 +17,9 @@ const meta = {
         { ...hook, gain: 21 },
       ],
       safety: [
-        { ...plugin, flagCount: 2 },
-        { ...skill, flagCount: 1 },
-        { ...hook, flagCount: 1 },
+        { ...skill, flagCount: 1, top: { severity: 'high', count: 1 } },
+        { ...plugin, flagCount: 2, top: { severity: 'medium', count: 2 } },
+        { ...hook, flagCount: 1, top: { severity: 'info', count: 1 } },
       ],
       new: [
         { ...hook, listed: '2026-11-15', score: 100 },
