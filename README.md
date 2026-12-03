@@ -39,7 +39,7 @@ The [Method page](https://cedarloom.github.io/directory/method/) explains how ea
 - Nothing is installed or run, so the score does not say whether an item works.
 - Stars are shown but do not count toward the score.
 - Safety flags mark patterns that need care, such as a skill that allows any shell command without asking. They are not a security audit.
-- The data is refreshed every day.
+- The collector runs every day. When a run fails, the site keeps the data of the last run that passed.
 
 To correct an entry, or to have an item you made removed, [open an issue](https://github.com/CedarLoom/directory/issues/new/choose) with the correction or removal form.
 

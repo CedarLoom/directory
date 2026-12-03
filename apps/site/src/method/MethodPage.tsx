@@ -381,8 +381,11 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
       <Text>
         <Trans id="method.licenseShort">
           An item's license comes from a skill's own license field first, then from the license GitHub detects for the
-          repository, then from the plugin's manifest, then from a license file in the item's folder. "No license
-          detected" means none of these was found, not that the item has no license.
+          repository, then from the plugin's manifest, then from a license file at the repository root that GitHub
+          cannot name, then from a license file in the item's folder. A plugin manifest that withholds the license
+          overrides the license GitHub detects, and a license file in a skill's own folder, other than the plugin's,
+          comes before the plugin's manifest. "No license detected" means none of these was found, not that the item has
+          no license.
         </Trans>
       </Text>
       <details className="disclosure">
