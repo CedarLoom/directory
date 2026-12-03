@@ -85,7 +85,7 @@ it('retries a request that never answers once its timeout passes', async () => {
     if (sends > 1) return new Response('catalog');
     const signal = init?.signal;
     return new Promise<Response>((_resolve, reject) => {
-      signal?.addEventListener('abort', () => reject(new Error('aborted')));
+      signal?.addEventListener('abort', () => reject(signal.reason));
     });
   };
   const { http } = client([], { fetch, timeoutMs: 1 });
@@ -181,6 +181,18 @@ describe('with a queue of requests one second apart', () => {
       '62000 GET https://a.test/d 200',
       '63000 GET https://a.test/a 200',
     ]);
+  });
+
+  it('counts the waits of concurrent requests once against the total wait bound', async () => {
+    vi.useFakeTimers({ now: 0 });
+    const answers = [429, 429].map((status) => new Response(null, { status, headers: { 'retry-after': '30' } }));
+    const { http } = client([...answers, new Response('a'), new Response('b')], {
+      clock: timers,
+      maxTotalDelayMs: 40_000,
+    });
+    const bodies = Promise.all(urls.slice(0, 2).map((url) => http.getText(url, request)));
+    await vi.runAllTimersAsync();
+    expect(await bodies).toEqual(['a', 'b']);
   });
 
   it('sends no queued request after a request failed', async () => {

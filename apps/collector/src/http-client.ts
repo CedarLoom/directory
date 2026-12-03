@@ -164,7 +164,7 @@ interface ThrownFailure {
   delay: number | undefined;
 }
 
-/** A RequestError, such as a body over its cap, is final; a network error, a timeout or a cut connection waits as a bad gateway would. */
+/** A RequestError, such as a body over its cap, is final; any other, such as a timeout, waits as a bad gateway would. */
 function thrownFailure(error: unknown, call: Call, retry: number, options: HttpClientOptions): ThrownFailure {
   if (error instanceof RequestError) throw error;
   options.log(`${callLine(call)} failed: ${failureReason(error)}`);
@@ -175,20 +175,25 @@ function thrownFailure(error: unknown, call: Call, retry: number, options: HttpC
 /** Waits before a retry while holding every queued request; false when no retry is left or the wait passes a bound. */
 function retryWaits(options: HttpClientOptions, limiter: ReturnType<typeof createRateLimiter>) {
   let waitedMs = 0;
+  let heldUntil = Number.NEGATIVE_INFINITY;
   return async (call: Call, delay: number | undefined): Promise<boolean> => {
     if (delay === undefined || delay > options.maxDelayMs) return false;
-    if (waitedMs + delay > options.maxTotalDelayMs) {
+    const now = options.clock.now();
+    // Concurrent requests wait out one hold together, so only the part past the current hold adds to the run's wait.
+    const added = Math.max(0, now + delay - Math.max(heldUntil, now));
+    if (waitedMs + added > options.maxTotalDelayMs) {
       options.log(`${callLine(call)}: the waits of the run would pass ${options.maxTotalDelayMs} ms`);
       return false;
     }
-    waitedMs += delay;
+    waitedMs += added;
+    heldUntil = Math.max(heldUntil, now + delay);
     limiter.hold(delay);
     await options.clock.sleep(delay);
     return true;
   };
 }
 
-/** The headers, body and timeout of the call; a redirect is answered, not followed, so every request sent passes the cap. */
+/** The headers, body and timeout of the call; a redirect is answered, not followed, so each request passes the cap. */
 function requestInit(call: Call, accept: string, { headers, timeoutMs }: HttpClientOptions): RequestInit {
   const json = call.body === undefined ? {} : { 'content-type': 'application/json' };
   const body = call.body === undefined ? {} : { body: call.body };
@@ -196,7 +201,7 @@ function requestInit(call: Call, accept: string, { headers, timeoutMs }: HttpCli
   return { method: call.method, headers: { ...headers, accept, ...json }, ...body, redirect: 'manual', signal };
 }
 
-/** The failure as a RequestError: a network error or a cut connection after its retries, or invalid UTF-8, also stops the run. */
+/** The failure as a RequestError: a network error, a cut connection or invalid UTF-8 stops the run after its retries. */
 function requestError(error: unknown, call: Call): RequestError {
   if (error instanceof RequestError) return error;
   return new RequestError(`${callLine(call)} failed: ${failureReason(error)}`, { cause: error });
