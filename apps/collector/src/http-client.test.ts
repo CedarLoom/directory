@@ -3,14 +3,15 @@ import { createHttpClient, type HttpClientOptions, RequestCapError, RequestError
 
 const request = { accept: 'text/plain', maxBytes: 100 };
 
-/** A client over a fetch that answers with `responses` in turn and a clock whose sleeps end at once. */
-function client(responses: Response[], options: Partial<HttpClientOptions> = {}) {
+/** A client over a fetch that answers or throws with `responses` in turn and a clock whose sleeps end at once. */
+function client(responses: (Response | Error)[], options: Partial<HttpClientOptions> = {}) {
   const sent: string[] = [];
   const clock = { time: 0, now: () => clock.time, sleep: async (ms: number) => void (clock.time += ms) };
   const fetch = async (input: string | URL | Request) => {
     sent.push(new Request(input).url);
     const response = responses.shift();
     if (response === undefined) throw new Error('no response left');
+    if (response instanceof Error) throw response;
     return response;
   };
   const http = createHttpClient({
@@ -21,6 +22,8 @@ function client(responses: Response[], options: Partial<HttpClientOptions> = {})
     intervalMs: 0,
     maxRetries: 3,
     maxDelayMs: 60_000,
+    maxTotalDelayMs: 600_000,
+    timeoutMs: 1000,
     log: () => undefined,
     ...options,
   });
@@ -58,6 +61,35 @@ it('stops instead of waiting longer than the longest wait', async () => {
   const { http, sent } = client([new Response(null, { status: 429, headers: { 'retry-after': '3600' } })]);
   await expect(http.getText('https://a.test/1', request)).rejects.toThrow(/answered 429/);
   expect(sent).toHaveLength(1);
+});
+
+it('stops once the waits of the run would pass the total wait bound', async () => {
+  const answers = [new Response(null, { status: 429, headers: { 'retry-after': '30' } }), new Response('a')];
+  const { http } = client([...answers, new Response(null, { status: 429, headers: { 'retry-after': '30' } })], {
+    maxTotalDelayMs: 50_000,
+  });
+  expect(await http.getText('https://a.test/1', request)).toBe('a');
+  await expect(http.getText('https://a.test/2', request)).rejects.toThrow(/answered 429/);
+});
+
+it('retries a request whose connection failed', async () => {
+  const { http } = client([new TypeError('fetch failed'), new Response('catalog')]);
+  expect(await http.getText('https://a.test/1', request)).toBe('catalog');
+});
+
+it('retries a request that never answers once its timeout passes', async () => {
+  let sends = 0;
+  // Settles only when the request's signal aborts, as for a server that never answers.
+  const fetch = async (_input: string | URL | Request, init?: RequestInit) => {
+    sends += 1;
+    if (sends > 1) return new Response('catalog');
+    const signal = init?.signal;
+    return new Promise<Response>((_resolve, reject) => {
+      signal?.addEventListener('abort', () => reject(new Error('aborted')));
+    });
+  };
+  const { http } = client([], { fetch, timeoutMs: 1 });
+  expect(await http.getText('https://a.test/1', request)).toBe('catalog');
 });
 
 it('stops after the last retry', async () => {

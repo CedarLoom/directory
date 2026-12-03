@@ -28,6 +28,10 @@ const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
 const requestCap = 600;
 // GitHub's secondary limit allows 900 REST points per minute; one request per second stays far below it.
 const requestIntervalMs = 1000;
+// GitHub ends an API request after 10 seconds: https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#timeouts
+const requestTimeoutMs = 30_000;
+// The retry waits of each client in a run; it keeps the sources well inside the collect job's 120 minutes.
+const maxTotalDelayMs = 10 * 60_000;
 // A full crawl reads 100 servers a page, and 200 pages reached only names starting with `dev.`: 2,000 pages leave room
 // for the whole registry and its growth, at one request a second, and still stop a cursor that never ends.
 const registryRequestCap = 2000;
@@ -153,6 +157,8 @@ program
       intervalMs: requestIntervalMs,
       maxRetries: 3,
       maxDelayMs: 5 * 60_000,
+      maxTotalDelayMs,
+      timeoutMs: requestTimeoutMs,
       log,
     };
     const client = createHttpClient({ ...limits, headers: gitHubHeaders(token), cap: requestCap });

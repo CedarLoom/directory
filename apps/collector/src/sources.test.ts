@@ -55,6 +55,8 @@ function client() {
     intervalMs: 0,
     maxRetries: 0,
     maxDelayMs: 0,
+    maxTotalDelayMs: 0,
+    timeoutMs: 1000,
     log: () => undefined,
   });
 }

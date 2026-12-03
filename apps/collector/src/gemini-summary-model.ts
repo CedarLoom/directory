@@ -97,18 +97,21 @@ export interface GeminiOptions {
 }
 
 /** The summary model as `generateContent` requests to the Gemini API, at most one every `summaryIntervalMs`. */
-export function geminiSummaryModel({ apiKey, fetch: send, clock, log }: GeminiOptions): SummaryModel {
+export function geminiSummaryModel({ apiKey, fetch, clock, log }: GeminiOptions): SummaryModel {
   const client = createHttpClient({
-    fetch: (url, init) => send(url, { ...init, signal: AbortSignal.timeout(requestTimeoutMs) }),
+    fetch,
     clock,
     // In a header rather than the `key` query parameter, so the key stays out of every URL.
     headers: { 'x-goog-api-key': apiKey },
     cap: Number.POSITIVE_INFINITY,
     intervalMs: summaryIntervalMs,
-    // Two retries of a timeout, a rate limit or a server error, after the wait the answer asks for, up to the minute
-    // the Gemini SDKs wait at most: https://ai.google.dev/gemini-api/docs/troubleshooting#retry-strategy
+    // Two retries of a timeout, a network error, a rate limit or a server error, after the wait the answer asks for, up
+    // to the minute the Gemini SDKs wait at most: https://ai.google.dev/gemini-api/docs/troubleshooting#retry-strategy
     maxRetries: 2,
     maxDelayMs: 60_000,
+    // The step's time budget bounds its waits.
+    maxTotalDelayMs: Number.POSITIVE_INFINITY,
+    timeoutMs: requestTimeoutMs,
     log,
     errorAnswer,
   });
