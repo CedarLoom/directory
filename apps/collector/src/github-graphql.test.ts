@@ -43,7 +43,7 @@ function answeringIn(responses: Response[]): HttpClient {
   const clock = { time: 0, now: () => clock.time, sleep: async (ms: number) => void (clock.time += ms) };
   const fetch = async () => responses.shift() ?? Promise.reject(new Error('no response left'));
   const options = { fetch, clock, headers: {}, cap: 10, intervalMs: 0, maxDelayMs: 60_000, log: () => undefined };
-  return createHttpClient({ ...options, maxRetries: 2 });
+  return createHttpClient({ ...options, maxRetries: 2, maxTotalDelayMs: 600_000, timeoutMs: 1000 });
 }
 
 const empty = (status: number) => new Response('', { status });

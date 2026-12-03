@@ -39,6 +39,10 @@ export interface HttpClientOptions {
   maxRetries: number;
   /** A longer wait, such as a rate limit reset an hour away, stops the run instead of holding it. */
   maxDelayMs: number;
+  /** The waits before retries add up over the run; a wait that would pass this total stops the run instead. */
+  maxTotalDelayMs: number;
+  /** A request still unanswered or with its body still unread after this long is retried as a network error is. */
+  timeoutMs: number;
   log: (line: string) => void;
   /** Reads the body of an error answer for its reason and the wait it asks for; without it the body is not read. */
   errorAnswer?: (body: string) => ErrorAnswer;
@@ -113,17 +117,6 @@ function failureReason(error: unknown): string {
   return `${error.name}${code}`;
 }
 
-/** The outcome, or undefined after a timeout the caller's fetch sets while a retry is left, which is retried. */
-async function unlessTimedOut<T>(outcome: Promise<T>, call: Call, retryLeft: boolean, log: (line: string) => void) {
-  try {
-    return await outcome;
-  } catch (error) {
-    if (!(retryLeft && error instanceof Error && error.name === 'TimeoutError')) throw error;
-    log(`${callLine(call)} failed: ${failureReason(error)}`);
-    return undefined;
-  }
-}
-
 /** An error answer: its status with the reason its body names, and the wait before its retry, absent when it stops. */
 interface FailedAnswer {
   code: number;
@@ -144,8 +137,7 @@ async function errorAnswer(
   const code = response.status;
   const status = answer.reason === undefined ? `${code}` : `${code} ${answer.reason}`;
   const fallback = retry < options.maxRetries ? retryDelay(response, retry, options.clock.now()) : undefined;
-  const delay = fallback === undefined ? undefined : (answer.delayMs ?? fallback);
-  return { code, status, delay: delay === undefined || delay > options.maxDelayMs ? undefined : delay };
+  return { code, status, delay: fallback === undefined ? undefined : (answer.delayMs ?? fallback) };
 }
 
 const parses = (text: string) => {
@@ -163,21 +155,53 @@ function notJsonAnswer(response: Response, call: Call, retry: number, options: H
   const delay = retry < options.maxRetries ? retryDelay(badGateway, retry, options.clock.now()) : undefined;
   const status = `${response.status} with a body that is not JSON`;
   options.log(`${callLine(call)} ${status}`);
-  return {
-    code: response.status,
-    status,
-    delay: delay === undefined || delay > options.maxDelayMs ? undefined : delay,
+  return { code: response.status, status, delay };
+}
+
+/** A failure thrown before the answer or while its body is read, and the wait before its retry, absent when it stops. */
+interface ThrownFailure {
+  error: unknown;
+  delay: number | undefined;
+}
+
+/** A RequestError, such as a body over its cap, is final; any other, such as a timeout, waits as a bad gateway would. */
+function thrownFailure(error: unknown, call: Call, retry: number, options: HttpClientOptions): ThrownFailure {
+  if (error instanceof RequestError) throw error;
+  options.log(`${callLine(call)} failed: ${failureReason(error)}`);
+  const badGateway = { status: 502, headers: new Headers() };
+  return { error, delay: retry < options.maxRetries ? retryDelay(badGateway, retry, options.clock.now()) : undefined };
+}
+
+/** Waits before a retry while holding every queued request; false when no retry is left or the wait passes a bound. */
+function retryWaits(options: HttpClientOptions, limiter: ReturnType<typeof createRateLimiter>) {
+  let waitedMs = 0;
+  let heldUntil = Number.NEGATIVE_INFINITY;
+  return async (call: Call, delay: number | undefined): Promise<boolean> => {
+    if (delay === undefined || delay > options.maxDelayMs) return false;
+    const now = options.clock.now();
+    // Concurrent requests wait out one hold together, so only the part past the current hold adds to the run's wait.
+    const added = Math.max(0, now + delay - Math.max(heldUntil, now));
+    if (waitedMs + added > options.maxTotalDelayMs) {
+      options.log(`${callLine(call)}: the waits of the run would pass ${options.maxTotalDelayMs} ms`);
+      return false;
+    }
+    waitedMs += added;
+    heldUntil = Math.max(heldUntil, now + delay);
+    limiter.hold(delay);
+    await options.clock.sleep(delay);
+    return true;
   };
 }
 
-/** The headers and body of the call; a redirect is answered, not followed, so every request sent passes the cap. */
-function requestInit(call: Call, accept: string, headers: Readonly<Record<string, string>>): RequestInit {
+/** The headers, body and timeout of the call; a redirect is answered, not followed, so each request passes the cap. */
+function requestInit(call: Call, accept: string, { headers, timeoutMs }: HttpClientOptions): RequestInit {
   const json = call.body === undefined ? {} : { 'content-type': 'application/json' };
   const body = call.body === undefined ? {} : { body: call.body };
-  return { method: call.method, headers: { ...headers, accept, ...json }, ...body, redirect: 'manual' };
+  const signal = AbortSignal.timeout(timeoutMs);
+  return { method: call.method, headers: { ...headers, accept, ...json }, ...body, redirect: 'manual', signal };
 }
 
-/** The failure as a RequestError: a network error, a cut connection or invalid UTF-8 also stops the run. */
+/** The failure as a RequestError: a network error, a cut connection or invalid UTF-8 stops the run after its retries. */
 function requestError(error: unknown, call: Call): RequestError {
   if (error instanceof RequestError) return error;
   return new RequestError(`${callLine(call)} failed: ${failureReason(error)}`, { cause: error });
@@ -186,6 +210,7 @@ function requestError(error: unknown, call: Call): RequestError {
 export function createHttpClient(options: HttpClientOptions): HttpClient {
   const { clock, cap, log } = options;
   const limiter = createRateLimiter(clock, options.intervalMs);
+  const waitedForRetry = retryWaits(options, limiter);
   let requests = 0;
   // The first failure stops the run, so requests still queued are not sent.
   let stopped: RequestError | undefined;
@@ -196,7 +221,7 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
     if (stopped !== undefined) throw stopped;
     if (requests >= cap) throw new RequestCapError(`request cap of ${cap} reached; refused ${callLine(call)}`);
     requests += 1;
-    return options.fetch(call.url, requestInit(call, accept, options.headers));
+    return options.fetch(call.url, requestInit(call, accept, options));
   }
 
   /** The body of the answer, or the error answer. */
@@ -211,15 +236,14 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
   }
 
   async function attempt(call: Call, textRequest: TextRequest, retry: number): Promise<string> {
-    const outcome = await unlessTimedOut(exchange(call, textRequest, retry), call, retry < options.maxRetries, log);
-    // A timeout, before the answer or while reading its body, is retried like a server error at the limiter's next turn.
-    if (outcome === undefined) return attempt(call, textRequest, retry + 1);
+    const outcome = await exchange(call, textRequest, retry).catch((error: unknown) =>
+      thrownFailure(error, call, retry, options),
+    );
     if (typeof outcome === 'string') return outcome;
-    if (outcome.delay === undefined)
-      throw new AnswerStatusError(`${callLine(call)} answered ${outcome.status}`, outcome.code);
-    limiter.hold(outcome.delay);
-    await clock.sleep(outcome.delay);
-    return attempt(call, textRequest, retry + 1);
+    if (await waitedForRetry(call, outcome.delay)) return attempt(call, textRequest, retry + 1);
+    throw 'error' in outcome
+      ? outcome.error
+      : new AnswerStatusError(`${callLine(call)} answered ${outcome.status}`, outcome.code);
   }
 
   async function request(call: Call, textRequest: TextRequest): Promise<string> {
