@@ -40,7 +40,7 @@ export function Tile({ id, title, scope, rows, span = 4, note }: Props) {
       </Text>
       {rows.length === 0 ? (
         <Text>
-          <Trans id="home.tile.empty">Data for this tile is still being collected.</Trans>
+          <Trans id="home.tile.empty">Fewer than 3 items fit this list in the current data.</Trans>
         </Text>
       ) : (
         <ol className="tile-list">

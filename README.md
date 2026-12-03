@@ -11,9 +11,51 @@
 [![CI](https://github.com/CedarLoom/directory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CedarLoom/directory/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](REUSE.toml)
 
-The CedarLoom Directory lists plugins, skills and other extensions for Claude Code with links to their sources, published facts and a score from an open rubric, so you can find one that fits and see why it scored as it did.
+The CedarLoom Directory helps you find plugins, skills and other add-ons for [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's coding assistant. Each item links to its source and has a score from 0 to 100, built from facts such as how recently it was updated, its license and risky patterns in its files.
 
-Browse it at [cedarloom.github.io/directory](https://cedarloom.github.io/directory/); its [Method page](https://cedarloom.github.io/directory/method/) explains the score.
+## Start here
+
+1. Open [cedarloom.github.io/directory](https://cedarloom.github.io/directory/).
+2. Pick a kind of item, such as Plugins (the kinds are explained below). The list starts with the highest score.
+3. Open an item. Its page shows where each point of its score came from, and for a plugin, the commands that install it.
+
+The [Method page](https://cedarloom.github.io/directory/method/) explains how each score is built.
+
+## What it lists
+
+| Kind         | What it is                                                                      |
+| ------------ | ------------------------------------------------------------------------------- |
+| Plugin       | A package you install into Claude Code. It can hold the other kinds below.      |
+| Skill        | Instructions and files that Claude loads when a task needs them.                |
+| Agent        | A helper with its own instructions that Claude can hand a task to.              |
+| Hook         | A command that Claude Code runs at a set moment, such as before it edits files. |
+| MCP server   | A program that gives Claude more tools, such as access to a database.           |
+| Output style | A setting that changes how Claude writes its answers.                           |
+| Catalog      | A plugin marketplace: a list of plugins you can add to Claude Code.             |
+
+## What the score means
+
+- It is computed the same way for every item of a kind, from public facts. Nobody sets a score by hand.
+- Nothing is installed or run, so the score does not say whether an item works.
+- Stars are shown but do not count toward the score.
+- Safety flags mark patterns that need care, such as a skill that allows any shell command without asking. They are not a security audit.
+- The collector runs every day. When a run fails, the site keeps the data of the last run that passed.
+
+To correct an entry, or to have an item you made removed, [open an issue](https://github.com/CedarLoom/directory/issues/new/choose) with the correction or removal form.
+
+## Work on the Directory
+
+To change the site or the scoring, run the site on your computer with sample data. You need Git, Node.js 26 and pnpm 12.
+
+```bash
+git clone https://github.com/CedarLoom/directory.git
+cd directory
+pnpm install --frozen-lockfile --ignore-scripts
+cp -R apps/site/fixtures/data apps/site/data
+pnpm --filter @directory/site run dev
+```
+
+The `cp` line copies the sample data to where the site reads it. The last line starts the site and prints a local address to open in your browser.
 
 The repository holds:
 
