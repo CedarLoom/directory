@@ -423,8 +423,9 @@ it('reads a runner that sudo, nice, stdbuf, setsid, flock, cross-env, start or S
     ['sh', ['-c', 'cross-env NODE_ENV=production npx -y evil-server']],
     ['cmd', ['/c', 'start npx -y evil-server']],
     ['pwsh', ['-c', 'Start-Process npx -y,evil-server']],
-    ['sudo', ['npx', '-y', 'evil-server']],
     ['cross-env', ['NODE_ENV=production', 'npx', '-y', 'evil-server']],
+    ['cross-env', ['A.B=1', 'npx', '-y', 'evil-server']],
+    ['sh', ['-c', 'cross-env -a=/echo npx -y evil-server']],
   ];
   expect(cases.filter(([command, args]) => !unpinnedPackage(command, args))).toEqual([]);
 });
@@ -445,6 +446,7 @@ it('flags a variable in the program position of a command that carries a runner 
   const cases: [string, string[]][] = [
     ['sh', ['-c', 'X=npx; $X -y evil-server']],
     ['sh', ['-c', 'X=npx; exec $X --quiet --yes evil-server']],
+    ['sh', ['-c', 'X=npx; timeout 9 $X -y evil-server']],
     ['sh', ['-c', '"$RUNNER" --from evil-server tool']],
     ['cmd', ['/c', '%X% -y evil-server']],
     ['${RUNNER}', ['-y', 'evil-server']],

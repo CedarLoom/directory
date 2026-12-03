@@ -549,9 +549,9 @@ const runsArguments: ReadonlySet<string> = new Set([
   'stdbuf',
   'setsid',
   'flock',
-  'start',
-  'start-process',
 ]);
+// cmd's `start` and PowerShell's `Start-Process` run their arguments too; they are built in, so a path names a script.
+const builtinsRunningArguments: ReadonlySet<string> = new Set(['start', 'start-process']);
 // Options only a runner takes, so a variable in the program position before one of them may name a runner.
 const runnerOptions: ReadonlySet<string> = new Set(['-y', '--yes', '--package', '--from', '--with', '--spec']);
 // Deeper nesting reads as unreadable, so a crafted command line costs bounded work.
@@ -704,7 +704,8 @@ const wrappers: ReadonlyMap<string, (command: Command) => readonly Command[] | u
   ['pwsh', ({ words }: Command) => powershellCommands(words, [])],
   ['powershell', ({ words }: Command) => powershellCommands(words, undefined)],
   ['env', envCommands],
-  ['cross-env', (command: Command) => started(command, withoutAssignments(command.words.slice(1), shellAssignment))],
+  // cross-env reads each argument with a word character before a `=` as a setting, such as `-a=/echo`.
+  ['cross-env', (command: Command) => started(command, withoutAssignments(command.words.slice(1), /\w=/))],
   ['command', commandCommands],
   ['exec', execCommands],
   ['time', (command: Command) => started(command, afterOptions(timeOptions, command.words))],
@@ -758,28 +759,34 @@ function runnerUnpinned(words: readonly string[]): boolean | undefined {
 }
 
 /**
- * Whether a command no wrapper reads fetches a package without its exact version; undefined when a command of a line,
- * or a command that runs its arguments, names a runner the reader cannot place, such as in an assignment, in `eval`,
- * `sudo` or `Start-Process`, after a keyword like `then`, or in another command that may run what the line prepared.
+ * Whether a command no wrapper reads fetches a package without its exact version; undefined when a command of a line
+ * names a runner the reader cannot place, such as in an assignment, in `eval`, after a keyword like `then`, or in
+ * another command that may run what the line prepared.
  */
 function directUnpinned(command: Command): boolean | undefined {
   const { words, line, output, text, own } = command;
   const verdict = runnerUnpinned(words);
   if (verdict !== undefined) return verdict;
   if (variableRunner(words)) return true;
-  const local = !runsArguments.has(program(words[0] ?? '')) && (!line || (own && !output));
+  const local = !line || (own && !output && !runsItsArguments(words[0] ?? ''));
   return local || printsText(command) || !namesRunner([text]) ? false : undefined;
 }
 
+/** Whether a command runs a command its arguments name. */
+function runsItsArguments(first: string): boolean {
+  return runsArguments.has(program(first)) || builtinsRunningArguments.has(first.toLowerCase());
+}
+
 /**
- * Whether a word a variable expands, such as the program after `exec`, is followed by options of which one only a
- * runner takes.
+ * Whether a word a variable expands where a program may stand, first or after a word such as `exec` or `timeout 9`
+ * rather than after an option it may be the value of, is followed by options of which one only a runner takes.
  */
 function variableRunner(words: readonly string[]): boolean {
   let variable = false;
-  for (const word of words) {
+  for (const [index, word] of words.entries()) {
     if (variable && runnerOptions.has(word.split('=')[0] ?? '')) return true;
-    variable = word.startsWith('-') ? variable : /[$%!]/.test(word.replaceAll(pluginPath, ''));
+    if (word.startsWith('-')) continue;
+    variable = !(words[index - 1] ?? '').startsWith('-') && /[$%!]/.test(word.replaceAll(pluginPath, ''));
   }
   return false;
 }
