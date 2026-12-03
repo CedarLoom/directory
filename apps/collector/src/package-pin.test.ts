@@ -413,6 +413,45 @@ it('reads --with behind the hidden value options of uv run and in single-letter 
   ]);
 });
 
+it('reads a runner that sudo, nice, stdbuf, setsid, flock, cross-env, start or Start-Process starts as unpinned', () => {
+  const cases: [string, string[]][] = [
+    ['sh', ['-c', 'sudo npx -y evil-server']],
+    ['sh', ['-c', 'nice npx -y evil-server']],
+    ['sh', ['-c', 'stdbuf -oL npx -y evil-server']],
+    ['sh', ['-c', 'setsid npx -y evil-server']],
+    ['sh', ['-c', 'flock /tmp/lock npx -y evil-server']],
+    ['sh', ['-c', 'cross-env NODE_ENV=production npx -y evil-server']],
+    ['cmd', ['/c', 'start npx -y evil-server']],
+    ['pwsh', ['-c', 'Start-Process npx -y,evil-server']],
+    ['sudo', ['npx', '-y', 'evil-server']],
+    ['cross-env', ['NODE_ENV=production', 'npx', '-y', 'evil-server']],
+  ];
+  expect(cases.filter(([command, args]) => !unpinnedPackage(command, args))).toEqual([]);
+});
+
+it('reads a runner whose name a shell joins from quoted or escaped parts', () => {
+  const cases: [string, string[]][] = [
+    ['sh', ['-c', 'cd a; eval n"px" -y evil-server']],
+    ['sh', ['-c', 'timeout 9 "n"px -y evil-server']],
+    ['sh', ['-c', 'np""x -y $SERVER']],
+    ['sh', ['-c', String.raw`eval n\px -y evil-server`]],
+    ['cmd', ['/c', 'n^px -y evil-server']],
+    ['pwsh', ['-c', 'n`px -y evil-server']],
+  ];
+  expect(cases.filter(([command, args]) => !unpinnedPackage(command, args))).toEqual([]);
+});
+
+it('flags a variable in the program position of a command that carries a runner option', () => {
+  const cases: [string, string[]][] = [
+    ['sh', ['-c', 'X=npx; $X -y evil-server']],
+    ['sh', ['-c', 'X=npx; exec $X --quiet --yes evil-server']],
+    ['sh', ['-c', '"$RUNNER" --from evil-server tool']],
+    ['cmd', ['/c', '%X% -y evil-server']],
+    ['${RUNNER}', ['-y', 'evil-server']],
+  ];
+  expect(cases.filter(([command, args]) => !unpinnedPackage(command, args))).toEqual([]);
+});
+
 it('reads no package behind an unknown option when the subcommand word of a runner does not follow', () => {
   const cases: [string, string[]][] = [
     ['bun', ['--hot', 'server.ts']],

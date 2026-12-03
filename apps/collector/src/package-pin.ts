@@ -539,7 +539,21 @@ const timeOptions: Parser = { options: roles([], [], [], ['-p']) };
 // Commands that never run their arguments, so a runner named in them is text unless their output feeds a shell.
 const textOnly: ReadonlySet<string> = new Set(['cd', 'echo', 'printf']);
 // Commands that run a command their arguments name, so a runner in them is more than an argument of local code.
-const runsArguments: ReadonlySet<string> = new Set(['eval', 'trap', 'xargs', 'timeout']);
+const runsArguments: ReadonlySet<string> = new Set([
+  'eval',
+  'trap',
+  'xargs',
+  'timeout',
+  'sudo',
+  'nice',
+  'stdbuf',
+  'setsid',
+  'flock',
+  'start',
+  'start-process',
+]);
+// Options only a runner takes, so a variable in the program position before one of them may name a runner.
+const runnerOptions: ReadonlySet<string> = new Set(['-y', '--yes', '--package', '--from', '--with', '--spec']);
 // Deeper nesting reads as unreadable, so a crafted command line costs bounded work.
 const maxWrappers = 8;
 
@@ -690,6 +704,7 @@ const wrappers: ReadonlyMap<string, (command: Command) => readonly Command[] | u
   ['pwsh', ({ words }: Command) => powershellCommands(words, [])],
   ['powershell', ({ words }: Command) => powershellCommands(words, undefined)],
   ['env', envCommands],
+  ['cross-env', (command: Command) => started(command, withoutAssignments(command.words.slice(1), shellAssignment))],
   ['command', commandCommands],
   ['exec', execCommands],
   ['time', (command: Command) => started(command, afterOptions(timeOptions, command.words))],
@@ -706,7 +721,13 @@ const lineWord = /[^\s;&|()<>"'`^]+/g;
  * also an option after them that installs a package, such as `uv run --with`.
  */
 function namesRunner(line: readonly string[]): boolean {
-  const words = line.join(' ').match(lineWord) ?? [];
+  const text = line.join(' ');
+  // A shell joins quoted and escaped parts into one word, as in `n"px"`, `n\px`, cmd's `n^px` and PowerShell's `n`px`.
+  return namesRunnerIn(text) || (/["'`^\\]/.test(text) && namesRunnerIn(text.replace(/["'`^\\]/g, '')));
+}
+
+function namesRunnerIn(text: string): boolean {
+  const words = text.match(lineWord) ?? [];
   const names = words.map(program);
   return commands.some(([known, subcommand, runner]) => {
     const lastExtra =
@@ -737,16 +758,30 @@ function runnerUnpinned(words: readonly string[]): boolean | undefined {
 }
 
 /**
- * Whether a command no wrapper reads fetches a package without its exact version; undefined when a command of a line
- * names a runner the reader cannot place, such as in an assignment, in `eval`, after a keyword like `then`, or in
- * another command that may run what the line prepared.
+ * Whether a command no wrapper reads fetches a package without its exact version; undefined when a command of a line,
+ * or a command that runs its arguments, names a runner the reader cannot place, such as in an assignment, in `eval`,
+ * `sudo` or `Start-Process`, after a keyword like `then`, or in another command that may run what the line prepared.
  */
 function directUnpinned(command: Command): boolean | undefined {
   const { words, line, output, text, own } = command;
   const verdict = runnerUnpinned(words);
-  if (verdict !== undefined || !line) return verdict ?? false;
-  const local = own && !output && !runsArguments.has(program(words[0] ?? ''));
-  return printsText(command) || !namesRunner([text]) || local ? false : undefined;
+  if (verdict !== undefined) return verdict;
+  if (variableRunner(words)) return true;
+  const local = !runsArguments.has(program(words[0] ?? '')) && (!line || (own && !output));
+  return local || printsText(command) || !namesRunner([text]) ? false : undefined;
+}
+
+/**
+ * Whether a word a variable expands, such as the program after `exec`, is followed by options of which one only a
+ * runner takes.
+ */
+function variableRunner(words: readonly string[]): boolean {
+  let variable = false;
+  for (const word of words) {
+    if (variable && runnerOptions.has(word.split('=')[0] ?? '')) return true;
+    variable = word.startsWith('-') ? variable : /[$%!]/.test(word.replaceAll(pluginPath, ''));
+  }
+  return false;
 }
 
 /** Whether a command only prints its arguments where no shell reads them; `printf -v` stores them in a variable. */
@@ -761,7 +796,7 @@ function printsText({ words, output }: Command): boolean {
  */
 function unpinnedCommand(command: Command, depth: number): boolean | undefined {
   const { words, readable, line, output, own } = command;
-  if (!readable) return namesRunner([command.text]) ? undefined : false;
+  if (!readable) return variableRunner(words) || (namesRunner([command.text]) ? undefined : false);
   const unwrap = wrappers.get(program(words[0] ?? ''));
   if (unwrap === undefined) return directUnpinned(command);
   const inner = depth === maxWrappers ? undefined : unwrap(command);
