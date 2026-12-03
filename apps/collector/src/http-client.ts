@@ -55,8 +55,10 @@ interface TextRequest {
   maxBytes: number;
   /** False for a caller that handles a body over `maxBytes`, so later requests still go out. */
   oversizeStops?: boolean;
-  /** Names the request in the log and in errors instead of its URL, for a URL that carries third-party text. */
+  /** Names the request in the log and in errors instead of its URL, such as for a URL that carries third-party text. */
   label?: string;
+  /** True for an answer that is always JSON: a body that is not, such as an empty one, is retried like a server error. */
+  json?: boolean;
 }
 
 export interface HttpClient {
@@ -146,6 +148,28 @@ async function errorAnswer(
   return { code, status, delay: delay === undefined || delay > options.maxDelayMs ? undefined : delay };
 }
 
+const parses = (text: string) => {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** A JSON answer whose body is not JSON, such as an empty one a gateway cut short, waits as a bad gateway would. */
+function notJsonAnswer(response: Response, call: Call, retry: number, options: HttpClientOptions): FailedAnswer {
+  const badGateway = { status: 502, headers: response.headers };
+  const delay = retry < options.maxRetries ? retryDelay(badGateway, retry, options.clock.now()) : undefined;
+  const status = `${response.status} with a body that is not JSON`;
+  options.log(`${callLine(call)} ${status}`);
+  return {
+    code: response.status,
+    status,
+    delay: delay === undefined || delay > options.maxDelayMs ? undefined : delay,
+  };
+}
+
 /** The headers and body of the call; a redirect is answered, not followed, so every request sent passes the cap. */
 function requestInit(call: Call, accept: string, headers: Readonly<Record<string, string>>): RequestInit {
   const json = call.body === undefined ? {} : { 'content-type': 'application/json' };
@@ -181,7 +205,9 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
     const body = () => readText(response, call.label, textRequest.maxBytes);
     const failed = response.ok ? undefined : await errorAnswer(response, retry, options, body);
     log(`${callLine(call)} ${failed?.status ?? response.status}`);
-    return failed ?? body();
+    if (failed !== undefined) return failed;
+    const text = await body();
+    return textRequest.json !== true || parses(text) ? text : notJsonAnswer(response, call, retry, options);
   }
 
   async function attempt(call: Call, textRequest: TextRequest, retry: number): Promise<string> {

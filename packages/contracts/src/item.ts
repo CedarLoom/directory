@@ -125,7 +125,9 @@ const common = {
 // Token figures are estimates: characters divided by 4.
 const tokens = z.strictObject({ metadata: count, body: count });
 const toolClass = z.enum(['read', 'write', 'bash', 'web', 'mcp', 'agent', 'other']);
-
+// Ten names keep a record and its item page short; the component counts hold the full number.
+export const maxComponentNames = 10;
+const componentNames = z.array(itemName).max(maxComponentNames);
 export const marketplaceRecord = z.strictObject({
   ...common,
   kind: z.literal('marketplace'),
@@ -150,6 +152,34 @@ export const pluginRecord = z.strictObject({
     monitors: count,
     binFiles: count,
   }),
+  componentNames: z
+    .strictObject({
+      skills: componentNames,
+      agents: componentNames,
+      commands: componentNames,
+      mcpServers: componentNames,
+    })
+    .optional()
+    .describe(
+      'The first ten names in code unit order of each kind of component that passes the item name pattern: the folder of each skill, the file stem of each agent and command, the key of a command in a `commands` map, and the key of each MCP server.',
+    ),
+  requestedTools: z
+    .strictObject({
+      toolClasses: z.array(toolClass),
+      agentInheritsAllTools: z
+        .boolean()
+        .describe('An agent of the plugin declares no `tools`, so it inherits every tool of the session.'),
+    })
+    .optional()
+    .describe(
+      'The tool classes the `allowed-tools` of the plugin skills and the `tools` of its agents name, together; absent when a SKILL.md or agent file of the plugin could not be read.',
+    ),
+  codexSupport: z
+    .boolean()
+    .optional()
+    .describe(
+      'The plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest (https://developers.openai.com/plugins/build/plugins); false means only that this was not shown, as the portable root `plugin.json` that Codex also reads is not counted.',
+    ),
   dependencies: z.array(itemId),
   hasEvals: z.boolean(),
   sourceKind,
@@ -174,6 +204,12 @@ export const skillRecord = z.strictObject({
   bodyLines: count,
   tokens,
   allowedTools: z.array(toolClass),
+  codexSupport: z
+    .boolean()
+    .optional()
+    .describe(
+      'The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.',
+    ),
   files: z.strictObject({ scripts: count, references: count, assets: count }),
 });
 

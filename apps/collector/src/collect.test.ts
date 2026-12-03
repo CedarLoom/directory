@@ -24,6 +24,8 @@ interface FakeRepository {
   license?: string;
   /** Files that differ at a commit other than HEAD, by path. */
   pinned?: Record<string, string>;
+  /** The name GitHub answers with for a repository renamed from the name it is asked by. */
+  renamedTo?: string;
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -211,8 +213,9 @@ function listingDepth(query: string): number {
   return entrySelections(fields.split(' a1: ')[0] ?? '') + entrySelections(fragments);
 }
 
-function facts(repository: FakeRepository) {
+function facts(repository: FakeRepository, name: string) {
   return {
+    nameWithOwner: repository.renamedTo ?? name,
     stargazerCount: repository.stars,
     pushedAt: '2026-11-10T09:00:00Z',
     isArchived: false,
@@ -240,13 +243,14 @@ function graphql(world: World, body: string): unknown {
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
   const data: Record<string, unknown> = {};
   for (let index = 0; `owner${index}` in variables; index += 1) {
-    const repository = world.get(`${variables[`owner${index}`]}/${variables[`name${index}`]}`);
+    const name = `${variables[`owner${index}`]}/${variables[`name${index}`]}`;
+    const repository = world.get(name);
     const own = Object.entries(variables).filter(
       ([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key),
     );
     data[`a${index}`] =
       repository === undefined || query.startsWith('query Facts')
-        ? repository && facts(repository)
+        ? repository && facts(repository, name)
         : Object.fromEntries(
             own.map(([key, value]) => [
               key.slice(0, -String(index).length),
@@ -1064,6 +1068,75 @@ it('shows a topic marketplace of one plugin as that plugin, whatever its rank, a
   });
 });
 
+/** Understand-Anything, renamed from Lum1104 to Egonex-AI, listed under its old name and found by topic under the new. */
+async function renamedRepository(excluded?: ReadonlySet<string>) {
+  const world = fakeWorld();
+  const repository: FakeRepository = {
+    stars: 95_096,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'understand-anything',
+        plugins: [{ name: 'understand-anything', source: './understand-anything-plugin' }],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'understand-anything' }),
+      'understand-anything-plugin/.claude-plugin/plugin.json': JSON.stringify({ name: 'understand-anything' }),
+      'understand-anything-plugin/agents/article-analyzer.md': `---\nname: article-analyzer\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  };
+  world.set('Egonex-AI/Understand-Anything', repository);
+  world.set('Lum1104/Understand-Anything', { ...repository, renamedTo: 'Egonex-AI/Understand-Anything' });
+  listInMarket(world, {
+    name: 'understand-anything',
+    source: { source: 'url', url: 'https://github.com/Lum1104/Understand-Anything' },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['Egonex-AI/Understand-Anything'],
+    ...(excluded === undefined ? {} : { excluded }),
+  });
+  return files;
+}
+
+it('keys a renamed repository by its current name, as a listing under its old name and topic search find it', async () => {
+  const files = await renamedRepository();
+  const plugin = files.get('records/plugin/gh.egonex-ai.understand-anything.json');
+  expect({
+    paths: [...files.keys()].filter((path) => path.includes('understand-anything') && !path.startsWith('history/')),
+    plugin: z.object({ links: z.unknown(), listedIn: z.unknown() }).parse(JSON.parse(plugin ?? '')),
+  }).toEqual({
+    paths: [
+      'records/agent/gh.egonex-ai.understand-anything.understand-anything-plugin.agents.article-analyzer_2emd.json',
+      'records/plugin/gh.egonex-ai.understand-anything.json',
+      'records/plugin/gh.egonex-ai.understand-anything.understand-anything-plugin.json',
+      'popularity/gh.egonex-ai.understand-anything.json',
+    ],
+    plugin: {
+      links: { source: 'https://github.com/Egonex-AI/Understand-Anything' },
+      listedIn: ['gh.example-org.market'],
+    },
+  });
+});
+
+it.each([
+  { name: 'a repository', excluded: 'gh.lum1104.understand-anything', kept: [] },
+  {
+    name: 'a plugin',
+    excluded: 'gh.lum1104.understand-anything.understand-anything-plugin',
+    kept: [
+      'records/marketplace/gh.egonex-ai.understand-anything.json',
+      'records/plugin/gh.egonex-ai.understand-anything.json',
+      'popularity/gh.egonex-ai.understand-anything.json',
+    ],
+  },
+])(
+  'keeps out $name excluded under its old name after a rename, with the items it holds',
+  async ({ excluded, kept }) => {
+    const files = await renamedRepository(new Set([excluded]));
+    expect(
+      [...files.keys()].filter((path) => path.includes('understand-anything') && !path.startsWith('history/')),
+    ).toEqual(kept);
+  },
+);
+
 it.each([
   { name: 'from npm', entry: { name: 'solo', source: { source: 'npm', package: 'solo-pkg', version: '1.0.0' } } },
   { name: 'that the contracts refuse', entry: { name: 'solo' } },
@@ -1428,6 +1501,9 @@ const expectedFacts = [
       monitors: 0,
       binFiles: 0,
     },
+    componentNames: { skills: ['skill-0'], agents: ['agent-0'], commands: ['review'], mcpServers: ['api', 'docs'] },
+    requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
+    codexSupport: false,
     dependencies: [],
     hasEvals: true,
     sourceKind: 'github',
@@ -1455,6 +1531,7 @@ const expectedFacts = [
     bodyLines: 3,
     tokens: { metadata: 38, body: 18 },
     allowedTools: ['read', 'bash'],
+    codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
   },
   {
@@ -1929,42 +2006,52 @@ it('takes no place from another item for an item of the makers', async () => {
   expect(makersFiles(files)).toHaveLength(18);
 });
 
-/** An entry of another marketplace that pins a folder of the makers' repository at a commit. */
-const pinned = (name: string, path: string) => ({
+/** An entry of another marketplace that pins a folder of the makers' repository, under the name given, at a commit. */
+const pinned = (name: string, path: string, repository = 'CedarLoom/cedarloom') => ({
   name,
-  source: { source: 'url', url: 'https://github.com/CedarLoom/cedarloom.git', path, sha },
+  source: { source: 'url', url: `https://github.com/${repository}.git`, path, sha },
 });
 
-it("leaves out an entry of another marketplace that pins the makers' repository at a commit, which a fork may hold", async () => {
-  const world = makersWorld(1);
-  const market = z
-    .object({ name: z.string(), plugins: z.array(z.unknown()) })
-    .parse(JSON.parse(world.get('example-org/market')?.files['.claude-plugin/marketplace.json'] ?? ''));
-  world.set('example-org/market', {
-    stars: 10,
-    files: {
-      '.claude-plugin/marketplace.json': JSON.stringify({
-        ...market,
-        plugins: [pinned('own', 'plugins/own'), pinned('forked', 'plugins/forked'), ...market.plugins],
-      }),
-    },
-  });
-  const makers = world.get('CedarLoom/cedarloom');
-  world.set('CedarLoom/cedarloom', {
-    stars: 1,
-    files: { ...makers?.files, 'plugins/forked/agents/forked.md': agent('forked') },
-    pinned: { 'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own', version: '9.9.9' }) },
-  });
-  const { files } = await makersRun(world);
-  expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
-  const own = z
-    .object({ links: z.object({ source: z.string() }), listedIn: z.array(z.string()) })
-    .parse(JSON.parse(files.get('records/plugin/gh.cedarloom.cedarloom.plugins.own.json') ?? ''));
-  expect(own).toEqual({
-    links: { source: 'https://github.com/CedarLoom/cedarloom/tree/HEAD/plugins/own' },
-    listedIn: ['gh.cedarloom.cedarloom'],
-  });
-});
+it.each(['CedarLoom/cedarloom', 'Earlier-Org/cedarloom'])(
+  "leaves out an entry of another marketplace that pins the makers' repository as %s at a commit, which a fork may hold",
+  async (repository) => {
+    const world = makersWorld(1);
+    const market = z
+      .object({ name: z.string(), plugins: z.array(z.unknown()) })
+      .parse(JSON.parse(world.get('example-org/market')?.files['.claude-plugin/marketplace.json'] ?? ''));
+    world.set('example-org/market', {
+      stars: 10,
+      files: {
+        '.claude-plugin/marketplace.json': JSON.stringify({
+          ...market,
+          plugins: [
+            pinned('own', 'plugins/own', repository),
+            pinned('forked', 'plugins/forked', repository),
+            ...market.plugins,
+          ],
+        }),
+      },
+    });
+    const makers = world.get('CedarLoom/cedarloom');
+    world.set('CedarLoom/cedarloom', {
+      stars: 1,
+      files: { ...makers?.files, 'plugins/forked/agents/forked.md': agent('forked') },
+      pinned: { 'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own', version: '9.9.9' }) },
+    });
+    const current = world.get('CedarLoom/cedarloom');
+    if (repository !== 'CedarLoom/cedarloom' && current !== undefined)
+      world.set(repository, { ...current, renamedTo: 'CedarLoom/cedarloom' });
+    const { files } = await makersRun(world);
+    expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
+    const own = z
+      .object({ links: z.object({ source: z.string() }), listedIn: z.array(z.string()) })
+      .parse(JSON.parse(files.get('records/plugin/gh.cedarloom.cedarloom.plugins.own.json') ?? ''));
+    expect(own).toEqual({
+      links: { source: 'https://github.com/CedarLoom/cedarloom/tree/HEAD/plugins/own' },
+      listedIn: ['gh.cedarloom.cedarloom'],
+    });
+  },
+);
 
 it("leaves out the plugin and listed skills of a topic marketplace of one plugin that pins the makers' repository at a commit", async () => {
   const world = makersWorld(1);

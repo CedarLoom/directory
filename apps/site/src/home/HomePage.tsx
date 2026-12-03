@@ -27,8 +27,18 @@ function Intro({ meta, dataDate }: { meta: MetaFile; dataDate: string }) {
       </Title>
       <Text size="lg">
         <Trans id="home.lead">
-          The Directory lists Claude Code plugins, skills, agents, hooks, MCP servers and output styles and scores each
-          by an open rubric on maintenance, license, structure and safety.
+          Find plugins, skills and other add-ons for Claude Code, Anthropic's coding assistant. Each item has a score
+          from 0 to 100, built from public facts such as how recently it was updated, its license and risky patterns in
+          its files.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="home.start">
+          Pick a kind below to see its items, highest score first, or read{' '}
+          <Anchor href={`${import.meta.env.BASE_URL}method/`} underline="always">
+            how the score works
+          </Anchor>
+          .
         </Trans>
       </Text>
       <ul className="kind-counts">
@@ -42,7 +52,7 @@ function Intro({ meta, dataDate }: { meta: MetaFile; dataDate: string }) {
       </ul>
       <Text size="sm" c="dimmed">
         <Trans id="home.tiles.rules">
-          Data as of {dataDate}. Each tile lists a repository once, with at most 6 items.
+          Data as of {dataDate}. Each list below shows up to 6 items, one per repository.
         </Trans>
       </Text>
     </Stack>
@@ -82,7 +92,8 @@ function SafetyTile({ rows, dataDate }: { rows: FrontTiles['safety']; dataDate: 
       rows={rows.map((row) => ({ row, figure: <SafetyLine flagCount={row.flagCount} top={row.top} /> }))}
       note={
         <Trans id="home.safety.note">
-          Flags point at patterns that need care. They are no audit: an item without flags is not proven safe.
+          Flags point at patterns that need care. They are not a security audit: an item without flags is not proven
+          safe.
         </Trans>
       }
     />
