@@ -99,14 +99,15 @@ export function analyzeHooks(text: string): HookFileFacts | undefined {
 }
 
 export function hookFacts(hooks: HookEvents): HookFacts {
-  const groups = Object.entries(hooks).flatMap(([event, list]) => list.map((entry) => [event, entry] as const));
+  const handled = handledEvents(hooks);
+  const groups = handled.flatMap(([event, list]) => list.map((entry) => [event, entry] as const));
   const handlers = groups.flatMap(([, { hooks: list }]) => list);
   const commands = handlers.filter(({ type }) => type === 'command');
   // A command with an `args` list runs without a shell.
   const forms = new Set(commands.map(({ args }) => (Array.isArray(args) ? 'exec' : 'shell')));
   const types = new Set(handlers.map(({ type }) => type));
   return {
-    events: handledEvents(hooks).map(([event]) => event),
+    events: handled.map(([event]) => event),
     handlerTypes: handlerTypes.filter((type) => types.has(type)),
     commandForms: (['shell', 'exec'] as const).filter((form) => forms.has(form)),
     matcherBreadth: matcherBreadth(groups),

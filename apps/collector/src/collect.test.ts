@@ -3,7 +3,7 @@ import { GraphQLError, parse } from 'graphql';
 import { expect, it, onTestFinished, vi } from 'vitest';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
-import { collect } from './collect.ts';
+import { collect, perKind } from './collect.ts';
 import { createHttpClient } from './http-client.ts';
 import type { SummaryAnswer, SummaryRequest, SummarySettings } from './item-summaries.ts';
 import { makersAdapter } from './makers.ts';
@@ -417,7 +417,8 @@ it('refills MCP server places past three rounds of refusals, as a refill reads n
   const world = fakeWorld();
   // The most stars of the run, under a license id without a class, so its servers rank first and are refused.
   world.set('example-org/odd', { stars: 99_999, files: {}, license: 'Odd-1.0' });
-  const odd = Array.from({ length: 180 }, (_, index) => ({
+  // Four rounds of refusals, one more than a fill bounded by its refill rounds reads.
+  const odd = Array.from({ length: 4 * perKind }, (_, index) => ({
     server: {
       name: `io.github.example-org/odd-${index}`,
       version: '1.0.0',

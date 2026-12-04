@@ -48,7 +48,7 @@ export interface CollectOptions {
 }
 
 // Records per kind and run, most starred repositories first; it keeps a run well below the request cap.
-const perKind = 60;
+export const perKind = 60;
 // Hooks and output styles are fewer; v1 keeps up to 20 of each.
 const perSmallKind = 20;
 // Skills are found by the thousand, at 25 skill files a request.
