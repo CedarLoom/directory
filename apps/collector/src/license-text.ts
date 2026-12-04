@@ -14,8 +14,9 @@ const sentenceBreak = /(?<=\p{L}{2}|\d|\))[.!?;] +(?=\p{L})/u;
 // no-derivatives mark, as in CC-BY-ND-4.0, is a term; "n[d]" keeps the spell checker off it.
 const addedTerm =
   /\b(?:only|(?:non-?|no-?)?commercial(?:ly)?|nc|proprietary|confidential\w*|evaluation|trial|expir\w*|internal(?:ly)?|prohibit\w*|restrict\w*|forbid\w*|permi\w*|licen[cs]\w*|not|must|shall|require\w*|requiring|except\w*|without|sell(?:s|ing)?|resell\w*|resale|redistribut\w*|military|purposes?|attribution|mandatory|revoc\w*|revok\w*|free for|for personal use|academic use|non-?profit use|research use)\b|[-\u2010-\u2015\u2212] ?n[d]\b/i;
-// An email or web address of a holder, whose parts, such as the "nc" of "jane@nc.example", are no words of terms.
-const address = /[^\s<>(),;]+@[^\s<>(),;]+|(?:https?:\/\/|www\.)[^\s<>(),;]+/gi;
+// An email or web address of a holder, whose parts, such as the "nc" of "jane@nc.example", are no words of terms. The
+// email's parts are bounded by their RFC 5321 lengths, so that a long line takes no quadratic time.
+const address = /[^\s<>()@,;]{1,64}@[^\s<>()@,;]{1,255}|(?:https?:\/\/|www\.)[^\s<>(),;]+/gi;
 
 // A part of a copyright line that is a notice: it opens with the copyright marks and holds no words of terms.
 const isWholeNotice = (part: string) => copyrightNotice.test(part) && !addedTerm.test(part.replace(address, ''));

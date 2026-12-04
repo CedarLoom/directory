@@ -65,7 +65,7 @@ it('names no license for a sentence of terms on the line after a copyright notic
       'Copyright (c) 2024 Jane Doe\nUse is subject to the terms at example.com/terms',
       'Copyright (c) 2024 Jane Doe\nNo use by companies with more than ten employees',
       'Copyright (c) 2024 Jane Doe\nAI training is banned',
-      'Copyright (c) 2024 Acme Inc.\nFor Personal Use',
+      'Copyright (c) 2024 Acme Inc.\nFor Educational Use',
       'Copyright (c) 2024 Jane Doe\n10 Users Maximum',
     ].map((notice) => licenseTextId(mit(notice))),
     licenseTextId(gpl.replace(/^51 Franklin Street.*$/m, 'For personal and educational use')),
