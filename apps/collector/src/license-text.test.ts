@@ -132,7 +132,7 @@ it('names no license for a copyright line that adds terms after its holder', () 
       'Copyright (c) 2024 Jane Doe - academic use',
       'Copyright (c) 2024 Jane Doe (non-profit use)',
       'Copyright (c) 2024 Jane Doe - research use',
-      'Copyright (c) 2024 Jane Doe - ND',
+      'Copyright (c) 2024 Jane Doe - CC-BY-ND-4.0',
     ].map((notice) => licenseTextId(mit(notice))),
   ).toEqual(Array.from({ length: 16 }, () => undefined));
 });
