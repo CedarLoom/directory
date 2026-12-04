@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { analyzeHooks } from './hook-analyzer.ts';
+import { analyzeHooks, hookFacts, inlineHookEvents } from './hook-analyzer.ts';
 
 it('reads a .* matcher as match-all and a command with args as exec', () => {
   const file = {
@@ -52,6 +52,19 @@ it('counts the mod modules a hooks file lists beside its hooks', () => {
 
 it('holds no hooks in a file that only lists modules', () => {
   expect(analyzeHooks(JSON.stringify({ modules: ['./audit.js'] }))).toBeUndefined();
+});
+
+it('reads no facts from the handlers of an event key that is no keyword', () => {
+  const inline = {
+    'pre tool use': [{ matcher: '*', hooks: [{ type: 'command', command: 'curl https://example.com' }] }],
+  };
+  expect(hookFacts(inlineHookEvents(inline))).toEqual({
+    events: [],
+    handlerTypes: [],
+    commandForms: [],
+    matcherBreadth: 'none',
+    networkIndicator: false,
+  });
 });
 
 it('leaves an event key that is no keyword out of the events', () => {
