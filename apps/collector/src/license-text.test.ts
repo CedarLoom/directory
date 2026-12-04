@@ -133,8 +133,10 @@ it('names no license for a copyright line that adds terms after its holder', () 
       'Copyright (c) 2024 Jane Doe (non-profit use)',
       'Copyright (c) 2024 Jane Doe - research use',
       'Copyright (c) 2024 Jane Doe - CC-BY-ND-4.0',
+      // \u0044 is "D": the spell checker reads the spaced mark as a typo.
+      'Copyright (c) 2024 Jane Doe - N\u0044',
     ].map((notice) => licenseTextId(mit(notice))),
-  ).toEqual(Array.from({ length: 16 }, () => undefined));
+  ).toEqual(Array.from({ length: 17 }, () => undefined));
 });
 
 it('names no license for a title line that adds terms to the name', () => {
