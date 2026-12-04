@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/CedarLoom/directory/compare/v0.1.0...v0.2.0) (2026-12-04)
+
+
+### Features
+
+* **site:** show how serious each safety flag is ([#96](https://github.com/CedarLoom/directory/issues/96)) ([a8c8ba0](https://github.com/CedarLoom/directory/commit/a8c8ba0f4cfd18482c4db80c84729fee2d5d0fe1))
+
+
+### Bug Fixes
+
+* **collector:** flag runners behind prefixes, joined quotes and variable programs in the pin check ([#135](https://github.com/CedarLoom/directory/issues/135)) ([3498f4f](https://github.com/CedarLoom/directory/commit/3498f4f8b9cfb6937adc1fed1c125ff8be180027))
+* **collector:** key a renamed repository by its current name ([#126](https://github.com/CedarLoom/directory/issues/126)) ([0410b3d](https://github.com/CedarLoom/directory/commit/0410b3d519113c83593e94164af1853ea3a4bc96))
+* **collector:** read hook facts only from handled keyword events ([#139](https://github.com/CedarLoom/directory/issues/139)) ([522aa51](https://github.com/CedarLoom/directory/commit/522aa51b0e52f0e8f034282f2569ce31ef592b4d))
+* **collector:** tighten the license notice holder rules ([#140](https://github.com/CedarLoom/directory/issues/140)) ([ef7437e](https://github.com/CedarLoom/directory/commit/ef7437e4909748379f325c6360c11fe095e54a75))
+* **collector:** time out requests, bound a run's retry waits and retry network errors ([#134](https://github.com/CedarLoom/directory/issues/134)) ([7d9bc3f](https://github.com/CedarLoom/directory/commit/7d9bc3f2561c4be76d58818131b65c5d98f62e6d))
+
 ## 0.1.0 (2026-12-02)
 
 
