@@ -303,7 +303,8 @@ function placeItems(
   for (const [index, place] of places.entries()) {
     const inspection = inspections[index];
     if (inspection === 'too-large') refuse(place.container ?? repositoryId(place.location), new Error(tooLarge));
-    else if (inspection !== undefined) found.push(...inspectionCandidates(place, inspection, refuse, components[index]));
+    else if (inspection !== undefined)
+      found.push(...inspectionCandidates(place, inspection, refuse, components[index]));
   }
   return found;
 }
@@ -679,8 +680,21 @@ function topicHolder(
 async function inspectTopics(
   client: HttpClient,
   refuse: Refuse,
-  { places, sourced }: { places: readonly InspectedPlace[]; sourced: ReadonlySet<string> },
+  {
+    topicRepositories,
+    fromSources,
+    facts,
+    renames,
+  }: {
+    topicRepositories: readonly Repository[];
+    fromSources: readonly Candidate[];
+    facts: ReadonlyMap<string, RepositoryFacts>;
+    renames: Renames;
+  },
 ) {
+  const places = topicPlaces(topicRepositories, { facts, renames });
+  const marketplaces = currentNames(fromSources, renames).filter(({ kind }) => kind === 'marketplace');
+  const sourced = new Set(marketplaces.map(({ id }) => id));
   const inspections = await inspectLocations(
     client,
     places.map((place) => place.location),
@@ -865,6 +879,14 @@ async function withTopicListings(
   return joinRootPlugins(underCurrentNames([...fromSources, ...topicListings], renames, log));
 }
 
+/** The run's candidates merged; a candidate left out for its id is refused, unlogged when excluded, as the log would name it. */
+function mergedRun(candidates: readonly Candidate[], excluded: Exclusions, refuse: Refuse): Candidate[] {
+  const { merged, collisions } = mergeCandidates(candidates);
+  for (const { candidate, detail } of collisions)
+    if (applyExclusions([candidate], excluded).length > 0) refuse(candidate.id, new Error(detail));
+  return merged;
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -887,11 +909,7 @@ export async function collect(
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
   const topicRepositories = await topicSearch(client, options, refuse);
   const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
-  const marketplaces = currentNames(fromSources, renames).filter(({ kind }) => kind === 'marketplace');
-  const inspected = await inspectTopics(client, refuse, {
-    places: topicPlaces(topicRepositories, { facts, renames }),
-    sourced: new Set(marketplaces.map(({ id }) => id)),
-  });
+  const inspected = await inspectTopics(client, refuse, { topicRepositories, fromSources, facts, renames });
   const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
   const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
   const { merged } = mergeCandidates(sourced);
@@ -903,10 +921,7 @@ export async function collect(
   const topicFound = topicItems(containers, { ...topics, found: underCurrentNames(topics.found, renames, log) });
   const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
   const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
-  const { merged: all, collisions } = mergeCandidates([...sourced, ...found, ...topicFound]);
-  // An excluded candidate is left out unlogged, as the log would name its id.
-  for (const { candidate, detail } of collisions)
-    if (applyExclusions([candidate], excluded).length > 0) refuse(candidate.id, new Error(detail));
+  const all = mergedRun([...sourced, ...found, ...topicFound], excluded, refuse);
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
   const { records, run: summaries } = await withSummaries(client, built, options);

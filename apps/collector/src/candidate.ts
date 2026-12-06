@@ -78,8 +78,25 @@ function keptPaths(candidates: readonly Candidate[]): Map<string, string> {
   return paths;
 }
 
+/** Leaves out a candidate at another path than the one its kind and id keep, once per path. */
+function firstPaths(candidates: readonly Candidate[], collisions: Collision[]): Candidate[] {
+  const paths = keptPaths(candidates);
+  const refused = new Set<string>();
+  return candidates.filter((candidate) => {
+    const path = candidate.location?.path;
+    const kept = paths.get(keyOf(candidate));
+    if (path === undefined || kept === undefined || path === kept) return true;
+    const key = `${keyOf(candidate)} ${path}`;
+    if (!refused.has(key)) collisions.push({ candidate, detail: `the path ${path} has the id of the path ${kept}` });
+    refused.add(key);
+    return false;
+  });
+}
+
 function samePlace(one: GitHubLocation | undefined, other: GitHubLocation | undefined): boolean {
-  return one !== undefined && other !== undefined && repositoryId(one) === repositoryId(other) && one.path === other.path;
+  return (
+    one !== undefined && other !== undefined && repositoryId(one) === repositoryId(other) && one.path === other.path
+  );
 }
 
 /**
@@ -107,21 +124,10 @@ function uniqueIds(candidates: readonly Candidate[], collisions: Collision[]): C
  * path or the kind is kept; each one left out is a collision.
  */
 export function mergeCandidates(candidates: readonly Candidate[]): { merged: Candidate[]; collisions: Collision[] } {
-  const paths = keptPaths(candidates);
   const collisions: Collision[] = [];
-  const refusedPaths = new Set<string>();
   const merged = new Map<string, Candidate>();
-  for (const candidate of candidates) {
+  for (const candidate of firstPaths(candidates, collisions)) {
     const key = keyOf(candidate);
-    const path = candidate.location?.path;
-    const kept = paths.get(key);
-    if (path !== undefined && kept !== undefined && path !== kept) {
-      const refused = `${key} ${path}`;
-      if (!refusedPaths.has(refused))
-        collisions.push({ candidate, detail: `the path ${path} has the id of the path ${kept}` });
-      refusedPaths.add(refused);
-      continue;
-    }
     const seen = merged.get(key);
     const entryLicense = seen?.entryLicense ?? candidate.entryLicense;
     const installs = installUnion(seen?.installs ?? [], candidate.installs ?? []);
