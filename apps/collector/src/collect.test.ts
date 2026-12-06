@@ -1190,6 +1190,23 @@ it.each([
   expect(await marketAgent(world)).toEqual({ container: 'gh.example-org.market._.self', license: withheld });
 });
 
+it("records a plugin at its marketplace's root with its own entry's name, ref and pin when another marketplace lists it first", async () => {
+  const world = marketAgentWorld();
+  repositoryOf(world, 'anthropics/claude-plugins-official').files['.claude-plugin/marketplace.json'] = JSON.stringify({
+    name: 'claude-plugins-official',
+    plugins: [{ name: 'earlier', source: { source: 'github', repo: 'example-org/market', ref: 'v1' } }],
+  });
+  const market = listInMarket(world, { name: 'self', source: './' });
+  market.stars = 99_999;
+  market.pinned = { '.claude-plugin/plugin.json': JSON.stringify({ name: 'earlier', version: '0.1.0' }) };
+  const { files } = await run(world, '2026-11-16');
+  expect(
+    z
+      .object({ name: z.unknown(), version: z.unknown().optional(), sourceKind: z.unknown(), pin: z.unknown() })
+      .parse(JSON.parse(files.get('records/plugin/gh.example-org.market._.self.json') ?? '')),
+  ).toEqual({ name: 'self', sourceKind: 'path', pin: 'marketplace-commit' });
+});
+
 it.each([
   { name: 'several plugins', excluded: undefined },
   { name: 'several plugins, one of them excluded', excluded: new Set(['gh.example-org.market._.second']) },
