@@ -904,7 +904,9 @@ export async function collect(
   const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
   const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
   const { merged: all, collisions } = mergeCandidates([...sourced, ...found, ...topicFound]);
-  for (const { id, detail } of collisions) refuse(id, new Error(detail));
+  // An excluded candidate is left out unlogged, as the log would name its id.
+  for (const { candidate, detail } of collisions)
+    if (applyExclusions([candidate], excluded).length > 0) refuse(candidate.id, new Error(detail));
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
   const { records, run: summaries } = await withSummaries(client, built, options);

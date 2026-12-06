@@ -583,7 +583,8 @@ it('keeps the marketplace of a topic repository whose marketplace file passes th
   }).toEqual({ marketplace: true, refused: 1, refusals: [] });
 });
 
-it('refuses a skill whose folder differs only by case from another one of its repository and keeps the first by path', async () => {
+/** The fake world with a marketplace whose plugin lists the skill folders `skills/foo` and `Skills/Foo`. */
+function caseOnlyWorld() {
   const world = fakeWorld();
   world.set('example-org/market', {
     stars: 99_999,
@@ -596,8 +597,12 @@ it('refuses a skill whose folder differs only by case from another one of its re
       'Skills/Foo/SKILL.md': `---\nname: Foo\ndescription: ${marker}\n---\n${marker}\n`,
     },
   });
+  return world;
+}
+
+it('refuses a skill whose folder differs only by case from another one of its repository and keeps the first by path', async () => {
   const lines: string[] = [];
-  const { report, files } = await run(world, '2026-11-16', new Map(), { log: (line) => lines.push(line) });
+  const { report, files } = await run(caseOnlyWorld(), '2026-11-16', new Map(), { log: (line) => lines.push(line) });
   const record = files.get('records/skill/gh.example-org.market.skills.foo.json') ?? '';
   expect({
     source: z.object({ links: z.object({ source: z.string() }) }).parse(JSON.parse(record)).links.source,
@@ -608,6 +613,15 @@ it('refuses a skill whose folder differs only by case from another one of its re
     refused: 2,
     refusals: ['gh.example-org.market.skills.foo: refused: the path skills/foo has the id of the path Skills/Foo'],
   });
+});
+
+it('logs no refusal for a collision of an excluded id, as the log would name it', async () => {
+  const lines: string[] = [];
+  await run(caseOnlyWorld(), '2026-11-16', new Map(), {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.market.skills.foo']),
+    log: (line) => lines.push(line),
+  });
+  expect(lines.filter((line) => line.includes('gh.example-org.market.skills.foo'))).toEqual([]);
 });
 
 it('refuses a registry server whose id is the id of a repository item of a kind before it', async () => {
@@ -635,7 +649,7 @@ it('refuses a registry server whose id is the id of a repository item of a kind 
     marketplace: true,
     servers: 26,
     refused: 2,
-    refusals: ['gh.example.x: refused: a marketplace has this id'],
+    refusals: ['gh.example.x: refused: the mcp-server has the id of the marketplace'],
   });
 });
 

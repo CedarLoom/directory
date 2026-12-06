@@ -56,9 +56,9 @@ function installUnion(first: readonly Install[], second: readonly Install[]): In
   return [...byMarketplace.values()].toSorted((one, other) => (one.marketplace < other.marketplace ? -1 : 1));
 }
 
-/** A candidate left out as another one has its id, by that id and why. */
+/** A candidate left out as another one has its id, and why. */
 export interface Collision {
-  id: string;
+  candidate: Candidate;
   detail: string;
 }
 
@@ -92,10 +92,10 @@ function uniqueIds(candidates: readonly Candidate[], collisions: Collision[]): C
     const seen = first.get(candidate.id);
     if (seen === undefined || byCodeUnits(candidate.kind, seen.kind) < 0) first.set(candidate.id, candidate);
   }
-  return candidates.filter(({ id, kind, location }) => {
-    const kept = first.get(id);
-    if (kept === undefined || kept.kind === kind || samePlace(kept.location, location)) return true;
-    collisions.push({ id, detail: `a ${kept.kind} has this id` });
+  return candidates.filter((candidate) => {
+    const kept = first.get(candidate.id);
+    if (kept === undefined || kept.kind === candidate.kind || samePlace(kept.location, candidate.location)) return true;
+    collisions.push({ candidate, detail: `the ${candidate.kind} has the id of the ${kept.kind}` });
     return false;
   });
 }
@@ -118,7 +118,7 @@ export function mergeCandidates(candidates: readonly Candidate[]): { merged: Can
     if (path !== undefined && kept !== undefined && path !== kept) {
       const refused = `${key} ${path}`;
       if (!refusedPaths.has(refused))
-        collisions.push({ id: candidate.id, detail: `the path ${path} has the id of the path ${kept}` });
+        collisions.push({ candidate, detail: `the path ${path} has the id of the path ${kept}` });
       refusedPaths.add(refused);
       continue;
     }
