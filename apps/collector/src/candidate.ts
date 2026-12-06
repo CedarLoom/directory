@@ -1,4 +1,5 @@
 import type { Pin, SourceId, SourceKind } from '@directory/contracts';
+import { byCodeUnits } from './code-unit-order.ts';
 import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { HookFileFacts } from './hook-analyzer.ts';
 import type { MarketplaceEntries } from './marketplace-analyzer.ts';
@@ -55,14 +56,72 @@ function installUnion(first: readonly Install[], second: readonly Install[]): In
   return [...byMarketplace.values()].toSorted((one, other) => (one.marketplace < other.marketplace ? -1 : 1));
 }
 
+/** A candidate left out as another one has its id, by that id and why. */
+export interface Collision {
+  id: string;
+  detail: string;
+}
+
+const keyOf = ({ kind, id }: Candidate) => `${kind} ${id}`;
+
+/**
+ * The path each kind and id keeps, the first in code-unit order: ids are lower case, so folders that differ only by case
+ * share one.
+ */
+function keptPaths(candidates: readonly Candidate[]): Map<string, string> {
+  const paths = new Map<string, string>();
+  for (const candidate of candidates) {
+    const seen = paths.get(keyOf(candidate));
+    const path = candidate.location?.path;
+    if (path !== undefined && (seen === undefined || byCodeUnits(path, seen) < 0)) paths.set(keyOf(candidate), path);
+  }
+  return paths;
+}
+
+function samePlace(one: GitHubLocation | undefined, other: GitHubLocation | undefined): boolean {
+  return one !== undefined && other !== undefined && repositoryId(one) === repositoryId(other) && one.path === other.path;
+}
+
+/**
+ * Leaves out a candidate whose id an item of a kind earlier in code-unit order has, as ids are unique across kinds; items
+ * of one folder, such as a plugin and the skill it is, share their id.
+ */
+function uniqueIds(candidates: readonly Candidate[], collisions: Collision[]): Candidate[] {
+  const first = new Map<string, Candidate>();
+  for (const candidate of candidates) {
+    const seen = first.get(candidate.id);
+    if (seen === undefined || byCodeUnits(candidate.kind, seen.kind) < 0) first.set(candidate.id, candidate);
+  }
+  return candidates.filter(({ id, kind, location }) => {
+    const kept = first.get(id);
+    if (kept === undefined || kept.kind === kind || samePlace(kept.location, location)) return true;
+    collisions.push({ id, detail: `a ${kept.kind} has this id` });
+    return false;
+  });
+}
+
 /**
  * Joins candidates of one kind and id, such as a plugin two marketplaces list, keeping the first one's facts but an entry
- * license, which only the entry in the plugin's own repository carries.
+ * license, which only the entry in the plugin's own repository carries. Of candidates of one kind and id at different
+ * paths, and of candidates of one id and different kinds in different places, only the first in code-unit order of the
+ * path or the kind is kept; each one left out is a collision.
  */
-export function mergeCandidates(candidates: readonly Candidate[]): Candidate[] {
+export function mergeCandidates(candidates: readonly Candidate[]): { merged: Candidate[]; collisions: Collision[] } {
+  const paths = keptPaths(candidates);
+  const collisions: Collision[] = [];
+  const refusedPaths = new Set<string>();
   const merged = new Map<string, Candidate>();
   for (const candidate of candidates) {
-    const key = `${candidate.kind} ${candidate.id}`;
+    const key = keyOf(candidate);
+    const path = candidate.location?.path;
+    const kept = paths.get(key);
+    if (path !== undefined && kept !== undefined && path !== kept) {
+      const refused = `${key} ${path}`;
+      if (!refusedPaths.has(refused))
+        collisions.push({ id: candidate.id, detail: `the path ${path} has the id of the path ${kept}` });
+      refusedPaths.add(refused);
+      continue;
+    }
     const seen = merged.get(key);
     const entryLicense = seen?.entryLicense ?? candidate.entryLicense;
     const installs = installUnion(seen?.installs ?? [], candidate.installs ?? []);
@@ -79,7 +138,7 @@ export function mergeCandidates(candidates: readonly Candidate[]): Candidate[] {
           },
     );
   }
-  return [...merged.values()];
+  return { merged: uniqueIds([...merged.values()], collisions), collisions };
 }
 
 /** The only value of a list, or undefined for an empty list or one of several values. */

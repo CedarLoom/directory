@@ -291,7 +291,7 @@ type ComponentRead = Awaited<ReturnType<typeof readComponents>>[number];
 
 /**
  * The items the inspected places hold, those of a plugin at the component locations read for it; a place with a layout
- * file over its size cap is refused, and of a topic repository whose marketplace file is, only the marketplace.
+ * file over its size cap is refused.
  */
 function placeItems(
   places: readonly InspectedPlace[],
@@ -303,12 +303,7 @@ function placeItems(
   for (const [index, place] of places.entries()) {
     const inspection = inspections[index];
     if (inspection === 'too-large') refuse(place.container ?? repositoryId(place.location), new Error(tooLarge));
-    else if (inspection !== undefined) {
-      // Only a topic repository's marketplace is an item; the other items of the place keep theirs.
-      if (inspection.marketplaceTooLarge === true && place.container === undefined)
-        refuse(repositoryId(place.location), new Error(tooLarge));
-      found.push(...inspectionCandidates(place, inspection, refuse, components[index]));
-    }
+    else if (inspection !== undefined) found.push(...inspectionCandidates(place, inspection, refuse, components[index]));
   }
   return found;
 }
@@ -616,7 +611,7 @@ function readListedFacts(
   topicRepositories: readonly Repository[],
   { excluded, log, runAt }: CollectOptions,
 ) {
-  const listed = mergeCandidates(fromSources);
+  const listed = mergeCandidates(fromSources).merged;
   const servers = repositoriesOf(applyExclusions(listed, excluded), true);
   if (servers.length > serverRepositories)
     log(`mcp-registry: facts of the first ${serverRepositories} of ${servers.length} server repositories`);
@@ -676,12 +671,26 @@ function topicHolder(
   return sole(listed) ?? { location, license: manifestLicense(files.manifest, undefined) };
 }
 
-/** The topic repositories' inspections and the items they hold, before any is given the plugin that holds it. */
-async function inspectTopics(client: HttpClient, refuse: Refuse, places: readonly InspectedPlace[]) {
+/**
+ * The topic repositories' inspections and the items they hold, before any is given the plugin that holds it; of a
+ * repository whose marketplace file passes the size cap, only the marketplace is refused, unless a source adapter, which
+ * reads it under a larger cap, returned it.
+ */
+async function inspectTopics(
+  client: HttpClient,
+  refuse: Refuse,
+  { places, sourced }: { places: readonly InspectedPlace[]; sourced: ReadonlySet<string> },
+) {
   const inspections = await inspectLocations(
     client,
     places.map((place) => place.location),
   );
+  for (const [index, { location }] of places.entries()) {
+    const inspection = inspections[index];
+    const id = repositoryId(location);
+    if (typeof inspection === 'object' && inspection.marketplaceTooLarge === true && !sourced.has(id))
+      refuse(id, new Error(tooLarge));
+  }
   return { places, inspections, found: placeItems(places, inspections, refuse) };
 }
 
@@ -878,10 +887,14 @@ export async function collect(
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
   const topicRepositories = await topicSearch(client, options, refuse);
   const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
-  const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, { facts, renames }));
+  const marketplaces = currentNames(fromSources, renames).filter(({ kind }) => kind === 'marketplace');
+  const inspected = await inspectTopics(client, refuse, {
+    places: topicPlaces(topicRepositories, { facts, renames }),
+    sourced: new Set(marketplaces.map(({ id }) => id)),
+  });
   const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
   const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
-  const merged = mergeCandidates(sourced);
+  const { merged } = mergeCandidates(sourced);
   const excluded = withEarlierNames(options.excluded, renames);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   const containers = listedContainers(listed, merged);
@@ -890,7 +903,8 @@ export async function collect(
   const topicFound = topicItems(containers, { ...topics, found: underCurrentNames(topics.found, renames, log) });
   const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
   const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
-  const all = mergeCandidates([...sourced, ...found, ...topicFound]);
+  const { merged: all, collisions } = mergeCandidates([...sourced, ...found, ...topicFound]);
+  for (const { id, detail } of collisions) refuse(id, new Error(detail));
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
   const { records, run: summaries } = await withSummaries(client, built, options);
