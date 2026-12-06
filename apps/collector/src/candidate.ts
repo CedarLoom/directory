@@ -114,7 +114,7 @@ export function joinRootPlugins(candidates: readonly Candidate[]): Candidate[] {
     const container = candidate.container === undefined ? undefined : entries.get(candidate.container)?.id;
     const joined = container === undefined ? candidate : { ...candidate, container };
     if (entry === undefined) return joined;
-    const { source, ...rest } = joined;
+    const { source: _source, ...rest } = joined;
     const { id, name, links, location } = entry;
     return { ...rest, id, name, links, location, ...(entry.source === undefined ? {} : { source: entry.source }) };
   });
