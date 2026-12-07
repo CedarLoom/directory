@@ -166,6 +166,8 @@ export interface Publication {
   files: Map<string, string>;
   /** Paths of the published files to remove: those the run drops and those past their retention period. */
   removed: string[];
+  /** The files the earlier `departures.json` dates, kept for items that left the index. */
+  dated: Set<string>;
   /** The corrections that name no entry of a history the data keeps, so they mark nothing. */
   uncorrected: CorrectionsFile['points'];
 }
@@ -204,6 +206,7 @@ export function publication(
   return {
     files: new Map([...files].filter(([path, text]) => published.get(path) !== text)),
     removed,
+    dated: new Set(departed.keys()),
     uncorrected: corrected.unmatched,
   };
 }

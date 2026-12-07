@@ -1,6 +1,6 @@
 import type { Dirent } from 'node:fs';
-import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, sep } from 'node:path';
+import { lstat, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { join, sep } from 'node:path';
 import { isIndexSlice } from '@directory/contracts';
 import type { DataFiles } from './data-files.ts';
 
@@ -70,27 +70,78 @@ async function staleTemporaries(folder: string): Promise<string[]> {
 }
 
 /**
- * Removes the files a publish drops and the temporary files of an earlier stopped write, then writes its files: a stop
- * in between leaves the earlier `departures.json`, so no file still on disk loses its date.
+ * Creates each folder on the path of every file, refusing one that is a symbolic link, so no write leaves the folder
+ * through a link; runs before the first write or removal.
  */
-export async function updateDataFolder(folder: string, files: DataFiles, removed: readonly string[]): Promise<void> {
-  await removeDataFiles(folder, [...removed, ...(await staleTemporaries(folder))]);
-  await writeDataFolder(folder, files);
+async function makeFolders(folder: string, files: DataFiles): Promise<void> {
+  const folders = new Set(
+    [...files.keys()].flatMap((path) => {
+      const parts = path.split('/');
+      return parts.slice(1).map((_, end) => parts.slice(0, end + 1).join('/'));
+    }),
+  );
+  // Parents first, as each folder is created once its parent was checked.
+  for (const path of [...folders].toSorted((a, b) => a.split('/').length - b.split('/').length)) {
+    const target = join(folder, ...path.split('/'));
+    const stats = await lstat(target).catch((error: unknown) => {
+      if (missing(error)) return undefined;
+      throw error;
+    });
+    if (stats === undefined) await mkdir(target);
+    else if (stats.isSymbolicLink()) {
+      const linked = [...files.keys()].filter((file) => file.startsWith(`${path}/`));
+      throw new Error(`refused to write ${linked.join(', ')}: the folder ${path} is a symbolic link`);
+    }
+  }
+}
+
+/**
+ * Writes the files of a publish and removes the files it drops, in an order that keeps the folder whole at every stop:
+ * the files the earlier `departures.json` dates go before the new one drops their dates, the index lists only files on
+ * disk, a record that left the index stays until `departures.json` holds its ids, and `meta.json` comes last.
+ */
+export async function updateDataFolder(
+  folder: string,
+  files: DataFiles,
+  removed: readonly string[],
+  dated: ReadonlySet<string>,
+  write: (path: string, text: string) => Promise<void> = writeFile,
+): Promise<void> {
+  await makeFolders(folder, files);
+  await removeDataFiles(folder, [...removed.filter((path) => dated.has(path)), ...(await staleTemporaries(folder))]);
+  const [data, index, departures, meta] = writeStages(files);
+  await writeStage(folder, data, write);
+  await writeStage(folder, index, write);
+  await writeStage(folder, departures, write);
+  const listed = removed.filter((path) => !dated.has(path));
+  // A record goes last, as the slice or history of its item still on disk may need it.
+  await removeDataFiles(
+    folder,
+    listed.filter((path) => !path.startsWith('records/')),
+  );
+  await removeDataFiles(
+    folder,
+    listed.filter((path) => path.startsWith('records/')),
+  );
+  await writeStage(folder, meta, write);
 }
 
 const listing = (path: string) => path === 'index.json' || isIndexSlice(path);
+const last = new Set(['departures.json', 'meta.json']);
 
 /**
- * The files in the three stages to write one after another: every other file, then `index.json` and its slices, then
- * `meta.json`. A stop never leaves a new index or slice listing a file not yet written, nor the `meta.json` of the new
- * run beside the earlier index.
+ * The files in the four stages to write one after another: every other file, then `index.json` and its slices, then
+ * `departures.json`, then `meta.json`. A stop never leaves a new index or slice listing a file not yet written, a
+ * `departures.json` without the date of a file the earlier index still uses, nor the `meta.json` of the new run beside
+ * the earlier index.
  */
-function writeStages(files: DataFiles): [DataFiles, DataFiles, DataFiles] {
+function writeStages(files: DataFiles): [DataFiles, DataFiles, DataFiles, DataFiles] {
   const entries = [...files];
   const stage = (keep: (path: string) => boolean) => new Map(entries.filter(([path]) => keep(path)));
   return [
-    stage((path) => !listing(path) && path !== 'meta.json'),
+    stage((path) => !listing(path) && !last.has(path)),
     stage(listing),
+    stage((path) => path === 'departures.json'),
     stage((path) => path === 'meta.json'),
   ];
 }
@@ -101,10 +152,8 @@ export async function writeDataFolder(
   files: DataFiles,
   write: (path: string, text: string) => Promise<void> = writeFile,
 ): Promise<void> {
-  const [listed, index, meta] = writeStages(files);
-  await writeStage(folder, listed, write);
-  await writeStage(folder, index, write);
-  await writeStage(folder, meta, write);
+  await makeFolders(folder, files);
+  for (const stage of writeStages(files)) await writeStage(folder, stage, write);
 }
 
 async function writeStage(
@@ -117,7 +166,6 @@ async function writeStage(
       const target = join(folder, ...path.split('/'));
       // Not a `.json` name, so a folder read never takes it for a data file.
       const temporary = `${target}.tmp`;
-      await mkdir(dirname(target), { recursive: true });
       try {
         await write(temporary, text);
         await rename(temporary, target);
