@@ -8,6 +8,7 @@ import {
   fitLabel,
   flag,
   gitSha,
+  githubAvatarUrl,
   githubRepository,
   httpsUrl,
   itemId,
@@ -78,6 +79,12 @@ const common = {
     }),
   ]),
   maintenance: maintenance.optional(),
+  ownerAvatarUrl: githubAvatarUrl.optional().describe('The avatar of the owner of the repository the item lives in.'),
+  itemLastCommit: date
+    .optional()
+    .describe(
+      "The date of the last commit at the item's ref that touched its folder or file, its whole repository at the root.",
+    ),
   popularity: z.array(
     z.discriminatedUnion('signal', [
       z.strictObject({

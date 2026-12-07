@@ -220,7 +220,7 @@ function facts(repository: FakeRepository, name: string) {
     pushedAt: '2026-11-10T09:00:00Z',
     isArchived: false,
     licenseInfo: repository.unlicensed === true ? null : { spdxId: repository.license ?? 'MIT' },
-    owner: { kind: 'Organization' },
+    owner: { kind: 'Organization', avatarUrl: 'https://avatars.githubusercontent.com/u/9919?v=4' },
     defaultBranchRef: { target: { oid: sha, history: { totalCount: 3 } } },
     latestRelease: { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
   };
@@ -229,7 +229,7 @@ function facts(repository: FakeRepository, name: string) {
 /** Answers each alias `a<i>` from the variables `owner<i>`, `name<i>` and the expressions it binds. */
 function graphql(world: World, body: string): unknown {
   const { query, variables } = z
-    .object({ query: z.string(), variables: z.record(z.string(), z.string()) })
+    .object({ query: z.string(), variables: z.record(z.string(), z.string().nullable()) })
     .parse(JSON.parse(body));
   // GitHub refuses a query that is no valid GraphQL, such as a selection set without a field.
   try {
@@ -248,6 +248,12 @@ function graphql(world: World, body: string): unknown {
     const own = Object.entries(variables).filter(
       ([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key),
     );
+    if (query.startsWith('query LastCommits')) {
+      // A root item is read without a path, as GitHub refuses an empty one.
+      const committedDate = variables[`path${index}`] === null ? '2026-11-10T09:00:00Z' : '2026-11-05T08:00:00Z';
+      data[`a${index}`] = repository && { object: { history: { nodes: [{ committedDate }] } } };
+      continue;
+    }
     data[`a${index}`] =
       repository === undefined || query.startsWith('query Facts')
         ? repository && facts(repository, name)
@@ -1470,6 +1476,7 @@ const maintenance = {
 const github = { spdx: 'MIT', source: 'github-detected', class: 'permissive' };
 const listed = ['official-marketplace', 'community-marketplace', 'github'];
 
+const avatar = 'https://avatars.githubusercontent.com/u/9919?v=4';
 const expectedFacts = [
   {
     id: 'gh.example-org.market-3',
@@ -1478,6 +1485,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: ['github'],
     pluginCount: 2,
     sourceKinds: { path: 1, github: 1, url: 0, 'git-subdir': 0, npm: 0, archive: 0, command: 0, other: 0 },
@@ -1491,6 +1500,8 @@ const expectedFacts = [
     listedIn: ['gh.anthropics.claude-plugins-official', 'gh.example-org.market'],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: listed,
     version: '1.4.0',
     components: {
@@ -1529,6 +1540,8 @@ const expectedFacts = [
     listedIn: [],
     license: { spdx: 'Apache-2.0', source: 'frontmatter', class: 'permissive' },
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-05',
     provenance: listed,
     frontmatterFields: ['name', 'description', 'license', 'allowed-tools'],
     bodyLines: 3,
@@ -1545,6 +1558,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-05',
     provenance: listed,
     toolsDeclared: true,
     toolClasses: ['read', 'mcp'],
@@ -1559,6 +1574,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: listed,
     events: ['PreToolUse'],
     handlerTypes: ['command'],
@@ -1572,6 +1589,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: ['github', 'mcp-registry'],
     version: '1.0.0',
     registryStatus: 'active',
@@ -1589,6 +1608,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-05',
     provenance: listed,
     tokens: 46,
     frontmatterFields: ['name', 'description', 'keep-coding-instructions'],

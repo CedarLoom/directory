@@ -8,6 +8,7 @@ export {
   count,
   dateTime,
   gitSha,
+  githubAvatarUrl,
   httpsUrl,
   itemId,
   itemName,
