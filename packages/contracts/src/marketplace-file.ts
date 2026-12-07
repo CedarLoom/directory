@@ -14,14 +14,20 @@ export const relativePath = z
 /** `.claude-plugin/marketplace.json`; each entry is parsed on its own, so one malformed entry does not refuse the file. */
 export const marketplaceFile = z.object({ name: itemName, plugins: z.array(z.unknown()) });
 
+/** Whether a path names a Markdown file whose stem is an item name. */
+function isListedFile(path: string): boolean {
+  const stem = path.split('/').at(-1) ?? '';
+  return stem.endsWith('.md') && itemName.safeParse(stem.slice(0, -'.md'.length)).success;
+}
+
 /**
- * The Markdown files of a path or list of paths, as `agents` and `outputStyles` take them; a folder, or a value that is
- * no relative path, is dropped and leaves the entry and its plugin listed.
+ * The Markdown files of a path or list of paths, as `agents` and `outputStyles` take them; a folder, a value that is no
+ * relative path and a file whose stem is no item name are dropped and leave the entry and its plugin listed.
  */
 const listedFiles = z.unknown().transform((value) =>
   [value].flat().flatMap((path) => {
     const parsed = relativePath.safeParse(path);
-    return parsed.success && parsed.data.endsWith('.md') ? [parsed.data] : [];
+    return parsed.success && isListedFile(parsed.data) ? [parsed.data] : [];
   }),
 );
 

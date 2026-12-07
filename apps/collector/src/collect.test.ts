@@ -1502,7 +1502,7 @@ it("gives the items in a folder that several plugins share the plugin whose entr
         name: 'market',
         plugins: [
           { name: 'first', source: './', skills: ['./skills/listed'] },
-          { name: 'second', source: './', agents: './agents/listed.md' },
+          { name: 'second', source: './', agents: ['./agents/listed.md', './agents/_draft.md'] },
         ],
       }),
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'UNLICENSED' }),

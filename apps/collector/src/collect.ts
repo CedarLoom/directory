@@ -739,7 +739,7 @@ function topicItems(containers: Containers, { places, inspections, found }: Awai
   return found;
 }
 
-/** A plugin a marketplace entry names or a skill it lists, as opposed to an item found in a folder. */
+/** A plugin a marketplace entry names or an item it lists, as opposed to an item found in a folder. */
 function isListing({ kind, listedIn }: Candidate): boolean {
   return kind === 'plugin' || (kind !== 'marketplace' && listedIn.length > 0);
 }
