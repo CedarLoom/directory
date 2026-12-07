@@ -321,7 +321,7 @@ function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
 
 const noApiKey: SummarySettings = {
   generate: undefined,
-  model: 'gemini-3.1-flash-lite',
+  model: 'claude-haiku-5-5',
   maxCalls: 50,
   maxMinutes: 60,
   now: () => 0,
@@ -398,7 +398,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
     items: firstItems,
     sources: ['mcp-registry'],
     summaries: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 0,
       generated: 0,
       gained: 0,
@@ -1676,7 +1676,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     return { text: 'Reviews code.' };
   };
   const { files, report } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
+    summaries: { generate, model: 'claude-haiku-5-5', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
   });
   const summary = (path: string) =>
     z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
@@ -1698,7 +1698,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     gained: 125,
     record: {
       text: 'Reviews code.',
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       promptVersion: 3,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
@@ -1718,7 +1718,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     return { text: 'Reviews code.' };
   };
   const { files } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
+    summaries: { generate, model: 'claude-haiku-5-5', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
   });
   const record = z
     .object({ summary: z.unknown().optional() })
@@ -1733,7 +1733,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     prompt: true,
     summary: {
       text: 'Reviews code.',
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       promptVersion: 3,
       sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
       generatedAt: '2026-11-16T06:00:00Z',

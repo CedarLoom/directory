@@ -261,9 +261,9 @@ function Summaries() {
         <List.Item>
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
-            words, which a Gemini model writes from the item's README, from the SKILL.md of a skill or from the own file
+            words, which a Claude model writes from the item's README, from the SKILL.md of a skill or from the own file
             of an agent or output style, and from the description of its repository on GitHub where the Directory reads
-            one, which it does not publish. The page names the model.
+            one, which it does not publish. The page names the model and the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>

@@ -15,7 +15,7 @@ const report: RunReport = {
   items: { ...none, skill: 1 },
   sources: [],
   summaries: {
-    model: 'gemini-3.1-flash-lite',
+    model: 'claude-haiku-5-5',
     calls: 0,
     generated: 0,
     gained: 0,
