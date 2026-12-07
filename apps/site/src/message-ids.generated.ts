@@ -294,7 +294,6 @@ declare module '@lingui/core' {
       | 'method.title'
       | 'nav.brand'
       | 'nav.fixtureData'
-      | 'nav.home'
       | 'nav.label'
       | 'nav.method'
       | 'nav.skip'

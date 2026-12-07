@@ -39,8 +39,8 @@ test('a page carries the theme color of each scheme', async ({ page }) => {
     .locator('meta[name="theme-color"]')
     .evaluateAll((metas) => metas.map((meta) => [meta.getAttribute('media'), meta.getAttribute('content')]));
   expect(tags).toEqual([
-    ['(prefers-color-scheme: light)', '#f6f5f3'],
-    ['(prefers-color-scheme: dark)', '#121416'],
+    ['(prefers-color-scheme: light)', '#ffffff'],
+    ['(prefers-color-scheme: dark)', '#0c0d0f'],
   ]);
 });
 

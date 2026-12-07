@@ -1,4 +1,3 @@
-import './albert-sans.css';
 import '@mantine/core/styles/baseline.css';
 import '@mantine/core/styles/default-css-variables.css';
 import '@mantine/core/styles/global.css';
@@ -19,5 +18,5 @@ import '@mantine/core/styles/ScrollArea.css';
 import '@mantine/core/styles/Title.css';
 import '@mantine/core/styles/UnstyledButton.css';
 import '@mantine/core/styles/VisuallyHidden.css';
-import './theme/tokens.css';
+import './brand/tokens.css';
 import './site.css';
