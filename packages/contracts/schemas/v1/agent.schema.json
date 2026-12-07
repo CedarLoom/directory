@@ -181,6 +181,17 @@
       ],
       "additionalProperties": false
     },
+    "ownerAvatarUrl": {
+      "description": "The avatar of the owner of the repository the item lives in.",
+      "type": "string",
+      "pattern": "^https:\\/\\/avatars\\.githubusercontent\\.com\\/u\\/[0-9]{1,20}\\?(?:u=[0-9a-f]{40}&)?v=[0-9]{1,3}$"
+    },
+    "itemLastCommit": {
+      "description": "The date of the last commit at the item's ref that touched its folder or file, its whole repository at the root.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
     "popularity": {
       "type": "array",
       "items": {
@@ -446,7 +457,7 @@
         "sourceHash": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "The content hash of the source text the model read, after it was cut to the input cap."
+          "description": "The content hash of the source texts the model read: the item's own text, after it was cut to the input cap, its repository's description, or both; for prompt versions 1 and 2, the item's own text alone."
         },
         "generatedAt": {
           "type": "string",
@@ -462,7 +473,7 @@
         "generatedAt"
       ],
       "additionalProperties": false,
-      "description": "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file; never copied."
+      "description": "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file, its repository's description, or both; never copied."
     },
     "droppedSummary": {
       "type": "object",
@@ -481,7 +492,7 @@
         "sourceHash": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "The content hash of the source text the model read, after it was cut to the input cap."
+          "description": "The content hash of the source texts the model read: the item's own text, after it was cut to the input cap, its repository's description, or both; for prompt versions 1 and 2, the item's own text alone."
         }
       },
       "required": [
@@ -490,7 +501,7 @@
         "sourceHash"
       ],
       "additionalProperties": false,
-      "description": "The model, instructions and source text of an item whose answer was dropped, so the same text goes to the same model with the same instructions again only once one of them changes."
+      "description": "The model, instructions and source texts of an item whose answer was dropped, so the same texts go to the same model with the same instructions again only once one of them changes."
     },
     "changedAt": {
       "type": "string",

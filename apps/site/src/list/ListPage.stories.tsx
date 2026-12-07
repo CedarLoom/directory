@@ -34,23 +34,4 @@ export const StarRangeSortedByGain: Story = {
   args: { initial: listSearch.parse({ starsMin: 100, starsMax: 5000, gainMin: 10, sort: 'starsGained30d.desc' }) },
 };
 
-export const EveryColumn: Story = {
-  args: {
-    initial: listSearch.parse({
-      cols: [
-        'score',
-        'name',
-        'repository',
-        'kind',
-        'licenseClass',
-        'pushedAt',
-        'listedOfficial',
-        'flagCount',
-        'stars',
-        'starsGained30d',
-      ],
-    }),
-  },
-};
-
 export const NoMatch: Story = { args: { initial: listSearch.parse({ q: 'no item has this name' }) } };

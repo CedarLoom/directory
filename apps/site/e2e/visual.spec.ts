@@ -4,7 +4,13 @@ import { hydrated } from './site-pages.ts';
 const pages = [
   { name: 'home', path: '/' },
   { name: 'list', path: '/plugin/' },
-  { name: 'item', path: '/plugin/gh.example-org.plugins.code-review/' },
+  { name: 'item-catalog', path: '/catalog/gh.example-org.plugins/' },
+  { name: 'item-plugin', path: '/plugin/gh.example-org.plugins.code-review/' },
+  { name: 'item-skill', path: '/skill/gh.example-org.skills.pdf-forms/' },
+  { name: 'item-agent', path: '/agent/gh.example-org.test-runner/' },
+  { name: 'item-hook', path: '/hook/gh.guard-rails.block-secrets/' },
+  { name: 'item-mcp-server', path: '/mcp-server/io.github.acme-labs.issue-tracker/' },
+  { name: 'item-output-style', path: '/output-style/gh.example-org.terse/' },
   { name: 'method', path: '/method/' },
   { name: 'not-found', path: '/no-such-page/' },
 ];

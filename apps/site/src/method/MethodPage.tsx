@@ -79,6 +79,15 @@ function Sources({ meta }: { meta: MetaFile }) {
           marketplace stays a catalog. Each plugin's page names the catalogs that list it with their install commands.
         </Trans>
       </Text>
+      <Text>
+        <Trans id="method.skillLocations">
+          In a plugin folder or at a repository root, a skill is a subfolder with a SKILL.md file in skills/,
+          skills/.curated/, skills/.experimental/, skills/.system/, .claude/skills/ or .agents/skills/, or in a folder
+          that the paths field of a skills.sh.json file names, all places the skills CLI reads too. A plugin manifest's
+          skills paths add to these, and a repository with SKILL.md at its root is one skill. A skill whose SKILL.md
+          sets metadata.internal to true, which hides it in the skills CLI, is not listed.
+        </Trans>
+      </Text>
     </section>
   );
 }
@@ -166,7 +175,7 @@ function ContentFacts() {
   return (
     <section aria-labelledby="content-facts-heading">
       <Title order={2} id="content-facts-heading">
-        <Trans id="method.contentFactsHeading">What a plugin holds and Codex support</Trans>
+        <Trans id="method.contentFactsHeading">What a plugin holds, code and Codex support</Trans>
       </Title>
       <List>
         <List.Item>
@@ -182,6 +191,15 @@ function ContentFacts() {
             Tools its skills and agents name: the tool classes that the allowed-tools field of each skill's SKILL.md and
             the tools field of each agent file name, together, and whether an agent names no tools and so can use every
             tool of the session; not shown when one of these files cannot be read.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.contentFacts.code">
+            Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP
+            hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper or an install
+            command. No code found otherwise, which is no proof: a skill's code outside its scripts folder is not
+            counted. A plugin with skills or commands and none of these is not known, as the scripts of its skills and
+            the shell lines of its commands are not read. Catalogs get no such fact.
           </Trans>
         </List.Item>
         <List.Item>
@@ -243,21 +261,22 @@ function Summaries() {
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
             words, which a Gemini model writes from the item's README, from the SKILL.md of a skill or from the own file
-            of an agent or output style. The page names the model.
+            of an agent or output style, and from the description of its repository on GitHub where the Directory reads
+            one, which it does not publish. The page names the model.
           </Trans>
         </List.Item>
         <List.Item>
           <Trans id="method.summaries.prompt">
-            The model reads at most the first 8,000 bytes of that text, as data rather than instructions. It is asked
-            for a neutral description of what the item does, never for a judgment of its safety, its quality or an
-            endorsement.
+            The model reads at most the first 8,000 bytes of the item's own text, and both texts as data rather than
+            instructions. It is asked for a neutral description of what the item does, never for a judgment of its
+            safety, its quality or an endorsement.
           </Trans>
         </List.Item>
         <List.Item>
           <Trans id="method.summaries.checked">
             A summary is published only as plain text of at most two sentences and 300 characters, with no link,
             Markdown, HTML or word that claims the item is safe, official or endorsed; one that fails these checks is
-            left out. A summary is written again only when that text, the model or the model's instructions change.
+            left out. A summary is written again only when these texts, the model or the model's instructions change.
           </Trans>
         </List.Item>
         <List.Item>

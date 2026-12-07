@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Checkbox, Group, NativeSelect, SimpleGrid, Stack } from '@mantine/core';
 import type { ReactNode } from 'react';
-import { licenseClassLabels, maintenanceLabels } from '../labels.ts';
+import { codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
 import type { ListFilters as Filters } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
@@ -11,6 +11,8 @@ import { SearchInput } from './SearchInput.tsx';
 interface Props {
   filters: Filters;
   tags: readonly string[];
+  /** Shows the code choices; false on a list whose items have no code fact. */
+  codeFilter: boolean;
   onChange: (patch: Partial<Filters>) => void;
 }
 
@@ -81,12 +83,12 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
   );
 }
 
-function SearchAndToggles({ filters, tags, onChange }: Props) {
+function SearchAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>) {
   const { t } = useLingui();
   return (
     <Stack gap="xs">
       <SearchInput
-        label={<Trans id="filter.q">Search names, owners and tags</Trans>}
+        label={<Trans id="filter.q">Search names, owners, tags and summaries</Trans>}
         value={filters.q}
         onChange={(q) => onChange({ q })}
       />
@@ -115,7 +117,7 @@ function SearchAndToggles({ filters, tags, onChange }: Props) {
 }
 
 /** The filter fields of the list; each change reports only the fields it sets. */
-export function ListFilters({ filters, tags, onChange }: Props) {
+export function ListFilters({ filters, tags, codeFilter, onChange }: Props) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
       <SearchAndToggles filters={filters} tags={tags} onChange={onChange} />
@@ -134,6 +136,15 @@ export function ListFilters({ filters, tags, onChange }: Props) {
         value={filters.maintenance}
         onChange={(maintenance) => onChange({ maintenance })}
       />
+      {codeFilter && (
+        <Choices
+          label={<Trans id="filter.code">Code</Trans>}
+          options={vocabulary.codeUses}
+          labels={codeUseLabels}
+          value={filters.code}
+          onChange={(code) => onChange({ code })}
+        />
+      )}
     </SimpleGrid>
   );
 }
