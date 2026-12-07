@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import { codeUse } from '../code-use.ts';
-import type { ItemRecord, PopularityFile, Rubric } from '../data-types.ts';
+import type { ItemRecord, PopularityFile, Rubric, SkillInstalls } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
 import { githubRepository } from '../github-repository.ts';
 import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
@@ -169,10 +169,36 @@ interface Props {
   rubric: Rubric | undefined;
 }
 
-/** The facts beside the item page: author, repository, stars, maintenance, code, license, score, flags. */
+/** Public skills.sh install and 24h momentum figures for a skill; never counted in the score. */
+function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
+  const { i18n } = useLingui();
+  if (stats === undefined) return null;
+  return (
+    <>
+      {stats.installs !== undefined && (
+        <GlanceFact label={<Trans id="item.installs">Installs (skills.sh)</Trans>}>
+          {i18n.number(stats.installs)}
+        </GlanceFact>
+      )}
+      {stats.installs24h !== undefined && (
+        <GlanceFact label={<Trans id="item.trending24h">Trending 24h (skills.sh)</Trans>}>
+          {i18n.number(stats.installs24h)}
+        </GlanceFact>
+      )}
+      {stats.hotChange24h !== undefined && (
+        <GlanceFact label={<Trans id="item.hot24h">Hot 24h (skills.sh)</Trans>}>
+          {i18n.number(stats.hotChange24h, { signDisplay: 'always' })}
+        </GlanceFact>
+      )}
+    </>
+  );
+}
+
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, code, license, score, flags. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
+  const stats = import.meta.env.SKILL_INSTALLS[`${record.kind}/${record.id}`];
   return (
     <aside className="item-facts" aria-labelledby="facts-heading">
       <Title order={2} size="h3" id="facts-heading">
@@ -181,6 +207,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
       <dl className="facts-list">
         {repository !== undefined && <RepositoryFacts {...repository} />}
         {stars !== undefined && <Stars snapshot={stars} />}
+        <SkillInstallFacts stats={stats} />
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
         <CodeFact record={record} />
         <LicenseFact license={record.license} />

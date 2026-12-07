@@ -15,6 +15,9 @@ const sortValues: Record<SortId, (row: Row) => Value> = {
   flagCount: (row) => row.flagCount,
   stars: (row) => row.stars,
   starsGained30d: (row) => row.starsGained30d,
+  installs: (row) => (row.kind === 'skill' ? row.installs : undefined),
+  installs24h: (row) => (row.kind === 'skill' ? row.installs24h : undefined),
+  hotRank: (row) => (row.kind === 'skill' ? row.hotRank : undefined),
 };
 
 /** The rows sorted by the search's `sort`, such as `stars.desc`; a row without the value sorts last in both directions. */

@@ -4,6 +4,13 @@ import { HomePage } from './HomePage.tsx';
 
 const plugin = { kind: 'plugin', id: 'gh.example-org.plugins.code-review', name: 'code-review' } as const;
 const skill = { kind: 'skill', id: 'gh.example-org.skills.sql-review', name: 'sql-review' } as const;
+const pdfSkill = { kind: 'skill', id: 'gh.example-org.skills.pdf-forms', name: 'pdf-forms' } as const;
+const brainstormSkill = {
+  kind: 'skill',
+  id: 'gh.quiet-coder.brainstorm-skill.brainstorm',
+  name: 'brainstorm',
+} as const;
+const guideSkill = { kind: 'skill', id: 'gh.example-org.plugins', name: 'plugins-guide' } as const;
 const mcpServer = {
   kind: 'mcp-server',
   id: 'io.github.acme-labs.issue-tracker',
@@ -15,6 +22,21 @@ const meta = {
   args: {
     meta: runMeta,
     tiles: {
+      popularSkills: [
+        { ...pdfSkill, installs: 124_500 },
+        { ...brainstormSkill, installs: 48_200 },
+        { ...guideSkill, installs: 19_800 },
+      ],
+      trendingSkills: [
+        { ...pdfSkill, installs24h: 3420 },
+        { ...brainstormSkill, installs24h: 1950 },
+        { ...guideSkill, installs24h: 840 },
+      ],
+      hotSkills: [
+        { ...pdfSkill, change: 85 },
+        { ...brainstormSkill, change: 42 },
+        { ...guideSkill, change: 18 },
+      ],
       rising: [
         { ...skill, gain: 95 },
         { ...plugin, gain: 37 },
@@ -56,5 +78,17 @@ type Story = StoryObj<typeof meta>;
 export const EveryTile: Story = {};
 
 export const WhileDataIsCollected: Story = {
-  args: { tiles: { rising: [], safety: [], new: [], movers: [], releases: [], top: [] } },
+  args: {
+    tiles: {
+      popularSkills: [],
+      trendingSkills: [],
+      hotSkills: [],
+      rising: [],
+      safety: [],
+      new: [],
+      movers: [],
+      releases: [],
+      top: [],
+    },
+  },
 };

@@ -13,6 +13,7 @@ import { byCodeUnits } from './code-unit-order.ts';
 import { starsGained30d, withSnapshot } from './popularity-file.ts';
 import type { ItemRecord } from './records.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
+import type { SkillsShMetrics } from './skills-sh.ts';
 
 /** Published data files by path relative to the data folder; every file is written by the collector itself. */
 export type DataFiles = ReadonlyMap<string, string>;
@@ -65,7 +66,23 @@ function popularityFiles(
   return { files, popularity };
 }
 
-function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity | undefined) {
+function popularityFields(
+  kind: ItemRecord['kind'],
+  popularity: Popularity | undefined,
+  skillsSh: SkillsShMetrics | undefined,
+) {
+  return {
+    ...(popularity === undefined ? {} : { stars: popularity.stars }),
+    ...(popularity?.gained === undefined ? {} : { starsGained30d: popularity.gained }),
+    ...(kind === 'skill' && skillsSh !== undefined ? skillsSh : {}),
+  };
+}
+
+function indexRow(
+  { kind, value, owner, location }: ItemRecord,
+  popularity: Popularity | undefined,
+  skillsSh: SkillsShMetrics | undefined,
+) {
   return {
     id: value.id,
     kind: value.kind,
@@ -73,8 +90,7 @@ function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity
     owner,
     repo: location.repo,
     score: value.score.total,
-    ...(popularity === undefined ? {} : { stars: popularity.stars }),
-    ...(popularity?.gained === undefined ? {} : { starsGained30d: popularity.gained }),
+    ...popularityFields(kind, popularity, skillsSh),
     licenseClass: value.license.withheld === true ? 'withheld' : value.license.class,
     fit: value.cedarloomFit.label,
     listedOfficial: value.listedIn.includes(officialMarketplace),
@@ -88,23 +104,30 @@ function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity
   };
 }
 
+type IndexRow = z.infer<typeof indexFile>['items'][number];
+
 /** `kinds/<kind>.json` of every kind and `tags/<tag>.json` of every tag in use, each with the rows of the index it names. */
 export function indexSlices({ schemaVersion, items }: z.infer<typeof indexFile>): Map<string, string> {
-  const slice = (keep: (row: (typeof items)[number]) => boolean) =>
-    jsonFile({ schemaVersion, items: items.filter(keep) });
-  const tags = new Set(items.flatMap((row) => row.tags));
+  const rows: readonly IndexRow[] = items;
+  const slice = (keep: (row: IndexRow) => boolean) => jsonFile({ schemaVersion, items: rows.filter(keep) });
+  const tags = new Set(rows.flatMap((row) => row.tags));
   return new Map([
     ...itemKind.options.map((one) => [`kinds/${one}.json`, slice((row) => row.kind === one)] as const),
     ...[...tags].map((one) => [`tags/${one}.json`, slice((row) => row.tags.includes(one))] as const),
   ]);
 }
 
+export interface DataFileOptions {
+  previous: DataFiles;
+  runDate: string;
+  metrics?: ReadonlyMap<string, SkillsShMetrics>;
+}
+
 /** The record and history files, the popularity file of each repository the records point to, index.json and its slices. */
 export function dataFiles(
   records: readonly ItemRecord[],
   facts: ReadonlyMap<string, RepositoryFacts>,
-  previous: DataFiles,
-  runDate: string,
+  { previous, runDate, metrics }: DataFileOptions,
 ): Map<string, string> {
   const sorted = records.toSorted(
     (first, second) => byCodeUnits(first.kind, second.kind) || byCodeUnits(first.id, second.id),
@@ -119,8 +142,10 @@ export function dataFiles(
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 1,
-    items: sorted.map((record) => indexRow(record, counts.get(record.repository))),
+    schemaVersion: 2,
+    items: sorted.map((record) =>
+      indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
+    ),
   });
   return new Map([...files, ...popularity, ...indexSlices(index), ['index.json', jsonFile(index)]]);
 }

@@ -16,6 +16,8 @@ const plugin = await fixtureItem('plugin', 'gh.example-org.plugins.code-review')
 const mcpServer = await fixtureItem('mcp-server', 'io.github.example-org.weather');
 // A skill with frontmatter only: its token points are gated on a body, and its score history holds a measurement error.
 const emptySkill = await fixtureItem('skill', 'gh.quiet-coder.brainstorm-skill.brainstorm');
+// A skill not listed on skills.sh, showing the item page without skills.sh install facts.
+const plainSkill = await fixtureItem('skill', 'gh.example-org.skills.sql-review');
 
 const meta = {
   component: ItemPage,
@@ -31,3 +33,5 @@ export const Plugin: Story = {};
 export const McpServer: Story = { args: { item: mcpServer } };
 
 export const EmptySkillAndMeasurementError: Story = { args: { item: emptySkill } };
+
+export const SkillWithoutSkillsSh: Story = { args: { item: plainSkill } };

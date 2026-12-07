@@ -81,13 +81,14 @@ function Fields() {
       </Title>
       <Text>
         <Trans id="agents.fieldsIntro">
-          The index and each slice hold schemaVersion, which is 1, and items, the rows ordered by kind and id. A field
+          The index and each slice hold schemaVersion, which is 2, and items, the rows ordered by kind and id. A field
           the list marks as optional is left out where it has no value. The{' '}
           <ExternalLink href={indexSchema}>JSON Schema</ExternalLink> states each field exactly.
         </Trans>
       </Text>
       <List>
         <ListingFields />
+        <SkillsShFields />
         <StateFields />
       </List>
     </section>
@@ -122,6 +123,32 @@ function ListingFields() {
         <Trans id="agents.field.starsGained30d">
           the stars gained since the newest count 30 or more days before the run, negative for a loss; optional.
         </Trans>
+      </Field>
+    </>
+  );
+}
+
+/** Optional public popularity fields from skills.sh, present only on matched skill rows. */
+function SkillsShFields() {
+  return (
+    <>
+      <Field name="installs">
+        <Trans id="agents.field.installs">
+          all-time installs reported by skills.sh for a skill; never counted in the score; optional.
+        </Trans>
+      </Field>
+      <Field name="installs24h">
+        <Trans id="agents.field.installs24h">
+          24-hour installs on the skills.sh Trending board for a skill; optional.
+        </Trans>
+      </Field>
+      <Field name="hotChange24h">
+        <Trans id="agents.field.hotChange24h">
+          24-hour install change on the skills.sh Hot board for a skill; optional.
+        </Trans>
+      </Field>
+      <Field name="hotRank">
+        <Trans id="agents.field.hotRank">1-based rank on the skills.sh Hot board for a skill; optional.</Trans>
       </Field>
     </>
   );

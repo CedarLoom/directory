@@ -108,3 +108,72 @@ test('text that is not a number marks a bound invalid and keeps the bound', asyn
   await expect(from).toHaveAttribute('aria-invalid', 'true');
   await expect(page).toHaveURL(/starsMin=100/);
 });
+
+test('the Skills board switcher filters All time, Trending and Hot, persists across reload and copied URL, and composes with search', async ({
+  page,
+  browser,
+}) => {
+  await openList(page, '/skill/');
+  await expect(page.getByRole('status')).toHaveText('4 of 4 items');
+
+  const boards = page.getByRole('group', { name: 'Skill lists' });
+  await boards.getByRole('button', { name: 'Trending', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('3 of 4 items');
+  await expect(sortSelect(page)).toHaveValue('installs24h.desc');
+  await expect(cards(page).first()).toContainText('pdf-forms');
+
+  await boards.getByRole('button', { name: 'Hot', exact: true }).click();
+  await expect(sortSelect(page)).toHaveValue('hotRank.asc');
+  await page.getByLabel('Search names, repositories, tags and summaries').fill('brainstorm');
+  await expect(page.getByRole('status')).toHaveText('1 of 4 items');
+  await expect(cards(page).first()).toContainText('brainstorm');
+
+  await reload(page);
+  await expect(page.getByRole('status')).toHaveText('1 of 4 items');
+  await expect(boards.getByRole('button', { name: 'Hot', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(sortSelect(page)).toHaveValue('hotRank.asc');
+
+  const copied = await browser.newPage();
+  await openList(copied, page.url());
+  await expect(copied.getByRole('status')).toHaveText('1 of 4 items');
+  await expect(
+    copied.getByRole('group', { name: 'Skill lists' }).getByRole('button', { name: 'Hot', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await copied.close();
+});
+
+test('non-skill lists hide skill boards and sorts and ignore skill query parameters', async ({ page }) => {
+  await openList(page, '/plugin/?board=hot&sort=installs.desc');
+  await expect(page.getByRole('group', { name: 'Skill lists' })).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveText('3 of 3 items');
+  await expect(sortSelect(page)).toHaveValue('score.desc');
+});
+
+test('pressed skill board button stays visually distinct from unpressed buttons under forced colors', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openList(page, '/skill/?board=trending&sort=installs24h.desc');
+  const boards = page.getByRole('group', { name: 'Skill lists' });
+  const pressed = await boards.getByRole('button', { name: 'Trending', exact: true }).evaluate((element) => ({
+    borderWidth: getComputedStyle(element).borderTopWidth,
+    fontWeight: getComputedStyle(element).fontWeight,
+  }));
+  const unpressed = await boards.getByRole('button', { name: 'All', exact: true }).evaluate((element) => ({
+    borderWidth: getComputedStyle(element).borderTopWidth,
+    fontWeight: getComputedStyle(element).fontWeight,
+  }));
+  expect(pressed.borderWidth).not.toBe(unpressed.borderWidth);
+  expect(pressed.fontWeight).not.toBe(unpressed.fontWeight);
+});
+
+test('a front-page skill tile link opens the Skills list on that board and sort', async ({ page }) => {
+  await openList(page, '/');
+  await page.getByRole('link', { name: 'All trending skills' }).click();
+  await hydrated(page);
+  await expect(page).toHaveURL(/\/skill\/\?.*board=trending/);
+  await expect(
+    page.getByRole('group', { name: 'Skill lists' }).getByRole('button', { name: 'Trending', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(sortSelect(page)).toHaveValue('installs24h.desc');
+});

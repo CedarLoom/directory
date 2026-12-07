@@ -42,6 +42,7 @@ function KindItems() {
   return (
     <ListPage
       title={active._(kindPluralLabels[kind])}
+      kind={kind}
       rows={kindRows}
       runAt={runMeta.runAt}
       search={search}

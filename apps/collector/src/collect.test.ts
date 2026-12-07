@@ -2127,10 +2127,10 @@ it('publishes meta.json with the run time, the versions, the sources read and th
   );
   const versions = (version: unknown) => Object.fromEntries(Object.keys(firstItems).map((kind) => [kind, version]));
   expect(meta).toEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: versions(2),
+    schemaVersions: { ...versions(2), skill: 3 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '1.4.0',
@@ -2390,7 +2390,7 @@ it('retains previously published live skills across runs (including unlicensed o
 function skillsShEntries(prefix: string, count: number) {
   return Array.from({ length: count }, (_, index) => {
     const skillId = `${prefix}-${String(index).padStart(3, '0')}`;
-    return { source: 'example-org/sh-pack', skillId };
+    return { source: 'example-org/sh-pack', skillId, installs: 1000 - index, change: 20 - index };
   });
 }
 
@@ -2452,7 +2452,11 @@ it('enforces a root plugin.json withholding license on a skills.sh repo even whe
       'skills/cool/SKILL.md': skill('cool'),
     },
   });
-  const skillsSh = { allTime: [{ source: 'example-org/sh-closed', skillId: 'cool' }], trending: [], hot: [] };
+  const skillsSh = {
+    allTime: [{ source: 'example-org/sh-closed', skillId: 'cool', installs: 500 }],
+    trending: [],
+    hot: [],
+  };
   const dayOne = await run(world, '2026-11-16', new Map(), { skillsSh });
   // Day 2 drops off skills.sh; retained skill must keep its root container and withheld license.
   const dayTwo = await run(world, '2026-11-17', dayOne.files);
@@ -2618,4 +2622,59 @@ it('does not blindly retain an unrediscovered containerless skill sitting under 
   ]);
   const dayTwo = await run(world, '2026-11-17', dayOne.files);
   expect(dayTwo.files.has('records/skill/gh.example-org.covered.skills.inner.json')).toBe(false);
+});
+
+function skillsShRunOptions(installs: number, installs24h: number, change: number) {
+  return {
+    skillsSh: {
+      allTime: [{ source: 'example-org/sh-stats', skillId: 'alpha', installs }],
+      trending: [{ source: 'example-org/sh-stats', skillId: 'alpha', installs: installs24h }],
+      hot: [{ source: 'example-org/sh-stats', skillId: 'alpha', installs: installs24h, change }],
+    },
+  };
+}
+
+it('writes skills.sh metrics to index v2 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+  const world = fakeWorld();
+  world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
+  const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, skillsShRunOptions(1500, 140, 28));
+  const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
+  const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
+  const skillRow =
+    index.schemaVersion === 2
+      ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
+      : undefined;
+  const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
+  const published = publication(dayTwo.files, new Map(), dayTwo.report, {
+    excluded: new Set(),
+    license: 'MIT License',
+    corrections: [],
+  }).files;
+  const meta = z
+    .object({ schemaVersion: z.number(), sources: z.array(z.object({ id: z.string() })) })
+    .parse(JSON.parse(published.get('meta.json') ?? ''));
+  expect({
+    schemaVersion: index.schemaVersion,
+    recordUnchanged: dayOne.files.get(recordPath) === dayTwo.files.get(recordPath),
+    skillMetrics:
+      skillRow?.kind === 'skill'
+        ? {
+            installs: skillRow.installs,
+            installs24h: skillRow.installs24h,
+            hotChange24h: skillRow.hotChange24h,
+            hotRank: skillRow.hotRank,
+          }
+        : undefined,
+    pluginHasInstalls: pluginRow !== undefined && 'installs' in pluginRow,
+    metaVersion: meta.schemaVersion,
+    metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
+  }).toEqual({
+    schemaVersion: 2,
+    recordUnchanged: true,
+    skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
+    pluginHasInstalls: false,
+    metaVersion: 2,
+    metaHasSkillsSh: true,
+  });
 });

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { Row } from './data-types.ts';
+import type { Row, SkillInstalls } from './data-types.ts';
 import { filterRows, maintenanceOf } from './filter-rows.ts';
 import { defaultSearch } from './list-search.ts';
 
 const runAt = '2026-11-16T04:00:00Z';
 
-function row(id: string, overrides: Partial<Row>): Row {
+type PluginRow = Extract<Row, { kind: 'plugin' }>;
+
+function row(id: string, overrides: Partial<Omit<PluginRow, 'kind'>>): PluginRow {
   return {
     id,
     kind: 'plugin',
@@ -23,6 +25,10 @@ function row(id: string, overrides: Partial<Row>): Row {
     tags: ['review'],
     ...overrides,
   };
+}
+
+function skillRow(id: string, stats: SkillInstalls = {}): Row {
+  return { ...row(id, {}), kind: 'skill', ...stats };
 }
 
 const rows = [
@@ -70,6 +76,32 @@ describe('filterRows', () => {
   it('keeps the rows of a chosen code use and drops rows without one', () => {
     expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
     expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);
+  });
+});
+
+describe('filterRows skill boards', () => {
+  it('filters skills by skills.sh board and leaves non-skill rows unfiltered by board', () => {
+    const skills = [
+      skillRow('all-only', { installs: 100 }),
+      skillRow('trend-only', { installs24h: 25 }),
+      skillRow('hot-only', { hotChange24h: 12, hotRank: 1 }),
+      skillRow('plain'),
+    ];
+    const skillIds = (board: typeof defaultSearch.board) =>
+      filterRows(skills, { ...defaultSearch, board }, runAt, {}).map((match) => match.id);
+    expect({
+      all: skillIds('all'),
+      allTime: skillIds('all-time'),
+      trending: skillIds('trending'),
+      hot: skillIds('hot'),
+      pluginsIgnored: ids({ board: 'hot' }),
+    }).toEqual({
+      all: ['all-only', 'trend-only', 'hot-only', 'plain'],
+      allTime: ['all-only'],
+      trending: ['trend-only'],
+      hot: ['hot-only'],
+      pluginsIgnored: ['few-stars', 'mid-stars', 'many-stars', 'no-stars', 'losing-stars'],
+    });
   });
 });
 

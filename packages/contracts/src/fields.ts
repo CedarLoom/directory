@@ -84,7 +84,7 @@ export const versionLabel = z.string().regex(/^[0-9A-Za-z][0-9A-Za-z._+/-]{0,63}
 // GitHub's license detection returns deprecated ids such as GPL-3.0; its NOASSERTION is stored as no `spdx` with class `none`.
 export const spdxId = z.enum([...spdxIds, ...deprecatedSpdxIds]);
 
-const sourceIds = [
+const v1SourceIds = [
   'official-marketplace',
   'community-marketplace',
   'anthropic-marketplaces',
@@ -92,6 +92,9 @@ const sourceIds = [
   'mcp-registry',
   'seeds',
 ] as const;
+export const v1SourceId = z.enum(v1SourceIds);
+
+const sourceIds = [...v1SourceIds, 'skills-sh'] as const;
 export const sourceId = z.enum(sourceIds);
 export type SourceId = z.infer<typeof sourceId>;
 

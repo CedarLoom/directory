@@ -1,12 +1,13 @@
-import { githubRepository } from '@directory/contracts';
+import { count, githubRepository } from '@directory/contracts';
 import { z } from 'zod';
 import type { Located } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { userAgent } from './github-contents.ts';
 import type { Repository } from './github-contents.ts';
-import { parseRepository, repositoryId } from './github-location.ts';
+import { type GitHubLocation, parseRepository, repositoryId } from './github-location.ts';
 import { type HttpClient, RequestError } from './http-client.ts';
 import { issueSummary } from './issue-summary.ts';
+import type { ItemRecord } from './records.ts';
 import { currentRepository, type Renames } from './repository-renames.ts';
 
 /** Headers of every skills.sh request; the public HTML pages need no authorization. */
@@ -23,22 +24,36 @@ const boardPaths = ['/', '/trending', '/hot'] as const;
 const rawEntry = z.object({
   source: z.string(),
   skillId: z.string().min(1),
+  installs: count,
+  change: z.int().optional(),
 });
 
 interface SkillsShEntry {
   repository: Repository;
   skillId: string;
+  installs: number;
+  change?: number;
 }
 
-/** Parsed public leaderboards of skills.sh with their GitHub repositories and interleaved skill ranks. */
+/** Public popularity figures from skills.sh for one skill; never counted in the Directory score. */
+export interface SkillsShMetrics {
+  installs?: number;
+  installs24h?: number;
+  hotChange24h?: number;
+  hotRank?: number;
+}
+
+/** Parsed public leaderboards of skills.sh with their GitHub repositories, interleaved ranks and metrics. */
 export interface SkillsShBoard {
-  boards: SkillsShEntry[][];
+  boards: readonly [SkillsShEntry[], SkillsShEntry[], SkillsShEntry[]];
   /** Unique GitHub repositories across the three boards, ordered by earliest interleaved skill rank. */
   repositories: Repository[];
   /** Earliest 0-based interleaved rank across All time, Trending and Hot, keyed by `<repo-id>/<skillId>`. */
   ranks: ReadonlyMap<string, number>;
   /** Repositories whose skills.sh listings hold a single skill, keyed by `<repo-id>` -> lowercase skillId. */
   soleSkillIds: ReadonlyMap<string, string>;
+  /** Public popularity metrics per `<repo-id>/<lowercase skillId>`; first occurrence wins on each board. */
+  metrics: ReadonlyMap<string, SkillsShMetrics>;
   refused: number;
 }
 
@@ -121,7 +136,7 @@ function parseBoardEntries(
       continue;
     }
     valid += 1;
-    const { source, skillId } = parsed.data;
+    const { source, skillId, installs, change } = parsed.data;
     const repository = githubRepository.safeParse(source).success ? parseRepository(source) : undefined;
     if (repository === undefined) continue;
     try {
@@ -132,7 +147,7 @@ function parseBoardEntries(
       log(`${label}: refused a skill: ${issueSummary(error, 'value')}`);
       continue;
     }
-    entries.push({ repository, skillId });
+    entries.push({ repository, skillId, installs, ...(change === undefined ? {} : { change }) });
   }
   if (raw.length > 0 && valid === 0) throw new RequestError(`${label}: unexpected entries`);
   return { entries, refused };
@@ -151,8 +166,40 @@ function interleavedEntries(lists: readonly (readonly SkillsShEntry[])[]): Skill
   return ordered;
 }
 
+/** Builds per-skill metrics across All time, Trending and Hot; the first occurrence on each board wins. */
+function boardMetrics([allTime, trending, hot]: readonly [
+  readonly SkillsShEntry[],
+  readonly SkillsShEntry[],
+  readonly SkillsShEntry[],
+]): Map<string, SkillsShMetrics> {
+  const metrics = new Map<string, SkillsShMetrics>();
+  const touch = (entry: SkillsShEntry) => {
+    const key = skillsShKey(entry.repository, entry.skillId);
+    const current = metrics.get(key) ?? {};
+    metrics.set(key, current);
+    return current;
+  };
+  for (const entry of allTime) {
+    const item = touch(entry);
+    item.installs ??= entry.installs;
+  }
+  for (const entry of trending) {
+    const item = touch(entry);
+    item.installs24h ??= entry.installs;
+  }
+  let hotRank = 0;
+  for (const entry of hot) {
+    const item = touch(entry);
+    if (item.hotRank !== undefined) continue;
+    hotRank += 1;
+    item.hotRank = hotRank;
+    if (entry.change !== undefined) item.hotChange24h = entry.change;
+  }
+  return metrics;
+}
+
 /** Interleaves the three boards so All time, Trending and Hot all advance together in each daily run. */
-function indexBoards(lists: readonly (readonly SkillsShEntry[])[]) {
+function indexBoards(lists: readonly [readonly SkillsShEntry[], readonly SkillsShEntry[], readonly SkillsShEntry[]]) {
   const ranks = new Map<string, number>();
   const repositories = new Map<string, Repository>();
   const repoSkillIds = new Map<string, Set<string>>();
@@ -171,7 +218,7 @@ function indexBoards(lists: readonly (readonly SkillsShEntry[])[]) {
     const [only, ...rest] = ids;
     if (only !== undefined && rest.length === 0) soleSkillIds.set(repoId, only);
   }
-  return { repositories: [...repositories.values()], ranks, soleSkillIds };
+  return { repositories: [...repositories.values()], ranks, soleSkillIds, metrics: boardMetrics(lists) };
 }
 
 async function readBoard(
@@ -192,9 +239,9 @@ async function readBoard(
 /** Translates a skills.sh board to the current names of any repositories GitHub reported as renamed. */
 export function currentSkillsSh(board: SkillsShBoard, renames: Renames): SkillsShBoard {
   if (renames.size === 0) return board;
-  const boards = board.boards.map((entries) =>
-    entries.map((entry) => ({ ...entry, repository: currentRepository(entry.repository, renames) })),
-  );
+  const rename = (entries: readonly SkillsShEntry[]) =>
+    entries.map((entry) => ({ ...entry, repository: currentRepository(entry.repository, renames) }));
+  const boards = [rename(board.boards[0]), rename(board.boards[1]), rename(board.boards[2])] as const;
   return { boards, ...indexBoards(boards), refused: board.refused };
 }
 
@@ -206,14 +253,25 @@ function pathPriority(path: string): number {
   return 3;
 }
 
-/** Lookup key in `board.ranks` for a skill candidate, falling back to a sole root skill when the repo holds one skills.sh entry. */
-export function skillsShCandidateKey({ location, name }: Located, board: SkillsShBoard): string | undefined {
+function isPreferredPath(candidatePath: string, seenPath: string): boolean {
+  const [candidatePriority, seenPriority] = [pathPriority(candidatePath), pathPriority(seenPath)];
+  return (
+    candidatePriority < seenPriority || (candidatePriority === seenPriority && byCodeUnits(candidatePath, seenPath) < 0)
+  );
+}
+
+function lookupKey(location: GitHubLocation, name: string, board: SkillsShBoard): string | undefined {
   const direct = skillsShKey(location, name);
   if (board.ranks.has(direct)) return direct;
   if (location.path !== '') return undefined;
   const repoId = repositoryId(location);
   const soleId = board.soleSkillIds.get(repoId);
   return soleId === undefined ? undefined : `${repoId}/${soleId}`;
+}
+
+/** Lookup key in `board.ranks` for a skill candidate, falling back to a sole root skill when the repo holds one skills.sh entry. */
+export function skillsShCandidateKey({ location, name }: Located, board: SkillsShBoard): string | undefined {
+  return lookupKey(location, name, board);
 }
 
 /**
@@ -231,18 +289,36 @@ export function matchSkillsSh(
     const rank = key === undefined ? undefined : board.ranks.get(key);
     if (key === undefined || rank === undefined) continue;
     const seen = best.get(key);
-    const better =
-      seen === undefined ||
-      pathPriority(candidate.location.path) < pathPriority(seen.candidate.location.path) ||
-      (pathPriority(candidate.location.path) === pathPriority(seen.candidate.location.path) &&
-        byCodeUnits(candidate.location.path, seen.candidate.location.path) < 0);
-    if (better) best.set(key, { candidate, rank });
+    if (seen === undefined || isPreferredPath(candidate.location.path, seen.candidate.location.path))
+      best.set(key, { candidate, rank });
   }
   const entries = [...best.values()].toSorted((first, second) => first.rank - second.rank);
   return {
     matched: entries.map(({ candidate }) => candidate),
     rankById: new Map(entries.map(({ candidate, rank }) => [candidate.id, rank])),
   };
+}
+
+/**
+ * Maps built skill records to their skills.sh metrics, keeping at most one canonical record per `(repository, skillId)`
+ * in `pathPriority` then code-unit order so mirrored copies never duplicate install counts or `hotRank`.
+ */
+export function skillsShMetrics(
+  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'location'>[],
+  board: SkillsShBoard,
+): Map<string, SkillsShMetrics> {
+  const best = new Map<string, { id: string; path: string; metrics: SkillsShMetrics }>();
+  for (const record of records) {
+    if (record.kind !== 'skill') continue;
+    const folder = record.location.path === '' ? record.location.repo : (record.location.path.split('/').at(-1) ?? '');
+    const key = lookupKey(record.location, folder, board);
+    const metrics = key === undefined ? undefined : board.metrics.get(key);
+    if (key === undefined || metrics === undefined) continue;
+    const seen = best.get(key);
+    if (seen === undefined || isPreferredPath(record.location.path, seen.path))
+      best.set(key, { id: record.id, path: record.location.path, metrics });
+  }
+  return new Map([...best.values()].map(({ id, metrics }) => [id, metrics]));
 }
 
 /** Reads the public All time, Trending and Hot pages of skills.sh sequentially through its own client, without any GitHub token. */
@@ -254,6 +330,6 @@ export async function readSkillsSh(
   const allTime = await readBoard(client, boardPaths[0], log, signal);
   const trending = await readBoard(client, boardPaths[1], log, signal);
   const hot = await readBoard(client, boardPaths[2], log, signal);
-  const boards = [allTime.entries, trending.entries, hot.entries];
+  const boards = [allTime.entries, trending.entries, hot.entries] as const;
   return { boards, ...indexBoards(boards), refused: allTime.refused + trending.refused + hot.refused };
 }
