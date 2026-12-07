@@ -162,8 +162,9 @@ function NotMeasured() {
         <List.Item>
           <Trans id="method.notMeasured.themesWorkflows">
             Plugin themes and workflows: they are not counted and only keep the plugin from counting as empty; a .js
-            file directly in a workflow folder raises a flag, as Claude Code runs it as code. Plugin files more than two
-            subfolders below a component folder and manifest paths outside the plugin folder are not read.
+            file directly in a workflow folder, or one that the manifest names as a workflow, raises a flag, as Claude
+            Code runs it as code. Plugin files more than two subfolders below a component folder and manifest paths
+            outside the plugin folder are not read.
           </Trans>
         </List.Item>
       </List>
