@@ -60,6 +60,6 @@ it.each([
 });
 
 it('raises a BOM after a leading subdivision flag', () =>
-  expect(analyzeSkill('\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}﻿ text').hiddenUnicode).toBe(
+  expect(analyzeSkill('\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\uFEFF text').hiddenUnicode).toBe(
     true,
   ));
