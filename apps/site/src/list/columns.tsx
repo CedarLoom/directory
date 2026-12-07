@@ -26,7 +26,8 @@ function NameCell({ row }: { row: Row }) {
       {row.summary !== undefined && <span className="row-summary">{row.summary}</span>}
       {row.fromMakers === true && (
         <>
-          <br />
+          {/* The block summary already ends the line. */}
+          {row.summary === undefined && <br />}
           <MakersMark />
         </>
       )}
