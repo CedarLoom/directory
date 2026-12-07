@@ -134,7 +134,8 @@ function CodeFact({ record }: { record: ItemRecord }) {
           </Trans>
         ) : (
           <Trans id="item.codeSource">
-            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands.
+            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in its
+            SKILL.md.
           </Trans>
         )}
       </Text>

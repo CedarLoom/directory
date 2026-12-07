@@ -27,7 +27,7 @@ export const internalSkill = (text: string): boolean =>
 // Ported from the static scan of https://github.com/NoDawnYet/skill-safety-check (MIT). Joiners and direction marks stay out: emoji and right-to-left text use them.
 // Zero-width space, invisible operators, bidirectional embeddings, overrides and isolates, tag characters and a byte order mark after the start.
 const hiddenUnicode = /[\u200B\u2060-\u2064\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}]|(?<!^)\uFEFF/u;
-// The flag emoji of England, Scotland and Wales are spelled in tag characters, so they are removed before the test.
+// The flag emoji of England, Scotland and Wales are spelled in tag characters, so they become their base flag before the test, keeping a later BOM off the start.
 const subdivisionFlag =
   /\u{1F3F4}(?:\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}|\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}|\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073})\u{E007F}/gu;
 // A download with an argument piped into a shell, in POSIX shells or PowerShell; sudo may carry options, with the value of those that take one.
@@ -50,7 +50,7 @@ export function analyzeSkill(text: string) {
     allowedTools: skillToolClasses(frontmatter),
     unrestrictedBash: unrestrictedBash(frontmatter.fields.get('allowed-tools')),
     codexSupport: codexReadable(frontmatter),
-    hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '')),
+    hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '\u{1F3F4}')),
     pipeToShell: pipeToShell.test(text),
     permissionBypass: permissionBypass.test(text),
   };
