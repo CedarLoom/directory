@@ -279,11 +279,15 @@ function graphql(world: World, body: string): unknown {
   return { data };
 }
 
-function fakeFetch(world: World, topicRepositories: readonly string[]) {
+/** Answers GitHub's API from `world` and adds the body of each GraphQL request to `queries`. */
+function fakeFetch(world: World, topicRepositories: readonly string[], queries: string[] = []) {
   return async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = new URL(new Request(input).url);
-    if (url.pathname === '/graphql')
-      return Response.json(graphql(world, typeof init?.body === 'string' ? init.body : ''));
+    if (url.pathname === '/graphql') {
+      const body = typeof init?.body === 'string' ? init.body : '';
+      queries.push(body);
+      return Response.json(graphql(world, body));
+    }
     if (url.pathname === '/search/repositories')
       return Response.json({
         items: topicRepositories.map((name) => ({ name: name.split('/')[1], owner: { login: name.split('/')[0] } })),
@@ -302,6 +306,8 @@ interface RunOptions {
   excluded?: ReadonlySet<string>;
   summaries?: SummarySettings;
   adapters?: readonly SourceAdapter[];
+  /** Collects the body of each GraphQL request. */
+  queries?: string[];
 }
 
 function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
@@ -339,14 +345,19 @@ async function run(
     excluded = new Set(['gh.example-org.plugin-1']),
     summaries = noApiKey,
     adapters = [],
+    queries,
   }: RunOptions = {},
 ) {
   const client = fakeClient(
-    fakeFetch(world, [
-      ...Array.from({ length: 25 }, (_, index) => `example-org/market-${index}`),
-      'example-org/plugin-1',
-      ...topicRepositories,
-    ]),
+    fakeFetch(
+      world,
+      [
+        ...Array.from({ length: 25 }, (_, index) => `example-org/market-${index}`),
+        'example-org/plugin-1',
+        ...topicRepositories,
+      ],
+      queries,
+    ),
     600,
   );
   const registryClient = fakeClient(registryFetch(registry), 10);
@@ -1604,6 +1615,33 @@ it('records a root license file GitHub cannot name or does not detect by its tex
     { source: 'github-detected', class: 'none' },
     { spdx: 'ISC', source: 'license-file', class: 'permissive' },
   ]);
+});
+
+it('names the items below a root license file GitHub cannot name by its text, read once for the repository', async () => {
+  const world = fakeWorld();
+  const repository = repositoryOf(world, 'example-org/plugin-0');
+  repository.license = 'NOASSERTION';
+  repository.files['LICENSE'] = isc;
+  repository.files['skills/skill-0/SKILL.md'] = `---\nname: skill-0\ndescription: ${marker}\n---\n# Skill\n`;
+  // The root license file comes before a license file in the skill's own folder.
+  repository.files['skills/skill-0/LICENSE.txt'] = marker;
+  const queries: string[] = [];
+  const { files } = await run(world, '2026-11-16', new Map(), { queries });
+  const rootReads = queries
+    .flatMap((body) =>
+      Object.values(z.object({ variables: z.record(z.string(), z.unknown()) }).parse(JSON.parse(body)).variables),
+    )
+    .filter((value) => typeof value === 'string' && value.endsWith(':LICENSE'));
+  const license = (path: string) => recordLicense(files, path);
+  const named = { spdx: 'ISC', source: 'license-file', class: 'permissive' };
+  expect({
+    licenses: [
+      license('records/plugin/gh.example-org.plugin-0.json'),
+      license('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+      license('records/agent/gh.example-org.plugin-0.agents.agent-0_2emd.json'),
+    ],
+    rootReads: rootReads.length,
+  }).toEqual({ licenses: [named, named, named], rootReads: 1 });
 });
 
 it('keeps a root license file GitHub cannot name unnamed beside another file GitHub reads for the license', async () => {
