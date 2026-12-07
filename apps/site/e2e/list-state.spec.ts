@@ -123,3 +123,13 @@ test('text that is not a number marks a bound invalid and keeps the bound', asyn
   await expect(from).toHaveAttribute('aria-invalid', 'true');
   await expect(page).toHaveURL(/starsMin=100/);
 });
+
+test('on a phone the list shows the eight default facts of an item without scrolling sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await openList(page);
+  const cells = page.getByRole('row').nth(1).getByRole('gridcell');
+  await expect(cells).toHaveCount(8);
+  const rightEdges = await cells.evaluateAll((all) => all.map((cell) => cell.getBoundingClientRect().right));
+  expect(rightEdges.filter((right) => right > 390)).toEqual([]);
+  expect(await page.getByRole('grid').evaluate((grid) => grid.scrollWidth <= grid.clientWidth)).toBe(true);
+});
