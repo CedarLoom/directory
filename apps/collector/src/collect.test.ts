@@ -407,7 +407,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 8,
+    schemaVersion: 9,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -431,6 +431,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       reused: 0,
       kept: 0,
       dropped: 0,
+      droppedByRule: {},
       truncated: 0,
       stopped: 'no-api-key',
     },

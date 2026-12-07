@@ -7,6 +7,7 @@ import {
   summaryText,
 } from '@directory/contracts';
 import { z } from 'zod';
+import { byCodeUnits } from './code-unit-order.ts';
 import type { DataFiles } from './data-files.ts';
 import type { ItemKind, ItemRecord } from './records.ts';
 import type { RunReport } from './run-report.ts';
@@ -154,21 +155,42 @@ function wording(text: string): string {
     .trim();
 }
 
-/** The summary text of an answer, or why it is dropped. */
-function answerText(answer: SummaryAnswer, description: string | undefined): string | { dropped: string } {
+// Exact ASCII equals in the summary contract: typographic single quotes, Unicode hyphens, en dash and NBSP.
+const safeCharacters: Record<string, string> = {
+  '\u00A0': ' ',
+  '\u2010': '-',
+  '\u2011': '-',
+  '\u2013': '-',
+  '\u2018': "'",
+  '\u2019': "'",
+};
+const safeCharacterPattern = /[\u00A0\u2010\u2011\u2013\u2018\u2019]/g;
+
+/** Replaces characters that have an exact safe ASCII equal in the summary contract, leaving every word unchanged. */
+function withSafeCharacters(text: string): string {
+  return text.replaceAll(safeCharacterPattern, (character) => safeCharacters[character] ?? character);
+}
+
+type DropOutcome = { dropped: string; rules?: readonly string[] };
+
+/** The summary text of an answer, or why it is dropped and which contract rules failed. */
+function answerText(answer: SummaryAnswer, description: string | undefined): string | DropOutcome {
   if ('dropped' in answer) return answer;
   const trimmed = answer.text.trim();
   if (trimmed.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
   // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
   if (description !== undefined && wording(trimmed) === wording(description))
     return { dropped: 'the answer copies the repository description' };
-  const parsed = summaryText.safeParse(trimmed);
-  return parsed.success ? parsed.data : { dropped: 'the answer fails the summary contract' };
+  const parsed = summaryText.safeParse(withSafeCharacters(trimmed));
+  if (parsed.success) return parsed.data;
+  const rules = [...new Set(parsed.error.issues.map(({ message }) => message))];
+  return { dropped: `the answer fails the summary contract: ${rules.join('; ')}`, rules };
 }
 
 interface SummaryStep {
   settings: SummarySettings & { generate: SummaryModel };
   run: SummaryRun;
+  droppedByRule: Map<string, number>;
   generatedAt: string;
   log: (line: string) => void;
   /** The time after which the step starts no request. */
@@ -273,6 +295,9 @@ async function summarizeOne(
   const answer = answerText(generated, description);
   if (typeof answer !== 'string') {
     run.dropped += 1;
+    for (const rule of answer.rules ?? []) {
+      step.droppedByRule.set(rule, (step.droppedByRule.get(rule) ?? 0) + 1);
+    }
     // The answer is never logged: it may echo the third-party text.
     step.log(`${record.id}: summary dropped: ${answer.dropped}`);
     return withDropped(record, { model: settings.model, promptVersion, sourceHash });
@@ -320,6 +345,7 @@ export async function summarize(
     reused: 0,
     kept: 0,
     dropped: 0,
+    droppedByRule: {},
     truncated: 0,
   };
   const { generate } = settings;
@@ -334,7 +360,8 @@ export async function summarize(
   }
   const deadline = settings.now() + settings.maxMinutes * 60_000;
   const sources = await readSources(records);
-  const step: SummaryStep = { settings: { ...settings, generate }, run, generatedAt, log, deadline };
+  const droppedByRule = new Map<string, number>();
+  const step: SummaryStep = { settings: { ...settings, generate }, run, droppedByRule, generatedAt, log, deadline };
   // One request at a time, so the call cap holds and the run stays within the rate limit.
   const summarized = await records.reduce<Promise<ItemRecord[]>>(async (earlier, record, index) => {
     const done = await earlier;
@@ -347,5 +374,8 @@ export async function summarize(
     );
     return done;
   }, Promise.resolve([]));
+  run.droppedByRule = Object.fromEntries(
+    [...droppedByRule.entries()].toSorted(([first], [second]) => byCodeUnits(first, second)),
+  );
   return { records: summarized, run };
 }
