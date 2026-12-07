@@ -240,7 +240,7 @@ program
       readFile(correctionsPath, 'utf8'),
     ]);
     if (!candidateFiles.has('index.json')) program.error(`publish: ${candidate} holds no index.json`);
-    const { files, removed, uncorrected } = publication(candidateFiles, published, report, {
+    const { files, removed, dated, uncorrected } = publication(candidateFiles, published, report, {
       excluded,
       license,
       corrections: correctionsFile.parse(JSON.parse(corrections)).points,
@@ -248,7 +248,7 @@ program
     for (const point of uncorrected) {
       log(`publish: correction names no history entry: ${point.kind} ${point.id} ${point.date} ${point.total}`);
     }
-    await updateDataFolder(data, files, removed);
+    await updateDataFolder(data, { files, removed, dated });
     // Also commits what an earlier publish wrote but failed to commit.
     const committed = await commitDataFolder(data, `chore(data): refresh of ${report.runAt}`);
     log(

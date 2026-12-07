@@ -1,4 +1,4 @@
-// Dependency review's license check for where it cannot run (a private repository on GitHub Free), same config file.
+// The local license check of every installed dependency, from the lists that ci.yml also passes to dependency review.
 import { readFile } from 'node:fs/promises';
 import { text } from 'node:stream/consumers';
 import { z } from 'zod';

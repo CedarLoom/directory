@@ -69,11 +69,11 @@ The product is the CedarLoom Directory, code name `directory`. Use "Directory" i
 - The Directory lists items, not people or organizations: no page, total or ranking per owner.
 - Records hold no contact data: no email address, phone number or postal address of an owner or author.
 
-## Gates while the repository is private
+## Security gates
 
-On GitHub Free a private repository gets no CodeQL, dependency review or Scorecard. Until the repository is public, these substitutes run in `pnpm run check` and CI:
+CodeQL runs as GitHub's code scanning default setup. Dependency review runs on each pull request in the gates workflow, with the license lists of [.github/dependency-review-config.json](.github/dependency-review-config.json) passed as inputs in [ci.yml](.github/workflows/ci.yml): change both places together. `pnpm run check` runs these local counterparts before a push:
 
-| Gate                               | Substitute                                                                                                                                                                                                                                                                                        |
+| Gate                               | Local counterpart                                                                                                                                                                                                                                                                                 |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CodeQL for workflows               | actionlint and zizmor                                                                                                                                                                                                                                                                             |
 | CodeQL for TypeScript              | Oxlint with typed rules (`oxlint-tsgolint`) as errors and `tsc` strict                                                                                                                                                                                                                            |
@@ -86,4 +86,4 @@ On GitHub Free a private repository gets no CodeQL, dependency review or Scoreca
 
 The values of `apps/collector/src/license-templates.json` are license texts of their stewards and are replaced only as a whole from a newer list version, never edited. The list version in the comment of `apps/collector/src/license-text.ts` and in the `REUSE.toml` comment of that file moves with it.
 
-The packages in `allow-dependencies-licenses` of [.github/dependency-review-config.json](.github/dependency-review-config.json) pass the license gates by name, whatever their version: argparse (2.0.1 Python-2.0, 3.0.4 PSF-2.0) and caniuse-lite (CC-BY-4.0). When a change moves one of them to another version, check that its license is still the one named here.
+The packages in `allow-dependencies-licenses` of [.github/dependency-review-config.json](.github/dependency-review-config.json) and `license-allow-packages` of [ci.yml](.github/workflows/ci.yml) pass the license gates by name, whatever their version: argparse (2.0.1 Python-2.0, 3.0.4 PSF-2.0) and caniuse-lite (CC-BY-4.0). When a change moves one of them to another version, check that its license is still the one named here.
