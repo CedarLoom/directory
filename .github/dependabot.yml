@@ -3,24 +3,29 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
-    cooldown: { default-days: 3 }
-    commit-message: { prefix: chore, include: scope }
+    schedule: {interval: weekly}
+    cooldown: {default-days: 3}
+    commit-message: {prefix: chore, include: scope}
     groups:
-      workflows: { patterns: ["LandinHaus/workflows*"] }
-      actions: { patterns: ["*"] }
+      all:
+        patterns:
+          - '*'
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
-    cooldown: { default-days: 3 }
-    commit-message: { prefix: chore, include: scope }
+    schedule: {interval: weekly}
+    cooldown: {default-days: 3}
+    commit-message: {prefix: chore, include: scope}
     groups:
-      npm: { update-types: [minor, patch] }
+      all:
+        patterns:
+          - '*'
   # The gate tools that scripts/check.sh runs through uvx.
   - package-ecosystem: pip
     directory: /tools
-    schedule: { interval: weekly }
-    cooldown: { default-days: 3 }
-    commit-message: { prefix: chore, include: scope }
+    schedule: {interval: weekly}
+    cooldown: {default-days: 3}
+    commit-message: {prefix: chore, include: scope}
     groups:
-      tools: { update-types: [minor, patch] }
+      all:
+        patterns:
+          - '*'
