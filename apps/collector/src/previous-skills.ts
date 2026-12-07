@@ -62,7 +62,7 @@ const storedSkill = jsonText.pipe(
     id: itemId,
     links: z.object({ source: httpsUrl.optional() }),
     container: itemId.optional(),
-    license: z.object({ source: z.string() }),
+    license: z.object({ source: z.string().optional() }),
   }),
 );
 type StoredSkill = z.infer<typeof storedSkill>;

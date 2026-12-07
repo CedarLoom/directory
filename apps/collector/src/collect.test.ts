@@ -2356,7 +2356,7 @@ it("leaves out the plugin and listed skills of a topic marketplace of one plugin
   expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
 });
 
-it('retains previously published live skills across runs and drops ones deleted on GitHub or excluded', async () => {
+it('retains previously published live skills across runs (including unlicensed ones) and drops ones deleted on GitHub or excluded', async () => {
   const world = fakeWorld();
   world.set('example-org/early', {
     stars: 900,
@@ -2366,17 +2366,25 @@ it('retains previously published live skills across runs and drops ones deleted 
       'skills/banned/SKILL.md': skill('banned'),
     },
   });
-  const first = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/early'] });
-  // Run 2 no longer returns example-org/early from topic search; gone is deleted upstream, banned is excluded.
+  world.set('example-org/bare', {
+    stars: 800,
+    unlicensed: true,
+    files: { 'skills/unlicensed/SKILL.md': skill('unlicensed') },
+  });
+  const first = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/early', 'example-org/bare'],
+  });
+  // Run 2 no longer returns example-org/early or example-org/bare from topic search; gone is deleted upstream, banned is excluded.
   delete repositoryOf(world, 'example-org/early').files['skills/gone/SKILL.md'];
   const second = await run(world, '2026-11-17', first.files, {
     excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.early.skills.banned']),
   });
   expect({
     kept: second.files.has('records/skill/gh.example-org.early.skills.kept.json'),
+    unlicensed: second.files.has('records/skill/gh.example-org.bare.skills.unlicensed.json'),
     gone: second.files.has('records/skill/gh.example-org.early.skills.gone.json'),
     banned: second.files.has('records/skill/gh.example-org.early.skills.banned.json'),
-  }).toEqual({ kept: true, gone: false, banned: false });
+  }).toEqual({ kept: true, unlicensed: true, gone: false, banned: false });
 });
 
 function skillsShEntries(prefix: string, count: number) {
@@ -2475,22 +2483,19 @@ function editOfficialPlugins(
 
 it('keeps nameValid false across retention, clears delisted marketplace flags, and handles case-only folder renames', async () => {
   const world = fakeWorld();
-  world.set('example-org/mismatch', {
-    stars: 900,
-    files: {
-      'skills/folder-a/SKILL.md': skill('other-skill'),
-      'skills/Foo/SKILL.md': skill('foo'),
-    },
+  world.set('example-org/mismatch', { stars: 900, files: { 'skills/folder-a/SKILL.md': skill('other-skill') } });
+  world.set('example-org/case-rename', { stars: 900, files: { 'skills/Foo/SKILL.md': skill('foo') } });
+  const dayOne = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/mismatch', 'example-org/case-rename'],
   });
-  // Also list plugin-0's skill-0 on day 1, then remove plugin-0 from the official marketplace on day 2.
-  const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/mismatch'] });
-  const repo = repositoryOf(world, 'example-org/mismatch');
+  const repo = repositoryOf(world, 'example-org/case-rename');
   delete repo.files['skills/Foo/SKILL.md'];
   repo.files['skills/foo/SKILL.md'] = skill('foo');
   editOfficialPlugins(world, (plugins) => plugins.filter(({ name }) => name !== 'plugin-0'));
   const lines: string[] = [];
+  // Omit example-org/mismatch on day 2 so skills/folder-a is retained via previousOnly rather than rediscovered.
   const dayTwo = await run(world, '2026-11-17', dayOne.files, {
-    topicRepositories: ['example-org/mismatch', 'example-org/plugin-0'],
+    topicRepositories: ['example-org/case-rename', 'example-org/plugin-0'],
     log: (line) => lines.push(line),
   });
   const mismatch = z
@@ -2498,7 +2503,7 @@ it('keeps nameValid false across retention, clears delisted marketplace flags, a
     .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.mismatch.skills.folder-a.json') ?? ''));
   const renamed = z
     .object({ links: z.object({ source: z.string() }) })
-    .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.mismatch.skills.foo.json') ?? ''));
+    .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.case-rename.skills.foo.json') ?? ''));
   const delisted = z
     .object({ listedIn: z.array(z.string()), provenance: z.array(z.string()) })
     .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.plugin-0.skills.skill-0.json') ?? ''));
@@ -2510,10 +2515,10 @@ it('keeps nameValid false across retention, clears delisted marketplace flags, a
     renamed,
     delisted,
     listedOfficial: delistedRow?.listedOfficial,
-    collisionRefusals: lines.filter((line) => line.includes('mismatch.skills.foo')),
+    collisionRefusals: lines.filter((line) => line.includes('case-rename.skills.foo')),
   }).toEqual({
     mismatch: { name: 'other-skill', signals: { nameValid: false } },
-    renamed: { links: { source: 'https://github.com/example-org/mismatch/tree/HEAD/skills/foo' } },
+    renamed: { links: { source: 'https://github.com/example-org/case-rename/tree/HEAD/skills/foo' } },
     delisted: { listedIn: [], provenance: ['community-marketplace', 'github'] },
     listedOfficial: false,
     collisionRefusals: [],
@@ -2525,7 +2530,7 @@ const containerLicenseShape = z.object({
   license: z.object({ class: z.string(), withheld: z.boolean().optional() }),
 });
 
-it('keeps manifest license checks on retained skills of a renamed root entryNameId plugin and an unranked listed plugin', async () => {
+function setupRetainedContainerWorld() {
   const world = fakeWorld();
   editOfficialPlugins(world, (plugins) => [
     ...plugins,
@@ -2544,31 +2549,73 @@ it('keeps manifest license checks on retained skills of a renamed root entryName
     },
   });
   world.set('example-org/old-kit', {
-    stars: 6000,
+    stars: 1,
     license: 'MIT',
     files: {
       '.claude-plugin/marketplace.json': JSON.stringify({
         name: 'kit-market',
-        plugins: [{ name: 'kit-core', source: './' }],
+        plugins: [
+          { name: 'kit-core', source: './', skills: ['./skills/locked'] },
+          { name: 'kit-other', source: './other' },
+        ],
       }),
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'kit-core', license: 'UNLICENSED' }),
       'skills/locked/SKILL.md': skill('locked'),
     },
   });
-  const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/old-kit'] });
+  return world;
+}
+
+it('keeps manifest license checks on retained-only skills of a renamed root entryNameId plugin and an unranked listed plugin', async () => {
+  const world = setupRetainedContainerWorld();
+  const kitAdapter = marketplaceAdapter('community-marketplace', [{ owner: 'example-org', repo: 'old-kit' }]);
+  const dayOne = await run(world, '2026-11-16', new Map(), { adapters: [kitAdapter] });
+  // Day 2: remove skills arrays from both unranked plugins and rename old-kit -> new-kit so both retain via previousOnly.
+  editOfficialPlugins(world, (plugins) =>
+    plugins.map((entry) => (entry.name === 'low-star' ? { name: entry.name, source: entry['source'] } : entry)),
+  );
   const moved = repositoryOf(world, 'example-org/old-kit');
+  moved.files['.claude-plugin/marketplace.json'] = JSON.stringify({
+    name: 'kit-market',
+    plugins: [
+      { name: 'kit-core', source: './' },
+      { name: 'kit-other', source: './other' },
+    ],
+  });
   world.set('example-org/new-kit', { ...moved });
   world.set('example-org/old-kit', { ...moved, renamedTo: 'example-org/new-kit' });
-  const dayTwo = await run(world, '2026-11-17', dayOne.files, { topicRepositories: ['example-org/old-kit'] });
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, { adapters: [kitAdapter] });
   const lowStarPath = 'records/skill/gh.example-org.low-star.plugins.low-star.skills.secret.json';
   const renamedPath = 'records/skill/gh.example-org.new-kit.skills.locked.json';
   expect({
     lowStarPlugin: dayOne.files.has('records/plugin/gh.example-org.low-star.plugins.low-star.json'),
+    kitPlugin: dayOne.files.has('records/plugin/gh.example-org.old-kit._.kit-core.json'),
     lowStar: containerLicenseShape.parse(JSON.parse(dayTwo.files.get(lowStarPath) ?? '')),
     renamedKit: containerLicenseShape.parse(JSON.parse(dayTwo.files.get(renamedPath) ?? '')),
   }).toEqual({
     lowStarPlugin: false,
+    kitPlugin: false,
     lowStar: { container: 'gh.example-org.low-star.plugins.low-star', license: { class: 'none', withheld: true } },
     renamedKit: { container: 'gh.example-org.new-kit._.kit-core', license: { class: 'none', withheld: true } },
   });
+});
+
+it('does not blindly retain an unrediscovered containerless skill sitting under a listed plugin folder', async () => {
+  const world = fakeWorld();
+  world.set('example-org/covered', {
+    stars: 1,
+    license: 'MIT',
+    files: { 'skills/inner/SKILL.md': skill('inner') },
+  });
+  const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/covered'] });
+  repositoryOf(world, 'example-org/covered').files['.claude-plugin/plugin.json'] = JSON.stringify({
+    name: 'covered',
+    license: 'UNLICENSED',
+  });
+  editOfficialPlugins(world, (plugins) => [
+    ...plugins,
+    { name: 'covered', source: { source: 'github', repo: 'example-org/covered' } },
+  ]);
+  const dayTwo = await run(world, '2026-11-17', dayOne.files);
+  expect(dayTwo.files.has('records/skill/gh.example-org.covered.skills.inner.json')).toBe(false);
 });

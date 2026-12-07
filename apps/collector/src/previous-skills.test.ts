@@ -54,10 +54,20 @@ const previousFiles = new Map<string, string>([
       license: { spdx: 'MIT', class: 'permissive', source: 'manifest' },
     }),
   ],
+  [
+    'records/skill/gh.acme.unlicensed.skills.bare.json',
+    JSON.stringify({
+      ...baseSkill,
+      id: 'gh.acme.unlicensed.skills.bare',
+      name: 'bare',
+      links: { source: 'https://github.com/acme/unlicensed/tree/HEAD/skills/bare' },
+      license: { class: 'none' },
+    }),
+  ],
   ['records/skill/broken.json', 'not json'],
 ]);
 
-it('derives folder names from location, resets listedIn/provenance, and marks shared-folder manifest skills', () => {
+it('derives folder names from location, resets listedIn/provenance, keeps unlicensed skills and marks shared-folder manifest skills', () => {
   const { candidates, sharedManifestIds } = readPreviousSkills(previousFiles);
   expect({
     candidates: candidates.map(({ id, name, listedIn, provenance, location }) => ({
@@ -83,6 +93,13 @@ it('derives folder names from location, resets listedIn/provenance, and marks sh
         listedIn: [],
         provenance: ['github'],
         location: { owner: 'acme', repo: 'shared', path: 'skills/shared-one', ref: 'HEAD' },
+      },
+      {
+        id: 'gh.acme.unlicensed.skills.bare',
+        name: 'bare',
+        listedIn: [],
+        provenance: ['github'],
+        location: { owner: 'acme', repo: 'unlicensed', path: 'skills/bare', ref: 'HEAD' },
       },
     ],
     sharedManifestIds: ['gh.acme.shared.skills.shared-one'],

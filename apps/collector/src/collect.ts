@@ -34,7 +34,7 @@ import { currentSkillsSh, matchSkillsSh, readSkillsSh, type SkillsShBoard, skill
 import { inspectPlaces } from './place-inspection.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
-import { readSummarySources } from './summary-sources.ts';
+import { readSummarySources, summarySourceKey } from './summary-sources.ts';
 import { searchTopics } from './topic-search.ts';
 
 export interface CollectOptions {
@@ -574,7 +574,7 @@ function skillReader(reading: Reading) {
     for (const [index, { candidate }] of batch.entries()) {
       const file = files[index]?.file;
       if (file !== undefined && file !== 'too-large' && file.text !== undefined)
-        reading.skillTexts.set(candidate.id, file.text);
+        reading.skillTexts.set(summarySourceKey('skill', candidate.id), file.text);
     }
     return buildRecords(
       reading,
@@ -766,10 +766,20 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
   );
 }
 
+/** True when `location` sits inside (or at) any folder where a listed plugin lives, so its manifest must be inspected. */
+function underListedPlugin(location: GitHubLocation, folders: ReadonlyMap<string, readonly string[]>): boolean {
+  const segments = location.path === '' ? [] : location.path.split('/');
+  for (let depth = 0; depth <= segments.length; depth += 1) {
+    if (folders.has(locationId({ ...location, path: segments.slice(0, depth).join('/') }))) return true;
+  }
+  return false;
+}
+
 /**
  * Keeps previously published skills not already discovered in this run when their container manifest can still be
- * verified: standalone skills (excluding shared-folder manifest ones), skills of currently listed plugins, and skills
- * whose container is their own repository root (registered so `readManifestLicenses` checks its manifest).
+ * verified: standalone skills (excluding shared-folder manifest ones and any sitting under a listed plugin folder),
+ * skills of currently listed plugins, and skills whose container is their own repository root (registered so
+ * `readManifestLicenses` checks its manifest).
  */
 function retainablePrevious(
   previousCurrent: readonly Located[],
@@ -787,7 +797,9 @@ function retainablePrevious(
   for (const candidate of previousCurrent) {
     if (discoveredIds.has(candidate.id) || sharedManifestIds.has(candidate.id)) continue;
     const { container, location } = candidate;
-    if (container !== undefined && !containers.locations.has(container)) {
+    if (container === undefined) {
+      if (underListedPlugin(location, containers.folders)) continue;
+    } else if (!containers.locations.has(container)) {
       if (container !== repositoryId(location)) continue;
       containers.locations.set(container, { ...location, path: '' });
     }
@@ -1120,7 +1132,9 @@ function mergeWithPrevious(
   const previousCurrent = underCurrentNames(previousSkills.candidates, renames, log).filter(isLocated);
   const sharedManifestIds = new Set([...previousSkills.sharedManifestIds].map((id) => currentId(id, renames)));
   const previousOnly = retainablePrevious(previousCurrent, {
-    discoveredIds: new Set(discoveredItems.map(({ id }) => id)),
+    discoveredIds: new Set(
+      discoveredItems.flatMap(({ kind, id }) => (kind === 'skill' || kind === 'marketplace' ? [id] : [])),
+    ),
     sharedManifestIds,
     containers,
   });

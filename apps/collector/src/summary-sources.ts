@@ -9,19 +9,26 @@ const sourceFiles: Record<ItemKind, string> = {
   'mcp-server': 'README.md',
 };
 
-/** The source text of each record's summary; reuses texts already read (`known`) and reads only the rest. */
+/** Cache key for a record's summary source text, scoped by kind so a plugin and skill in one folder never collide. */
+export function summarySourceKey(kind: ItemKind, id: string): string {
+  return `${kind}/${id}`;
+}
+
+/** The source text of each record's summary; reuses texts already read (`known`, keyed by `summarySourceKey`) and reads only the rest. */
 export async function readSummarySources(
   client: HttpClient,
-  records: readonly ItemRecord[],
+  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'location'>[],
   known: ReadonlyMap<string, string> = new Map(),
 ): Promise<(string | undefined)[]> {
-  const missing = records.map((record, index) => ({ record, index })).filter(({ record }) => !known.has(record.id));
+  const missing = records
+    .map((record, index) => ({ record, index }))
+    .filter(({ record }) => !known.has(summarySourceKey(record.kind, record.id)));
   const reads = await readItemFiles(
     client,
     missing.map(({ record: { kind, location } }) => ({ location, file: sourceFiles[kind] })),
     false,
   );
-  const texts: (string | undefined)[] = records.map(({ id }) => known.get(id));
+  const texts: (string | undefined)[] = records.map(({ kind, id }) => known.get(summarySourceKey(kind, id)));
   for (const [at, { index }] of missing.entries()) {
     const file = reads[at]?.file;
     texts[index] = file === undefined || file === 'too-large' ? undefined : file.text;
