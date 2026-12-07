@@ -93,15 +93,14 @@ function Sources({ meta }: { meta: MetaFile }) {
   );
 }
 
-/** How the items of each kind get their places. */
+/** How the skills get their places. */
 function Places() {
   return (
     <Text>
       <Trans id="method.places">
-        Plugins, skills, agents, hooks, MCP servers and output styles each have a set number of places in a run, which
-        go to the items of the repositories with the most GitHub stars. Skills take their places in turns: each
-        repository, most stars first, gives its first skill, then each gives its second, and so on, so a repository with
-        many skills takes more places only while places remain.
+        Skills have a set number of places in a run, filled in turns: each repository, most GitHub stars first, gives
+        its first skill, then each gives its second, and so on, so a repository with many skills takes more places only
+        while places remain.
       </Trans>
     </Text>
   );
