@@ -13,6 +13,7 @@ import { ItemSummary } from './ItemSummary.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
 import { ScoreHistory } from './ScoreHistory.tsx';
+import { SkillCopy } from './SkillCopy.tsx';
 import { WhyScore } from './WhyScore.tsx';
 
 function Links({ links }: { links: ItemRecord['links'] }) {
@@ -71,9 +72,21 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
   );
 }
 
+// The skill name rule of Claude Code; an author's name with `/` or `..` would point the copy elsewhere.
+const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** A plugin's catalogs with their install commands, or a skill's folder at a commit; nothing without either. */
+function Install({ record, catalogs }: { record: ItemRecord; catalogs: readonly string[] }) {
+  if (record.kind === 'plugin' && record.installs !== undefined)
+    return <PluginInstalls installs={record.installs} pin={record.pin} catalogs={catalogs} />;
+  if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
+    return <SkillCopy name={record.name} copyFrom={record.copyFrom} />;
+  return null;
+}
+
 /**
  * One item: its generated summary, its facts at a glance, its flags, links, a plugin's catalogs with their install
- * commands, why it has its score, all facts, score breakdown and score history.
+ * commands, a skill's folder to copy, why it has its score, all facts, score breakdown and score history.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -88,9 +101,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
       <ItemSummary record={record} rubric={rubric} />
       <Flags flags={record.flags} rubric={rubric} />
       <Links links={record.links} />
-      {record.kind === 'plugin' && record.installs !== undefined && (
-        <PluginInstalls installs={record.installs} catalogs={catalogs} />
-      )}
+      <Install record={record} catalogs={catalogs} />
       {record.score !== undefined && rubric !== undefined && (
         <WhyScore record={record} score={record.score} rubric={rubric} />
       )}

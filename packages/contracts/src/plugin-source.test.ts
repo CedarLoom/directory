@@ -17,13 +17,22 @@ it('gives each entry of the fixture marketplace its source kind and pin', () =>
     'npm-range': { kind: 'npm', pin: 'none' },
     'npm-tag': { kind: 'npm', pin: 'none' },
     'npm-unpinned': { kind: 'npm', pin: 'none' },
+    'npm-exact-in-package': { kind: 'npm', pin: 'version' },
+    'npm-range-in-package': { kind: 'npm', pin: 'none' },
+    'npm-tarball-version': { kind: 'npm', pin: 'none' },
     archive: { kind: 'archive', pin: 'none' },
+    'archive-sha256': { kind: 'archive', pin: 'sha' },
     command: { kind: 'command', pin: 'none' },
     'unknown-kind': { kind: 'other', pin: 'none' },
   }));
 
 it('refuses a git source whose sha is not a full commit id', () =>
   expect(() => classifySource({ source: 'github', repo: 'example-org/lint', sha: 'a1b2c3d' })).toThrow(/sha/));
+
+it('refuses an archive source whose sha256 is not a full digest', () =>
+  expect(() => classifySource({ source: 'archive', url: 'https://example.org/plugin.zip', sha256: 'a1b2c3d' })).toThrow(
+    /sha256/,
+  ));
 
 it('refuses an entry without a source kind', () =>
   expect(() => classifySource({ repo: 'example-org/lint' })).toThrow());
