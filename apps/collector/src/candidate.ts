@@ -1,5 +1,5 @@
 import type { Pin, SourceId, SourceKind } from '@directory/contracts';
-import { type GitHubLocation, repositoryId } from './github-location.ts';
+import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
 import type { HookFileFacts } from './hook-analyzer.ts';
 import type { MarketplaceEntries } from './marketplace-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
@@ -90,8 +90,8 @@ export function sole<T>(values: readonly T[]): T | undefined {
 
 /**
  * Gives a plugin listed at the root of a repository whose own marketplace lists one plugin there that plugin's id, name,
- * links, location and source, as its own entry is authoritative, and its listed skills that container, so both listings
- * join; with several there, which one it is cannot be told.
+ * links, location and source, as its own entry is authoritative, and its listed skills that container and its ref, so
+ * both listings join; with several there, which one it is cannot be told.
  */
 export function joinRootPlugins(candidates: readonly Candidate[]): Candidate[] {
   const own = new Map<string, Map<string, Located>>();
@@ -111,11 +111,19 @@ export function joinRootPlugins(candidates: readonly Candidate[]): Candidate[] {
   );
   return candidates.map((candidate) => {
     const entry = candidate.kind === 'plugin' ? entries.get(candidate.id) : undefined;
-    const container = candidate.container === undefined ? undefined : entries.get(candidate.container)?.id;
-    const joined = container === undefined ? candidate : { ...candidate, container };
-    if (entry === undefined) return joined;
-    const { source: _source, ...rest } = joined;
-    const { id, name, links, location } = entry;
-    return { ...rest, id, name, links, location, ...(entry.source === undefined ? {} : { source: entry.source }) };
+    if (entry !== undefined) {
+      const { source: _source, ...rest } = candidate;
+      const { id, name, links, location } = entry;
+      return { ...rest, id, name, links, location, ...(entry.source === undefined ? {} : { source: entry.source }) };
+    }
+    const container = candidate.container === undefined ? undefined : entries.get(candidate.container);
+    if (container === undefined) return candidate;
+    // A listed skill is read at its plugin's ref, so both come from one commit.
+    const location = candidate.location && { ...candidate.location, ref: container.location.ref };
+    return {
+      ...candidate,
+      container: container.id,
+      ...(location === undefined ? {} : { location, links: { ...candidate.links, source: locationLink(location) } }),
+    };
   });
 }

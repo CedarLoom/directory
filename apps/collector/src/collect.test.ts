@@ -1190,21 +1190,43 @@ it.each([
   expect(await marketAgent(world)).toEqual({ container: 'gh.example-org.market._.self', license: withheld });
 });
 
-it("records a plugin at its marketplace's root with its own entry's name, ref and pin when another marketplace lists it first", async () => {
+/** A skill of `example-org/market` at `skills/listed` under a license. */
+function listedSkill(license: string): string {
+  return `---\nname: listed\ndescription: ${marker}\nlicense: ${license}\n---\n${marker}\n`;
+}
+
+it("records a plugin at its marketplace's root and the skills another marketplace lists for it at its own entry's name, ref and pin", async () => {
   const world = marketAgentWorld();
   repositoryOf(world, 'anthropics/claude-plugins-official').files['.claude-plugin/marketplace.json'] = JSON.stringify({
     name: 'claude-plugins-official',
-    plugins: [{ name: 'earlier', source: { source: 'github', repo: 'example-org/market', ref: 'v1' } }],
+    plugins: [
+      {
+        name: 'earlier',
+        source: { source: 'github', repo: 'example-org/market', ref: 'v1' },
+        skills: ['./skills/listed'],
+      },
+    ],
   });
   const market = listInMarket(world, { name: 'self', source: './' });
   market.stars = 99_999;
-  market.pinned = { '.claude-plugin/plugin.json': JSON.stringify({ name: 'earlier', version: '0.1.0' }) };
+  market.files['skills/listed/SKILL.md'] = listedSkill('MIT');
+  market.pinned = {
+    '.claude-plugin/plugin.json': JSON.stringify({ name: 'earlier', version: '0.1.0' }),
+    'skills/listed/SKILL.md': listedSkill('Apache-2.0'),
+  };
   const { files } = await run(world, '2026-11-16');
-  expect(
-    z
+  const record = (path: string) => JSON.parse(files.get(path) ?? '');
+  expect({
+    plugin: z
       .object({ name: z.unknown(), version: z.unknown().optional(), sourceKind: z.unknown(), pin: z.unknown() })
-      .parse(JSON.parse(files.get('records/plugin/gh.example-org.market._.self.json') ?? '')),
-  ).toEqual({ name: 'self', sourceKind: 'path', pin: 'marketplace-commit' });
+      .parse(record('records/plugin/gh.example-org.market._.self.json')),
+    skill: z
+      .object({ container: z.unknown(), license: z.object({ spdx: z.unknown() }) })
+      .parse(record('records/skill/gh.example-org.market.skills.listed.json')),
+  }).toEqual({
+    plugin: { name: 'self', sourceKind: 'path', pin: 'marketplace-commit' },
+    skill: { container: 'gh.example-org.market._.self', license: { spdx: 'MIT' } },
+  });
 });
 
 it.each([

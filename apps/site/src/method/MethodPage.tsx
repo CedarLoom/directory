@@ -335,7 +335,7 @@ function LicenseFacts() {
       whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not listed, as its license
       cannot be read. For a plugin in its marketplace's own repository, the license field of its marketplace entry is
       read as the manifest's when it has no plugin.json or one with an empty or no license field, also when another
-      marketplace lists it, unless it is one of several plugins listed at the root. The entry of a plugin in another
+      marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a plugin in another
       repository is not read, as a marketplace may hold no rights to grant that plugin's license. A blank field and one
       that holds NOASSERTION state nothing, so the next of these sources applies. A blank, NOASSERTION or withholding
       license field does not count as filled, neither for a skill's license field nor among a plugin's manifest fields.
