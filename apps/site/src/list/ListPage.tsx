@@ -9,6 +9,7 @@ import { type ListFilters as Filters, type ListSearch, sortIds } from '../list-s
 import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
+import { SearchInput } from './SearchInput.tsx';
 
 const pageSize = 50;
 
@@ -107,7 +108,7 @@ function useShownRows(rows: readonly Row[], filters: Filters, runAt: string) {
   return { shown, codeFilter };
 }
 
-/** A list page: filters, sort, the item cards and their pages, all held in the search parameters. */
+/** A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. */
 export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: Props) {
   const { t, i18n } = useLingui();
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
@@ -122,6 +123,13 @@ export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: 
     <Stack gap="md">
       <Title order={1}>{title}</Title>
       {intro !== undefined && <Text>{intro}</Text>}
+      <div className="list-search">
+        <SearchInput
+          label={<Trans id="filter.q">Search names, repositories, tags and summaries</Trans>}
+          value={search.q}
+          onChange={(q) => onFilterChange({ q })}
+        />
+      </div>
       <Text c="dimmed" role="status">
         <Trans id="list.count">
           {shown.length} of {rows.length} items

@@ -43,8 +43,8 @@ function ClosedGate({ gate }: { gate: string }) {
 
 function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][number] }) {
   const { i18n } = useLingui();
-  const points = i18n.number(part.points);
-  const max = i18n.number(part.max);
+  const points = i18n.number(part.points, { maximumFractionDigits: 1 });
+  const max = i18n.number(part.max, { maximumFractionDigits: 1 });
   return (
     <Table.Tr>
       <Table.Th scope="row">{signalName(i18n, part.signal)}</Table.Th>
@@ -64,7 +64,7 @@ function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][nu
 /** The points of each rubric signal beside the value the collector measured. */
 export function ScoreBreakdown({ record, score }: { record: ItemRecord; score: Score }) {
   const { i18n } = useLingui();
-  const total = i18n.number(score.total);
+  const total = i18n.number(score.total, { maximumFractionDigits: 1 });
   const version = score.rubric.version;
   return (
     <section aria-labelledby="score-heading">
