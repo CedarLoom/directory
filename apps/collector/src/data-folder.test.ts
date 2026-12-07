@@ -122,10 +122,15 @@ function failingWrite(name: string) {
   };
 }
 
-/** A published folder whose index lists the record of `a`, which the next run drops. */
+/**
+ * A published folder whose index lists the record of `a`, which the next run drops, and whose departures.json dates the
+ * history of `old`, which the next run removes.
+ */
 async function publishedFolder(folder: string): Promise<void> {
   await mkdir(join(folder, 'records', 'skill'), { recursive: true });
+  await mkdir(join(folder, 'history', 'skill'), { recursive: true });
   await writeFile(join(folder, 'records', 'skill', 'a.json'), 'a');
+  await writeFile(join(folder, 'history', 'skill', 'old.json'), 'old');
   await writeFile(join(folder, 'index.json'), 'index before');
   await writeFile(join(folder, 'departures.json'), 'departures before');
   await writeFile(join(folder, 'meta.json'), 'meta before');
@@ -139,18 +144,29 @@ const leavingA = {
     ['departures.json', 'departures after'],
     ['meta.json', 'meta after'],
   ]),
-  removed: ['records/skill/a.json'],
-  dated: new Set<string>(),
+  removed: ['records/skill/a.json', 'history/skill/old.json'],
+  dated: new Set(['history/skill/old.json']),
 };
 
 const text = (folder: string, path: string) => readFile(join(folder, ...path.split('/')), 'utf8');
 
-it('keeps the records of the earlier index and its departures.json when the index write fails', async () => {
+it('keeps the records of the earlier index and its dated files when a record write fails', async () => {
+  await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
+  await publishedFolder(folder.path);
+  const update = updateDataFolder(folder.path, leavingA, failingWrite('b.json'));
+  await expect(update).rejects.toThrow('ENOSPC');
+  expect(await text(folder.path, 'index.json')).toBe('index before');
+  expect(await text(folder.path, 'records/skill/a.json')).toBe('a');
+  expect(await text(folder.path, 'history/skill/old.json')).toBe('old');
+});
+
+it('keeps the records of the earlier index, its dated files and departures.json when the index write fails', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await publishedFolder(folder.path);
   const update = updateDataFolder(folder.path, leavingA, failingWrite('index.json'));
   await expect(update).rejects.toThrow('ENOSPC');
   expect(await text(folder.path, 'records/skill/a.json')).toBe('a');
+  expect(await text(folder.path, 'history/skill/old.json')).toBe('old');
   expect(await text(folder.path, 'departures.json')).toBe('departures before');
 });
 

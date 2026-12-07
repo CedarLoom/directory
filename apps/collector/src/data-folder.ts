@@ -104,8 +104,9 @@ async function makeFolders(folder: string, files: readonly string[]): Promise<vo
 
 /**
  * Writes the files of a publish and removes the files it drops, in an order that keeps the folder whole at every stop:
- * the files the earlier `departures.json` dates go before the new one drops their dates, the index lists only files on
- * disk, a record that left the index stays until `departures.json` holds its ids, and `meta.json` comes last.
+ * the index lists only files on disk, a file the earlier `departures.json` dates keeps its date until the new index
+ * uses it or it is gone, a record that left the index stays until `departures.json` holds its ids, and `meta.json`
+ * comes last.
  */
 export async function updateDataFolder(
   folder: string,
@@ -113,10 +114,15 @@ export async function updateDataFolder(
   write: (path: string, text: string) => Promise<void> = writeFile,
 ): Promise<void> {
   await makeFolders(folder, [...files.keys()]);
-  await removeDataFiles(folder, [...removed.filter((path) => dated.has(path)), ...(await staleTemporaries(folder))]);
+  await removeDataFiles(folder, await staleTemporaries(folder));
   const [data, index, departures, meta] = writeStages(files);
   await writeStage(folder, data, write);
   await writeStage(folder, index, write);
+  // Neither index uses these files, and the earlier departures.json dates them until they are gone.
+  await removeDataFiles(
+    folder,
+    removed.filter((path) => dated.has(path)),
+  );
   await writeStage(folder, departures, write);
   const listed = removed.filter((path) => !dated.has(path));
   // A record goes last, as the slice or history of its item still on disk may need it.
