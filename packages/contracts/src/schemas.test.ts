@@ -123,6 +123,16 @@ describe.each(records)('%s record', (_kind, schema, fixture) => {
     ).toEqual([]));
 });
 
+describe.each(records)('%s score', (_kind, schema, fixture) => {
+  it('refuses points beside a closed gate', () =>
+    expect(
+      schema.safeParse({
+        ...fixture,
+        score: { ...fixture.score, parts: [{ signal: 'hasEvals', points: 5, max: 5, closedGate: 'hasComponents' }] },
+      }).error?.issues,
+    ).toMatchObject([{ code: 'custom', path: ['score', 'parts', 0] }]));
+});
+
 type Path = readonly (string | number)[];
 const commonObjects: Path[] = [
   ['links'],

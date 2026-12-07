@@ -103,7 +103,7 @@ function baseFields(
   const pointer = { ref: repository, scope: 'repository', source: 'github' } as const;
   const provenance = new Set<SourceId>([...candidate.provenance, 'github']);
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     id: candidate.id,
     name: candidate.name,
     links: candidate.links,

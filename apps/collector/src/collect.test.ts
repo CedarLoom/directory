@@ -2213,7 +2213,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 1,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: versions(1),
+    schemaVersions: versions(2),
     rubricVersions: {
       marketplace: '1.0.0',
       plugin: '1.3.0',

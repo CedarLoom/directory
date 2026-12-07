@@ -42,7 +42,9 @@ function metaText(report: RunReport, candidate: DataFiles): string {
     schemaVersion: 1,
     runAt: report.runAt,
     license: 'MIT',
-    schemaVersions: Object.fromEntries(kinds.map(([kind, contract]) => [kind, contract.shape.schemaVersion.value])),
+    schemaVersions: Object.fromEntries(
+      kinds.map(([kind, contract]) => [kind, Math.max(...contract.shape.schemaVersion.values)]),
+    ),
     rubricVersions: Object.fromEntries(
       kinds.map(([kind, contract]) => [kind, currentRubric(contract.shape.kind.value).version]),
     ),

@@ -19,6 +19,9 @@ const site = join(import.meta.dirname, '../');
 const client = join(site, 'dist/client');
 const manifest: Record<string, Chunk> = JSON.parse(readFileSync(join(client, '.vite/manifest.json'), 'utf8'));
 const budget: Budget = JSON.parse(readFileSync(join(site, 'weight-budget.json'), 'utf8'));
+const rubricVersions: Record<string, string> = JSON.parse(
+  readFileSync(join(site, 'data/v1/meta.json'), 'utf8'),
+).rubricVersions;
 // Records, score histories, popularity files and rubric versions each build into one chunk a route loads on demand.
 const dataChunk = /^(data\/v1\/(records|history|popularity)|\.\.\/\.\.\/rubrics)\//;
 
@@ -54,15 +57,20 @@ function report(name: string, value: number, cap: number, unit: string): void {
 
 report('shared by every page', chunksKb(shared), budget.sharedKb, 'kB gzip');
 for (const [route, { chunks, capKb }] of Object.entries(budget.routes)) {
+  // The method page always loads the rubric version of each kind that scored the data.
+  const keys =
+    route === 'method'
+      ? [...chunks, ...Object.entries(rubricVersions).map(([kind, version]) => `../../rubrics/${kind}/${version}.json`)]
+      : chunks;
   const own = new Set<string>();
-  for (const chunk of chunks.flatMap((key) => Array.from(closure(key)))) if (!shared.has(chunk)) own.add(chunk);
+  for (const chunk of keys.flatMap((key) => Array.from(closure(key)))) if (!shared.has(chunk)) own.add(chunk);
   report(`${route} route`, chunksKb(own), capKb, 'kB gzip');
 }
 const data = Object.keys(manifest).filter((key) => dataChunk.test(key));
 if (data.length === 0) throw new Error('The manifest has no data chunks; has their path changed?');
 const largest = Math.max(...data.map((key) => chunksKb([key])));
 report(`largest of ${data.length} data chunks`, largest, budget.dataChunkKb, 'kB gzip');
-// GitHub Pages limits a published site by its unpacked size, so the artifact counts raw bytes, not gzip.
+// GitHub Pages limits a published site to 1 GB unpacked, so the artifact counts raw bytes, not gzip; CI weighs only the fixtures, so the cap leaves headroom.
 const files = readdirSync(client, { recursive: true, encoding: 'utf8' }).filter((file) =>
   statSync(join(client, file)).isFile(),
 );
