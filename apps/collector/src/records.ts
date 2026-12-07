@@ -211,7 +211,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 3,
+      schemaVersion: 4,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       ...facts,

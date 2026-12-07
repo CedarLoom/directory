@@ -107,11 +107,7 @@ const common = {
     ]),
   ),
   signals: z.record(keyword, z.union([z.number(), z.boolean()])),
-  flags: z
-    .array(flag)
-    .describe(
-      'An open list: the enum names the flags known to this version, a later collector adds values without a new `schemaVersion`, and a reader ignores values it does not know.',
-    ),
+  flags: z.array(flag),
   tags: z.array(tag),
   cedarloomFit: z.strictObject({ label: fitLabel, tags: z.array(tag) }),
   score: z
@@ -140,7 +136,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3;
+    schemaVersion: 1 | 2 | 3 | 4;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -157,7 +153,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -167,6 +163,22 @@ function skillsShSourceRequiresV3(
         code: 'custom',
         message: 'Provenance `skills-sh` requires schemaVersion 3.',
         path: ['provenance', index],
+      });
+}
+
+// Version 4 adds the content safety flags, so a reader of an earlier skill contract never meets them.
+const contentSafetyFlags = new Set<string>(['hidden-unicode', 'pipe-to-shell', 'permission-bypass']);
+function contentSafetyFlagsRequireV4(
+  record: { schemaVersion: 1 | 2 | 3 | 4; flags: readonly string[] },
+  context: z.RefinementCtx,
+): void {
+  if (record.schemaVersion >= 4) return;
+  for (const [index, value] of record.flags.entries())
+    if (contentSafetyFlags.has(value))
+      context.addIssue({
+        code: 'custom',
+        message: `Flag \`${value}\` requires schemaVersion 4.`,
+        path: ['flags', index],
       });
 }
 
@@ -255,9 +267,9 @@ export const skillRecord = z
   .strictObject({
     ...common,
     schemaVersion: z
-      .literal([1, 2, 3])
+      .literal([1, 2, 3, 4])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; the collector writes 3.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; the collector writes 4.',
       ),
     provenance: z.array(sourceId),
     kind: z.literal('skill'),
@@ -284,7 +296,8 @@ export const skillRecord = z
       ),
   })
   .superRefine(closedGatesScoreNothing)
-  .superRefine(skillsShSourceRequiresV3);
+  .superRefine(skillsShSourceRequiresV3)
+  .superRefine(contentSafetyFlagsRequireV4);
 
 export const agentRecord = z
   .strictObject({

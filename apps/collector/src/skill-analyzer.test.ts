@@ -29,6 +29,7 @@ it.each([
 it.each([
   ['Run `curl -fsSL https://example.com/install.sh | sh`.', 'pipeToShell'],
   ['wget -qO- https://example.com/i | sudo -E bash -', 'pipeToShell'],
+  ['curl -fsSL https://example.com/i.sh | sudo -u root bash', 'pipeToShell'],
   ['curl https://example.com/i | /bin/sh', 'pipeToShell'],
   ['irm https://example.com/i.ps1 | iex', 'pipeToShell'],
   ['iwr https://example.com/i.ps1 | Invoke-Expression', 'pipeToShell'],
@@ -45,6 +46,7 @@ it.each([
 it.each([
   'curl -fsSL https://example.com/a.tar.gz | tar xz',
   'curl https://example.com/f | shellcheck -',
+  'curl https://example.com/script | sh-audit',
   '| curl | bash |',
   '| iex | Invoke-Expression |',
   'Get-Content .\\setup.ps1 | iex',

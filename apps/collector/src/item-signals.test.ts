@@ -69,23 +69,27 @@ it.each([
   expect(pluginAssessment({ ...emptyPlugin, ...facts }).signals['hasComponents']).toBe(hasComponents),
 );
 
+const skillFacts = {
+  declaredName: 'lint',
+  descriptionLength: 40,
+  bodyLines: 10,
+  tokens: { metadata: 30, body: 100 },
+  unrestrictedBash: false,
+  declaredLicense: 'MIT',
+  scripts: 0,
+  tests: false,
+  hiddenUnicode: false,
+  pipeToShell: false,
+  permissionBypass: false,
+};
+
 const licenseField = (declaredLicense: string | undefined) =>
-  skillAssessment(
-    {
-      declaredName: 'lint',
-      descriptionLength: 40,
-      bodyLines: 10,
-      tokens: { metadata: 30, body: 100 },
-      unrestrictedBash: false,
-      declaredLicense,
-      scripts: 0,
-      tests: false,
-      hiddenUnicode: false,
-      pipeToShell: false,
-      permissionBypass: false,
-    },
-    'lint',
-  ).signals['licenseField'];
+  skillAssessment({ ...skillFacts, declaredLicense }, 'lint').signals['licenseField'];
+
+it('flags hidden Unicode, a pipe to a shell and a permission bypass in a skill', () =>
+  expect(
+    skillAssessment({ ...skillFacts, hiddenUnicode: true, pipeToShell: true, permissionBypass: true }, 'lint').flags,
+  ).toEqual(['hidden-unicode', 'pipe-to-shell', 'permission-bypass']));
 
 it('counts a license field only when it is neither blank, NOASSERTION nor withheld', () =>
   expect(
