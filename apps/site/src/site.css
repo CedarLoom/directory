@@ -41,37 +41,78 @@ body {
   inset-block-start: var(--cl-space-sm);
 }
 
+.site-frame {
+  --app-shell-border-color: var(--cl-line);
+}
+
 .site-header,
+.site-nav,
 .site-footer {
   background: var(--cl-page);
 }
 
-.site-header {
-  border-block-end: 1px solid var(--cl-line);
-}
-
+/* Past the fixed sidebar, as the page is. */
 .site-footer {
+  padding-inline-start: var(--app-shell-navbar-offset, 0rem);
   border-block-start: 1px solid var(--cl-line);
 }
 
-/* Header links take the text color and the current page the accent, as on the other CedarLoom sites. */
-.site-header nav a {
+/* Top bar and sidebar links take the text color and the current site or page the accent, as on the other CedarLoom sites. */
+.site-header a,
+.site-nav a {
   gap: var(--cl-space-xs);
   color: var(--cl-ink);
   font-weight: var(--cl-font-weight-strong);
 }
 
-.site-header nav a[aria-current="page"] {
+.site-header a[aria-current],
+.site-nav a[aria-current] {
   color: var(--cl-accent);
 }
 
-/* The site name keeps the text color on its own page too. */
-.site-header nav strong {
-  color: var(--cl-ink);
+.site-brand {
+  font-size: var(--cl-type-lead-font-size);
+}
+
+.site-nav a {
+  padding-inline: var(--cl-space-sm);
+  border-radius: var(--cl-radius-md);
+}
+
+.site-nav a[aria-current] {
+  background: var(--cl-accent-soft);
+}
+
+.site-nav-sites {
+  margin-block-start: var(--cl-space-sm);
+  padding-block-start: var(--cl-space-sm);
+  border-block-start: 1px solid var(--cl-line);
+}
+
+.site-nav-toggle {
+  min-inline-size: var(--size-target);
+  min-block-size: var(--size-target);
+}
+
+@media (max-width: 47.99em) {
+  /* A closed phone sidebar sits off screen: out of the tab order and the accessibility tree too. */
+  .site-nav[data-closed] {
+    visibility: hidden;
+  }
+
+  /* On a phone the repository link shows its icon only; the name stays its accessible name. */
+  .repo-widget-text {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    white-space: nowrap;
+  }
 }
 
 .site-header a,
-.site-footer a,
+.site-nav a,
 .disclosure summary,
 .card-aside a,
 .facts-list a,

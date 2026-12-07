@@ -1,19 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SiteFooter } from './SiteFooter.tsx';
-import { SiteHeader } from './SiteHeader.tsx';
+import { SiteFrame } from './SiteFrame.tsx';
 
-function SiteFrame() {
-  return (
-    <>
-      <SiteHeader />
-      <main id="main" />
-      <SiteFooter />
-    </>
-  );
-}
-
-const meta = { component: SiteFrame } satisfies Meta<typeof SiteFrame>;
+const meta = { component: SiteFrame, args: { children: null } } satisfies Meta<typeof SiteFrame>;
 
 export default meta;
 
-export const HeaderAndFooter: StoryObj<typeof meta> = {};
+export const HeaderSidebarAndFooter: StoryObj<typeof meta> = {};
