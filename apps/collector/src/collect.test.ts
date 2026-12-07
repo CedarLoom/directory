@@ -309,9 +309,29 @@ function fakeFetch(
   };
 }
 
+interface FakeSkillsSh {
+  allTime?: readonly unknown[];
+  trending?: readonly unknown[];
+  hot?: readonly unknown[];
+}
+
+function skillsShHtml(entries: readonly unknown[]): string {
+  const payload = `53:["$","$L61",null,{"initialSkills":${JSON.stringify(entries)}}]`;
+  return `<!doctype html><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script>`;
+}
+
+function skillsShFetch({ allTime = [], trending = [], hot = [] }: FakeSkillsSh = {}) {
+  const pages: Readonly<Record<string, readonly unknown[]>> = { '/': allTime, '/trending': trending, '/hot': hot };
+  return async (input: string | URL | Request): Promise<Response> => {
+    const entries = pages[new URL(new Request(input).url).pathname];
+    return entries === undefined ? new Response(null, { status: 404 }) : new Response(skillsShHtml(entries));
+  };
+}
+
 interface RunOptions {
   topicRepositories?: readonly string[];
   registry?: readonly unknown[];
+  skillsSh?: FakeSkillsSh;
   log?: (line: string) => void;
   time?: string;
   excluded?: ReadonlySet<string>;
@@ -353,6 +373,7 @@ async function run(
   {
     topicRepositories = [],
     registry = registryEntries,
+    skillsSh,
     log = () => undefined,
     time = '06:00:00',
     excluded = new Set(['gh.example-org.plugin-1']),
@@ -376,6 +397,7 @@ async function run(
     600,
   );
   const registryClient = fakeClient(registryFetch(registry), 10);
+  const skillsShClient = fakeClient(skillsShFetch(skillsSh), 10);
   return collect(client, {
     adapters: [
       marketplaceAdapter('official-marketplace', [{ owner: 'anthropics', repo: 'claude-plugins-official' }]),
@@ -383,6 +405,7 @@ async function run(
       ...adapters,
     ],
     registryClient,
+    skillsShClient,
     topics: ['claude-code-marketplace'],
     excluded,
     previous,
@@ -2184,6 +2207,7 @@ it('reads no further registry page once another source has failed', async () => 
       },
     ],
     registryClient: client,
+    skillsShClient: fakeClient(skillsShFetch(), 10),
     topics: [],
     excluded: new Set(),
     previous: new Map(),
@@ -2330,4 +2354,68 @@ it("leaves out the plugin and listed skills of a topic marketplace of one plugin
   });
   const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
   expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
+});
+
+it('retains previously published live skills across runs and drops ones deleted on GitHub or excluded', async () => {
+  const world = fakeWorld();
+  world.set('example-org/early', {
+    stars: 900,
+    files: {
+      'skills/kept/SKILL.md': skill('kept'),
+      'skills/gone/SKILL.md': skill('gone'),
+      'skills/banned/SKILL.md': skill('banned'),
+    },
+  });
+  const first = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/early'] });
+  // Run 2 no longer returns example-org/early from topic search; gone is deleted upstream, banned is excluded.
+  delete repositoryOf(world, 'example-org/early').files['skills/gone/SKILL.md'];
+  const second = await run(world, '2026-11-17', first.files, {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.early.skills.banned']),
+  });
+  expect({
+    kept: second.files.has('records/skill/gh.example-org.early.skills.kept.json'),
+    gone: second.files.has('records/skill/gh.example-org.early.skills.gone.json'),
+    banned: second.files.has('records/skill/gh.example-org.early.skills.banned.json'),
+  }).toEqual({ kept: true, gone: false, banned: false });
+});
+
+function skillsShEntries(prefix: string, count: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const name = `${prefix}-${String(index).padStart(3, '0')}`;
+    return { source: 'example-org/sh-pack', skillId: name, name, installs: 1000 - index };
+  });
+}
+
+it('adds up to 100 new skills per run from skills.sh in interleaved board order and accumulates past 300 skills', async () => {
+  const world = fakeWorld();
+  // 260 topic skills plus 59 plugin skills fill the baseline 300 on run 1.
+  world.set('example-org/baseline', { stars: 99_999, files: skillFiles(260) });
+  const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/baseline'] });
+  expect(dayOne.report.items.skill).toBe(300);
+  // 120 skills across All time, Trending and Hot on skills.sh; also an unlisted skill in the same repo.
+  const [allTime, trending, hot] = [
+    skillsShEntries('all', 40),
+    skillsShEntries('trend', 40),
+    skillsShEntries('hot', 40),
+  ];
+  const files: Record<string, string> = { 'skills/unlisted/SKILL.md': skill('unlisted') };
+  for (const entry of [...allTime, ...trending, ...hot]) files[`skills/${entry.name}/SKILL.md`] = skill(entry.name);
+  world.set('example-org/sh-pack', { stars: 50, files });
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, { skillsSh: { allTime, trending, hot } });
+  const dayThree = await run(world, '2026-11-18', dayTwo.files, { skillsSh: { allTime, trending, hot } });
+  expect({
+    dayTwoSkills: dayTwo.report.items.skill,
+    dayThreeSkills: dayThree.report.items.skill,
+    hasTopAll: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.all-000.json'),
+    hasTopTrending: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.trend-000.json'),
+    hasTopHot: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.hot-000.json'),
+    unlisted: dayThree.files.has('records/skill/gh.example-org.sh-pack.skills.unlisted.json'),
+  }).toEqual({
+    dayTwoSkills: 400,
+    dayThreeSkills: 420,
+    hasTopAll: true,
+    hasTopTrending: true,
+    hasTopHot: true,
+    unlisted: false,
+  });
 });

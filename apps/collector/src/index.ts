@@ -15,6 +15,7 @@ import { registryHeaders } from './mcp-registry-adapter.ts';
 import { publication } from './publication.ts';
 import { readRubricFiles } from './rubric-files.ts';
 import { runReport } from './run-report.ts';
+import { skillsShHeaders } from './skills-sh.ts';
 import { sourceAdapters } from './sources.ts';
 import { summaryModelFor, UnknownSummaryModelError } from './summary-model.ts';
 import { topics } from './topic-search.ts';
@@ -36,10 +37,12 @@ const maxTotalDelayMs = 10 * 60_000;
 // A full crawl reads 100 servers a page, and 200 pages reached only names starting with `dev.`: 2,000 pages leave room
 // for the whole registry and its growth, at one request a second, and still stop a cursor that never ends.
 const registryRequestCap = 2000;
+// Three public HTML pages (/, /trending, /hot), with headroom for retries.
+const skillsShRequestCap = 10;
 // The cheapest current Claude model: https://platform.claude.com/docs/en/about-claude/pricing
 const defaultSummaryModel = 'claude-haiku-5-5';
 // More than every item a run lists, so a change of the prompt redoes all summaries in one run.
-const defaultSummaryCalls = 2000;
+const defaultSummaryCalls = 3000;
 // Half of the collect job's 120 minutes: the sources take about 20, a call started before the budget ends up to 5 with
 // its retries, and validate and the upload a few, which leaves a margin of more than half an hour.
 const defaultSummaryMinutes = 60;
@@ -170,11 +173,13 @@ program
       log,
     };
     const client = createHttpClient({ ...limits, headers: gitHubHeaders(token), cap: requestCap });
-    // The registry gets its own client, so the GitHub token never leaves for another host.
+    // The registry and skills.sh get their own clients, so the GitHub token never leaves for another host.
     const registryClient = createHttpClient({ ...limits, headers: registryHeaders, cap: registryRequestCap });
+    const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
     const { report, files } = await collect(client, {
       adapters: sourceAdapters,
       registryClient,
+      skillsShClient,
       topics,
       excluded,
       previous,

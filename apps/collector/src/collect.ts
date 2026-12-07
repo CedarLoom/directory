@@ -24,11 +24,13 @@ import { type SummarySettings, summarize } from './item-summaries.ts';
 import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
 import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
+import { type PreviousSkills, readPreviousSkills } from './previous-skills.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, manifestPath } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
+import { currentSkillsSh, matchSkillsSh, readSkillsSh, type SkillsShBoard } from './skills-sh.ts';
 import { inspectPlaces } from './place-inspection.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
@@ -40,9 +42,11 @@ export interface CollectOptions {
   adapters: readonly SourceAdapter[];
   /** The MCP Registry's own client, which sends no GitHub token. */
   registryClient: HttpClient;
+  /** The skills.sh client, which reads the public HTML boards without any GitHub token. */
+  skillsShClient: HttpClient;
   topics: readonly string[];
   excluded: Exclusions;
-  /** The data files of the last run, so unchanged files keep their bytes. */
+  /** The data files of the last run, so unchanged files keep their bytes and live skills stay listed. */
   previous: DataFiles;
   /** The run's start as an ISO date-time; its date is the run date. */
   runAt: string;
@@ -52,8 +56,12 @@ export interface CollectOptions {
 
 // Records per kind and run, most starred repositories first; it keeps a run well below the request cap.
 export const perKind = 60;
-// Skills are found by the thousand, at 25 skill files a request.
-const perSkill = 300;
+// Total non-makers skill cap; retained live skills and daily skills.sh additions grow smoothly up to this bound.
+const perSkill = 2000;
+// Baseline non-makers skill places filled from GitHub topic and marketplace sources on a fresh run.
+const perGitHubSkills = 300;
+// Maximum new skills added from skills.sh per daily run, pacing summary generation and growth.
+const newSkillsShPerRun = 100;
 const perTopic = 30;
 // The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests, and two
 // more per 25 whose root license GitHub cannot name.
@@ -738,8 +746,65 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
   );
 }
 
+/** Registers previous plugin containers under their current names so retained plugin skills keep manifest license checks. */
+function addPreviousContainers(containers: Containers, previous: PreviousSkills, renames: Renames): void {
+  for (const [id, location] of previous.containers) {
+    const current = currentRepository(location, renames);
+    const updated = { ...location, ...current };
+    const key = current.owner === location.owner && current.repo === location.repo ? id : locationId(updated);
+    if (!containers.locations.has(key)) containers.locations.set(key, updated);
+  }
+}
+
+interface SkillSelection {
+  others: readonly Located[];
+  facts: ReadonlyMap<string, RepositoryFacts>;
+  previousIds: ReadonlySet<string>;
+  skillsShRanks: ReadonlyMap<string, number>;
+  skillsShOnlyIds: ReadonlySet<string>;
+}
+
 /**
- * The run's records: the selected plugins, the top skills in turns by repository, the most starred MCP servers, and
+ * Selects non-makers skills: retains all previously published live skills up to `perSkill`, adds up to
+ * `newSkillsShPerRun` new skills from skills.sh in interleaved board order, and fills remaining baseline places and
+ * newly added plugin skills from GitHub sources.
+ */
+async function selectSkills(
+  reading: Reading,
+  { others, facts, previousIds, skillsShRanks, skillsShOnlyIds }: SkillSelection,
+): Promise<ItemRecord[]> {
+  const skillList = ranked(others, 'skill', facts);
+  const readSkills = skillReader(reading);
+  const attempted = new Set<string>();
+  const readBatch = (batch: readonly Ranked[]) => {
+    for (const { candidate } of batch) attempted.add(candidate.id);
+    return readSkills(batch);
+  };
+  const retained = skillList.filter(({ candidate }) => previousIds.has(candidate.id));
+  const retainedRecords = await fill(retained, perSkill, readBatch);
+  const newSkillsSh = skillList
+    .filter(({ candidate }) => !previousIds.has(candidate.id) && skillsShRanks.has(candidate.id))
+    .toSorted(
+      (first, second) => (skillsShRanks.get(first.candidate.id) ?? 0) - (skillsShRanks.get(second.candidate.id) ?? 0),
+    );
+  const skillsShLimit = Math.min(newSkillsShPerRun, Math.max(0, perSkill - retainedRecords.length));
+  const skillsShRecords = await fill(newSkillsSh, skillsShLimit, readBatch);
+  const newGitHub = skillList.filter(
+    ({ candidate }) =>
+      !previousIds.has(candidate.id) && !skillsShOnlyIds.has(candidate.id) && !attempted.has(candidate.id),
+  );
+  const remaining = Math.max(0, perSkill - retainedRecords.length - skillsShRecords.length);
+  const topicSlots = Math.min(remaining, Math.max(0, perGitHubSkills - retainedRecords.length));
+  const topicRecords = await fill(inTurns(newGitHub), topicSlots, readBatch);
+  const newPluginSkills = newGitHub.filter(
+    ({ candidate }) => candidate.container !== undefined && !attempted.has(candidate.id),
+  );
+  const pluginSkillRecords = await fill(newPluginSkills, Math.max(0, remaining - topicRecords.length), readBatch);
+  return [...retainedRecords, ...skillsShRecords, ...topicRecords, ...pluginSkillRecords];
+}
+
+/**
+ * The run's records: the selected plugins, the retained and newly selected skills, the most starred MCP servers, and
  * every listed-kind item of the makers' repositories outside those places; a refused item frees its place, and a built
  * plugin the candidates no longer hold has no record.
  */
@@ -749,7 +814,17 @@ async function itemRecords(
     candidates,
     facts,
     plugins,
-  }: { candidates: readonly Located[]; facts: ReadonlyMap<string, RepositoryFacts>; plugins: readonly ItemRecord[] },
+    previousIds,
+    skillsShRanks,
+    skillsShOnlyIds,
+  }: {
+    candidates: readonly Located[];
+    facts: ReadonlyMap<string, RepositoryFacts>;
+    plugins: readonly ItemRecord[];
+    previousIds: ReadonlySet<string>;
+    skillsShRanks: ReadonlyMap<string, number>;
+    skillsShOnlyIds: ReadonlySet<string>;
+  },
 ): Promise<ItemRecord[]> {
   const read = (kind: (typeof rankedKinds)[number], items: readonly Ranked[], limit: number) =>
     kind === 'skill'
@@ -761,8 +836,7 @@ async function itemRecords(
   const shown = plugins.filter(({ id }) => survivors.has(id));
   const { makers, others } = byMakers(candidates);
   const [skills, mcpServers, ...makersItems] = await Promise.all([
-    // A few repositories hold most of the skills found; in turns, a repository's second skill waits for every first one.
-    read('skill', inTurns(ranked(others, 'skill', facts)), perSkill),
+    selectSkills(reading, { others, facts, previousIds, skillsShRanks, skillsShOnlyIds }),
     read('mcp-server', ranked(others, 'mcp-server', facts), perKind),
     ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
@@ -856,6 +930,119 @@ function mergedRun(candidates: readonly Candidate[], excluded: Exclusions, refus
   return merged;
 }
 
+/** Reads the source adapters, MCP Registry and skills.sh in parallel; one failure aborts the others. */
+async function readAllSources(client: HttpClient, options: CollectOptions) {
+  const failed = new AbortController();
+  try {
+    const [results, skillsSh] = await Promise.all([
+      Promise.all([
+        ...options.adapters.map((adapter) => adapter.collect(client, options.log)),
+        mcpRegistryAdapter(failed.signal).collect(options.registryClient, options.log),
+      ]),
+      readSkillsSh(options.skillsShClient, options.log, failed.signal),
+    ]);
+    return { results, skillsSh };
+  } catch (error) {
+    failed.abort();
+    throw error;
+  }
+}
+
+/** Inspects skills.sh repositories not already covered by topic search and returns canonical matched skills. */
+async function inspectSkillsSh(
+  client: HttpClient,
+  refuse: Refuse,
+  containers: Containers,
+  {
+    board,
+    topicRepositories,
+    fromSources,
+    excluded,
+    facts,
+    renames,
+    log,
+  }: {
+    board: SkillsShBoard;
+    topicRepositories: readonly Repository[];
+    fromSources: readonly Candidate[];
+    excluded: Exclusions;
+    facts: ReadonlyMap<string, RepositoryFacts>;
+    renames: Renames;
+    log: (line: string) => void;
+  },
+): Promise<Located[]> {
+  const topicIds = new Set(topicRepositories.map((repository) => repositoryId(currentRepository(repository, renames))));
+  const extra = board.repositories.filter((repository) => {
+    const id = repositoryId(currentRepository(repository, renames));
+    return !topicIds.has(id) && !excluded.has(id);
+  });
+  if (extra.length === 0) return [];
+  const inspected = await inspectTopics(client, refuse, { topicRepositories: extra, fromSources, facts, renames });
+  const items = topicItems(containers, { ...inspected, found: underCurrentNames(inspected.found, renames, log) });
+  return matchSkillsSh(items.filter(isLocated), board).matched;
+}
+
+function buildReport(
+  options: CollectOptions,
+  data: {
+    requests: number;
+    refused: number;
+    excluded: number;
+    kept: readonly Candidate[];
+    records: readonly ItemRecord[];
+    sources: RunReport['sources'];
+    summaries: RunReport['summaries'];
+  },
+): RunReport {
+  return {
+    format: 'directory-run-report',
+    schemaVersion: 9,
+    runAt: options.runAt,
+    requests: data.requests,
+    refused: data.refused,
+    excluded: data.excluded,
+    discovered: countByKind(data.kept),
+    items: countByKind(data.records),
+    sources: data.sources,
+    summaries: data.summaries,
+  };
+}
+
+/** Reads the sources, topic search, previous skills and repository facts before plugin and skill inspection. */
+async function discoverRun(client: HttpClient, options: CollectOptions, refuse: Refuse, counter: { refused: number }) {
+  const { log } = options;
+  const { results, skillsSh } = await readAllSources(client, options);
+  counter.refused += results.reduce((sum, result) => sum + result.refused, 0) + skillsSh.refused;
+  const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
+  const previousSkills = readPreviousSkills(options.previous);
+  const topicRepositories = await topicSearch(client, options, refuse);
+  const skillsShRepos = skillsSh.repositories.filter((repository) => !options.excluded.has(repositoryId(repository)));
+  const factRepos = [...topicRepositories, ...skillsShRepos, ...repositoriesOf(previousSkills.candidates, false)];
+  const { facts, renames } = await readListedFacts(client, fromSources, factRepos, options);
+  const inspected = await inspectTopics(client, refuse, { topicRepositories, fromSources, facts, renames });
+  const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
+  const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
+  const { merged } = mergeCandidates(sourced);
+  const excluded = withEarlierNames(options.excluded, renames);
+  const listed = applyExclusions(merged, excluded).filter(isLocated);
+  const containers = listedContainers(listed, merged);
+  addPreviousContainers(containers, previousSkills, renames);
+  return {
+    results,
+    board: currentSkillsSh(skillsSh, renames),
+    fromSources,
+    previousSkills,
+    topicRepositories,
+    facts,
+    renames,
+    topics,
+    sourced,
+    excluded,
+    listed,
+    containers,
+  };
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -865,47 +1052,38 @@ export async function collect(
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
-  // A failed source fails the run, so the registry crawl stops reading pages nobody will use.
-  const failed = new AbortController();
-  const results = await Promise.all([
-    ...options.adapters.map((adapter) => adapter.collect(client, log)),
-    mcpRegistryAdapter(failed.signal).collect(options.registryClient, log),
-  ]).catch((error: unknown) => {
-    failed.abort();
-    throw error;
-  });
-  counter.refused += results.reduce((sum, result) => sum + result.refused, 0);
-  const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
-  const topicRepositories = await topicSearch(client, options, refuse);
-  const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
-  const inspected = await inspectTopics(client, refuse, { topicRepositories, fromSources, facts, renames });
-  const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
-  const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
-  const { merged } = mergeCandidates(sourced);
-  const excluded = withEarlierNames(options.excluded, renames);
-  const listed = applyExclusions(merged, excluded).filter(isLocated);
-  const containers = listedContainers(listed, merged);
+  const discovered = await discoverRun(client, options, refuse, counter);
+  const { results, board, previousSkills, facts, renames, topics, sourced, excluded, listed, containers } = discovered;
   const reading: Reading = { client, refuse, build: recordBuilder(runDate, refuse, containers), containers };
   const found: Candidate[] = [];
   const topicFound = topicItems(containers, { ...topics, found: underCurrentNames(topics.found, renames, log) });
-  const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
-  const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
-  const all = mergedRun([...sourced, ...found, ...topicFound], excluded, refuse);
+  const [plugins, skillsShFound] = await Promise.all([
+    pluginRecords(reading, { listed, facts, found, soleListings: oneEntryMarketplaces([...sourced, ...topicFound]) }),
+    inspectSkillsSh(client, refuse, containers, { ...discovered, log }),
+  ]);
+  const previousCurrent = underCurrentNames(previousSkills.candidates, renames, log).filter(isLocated);
+  const all = mergedRun([...sourced, ...found, ...topicFound, ...skillsShFound, ...previousCurrent], excluded, refuse);
   const kept = applyExclusions(all, excluded);
-  const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
+  const located = kept.filter(isLocated);
+  const nonSkillsShIds = new Set([...sourced, ...found, ...topicFound].map(({ id }) => id));
+  const built = await itemRecords(reading, {
+    candidates: located,
+    facts,
+    plugins,
+    previousIds: new Set(previousCurrent.map(({ id }) => id)),
+    skillsShRanks: matchSkillsSh(located, board).rankById,
+    skillsShOnlyIds: new Set(skillsShFound.flatMap(({ id }) => (nonSkillsShIds.has(id) ? [] : [id]))),
+  });
   const { records, run: summaries } = await withSummaries(client, await withLastCommits(client, built), facts, options);
-  const report: RunReport = {
-    format: 'directory-run-report',
-    schemaVersion: 9,
-    runAt,
-    requests: client.requests + options.registryClient.requests,
+  const report = buildReport(options, {
+    requests: client.requests + options.registryClient.requests + options.skillsShClient.requests,
     refused: counter.refused,
     excluded: all.length - kept.length,
-    discovered: countByKind(kept),
-    items: countByKind(records),
+    kept,
+    records,
     sources: results.flatMap(({ read }) => (read === undefined ? [] : [read])),
     summaries,
-  };
+  });
   return { report, files: dataFiles(records, facts, options.previous, runDate) };
 }
 
