@@ -104,10 +104,10 @@ function removals(candidate: DataFiles, published: DataFiles, excluded: Exclusio
 /** Days a history or popularity file stays once no item in the index uses it; a return within them continues it. */
 const retentionDays = 90;
 
-/** The popularity files the run's records point to, including one the run lacks as it read no star count for it. */
-function listedPopularity(candidate: DataFiles): Set<string> {
+/** The popularity files the records of the data point to, including one the data lacks as no star count was read for it. */
+function listedPopularity(files: DataFiles): Set<string> {
   const listed = new Set<string>();
-  for (const [path, text] of candidate) {
+  for (const [path, text] of files) {
     if (!path.startsWith('records/')) continue;
     for (const ref of popularityRefs(recordLinks.parse(JSON.parse(text)))) listed.add(`popularity/${ref}.json`);
   }
@@ -148,11 +148,16 @@ function departures(
   { removed, departed, runDate }: { removed: ReadonlySet<string>; departed: Departures; runDate: string },
 ) {
   const leaving = leavingIds(candidate, published);
+  const usedPopularity = listedPopularity(published);
   const kept = new Map<string, { since: string; ids: string[] }>();
   const expired: string[] = [];
   for (const path of keptFiles(candidate, published, removed)) {
+    // A publish that stopped after its index left the earlier date of a file its index uses again; it no longer holds.
+    const used = path.startsWith('history/')
+      ? published.has(`records/${path.slice('history/'.length)}`)
+      : usedPopularity.has(path);
     // A popularity file, which only its own id excludes, and a history kept with no record to read have no ids.
-    const entry = departed.get(path) ?? { since: runDate, ids: leaving.get(path) ?? [] };
+    const entry = (used ? undefined : departed.get(path)) ?? { since: runDate, ids: leaving.get(path) ?? [] };
     if (Date.parse(runDate) - Date.parse(entry.since) >= retentionDays * dayMs) expired.push(path);
     else kept.set(path, entry);
   }

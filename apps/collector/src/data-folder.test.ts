@@ -101,7 +101,7 @@ it('writes index.json and its slices after every other file, then departures.jso
   await written;
 });
 
-it('keeps departures.json as it was when a removal fails', async () => {
+it('keeps departures.json as it was when the removal of a file it dates fails', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await mkdir(join(folder.path, 'history'));
   await writeFile(join(folder.path, 'departures.json'), 'before');
@@ -193,7 +193,7 @@ it('keeps meta.json and the records that left the index when a removal after the
   expect(await text(folder.path, 'meta.json')).toBe('meta before');
 });
 
-it('refuses to write through a linked folder and writes nothing', async () => {
+it('refuses to write through a linked folder and writes no file', async () => {
   await using outside = await mkdtempDisposable(join(tmpdir(), 'data-folder-outside-'));
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await symlink(outside.path, join(folder.path, 'records'));

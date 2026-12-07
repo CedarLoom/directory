@@ -94,7 +94,7 @@ async function makeLevels(folder: string, files: readonly string[], depth: numbe
 
 /**
  * Creates the data folder and each folder on the path of every file, refusing one inside it that is a symbolic link,
- * so no write leaves the folder through a link; runs before the first write or removal.
+ * so no write goes through a linked folder; runs before the first write or removal.
  */
 async function makeFolders(folder: string, files: readonly string[]): Promise<void> {
   // The data folder itself may be a link, as a temporary folder often is.
