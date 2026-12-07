@@ -54,6 +54,7 @@ body {
 .site-footer a,
 .disclosure summary,
 .sort-button,
+.copy-button,
 .link-row a,
 .mantine-Table-td a,
 .kind-counts a,
@@ -144,6 +145,46 @@ body {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  .cell-label {
+    display: none;
+  }
+}
+
+/* On a phone each row stacks: score and name first, then one labeled line per other fact. */
+@media (width < 48em) {
+  [role="grid"],
+  [role="grid"] > caption,
+  [role="grid"] > [role="rowgroup"] {
+    display: block;
+  }
+
+  /* The column headers stay as the sort buttons, wrapped into lines. */
+  [role="grid"] [role="row"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-sm);
+  }
+
+  .list-row {
+    padding-block: var(--space-xs);
+  }
+
+  .list-row > [role="gridcell"] {
+    padding-block: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  .list-row > :has(> .cell-label) {
+    flex-basis: 100%;
+  }
+
+  .cell-label {
+    margin-inline-end: var(--space-xs);
+    color: var(--muted);
+  }
 }
 
 /* Mantine's default input size reads this variable. */
@@ -222,6 +263,8 @@ body {
 
 /* A long repository or plugin name scrolls inside the block, never the page. */
 .install-commands {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   padding: var(--space-sm);
   overflow-x: auto;
@@ -279,9 +322,11 @@ body {
   align-items: center;
 }
 
-/* In the list a wrapped line would make the row taller; the table scrolls instead. */
-.mantine-Table-td .safety-line {
-  flex-wrap: nowrap;
+/* In the wide list a wrapped line would make the row taller; the table scrolls instead. */
+@media (min-width: 48em) {
+  .mantine-Table-td .safety-line {
+    flex-wrap: nowrap;
+  }
 }
 
 /* Subgrid rows line the flag texts up behind badges of different widths. */
