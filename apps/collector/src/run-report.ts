@@ -21,6 +21,8 @@ const summaryRun = z.strictObject({
   calls: count,
   /** Summaries written in this run. */
   generated: count,
+  /** Of those, the summaries of items whose record of the last run held none, new items included. */
+  gained: count,
   /** Summaries of the last run whose source text and model are unchanged. */
   reused: count,
   /**
@@ -48,7 +50,7 @@ const summaryRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(7),
+  schemaVersion: z.literal(8),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and the MCP Registry, retries included. */

@@ -788,10 +788,11 @@ async function itemRecords(
   ];
 }
 
-/** The records with their summaries, whose source texts the run's client reads. */
+/** The records with their summaries, whose source texts the run's client reads, next to their repositories' descriptions. */
 function withSummaries(
   client: HttpClient,
   records: readonly ItemRecord[],
+  facts: ReadonlyMap<string, RepositoryFacts>,
   { summaries, previous, runAt, log }: CollectOptions,
 ) {
   return summarize(records, {
@@ -799,6 +800,7 @@ function withSummaries(
     previous,
     generatedAt: runAt,
     readSources: (items) => readSummarySources(client, items),
+    describe: ({ location }) => facts.get(repositoryId(location))?.description,
     log,
   });
 }
@@ -894,10 +896,10 @@ export async function collect(
   const all = mergeCandidates([...sourced, ...found, ...topicFound]);
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
-  const { records, run: summaries } = await withSummaries(client, await withLastCommits(client, built), options);
+  const { records, run: summaries } = await withSummaries(client, await withLastCommits(client, built), facts, options);
   const report: RunReport = {
     format: 'directory-run-report',
-    schemaVersion: 7,
+    schemaVersion: 8,
     runAt,
     requests: client.requests + options.registryClient.requests,
     refused: counter.refused,
@@ -912,7 +914,7 @@ export async function collect(
 
 export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {
   const counts = kinds.map((kind) => `${items[kind]} of ${discovered[kind]} ${kind}`).join(', ');
-  const { calls, generated, reused, kept, dropped, truncated, stopped } = summaries;
-  const summaryCounts = `summaries: ${generated} generated, ${reused} reused, ${kept} kept, ${dropped} dropped, ${truncated} truncated in ${calls} calls${stopped === undefined ? '' : `, stopped: ${stopped}`}`;
+  const { calls, generated, gained, reused, kept, dropped, truncated, stopped } = summaries;
+  const summaryCounts = `summaries: ${generated} generated (${gained} gained), ${reused} reused, ${kept} kept, ${dropped} dropped, ${truncated} truncated in ${calls} calls${stopped === undefined ? '' : `, stopped: ${stopped}`}`;
   return `collect: ${counts} items; ${excluded} excluded, ${refused} refused; ${requests} requests; ${summaryCounts}`;
 }
