@@ -10,9 +10,13 @@ import { SiteNav } from './SiteNav.tsx';
 export function SiteFrame({ children }: { children: ReactNode }) {
   const { t } = useLingui();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  // The phone sidebar stays open on the page it was opened on, so any page change closes it, Back and Forward too.
-  const [navOpenedOn, setNavOpenedOn] = useState<string>();
-  const navOpened = navOpenedOn === pathname;
+  const [navOpened, setNavOpened] = useState(false);
+  // A page change closes the phone sidebar, Back and Forward too.
+  const [navPath, setNavPath] = useState(pathname);
+  if (navPath !== pathname) {
+    setNavPath(pathname);
+    setNavOpened(false);
+  }
   return (
     <AppShell
       className="site-frame"
@@ -20,7 +24,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       navbar={{ width: 240, breakpoint: 'sm', collapsed: { mobile: !navOpened } }}
     >
       <AppShell.Header className="site-header">
-        <SiteHeader navOpened={navOpened} onToggleNav={() => setNavOpenedOn(navOpened ? undefined : pathname)} />
+        <SiteHeader navOpened={navOpened} onToggleNav={() => setNavOpened(!navOpened)} />
       </AppShell.Header>
       <AppShell.Navbar
         id="site-nav"
@@ -29,7 +33,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
         p="sm"
         data-closed={navOpened ? undefined : true}
       >
-        <SiteNav onNavigate={() => setNavOpenedOn(undefined)} />
+        <SiteNav onNavigate={() => setNavOpened(false)} />
       </AppShell.Navbar>
       <AppShell.Main id="main">
         <Container size="xl" py="lg">
