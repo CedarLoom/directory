@@ -78,6 +78,20 @@ function continuesNotice(notice: string, next: string): boolean {
 // A notice may wrap onto three more lines, such as a holder's street, city and country; a fourth is kept as text.
 const maxContinuations = 3;
 
+/** Reads a text's lines in order: whether each is a notice of its own or a line the notice before it wraps onto. */
+function noticeReader(): (bare: string, stated: string) => { own: boolean; continues: boolean } {
+  let notice = '';
+  let continuations = 0;
+  return (bare, stated) => {
+    const own = isNotice(bare);
+    const continues = !own && continuations < maxContinuations && continuesNotice(notice, stated);
+    continuations = continues ? continuations + 1 : 0;
+    if (own) notice = stated;
+    else notice = continues ? joined(notice, stated) : '';
+    return { own, continues };
+  };
+}
+
 // Each part of a template line between its own optional marks becomes optional, so that its optional parts stay balanced.
 const optionalLine = (line: string) =>
   line.replace(/(?:(?!<<(?:begin|end)Optional>>).)+/g, (part) => `<<beginOptional>>${part}<<endOptional>>`);
@@ -91,18 +105,14 @@ function templateReadings(line: string): [bare: string, stated: string] {
 }
 
 function textLines(text: string, template: boolean): string[] {
-  let notice = '';
-  let continuations = 0;
+  const read = noticeReader();
   return text
     .replace(/^\uFEFF/, '')
     .split(/\r\n?|\n/)
     .map((raw) => {
       const line = uncommented(raw, template);
       const [bare, stated] = template ? templateReadings(line) : [line, line];
-      const own = isNotice(bare);
-      const continues = !own && continuations < maxContinuations && continuesNotice(notice, stated);
-      continuations = continues ? continuations + 1 : 0;
-      notice = own ? stated : continues ? joined(notice, stated) : '';
+      const { own, continues } = read(bare, stated);
       if (!own && !continues && !rule.test(bare)) return line;
       if (!template) return '';
       // A text may set the line a notice wraps onto apart from it with a blank line, so a template keeps it as optional.
