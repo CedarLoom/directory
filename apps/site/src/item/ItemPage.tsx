@@ -6,8 +6,10 @@ import type { Item } from '../item-data.ts';
 import { kindLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
+import { githubRepository } from '../github-repository.ts';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
+import { MarketplaceInstall } from './MarketplaceInstall.tsx';
 import { PluginContents } from './PluginContents.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
@@ -40,12 +42,28 @@ function Links({ links }: { links: ItemRecord['links'] }) {
 // The skill name rule of Claude Code; an author's name with `/` or `..` would point the copy elsewhere.
 const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** A plugin's catalogs with their install commands, or a skill's commands per agent and folder at a commit; nothing without either. */
-function Install({ record, catalogs }: { record: ItemRecord; catalogs: readonly string[] }) {
+/**
+ * A plugin's catalogs with their install commands, a catalog's commands that add it, or a skill's commands per agent
+ * and folder at a commit; nothing without any.
+ */
+function Install({ item: { record, catalogs, plugin } }: { item: Item }) {
   if (record.kind === 'plugin' && record.installs !== undefined)
-    return <PluginInstalls installs={record.installs} pin={record.pin} catalogs={catalogs} />;
+    return (
+      <PluginInstalls
+        installs={record.installs}
+        pin={record.pin}
+        codex={record.codexSupport === true}
+        catalogs={catalogs}
+      />
+    );
+  if (record.kind === 'marketplace') {
+    const repository = githubRepository(record.links.source);
+    return repository === undefined ? null : (
+      <MarketplaceInstall name={record.name} repository={`${repository.owner}/${repository.repo}`} />
+    );
+  }
   if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
-    return <SkillInstall name={record.name} copyFrom={record.copyFrom} />;
+    return <SkillInstall name={record.name} copyFrom={record.copyFrom} plugin={plugin} />;
   return null;
 }
 
@@ -74,7 +92,7 @@ function ScoreParts({ item: { record, rubric, history } }: { item: Item }) {
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
-  const { record, popularity, rubric, catalogs } = item;
+  const { record, popularity, rubric } = item;
   const changedAt = i18n.date(record.changedAt, { dateStyle: 'long', timeZone: 'UTC' });
   const runDate = i18n.date(runAt, { dateStyle: 'long', timeZone: 'UTC' });
   return (
@@ -88,7 +106,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
       <ItemFacts record={record} popularity={popularity} rubric={rubric} />
       <Stack gap="lg" className="item-main">
         <Links links={record.links} />
-        <Install record={record} catalogs={catalogs} />
+        <Install item={item} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
         <ScoreParts item={item} />
         <Text size="sm" c="dimmed">

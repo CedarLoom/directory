@@ -14,6 +14,8 @@ export interface Item {
   rubric: Rubric | undefined;
   /** The ids of the catalogs in a plugin's installs that have a page. */
   catalogs: string[];
+  /** The id of the plugin that holds a skill, when that plugin has a page. */
+  plugin: string | undefined;
 }
 
 /** The page a former catalog address leads to: the catalog, or the plugin a one-plugin marketplace is shown as. */
@@ -40,5 +42,11 @@ export async function loadItem(kind: Kind, id: string): Promise<Item | undefined
   const catalogs = installs
     .map(({ marketplace }) => marketplace)
     .filter((marketplace) => records[`/data/v1/records/marketplace/${marketplace}.json`] !== undefined);
-  return { record, history, popularity: stars, rubric, catalogs };
+  return { record, history, popularity: stars, rubric, catalogs, plugin: skillPlugin(record) };
+}
+
+/** The plugin that holds a skill, when the container of the skill is a plugin with a page. */
+function skillPlugin({ kind, container }: ItemRecord): string | undefined {
+  if (kind !== 'skill' || container === undefined) return undefined;
+  return records[`/data/v1/records/plugin/${container}.json`] === undefined ? undefined : container;
 }
