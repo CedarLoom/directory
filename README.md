@@ -17,7 +17,7 @@ The CedarLoom Directory helps you find plugins, skills and other add-ons for [Cl
 
 1. Open [cedarloom.github.io/directory](https://cedarloom.github.io/directory/).
 2. Pick a kind of item, such as Plugins (the kinds are explained below). The list starts with the highest score.
-3. Open an item. Its page shows where each point of its score came from, and for a plugin, the commands that install it.
+3. Open an item. Its page shows where each point of its score came from, and for a plugin, a skill or a catalog, the commands that install it.
 
 The [Method page](https://cedarloom.github.io/directory/method/) explains how each score is built.
 
