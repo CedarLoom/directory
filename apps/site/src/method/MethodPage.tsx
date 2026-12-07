@@ -218,10 +218,10 @@ function ContentFacts() {
         <List.Item>
           <Trans id="method.contentFacts.code">
             Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP
-            hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper or an install
-            command. No code found otherwise, which is no proof: a skill's code outside its scripts folder is not
-            counted. A plugin with skills or commands and none of these is not known, as the scripts of its skills and
-            the shell lines of its commands are not read.
+            hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command
+            or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code
+            outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known,
+            as the scripts of its skills and the shell lines of its commands are not read.
           </Trans>
         </List.Item>
         <List.Item>

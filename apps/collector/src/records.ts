@@ -197,6 +197,9 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     declaredName: _declaredName,
     descriptionLength: _descriptionLength,
     unrestrictedBash: _unrestrictedBash,
+    hiddenUnicode: _hiddenUnicode,
+    pipeToShell: _pipeToShell,
+    permissionBypass: _permissionBypass,
     ...facts
   } = analysis;
   const assessment = skillAssessment(
@@ -208,7 +211,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 3,
+      schemaVersion: 4,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       ...facts,

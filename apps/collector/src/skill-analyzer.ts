@@ -24,6 +24,19 @@ const internalValue = /^(?:true|True|TRUE|"true"|'true'|"1"|'1')(?:[ \t]+#.*)?$/
 export const internalSkill = (text: string): boolean =>
   internalValue.test(mapValue(text, 'metadata', 'internal') ?? '');
 
+// Ported from the static scan of https://github.com/NoDawnYet/skill-safety-check (MIT). Joiners and direction marks stay out: emoji and right-to-left text use them.
+// Zero-width space, invisible operators, bidirectional embeddings, overrides and isolates, tag characters and a byte order mark after the start.
+const hiddenUnicode = /[\u200B\u2060-\u2064\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}]|(?<!^)\uFEFF/u;
+// The flag emoji of England, Scotland and Wales are spelled in tag characters, so they become their base flag before the test, keeping a later BOM off the start.
+const subdivisionFlag =
+  /\u{1F3F4}(?:\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}|\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}|\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073})\u{E007F}/gu;
+// A download with an argument piped into a shell, in POSIX shells or PowerShell; sudo may carry options, with the value of those that take one.
+const pipeToShell =
+  /\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)[ \t]+[^\s|][^\n|]{0,200}\|[ \t]*(?:sudo(?:[ \t]+-[CDghpRrTtUu][ \t]+[^\s-]\S*|[ \t]+-\S+)*[ \t]+)?(?:\/\S*\/)?(?:bash|zsh|sh|iex|Invoke-Expression)(?![\w-])/i;
+// Claude Code's and Codex's switches that skip permission prompts.
+const permissionBypass =
+  /--dangerously-skip-permissions|\bbypassPermissions\b|--dangerously-bypass-approvals-and-sandbox/;
+
 /** The facts of a SKILL.md; its name and license are read, its description and body are only counted. */
 export function analyzeSkill(text: string) {
   const frontmatter = readFrontmatter(text);
@@ -37,5 +50,8 @@ export function analyzeSkill(text: string) {
     allowedTools: skillToolClasses(frontmatter),
     unrestrictedBash: unrestrictedBash(frontmatter.fields.get('allowed-tools')),
     codexSupport: codexReadable(frontmatter),
+    hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '\u{1F3F4}')),
+    pipeToShell: pipeToShell.test(text),
+    permissionBypass: permissionBypass.test(text),
   };
 }

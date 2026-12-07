@@ -311,4 +311,10 @@ describe('skills.sh versioning', () => {
       skillRecord.safeParse(gatedV3).error?.issues,
     ]).toMatchObject([false, true, false, false, true, [{ code: 'custom', path: ['score', 'parts', 0] }]]);
   });
+
+  it('requires skillRecord v4 for the content safety flags', () =>
+    expect([
+      skillRecord.safeParse({ ...skill, schemaVersion: 3, flags: ['pipe-to-shell'] }).error?.issues,
+      skillRecord.safeParse({ ...skill, schemaVersion: 4, flags: ['pipe-to-shell'] }).success,
+    ]).toMatchObject([[{ code: 'custom', path: ['flags', 0] }], true]));
 });

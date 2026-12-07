@@ -1,6 +1,6 @@
 import type { CodeUse, Flag, ItemRecord } from './data-types.ts';
 
-/** The flags the collector raises for code an item ships or runs: scripts, hooks, executables and commands. */
+/** The flags the collector raises for code an item ships or runs: scripts, hooks, executables, commands and piped installs. */
 const codeFlags: ReadonlySet<Flag> = new Set<Flag>([
   'scripts-present',
   'hook-shell-command',
@@ -12,6 +12,7 @@ const codeFlags: ReadonlySet<Flag> = new Set<Flag>([
   'lsp-server-command',
   'mcp-headers-helper',
   'install-command-source',
+  'pipe-to-shell',
 ]);
 
 /**
