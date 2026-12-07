@@ -19,6 +19,7 @@ import { licenseFileNames, licenseOf } from './license-class.ts';
 import { isFromMakers } from './makers.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
+import { receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill } from './skill-analyzer.ts';
@@ -46,6 +47,7 @@ export interface ItemRecord {
 export type RecordInput = {
   candidate: Located;
   facts: RepositoryFacts;
+  starTrend?: number | undefined;
   containerLicense?: string | undefined;
   inContainerFolder?: boolean;
   folderLicenseText?: string | undefined;
@@ -73,7 +75,7 @@ const sourceOrder: readonly SourceId[] = [
 
 /** The fields every kind shares; a release or a version label counts as a release. */
 function baseFields(
-  { candidate, facts, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
+  { candidate, facts, starTrend, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
   runDate: string,
   { signals, flags, version }: Assessment & { version?: string | undefined },
   license: Parameters<typeof licenseOf>[1] = {},
@@ -102,7 +104,12 @@ function baseFields(
       { signal: 'stars', ...pointer },
       { signal: 'starsGained30d', ...pointer },
     ],
-    signals: { release: facts.maintenance?.latestRelease !== undefined || version !== undefined, ...signals },
+    signals: {
+      // Self-hosted marketplaces (same repository id) do not count as independent catalog listings.
+      ...receptionSignals(facts, candidate.listedIn.filter((listing) => listing !== repository).length, starTrend ?? 0),
+      release: facts.maintenance?.latestRelease !== undefined || version !== undefined,
+      ...signals,
+    },
     flags,
     tags: facts.topics,
     cedarloomFit: { label: 'not-assessed', tags: [] },

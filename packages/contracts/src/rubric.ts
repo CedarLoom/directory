@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { count, flag, keyword, kind, semver, share } from './fields.ts';
 
 // Each scale maps one measurement to a share of the signal's maximum points.
-const scale = z.discriminatedUnion('type', [
+const v1Scales = [
   z
     .strictObject({
       type: z.literal('push-age'),
@@ -47,14 +47,37 @@ const scale = z.discriminatedUnion('type', [
   z
     .strictObject({ type: z.literal('within'), min: z.number(), max: z.number().optional() })
     .describe('A number in `signals`: the maximum between `min` and `max`, both included, else 0.'),
+] as const;
+
+const logScale = z
+  .strictObject({ type: z.literal('log'), full: z.number().nonnegative(), zero: z.number().nonnegative() })
+  .refine(({ full, zero }) => full !== zero, 'full and zero differ')
+  .describe(
+    'A non-negative number in `signals`: the maximum at `full`, 0 at `zero`, linear in log10(value + 1) between them.',
+  );
+
+const v1Scale = z.discriminatedUnion('type', [...v1Scales]);
+const v2Scale = z.discriminatedUnion('type', [...v1Scales, logScale]);
+
+const v1Group = z.enum(['maintenance', 'license', 'quality', 'token-cost', 'safety', 'evals', 'provenance']);
+const v2Group = z.enum([
+  'reception',
+  'maintenance',
+  'license',
+  'quality',
+  'token-cost',
+  'safety',
+  'evals',
+  'provenance',
 ]);
 
-const group = z.enum(['maintenance', 'license', 'quality', 'token-cost', 'safety', 'evals', 'provenance']);
-
-/** `rubrics/<kind>/<version>.json`: the signals of one kind with their maximum points, scales and the flag penalties. */
-export const rubricFile = z
-  .strictObject({
-    schemaVersion: z.literal(1),
+function rubricVariant<V extends 1 | 2, G extends z.ZodType, S extends z.ZodType>(
+  schemaVersion: V,
+  group: G,
+  scale: S,
+) {
+  return z.strictObject({
+    schemaVersion: z.literal(schemaVersion),
     kind,
     version: semver,
     signals: z
@@ -71,7 +94,12 @@ export const rubricFile = z
       )
       .min(1),
     flagPenalties: z.array(z.strictObject({ flag, points: z.number() })),
-  })
+  });
+}
+
+/** `rubrics/<kind>/<version>.json`: the signals of one kind with their maximum points, scales and the flag penalties. */
+export const rubricFile = z
+  .discriminatedUnion('schemaVersion', [rubricVariant(1, v1Group, v1Scale), rubricVariant(2, v2Group, v2Scale)])
   .refine(({ signals }) => new Set(signals.map(({ id }) => id)).size === signals.length, 'signal ids are unique')
   .refine(
     // Points are kept in hundredths, so the sum is compared in them.

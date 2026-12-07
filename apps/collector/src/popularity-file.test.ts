@@ -1,6 +1,6 @@
 import type { PopularityFile } from '@directory/contracts';
 import { expect, it } from 'vitest';
-import { starsGained30d, withSnapshot } from './popularity-file.ts';
+import { starsGained30d, starTrend30d, withSnapshot } from './popularity-file.ts';
 
 const file: PopularityFile = {
   schemaVersion: 1,
@@ -40,4 +40,15 @@ it('adds a snapshot dated Monday only when the count changed, one per week', () 
     id: 'gh.example-org.new',
     snapshots: [{ date: '2026-11-16', stars: 3 }],
   });
+});
+
+it('measures 30-day relative star gain and loss, extrapolating from 7+ days and returning 0 without history', () => {
+  // 2026-11-16 compares to 2026-10-05 (120 stars): +12 = +10%, -12 = -10%.
+  expect(starTrend30d(file, 132, '2026-11-16')).toBe(0.1);
+  expect(starTrend30d(file, 108, '2026-11-16')).toBe(-0.1);
+  // 14 days after 2026-09-28 (100 stars): -5 stars in 14d -> -10.71 in 30d -> -0.11.
+  expect(starTrend30d(file, 95, '2026-10-12')).toBe(-0.11);
+  // Fewer than 7 days of history or no popularity file stays neutral (0).
+  expect(starTrend30d(file, 150, '2026-10-02')).toBe(0);
+  expect(starTrend30d(undefined, 150, '2026-11-16')).toBe(0);
 });

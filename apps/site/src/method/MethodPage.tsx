@@ -134,7 +134,10 @@ function InShort() {
         <Trans id="method.short.noPerson">No person scores an item, and no score is set by hand.</Trans>
       </List.Item>
       <List.Item>
-        <Trans id="method.short.stars">Stars are shown, but never counted in the score.</Trans>
+        <Trans id="method.short.stars">
+          Reception (stars, 30-day star gain or loss, forks and independent catalog listings, and issue reactions and
+          resolution) is weighted alongside maintenance, quality and safety.
+        </Trans>
       </List.Item>
       <List.Item>
         <Trans id="method.short.itemPage">Each item's page shows where every point of its score came from.</Trans>
@@ -166,7 +169,8 @@ function NotMeasured() {
         </List.Item>
         <List.Item>
           <Trans id="method.notMeasured.stars">
-            Popularity: stars count for the whole repository, not for one item in it, and do not change the score.
+            Per-item popularity: stars, star trends, forks, issues and reactions count for the whole repository, not for
+            one item inside a multi-item repository.
           </Trans>
         </List.Item>
         <List.Item>

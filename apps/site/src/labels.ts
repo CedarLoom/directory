@@ -181,6 +181,10 @@ export const severityCountLabels = {
 
 /** The rubric signals by id; a signal of a newer rubric without a label shows its id. */
 const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
+  stars: msg({ id: 'signal.stars', message: 'Stars (repository, log scale)' }),
+  starTrend: msg({ id: 'signal.starTrend', message: '30-day star trend (gain or loss)' }),
+  adoption: msg({ id: 'signal.adoption', message: 'Adoption (forks and catalog listings)' }),
+  sentiment: msg({ id: 'signal.sentiment', message: 'User reception (reactions and issue resolution)' }),
   lastPush: msg({ id: 'signal.lastPush', message: 'Last push' }),
   recentCommits: msg({ id: 'signal.recentCommits', message: 'Commits in the last 90 days' }),
   release: msg({ id: 'signal.release', message: 'Has a release' }),
@@ -239,6 +243,7 @@ export const scoreBandLabels = {
 type Group = Rubric['signals'][number]['group'];
 
 export const groupLabels = {
+  reception: msg({ id: 'group.reception', message: 'Reception' }),
   maintenance: msg({ id: 'group.maintenance', message: 'Maintenance' }),
   license: msg({ id: 'group.license', message: 'License' }),
   quality: msg({ id: 'group.quality', message: 'Quality' }),
@@ -250,6 +255,11 @@ export const groupLabels = {
 
 /** What each rubric group rewards, with `signals` the names of the group's signals in the rubric that scored the item. */
 export const groupSentences = {
+  reception: msg({
+    id: 'groupSentence.reception',
+    message:
+      'How strongly users adopt and receive the repository over time, from {signals}: growth and positive reception earn points, while losing stars or unresolved issues lowers them.',
+  }),
   maintenance: msg({
     id: 'groupSentence.maintenance',
     message: 'How recently and how often the repository changes, from {signals}.',

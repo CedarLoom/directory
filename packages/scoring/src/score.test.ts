@@ -18,13 +18,20 @@ import skillFixture from '../../contracts/fixtures/records/skill.json' with { ty
 import { currentRubric } from './rubrics.ts';
 import { type Scorable, score } from './score.ts';
 
+// Neutral v2 reception signals (stars 6.62 + starTrend 4 + adoption 3.52 + sentiment 3 = 17.14).
+const reception = { stars: 1000, starTrend: 0, adoption: 50, sentiment: 0.5 };
+const withReception = <T extends Scorable>(record: T): T => ({
+  ...record,
+  signals: { ...reception, ...record.signals },
+});
+
 const agent = agentRecord.parse(agentFixture);
 const hook = hookRecord.parse(hookFixture);
 const marketplace = marketplaceRecord.parse(marketplaceFixture);
-const mcpServer = mcpServerRecord.parse(mcpServerFixture);
+const mcpServer = withReception(mcpServerRecord.parse(mcpServerFixture));
 const outputStyle = outputStyleRecord.parse(outputStyleFixture);
-const plugin = pluginRecord.parse(pluginFixture);
-const skill = skillRecord.parse(skillFixture);
+const plugin = withReception(pluginRecord.parse(pluginFixture));
+const skill = withReception(skillRecord.parse(skillFixture));
 
 // The fixtures were pushed on 2026-10-30T08:15:00Z; the 90-day step ends at the end of 2027-01-29.
 const now = '2026-11-17';
@@ -35,19 +42,19 @@ function scored(record: Scorable, at = now) {
 
 describe('total at a fixed run date', () => {
   it.each([
-    ['skill', skill, 88.2],
+    ['skill', skill, 75.98],
     ['agent', agent, 80],
-    ['plugin', plugin, 87.6],
+    ['plugin', plugin, 75.94],
     ['marketplace', marketplace, 75],
     ['hook', hook, 85],
-    ['mcp-server', mcpServer, 50],
+    ['mcp-server', mcpServer, 51.14],
     ['output-style', outputStyle, 90],
   ])('%s', (_kind, record, total) => expect(scored(record).total).toBe(total));
 });
 
 describe('no token-cost points without content, so an empty item scores below the same item with content', () => {
   it.each([
-    ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [68, 88.2]],
+    ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [63.14, 75.98]],
     ['agent', { ...agent, signals: { ...agent.signals, bodyLines: 0, bodyTokens: 0 } }, agent, [60, 80]],
     [
       'output-style',
@@ -59,7 +66,7 @@ describe('no token-cost points without content, so an empty item scores below th
       'plugin',
       { ...plugin, signals: { ...plugin.signals, alwaysOnComponents: 0, hasComponents: false } },
       plugin,
-      [72.6, 87.6],
+      [65.94, 75.94],
     ],
   ] satisfies [string, Scorable, Scorable, number[]][])('%s', (_kind, empty, full, totals) =>
     expect([scored(empty).total, scored(full).total]).toEqual(totals),
@@ -71,23 +78,46 @@ it('names the gate that gives a signal of an empty item no points', () =>
     scored({ ...plugin, signals: { ...plugin.signals, hasComponents: false } }).parts.find(
       ({ signal }) => signal === 'alwaysOnComponents',
     ),
-  ).toEqual({ signal: 'alwaysOnComponents', points: 0, max: 15, closedGate: 'hasComponents' }));
+  ).toEqual({ signal: 'alwaysOnComponents', points: 0, max: 10, closedGate: 'hasComponents' }));
 
 it('gives each signal its points', () =>
   expect(scored(skill).parts).toEqual([
-    { signal: 'lastPush', points: 10, max: 10 },
-    { signal: 'recentCommits', points: 5, max: 5 },
-    { signal: 'release', points: 5, max: 5 },
-    { signal: 'license', points: 10, max: 10 },
-    { signal: 'nameValid', points: 8, max: 8 },
-    { signal: 'descriptionLength', points: 10, max: 10 },
-    { signal: 'bodyLines', points: 7, max: 7 },
-    { signal: 'licenseField', points: 5, max: 5 },
-    { signal: 'metadataTokens', points: 4, max: 5 },
-    { signal: 'bodyTokens', points: 9.2, max: 10 },
+    { signal: 'stars', points: 6.62, max: 10 },
+    { signal: 'starTrend', points: 4, max: 8 },
+    { signal: 'adoption', points: 3.52, max: 6 },
+    { signal: 'sentiment', points: 3, max: 6 },
+    { signal: 'lastPush', points: 8, max: 8 },
+    { signal: 'recentCommits', points: 4, max: 4 },
+    { signal: 'release', points: 3, max: 3 },
+    { signal: 'license', points: 5, max: 5 },
+    { signal: 'nameValid', points: 4, max: 4 },
+    { signal: 'descriptionLength', points: 5, max: 5 },
+    { signal: 'bodyLines', points: 4, max: 4 },
+    { signal: 'licenseField', points: 2, max: 2 },
+    { signal: 'metadataTokens', points: 2.4, max: 3 },
+    { signal: 'bodyTokens', points: 6.44, max: 7 },
     { signal: 'safety', points: 15, max: 20 },
     { signal: 'testsShipped', points: 0, max: 5 },
   ]));
+
+const skillPart = (signals: Record<string, number>, id: string) =>
+  scored({ ...skill, signals: { ...skill.signals, ...signals } }).parts.find(({ signal }) => signal === id)?.points;
+
+it('scales stars logarithmically and penalizes losing stars over time', () => {
+  expect([
+    skillPart({ stars: 10 }, 'stars'),
+    skillPart({ stars: 100 }, 'stars'),
+    skillPart({ stars: 10000 }, 'stars'),
+  ]).toEqual([0, 3.25, 10]);
+  expect([
+    skillPart({ starTrend: -0.1 }, 'starTrend'),
+    skillPart({ starTrend: -0.05 }, 'starTrend'),
+    skillPart({ starTrend: 0 }, 'starTrend'),
+    skillPart({ starTrend: 0.05 }, 'starTrend'),
+    skillPart({ starTrend: 0.1 }, 'starTrend'),
+  ]).toEqual([0, 2, 4, 6, 8]);
+  expect([skillPart({ sentiment: 0 }, 'sentiment'), skillPart({ sentiment: 1 }, 'sentiment')]).toEqual([0, 6]);
+});
 
 it('gives byte-identical output for two runs with the same run date', () =>
   expect(JSON.stringify(scored(plugin))).toBe(JSON.stringify(scored(structuredClone(plugin)))));
@@ -98,14 +128,14 @@ it('gives a byte-identical score at a later run date that crosses no age step', 
 it('lowers the push-age points once the age crosses the 90-day step', () =>
   expect(scored(skill, '2027-01-30').parts.find(({ signal }) => signal === 'lastPush')).toEqual({
     signal: 'lastPush',
-    points: 7.5,
-    max: 10,
+    points: 6,
+    max: 8,
   }));
 
 it('gives an archived item no maintenance points', () =>
   expect(
     scored({ ...skill, maintenance: { pushedAt: '2026-10-30T08:15:00Z', recentCommits: '5+', archived: true } }).total,
-  ).toBe(68.2));
+  ).toBe(60.98));
 
 it('gives half the license points to a license no SPDX id names', () =>
   expect(scored({ ...agent, license: { source: 'github-detected', class: 'none' } }).total).toBe(75));
@@ -114,7 +144,7 @@ it('gives no license points to a license the item withholds', () =>
   expect(scored({ ...agent, license: { source: 'frontmatter', class: 'none', withheld: true } }).total).toBe(70));
 
 it('restores safety points for a positive flag, up to the maximum', () =>
-  expect(scored({ ...plugin, flags: ['hook-shell-command', 'listed-official-marketplace'] }).total).toBe(97.6));
+  expect(scored({ ...plugin, flags: ['hook-shell-command', 'listed-official-marketplace'] }).total).toBe(85.94));
 
 it('refuses a record that lacks a signal of its rubric', () =>
   expect(() => scored({ ...hook, signals: { release: true } })).toThrow(
