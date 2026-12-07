@@ -13,7 +13,7 @@ export function currentRepository<T extends Repository>(repository: T, renames: 
 }
 
 /** The id with its repository segments `gh.<owner>.<repo>` under the repository's current name. */
-function currentId(id: string, renames: Renames): string {
+export function currentId(id: string, renames: Renames): string {
   const [gh, owner, repo, ...path] = id.split('.');
   const current = renames.get(`${gh}.${owner}.${repo}`);
   return current === undefined ? id : [repositoryId(current), ...path].join('.');

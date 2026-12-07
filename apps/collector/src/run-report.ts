@@ -58,7 +58,7 @@ export const runReport = z.strictObject({
   schemaVersion: z.literal(9),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
-  /** Requests to GitHub and the MCP Registry, retries included. */
+  /** Requests to GitHub, the MCP Registry and skills.sh, retries included. */
   requests: count,
   refused: count,
   excluded: count,
