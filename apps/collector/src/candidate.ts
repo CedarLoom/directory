@@ -152,7 +152,7 @@ export function sole<T>(values: readonly T[]): T | undefined {
 
 /**
  * Gives a plugin listed at the root of a repository whose own marketplace lists one plugin there that plugin's id, name,
- * links, location and source, as its own entry is authoritative, and its listed skills that container and its ref, so
+ * links, location and source, as its own entry is authoritative, and its listed items that container and its ref, so
  * both listings join; with several there, which one it is cannot be told.
  */
 export function joinRootPlugins(candidates: readonly Candidate[]): Candidate[] {

@@ -3,6 +3,7 @@ import { Text, Title } from '@mantine/core';
 import { codeUse } from '../code-use.ts';
 import type { ItemRecord, PopularityFile, Rubric } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
+import { githubRepository } from '../github-repository.ts';
 import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
   codeUseLabels,
@@ -14,14 +15,6 @@ import {
   severityLabels,
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
-
-/** The owner and name of the GitHub repository the source link points into. */
-function githubRepository(source: string | undefined): { owner: string; repo: string } | undefined {
-  if (source === undefined) return undefined;
-  const url = new URL(source);
-  const [, owner, repo] = url.pathname.split('/');
-  return url.hostname === 'github.com' && owner && repo ? { owner, repo } : undefined;
-}
 
 /** Each flag with its severity under the rubric that scored the item, the most serious first. */
 function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {

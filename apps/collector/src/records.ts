@@ -115,8 +115,7 @@ function baseFields(
       container: containerLicense,
       containerFolder: inContainerFolder,
       folderLicenseText,
-      // At the repository root, the item's license file is also the one GitHub reads.
-      ...(candidate.location.path === '' ? { rootLicenseText: folderLicenseText } : {}),
+      rootLicenseText: facts.rootLicenseText,
     }),
     ...(facts.maintenance === undefined ? {} : { maintenance: facts.maintenance }),
     ...(facts.ownerAvatarUrl === undefined ? {} : { ownerAvatarUrl: facts.ownerAvatarUrl }),

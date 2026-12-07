@@ -131,7 +131,7 @@ msgid "method.gate"
 msgstr "{signals}: no points without {gate}, so an empty item gets none."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:110
+#: src/item/ItemFacts.tsx:103
 msgid "item.starsCounted"
 msgstr "{stars}, counted {date}"
 
@@ -156,7 +156,7 @@ msgid "kindList.catalogIntro"
 msgstr "A catalog is a Claude Code plugin marketplace. A marketplace of one plugin is listed as that plugin when the Directory lists the plugin."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:383
+#: src/method/MethodPage.tsx:394
 msgid "method.licenseNoticeFacts"
 msgstr "A copyright notice opens with Copyright (c) or Copyright ©, or with Copyright, (c) or © and then a year or a placeholder in brackets, and may name its holders in any case or script; an email address in it, or a web address that opens with http or www, is not read for words of terms. Up to three next lines are set aside with it, one after another, when each holds no word of terms and continues the notice so far: the notice ends with a comma, and, the, of or &; or the notice ends with Inc., Corp., Ltd. or Co., or the line opens with a digit, and the line's first sentence holds a comma and each of its words opens with a capital or a digit, as in an address. Any other line after a notice is kept. A notice within a line of license text, license text on a line the notice wraps onto and an added line such as ACCEPT keep a text from matching, and so does The names where the Apache 1.0 and 1.1 templates allow The name or The name(s); for these reasons the SPDX sample texts of AGPL-1.0, Apache-1.0, Apache-1.1, GPL-2.0, LPPL-1.3a and Python-2.0.1 match no template. A copyright line that holds a word of terms, such as only, commercial, NC, proprietary, confidential, evaluation, trial, expires, internal, not, prohibited, restricted or permission, is kept, so the text matches no template. Terms in other words, such as \"ask first\", pass as a holder's name and do not change the match. A part that a template leaves free, such as the copyright holders in MIT's warranty disclaimer, takes any text, so terms added there do not change the match. A license file that matches none of the templates, and one of several license files in the folder, is recorded without an SPDX id. SPDX ids match in any case and are recorded as the SPDX License List writes them. An expression takes the class of its most permissive part when OR joins its parts and of its least permissive part when AND joins them. \"No license detected\" means that none of these was found, not that the item has no license."
 
@@ -174,6 +174,11 @@ msgstr "a license file in the item's folder"
 #: src/labels.ts:61
 msgid "license.custom"
 msgstr "A license, no SPDX id detected"
+
+#. js-lingui-explicit-id
+#: src/method/MethodPage.tsx:376
+msgid "method.containerLicenseFacts"
+msgstr "A repository found by topic search is the plugin of its items when it is the one plugin listed at its root or, with none listed, has a plugin manifest; an item in a folder several listed plugins share belongs to the one whose entry lists it, a skill folder in its skills, an agent file in its agents and an output style file in its output styles, but no file of a folder named in its output styles, else to none, with the license of the folder's plugin manifest at the ref of the listed plugin first in code-unit order of id among those the run reads, else at the default branch as topic search reads it. A hooks file in such a folder belongs to none, as an entry holds its hooks inline. An item whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not listed, as its license cannot be read. For a plugin in its marketplace's own repository, the license field of its marketplace entry is read as the manifest's when it has no plugin.json or one with an empty or no license field, also when another marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a plugin in another repository is not read, as a marketplace may hold no rights to grant that plugin's license."
 
 #. js-lingui-explicit-id
 #: src/agents/AgentDataPage.tsx:165
@@ -236,7 +241,7 @@ msgid "method.summaries.made"
 msgstr "An item page can open with a summary of what the item does: one or two sentences in the Directory's own words, which a Claude model writes from the item's README, from the SKILL.md of a skill or from the own file of an agent or output style, and from the description of its repository on GitHub where the Directory reads one, which it does not publish. The page names the model and the date it wrote the summary."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:438
+#: src/method/MethodPage.tsx:449
 msgid "method.licenseShort"
 msgstr "An item's license comes from a skill's own license field first, then from the license GitHub detects for the repository, then from the plugin's manifest, then from a license file at the repository root that GitHub cannot name, then from a license file in the item's folder. A plugin manifest that withholds the license overrides the license GitHub detects, and a license file in a skill's own folder, other than the plugin's, comes before the plugin's manifest. \"No license detected\" means none of these was found, not that the item has no license."
 
@@ -251,7 +256,7 @@ msgid "maintenance.archived"
 msgstr "Archived"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:95
+#: src/item/ItemFacts.tsx:88
 msgid "item.archived"
 msgstr "Archived"
 
@@ -261,7 +266,7 @@ msgid "sort.asc"
 msgstr "ascending"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:121
+#: src/item/ItemFacts.tsx:114
 msgid "item.author"
 msgstr "Author"
 
@@ -332,7 +337,7 @@ msgid "filter.code"
 msgstr "Code"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:135
+#: src/item/ItemFacts.tsx:128
 msgid "item.code"
 msgstr "Code"
 
@@ -342,7 +347,7 @@ msgid "method.contentFacts.code"
 msgstr "Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper or an install command. No code found otherwise, which is no proof: a skill's code outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known, as the scripts of its skills and the shell lines of its commands are not read. Catalogs get no such fact."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:63
+#: src/item/ItemFacts.tsx:56
 msgid "item.codex"
 msgstr "Codex"
 
@@ -352,14 +357,29 @@ msgid "method.contentFacts.codex"
 msgstr "Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, and a skill whose SKILL.md frontmatter has a name and a description, the two fields Codex requires. Nothing is installed or run, so an item without this fact may still work in Codex."
 
 #. js-lingui-explicit-id
+#: src/item/MarketplaceInstall.tsx:28
+msgid "item.marketplaceInstallCommand"
+msgstr "Command to add {name} to {agent}"
+
+#. js-lingui-explicit-id
+#: src/item/SkillInstall.tsx:28
+msgid "item.skillInstallCommand"
+msgstr "Command to install {name} for {agentName}"
+
+#. js-lingui-explicit-id
 #: src/item/PluginContents.tsx:61
 msgid "item.commands"
 msgstr "Commands"
 
 #. js-lingui-explicit-id
-#: src/item/PluginInstalls.tsx:51
+#: src/item/PluginInstalls.tsx:32
 msgid "item.installCommands"
 msgstr "Commands to install {plugin} from {name}"
+
+#. js-lingui-explicit-id
+#: src/item/PluginInstalls.tsx:37
+msgid "item.installCommandsCodex"
+msgstr "Commands to install {plugin} from {name} in Codex"
 
 #. js-lingui-explicit-id
 #: src/labels.ts:193
@@ -367,7 +387,7 @@ msgid "signal.recentCommits"
 msgstr "Commits in the last 90 days"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:91
+#: src/item/ItemFacts.tsx:84
 msgid "item.recentCommits"
 msgstr "Commits in the last 90 days"
 
@@ -417,7 +437,7 @@ msgid "license.copyleft"
 msgstr "Copyleft"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:95
+#: src/item/ItemPage.tsx:113
 msgid "item.dataAsOf"
 msgstr "Data as of {changedAt}; last collector run {runDate}."
 
@@ -472,17 +492,27 @@ msgid "signal.descriptionLength"
 msgstr "Description length"
 
 #. js-lingui-explicit-id
+#: src/item/MarketplaceInstall.tsx:16
+msgid "item.marketplaceInstallNote"
+msgstr "Each command adds this catalog to one agent. The page of each plugin it lists has the command that installs the plugin."
+
+#. js-lingui-explicit-id
+#: src/item/SkillInstall.tsx:75
+msgid "item.skillInstallNote"
+msgstr "Each command installs the skill for one agent in the current project, with the skills CLI and Node.js. Add {global} to install it for every project."
+
+#. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:127
 msgid "method.short.itemPage"
 msgstr "Each item's page shows where every point of its score came from."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:411
+#: src/method/MethodPage.tsx:422
 msgid "method.flagSeverity"
 msgstr "Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it: serious from {points} points, moderate below that, a good sign when the rubric gives points back, and info when it takes none or the item has no score."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:427
+#: src/method/MethodPage.tsx:438
 msgid "method.rubricsIntro"
 msgstr "Each table below is the rubric of one kind: what is measured and the most points each measurement can give."
 
@@ -512,7 +542,7 @@ msgid "signal.versionPinned"
 msgstr "Exact package versions"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:187
+#: src/item/ItemFacts.tsx:180
 msgid "item.factsHeading"
 msgstr "Facts"
 
@@ -552,7 +582,7 @@ msgid "list.firstPage"
 msgstr "First page"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:52
+#: src/item/ItemFacts.tsx:45
 msgid "item.flagsNote"
 msgstr "Flags point at patterns that need care. They are no audit: an item without flags is not proven safe."
 
@@ -562,7 +592,7 @@ msgid "home.safety.note"
 msgstr "Flags point at patterns that need care. They are not a security audit: an item without flags is not proven safe."
 
 #. js-lingui-explicit-id
-#: src/item/SkillCopy.tsx:27
+#: src/item/SkillInstall.tsx:51
 msgid "item.skillCopyFolder"
 msgstr "Folder of {name} at commit {short}"
 
@@ -580,6 +610,11 @@ msgstr "Fresh releases"
 #: src/glance/GlanceValues.tsx:69
 msgid "glance.fromMakers"
 msgstr "From the makers of this Directory"
+
+#. js-lingui-explicit-id
+#: src/item/PluginInstalls.tsx:55
+msgid "item.installAntigravityNote"
+msgstr "Gemini (Antigravity CLI) takes the plugins installed in Claude Code with {importCommand}."
 
 #. js-lingui-explicit-id
 #: src/item/GeneratedSummary.tsx:16
@@ -702,7 +737,7 @@ msgid "item.installHeading"
 msgstr "Install"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:28
+#: src/item/ItemPage.tsx:30
 msgid "item.install"
 msgstr "Install instructions"
 
@@ -752,7 +787,7 @@ msgid "column.pushedAt"
 msgstr "Last push"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:87
+#: src/item/ItemFacts.tsx:80
 msgid "item.release"
 msgstr "Latest release"
 
@@ -777,7 +812,7 @@ msgid "filter.license"
 msgstr "License"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:157
+#: src/item/ItemFacts.tsx:150
 msgid "item.license"
 msgstr "License"
 
@@ -792,7 +827,7 @@ msgid "home.new.listed"
 msgstr "listed {listed}"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:171
+#: src/item/ItemFacts.tsx:164
 msgid "item.listedIn"
 msgstr "Listed in"
 
@@ -832,7 +867,7 @@ msgid "signal.manifestFields"
 msgstr "Manifest fields"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:33
+#: src/item/ItemPage.tsx:35
 msgid "item.registry"
 msgstr "MCP Registry entry"
 
@@ -867,7 +902,7 @@ msgid "nav.menu"
 msgstr "Menu"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:469
+#: src/method/MethodPage.tsx:483
 msgid "method.heading"
 msgstr "Method"
 
@@ -927,7 +962,7 @@ msgid "codeUse.no-code-found"
 msgstr "No code found"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:139
+#: src/item/ItemFacts.tsx:132
 msgid "item.codeUnknown"
 msgstr "No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills and the shell lines of its commands are not read."
 
@@ -957,7 +992,7 @@ msgid "maintenance.inactive"
 msgstr "No push in 90 days"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:61
+#: src/item/ItemPage.tsx:79
 msgid "item.notScored"
 msgstr "No rubric has scored this item yet."
 
@@ -1133,7 +1168,7 @@ msgid "toolClass.read"
 msgstr "Read files"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:144
+#: src/item/ItemFacts.tsx:137
 msgid "item.codeSource"
 msgstr "Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands."
 
@@ -1143,7 +1178,7 @@ msgid "home.releases.date"
 msgstr "released {released}"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:99
+#: src/item/ItemPage.tsx:117
 msgid "item.report"
 msgstr "Report a problem with this entry"
 
@@ -1153,12 +1188,12 @@ msgid "column.repository"
 msgstr "Repository"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:122
+#: src/item/ItemFacts.tsx:115
 msgid "item.repository"
 msgstr "Repository"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:83
+#: src/item/ItemFacts.tsx:76
 msgid "item.repositoryPushed"
 msgstr "Repository pushed"
 
@@ -1173,7 +1208,7 @@ msgid "item.historyRubric"
 msgstr "Rubric"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:424
+#: src/method/MethodPage.tsx:435
 msgid "method.rubricsHeading"
 msgstr "Rubrics"
 
@@ -1223,7 +1258,7 @@ msgid "column.flagCount"
 msgstr "Safety flags"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:35
+#: src/item/ItemFacts.tsx:28
 msgid "item.flagsHeading"
 msgstr "Safety flags"
 
@@ -1243,7 +1278,7 @@ msgid "column.score"
 msgstr "Score"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:196
+#: src/item/ItemFacts.tsx:189
 msgid "item.score"
 msgstr "Score"
 
@@ -1368,7 +1403,7 @@ msgid "list.sort"
 msgstr "Sort by"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:23
+#: src/item/ItemPage.tsx:25
 msgid "item.source"
 msgstr "Source"
 
@@ -1378,7 +1413,7 @@ msgid "license.source-available"
 msgstr "Source available"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:162
+#: src/item/ItemFacts.tsx:155
 msgid "item.licenseSource"
 msgstr "Source: {licenseSource}"
 
@@ -1408,7 +1443,7 @@ msgid "column.stars"
 msgstr "Stars (repository)"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:109
+#: src/item/ItemFacts.tsx:102
 msgid "item.starsLabel"
 msgstr "Stars (repository)"
 
@@ -1458,12 +1493,12 @@ msgid "groupSentence.safety"
 msgstr "Starts at full points from {signals}; each flag below takes points off or gives some back, between 0 and full points."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:202
+#: src/item/ItemFacts.tsx:195
 msgid "item.tags"
 msgstr "Tags"
 
 #. js-lingui-explicit-id
-#: src/item/SkillCopy.tsx:19
+#: src/item/SkillInstall.tsx:44
 msgid "item.skillCopyNote"
 msgstr "The address below opens the skill folder at commit {short}. Copy that folder into {user} for every project or into {project} for one project."
 
@@ -1503,14 +1538,14 @@ msgid "method.ownInterest.fit"
 msgstr "The CedarLoom fit is not part of the score. It is not assessed for any item yet, so the list and the item pages leave it out."
 
 #. js-lingui-explicit-id
-#: src/item/PluginInstalls.tsx:29
-msgid "item.installNote"
-msgstr "The Claude Code commands that add each catalog listing this plugin and install the plugin from it."
-
-#. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:39
+#: src/item/ItemFacts.tsx:32
 msgid "item.noFlags"
 msgstr "The collector raised no safety flag."
+
+#. js-lingui-explicit-id
+#: src/item/PluginInstalls.tsx:80
+msgid "item.installNote"
+msgstr "The commands that add each catalog listing this plugin and install the plugin from it."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:18
@@ -1533,7 +1568,7 @@ msgid "method.license"
 msgstr "The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items belong to their authors; the Directory shows their names, links to them and copies no description or README text."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:449
+#: src/method/MethodPage.tsx:460
 msgid "method.licenseRules"
 msgstr "The exact license rules"
 
@@ -1585,7 +1620,7 @@ msgstr "the license field of the frontmatter"
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:346
 msgid "method.licenseFacts"
-msgstr "The license of an item is the license field of a skill's frontmatter, else the license GitHub detects at the repository root, else the license field of a plugin's manifest, else a license file in a skill's or plugin's own folder. A license file at the repository root that GitHub cannot name comes after the license field of a plugin's manifest and, without one, before a license file in the item's own folder; for a plugin or skill at the repository root it is named by its text like a license file in the item's folder when it is the only license file GitHub reads at the root, and otherwise it is recorded without an SPDX id. A frontmatter or manifest field that withholds the license, which is UNLICENSED, NONE or the word proprietary alone, reads \"Withheld: no license granted\" in the list and on the item's page and scores as no license whatever the repository grants. A plugin manifest that withholds the license withholds it also for the skills, agents, hooks and output styles found in or listed for the plugin; a skill's own license field still applies, and so does a license file in a skill's folder other than the plugin's. A plugin manifest's license field that states a license applies to these items as well when GitHub names no license at the repository root, again after a skill's own license field and a license file in a skill's folder other than the plugin's. A repository found by topic search is the plugin of its items when it is the one plugin listed at its root or, with none listed, has a plugin manifest; an item in a folder several listed plugins share belongs to the one whose entry lists it, else to none, with the license of the folder's plugin manifest. An item whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not listed, as its license cannot be read. For a plugin in its marketplace's own repository, the license field of its marketplace entry is read as the manifest's when it has no plugin.json or one with an empty or no license field, also when another marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a plugin in another repository is not read, as a marketplace may hold no rights to grant that plugin's license. A blank field and one that holds NOASSERTION state nothing, so the next of these sources applies. A blank, NOASSERTION or withholding license field does not count as filled, neither for a skill's license field nor among a plugin's manifest fields. A field that holds the full name of a license in the SPDX License List 3.29, other than a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's SPDX id. A field that holds neither such a name nor an SPDX expression of listed license and exception ids, such as one with a LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder is recorded with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once whitespace, case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the license's name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe; the templates are those of the licenses GitHub detects, their earlier versions and other licenses items state."
+msgstr "The license of an item is the license field of a skill's frontmatter, else the license GitHub detects at the repository root, else the license field of a plugin's manifest, else a license file in a skill's or plugin's own folder. A license file at the repository root that GitHub cannot name comes after the license field of a plugin's manifest and, without one, before a license file in the item's own folder; for every item of the repository, also in a subfolder, it is named by its text like a license file in the item's folder when it is the only license file GitHub reads at the default branch's root, else it has no SPDX id. A frontmatter or manifest field that withholds the license, which is UNLICENSED, NONE or the word proprietary alone, reads \"Withheld: no license granted\" in the list and on the item's page and scores as no license whatever the repository grants. A plugin manifest that withholds the license withholds it also for the skills, agents, hooks and output styles found in or listed for the plugin; a skill's own license field still applies, and so does a license file in a skill's folder other than the plugin's. A plugin manifest's license field that states a license applies to these items as well when GitHub names no license at the repository root, again after a skill's own license field and a license file in a skill's folder other than the plugin's. A blank field and one that holds NOASSERTION state nothing, so the next of these sources applies. A blank, NOASSERTION or withholding license field does not count as filled, neither for a skill's license field nor among a plugin's manifest fields. A field that holds the full name of a license in the SPDX License List 3.29, other than a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's SPDX id. A field that holds neither such a name nor an SPDX expression of listed license and exception ids, such as one with a LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder is recorded with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once whitespace, case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the license's name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe; the templates are those of the licenses GitHub detects, their earlier versions and other licenses items state."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:106
@@ -1618,9 +1653,14 @@ msgid "licenseSource.manifest"
 msgstr "the plugin manifest"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:67
+#: src/item/ItemFacts.tsx:60
 msgid "item.codexPlugin"
 msgstr "The plugin ships a Codex plugin manifest, .codex-plugin/plugin.json."
+
+#. js-lingui-explicit-id
+#: src/item/PluginInstalls.tsx:50
+msgid "item.installCodexNote"
+msgstr "The plugin ships no Codex manifest, so parts of it may not run in Codex."
 
 #. js-lingui-explicit-id
 #: src/labels.ts:110
@@ -1628,7 +1668,7 @@ msgid "pin.marketplace-commit"
 msgstr "The plugin sits in the catalog's repository and installs as the catalog's current commit holds it."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:473
+#: src/method/MethodPage.tsx:487
 msgid "method.intro"
 msgstr "The program, called the collector, reads the public sources below every day, records published facts about each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is not affiliated with or endorsed by Anthropic."
 
@@ -1653,7 +1693,12 @@ msgid "method.fontLicense"
 msgstr "The site's font, Albert Sans, is copyright 2021 The Albert Sans Project Authors and licensed under the <0>SIL Open Font License 1.1</0>."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:69
+#: src/item/SkillInstall.tsx:85
+msgid "item.skillPluginNote"
+msgstr "The skill is also part of <0>a plugin</0>, which installs it together with the rest of the plugin."
+
+#. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:62
 msgid "item.codexSkill"
 msgstr "The SKILL.md frontmatter has a name and a description, the two fields Codex requires."
 
@@ -1803,8 +1848,8 @@ msgid "license.withheld"
 msgstr "Withheld: no license granted"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:64
-#: src/item/ItemFacts.tsx:96
+#: src/item/ItemFacts.tsx:57
+#: src/item/ItemFacts.tsx:89
 #: src/item/ScoreBreakdown.tsx:18
 msgid "item.yes"
 msgstr "yes"

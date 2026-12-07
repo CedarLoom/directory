@@ -1,6 +1,6 @@
-import { isDeepStrictEqual } from 'node:util';
 import { ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
+import { byCodeUnits } from './code-unit-order.ts';
 import { type DataFiles, dataFiles } from './data-files.ts';
 import { applyExclusions, type Exclusions } from './exclusions.ts';
 import type { Repository } from './github-contents.ts';
@@ -21,7 +21,7 @@ import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
 import { withLastCommits } from './item-last-commits.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
-import { detectedLicenseFileNames, licenseFileNames, UnknownLicenseError } from './license-class.ts';
+import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
 import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
@@ -57,7 +57,8 @@ const perSmallKind = 20;
 // Skills are found by the thousand, at 25 skill files a request.
 const perSkill = 300;
 const perTopic = 30;
-// The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests.
+// The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests, and two
+// more per 25 whose root license GitHub cannot name.
 const serverRepositories = 500;
 const kinds = [
   'marketplace',
@@ -184,7 +185,24 @@ interface Containers {
    * The shared folder of each item, by its id, found where several plugins share a folder and so held by none; the
    * folder's manifest, without any entry license, still gives its license.
    */
-  shared: Map<string, Holder>;
+  shared: Map<string, SharedHolder>;
+}
+
+/** A shared folder as the listed plugin `plugin` read it, at that plugin's ref, or as topic search read it, at HEAD. */
+interface SharedHolder extends Holder {
+  plugin?: string;
+}
+
+/**
+ * Records the shared folder of an item: as the listed plugin first in code-unit order of its id read it, else as topic
+ * search read it, so the license does not depend on which read ends first.
+ */
+function share(shared: Map<string, SharedHolder>, id: string, holder: SharedHolder): void {
+  const held = shared.get(id);
+  const first =
+    held === undefined ||
+    (holder.plugin !== undefined && (held.plugin === undefined || byCodeUnits(holder.plugin, held.plugin) < 0));
+  if (first) shared.set(id, holder);
 }
 
 /** The ids of the plugins at each folder, by the folder's id. */
@@ -299,20 +317,15 @@ function placeItems(
   return found;
 }
 
-/**
- * What a record is built from, the license files in the item's own folder and the files of that folder GitHub's license
- * detection reads at a repository root.
- */
+/** What a record is built from, and the license files in the item's own folder. */
 interface Unbuilt {
   input: RecordInput;
   licenseFiles: readonly string[];
-  detectedLicenseFiles: readonly string[];
 }
 
 /**
- * Builds each record; one whose license is the license file in its folder, or at the repository root one whose license
- * file GitHub cannot name, is built again with the file's text when the folder holds just that one, so that only a file
- * that decides the record is read.
+ * Builds each record; one whose license is the license file in its folder, when the folder holds just that one, is
+ * built again with the file's text, so that only a file that decides the record is read.
  */
 async function buildRecords(
   { client, build }: Reading,
@@ -325,14 +338,8 @@ async function buildRecords(
     const { location } = item.input.candidate;
     const [file, ...others] = item.licenseFiles;
     const { license } = record.value;
-    // GitHub's NOASSERTION is the only detected license without an SPDX id. It may come from another file GitHub reads,
-    // such as PATENTS, so the one license file names the root only when it is the only file GitHub reads there.
-    const decides =
-      license.source === 'license-file' ||
-      (location.path === '' &&
-        license.source === 'github-detected' &&
-        license.spdx === undefined &&
-        isDeepStrictEqual(item.detectedLicenseFiles, [file]));
+    // Before its text is read, the folder's license file is the only license file source without an SPDX id.
+    const decides = license.source === 'license-file' && license.spdx === undefined;
     return decides && file !== undefined && others.length === 0 ? [{ index, input: item.input, location, file }] : [];
   });
   const reads = await readItemFiles(client, targets, false);
@@ -355,16 +362,16 @@ function unshare(
   { folders, shared }: Containers,
 ): Candidate[] {
   const holders = new Map(
-    batch.flatMap(({ candidate: { id, location } }, index): [string, Holder][] => {
+    batch.flatMap(({ candidate: { id, location } }, index): [string, SharedHolder][] => {
       const inspection = inspected.inspections[index];
       if (typeof inspection !== 'object' || folders.get(locationId(location))?.length === 1) return [];
-      return [[id, { location, license: manifestLicense(inspection.files.manifest, undefined) }]];
+      return [[id, { location, license: manifestLicense(inspection.files.manifest, undefined), plugin: id }]];
     }),
   );
   return inspected.found.map(({ container, ...item }) => {
     const holder = container === undefined ? undefined : holders.get(container);
     if (holder === undefined) return container === undefined ? item : { ...item, container };
-    shared.set(item.id, holder);
+    share(shared, item.id, holder);
     return item;
   });
 }
@@ -483,7 +490,6 @@ function pluginInput(
   return {
     input: { kind: 'plugin', candidate, facts, inspection, manifest: manifest.data, components: read, source },
     licenseFiles: licenseFileNames(inspection.directories.root),
-    detectedLicenseFiles: detectedLicenseFileNames(inspection.directories.root),
   };
 }
 
@@ -502,20 +508,19 @@ function fileInput(
   // An internal skill stays out of the index, as the skills CLI does not show it, and frees its place; it still counts
   // toward its repository's skills, which are capped before any SKILL.md is read.
   if (kind === 'skill' && internalSkill(text)) return 'refused';
-  const { folders, tests, licenseFiles, detectedLicenseFiles } = read;
+  const { folders, tests, licenseFiles } = read;
   return {
     input:
       kind === 'skill'
         ? { kind, candidate, facts, text, folders, tests, licenseFile: licenseFiles.length > 0 }
         : { kind, candidate, facts, text },
     licenseFiles,
-    detectedLicenseFiles,
   };
 }
 
 /**
  * Reads the manifest license of each plugin that holds an item of the batch and that no inspection read, such as a
- * plugin outside the selection whose marketplace entry lists skills.
+ * plugin outside the selection whose marketplace entry lists items.
  */
 async function readManifestLicenses({ client, containers }: Reading, batch: readonly Ranked[]): Promise<void> {
   const { locations, entryLicenses, licenses } = containers;
@@ -703,7 +708,7 @@ async function inspectTopics(
 
 /**
  * The items found in the topic repositories, with the plugin that holds them as their container, like a listed plugin's;
- * the plugin of a one-plugin marketplace and the skills its entry lists keep the ids and container of their listing.
+ * the plugin of a one-plugin marketplace and the items its entry lists keep the ids and container of their listing.
  */
 function topicItems(containers: Containers, { places, inspections, found }: Awaited<ReturnType<typeof inspectTopics>>) {
   const holders = new Map<string, string | Holder>();
@@ -716,12 +721,12 @@ function topicItems(containers: Containers, { places, inspections, found }: Awai
     const holder = candidate.location === undefined ? undefined : holders.get(repositoryId(candidate.location));
     if (isListing(candidate) || candidate.kind === 'marketplace' || holder === undefined) continue;
     if (typeof holder === 'string') candidate.container = holder;
-    else containers.shared.set(candidate.id, holder);
+    else share(containers.shared, candidate.id, holder);
   }
   return found;
 }
 
-/** A plugin a marketplace entry names or a skill it lists, as opposed to an item found in a folder. */
+/** A plugin a marketplace entry names or an item it lists, as opposed to an item found in a folder. */
 function isListing({ kind, listedIn }: Candidate): boolean {
   return kind === 'plugin' || (kind !== 'marketplace' && listedIn.length > 0);
 }
@@ -847,7 +852,7 @@ async function topicSearch(client: HttpClient, { topics, excluded }: CollectOpti
 }
 
 /**
- * The source candidates with the plugin of each topic repository's one-plugin marketplace and the skills its entry lists,
+ * The source candidates with the plugin of each topic repository's one-plugin marketplace and the items its entry lists,
  * after adding the facts and current name of a repository such a plugin lives in that no other candidate named; each
  * repository goes by its current name, so the listings of a renamed one join.
  */
