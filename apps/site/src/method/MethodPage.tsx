@@ -79,6 +79,15 @@ function Sources({ meta }: { meta: MetaFile }) {
           marketplace stays a catalog. Each plugin's page names the catalogs that list it with their install commands.
         </Trans>
       </Text>
+      <Text>
+        <Trans id="method.skillLocations">
+          In a plugin folder or at a repository root, a skill is a subfolder with a SKILL.md file in skills/,
+          skills/.curated/, skills/.experimental/, skills/.system/, .claude/skills/ or .agents/skills/, or in a folder
+          that the paths field of a skills.sh.json file names: the places the skills CLI reads. A plugin manifest's
+          skills paths add to these, and a repository with SKILL.md at its root is one skill. A skill whose SKILL.md
+          sets metadata.internal to true, which hides it in the skills CLI, is not listed.
+        </Trans>
+      </Text>
     </section>
   );
 }

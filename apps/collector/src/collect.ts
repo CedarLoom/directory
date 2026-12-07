@@ -26,7 +26,9 @@ import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
-import { type Inspection, inspectLocations, manifestPath } from './repository-tree.ts';
+import { type Inspection, manifestPath } from './repository-tree.ts';
+import { internalSkill } from './skill-analyzer.ts';
+import { inspectPlaces } from './skills-sh-folders.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 import { readSummarySources } from './summary-sources.ts';
@@ -286,7 +288,7 @@ function identified(repositories: readonly Repository[], refuse: Refuse): Reposi
   });
 }
 
-type Inspected = Awaited<ReturnType<typeof inspectLocations>>;
+type Inspected = Awaited<ReturnType<typeof inspectPlaces>>;
 type ComponentRead = Awaited<ReturnType<typeof readComponents>>[number];
 
 /**
@@ -426,7 +428,7 @@ function pluginReader(reading: Reading, found: Candidate[]) {
     const places = batch.map(
       ({ candidate: { location, id, provenance } }): InspectedPlace => ({ location, container: id, provenance }),
     );
-    const inspections = await inspectLocations(
+    const inspections = await inspectPlaces(
       client,
       places.map((place) => place.location),
     );
@@ -512,7 +514,8 @@ function fileInput(
     return 'refused';
   }
   const text = read?.file.text;
-  if (read === undefined || text === undefined) return undefined;
+  // An internal skill stays out of the index, as the skills CLI does not show it.
+  if (read === undefined || text === undefined || (kind === 'skill' && internalSkill(text))) return undefined;
   const { folders, tests, licenseFiles, detectedLicenseFiles } = read;
   return {
     input:
@@ -678,7 +681,7 @@ function topicHolder(
 
 /** The topic repositories' inspections and the items they hold, before any is given the plugin that holds it. */
 async function inspectTopics(client: HttpClient, refuse: Refuse, places: readonly InspectedPlace[]) {
-  const inspections = await inspectLocations(
+  const inspections = await inspectPlaces(
     client,
     places.map((place) => place.location),
   );

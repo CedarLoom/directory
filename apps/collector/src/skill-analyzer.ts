@@ -2,6 +2,7 @@ import {
   bodyLines,
   type Frontmatter,
   frontmatterFields,
+  mapValue,
   nameFields,
   readFrontmatter,
   textField,
@@ -15,6 +16,13 @@ export const skillToolClasses = (frontmatter: Frontmatter) => toolClasses(frontm
 // Codex asks only this of a skill: "The SKILL.md file must include name and description." https://learn.chatgpt.com/docs/build-skills
 const codexReadable = (frontmatter: Frontmatter): boolean =>
   textField(frontmatter, 'name') !== undefined && textField(frontmatter, 'description') !== undefined;
+
+// The YAML true or the strings "true" and "1", as the skills CLI reads `metadata.internal`: https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md
+const internalValue = /^(?:true|True|TRUE|"true"|'true'|"1"|'1')(?:[ \t]+#.*)?$/s;
+
+/** A SKILL.md whose `metadata.internal` hides the skill from the skills CLI's discovery. */
+export const internalSkill = (text: string): boolean =>
+  internalValue.test(mapValue(text, 'metadata', 'internal') ?? '');
 
 /** The facts of a SKILL.md; its name and license are read, its description and body are only counted. */
 export function analyzeSkill(text: string) {

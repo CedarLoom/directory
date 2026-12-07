@@ -9,7 +9,11 @@ import type { HttpClient } from './http-client.ts';
 export const directoryPaths = {
   root: '',
   skills: 'skills',
+  curatedSkills: 'skills/.curated',
+  experimentalSkills: 'skills/.experimental',
+  systemSkills: 'skills/.system',
   claudeSkills: '.claude/skills',
+  agentsSkills: '.agents/skills',
   agents: 'agents',
   claudeAgents: '.claude/agents',
   outputStyles: 'output-styles',
@@ -28,6 +32,7 @@ export const filePaths = {
   mcp: '.mcp.json',
   lsp: '.lsp.json',
   monitors: 'monitors/monitors.json',
+  skillsSh: 'skills.sh.json',
 } as const;
 
 export type DirectoryKey = keyof typeof directoryPaths;
@@ -37,7 +42,7 @@ const entry = z.object({ name: z.string(), type: z.enum(['blob', 'tree', 'commit
 export type Entry = z.infer<typeof entry>;
 
 // A path that is a file where a directory is read, or the reverse, reads as an empty object.
-const directory = z.object({ entries: z.array(entry).optional() }).nullable();
+export const directory = z.object({ entries: z.array(entry).optional() }).nullable();
 /** A Blob read with `text isTruncated`; GitHub cuts a large file's text and sets isTruncated. */
 export const blob = z
   .object({ text: z.string().nullable().optional(), isTruncated: z.boolean().optional() })
@@ -62,6 +67,8 @@ export interface Inspection {
   files: Partial<Record<FileKey, string>>;
   /** The marketplace file is cut by GitHub or over the size cap; no fact of the other items comes from it. */
   marketplaceTooLarge?: true;
+  /** The entries of each folder that the `paths` of skills.sh.json name, by path relative to the location. */
+  skillsShFolders?: Record<string, Entry[]>;
 }
 
 /** A Git object expression `<ref>:<path>`, the form GraphQL's `object(expression:)` reads. */

@@ -98,17 +98,47 @@ function addLine(fields: Map<string, string | string[]>, { key, empty, scalar }:
   else addTextLine(fields, key, line);
 }
 
-export function readFrontmatter(text: string): Frontmatter {
+/** The text between the `---` lines and the body after them, or undefined for a file without frontmatter. */
+function splitFrontmatter(text: string): { block: string; body: string } | undefined {
   const open = opening.exec(text);
   const rest = open === null ? '' : text.slice(open[0].length);
   const close = closing.exec(rest);
-  if (open === null || close === null) return { fields: new Map(), metadataLength: 0, body: text };
-  const block = rest.slice(0, close.index);
+  if (open === null || close === null) return undefined;
   return {
-    fields: readFields(block),
-    metadataLength: block.length,
+    block: rest.slice(0, close.index),
     body: rest.slice(close.index + close[0].length).replace(/^\r?\n/, ''),
   };
+}
+
+export function readFrontmatter(text: string): Frontmatter {
+  const split = splitFrontmatter(text);
+  if (split === undefined) return { fields: new Map(), metadataLength: 0, body: text };
+  return { fields: readFields(split.block), metadataLength: split.block.length, body: split.body };
+}
+
+/** The lines of the block map under the top-level key `map` without its indent, and without blank and comment lines. */
+function mapLines(block: string, map: string): string[] {
+  const lines = block.split(/\r?\n/);
+  const start = lines.findIndex((line) => keyLine.exec(line)?.[1] === map);
+  if (start === -1) return [];
+  const nested = lines.slice(start + 1).filter((line) => line.trim() !== '' && !commentLine.test(line));
+  const end = nested.findIndex((line) => !/^[ \t]/.test(line));
+  const own = end === -1 ? nested : nested.slice(0, end);
+  const indent = /^[ \t]*/.exec(own[0] ?? '')?.[0] ?? '';
+  return own.filter((line) => line.startsWith(indent)).map((line) => line.slice(indent.length));
+}
+
+/**
+ * The raw value of `key` in the block map under the top-level key `map`, with its quotes and comment, such as `true` for
+ * `internal` under `metadata`; a flow map and deeper maps are not read.
+ */
+export function mapValue(text: string, map: string, key: string): string | undefined {
+  // A line of a deeper map still starts with a blank, which no key line does.
+  const lines = mapLines(splitFrontmatter(text)?.block ?? '', map);
+  return lines
+    .map((line) => keyLine.exec(line))
+    .find((found) => found?.[1] === key)?.[2]
+    ?.trim();
 }
 
 // Token figures are estimates: characters divided by 4.
