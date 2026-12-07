@@ -39,7 +39,14 @@ function token(tokens: unknown, path: string): unknown {
   return node['$value'];
 }
 
-const colorObject = z.object({ colorSpace: z.string(), components: z.array(z.number()), hex: z.string().optional() });
+const colorObject = z.object({
+  colorSpace: z.string(),
+  components: z.array(z.number()),
+  hex: z
+    .string()
+    .regex(/^#[\da-f]{6}$/i)
+    .optional(),
+});
 const colorValue = z.union([z.string().regex(/^\{.+\}$/), colorObject]);
 
 /** The custom property of tokens.css that holds a token of a shared group. */
