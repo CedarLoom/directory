@@ -35,7 +35,7 @@ it('removes the temporary files of a stopped write when a publish writes', async
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await mkdir(join(folder.path, 'history'));
   await writeFile(join(folder.path, 'history', 'old.json.tmp'), 'cut');
-  await updateDataFolder(folder.path, new Map([['index.json', 'after']]), [], new Set());
+  await updateDataFolder(folder.path, { files: new Map([['index.json', 'after']]), removed: [], dated: new Set() });
   expect((await readdir(folder.path, { recursive: true })).toSorted()).toEqual(['history', 'index.json']);
 });
 
@@ -44,7 +44,7 @@ it('keeps the temporary files a symbolic link inside the data folder points to',
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await writeFile(join(outside.path, 'other.tmp'), 'not data');
   await symlink(outside.path, join(folder.path, 'link'));
-  await updateDataFolder(folder.path, new Map([['index.json', 'after']]), [], new Set());
+  await updateDataFolder(folder.path, { files: new Map([['index.json', 'after']]), removed: [], dated: new Set() });
   expect(await readdir(outside.path)).toEqual(['other.tmp']);
 });
 
@@ -105,12 +105,11 @@ it('keeps departures.json as it was when a removal fails', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await mkdir(join(folder.path, 'history'));
   await writeFile(join(folder.path, 'departures.json'), 'before');
-  const update = updateDataFolder(
-    folder.path,
-    new Map([['departures.json', 'after']]),
-    ['history/gone.json'],
-    new Set(['history/gone.json']),
-  );
+  const update = updateDataFolder(folder.path, {
+    files: new Map([['departures.json', 'after']]),
+    removed: ['history/gone.json'],
+    dated: new Set(['history/gone.json']),
+  });
   await expect(update).rejects.toThrow(/ENOENT/);
   expect(await readFile(join(folder.path, 'departures.json'), 'utf8')).toBe('before');
 });
@@ -132,25 +131,24 @@ async function publishedFolder(folder: string): Promise<void> {
   await writeFile(join(folder, 'meta.json'), 'meta before');
 }
 
-const nextRun = new Map([
-  ['records/skill/b.json', 'b'],
-  ['index.json', 'index after'],
-  ['departures.json', 'departures after'],
-  ['meta.json', 'meta after'],
-]);
+/** The next run, which drops the record of `a`. */
+const leavingA = {
+  files: new Map([
+    ['records/skill/b.json', 'b'],
+    ['index.json', 'index after'],
+    ['departures.json', 'departures after'],
+    ['meta.json', 'meta after'],
+  ]),
+  removed: ['records/skill/a.json'],
+  dated: new Set<string>(),
+};
 
 const text = (folder: string, path: string) => readFile(join(folder, ...path.split('/')), 'utf8');
 
 it('keeps the records of the earlier index and its departures.json when the index write fails', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await publishedFolder(folder.path);
-  const update = updateDataFolder(
-    folder.path,
-    nextRun,
-    ['records/skill/a.json'],
-    new Set(),
-    failingWrite('index.json'),
-  );
+  const update = updateDataFolder(folder.path, leavingA, failingWrite('index.json'));
   await expect(update).rejects.toThrow('ENOSPC');
   expect(await text(folder.path, 'records/skill/a.json')).toBe('a');
   expect(await text(folder.path, 'departures.json')).toBe('departures before');
@@ -159,8 +157,7 @@ it('keeps the records of the earlier index and its departures.json when the inde
 it('keeps the records that left the index until departures.json is written', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await publishedFolder(folder.path);
-  const write = failingWrite('departures.json');
-  const update = updateDataFolder(folder.path, nextRun, ['records/skill/a.json'], new Set(), write);
+  const update = updateDataFolder(folder.path, leavingA, failingWrite('departures.json'));
   await expect(update).rejects.toThrow('ENOSPC');
   expect(await text(folder.path, 'index.json')).toBe('index after');
   expect(await text(folder.path, 'records/skill/a.json')).toBe('a');
@@ -169,8 +166,11 @@ it('keeps the records that left the index until departures.json is written', asy
 it('keeps meta.json and the records that left the index when a removal after the index fails', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   await publishedFolder(folder.path);
-  const removed = ['records/skill/a.json', 'history/skill/gone.json'];
-  await expect(updateDataFolder(folder.path, nextRun, removed, new Set())).rejects.toThrow(/ENOENT/);
+  const update = updateDataFolder(folder.path, {
+    ...leavingA,
+    removed: ['records/skill/a.json', 'history/skill/gone.json'],
+  });
+  await expect(update).rejects.toThrow(/ENOENT/);
   expect(await text(folder.path, 'index.json')).toBe('index after');
   expect(await text(folder.path, 'departures.json')).toBe('departures after');
   expect(await text(folder.path, 'records/skill/a.json')).toBe('a');
@@ -185,7 +185,8 @@ it('refuses to write through a linked folder and writes nothing', async () => {
     ['index.json', 'index'],
     ['records/skill/a.json', 'record'],
   ]);
-  await expect(updateDataFolder(folder.path, files, [], new Set())).rejects.toThrow('records/skill/a.json');
+  const update = updateDataFolder(folder.path, { files, removed: [], dated: new Set() });
+  await expect(update).rejects.toThrow('records/skill/a.json');
   expect(await readdir(outside.path)).toEqual([]);
   expect(await readdir(folder.path)).toEqual(['records']);
 });

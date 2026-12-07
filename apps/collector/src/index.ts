@@ -247,7 +247,7 @@ program
     for (const point of uncorrected) {
       log(`publish: correction names no history entry: ${point.kind} ${point.id} ${point.date} ${point.total}`);
     }
-    await updateDataFolder(data, files, removed, dated);
+    await updateDataFolder(data, { files, removed, dated });
     // Also commits what an earlier publish wrote but failed to commit.
     const committed = await commitDataFolder(data, `chore(data): refresh of ${report.runAt}`);
     log(
