@@ -309,9 +309,29 @@ function fakeFetch(
   };
 }
 
+interface FakeSkillsSh {
+  allTime?: readonly unknown[];
+  trending?: readonly unknown[];
+  hot?: readonly unknown[];
+}
+
+function skillsShHtml(entries: readonly unknown[]): string {
+  const payload = `53:["$","$L61",null,{"initialSkills":${JSON.stringify(entries)}}]`;
+  return `<!doctype html><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script>`;
+}
+
+function skillsShFetch({ allTime = [], trending = [], hot = [] }: FakeSkillsSh = {}) {
+  const pages: Readonly<Record<string, readonly unknown[]>> = { '/': allTime, '/trending': trending, '/hot': hot };
+  return async (input: string | URL | Request): Promise<Response> => {
+    const entries = pages[new URL(new Request(input).url).pathname];
+    return entries === undefined ? new Response(null, { status: 404 }) : new Response(skillsShHtml(entries));
+  };
+}
+
 interface RunOptions {
   topicRepositories?: readonly string[];
   registry?: readonly unknown[];
+  skillsSh?: FakeSkillsSh;
   log?: (line: string) => void;
   time?: string;
   excluded?: ReadonlySet<string>;
@@ -353,6 +373,7 @@ async function run(
   {
     topicRepositories = [],
     registry = registryEntries,
+    skillsSh,
     log = () => undefined,
     time = '06:00:00',
     excluded = new Set(['gh.example-org.plugin-1']),
@@ -376,6 +397,7 @@ async function run(
     600,
   );
   const registryClient = fakeClient(registryFetch(registry), 10);
+  const skillsShClient = fakeClient(skillsShFetch(skillsSh), 10);
   return collect(client, {
     adapters: [
       marketplaceAdapter('official-marketplace', [{ owner: 'anthropics', repo: 'claude-plugins-official' }]),
@@ -383,6 +405,7 @@ async function run(
       ...adapters,
     ],
     registryClient,
+    skillsShClient,
     topics: ['claude-code-marketplace'],
     excluded,
     previous,
@@ -2184,6 +2207,7 @@ it('reads no further registry page once another source has failed', async () => 
       },
     ],
     registryClient: client,
+    skillsShClient: fakeClient(skillsShFetch(), 10),
     topics: [],
     excluded: new Set(),
     previous: new Map(),
@@ -2330,4 +2354,268 @@ it("leaves out the plugin and listed skills of a topic marketplace of one plugin
   });
   const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
   expect(makersFiles(files).filter((path) => path.includes('forked'))).toEqual([]);
+});
+
+it('retains previously published live skills across runs (including unlicensed ones) and drops ones deleted on GitHub or excluded', async () => {
+  const world = fakeWorld();
+  world.set('example-org/early', {
+    stars: 900,
+    files: {
+      'skills/kept/SKILL.md': skill('kept'),
+      'skills/gone/SKILL.md': skill('gone'),
+      'skills/banned/SKILL.md': skill('banned'),
+    },
+  });
+  world.set('example-org/bare', {
+    stars: 800,
+    unlicensed: true,
+    files: { 'skills/unlicensed/SKILL.md': skill('unlicensed') },
+  });
+  const first = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/early', 'example-org/bare'],
+  });
+  // Run 2 no longer returns example-org/early or example-org/bare from topic search; gone is deleted upstream, banned is excluded.
+  delete repositoryOf(world, 'example-org/early').files['skills/gone/SKILL.md'];
+  const second = await run(world, '2026-11-17', first.files, {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.early.skills.banned']),
+  });
+  expect({
+    kept: second.files.has('records/skill/gh.example-org.early.skills.kept.json'),
+    unlicensed: second.files.has('records/skill/gh.example-org.bare.skills.unlicensed.json'),
+    gone: second.files.has('records/skill/gh.example-org.early.skills.gone.json'),
+    banned: second.files.has('records/skill/gh.example-org.early.skills.banned.json'),
+  }).toEqual({ kept: true, unlicensed: true, gone: false, banned: false });
+});
+
+function skillsShEntries(prefix: string, count: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const skillId = `${prefix}-${String(index).padStart(3, '0')}`;
+    return { source: 'example-org/sh-pack', skillId };
+  });
+}
+
+it('adds up to 100 new skills per run from skills.sh in interleaved board order and does not dump root-manifest topic skills', async () => {
+  const world = fakeWorld();
+  // 260 topic skills plus 59 plugin skills fill the baseline 300 on run 1; a root plugin.json must not unlock unbounded growth.
+  world.set('example-org/baseline', {
+    stars: 99_999,
+    files: { '.claude-plugin/plugin.json': JSON.stringify({ name: 'baseline', version: '1.0.0' }), ...skillFiles(350) },
+  });
+  const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/baseline'] });
+  expect(dayOne.report.items.skill).toBe(300);
+  // 120 skills across All time, Trending and Hot on skills.sh; also an unlisted skill in the same repo.
+  const [allTime, trending, hot] = [
+    skillsShEntries('all', 40),
+    skillsShEntries('trend', 40),
+    skillsShEntries('hot', 40),
+  ];
+  const files: Record<string, string> = { 'skills/unlisted/SKILL.md': skill('unlisted') };
+  for (const entry of [...allTime, ...trending, ...hot])
+    files[`skills/${entry.skillId}/SKILL.md`] = skill(entry.skillId);
+  world.set('example-org/sh-pack', { stars: 50, files });
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, {
+    topicRepositories: ['example-org/baseline'],
+    skillsSh: { allTime, trending, hot },
+  });
+  const dayThree = await run(world, '2026-11-18', dayTwo.files, {
+    topicRepositories: ['example-org/baseline'],
+    skillsSh: { allTime, trending, hot },
+  });
+  expect({
+    dayTwoSkills: dayTwo.report.items.skill,
+    dayThreeSkills: dayThree.report.items.skill,
+    hasTopAll: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.all-000.json'),
+    hasTopTrending: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.trend-000.json'),
+    hasTopHot: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.hot-000.json'),
+    unlisted: dayThree.files.has('records/skill/gh.example-org.sh-pack.skills.unlisted.json'),
+  }).toEqual({
+    dayTwoSkills: 400,
+    dayThreeSkills: 420,
+    hasTopAll: true,
+    hasTopTrending: true,
+    hasTopHot: true,
+    unlisted: false,
+  });
+});
+
+it('enforces a root plugin.json withholding license on a skills.sh repo even when it also holds a one-plugin marketplace.json', async () => {
+  const world = fakeWorld();
+  world.set('example-org/sh-closed', {
+    stars: 50,
+    license: 'MIT',
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'sh-closed-market',
+        plugins: [{ name: 'closed-plugin', source: './', skills: ['./skills/cool'] }],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'closed-plugin', license: 'UNLICENSED' }),
+      'skills/cool/SKILL.md': skill('cool'),
+    },
+  });
+  const skillsSh = { allTime: [{ source: 'example-org/sh-closed', skillId: 'cool' }], trending: [], hot: [] };
+  const dayOne = await run(world, '2026-11-16', new Map(), { skillsSh });
+  // Day 2 drops off skills.sh; retained skill must keep its root container and withheld license.
+  const dayTwo = await run(world, '2026-11-17', dayOne.files);
+  const shape = z.object({
+    container: z.string().optional(),
+    license: z.object({ class: z.string(), withheld: z.boolean().optional() }),
+  });
+  const path = 'records/skill/gh.example-org.sh-closed.skills.cool.json';
+  expect({
+    dayOne: shape.parse(JSON.parse(dayOne.files.get(path) ?? '')),
+    dayTwo: shape.parse(JSON.parse(dayTwo.files.get(path) ?? '')),
+  }).toEqual({
+    dayOne: { container: 'gh.example-org.sh-closed', license: { class: 'none', withheld: true } },
+    dayTwo: { container: 'gh.example-org.sh-closed', license: { class: 'none', withheld: true } },
+  });
+});
+
+function editOfficialPlugins(
+  world: Map<string, FakeRepository>,
+  update: (plugins: readonly { name: string; [key: string]: unknown }[]) => unknown[],
+) {
+  const repo = repositoryOf(world, 'anthropics/claude-plugins-official');
+  const market = z
+    .object({ name: z.string(), plugins: z.array(z.object({ name: z.string() }).passthrough()) })
+    .parse(JSON.parse(repo.files['.claude-plugin/marketplace.json'] ?? ''));
+  repo.files['.claude-plugin/marketplace.json'] = JSON.stringify({ ...market, plugins: update(market.plugins) });
+}
+
+it('keeps nameValid false across retention, clears delisted marketplace flags, and handles case-only folder renames', async () => {
+  const world = fakeWorld();
+  world.set('example-org/mismatch', { stars: 900, files: { 'skills/folder-a/SKILL.md': skill('other-skill') } });
+  world.set('example-org/case-rename', { stars: 900, files: { 'skills/Foo/SKILL.md': skill('foo') } });
+  const dayOne = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/mismatch', 'example-org/case-rename'],
+  });
+  const repo = repositoryOf(world, 'example-org/case-rename');
+  delete repo.files['skills/Foo/SKILL.md'];
+  repo.files['skills/foo/SKILL.md'] = skill('foo');
+  editOfficialPlugins(world, (plugins) => plugins.filter(({ name }) => name !== 'plugin-0'));
+  const lines: string[] = [];
+  // Omit example-org/mismatch on day 2 so skills/folder-a is retained via previousOnly rather than rediscovered.
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, {
+    topicRepositories: ['example-org/case-rename', 'example-org/plugin-0'],
+    log: (line) => lines.push(line),
+  });
+  const mismatch = z
+    .object({ name: z.string(), signals: z.object({ nameValid: z.boolean() }) })
+    .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.mismatch.skills.folder-a.json') ?? ''));
+  const renamed = z
+    .object({ links: z.object({ source: z.string() }) })
+    .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.case-rename.skills.foo.json') ?? ''));
+  const delisted = z
+    .object({ listedIn: z.array(z.string()), provenance: z.array(z.string()) })
+    .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.plugin-0.skills.skill-0.json') ?? ''));
+  const delistedRow = indexFile
+    .parse(JSON.parse(dayTwo.files.get('index.json') ?? ''))
+    .items.find(({ id }) => id === 'gh.example-org.plugin-0.skills.skill-0');
+  expect({
+    mismatch,
+    renamed,
+    delisted,
+    listedOfficial: delistedRow?.listedOfficial,
+    collisionRefusals: lines.filter((line) => line.includes('case-rename.skills.foo')),
+  }).toEqual({
+    mismatch: { name: 'other-skill', signals: { nameValid: false } },
+    renamed: { links: { source: 'https://github.com/example-org/case-rename/tree/HEAD/skills/foo' } },
+    delisted: { listedIn: [], provenance: ['community-marketplace', 'github'] },
+    listedOfficial: false,
+    collisionRefusals: [],
+  });
+});
+
+const containerLicenseShape = z.object({
+  container: z.string().optional(),
+  license: z.object({ class: z.string(), withheld: z.boolean().optional() }),
+});
+
+function setupRetainedContainerWorld() {
+  const world = fakeWorld();
+  editOfficialPlugins(world, (plugins) => [
+    ...plugins,
+    {
+      name: 'low-star',
+      source: { source: 'url', url: 'https://github.com/example-org/low-star.git', path: 'plugins/low-star' },
+      skills: ['./skills/secret'],
+    },
+  ]);
+  world.set('example-org/low-star', {
+    stars: 1,
+    license: 'MIT',
+    files: {
+      'plugins/low-star/.claude-plugin/plugin.json': JSON.stringify({ name: 'low-star', license: 'UNLICENSED' }),
+      'plugins/low-star/skills/secret/SKILL.md': skill('secret'),
+    },
+  });
+  world.set('example-org/old-kit', {
+    stars: 1,
+    license: 'MIT',
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'kit-market',
+        plugins: [
+          { name: 'kit-core', source: './', skills: ['./skills/locked'] },
+          { name: 'kit-other', source: './other' },
+        ],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'kit-core', license: 'UNLICENSED' }),
+      'skills/locked/SKILL.md': skill('locked'),
+    },
+  });
+  return world;
+}
+
+it('keeps manifest license checks on retained-only skills of a renamed root entryNameId plugin and an unranked listed plugin', async () => {
+  const world = setupRetainedContainerWorld();
+  const kitAdapter = marketplaceAdapter('community-marketplace', [{ owner: 'example-org', repo: 'old-kit' }]);
+  const dayOne = await run(world, '2026-11-16', new Map(), { adapters: [kitAdapter] });
+  // Day 2: remove skills arrays from both unranked plugins and rename old-kit -> new-kit so both retain via previousOnly.
+  editOfficialPlugins(world, (plugins) =>
+    plugins.map((entry) => (entry.name === 'low-star' ? { name: entry.name, source: entry['source'] } : entry)),
+  );
+  const moved = repositoryOf(world, 'example-org/old-kit');
+  moved.files['.claude-plugin/marketplace.json'] = JSON.stringify({
+    name: 'kit-market',
+    plugins: [
+      { name: 'kit-core', source: './' },
+      { name: 'kit-other', source: './other' },
+    ],
+  });
+  world.set('example-org/new-kit', { ...moved });
+  world.set('example-org/old-kit', { ...moved, renamedTo: 'example-org/new-kit' });
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, { adapters: [kitAdapter] });
+  const lowStarPath = 'records/skill/gh.example-org.low-star.plugins.low-star.skills.secret.json';
+  const renamedPath = 'records/skill/gh.example-org.new-kit.skills.locked.json';
+  expect({
+    lowStarPlugin: dayOne.files.has('records/plugin/gh.example-org.low-star.plugins.low-star.json'),
+    kitPlugin: dayOne.files.has('records/plugin/gh.example-org.old-kit._.kit-core.json'),
+    lowStar: containerLicenseShape.parse(JSON.parse(dayTwo.files.get(lowStarPath) ?? '')),
+    renamedKit: containerLicenseShape.parse(JSON.parse(dayTwo.files.get(renamedPath) ?? '')),
+  }).toEqual({
+    lowStarPlugin: false,
+    kitPlugin: false,
+    lowStar: { container: 'gh.example-org.low-star.plugins.low-star', license: { class: 'none', withheld: true } },
+    renamedKit: { container: 'gh.example-org.new-kit._.kit-core', license: { class: 'none', withheld: true } },
+  });
+});
+
+it('does not blindly retain an unrediscovered containerless skill sitting under a listed plugin folder', async () => {
+  const world = fakeWorld();
+  world.set('example-org/covered', {
+    stars: 1,
+    license: 'MIT',
+    files: { 'skills/inner/SKILL.md': skill('inner') },
+  });
+  const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/covered'] });
+  repositoryOf(world, 'example-org/covered').files['.claude-plugin/plugin.json'] = JSON.stringify({
+    name: 'covered',
+    license: 'UNLICENSED',
+  });
+  editOfficialPlugins(world, (plugins) => [
+    ...plugins,
+    { name: 'covered', source: { source: 'github', repo: 'example-org/covered' } },
+  ]);
+  const dayTwo = await run(world, '2026-11-17', dayOne.files);
+  expect(dayTwo.files.has('records/skill/gh.example-org.covered.skills.inner.json')).toBe(false);
 });

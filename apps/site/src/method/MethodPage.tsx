@@ -97,9 +97,10 @@ function Places() {
   return (
     <Text>
       <Trans id="method.places">
-        Skills have a set number of places in a run, filled in turns: each repository, most GitHub stars first, gives
-        its first skill, then each gives its second, and so on, so a repository with many skills takes more places only
-        while places remain.
+        Skills grow up to 2,000 places. Previously listed skills stay while they remain live on GitHub and are not
+        excluded. Each daily run reads the public All time, Trending and Hot lists on skills.sh and adds up to 100 new
+        skills across all three lists, and fills up to 300 baseline places in turns by repository stars when fewer than
+        300 skills stay from earlier runs.
       </Trans>
     </Text>
   );

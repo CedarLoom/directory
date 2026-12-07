@@ -23,9 +23,9 @@ export interface RunFiles {
   lock: unknown;
 }
 
-// Bytes per file: a record, history or popularity file is a few kilobytes, the index of 500 items and its slices a few hundred.
+// Bytes per file: a record, history or popularity file is a few kilobytes, the index of up to ~2,200 items and its slices up to a couple of megabytes.
 const fileCap = 64 * 1024;
-const indexCap = 2 * 1024 * 1024;
+const indexCap = 4 * 1024 * 1024;
 // More vanished items than this share of the published ones of a kind points to a broken source, not to upstream removals.
 const vanishedShare = 0.2;
 // Vanished items a kind may always lose, so that ordinary churn of a small kind passes the share.
