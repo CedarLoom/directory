@@ -61,15 +61,22 @@ function isAddressLine(line: string): boolean {
   );
 }
 
-// A notice wrapped onto a second line: the first line goes on; or it ends with a company abbreviation such as "Inc." or
-// the second opens with a digit, and the second is an address; and the two lines, read as one, are still a notice
+// A notice and the line it wraps onto, read as one: the period of a company abbreviation does not end the notice.
+const joined = (notice: string, next: string) =>
+  `${companyAbbreviation.test(notice) ? notice.slice(0, -1) : notice} ${next}`;
+
+// A notice wrapped onto the next line: the notice goes on; or it ends with a company abbreviation such as "Inc." or the
+// line opens with a digit, and the line is an address; and the notice and the line, read as one, are still a notice
 // without terms. Any other line after a notice is a sentence of its own.
 function continuesNotice(notice: string, next: string): boolean {
   if (notice === '' || next === '') return false;
-  const abbreviated = companyAbbreviation.test(notice);
-  const goesOn = openEnd.test(notice) || ((abbreviated || /^\d/.test(next)) && isAddressLine(next));
-  return goesOn && isNotice(`${abbreviated ? notice.slice(0, -1) : notice} ${next}`);
+  const goesOn =
+    openEnd.test(notice) || ((companyAbbreviation.test(notice) || /^\d/.test(next)) && isAddressLine(next));
+  return goesOn && isNotice(joined(notice, next));
 }
+
+// A notice may wrap onto three more lines, such as a holder's street, city and country; a fourth is kept as text.
+const maxContinuations = 3;
 
 // Each part of a template line between its own optional marks becomes optional, so that its optional parts stay balanced.
 const optionalLine = (line: string) =>
@@ -85,6 +92,7 @@ function templateReadings(line: string): [bare: string, stated: string] {
 
 function textLines(text: string, template: boolean): string[] {
   let notice = '';
+  let continuations = 0;
   return text
     .replace(/^\uFEFF/, '')
     .split(/\r\n?|\n/)
@@ -92,8 +100,9 @@ function textLines(text: string, template: boolean): string[] {
       const line = uncommented(raw, template);
       const [bare, stated] = template ? templateReadings(line) : [line, line];
       const own = isNotice(bare);
-      const continues = !own && continuesNotice(notice, stated);
-      notice = own ? stated : '';
+      const continues = !own && continuations < maxContinuations && continuesNotice(notice, stated);
+      continuations = continues ? continuations + 1 : 0;
+      notice = own ? stated : continues ? joined(notice, stated) : '';
       if (!own && !continues && !rule.test(bare)) return line;
       if (!template) return '';
       // A text may set the line a notice wraps onto apart from it with a blank line, so a template keeps it as optional.
