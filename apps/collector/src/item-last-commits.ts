@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { queryEach } from './github-graphql.ts';
+import { queryEachApart } from './github-graphql.ts';
 import type { HttpClient } from './http-client.ts';
 import type { ItemRecord } from './records.ts';
 
@@ -13,10 +13,10 @@ const answer = z
 
 /**
  * Adds to each record the date of the last commit at its ref that touched its folder or file, 50 items to a query; an
- * item whose repository, ref or path GitHub does not find keeps none.
+ * item whose repository, ref or path GitHub does not find, or whose read GitHub refuses alone, keeps none.
  */
 export async function withLastCommits(client: HttpClient, records: readonly ItemRecord[]): Promise<ItemRecord[]> {
-  const answers = await queryEach(client, records, {
+  const answers = await queryEachApart(client, records, {
     name: 'LastCommits',
     variables: { owner: 'String!', name: 'String!', ref: 'String!', path: 'String' },
     field: (variable) =>
@@ -32,7 +32,12 @@ export async function withLastCommits(client: HttpClient, records: readonly Item
     batchSize: 50,
   });
   return records.map((record, index) => {
-    const committed = answer.parse(answers[index])?.object?.history?.nodes[0]?.committedDate;
+    const read = answers[index];
+    // An optional display field: a refused read leaves it out rather than ending the run.
+    const committed =
+      read === undefined || 'error' in read
+        ? undefined
+        : answer.parse(read.field)?.object?.history?.nodes[0]?.committedDate;
     return committed === undefined
       ? record
       : { ...record, value: { ...record.value, itemLastCommit: committed.slice(0, 10) } };
