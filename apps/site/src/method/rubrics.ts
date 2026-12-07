@@ -3,7 +3,7 @@ import { runMeta } from '../meta-data.ts';
 import { kinds } from '../vocabulary.ts';
 
 // A lazy glob: Vite emits one chunk per rubric version, so the method page loads only the versions that scored the data.
-const files = import.meta.glob<Rubric>('../../../../rubrics/*/*.json', { import: 'default' });
+const files = import.meta.glob<Rubric>('../../../../rubrics/{skill,plugin,mcp-server}/*.json', { import: 'default' });
 
 /** One released rubric; the data naming a version that is not released is an error. */
 export function loadRubric(kind: Kind, version: string): Promise<Rubric> {

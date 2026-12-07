@@ -1,6 +1,5 @@
 import {
   type CorrectionsFile,
-  count,
   departuresFile,
   isIndexSlice,
   metaFile,
@@ -17,10 +16,7 @@ import { correctedHistories } from './history-corrections.ts';
 import { dayMs } from './popularity-file.ts';
 import type { RunReport } from './run-report.ts';
 
-const recordFacts = z.looseObject({
-  provenance: z.array(sourceId),
-  sourceKinds: z.looseObject({ other: count }).optional(),
-});
+const recordFacts = z.looseObject({ provenance: z.array(sourceId) });
 
 /** The sources the run's records come from, each read at the run's time. */
 function sourcesRead(report: RunReport, provenance: ReadonlySet<SourceId>) {
@@ -30,12 +26,9 @@ function sourcesRead(report: RunReport, provenance: ReadonlySet<SourceId>) {
 /** `meta.json` of the run: its time, the schema and rubric versions, the sources read and the run statistics. */
 function metaText(report: RunReport, candidate: DataFiles): string {
   const provenance = new Set<SourceId>();
-  let otherSourceKinds = 0;
   for (const [path, text] of candidate) {
     if (!path.startsWith('records/')) continue;
-    const facts = recordFacts.parse(JSON.parse(text));
-    for (const source of facts.provenance) provenance.add(source);
-    otherSourceKinds += facts.sourceKinds?.other ?? 0;
+    for (const source of recordFacts.parse(JSON.parse(text)).provenance) provenance.add(source);
   }
   const kinds = Object.entries(recordContracts);
   const meta = metaFile.parse({
@@ -49,7 +42,8 @@ function metaText(report: RunReport, candidate: DataFiles): string {
       kinds.map(([kind, contract]) => [kind, currentRubric(contract.shape.kind.value).version]),
     ),
     sources: sourcesRead(report, provenance),
-    stats: { requests: report.requests, itemsByKind: report.items, otherSourceKinds },
+    // v1 meta.json requires otherSourceKinds; only marketplace records carried sourceKinds.
+    stats: { requests: report.requests, itemsByKind: report.items, otherSourceKinds: 0 },
   });
   return jsonFile(meta);
 }

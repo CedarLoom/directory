@@ -1,14 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Stack } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
-import type { Kind } from '../data-types.ts';
 import { kindPluralLabels } from '../labels.ts';
-import { kindPaths } from '../vocabulary.ts';
+import { kindPaths, kinds } from '../vocabulary.ts';
 import { SiteLinks } from './SiteLinks.tsx';
 
 const NavLink = createLink(Anchor);
-
-const navKinds: readonly Kind[] = ['skill', 'plugin', 'agent', 'hook', 'mcp-server', 'output-style', 'marketplace'];
 
 /** The sidebar's links: the Directory's own pages, and on a phone also the CedarLoom sites of the top bar. */
 export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
@@ -20,7 +17,7 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
         <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
           <Trans id="nav.home">Overview</Trans>
         </NavLink>
-        {navKinds.map((kind) => (
+        {kinds.map((kind) => (
           <NavLink
             key={kind}
             to="/$kind/"

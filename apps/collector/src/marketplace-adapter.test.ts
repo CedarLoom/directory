@@ -28,15 +28,7 @@ it('links a plugin only to the repository its id names', async () => {
         listedIn: [],
         provenance: ['community-marketplace'],
         location: { owner: 'example-org', repo: 'market', path: '', ref: 'HEAD' },
-        entries: {
-          count: 2,
-          sources: [
-            { kind: 'git-subdir', pin: 'ref' },
-            { kind: 'github', pin: 'none' },
-          ],
-          described: 0,
-          duplicateNames: false,
-        },
+        pluginCount: 2,
       },
       {
         kind: 'plugin',
@@ -70,23 +62,23 @@ it('reads an entry of every source kind, an unknown kind included', async () => 
     { name: 'cmd', source: { source: 'command', command: 'install-it' } },
     { name: 'new', source: { source: 'future-kind', id: 'x' } },
   ]);
-  expect({ refused: result.refused, entries: result.candidates[0]?.entries }).toEqual({
+  expect({
+    refused: result.refused,
+    pluginCount: result.candidates[0]?.pluginCount,
+    sources: result.candidates.slice(1).map(({ source }) => source),
+  }).toEqual({
     refused: 0,
-    entries: {
-      count: 8,
-      sources: [
-        { kind: 'path', pin: 'marketplace-commit' },
-        { kind: 'github', pin: 'sha' },
-        { kind: 'url', pin: 'ref' },
-        { kind: 'git-subdir', pin: 'none' },
-        { kind: 'npm', pin: 'version' },
-        { kind: 'archive', pin: 'none' },
-        { kind: 'command', pin: 'none' },
-        { kind: 'other', pin: 'none' },
-      ],
-      described: 1,
-      duplicateNames: false,
-    },
+    pluginCount: 8,
+    sources: [
+      { kind: 'path', pin: 'marketplace-commit' },
+      { kind: 'github', pin: 'sha' },
+      { kind: 'url', pin: 'ref' },
+      { kind: 'git-subdir', pin: 'none' },
+      { kind: 'npm', pin: 'version' },
+      { kind: 'archive', pin: 'none' },
+      { kind: 'command', pin: 'none' },
+      { kind: 'other', pin: 'none' },
+    ],
   });
 });
 

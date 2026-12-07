@@ -46,7 +46,7 @@ function folders(directory: z.infer<typeof subdirectory> | null | undefined): Sk
 }
 
 /**
- * Reads one file of each location, such as a skill's SKILL.md or an agent's own file, 25 to a query.
+ * Reads one file of each location, such as a skill's SKILL.md or a README, 25 to a query.
  * With `folders` it also counts the files in the location's scripts, references and assets folders and looks for tests.
  */
 export async function readItemFiles(

@@ -35,7 +35,6 @@ it('reads hooks given inline in plugin.json like a hooks file', () => {
     {
       events: ['PreToolUse'],
       handlerTypes: ['command'],
-      commandForms: ['shell'],
       matcherBreadth: 'specific',
       networkIndicator: true,
     },
@@ -201,15 +200,15 @@ it('reads hooks, MCP servers and LSP servers inline and at the paths of a manife
   );
   expect([
     plugin.components.hooksByEvent,
-    plugin.hooks.map(({ commandForms, networkIndicator }) => [commandForms, networkIndicator]),
+    plugin.hooks.map(({ handlerTypes, networkIndicator }) => [handlerTypes, networkIndicator]),
     plugin.components.mcpServersByTransport,
     plugin.mcpUnpinnedPackage,
     plugin.components.lspServers,
   ]).toEqual([
     { Stop: 1, PostToolUse: 1 },
     [
-      [['shell'], false],
-      [['shell'], true],
+      [['command'], false],
+      [['command'], true],
     ],
     { http: 1, stdio: 1 },
     true,

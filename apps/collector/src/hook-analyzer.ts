@@ -1,4 +1,4 @@
-import { hookRecord, keyword } from '@directory/contracts';
+import { keyword } from '@directory/contracts';
 import { z } from 'zod';
 import { jsonText } from './json-text.ts';
 
@@ -17,15 +17,9 @@ const inlineHooks = z.union([z.object({ hooks: events }), events.transform((hook
 export interface HookFacts {
   events: string[];
   handlerTypes: (typeof handlerTypes)[number][];
-  commandForms: ('shell' | 'exec')[];
   matcherBreadth: 'match-all' | 'specific' | 'none';
   /** A command or its arguments name a download tool or a URL; scored as a flag, not stored as a fact. */
   networkIndicator: boolean;
-}
-
-export interface HookFileFacts extends HookFacts {
-  /** The mod modules the hooks file lists; scored as a flag, not stored as a fact. */
-  modules: number;
 }
 
 // A command that fetches or posts over the network; `\b` keeps names such as `curling` out.
@@ -87,29 +81,15 @@ export function handledEvents(hooks: HookEvents): [string, Group[]][] {
   );
 }
 
-const recordEvents = z.strictObject({ events: hookRecord.shape.events });
-
-/** The facts of a hooks file; more events than the record holds throw a ZodError. */
-export function analyzeHooks(text: string): HookFileFacts | undefined {
-  const file = jsonText.parse(text);
-  const { hooks } = hooksFile.parse(file);
-  if (hooks === undefined) return undefined;
-  const facts = hookFacts(hooks);
-  return { ...facts, events: recordEvents.parse({ events: facts.events }).events, modules: hookModules([file]) };
-}
-
 export function hookFacts(hooks: HookEvents): HookFacts {
   const handled = handledEvents(hooks);
   const groups = handled.flatMap(([event, list]) => list.map((entry) => [event, entry] as const));
   const handlers = groups.flatMap(([, { hooks: list }]) => list);
   const commands = handlers.filter(({ type }) => type === 'command');
-  // A command with an `args` list runs without a shell.
-  const forms = new Set(commands.map(({ args }) => (Array.isArray(args) ? 'exec' : 'shell')));
   const types = new Set(handlers.map(({ type }) => type));
   return {
     events: handled.map(([event]) => event),
     handlerTypes: handlerTypes.filter((type) => types.has(type)),
-    commandForms: (['shell', 'exec'] as const).filter((form) => forms.has(form)),
     matcherBreadth: matcherBreadth(groups),
     networkIndicator: commands
       .flatMap(({ command, args }) => (Array.isArray(args) ? [command].concat(args) : [command]))

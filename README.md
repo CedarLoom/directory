@@ -11,27 +11,23 @@
 [![CI](https://github.com/CedarLoom/directory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CedarLoom/directory/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](REUSE.toml)
 
-The CedarLoom Directory helps you find plugins, skills and other add-ons for [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's coding assistant. Each item links to its source and has a score from 0 to 100, built from facts such as how recently it was updated, its license and risky patterns in its files.
+The CedarLoom Directory helps you find skills, plugins and MCP servers for [Claude Code](https://code.claude.com/docs/en/overview), Anthropic's coding assistant. Each item links to its source and has a score from 0 to 100, built from facts such as how recently it was updated, its license and risky patterns in its files.
 
 ## Start here
 
 1. Open [cedarloom.github.io/directory](https://cedarloom.github.io/directory/).
-2. Pick a kind of item, such as Plugins (the kinds are explained below). The list starts with the highest score.
-3. Open an item. Its page shows where each point of its score came from, and for a plugin, a skill or a catalog, the commands that install it.
+2. Pick a kind of item, such as Skills (the kinds are explained below). The list starts with the highest score.
+3. Open an item. Its page shows where each point of its score came from, and for a skill or a plugin, the commands that install it.
 
 The [Method page](https://cedarloom.github.io/directory/method/) explains how each score is built.
 
 ## What it lists
 
-| Kind         | What it is                                                                      |
-| ------------ | ------------------------------------------------------------------------------- |
-| Plugin       | A package you install into Claude Code. It can hold the other kinds below.      |
-| Skill        | Instructions and files that Claude loads when a task needs them.                |
-| Agent        | A helper with its own instructions that Claude can hand a task to.              |
-| Hook         | A command that Claude Code runs at a set moment, such as before it edits files. |
-| MCP server   | A program that gives Claude more tools, such as access to a database.           |
-| Output style | A setting that changes how Claude writes its answers.                           |
-| Catalog      | A plugin marketplace: a list of plugins you can add to Claude Code.             |
+| Kind       | What it is                                                                                   |
+| ---------- | -------------------------------------------------------------------------------------------- |
+| Skill      | Instructions and files that Claude loads when a task needs them.                             |
+| Plugin     | A package you install into Claude Code. It can bundle skills, agents, hooks and MCP servers. |
+| MCP server | A program that gives Claude more tools, such as access to a database.                        |
 
 ## What the score means
 

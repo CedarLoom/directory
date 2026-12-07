@@ -393,13 +393,13 @@ async function run(
 }
 
 const firstItems = {
-  marketplace: 27,
+  marketplace: 0,
   plugin: 59,
   skill: 59,
-  agent: 59,
-  hook: 20,
+  agent: 0,
+  hook: 0,
   'mcp-server': 25,
-  'output-style': 5,
+  'output-style': 0,
 };
 
 it('builds a first batch of each kind in under 300 requests', async () => {
@@ -413,13 +413,13 @@ it('builds a first batch of each kind in under 300 requests', async () => {
     refused: 1,
     excluded: 1,
     discovered: {
-      marketplace: 27,
+      marketplace: 0,
       plugin: 1001,
       skill: 59,
-      agent: 59,
-      hook: 59,
+      agent: 0,
+      hook: 0,
       'mcp-server': 26,
-      'output-style': 5,
+      'output-style': 0,
     },
     items: firstItems,
     sources: ['mcp-registry'],
@@ -589,24 +589,19 @@ it('refuses only the marketplace of a topic repository whose marketplace file pa
     // A repository with a marketplace file keeps its id for the marketplace, also when that file is refused.
     'SKILL.md': `---\nname: top\ndescription: ${marker}\n---\n${marker}\n`,
     'skills/tool/SKILL.md': `---\nname: tool\ndescription: ${marker}\n---\n${marker}\n`,
-    'agents/helper.md': `---\nname: helper\ndescription: ${marker}\n---\n${marker}\n`,
   });
   expect({
-    marketplace: files.has('records/marketplace/gh.example-org.top.json'),
     rootSkill: files.has('records/skill/gh.example-org.top.json'),
     skill: files.has('records/skill/gh.example-org.top.skills.tool.json'),
-    agent: files.has('records/agent/gh.example-org.top.agents.helper_2emd.json'),
     refusals,
   }).toEqual({
-    marketplace: false,
     rootSkill: false,
     skill: true,
-    agent: true,
     refusals: ['gh.example-org.top: refused: a file is cut by GitHub or over the size cap'],
   });
 });
 
-it('keeps the marketplace of a topic repository whose marketplace file passes the size cap when a source lists it', async () => {
+it('does not refuse a topic repository whose marketplace file passes the size cap when a source lists it', async () => {
   const world = fakeWorld();
   const market = repositoryOf(world, 'example-org/market');
   const { plugins } = z
@@ -618,15 +613,15 @@ it('keeps the marketplace of a topic repository whose marketplace file passes th
     plugins,
   });
   const lines: string[] = [];
-  const { report, files } = await run(world, '2026-11-16', new Map(), {
+  const { report } = await run(world, '2026-11-16', new Map(), {
     topicRepositories: ['example-org/market'],
     log: (line) => lines.push(line),
   });
   expect({
-    marketplace: files.has('records/marketplace/gh.example-org.market.json'),
+    plugins: report.items.plugin,
     refused: report.refused,
     refusals: lines.filter((line) => line.startsWith('gh.example-org.market:')),
-  }).toEqual({ marketplace: true, refused: 1, refusals: [] });
+  }).toEqual({ plugins: 59, refused: 1, refusals: [] });
 });
 
 /** The fake world with a marketplace whose plugins list the skill folders `skills/foo` and `Skills/Foo`. */
@@ -684,26 +679,31 @@ it('refuses the listing of an eligible plugin when an excluded plugin lists the 
   ]);
 });
 
-it('drops the record of a plugin refused for the id of an agent file', async () => {
+const hostedServer = (name: string) => ({
+  server: { name, version: '1.0.0', remotes: [{ type: 'sse', url: 'https://example.test/sse' }] },
+  _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
+});
+
+it('drops the record of a plugin refused for the id of an MCP server', async () => {
   const world = fakeWorld();
   world.set('example-org/clash', {
     stars: 99_999,
     files: {
       '.claude-plugin/marketplace.json': JSON.stringify({
         name: 'clash',
-        plugins: [{ name: 'foo', source: './agents/Foo.md' }],
+        plugins: [{ name: 'foo', source: './plugins/foo' }],
       }),
-      'agents/Foo.md/.claude-plugin/plugin.json': JSON.stringify({
+      'plugins/foo/.claude-plugin/plugin.json': JSON.stringify({
         name: 'foo',
         version: '1.0.0',
         description: marker,
       }),
-      'agents/foo.md': `---\nname: foo\ndescription: ${marker}\n---\n${marker}\n`,
     },
   });
   const lines: string[] = [];
   const { report, files } = await run(world, '2026-11-16', new Map(), {
     topicRepositories: ['example-org/clash'],
+    registry: [...registryEntries, hostedServer('gh.example-org.clash.plugins/foo')],
     log: (line) => lines.push(line),
   });
   expect({
@@ -711,41 +711,34 @@ it('drops the record of a plugin refused for the id of an agent file', async () 
     refused: report.refused,
     refusals: lines.filter((line) => line.includes('clash')),
   }).toEqual({
-    records: [
-      'records/agent/gh.example-org.clash.agents.foo_2emd.json',
-      'records/marketplace/gh.example-org.clash.json',
-    ],
+    records: [],
     refused: 2,
-    refusals: ['gh.example-org.clash.agents.foo_2emd: refused: the plugin has the id of the agent'],
+    refusals: ['gh.example-org.clash.plugins.foo: refused: the plugin has the id of the mcp-server'],
   });
 });
 
-it('refuses a registry server whose id is the id of a repository item of a kind before it', async () => {
+it('refuses a skill whose id is the id of a registry server of a kind before it', async () => {
   const world = fakeWorld();
   world.set('example/x', {
     stars: 99_999,
-    files: { '.claude-plugin/marketplace.json': JSON.stringify({ name: 'x', plugins: [] }) },
+    files: { 'SKILL.md': `---\nname: x\ndescription: ${marker}\n---\n${marker}\n` },
   });
-  const server = {
-    server: { name: 'gh.example/x', version: '1.0.0', remotes: [{ type: 'sse', url: 'https://example.test/sse' }] },
-    _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
-  };
   const lines: string[] = [];
   const { report, files } = await run(world, '2026-11-16', new Map(), {
     topicRepositories: ['example/x'],
-    registry: [...registryEntries, server],
+    registry: [...registryEntries, hostedServer('gh.example/x')],
     log: (line) => lines.push(line),
   });
   expect({
-    marketplace: files.has('records/marketplace/gh.example.x.json'),
+    skill: files.has('records/skill/gh.example.x.json'),
     servers: report.discovered['mcp-server'],
     refused: report.refused,
     refusals: lines.filter((line) => line.startsWith('gh.example.x:')),
   }).toEqual({
-    marketplace: true,
-    servers: 26,
+    skill: false,
+    servers: 27,
     refused: 2,
-    refusals: ['gh.example.x: refused: the mcp-server has the id of the marketplace'],
+    refusals: ['gh.example.x: refused: the skill has the id of the mcp-server'],
   });
 });
 
@@ -807,31 +800,6 @@ it("fills the skill places in turns, each repository's first skill before any re
     [...files.keys()].filter((path) => path.startsWith(`records/skill/gh.example-org.${repository}.`)).length;
   // The 59 plugin repositories hold one skill each, top-b two; top-a takes the 239 places left.
   expect({ a: listed('top-a'), b: listed('top-b'), plugin: listed('plugin-0') }).toEqual({ a: 239, b: 2, plugin: 1 });
-});
-
-it('refuses an output style with more than 64 frontmatter fields before selection, so the next one takes its place', async () => {
-  const styles = Object.fromEntries(
-    Array.from({ length: 20 }, (_, index) => [`output-styles/style-${String(index).padStart(2, '0')}.md`, marker]),
-  );
-  const { report, files, refusals } = await runWithTop({ 'output-styles/a-wide.md': wideFrontmatter, ...styles });
-  expect({
-    outputStyles: report.items['output-style'],
-    last: files.has('records/output-style/gh.example-org.top.output-styles.style-19_2emd.json'),
-    refusals,
-  }).toEqual({
-    outputStyles: 20,
-    last: true,
-    refusals: ['gh.example-org.top.output-styles.a-wide_2emd: refused: frontmatterFields too_big'],
-  });
-});
-
-it('refuses a hooks file with more than 64 events before selection, so the next hooks file takes its place', async () => {
-  const { report, files, refusals } = await runWithTop({ 'hooks/hooks.json': JSON.stringify({ hooks: wideHooks }) });
-  expect({
-    hooks: report.items.hook,
-    last: files.has('records/hook/gh.example-org.plugin-20.hooks.hooks_2ejson.json'),
-    refusals,
-  }).toEqual({ hooks: 20, last: true, refusals: ['gh.example-org.top.hooks.hooks_2ejson: refused: events too_big'] });
 });
 
 it('refuses a plugin with hooks on more than 64 events before selection, so the next plugin takes its place', async () => {
@@ -931,16 +899,16 @@ it('counts the components at the manifest paths of a plugin, also in subfolders 
   ]);
 });
 
-it('finds the agent at the manifest path of a plugin as an item, in place of the default folder', async () => {
+it('finds the skill at the manifest path of a plugin as an item, beside the default folder', async () => {
   const world = fakeWorld();
   const files = repositoryOf(world, 'example-org/plugin-2').files;
-  files['.claude-plugin/plugin.json'] = JSON.stringify({ name: 'plugin-2', agents: './crew/lead.md' });
-  files['crew/lead.md'] = agent('lead');
+  files['.claude-plugin/plugin.json'] = JSON.stringify({ name: 'plugin-2', skills: './crew/lead' });
+  files['crew/lead/SKILL.md'] = reviewSkill;
   const { files: written } = await run(world, '2026-11-16', new Map());
   const rows = indexFile.parse(JSON.parse(written.get('index.json') ?? '')).items;
   expect(
-    rows.filter((row) => row.kind === 'agent' && row.id.startsWith('gh.example-org.plugin-2.')).map(({ id }) => id),
-  ).toEqual(['gh.example-org.plugin-2.crew.lead_2emd']);
+    rows.filter((row) => row.kind === 'skill' && row.id.startsWith('gh.example-org.plugin-2.')).map(({ id }) => id),
+  ).toEqual(['gh.example-org.plugin-2.crew.lead', 'gh.example-org.plugin-2.skills.skill-2']);
 });
 
 it('lists no skill at the folder of a plugin whose manifest names that folder a skill', async () => {
@@ -958,19 +926,15 @@ it('refuses only the plugin whose component folder GraphQL refuses to list and r
   const files = repositoryOf(world, 'example-org/plugin-2').files;
   files['.claude-plugin/plugin.json'] = JSON.stringify({ name: 'plugin-2', skills: './huge' });
   files['huge/lint/SKILL.md'] = marker;
-  // Valid items in the folders a manifest does not replace, besides the plugin's hooks file.
+  // Valid skills in the folders a manifest does not replace.
   files['.claude/skills/review/SKILL.md'] = `---\nname: review\ndescription: Reviews a change.\n---\n${marker}\n`;
-  files['.claude/agents/lead.md'] = `---\nname: lead\ndescription: Leads a change.\n---\n${marker}\n`;
-  files['.claude/output-styles/brief.md'] = `---\nname: Brief\ndescription: Answers briefly.\n---\n${marker}\n`;
   const lines: string[] = [];
   const { files: written } = await run(world, '2026-11-16', new Map(), { log: (line) => lines.push(line) });
   expect({
     records: ['plugin-0', 'plugin-2', 'plugin-3'].filter((name) =>
       written.has(`records/plugin/gh.example-org.${name}.json`),
     ),
-    held: [...written.keys()].filter((path) =>
-      /^records\/(?:skill|agent|output-style|hook)\/gh\.example-org\.plugin-2\./.test(path),
-    ),
+    held: [...written.keys()].filter((path) => path.startsWith('records/skill/gh.example-org.plugin-2.')),
     refusals: lines.filter((line) => line.startsWith('gh.example-org.plugin-2:')),
   }).toEqual({
     records: ['plugin-0', 'plugin-3'],
@@ -1060,14 +1024,14 @@ it("records a plugin's withholding manifest license for the items it holds, and 
     name: 'plugin-0',
     license: 'UNLICENSED',
   });
+  repositoryOf(world, 'example-org/plugin-0').files['skills/skill-0/SKILL.md'] = reviewSkill;
+  repositoryOf(world, 'example-org/plugin-2').files['skills/skill-2/SKILL.md'] = reviewSkill;
   const { files } = await run(world, '2026-11-16');
   const license = (path: string) => recordLicense(files, path);
   expect([
-    license('records/agent/gh.example-org.plugin-0.agents.agent-0_2emd.json'),
-    license('records/hook/gh.example-org.plugin-0.hooks.hooks_2ejson.json'),
-    license('records/output-style/gh.example-org.plugin-0.output-styles.terse_2emd.json'),
-    license('records/agent/gh.example-org.plugin-2.agents.agent-2_2emd.json'),
-  ]).toEqual([withheld, withheld, withheld, { spdx: 'MIT', source: 'github-detected', class: 'permissive' }]);
+    license('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    license('records/skill/gh.example-org.plugin-2.skills.skill-2.json'),
+  ]).toEqual([withheld, { spdx: 'MIT', source: 'github-detected', class: 'permissive' }]);
 });
 
 it('records the withholding manifest license of a plugin outside the inspected ones for a skill its entry lists', async () => {
@@ -1114,16 +1078,13 @@ it('records the withholding manifest license of a topic repository that is a plu
     '.claude-plugin/plugin.json': JSON.stringify({ name: 'top', license: 'UNLICENSED' }),
     'SKILL.md': `---\nname: top\ndescription: ${marker}\n---\n${marker}\n`,
     'skills/one/SKILL.md': `---\nname: one\ndescription: ${marker}\n---\n${marker}\n`,
-    'agents/helper.md': `---\nname: helper\ndescription: ${marker}\n---\n${marker}\n`,
   });
   const record = (path: string) =>
     z.object({ container: z.unknown(), license: z.unknown() }).parse(JSON.parse(files.get(path) ?? ''));
   expect([
     record('records/skill/gh.example-org.top.json'),
     record('records/skill/gh.example-org.top.skills.one.json'),
-    record('records/agent/gh.example-org.top.agents.helper_2emd.json'),
   ]).toEqual([
-    { container: 'gh.example-org.top', license: withheld },
     { container: 'gh.example-org.top', license: withheld },
     { container: 'gh.example-org.top', license: withheld },
   ]);
@@ -1145,9 +1106,6 @@ it.each([
     }).toEqual({
       records: [],
       refusals: [
-        'gh.example-org.plugin-0.agents.agent-0_2emd: refused: the manifest of its plugin is no JSON object',
-        'gh.example-org.plugin-0.hooks.hooks_2ejson: refused: the manifest of its plugin is no JSON object',
-        'gh.example-org.plugin-0.output-styles.terse_2emd: refused: the manifest of its plugin is no JSON object',
         'gh.example-org.plugin-0.skills.skill-0: refused: the manifest of its plugin is no JSON object',
         `gh.example-org.plugin-0: refused: ${refusal}`,
       ],
@@ -1155,44 +1113,35 @@ it.each([
   },
 );
 
-/** The agent and hook records of plugin-500, listed past the inspected plugins and found by topic search. */
+/** The skill record of plugin-500, listed past the inspected plugins and found by topic search. */
 async function listedTopicPlugin(manifestLicense: string, repository: { unlicensed?: true }) {
   const world = fakeWorld();
-  // Without the other plugins' hooks and agents, plugin-500's are selected though the plugin is not inspected.
-  for (let index = 0; index < 1000; index += 1) {
-    if (index === 500) continue;
-    const { files } = repositoryOf(world, `example-org/plugin-${index}`);
-    delete files['hooks/hooks.json'];
-    delete files[`agents/agent-${index}.md`];
-  }
   const plugin = repositoryOf(world, 'example-org/plugin-500');
   Object.assign(plugin, repository);
   plugin.files['.claude-plugin/plugin.json'] = JSON.stringify({ name: 'plugin-500', license: manifestLicense });
+  plugin.files['skills/skill-500/SKILL.md'] = reviewSkill;
   const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/plugin-500'] });
-  const record = (path: string) =>
-    z.object({ container: z.unknown(), license: z.unknown() }).parse(JSON.parse(files.get(path) ?? ''));
-  return [
-    record('records/agent/gh.example-org.plugin-500.agents.agent-500_2emd.json'),
-    record('records/hook/gh.example-org.plugin-500.hooks.hooks_2ejson.json'),
-  ];
+  return z
+    .object({ container: z.unknown(), license: z.unknown() })
+    .parse(JSON.parse(files.get('records/skill/gh.example-org.plugin-500.skills.skill-500.json') ?? ''));
 }
 
-it('records the withholding manifest license for the hook of a listed plugin found by topic search', async () => {
-  expect(await listedTopicPlugin('UNLICENSED', {})).toEqual([
-    { container: 'gh.example-org.plugin-500', license: withheld },
-    { container: 'gh.example-org.plugin-500', license: withheld },
-  ]);
+it('records the withholding manifest license for the skill of a listed plugin found by topic search', async () => {
+  expect(await listedTopicPlugin('UNLICENSED', {})).toEqual({
+    container: 'gh.example-org.plugin-500',
+    license: withheld,
+  });
 });
 
-it('records the stated manifest license for the hook of a listed plugin found by topic search', async () => {
+it('records the stated manifest license for the skill of a listed plugin found by topic search', async () => {
   const mit = { spdx: 'MIT', source: 'manifest', class: 'permissive' };
-  expect(await listedTopicPlugin('MIT', { unlicensed: true })).toEqual([
-    { container: 'gh.example-org.plugin-500', license: mit },
-    { container: 'gh.example-org.plugin-500', license: mit },
-  ]);
+  expect(await listedTopicPlugin('MIT', { unlicensed: true })).toEqual({
+    container: 'gh.example-org.plugin-500',
+    license: mit,
+  });
 });
 
-const agent = (name: string) => `---\nname: ${name}\ndescription: ${marker}\n---\n${marker}\n`;
+const skill = (name: string) => `---\nname: ${name}\ndescription: ${marker}\n---\n${marker}\n`;
 
 it("reads a marketplace entry's license as the manifest's of a plugin in its repository without plugin.json", async () => {
   const world = fakeWorld();
@@ -1208,26 +1157,30 @@ it("reads a marketplace entry's license as the manifest's of a plugin in its rep
           { name: 'other', source: { source: 'github', repo: 'example-org/other' }, license: 'UNLICENSED' },
         ],
       }),
-      'plugins/bare/agents/bare.md': agent('bare'),
+      'plugins/bare/skills/bare/SKILL.md': skill('bare'),
       'plugins/filed/.claude-plugin/plugin.json': JSON.stringify({ name: 'filed', license: 'MIT' }),
-      'plugins/filed/agents/filed.md': agent('filed'),
+      'plugins/filed/skills/filed/SKILL.md': skill('filed'),
     },
   });
-  world.set('example-org/other', { stars: 99_998, unlicensed: true, files: { 'agents/other.md': agent('other') } });
+  world.set('example-org/other', {
+    stars: 99_998,
+    unlicensed: true,
+    files: { 'skills/other/SKILL.md': skill('other') },
+  });
   const { files } = await run(world, '2026-11-16');
   const license = (path: string) => recordLicense(files, path);
   const mit = { spdx: 'MIT', source: 'manifest', class: 'permissive' };
   expect([
     license('records/plugin/gh.example-org.market.plugins.bare.json'),
-    license('records/agent/gh.example-org.market.plugins.bare.agents.bare_2emd.json'),
+    license('records/skill/gh.example-org.market.plugins.bare.skills.bare.json'),
     license('records/plugin/gh.example-org.market.plugins.filed.json'),
-    license('records/agent/gh.example-org.market.plugins.filed.agents.filed_2emd.json'),
+    license('records/skill/gh.example-org.market.plugins.filed.skills.filed.json'),
     license('records/plugin/gh.example-org.other.json'),
-    license('records/agent/gh.example-org.other.agents.other_2emd.json'),
+    license('records/skill/gh.example-org.other.skills.other.json'),
   ]).toEqual([withheld, withheld, mit, mit, { class: 'none' }, { class: 'none' }]);
 });
 
-/** The licenses of the plugin `example-org/market` lists at `plugins/<name>` and of its agent, the repository without a root license. */
+/** The licenses of the plugin `example-org/market` lists at `plugins/<name>` and of its skill, the repository without a root license. */
 async function marketPluginLicenses(world: Map<string, FakeRepository>, name: string, files: Record<string, string>) {
   world.set('example-org/market', {
     stars: 99_999,
@@ -1237,14 +1190,14 @@ async function marketPluginLicenses(world: Map<string, FakeRepository>, name: st
         name: 'market',
         plugins: [{ name, source: `./plugins/${name}`, license: 'UNLICENSED' }],
       }),
-      [`plugins/${name}/agents/${name}.md`]: agent(name),
+      [`plugins/${name}/skills/${name}/SKILL.md`]: skill(name),
       ...files,
     },
   });
   const { files: written } = await run(world, '2026-11-16');
   return [
     recordLicense(written, `records/plugin/gh.example-org.market.plugins.${name}.json`),
-    recordLicense(written, `records/agent/gh.example-org.market.plugins.${name}.agents.${name}_2emd.json`),
+    recordLicense(written, `records/skill/gh.example-org.market.plugins.${name}.skills.${name}.json`),
   ];
 }
 
@@ -1282,7 +1235,7 @@ it('keeps the pinned manifest of a listed plugin that is also a topic repository
     stars: 99_999,
     files: {
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'pinned', license: 'MIT' }),
-      'agents/helper.md': `---\nname: helper\ndescription: ${marker}\n---\n${marker}\n`,
+      'skills/helper/SKILL.md': skill('helper'),
     },
     pinned: { '.claude-plugin/plugin.json': JSON.stringify({ name: 'pinned', license: 'UNLICENSED' }) },
   });
@@ -1294,15 +1247,15 @@ it('keeps the pinned manifest of a listed plugin that is also a topic repository
   expect(
     z
       .object({ container: z.unknown(), license: z.unknown() })
-      .parse(JSON.parse(files.get('records/agent/gh.example-org.pinned.agents.helper_2emd.json') ?? '')),
+      .parse(JSON.parse(files.get('records/skill/gh.example-org.pinned.skills.helper.json') ?? '')),
   ).toEqual({ container: 'gh.example-org.pinned', license: withheld });
 });
 
 it('records the copy source of a listed skill only at a commit, not at a branch or tag', async () => {
   const world = fakeWorld();
-  const skill = `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`;
+  const listed = skill('listed');
   for (const name of ['at-commit', 'at-branch'])
-    world.set(`example-org/${name}`, { stars: 1, files: { [`skills/${name}/SKILL.md`]: skill } });
+    world.set(`example-org/${name}`, { stars: 1, files: { [`skills/${name}/SKILL.md`]: listed } });
   listInMarket(world, {
     name: 'at-commit',
     source: { source: 'github', repo: 'example-org/at-commit', sha: 'd'.repeat(40) },
@@ -1323,7 +1276,7 @@ it('records the copy source of a listed skill only at a commit, not at a branch 
   ]).toEqual([{ repository: 'example-org/at-commit', path: 'skills/at-commit', commit: 'd'.repeat(40) }, undefined]);
 });
 
-it('shows a topic marketplace of one plugin as that plugin, whatever its rank, and one of two plugins as itself', async () => {
+it('lists the plugin of a topic marketplace of one plugin whatever its rank and writes no marketplace records', async () => {
   const world = fakeWorld();
   world.set('example-org/solo', {
     stars: 1,
@@ -1343,7 +1296,7 @@ it('shows a topic marketplace of one plugin as that plugin, whatever its rank, a
     plugin: z.object({ listedIn: z.unknown(), installs: z.unknown() }).parse(JSON.parse(plugin ?? '')),
   }).toEqual({
     oneMarketplace: false,
-    twoMarketplace: true,
+    twoMarketplace: false,
     plugin: {
       listedIn: ['gh.example-org.solo'],
       installs: [
@@ -1365,7 +1318,7 @@ async function renamedRepository(excluded?: ReadonlySet<string>) {
       }),
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'understand-anything' }),
       'understand-anything-plugin/.claude-plugin/plugin.json': JSON.stringify({ name: 'understand-anything' }),
-      'understand-anything-plugin/agents/article-analyzer.md': `---\nname: article-analyzer\ndescription: ${marker}\n---\n${marker}\n`,
+      'understand-anything-plugin/skills/article-analyzer/SKILL.md': skill('article-analyzer'),
     },
   };
   world.set('Egonex-AI/Understand-Anything', repository);
@@ -1389,9 +1342,9 @@ it('keys a renamed repository by its current name, as a listing under its old na
     plugin: z.object({ links: z.unknown(), listedIn: z.unknown() }).parse(JSON.parse(plugin ?? '')),
   }).toEqual({
     paths: [
-      'records/agent/gh.egonex-ai.understand-anything.understand-anything-plugin.agents.article-analyzer_2emd.json',
       'records/plugin/gh.egonex-ai.understand-anything.json',
       'records/plugin/gh.egonex-ai.understand-anything.understand-anything-plugin.json',
+      'records/skill/gh.egonex-ai.understand-anything.understand-anything-plugin.skills.article-analyzer.json',
       'popularity/gh.egonex-ai.understand-anything.json',
     ],
     plugin: {
@@ -1406,11 +1359,7 @@ it.each([
   {
     name: 'a plugin',
     excluded: 'gh.lum1104.understand-anything.understand-anything-plugin',
-    kept: [
-      'records/marketplace/gh.egonex-ai.understand-anything.json',
-      'records/plugin/gh.egonex-ai.understand-anything.json',
-      'popularity/gh.egonex-ai.understand-anything.json',
-    ],
+    kept: ['records/plugin/gh.egonex-ai.understand-anything.json', 'popularity/gh.egonex-ai.understand-anything.json'],
   },
 ])(
   'keeps out $name excluded under its old name after a rename, with the items it holds',
@@ -1422,38 +1371,15 @@ it.each([
   },
 );
 
-it.each([
-  { name: 'from npm', entry: { name: 'solo', source: { source: 'npm', package: 'solo-pkg', version: '1.0.0' } } },
-  { name: 'that the contracts refuse', entry: { name: 'solo' } },
-])('keeps the record of a topic marketplace of one plugin $name, which gets no record', async ({ entry }) => {
-  const world = fakeWorld();
-  world.set('example-org/solo', {
-    stars: 1,
-    files: { '.claude-plugin/marketplace.json': JSON.stringify({ name: 'solo-market', plugins: [entry] }) },
-  });
-  const { files } = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/solo'] });
-  expect([...files.keys()].filter((path) => path.startsWith('records/') && path.includes('solo'))).toEqual([
-    'records/marketplace/gh.example-org.solo.json',
-  ]);
-});
-
-/** The fake world without the listed plugins' agents, so the agent of `example-org/market` is selected though its plugin is not inspected. */
-function marketAgentWorld(): Map<string, FakeRepository> {
-  const world = fakeWorld();
-  for (let index = 0; index < 1000; index += 1)
-    delete repositoryOf(world, `example-org/plugin-${index}`).files[`agents/agent-${index}.md`];
-  return world;
-}
-
-/** The container and license of the agent `agents/self.md` of `example-org/market`, found by topic search. */
-async function marketAgent(world: World, excluded?: ReadonlySet<string>) {
+/** The container and license of the skill `skills/self` of `example-org/market`, found by topic search. */
+async function marketSkill(world: World, excluded?: ReadonlySet<string>) {
   const { files } = await run(world, '2026-11-16', new Map(), {
     topicRepositories: ['example-org/market'],
     ...(excluded === undefined ? {} : { excluded }),
   });
   return z
     .object({ container: z.string().optional(), license: z.unknown() })
-    .parse(JSON.parse(files.get('records/agent/gh.example-org.market.agents.self_2emd.json') ?? ''));
+    .parse(JSON.parse(files.get('records/skill/gh.example-org.market.skills.self.json') ?? ''));
 }
 
 it.each([
@@ -1463,13 +1389,14 @@ it.each([
     listings: [{ name: 'market', source: { source: 'github', repo: 'example-org/market' } }],
   },
 ])("records the entry license of a listed plugin at its marketplace's root $name", async ({ listings }) => {
-  const world = marketAgentWorld();
+  const world = fakeWorld();
   repositoryOf(world, 'anthropics/claude-plugins-official').files['.claude-plugin/marketplace.json'] = JSON.stringify({
     name: 'claude-plugins-official',
     plugins: listings,
   });
-  listInMarket(world, { name: 'self', source: './', license: 'UNLICENSED' }).files['agents/self.md'] = agent('self');
-  expect(await marketAgent(world)).toEqual({ container: 'gh.example-org.market._.self', license: withheld });
+  listInMarket(world, { name: 'self', source: './', license: 'UNLICENSED' }).files['skills/self/SKILL.md'] =
+    skill('self');
+  expect(await marketSkill(world)).toEqual({ container: 'gh.example-org.market._.self', license: withheld });
 });
 
 /** A skill of `example-org/market` at `skills/listed` under a license. */
@@ -1478,7 +1405,7 @@ function listedSkill(license: string): string {
 }
 
 it("records a plugin at its marketplace's root and the skills another marketplace lists for it at its own entry's name, ref and pin", async () => {
-  const world = marketAgentWorld();
+  const world = fakeWorld();
   repositoryOf(world, 'anthropics/claude-plugins-official').files['.claude-plugin/marketplace.json'] = JSON.stringify({
     name: 'claude-plugins-official',
     plugins: [
@@ -1517,14 +1444,14 @@ it.each([
 ])(
   "gives the items of a topic repository whose root holds $name no plugin but its manifest's license",
   async ({ excluded }) => {
-    const world = marketAgentWorld();
+    const world = fakeWorld();
     listInMarket(world, { name: 'first', source: './' });
     const market = listInMarket(world, { name: 'second', source: './' });
     Object.assign(market.files, {
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'UNLICENSED' }),
-      'agents/self.md': agent('self'),
+      'skills/self/SKILL.md': skill('self'),
     });
-    expect(await marketAgent(world, excluded)).toEqual({ license: withheld });
+    expect(await marketSkill(world, excluded)).toEqual({ license: withheld });
   },
 );
 
@@ -1537,14 +1464,12 @@ it("gives the items in a folder that several plugins share the plugin whose entr
         name: 'market',
         plugins: [
           { name: 'first', source: './', skills: ['./skills/listed'] },
-          { name: 'second', source: './', agents: ['./agents/listed.md', './agents/_draft.md'] },
+          { name: 'second', source: './' },
         ],
       }),
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'UNLICENSED' }),
-      'skills/listed/SKILL.md': `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`,
-      'skills/loose/SKILL.md': `---\nname: loose\ndescription: ${marker}\n---\n${marker}\n`,
-      'agents/listed.md': agent('listed'),
-      'agents/loose.md': agent('loose'),
+      'skills/listed/SKILL.md': skill('listed'),
+      'skills/loose/SKILL.md': skill('loose'),
     },
   });
   const { files } = await run(world, '2026-11-16');
@@ -1553,20 +1478,13 @@ it("gives the items in a folder that several plugins share the plugin whose entr
   expect([
     holder('records/skill/gh.example-org.market.skills.listed.json'),
     holder('records/skill/gh.example-org.market.skills.loose.json'),
-    holder('records/agent/gh.example-org.market.agents.listed_2emd.json'),
-    holder('records/agent/gh.example-org.market.agents.loose_2emd.json'),
-  ]).toEqual([
-    { container: 'gh.example-org.market._.first', license: withheld },
-    { license: withheld },
-    { container: 'gh.example-org.market._.second', license: withheld },
-    { license: withheld },
-  ]);
+  ]).toEqual([{ container: 'gh.example-org.market._.first', license: withheld }, { license: withheld }]);
 });
 
 it.each(['"v1:', '"HEAD:'])(
   'gives the items in a shared folder one license whichever plugin read of it ends last (%s answered last)',
   async (ref) => {
-    const world = marketAgentWorld();
+    const world = fakeWorld();
     // A one-plugin marketplace lists the folder at a pin, so its plugin is read apart from the folder's other plugins.
     world.set('example-org/solo', {
       stars: 1,
@@ -1582,42 +1500,16 @@ it.each(['"v1:', '"HEAD:'])(
     market.stars = 99_999;
     Object.assign(market.files, {
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'MIT' }),
-      'agents/self.md': agent('self'),
+      'skills/self/SKILL.md': skill('self'),
     });
     market.pinned = { '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'UNLICENSED' }) };
     const { files } = await run(world, '2026-11-16', new Map(), {
       topicRepositories: ['example-org/solo'],
       slow: (body) => body.includes('"market"') && body.includes(ref),
     });
-    expect(recordLicense(files, 'records/agent/gh.example-org.market.agents.self_2emd.json')).toEqual(withheld);
+    expect(recordLicense(files, 'records/skill/gh.example-org.market.skills.self.json')).toEqual(withheld);
   },
 );
-
-it('gives a skill folder and an agent file of one name ids of their own', async () => {
-  const world = fakeWorld();
-  world.set('example-org/market', {
-    stars: 99_999,
-    files: {
-      '.claude-plugin/marketplace.json': JSON.stringify({
-        name: 'market',
-        plugins: [{ name: 'kit', source: './', skills: ['./agents/helper'] }],
-      }),
-      'agents/helper/SKILL.md': `---\nname: helper\ndescription: ${marker}\n---\n${marker}\n`,
-      'agents/helper.md': agent('helper'),
-    },
-  });
-  const { files } = await run(world, '2026-11-16');
-  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  expect(
-    rows
-      .filter((row) => row.id.startsWith('gh.example-org.market.agents.'))
-      .map(({ kind, id }) => ({ kind, id }))
-      .toSorted((a, b) => a.kind.localeCompare(b.kind)),
-  ).toEqual([
-    { kind: 'agent', id: 'gh.example-org.market.agents.helper_2emd' },
-    { kind: 'skill', id: 'gh.example-org.market.agents.helper' },
-  ]);
-});
 
 it("records a plugin's manifest license, else its one license file in its folder, when the repository root has none", async () => {
   const world = fakeWorld();
@@ -1707,10 +1599,9 @@ it('names the items below a root license file GitHub cannot name by its text, re
     licenses: [
       license('records/plugin/gh.example-org.plugin-0.json'),
       license('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
-      license('records/agent/gh.example-org.plugin-0.agents.agent-0_2emd.json'),
     ],
     rootReads: rootReads.length,
-  }).toEqual({ licenses: [named, named, named], rootReads: 1 });
+  }).toEqual({ licenses: [named, named], rootReads: 1 });
 });
 
 it('keeps a root license file GitHub cannot name unnamed beside another file GitHub reads for the license', async () => {
@@ -1755,9 +1646,9 @@ it('writes records, popularity files, the index and its slices, and no third-par
     ),
     quoting: paths.filter((path) => files.get(path)?.includes('curl') === true),
   }).toEqual({
-    records: 254,
-    history: 254,
-    popularity: 111,
+    records: 143,
+    history: 143,
+    popularity: 84,
     others: [
       'kinds/marketplace.json',
       'kinds/plugin.json',
@@ -1772,7 +1663,7 @@ it('writes records, popularity files, the index and its slices, and no third-par
   });
 });
 
-it('writes the summary of each item from its README, its SKILL.md or its own file', async () => {
+it('writes the summary of each item from its README or its SKILL.md', async () => {
   const world = fakeWorld();
   const plugin = world.get('example-org/plugin-0');
   if (plugin === undefined) throw new Error('The world has plugin-0.');
@@ -1789,20 +1680,16 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
   expect({
     plugin: prompts.get('The plugin plugin-0 and its README')?.includes('<source>\nReadme of plugin-0.\n</source>'),
-    hook: prompts.get('The hook plugin-0 and its README')?.includes('<source>\nReadme of plugin-0.\n</source>'),
     skill: prompts.get('The skill skill-0 and its SKILL.md')?.includes('<source>\n---\nname: skill-0\n'),
-    agent: prompts.get('The agent agent-0 and its agent file')?.includes('<source>\n---\nname: agent-0\n'),
     calls: report.summaries.calls,
     gained: report.summaries.gained,
     record: summary('records/plugin/gh.example-org.plugin-0.json'),
     withoutReadme: summary('records/plugin/gh.example-org.plugin-2.json'),
   }).toEqual({
     plugin: true,
-    hook: true,
     skill: true,
-    agent: true,
-    calls: 125,
-    gained: 125,
+    calls: 60,
+    gained: 60,
     record: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
@@ -1866,9 +1753,6 @@ it('rewrites the popularity file, the index and the slices of its kinds, but no 
     'popularity/gh.example-org.plugin-0.json',
     'kinds/plugin.json',
     'kinds/skill.json',
-    'kinds/agent.json',
-    'kinds/hook.json',
-    'kinds/output-style.json',
     'index.json',
   ]);
   expect(JSON.parse(second.files.get('popularity/gh.example-org.plugin-0.json') ?? '')).toEqual({
@@ -1910,21 +1794,6 @@ const listed = ['official-marketplace', 'community-marketplace', 'github'];
 
 const avatar = 'https://avatars.githubusercontent.com/u/9919?v=4';
 const expectedFacts = [
-  {
-    id: 'gh.example-org.market-3',
-    name: 'market-3',
-    kind: 'marketplace',
-    listedIn: [],
-    license: github,
-    maintenance,
-    ownerAvatarUrl: avatar,
-    itemLastCommit: '2026-11-10',
-    provenance: ['github'],
-    pluginCount: 2,
-    sourceKinds: { path: 1, github: 1, url: 0, 'git-subdir': 0, npm: 0, archive: 0, command: 0, other: 0 },
-    pinnedShare: 1,
-    ownerType: 'organization',
-  },
   {
     id: 'gh.example-org.plugin-0',
     name: 'plugin-0',
@@ -1984,38 +1853,6 @@ const expectedFacts = [
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
   },
   {
-    id: 'gh.example-org.plugin-0.agents.agent-0_2emd',
-    name: 'agent-0',
-    kind: 'agent',
-    container: 'gh.example-org.plugin-0',
-    listedIn: [],
-    license: github,
-    maintenance,
-    ownerAvatarUrl: avatar,
-    itemLastCommit: '2026-11-05',
-    provenance: listed,
-    toolsDeclared: true,
-    toolClasses: ['read', 'mcp'],
-    modelSet: true,
-    tokens: { metadata: 34, body: 15 },
-  },
-  {
-    id: 'gh.example-org.plugin-0.hooks.hooks_2ejson',
-    name: 'plugin-0',
-    kind: 'hook',
-    container: 'gh.example-org.plugin-0',
-    listedIn: [],
-    license: github,
-    maintenance,
-    ownerAvatarUrl: avatar,
-    itemLastCommit: '2026-11-10',
-    provenance: listed,
-    events: ['PreToolUse'],
-    handlerTypes: ['command'],
-    commandForms: ['shell'],
-    matcherBreadth: 'specific',
-  },
-  {
     id: 'io.github.example-org.mcp-0',
     name: 'io.github.example-org/mcp-0',
     kind: 'mcp-server',
@@ -2033,32 +1870,14 @@ const expectedFacts = [
     requiredSecrets: 2,
     remoteHosts: 1,
   },
-  {
-    id: 'gh.example-org.plugin-0.output-styles.terse_2emd',
-    name: 'terse',
-    kind: 'output-style',
-    container: 'gh.example-org.plugin-0',
-    listedIn: [],
-    license: github,
-    maintenance,
-    ownerAvatarUrl: avatar,
-    itemLastCommit: '2026-11-05',
-    provenance: listed,
-    tokens: 46,
-    frontmatterFields: ['name', 'description', 'keep-coding-instructions'],
-  },
 ];
 
 it('records the facts read for each kind', async () => {
   const { files } = await run(fakeWorld(), '2026-11-16');
   expect([
-    ownFields(files, 'records/marketplace/gh.example-org.market-3.json'),
     ownFields(files, 'records/plugin/gh.example-org.plugin-0.json'),
     ownFields(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
-    ownFields(files, 'records/agent/gh.example-org.plugin-0.agents.agent-0_2emd.json'),
-    ownFields(files, 'records/hook/gh.example-org.plugin-0.hooks.hooks_2ejson.json'),
     ownFields(files, 'records/mcp-server/io.github.example-org.mcp-0.json'),
-    ownFields(files, 'records/output-style/gh.example-org.plugin-0.output-styles.terse_2emd.json'),
   ]).toEqual(expectedFacts);
 });
 
@@ -2075,26 +1894,17 @@ it("tags each item with its repository's topics, sorted, without a topic that op
     'agent-skills',
     'claude-code-skill',
   ]);
-  expect(tags('records/marketplace/gh.example-org.market-3.json')).toEqual([]);
+  expect(tags('records/mcp-server/io.github.example-org.mcp-0.json')).toEqual([]);
 });
 
 const scoredPaths = [
-  'records/marketplace/gh.example-org.market-3.json',
   'records/plugin/gh.example-org.plugin-0.json',
   'records/skill/gh.example-org.plugin-0.skills.skill-0.json',
-  'records/agent/gh.example-org.plugin-0.agents.agent-0_2emd.json',
-  'records/hook/gh.example-org.plugin-0.hooks.hooks_2ejson.json',
   'records/mcp-server/io.github.example-org.mcp-0.json',
-  'records/output-style/gh.example-org.plugin-0.output-styles.terse_2emd.json',
 ];
 const scoredFields = z.object({ signals: z.unknown(), flags: z.unknown(), score: z.object({ total: z.number() }) });
 
 const expectedScores = [
-  {
-    signals: { release: true, validEntryShare: 1, describedShare: 0, noDuplicateNames: true },
-    flags: [],
-    total: 87.5,
-  },
   {
     signals: {
       release: true,
@@ -2133,24 +1943,6 @@ const expectedScores = [
   {
     signals: {
       release: true,
-      nameValid: true,
-      descriptionLength: 59,
-      toolsDeclared: true,
-      bodyLines: 1,
-      metadataTokens: 34,
-      bodyTokens: 15,
-    },
-    flags: [],
-    total: 87.5,
-  },
-  {
-    signals: { release: true, matchersSpecific: true },
-    flags: ['hook-shell-command', 'network-indicator'],
-    total: 72.5,
-  },
-  {
-    signals: {
-      release: true,
       transportDeclared: true,
       versionPinned: true,
       versionLabel: true,
@@ -2159,11 +1951,6 @@ const expectedScores = [
     },
     flags: ['mcp-remote', 'mcp-secrets-required'],
     total: 72.5,
-  },
-  {
-    signals: { release: true, nameField: true, descriptionField: true, bodyLines: 1, tokens: 46 },
-    flags: [],
-    total: 97.5,
   },
 ];
 
@@ -2274,7 +2061,7 @@ it('accepts the name of a skill that is a whole repository without comparing it 
 });
 
 it('adds a history entry once the push age crosses a step and keeps the history while it does not', async () => {
-  const path = 'history/hook/gh.example-org.plugin-0.hooks.hooks_2ejson.json';
+  const path = 'history/skill/gh.example-org.plugin-0.skills.skill-0.json';
   const first = await run(fakeWorld(), '2026-11-16');
   // Pushed on 2026-11-10 at 09:00: the age reaches 91 whole days on 2027-02-10.
   const same = await run(fakeWorld(), '2027-02-09', first.files);
@@ -2286,11 +2073,11 @@ it('adds a history entry once the push age crosses a step and keeps the history 
     same: true,
     later: {
       schemaVersion: 2,
-      id: 'gh.example-org.plugin-0.hooks.hooks_2ejson',
-      kind: 'hook',
+      id: 'gh.example-org.plugin-0.skills.skill-0',
+      kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '1.1.0', total: 73 },
-        { date: '2027-02-10', rubric: '1.1.0', total: 70 },
+        { date: '2026-11-16', rubric: '1.1.0', total: 78 },
+        { date: '2027-02-10', rubric: '1.1.0', total: 75 },
       ],
     },
   });
@@ -2411,8 +2198,8 @@ it('reads no further registry page once another source has failed', async () => 
 });
 
 /**
- * The world with the makers' marketplace, which lists one plugin of 11 skills, an agent, a hooks file and an output style
- * and a plugin of another repository with the most stars, and an agent at the root of the makers' repository.
+ * The world with the makers' marketplace, which lists one plugin of 12 skills and a plugin of another repository with
+ * the most stars, and a skill at the root of the makers' repository.
  */
 function makersWorld(stars: number) {
   const world = fakeWorld();
@@ -2437,7 +2224,7 @@ function makersWorld(stars: number) {
         ],
       }),
       ...Object.fromEntries(files),
-      'agents/root.md': agent('root'),
+      'skills/root/SKILL.md': skill('root'),
     },
   });
   return world;
@@ -2457,26 +2244,22 @@ it("lists every item of the makers' repositories outside the places of each kind
   const { files } = await makersRun(makersWorld(1));
   const own = 'gh.cedarloom.cedarloom.plugins.own';
   expect(makersFiles(files).toSorted(byCodeUnits)).toEqual([
-    'records/agent/gh.cedarloom.cedarloom.agents.root_2emd.json',
-    'records/agent/gh.cedarloom.cedarloom.plugins.own.agents.agent-2_2emd.json',
-    'records/hook/gh.cedarloom.cedarloom.plugins.own.hooks.hooks_2ejson.json',
-    'records/marketplace/gh.cedarloom.cedarloom.json',
-    'records/output-style/gh.cedarloom.cedarloom.plugins.own.output-styles.terse_2emd.json',
     'records/plugin/gh.cedarloom.cedarloom.plugins.own.json',
     ...[0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9].map((index) => `records/skill/${own}.skills.own-${index}.json`),
     `records/skill/${own}.skills.skill-2.json`,
+    'records/skill/gh.cedarloom.cedarloom.skills.root.json',
   ]);
   const marked = makersFiles(files).filter((path) => mark.safeParse(JSON.parse(files.get(path) ?? '')).success);
-  expect(marked).toHaveLength(18);
+  expect(marked).toHaveLength(14);
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(18);
+  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(14);
 });
 
 it('takes no place from another item for an item of the makers', async () => {
   const without = await run(makersWorld(99_999), '2026-11-16');
   const { files } = await makersRun(makersWorld(99_999));
   expect(otherFiles(files)).toEqual(otherFiles(without.files));
-  expect(makersFiles(files)).toHaveLength(18);
+  expect(makersFiles(files)).toHaveLength(14);
 });
 
 /** An entry of another marketplace that pins a folder of the makers' repository, under the name given, at a commit. */
@@ -2508,7 +2291,7 @@ it.each(['CedarLoom/cedarloom', 'Earlier-Org/cedarloom'])(
     const makers = world.get('CedarLoom/cedarloom');
     world.set('CedarLoom/cedarloom', {
       stars: 1,
-      files: { ...makers?.files, 'plugins/forked/agents/forked.md': agent('forked') },
+      files: { ...makers?.files, 'plugins/forked/skills/forked/SKILL.md': skill('forked') },
       pinned: { 'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own', version: '9.9.9' }) },
     });
     const current = world.get('CedarLoom/cedarloom');
@@ -2542,7 +2325,6 @@ it("leaves out the plugin and listed skills of a topic marketplace of one plugin
     stars: 1,
     files: {
       ...makers?.files,
-      'plugins/forked/agents/forked.md': agent('forked'),
       'plugins/forked/skills/listed/SKILL.md': `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`,
     },
   });

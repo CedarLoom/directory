@@ -73,10 +73,9 @@ function Sources({ meta }: { meta: MetaFile }) {
       </List>
       <Text>
         <Trans id="method.catalogs">
-          Catalogs are Claude Code plugin marketplaces: the marketplace files that /plugin marketplace add reads. A
-          marketplace that lists one plugin is listed as that plugin, scored by the plugin rubric, and its page shows
-          the marketplace's install commands; when that plugin gets no record, such as one installed from npm, the
-          marketplace stays a catalog. Each plugin's page names the catalogs that list it with their install commands.
+          Plugin catalogs are Claude Code plugin marketplaces: the marketplace files that /plugin marketplace add reads.
+          The collector reads them to find plugins, and each plugin's page names the catalogs that list it with their
+          install commands. A marketplace of one plugin lists that plugin regardless of star rank.
         </Trans>
       </Text>
       <Text>
@@ -126,9 +125,9 @@ function InShort() {
     <List>
       <List.Item>
         <Trans id="method.short.rubric">
-          Every item in the Directory, such as a plugin, skill or MCP server for Claude Code, gets a score from 0 to
-          100. A program computes it from public facts with the rubric of the item's kind: a published list of what is
-          measured and how many points each measurement is worth, shown below.
+          Every item in the Directory, a skill, plugin or MCP server for Claude Code, gets a score from 0 to 100. A
+          program computes it from public facts with the rubric of the item's kind: a published list of what is measured
+          and how many points each measurement is worth, shown below.
         </Trans>
       </List.Item>
       <List.Item>
@@ -214,7 +213,7 @@ function ContentFacts() {
             hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper or an install
             command. No code found otherwise, which is no proof: a skill's code outside its scripts folder is not
             counted. A plugin with skills or commands and none of these is not known, as the scripts of its skills and
-            the shell lines of its commands are not read. Catalogs get no such fact.
+            the shell lines of its commands are not read.
           </Trans>
         </List.Item>
         <List.Item>
@@ -275,11 +274,10 @@ function Summaries() {
         <List.Item>
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
-            words, written from the item's README, from the SKILL.md of a skill or from the own file of an agent or
-            output style, and from the description of its repository on GitHub where the Directory reads one, which it
-            does not publish. Claude Haiku wrote the initial summaries, and Gemini writes summaries in the daily refresh
-            for items without one and for items whose text or instructions changed. Each item page names the model and
-            the date it wrote the summary.
+            words, written from the item's README or from the SKILL.md of a skill, and from the description of its
+            repository on GitHub where the Directory reads one, which it does not publish. Claude Haiku wrote the
+            initial summaries, and Gemini writes summaries in the daily refresh for items without one and for items
+            whose text or instructions changed. Each item page names the model and the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>
@@ -368,39 +366,37 @@ function LicenseFacts() {
       GitHub reads at the default branch's root, else it has no SPDX id. A frontmatter or manifest field that withholds
       the license, which is UNLICENSED, NONE or the word proprietary alone, reads "Withheld: no license granted" in the
       list and on the item's page and scores as no license whatever the repository grants. A plugin manifest that
-      withholds the license withholds it also for the skills, agents, hooks and output styles found in or listed for the
-      plugin; a skill's own license field still applies, and so does a license file in a skill's folder other than the
-      plugin's. A plugin manifest's license field that states a license applies to these items as well when GitHub names
-      no license at the repository root, again after a skill's own license field and a license file in a skill's folder
-      other than the plugin's. A blank field and one that holds NOASSERTION state nothing, so the next of these sources
-      applies. A blank, NOASSERTION or withholding license field does not count as filled, neither for a skill's license
-      field nor among a plugin's manifest fields. A field that holds the full name of a license in the SPDX License List
-      3.29, other than a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's
-      SPDX id. A field that holds neither such a name nor an SPDX expression of listed license and exception ids, such
-      as one with a LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder
-      is recorded with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once
-      whitespace, case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the
-      license's name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe;
-      the templates are those of the licenses GitHub detects, their earlier versions and other licenses items state.
+      withholds the license withholds it also for the skills found in or listed for the plugin; a skill's own license
+      field still applies, and so does a license file in a skill's folder other than the plugin's. A plugin manifest's
+      license field that states a license applies to these skills as well when GitHub names no license at the repository
+      root, again after a skill's own license field and a license file in a skill's folder other than the plugin's. A
+      blank field and one that holds NOASSERTION state nothing, so the next of these sources applies. A blank,
+      NOASSERTION or withholding license field does not count as filled, neither for a skill's license field nor among a
+      plugin's manifest fields. A field that holds the full name of a license in the SPDX License List 3.29, other than
+      a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's SPDX id. A field
+      that holds neither such a name nor an SPDX expression of listed license and exception ids, such as one with a
+      LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder is recorded
+      with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once whitespace,
+      case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the license's
+      name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe; the
+      templates are those of the licenses GitHub detects, their earlier versions and other licenses items state.
     </Trans>
   );
 }
 
-/** Which plugin holds an item found in a plugin's folder, so whose manifest gives its license. */
+/** Which plugin holds a skill found in a plugin's folder, so whose manifest gives its license. */
 function ContainerLicenseFacts() {
   return (
     <Trans id="method.containerLicenseFacts">
-      A repository found by topic search is the plugin of its items when it is the one plugin listed at its root or,
-      with none listed, has a plugin manifest; an item in a folder several listed plugins share belongs to the one whose
-      entry lists it, a skill folder in its skills, an agent file in its agents and an output style file in its output
-      styles, but no file of a folder named in its output styles, else to none, with the license of the folder's plugin
-      manifest at the ref of the listed plugin first in code-unit order of id among those the run reads, else at the
-      default branch as topic search reads it. A hooks file in such a folder belongs to none, as an entry holds its
-      hooks inline. An item whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not
-      listed, as its license cannot be read. For a plugin in its marketplace's own repository, the license field of its
-      marketplace entry is read as the manifest's when it has no plugin.json or one with an empty or no license field,
-      also when another marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a
-      plugin in another repository is not read, as a marketplace may hold no rights to grant that plugin's license.
+      A repository found by topic search is the plugin of its skills when it is the one plugin listed at its root or,
+      with none listed, has a plugin manifest; a skill in a folder several listed plugins share belongs to the one whose
+      entry lists it in its skills, else to none, with the license of the folder's plugin manifest at the ref of the
+      listed plugin first in code-unit order of id among those the run reads, else at the default branch as topic search
+      reads it. An item whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not listed, as
+      its license cannot be read. For a plugin in its marketplace's own repository, the license field of its marketplace
+      entry is read as the manifest's when it has no plugin.json or one with an empty or no license field, also when
+      another marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a plugin in
+      another repository is not read, as a marketplace may hold no rights to grant that plugin's license.
     </Trans>
   );
 }

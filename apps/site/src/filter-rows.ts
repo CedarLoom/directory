@@ -45,7 +45,7 @@ export function filterRows(
     (row) => filters.tag === '' || row.tags.includes(filters.tag),
     (row) => oneOf(filters.license, row.licenseClass),
     (row) => oneOf(filters.maintenance, maintenanceOf(row, runAt)),
-    // A row without the fact, a catalog, fails any choice.
+    // A row without a code use fails any choice.
     (row) => filters.code.length === 0 || filters.code.some((use) => codeUses[`${row.kind}/${row.id}`] === use),
     (row) => within(row.score, filters.scoreMin, filters.scoreMax),
     (row) => within(row.stars, filters.starsMin, filters.starsMax),

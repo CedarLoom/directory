@@ -4,8 +4,10 @@ import { expect, type Page } from '@playwright/test';
 /** One page of each route, and a path the site does not have. */
 export const sitePages = [
   '/',
+  '/skill/',
   '/plugin/',
   '/mcp-server/',
+  '/skill/gh.example-org.skills.pdf-forms/',
   '/plugin/gh.example-org.plugins.code-review/',
   '/mcp-server/io.github.example-org.weather/',
   '/method/',

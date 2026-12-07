@@ -1,8 +1,6 @@
 import type { Pin, SourceId, SourceKind } from '@directory/contracts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
-import type { HookFileFacts } from './hook-analyzer.ts';
-import type { MarketplaceEntries } from './marketplace-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 
 /** A marketplace that lists a plugin: its id, its repository, the `name` of its file and the name of the plugin's entry. */
@@ -18,13 +16,13 @@ export type Located = Candidate & { location: GitHubLocation };
 
 /** An item a source names, before analysis: ids, names, links and facts, no third-party text. */
 export interface Candidate {
-  kind: 'marketplace' | 'plugin' | 'skill' | 'agent' | 'hook' | 'mcp-server' | 'output-style';
+  kind: 'marketplace' | 'plugin' | 'skill' | 'mcp-server';
   id: string;
   name: string;
   links: { source?: string; homepage?: string; registry?: string };
   /** Where the item lives on GitHub; absent for npm, archive and command sources, other hosts and an MCP server without a GitHub repository. */
   location?: GitHubLocation;
-  /** The id of the plugin a skill, agent, hooks file or output style belongs to. */
+  /** The id of the plugin a skill belongs to. */
   container?: string;
   /** Ids of the marketplaces that list the item. */
   listedIn: string[];
@@ -38,10 +36,8 @@ export interface Candidate {
    * plugin manifest's license field when the plugin has no plugin.json or one with an empty or no license field.
    */
   entryLicense?: string;
-  /** A marketplace's plugin entries. */
-  entries?: MarketplaceEntries;
-  /** A hooks file's facts, read when the inspection found it. */
-  hooks?: HookFileFacts;
+  /** How many plugin entries a marketplace file lists, used to detect one-plugin marketplaces. */
+  pluginCount?: number;
   /** An MCP server's facts as its registry entry gives them. */
   mcpServer?: McpServerFacts;
 }

@@ -1,11 +1,7 @@
 import {
-  agentRecord,
   gitSha,
-  hookRecord,
   type ItemRecord as RecordValue,
-  marketplaceRecord,
   mcpServerRecord,
-  outputStyleRecord,
   pluginRecord,
   type Pin,
   type SourceId,
@@ -14,33 +10,20 @@ import {
 } from '@directory/contracts';
 import { currentRubric, type Scorable, type Score, score } from '@directory/scoring';
 import type { z } from 'zod';
-import { analyzeAgent } from './agent-analyzer.ts';
-import type { Candidate, Located } from './candidate.ts';
-import { type GitHubLocation, repositoryId } from './github-location.ts';
+import type { Located } from './candidate.ts';
 import type { ComponentReads } from './component-reads.ts';
-import type { HookFileFacts } from './hook-analyzer.ts';
+import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { SkillFolders } from './item-files.ts';
-import { isFromMakers } from './makers.ts';
-import {
-  type Assessment,
-  agentAssessment,
-  hookAssessment,
-  marketplaceAssessment,
-  mcpServerAssessment,
-  outputStyleAssessment,
-  pluginAssessment,
-  skillAssessment,
-} from './item-signals.ts';
+import { type Assessment, mcpServerAssessment, pluginAssessment, skillAssessment } from './item-signals.ts';
 import { licenseFileNames, licenseOf } from './license-class.ts';
-import { analyzeMarketplace, type MarketplaceEntries } from './marketplace-analyzer.ts';
+import { isFromMakers } from './makers.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
-import { analyzeOutputStyle } from './output-style-analyzer.ts';
 import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill } from './skill-analyzer.ts';
 
-export type ItemKind = Candidate['kind'];
+export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
 
 /**
  * A record that passed its contract, where the item lives, the repository whose popularity file it points to and that
@@ -67,7 +50,6 @@ export type RecordInput = {
   inContainerFolder?: boolean;
   folderLicenseText?: string | undefined;
 } & (
-  | { kind: 'marketplace'; entries: MarketplaceEntries }
   | {
       kind: 'plugin';
       inspection: Inspection;
@@ -76,10 +58,7 @@ export type RecordInput = {
       source: { kind: SourceKind; pin: Pin };
     }
   | { kind: 'skill'; text: string; folders: SkillFolders; tests: boolean; licenseFile: boolean }
-  | { kind: 'agent'; text: string }
-  | { kind: 'hook'; hooks: HookFileFacts }
   | { kind: 'mcp-server'; mcpServer: McpServerFacts }
-  | { kind: 'output-style'; text: string }
 );
 type InputOf<K extends ItemKind> = Extract<RecordInput, { kind: K }>;
 
@@ -140,19 +119,6 @@ function scored<T extends z.ZodType<RecordValue>>(
 ): z.output<T> & { score: Score } {
   const value = score(fields, currentRubric(fields.kind), runDate);
   return { ...contract.parse({ ...fields, score: value }), score: value };
-}
-
-function marketplace(input: InputOf<'marketplace'>, runDate: string) {
-  return scored(
-    marketplaceRecord,
-    {
-      ...baseFields(input, runDate, marketplaceAssessment(input.entries)),
-      kind: 'marketplace',
-      ...analyzeMarketplace(input.entries),
-      ownerType: input.facts.ownerType,
-    },
-    runDate,
-  );
 }
 
 function plugin(input: InputOf<'plugin'>, runDate: string) {
@@ -244,37 +210,6 @@ function skill(input: InputOf<'skill'>, runDate: string) {
   );
 }
 
-function agent(input: InputOf<'agent'>, runDate: string) {
-  const analysis = analyzeAgent(input.text);
-  const {
-    name,
-    declaredName: _declaredName,
-    descriptionLength: _descriptionLength,
-    bodyLines: _bodyLines,
-    unrestrictedBash: _unrestrictedBash,
-    ...facts
-  } = analysis;
-  return scored(
-    agentRecord,
-    {
-      ...baseFields(input, runDate, agentAssessment(analysis)),
-      ...(name === undefined ? {} : { name }),
-      kind: 'agent',
-      ...facts,
-    },
-    runDate,
-  );
-}
-
-function hook(input: InputOf<'hook'>, runDate: string) {
-  const { networkIndicator: _networkIndicator, modules: _modules, ...facts } = input.hooks;
-  return scored(
-    hookRecord,
-    { ...baseFields(input, runDate, hookAssessment(input.hooks)), kind: 'hook', ...facts },
-    runDate,
-  );
-}
-
 function mcpServer(input: InputOf<'mcp-server'>, runDate: string) {
   const { candidate, mcpServer: server } = input;
   const assessment = mcpServerAssessment(server, candidate.name, candidate.location.owner);
@@ -285,24 +220,10 @@ function mcpServer(input: InputOf<'mcp-server'>, runDate: string) {
   );
 }
 
-function outputStyle(input: InputOf<'output-style'>, runDate: string) {
-  const { named, described, bodyLines, ...facts } = analyzeOutputStyle(input.text);
-  const assessment = outputStyleAssessment({ named, described, bodyLines, tokens: facts.tokens });
-  return scored(
-    outputStyleRecord,
-    { ...baseFields(input, runDate, assessment), kind: 'output-style', ...facts },
-    runDate,
-  );
-}
-
 function recordValue(input: RecordInput, runDate: string): ItemRecord['value'] {
-  if (input.kind === 'marketplace') return marketplace(input, runDate);
   if (input.kind === 'plugin') return plugin(input, runDate);
   if (input.kind === 'skill') return skill(input, runDate);
-  if (input.kind === 'agent') return agent(input, runDate);
-  if (input.kind === 'hook') return hook(input, runDate);
-  if (input.kind === 'mcp-server') return mcpServer(input, runDate);
-  return outputStyle(input, runDate);
+  return mcpServer(input, runDate);
 }
 
 /** Builds the record of one item and parses it with its contract; a refused record throws a ZodError. */

@@ -1,30 +1,21 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Code, Stack, Text } from '@mantine/core';
-import { createLink } from '@tanstack/react-router';
+import { Code, Stack, Text } from '@mantine/core';
 import type { ItemRecord, Pin } from '../data-types.ts';
 import { pinLabels } from '../labels.ts';
-import { kindPaths } from '../vocabulary.ts';
+import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { CopyableCode } from './CopyableCode.tsx';
 import { InstallSection } from './InstallSection.tsx';
 
 type Installs = NonNullable<Extract<ItemRecord, { kind: 'plugin' }>['installs']>;
 
-const AnchorLink = createLink(Anchor);
-
-/** One catalog, linked when it has a page, with the commands that install the plugin from it in Claude Code and Codex. */
-function CatalogCommands({ install, linked }: { install: Installs[number]; linked: boolean }) {
+/** One catalog, linked to its GitHub repository, with the commands that install the plugin from it in Claude Code and Codex. */
+function CatalogCommands({ install }: { install: Installs[number] }) {
   const { t } = useLingui();
-  const { marketplace, repository, name, plugin } = install;
+  const { repository, name, plugin } = install;
   return (
     <Stack gap={4}>
       <Text fw={600}>
-        {linked ? (
-          <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths.marketplace, id: marketplace }}>
-            {name}
-          </AnchorLink>
-        ) : (
-          name
-        )}
+        <ExternalLink href={`https://github.com/${repository}`}>{name}</ExternalLink>
       </Text>
       <Text size="sm">Claude Code</Text>
       <CopyableCode
@@ -64,13 +55,11 @@ export function PluginInstalls({
   installs,
   pin,
   codex,
-  catalogs,
 }: {
   installs: Installs;
   pin: Pin;
   /** The plugin ships a Codex manifest. */
   codex: boolean;
-  catalogs: readonly string[];
 }) {
   const { i18n } = useLingui();
   return (
@@ -87,11 +76,7 @@ export function PluginInstalls({
     >
       <Stack gap="md" mt="xs">
         {installs.map((install) => (
-          <CatalogCommands
-            key={install.marketplace}
-            install={install}
-            linked={catalogs.includes(install.marketplace)}
-          />
+          <CatalogCommands key={install.marketplace} install={install} />
         ))}
         <OtherAgents codex={codex} />
       </Stack>

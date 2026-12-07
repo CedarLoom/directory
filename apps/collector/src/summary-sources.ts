@@ -2,15 +2,11 @@ import type { HttpClient } from './http-client.ts';
 import { readItemFiles } from './item-files.ts';
 import type { ItemKind, ItemRecord } from './records.ts';
 
-// The file a summary is written from, relative to the item's location: an agent or output style is its own file.
+// The file a summary is written from, relative to the item's location.
 const sourceFiles: Record<ItemKind, string> = {
-  marketplace: 'README.md',
   plugin: 'README.md',
   skill: 'SKILL.md',
-  agent: '',
-  hook: 'README.md',
   'mcp-server': 'README.md',
-  'output-style': '',
 };
 
 /** The source text of each record's summary; undefined for a missing, binary or too large file. */

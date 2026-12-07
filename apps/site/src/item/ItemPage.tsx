@@ -6,10 +6,8 @@ import type { Item } from '../item-data.ts';
 import { kindLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
-import { githubRepository } from '../github-repository.ts';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
-import { MarketplaceInstall } from './MarketplaceInstall.tsx';
 import { PluginContents } from './PluginContents.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
@@ -43,25 +41,12 @@ function Links({ links }: { links: ItemRecord['links'] }) {
 const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
- * A plugin's catalogs with their install commands, a catalog's commands that add it, or a skill's commands per agent
- * and folder at a commit; nothing without any.
+ * A plugin's catalogs with their install commands or a skill's commands per agent and folder at a commit; nothing
+ * without any.
  */
-function Install({ item: { record, catalogs, plugin } }: { item: Item }) {
+function Install({ item: { record, plugin } }: { item: Item }) {
   if (record.kind === 'plugin' && record.installs !== undefined)
-    return (
-      <PluginInstalls
-        installs={record.installs}
-        pin={record.pin}
-        codex={record.codexSupport === true}
-        catalogs={catalogs}
-      />
-    );
-  if (record.kind === 'marketplace') {
-    const repository = githubRepository(record.links.source);
-    return repository === undefined ? null : (
-      <MarketplaceInstall name={record.name} repository={`${repository.owner}/${repository.repo}`} />
-    );
-  }
+    return <PluginInstalls installs={record.installs} pin={record.pin} codex={record.codexSupport === true} />;
   if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
     return <SkillInstall name={record.name} copyFrom={record.copyFrom} plugin={plugin} />;
   return null;

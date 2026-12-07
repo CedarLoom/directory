@@ -10,8 +10,6 @@ import { BoundInput } from './BoundInput.tsx';
 interface Props {
   filters: Filters;
   tags: readonly string[];
-  /** Shows the code choices; false on a list whose items have no code fact. */
-  codeFilter: boolean;
   onChange: (patch: Partial<Filters>) => void;
 }
 
@@ -82,7 +80,7 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
   );
 }
 
-function TagAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>) {
+function TagAndToggles({ filters, tags, onChange }: Props) {
   const { t } = useLingui();
   return (
     <Stack gap="xs">
@@ -114,7 +112,7 @@ function TagAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>) {
 }
 
 /** The filter fields of the list; each change reports only the fields it sets. */
-export function ListFilters({ filters, tags, codeFilter, onChange }: Props) {
+export function ListFilters({ filters, tags, onChange }: Props) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
       <TagAndToggles filters={filters} tags={tags} onChange={onChange} />
@@ -133,15 +131,13 @@ export function ListFilters({ filters, tags, codeFilter, onChange }: Props) {
         value={filters.maintenance}
         onChange={(maintenance) => onChange({ maintenance })}
       />
-      {codeFilter && (
-        <Choices
-          label={<Trans id="filter.code">Code</Trans>}
-          options={vocabulary.codeUses}
-          labels={codeUseLabels}
-          value={filters.code}
-          onChange={(code) => onChange({ code })}
-        />
-      )}
+      <Choices
+        label={<Trans id="filter.code">Code</Trans>}
+        options={vocabulary.codeUses}
+        labels={codeUseLabels}
+        value={filters.code}
+        onChange={(code) => onChange({ code })}
+      />
     </SimpleGrid>
   );
 }
