@@ -65,3 +65,13 @@ it('refuses a key other than the one of the entries in the file', async () => {
   expect(stdout).toBe('');
   expect(stderr).toMatch(/does not match the keyCheck/);
 });
+
+it('refuses a SUMMARY_MODEL whose prefix names no supported provider', () => {
+  const { status, stdout, stderr } = spawnSync(process.execPath, [index, 'collect', '--dry-run'], {
+    env: { GITHUB_TOKEN: 'test-token', SUMMARY_MODEL: 'gpt-5' },
+    encoding: 'utf8',
+  });
+  expect(status).toBe(64);
+  expect(stdout).toBe('');
+  expect(stderr).toMatch(/gemini- or claude-/);
+});

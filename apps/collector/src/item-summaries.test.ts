@@ -60,8 +60,8 @@ function previousRun(entries: readonly [string, object][]): Map<string, string> 
   );
 }
 
-// The summary of the source text of `lint` by an earlier model, which the run neither reuses nor drops.
-const byEarlierModel = { summary: { ...earlier, model: 'claude-haiku-4-5' } };
+// The summary of the source text of `lint` by an earlier prompt, which the run neither reuses nor drops.
+const byEarlierPrompt = { summary: { ...earlier, promptVersion: 2 } };
 
 /** A model that answers every request with `answer` and keeps the requests. */
 function model(answer: SummaryAnswer): SummaryModel & { requests: SummaryRequest[] } {
@@ -82,6 +82,7 @@ async function run(
   sources: readonly (string | undefined)[],
   {
     generate,
+    model: runModel = 'claude-haiku-5-5',
     maxCalls = 50,
     maxMinutes = 60,
     now = () => 0,
@@ -89,6 +90,7 @@ async function run(
     descriptions = {},
   }: Partial<{
     generate: SummaryModel;
+    model: string;
     maxCalls: number;
     maxMinutes: number;
     now: () => number;
@@ -98,7 +100,7 @@ async function run(
   }>,
 ) {
   const result = await summarize(records, {
-    settings: { generate, model: 'claude-haiku-5-5', maxCalls, maxMinutes, now },
+    settings: { generate, model: runModel, maxCalls, maxMinutes, now },
     previous,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
@@ -108,18 +110,27 @@ async function run(
   return { summaries: result.records.map(({ value }) => value.summary?.text), run: result.run };
 }
 
-it('reuses the summary of the last run when the source text and the model are unchanged', async () => {
-  const result = await run([record('lint')], [source], {
-    generate: model(written),
+it('reuses a summary of another model when the source text and prompt match, and summarizes missing records', async () => {
+  const result = await summarize([record('lint'), record('format')], {
+    settings: { generate: model(written), model: 'gemini-3.1-flash-lite', maxCalls: 50, maxMinutes: 60, now: () => 0 },
     previous: previousRun([['lint', { summary: earlier }]]),
+    generatedAt: '2026-12-01T06:00:00Z',
+    readSources: async () => [source, 'Format runs Biome.'],
+    describe: () => undefined,
+    log: () => undefined,
   });
-  expect(result).toEqual({
-    summaries: ['Runs ESLint on each file Claude edits.'],
+  expect({
+    models: result.records.map(({ value }) => value.summary?.model),
+    texts: result.records.map(({ value }) => value.summary?.text),
+    run: result.run,
+  }).toEqual({
+    models: ['claude-haiku-5-5', 'gemini-3.1-flash-lite'],
+    texts: ['Runs ESLint on each file Claude edits.', 'Runs ESLint on each edited file.'],
     run: {
-      model: 'claude-haiku-5-5',
-      calls: 0,
-      generated: 0,
-      gained: 0,
+      model: 'gemini-3.1-flash-lite',
+      calls: 1,
+      generated: 1,
+      gained: 1,
       reused: 1,
       kept: 0,
       dropped: 0,
@@ -143,7 +154,7 @@ it('sends no request past the call cap and keeps only the summaries of an unchan
     generate,
     maxCalls: 1,
     previous: previousRun([
-      ['lint', byEarlierModel],
+      ['lint', byEarlierPrompt],
       ['test', { summary: earlier }],
     ]),
   });
@@ -174,7 +185,7 @@ it('starts no request once the time budget is spent and keeps what it generated'
     generate: slow,
     maxMinutes: 3,
     now: () => clock.time,
-    previous: previousRun([['lint', byEarlierModel]]),
+    previous: previousRun([['lint', byEarlierPrompt]]),
   });
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.', earlier.text],
@@ -283,7 +294,7 @@ it.each([
     {
       generate,
       previous: previousRun([
-        ['test', byEarlierModel],
+        ['test', byEarlierPrompt],
         ['check', { summary: earlier }],
       ]),
     },
@@ -342,6 +353,19 @@ it('sends a text whose answer was dropped to the same model only once it changes
     ],
     calls: 1,
     dropped: 1,
+  });
+});
+
+it('asks again for a dropped answer of another model though the source text and prompt are unchanged', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    model: 'gemini-3.1-flash-lite',
+    previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 3, sourceHash } }]]),
+  });
+  expect({ summaries: result.summaries, calls: result.run.calls, gained: result.run.gained }).toEqual({
+    summaries: ['Runs ESLint on each edited file.'],
+    calls: 1,
+    gained: 1,
   });
 });
 

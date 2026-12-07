@@ -4,7 +4,6 @@ import { Command, CommanderError, InvalidArgumentError } from '@commander-js/ext
 import { correctionsFile, itemId, kind, summaryModel } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
-import { claudeSummaryModel } from './claude-summary-model.ts';
 import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
@@ -17,6 +16,7 @@ import { publication } from './publication.ts';
 import { readRubricFiles } from './rubric-files.ts';
 import { runReport } from './run-report.ts';
 import { sourceAdapters } from './sources.ts';
+import { summaryModelFor, UnknownSummaryModelError } from './summary-model.ts';
 import { topics } from './topic-search.ts';
 import { checkRun } from './validation.ts';
 
@@ -38,7 +38,7 @@ const maxTotalDelayMs = 10 * 60_000;
 const registryRequestCap = 2000;
 // The cheapest current Claude model: https://platform.claude.com/docs/en/about-claude/pricing
 const defaultSummaryModel = 'claude-haiku-5-5';
-// More than every item a run lists, so a change of the model or the prompt redoes all summaries in one run.
+// More than every item a run lists, so a change of the prompt redoes all summaries in one run.
 const defaultSummaryCalls = 2000;
 // Half of the collect job's 120 minutes: the sources take about 20, a call started before the budget ends up to 5 with
 // its retries, and validate and the upload a few, which leaves a margin of more than half an hour.
@@ -71,9 +71,9 @@ function setting(name: string): string | undefined {
 }
 
 /**
- * The summary step as the environment sets it: `ANTHROPIC_API_KEY` turns it on, `SUMMARY_MODEL` names the model,
- * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries, and
- * `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
+ * The summary step as the environment sets it: `SUMMARY_MODEL` names the model and picks its provider (`gemini-` with
+ * `GEMINI_API_KEY`, `claude-` with `ANTHROPIC_API_KEY`), `SUMMARY_MAX_CALLS` caps the items sent to the model in one
+ * run, each with up to two retries, and `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
  */
 function summarySettings(): SummarySettings {
   const model = setting('SUMMARY_MODEL') ?? defaultSummaryModel;
@@ -82,9 +82,15 @@ function summarySettings(): SummarySettings {
   if (!/^\d{1,4}$/.test(calls)) program.error('collect: SUMMARY_MAX_CALLS is no count from 0 to 9999');
   const minutes = setting('SUMMARY_MAX_MINUTES') ?? String(defaultSummaryMinutes);
   if (!/^\d{1,4}$/.test(minutes)) program.error('collect: SUMMARY_MAX_MINUTES is no count from 0 to 9999');
-  const apiKey = setting('ANTHROPIC_API_KEY');
+  let generate: SummarySettings['generate'];
+  try {
+    generate = summaryModelFor({ model, env: process.env, fetch, clock: systemClock, log });
+  } catch (error) {
+    if (error instanceof UnknownSummaryModelError) program.error(error.message);
+    throw error;
+  }
   return {
-    generate: apiKey === undefined ? undefined : claudeSummaryModel({ apiKey, fetch, clock: systemClock, log }),
+    generate,
     model,
     maxCalls: Number(calls),
     maxMinutes: Number(minutes),

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { claudeSummaryModel } from './claude-summary-model.ts';
 import { SummaryApiError, type SummaryRequest } from './item-summaries.ts';
+import { apiErrorStatus, jsonAnswer, summaryModelStub } from './summary-model-stub.ts';
 
 const apiKey = 'test-anthropic-key-0123456789';
 const request: SummaryRequest = {
@@ -10,40 +11,12 @@ const request: SummaryRequest = {
   maxTokens: 200,
 };
 
-interface Sent {
-  url: string;
-  headers: Record<string, string>;
-  body: unknown;
-  at: number;
-}
-
-/** The Claude model over a fetch that answers or throws with `responses` in turn and a clock whose sleeps end at once. */
 function claude(...responses: (Response | Error)[]) {
-  const clock = { time: 0, now: () => clock.time, sleep: async (ms: number) => void (clock.time += ms) };
-  const sent: Sent[] = [];
-  const lines: string[] = [];
-  const fetch = async (input: string | URL | Request, init?: RequestInit) => {
-    sent.push({
-      url: input instanceof Request ? input.url : input.toString(),
-      headers: Object.fromEntries(new Headers(init?.headers).entries()),
-      body: JSON.parse(typeof init?.body === 'string' ? init.body : 'null'),
-      at: clock.time,
-    });
-    const response = responses.shift();
-    if (response === undefined) throw new Error('No response left.');
-    if (response instanceof Error) throw response;
-    return response;
-  };
-  const generate = claudeSummaryModel({ apiKey, fetch, clock, log: (line) => lines.push(line) });
-  return { generate, sent, lines };
-}
-
-function answer(body: object): Response {
-  return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+  return summaryModelStub(claudeSummaryModel, apiKey, responses);
 }
 
 function finished(stopReason: string, text = 'Runs ESLint on each edited file.', stopDetails: object | null = null) {
-  return answer({ content: [{ type: 'text', text }], stop_reason: stopReason, stop_details: stopDetails });
+  return jsonAnswer({ content: [{ type: 'text', text }], stop_reason: stopReason, stop_details: stopDetails });
 }
 
 it('sends the key in the x-api-key header and never in the URL or the log', async () => {
@@ -103,8 +76,7 @@ it.each([
   ['an answer of an unknown shape', [new Response('{"content":"text"}', { status: 200 })], undefined],
 ])('throws an API error with the status on %s', async (_name, responses, status) => {
   const { generate } = claude(...responses);
-  const error = await generate(request).catch((thrown: unknown) => thrown);
-  expect([error instanceof SummaryApiError, error instanceof SummaryApiError && error.status]).toEqual([true, status]);
+  expect(await apiErrorStatus(generate, request)).toEqual([true, status]);
 });
 
 it.each([
@@ -115,7 +87,7 @@ it.each([
     finished('refusal', '', { type: 'refusal', category: 'cyber' }),
     { dropped: 'the answer was blocked: refusal cyber' },
   ],
-  ['an empty answer', answer({ content: [], stop_reason: 'end_turn' }), { dropped: 'an empty answer' }],
+  ['an empty answer', jsonAnswer({ content: [], stop_reason: 'end_turn' }), { dropped: 'an empty answer' }],
   ['another stop reason', finished('pause_turn'), { dropped: 'stopped at pause_turn' }],
 ])('maps %s', async (_name, response, expected) => {
   const { generate } = claude(response);
