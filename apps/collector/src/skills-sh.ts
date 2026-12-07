@@ -1,4 +1,4 @@
-import { count } from '@directory/contracts';
+import { githubRepository } from '@directory/contracts';
 import { z } from 'zod';
 import type { Located } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -18,37 +18,21 @@ const maxPageBytes = 4 * 1024 * 1024;
 // Inspecting 250 repositories takes 25 GraphQL queries and covers every GitHub repository across the three boards.
 const maxRepositories = 250;
 
-const boards = [
-  { key: 'allTime', path: '/' },
-  { key: 'trending', path: '/trending' },
-  { key: 'hot', path: '/hot' },
-] as const;
+const boardPaths = ['/', '/trending', '/hot'] as const;
 
 const rawEntry = z.object({
   source: z.string(),
   skillId: z.string().min(1),
-  name: z.string().min(1),
-  installs: count,
-  installsYesterday: count.optional(),
-  change: z.int().optional(),
 });
-
-const rawList = z.array(rawEntry);
 
 interface SkillsShEntry {
   repository: Repository;
   skillId: string;
-  name: string;
-  installs: number;
-  installsYesterday?: number;
-  change?: number;
 }
 
 /** Parsed public leaderboards of skills.sh with their GitHub repositories and interleaved skill ranks. */
 export interface SkillsShBoard {
-  allTime: SkillsShEntry[];
-  trending: SkillsShEntry[];
-  hot: SkillsShEntry[];
+  boards: SkillsShEntry[][];
   /** Unique GitHub repositories across the three boards, ordered by earliest interleaved skill rank. */
   repositories: Repository[];
   /** Earliest 0-based interleaved rank across All time, Trending and Hot, keyed by `<repo-id>/<skillId>`. */
@@ -59,7 +43,7 @@ export interface SkillsShBoard {
 }
 
 /** Stable lookup key for a skill on skills.sh: `<repo-id>/<lowercase skillId>`. */
-export function skillsShKey(repository: Repository, skillId: string): string {
+function skillsShKey(repository: Repository, skillId: string): string {
   return `${repositoryId(repository)}/${skillId.toLowerCase()}`;
 }
 
@@ -95,10 +79,18 @@ function findArrayEnd(text: string, open: number): number {
   return -1;
 }
 
+function decodeChunk(chunk: string, label: string): string {
+  try {
+    return z.string().parse(JSON.parse(`"${chunk}"`));
+  } catch (error) {
+    throw new RequestError(`${label}: invalid Next.js payload string`, { cause: error });
+  }
+}
+
 /** Extracts the raw `initialSkills` JSON array embedded in a skills.sh SSR HTML page. */
 function extractInitialSkills(html: string, label: string): unknown {
   const payload = [...html.matchAll(nextChunkPattern)]
-    .map(([, chunk]) => (chunk === undefined ? '' : z.string().parse(JSON.parse(`"${chunk}"`))))
+    .map(([, chunk]) => (chunk === undefined ? '' : decodeChunk(chunk, label)))
     .join('');
   const marker = payload.indexOf(initialSkillsKey);
   if (marker === -1) throw new RequestError(`${label}: no initialSkills payload`);
@@ -112,18 +104,25 @@ function extractInitialSkills(html: string, label: string): unknown {
   }
 }
 
-const gitHubSlug = /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/;
-
-/** Converts valid GitHub entries of one board; non-GitHub hosts are skipped and overlong repo names are refused. */
-function toGitHubEntries(
-  raw: readonly z.infer<typeof rawEntry>[],
+/** Converts valid GitHub entries of one board; non-GitHub hosts are skipped and malformed or overlong entries refused. */
+function parseBoardEntries(
+  raw: readonly unknown[],
   label: string,
   log: (line: string) => void,
 ): { entries: SkillsShEntry[]; refused: number } {
   const entries: SkillsShEntry[] = [];
+  let valid = 0;
   let refused = 0;
   for (const item of raw) {
-    const repository = gitHubSlug.test(item.source) ? parseRepository(item.source) : undefined;
+    const parsed = rawEntry.safeParse(item);
+    if (!parsed.success) {
+      refused += 1;
+      log(`${label}: refused a skill: ${issueSummary(parsed.error, 'value')}`);
+      continue;
+    }
+    valid += 1;
+    const { source, skillId } = parsed.data;
+    const repository = githubRepository.safeParse(source).success ? parseRepository(source) : undefined;
     if (repository === undefined) continue;
     try {
       repositoryId(repository);
@@ -133,15 +132,9 @@ function toGitHubEntries(
       log(`${label}: refused a skill: ${issueSummary(error, 'value')}`);
       continue;
     }
-    entries.push({
-      repository,
-      skillId: item.skillId,
-      name: item.name,
-      installs: item.installs,
-      ...(item.installsYesterday === undefined ? {} : { installsYesterday: item.installsYesterday }),
-      ...(item.change === undefined ? {} : { change: item.change }),
-    });
+    entries.push({ repository, skillId });
   }
+  if (raw.length > 0 && valid === 0) throw new RequestError(`${label}: unexpected entries`);
   return { entries, refused };
 }
 
@@ -191,18 +184,18 @@ async function readBoard(
   const url = `${baseUrl}${path}`;
   const label = `skills.sh ${path}`;
   const html = await client.getText(url, { accept: 'text/html', maxBytes: maxPageBytes, label });
-  const parsed = rawList.safeParse(extractInitialSkills(html, label));
+  const parsed = z.array(z.unknown()).safeParse(extractInitialSkills(html, label));
   if (!parsed.success) throw new RequestError(`${label}: unexpected entries: ${issueSummary(parsed.error, 'value')}`);
-  return toGitHubEntries(parsed.data, label, log);
+  return parseBoardEntries(parsed.data, label, log);
 }
 
 /** Translates a skills.sh board to the current names of any repositories GitHub reported as renamed. */
 export function currentSkillsSh(board: SkillsShBoard, renames: Renames): SkillsShBoard {
   if (renames.size === 0) return board;
-  const rename = (entries: readonly SkillsShEntry[]): SkillsShEntry[] =>
-    entries.map((entry) => ({ ...entry, repository: currentRepository(entry.repository, renames) }));
-  const [allTime, trending, hot] = [rename(board.allTime), rename(board.trending), rename(board.hot)];
-  return { allTime, trending, hot, ...indexBoards([allTime, trending, hot]), refused: board.refused };
+  const boards = board.boards.map((entries) =>
+    entries.map((entry) => ({ ...entry, repository: currentRepository(entry.repository, renames) })),
+  );
+  return { boards, ...indexBoards(boards), refused: board.refused };
 }
 
 /** Prefers standard `skills/`, then `.agents/skills/`, then `.claude/skills/`, so symlinked copies collapse to one item. */
@@ -214,7 +207,7 @@ function pathPriority(path: string): number {
 }
 
 /** Lookup key in `board.ranks` for a skill candidate, falling back to a sole root skill when the repo holds one skills.sh entry. */
-function candidateKey({ location, name }: Located, board: SkillsShBoard): string | undefined {
+export function skillsShCandidateKey({ location, name }: Located, board: SkillsShBoard): string | undefined {
   const direct = skillsShKey(location, name);
   if (board.ranks.has(direct)) return direct;
   if (location.path !== '') return undefined;
@@ -234,7 +227,7 @@ export function matchSkillsSh(
   const best = new Map<string, { candidate: Located; rank: number }>();
   for (const candidate of candidates) {
     if (candidate.kind !== 'skill') continue;
-    const key = candidateKey(candidate, board);
+    const key = skillsShCandidateKey(candidate, board);
     const rank = key === undefined ? undefined : board.ranks.get(key);
     if (key === undefined || rank === undefined) continue;
     const seen = best.get(key);
@@ -252,23 +245,15 @@ export function matchSkillsSh(
   };
 }
 
-/** Reads the public All time, Trending and Hot pages of skills.sh through its own client, without any GitHub token. */
+/** Reads the public All time, Trending and Hot pages of skills.sh sequentially through its own client, without any GitHub token. */
 export async function readSkillsSh(
   client: HttpClient,
   log: (line: string) => void,
   signal: AbortSignal,
 ): Promise<SkillsShBoard> {
-  const [allTime, trending, hot] = await Promise.all([
-    readBoard(client, boards[0].path, log, signal),
-    readBoard(client, boards[1].path, log, signal),
-    readBoard(client, boards[2].path, log, signal),
-  ]);
-  const refused = allTime.refused + trending.refused + hot.refused;
-  return {
-    allTime: allTime.entries,
-    trending: trending.entries,
-    hot: hot.entries,
-    ...indexBoards([allTime.entries, trending.entries, hot.entries]),
-    refused,
-  };
+  const allTime = await readBoard(client, boardPaths[0], log, signal);
+  const trending = await readBoard(client, boardPaths[1], log, signal);
+  const hot = await readBoard(client, boardPaths[2], log, signal);
+  const boards = [allTime.entries, trending.entries, hot.entries];
+  return { boards, ...indexBoards(boards), refused: allTime.refused + trending.refused + hot.refused };
 }

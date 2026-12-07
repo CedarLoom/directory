@@ -9,6 +9,7 @@ export {
   dateTime,
   gitSha,
   githubAvatarUrl,
+  githubRepository,
   httpsUrl,
   itemId,
   itemName,

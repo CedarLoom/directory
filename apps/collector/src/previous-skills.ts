@@ -1,115 +1,109 @@
-import { itemId, itemName, sourceId } from '@directory/contracts';
+import { httpsUrl, itemId, itemName } from '@directory/contracts';
 import { z } from 'zod';
 import type { Located } from './candidate.ts';
 import type { DataFiles } from './data-files.ts';
-import { type GitHubLocation, locationId, parseRepository, repositoryId } from './github-location.ts';
+import { type GitHubLocation, locationId, parseRepository } from './github-location.ts';
 import { jsonText } from './json-text.ts';
 
-const links = z.looseObject({ source: z.string().optional(), homepage: z.string().optional() });
-const copyFrom = z.looseObject({ path: z.string() }).optional();
-const pluginRecord = z.looseObject({ id: itemId, kind: z.literal('plugin'), links });
-const skillRecord = z.looseObject({
-  id: itemId,
-  name: itemName,
-  kind: z.literal('skill'),
-  links,
-  container: itemId.optional(),
-  listedIn: z.array(itemId).optional(),
-  provenance: z.array(sourceId).optional(),
-  copyFrom,
-});
+const skillFilePrefix = 'records/skill/';
+const treePrefix = '/tree/';
 
-const treePattern = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/tree\/(.+)$/;
-
-function splitTreeRest(rest: string, knownPath?: string): { ref: string; path: string } | undefined {
-  if (knownPath !== undefined && knownPath !== '' && rest.endsWith(`/${knownPath}`)) {
-    const ref = rest.slice(0, -(knownPath.length + 1));
-    return ref === '' ? undefined : { ref, path: knownPath };
+function matchesLocationId(location: GitHubLocation, id: string): boolean {
+  try {
+    return locationId(location) === id;
+  } catch {
+    return false;
   }
-  const slash = rest.indexOf('/');
-  if (slash <= 0 || slash === rest.length - 1) return undefined;
-  return { ref: rest.slice(0, slash), path: rest.slice(slash + 1) };
 }
 
-/** Recovers `{ owner, repo, path, ref }` from a record's GitHub source link, using `copyFrom.path` when a ref holds `/`. */
-export function locationFromSourceLink(source: string | undefined, knownPath?: string): GitHubLocation | undefined {
-  if (source === undefined) return undefined;
-  const tree = treePattern.exec(source);
-  if (tree === null) {
-    const repository = parseRepository(source);
-    return repository === undefined ? undefined : { ...repository, path: '', ref: 'HEAD' };
+function matchTreeLocation(
+  repository: Pick<GitHubLocation, 'owner' | 'repo'>,
+  treeRest: string,
+  id: string,
+): GitHubLocation | undefined {
+  for (let slash = treeRest.indexOf('/'); slash !== -1; slash = treeRest.indexOf('/', slash + 1)) {
+    const ref = treeRest.slice(0, slash);
+    const path = treeRest.slice(slash + 1);
+    if (ref === '' || path === '') continue;
+    const location: GitHubLocation = { ...repository, ref, path };
+    if (matchesLocationId(location, id)) return location;
   }
-  const repository = parseRepository(tree[1] ?? '');
-  const parts = splitTreeRest(tree[2] ?? '', knownPath);
-  return repository === undefined || parts === undefined ? undefined : { ...repository, ...parts };
+  return undefined;
+}
+
+/** Recovers a GitHub location from a record's `links.source`, verifying every `/` split of `/tree/<ref>/<path>` against `id`. */
+export function locationFromSourceLink(source: string, id: string): GitHubLocation | undefined {
+  let url: URL;
+  try {
+    url = new URL(source);
+  } catch {
+    return undefined;
+  }
+  if (url.hostname !== 'github.com') return undefined;
+  const [owner, repo, ...rest] = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
+  const repository = owner === undefined || repo === undefined ? undefined : parseRepository(`${owner}/${repo}`);
+  if (repository === undefined) return undefined;
+  if (rest.length === 0) {
+    const root: GitHubLocation = { ...repository, path: '', ref: 'HEAD' };
+    return matchesLocationId(root, id) ? root : undefined;
+  }
+  const tail = `/${rest.join('/')}`;
+  return tail.startsWith(treePrefix) ? matchTreeLocation(repository, tail.slice(treePrefix.length), id) : undefined;
 }
 
 export interface PreviousSkills {
-  /** Skill candidates recovered from the previous run's published records, ready to re-verify on GitHub. */
   candidates: Located[];
-  /** Plugin container locations recovered from the previous run so manifest licenses still apply. */
-  containers: Map<string, GitHubLocation>;
+  /** Previously published skills whose manifest license came from a shared plugin folder without a single container id. */
+  sharedManifestIds: ReadonlySet<string>;
 }
 
-/** Recovers the GitHub location of every published plugin record in `previous`, keyed by plugin id. */
-function previousPluginLocations(previous: DataFiles): Map<string, GitHubLocation> {
-  const locations = new Map<string, GitHubLocation>();
-  for (const [path, text] of previous) {
-    if (!path.startsWith('records/plugin/')) continue;
-    const parsed = jsonText.pipe(pluginRecord).safeParse(text);
-    if (!parsed.success) continue;
-    const location = locationFromSourceLink(parsed.data.links.source);
-    if (location !== undefined) locations.set(parsed.data.id, location);
-  }
-  return locations;
-}
+const storedSkill = jsonText.pipe(
+  z.object({
+    id: itemId,
+    links: z.object({ source: httpsUrl.optional() }),
+    container: itemId.optional(),
+    license: z.object({ source: z.string() }),
+  }),
+);
+type StoredSkill = z.infer<typeof storedSkill>;
 
-function resolveContainer(
-  container: string,
-  location: GitHubLocation,
-  plugins: ReadonlyMap<string, GitHubLocation>,
-): GitHubLocation | undefined {
-  return (
-    plugins.get(container) ??
-    (container === repositoryId(location) ? { ...location, path: '', ref: 'HEAD' } : undefined)
-  );
-}
-
-function toPreviousCandidate(record: z.infer<typeof skillRecord>, location: GitHubLocation): Located {
-  const { source, homepage } = record.links;
+function toPreviousCandidate(record: StoredSkill, source: string, location: GitHubLocation): Located | undefined {
+  const folder = location.path === '' ? location.repo : (location.path.split('/').at(-1) ?? location.repo);
+  const name = itemName.safeParse(folder);
+  if (!name.success) return undefined;
   return {
     kind: 'skill',
     id: record.id,
-    name: record.name,
-    links: { ...(source === undefined ? {} : { source }), ...(homepage === undefined ? {} : { homepage }) },
+    name: name.data,
+    links: { source },
     location,
     ...(record.container === undefined ? {} : { container: record.container }),
-    listedIn: record.listedIn ?? [],
-    provenance: record.provenance ?? ['github'],
+    listedIn: [],
+    provenance: ['github'],
   };
 }
 
 /**
- * Reads previously published live skills from `previous` so they stay listed across runs while they still exist on
- * GitHub and are not excluded. A skill whose container plugin cannot be located is left out so its manifest license
- * cannot be skipped.
+ * Recovers previously published skills from the prior data folder so live skills stay listed across runs.
+ * Folder names are derived from each skill's GitHub path (never from saved frontmatter names), and `listedIn` /
+ * `provenance` are left fresh so delisted marketplace memberships never stick.
  */
 export function readPreviousSkills(previous: DataFiles): PreviousSkills {
-  const plugins = previousPluginLocations(previous);
   const candidates: Located[] = [];
-  const containers = new Map<string, GitHubLocation>();
-  for (const [path, text] of previous) {
-    if (!path.startsWith('records/skill/')) continue;
-    const record = jsonText.pipe(skillRecord).safeParse(text).data;
-    if (record === undefined) continue;
-    const location = locationFromSourceLink(record.links.source, record.copyFrom?.path);
-    if (location === undefined || locationId(location) !== record.id) continue;
-    if (record.container !== undefined) {
-      const containerLocation = resolveContainer(record.container, location, plugins);
-      if (containerLocation === undefined) continue;
-      containers.set(record.container, containerLocation);
-    }
-    candidates.push(toPreviousCandidate(record, location));
+  const sharedManifestIds = new Set<string>();
+  for (const [file, text] of previous) {
+    if (!file.startsWith(skillFilePrefix) || !file.endsWith('.json')) continue;
+    const parsed = storedSkill.safeParse(text);
+    if (!parsed.success) continue;
+    const record = parsed.data;
+    const source = record.links.source;
+    if (source === undefined) continue;
+    const location = locationFromSourceLink(source, record.id);
+    if (location === undefined) continue;
+    const candidate = toPreviousCandidate(record, source, location);
+    if (candidate === undefined) continue;
+    candidates.push(candidate);
+    if (record.container === undefined && record.license.source === 'manifest') sharedManifestIds.add(record.id);
   }
-  return { candidates, containers };
+  return { candidates, sharedManifestIds };
 }

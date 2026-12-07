@@ -9,15 +9,22 @@ const sourceFiles: Record<ItemKind, string> = {
   'mcp-server': 'README.md',
 };
 
-/** The source text of each record's summary; undefined for a missing, binary or too large file. */
+/** The source text of each record's summary; reuses texts already read (`known`) and reads only the rest. */
 export async function readSummarySources(
   client: HttpClient,
   records: readonly ItemRecord[],
+  known: ReadonlyMap<string, string> = new Map(),
 ): Promise<(string | undefined)[]> {
+  const missing = records.map((record, index) => ({ record, index })).filter(({ record }) => !known.has(record.id));
   const reads = await readItemFiles(
     client,
-    records.map(({ kind, location }) => ({ location, file: sourceFiles[kind] })),
+    missing.map(({ record: { kind, location } }) => ({ location, file: sourceFiles[kind] })),
     false,
   );
-  return reads.map(({ file }) => (file === 'too-large' ? undefined : file.text));
+  const texts: (string | undefined)[] = records.map(({ id }) => known.get(id));
+  for (const [at, { index }] of missing.entries()) {
+    const file = reads[at]?.file;
+    texts[index] = file === undefined || file === 'too-large' ? undefined : file.text;
+  }
+  return texts;
 }

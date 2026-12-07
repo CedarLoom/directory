@@ -98,8 +98,9 @@ function Places() {
     <Text>
       <Trans id="method.places">
         Skills grow up to 2,000 places. Previously listed skills stay while they remain live on GitHub and are not
-        excluded. Each daily run also reads the public All time, Trending and Hot lists on skills.sh and adds up to 100
-        new skills across all three lists, alongside GitHub topic and plugin skills filled in turns by repository stars.
+        excluded. Each daily run reads the public All time, Trending and Hot lists on skills.sh and adds up to 100 new
+        skills across all three lists, and fills up to 300 baseline places in turns by repository stars when fewer than
+        300 skills stay from earlier runs.
       </Trans>
     </Text>
   );

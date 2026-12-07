@@ -25,9 +25,9 @@ const defaultExclusions = fileURLToPath(new URL('../../../curation/exclusions.js
 const correctionsPath = fileURLToPath(new URL('../../../curation/corrections.json', import.meta.url));
 const rubricsFolder = fileURLToPath(new URL('../../../rubrics', import.meta.url));
 const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
-// A hard cap well under the 1,000 requests per hour of the workflow token; repository facts take one request per 50 registry servers,
+// A hard cap under the 1,000 requests per hour of the workflow token; repository facts take one request per 50 registry servers,
 // and two more per 25 whose root license GitHub cannot name.
-const requestCap = 600;
+const requestCap = 800;
 // GitHub's secondary limit allows 900 REST points per minute; one request per second stays far below it.
 const requestIntervalMs = 1000;
 // GitHub ends an API request after 10 seconds: https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#timeouts
@@ -146,11 +146,14 @@ program
 program
   .command('collect')
   .description(
-    'Reads the sources, the MCP Registry and GitHub, builds the records of every kind and prints the run report.',
+    'Reads the sources, the MCP Registry, skills.sh and GitHub, builds the records of every kind and prints the run report.',
   )
   .option('--dry-run', 'print the run report as JSON and write nothing')
   .option('--out <folder>', 'writes every data file of the run into this folder')
-  .option('--previous <folder>', 'the published data folder: the run keeps the bytes of unchanged files')
+  .option(
+    '--previous <folder>',
+    'the published data folder: the run keeps unchanged bytes and previously published live skills',
+  )
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
   .action(async ({ dryRun, out, previous: previousFolder, exclusions }) => {
     if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');

@@ -142,6 +142,18 @@ function attempt<T>(id: string, refuse: Refuse, build: () => T | undefined): T[]
   }
 }
 
+/** The skills an inspection found in a place, with the skills at the plugin's component locations when they were read. */
+export function skillCandidates(
+  place: InspectedPlace,
+  inspection: Inspection,
+  refuse: Refuse,
+  components?: ComponentItems,
+): Candidate[] {
+  return skillPaths(place, inspection, components).flatMap(({ path, name }) =>
+    attempt(`${repositoryId(place.location)} skill`, refuse, () => skillCandidate(place, path, name)),
+  );
+}
+
 /**
  * The skills and, at a topic repository's root, the marketplace an inspection found, with the skills at the plugin's
  * component locations when they were read.
@@ -153,9 +165,7 @@ export function inspectionCandidates(
   components?: ComponentItems,
 ): Candidate[] {
   const { marketplace } = inspection.files;
-  const items = skillPaths(place, inspection, components).flatMap(({ path, name }) =>
-    attempt(`${repositoryId(place.location)} skill`, refuse, () => skillCandidate(place, path, name)),
-  );
+  const items = skillCandidates(place, inspection, refuse, components);
   if (marketplace === undefined || place.container !== undefined) return items;
   return [
     ...attempt(repositoryId(place.location), refuse, () => marketplaceCandidates(place, marketplace, refuse)).flat(),
