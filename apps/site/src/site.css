@@ -55,6 +55,7 @@ body {
 .disclosure summary,
 .card-aside a,
 .facts-list a,
+.copy-button,
 .link-row a,
 .mantine-Table-td a,
 .kind-counts a,
@@ -277,6 +278,8 @@ body {
 
 /* A long repository or plugin name scrolls inside the block, never the page. */
 .install-commands {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   padding: var(--space-sm);
   overflow-x: auto;
@@ -334,9 +337,11 @@ body {
   align-items: center;
 }
 
-/* In the list a wrapped line would make the row taller; the table scrolls instead. */
-.mantine-Table-td .safety-line {
-  flex-wrap: nowrap;
+/* In the wide list a wrapped line would make the row taller; the table scrolls instead. */
+@media (min-width: 48em) {
+  .mantine-Table-td .safety-line {
+    flex-wrap: nowrap;
+  }
 }
 
 /* Subgrid rows line the flag texts up behind badges of different widths. */

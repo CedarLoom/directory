@@ -12,6 +12,7 @@ import { PluginContents } from './PluginContents.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
 import { ScoreHistory } from './ScoreHistory.tsx';
+import { SkillCopy } from './SkillCopy.tsx';
 import { WhyScore } from './WhyScore.tsx';
 
 function Links({ links }: { links: ItemRecord['links'] }) {
@@ -36,6 +37,18 @@ function Links({ links }: { links: ItemRecord['links'] }) {
   );
 }
 
+// The skill name rule of Claude Code; an author's name with `/` or `..` would point the copy elsewhere.
+const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** A plugin's catalogs with their install commands, or a skill's folder at a commit; nothing without either. */
+function Install({ record, catalogs }: { record: ItemRecord; catalogs: readonly string[] }) {
+  if (record.kind === 'plugin' && record.installs !== undefined)
+    return <PluginInstalls installs={record.installs} pin={record.pin} catalogs={catalogs} />;
+  if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
+    return <SkillCopy name={record.name} copyFrom={record.copyFrom} />;
+  return null;
+}
+
 /** Why the item has its score, the score breakdown and the score history. */
 function ScoreParts({ item: { record, rubric, history } }: { item: Item }) {
   return (
@@ -57,7 +70,7 @@ function ScoreParts({ item: { record, rubric, history } }: { item: Item }) {
 
 /**
  * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents, why it has its score, the score breakdown and history. On a narrow screen the sidebar follows the summary.
+ * contents or a skill's folder to copy, why it has its score, the score breakdown and history. On a narrow screen the sidebar follows the summary.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -75,9 +88,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
       <ItemFacts record={record} popularity={popularity} rubric={rubric} />
       <Stack gap="lg" className="item-main">
         <Links links={record.links} />
-        {record.kind === 'plugin' && record.installs !== undefined && (
-          <PluginInstalls installs={record.installs} catalogs={catalogs} />
-        )}
+        <Install record={record} catalogs={catalogs} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
         <ScoreParts item={item} />
         <Text size="sm" c="dimmed">
