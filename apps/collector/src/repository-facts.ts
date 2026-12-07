@@ -1,5 +1,6 @@
 import { gitSha, tag as recordTag, versionLabel } from '@directory/contracts';
 import { z } from 'zod';
+import { byCodeUnits } from './code-unit-order.ts';
 import type { Repository } from './github-contents.ts';
 import { queryEach } from './github-graphql.ts';
 import { parseRepository, repositoryId } from './github-location.ts';
@@ -84,7 +85,7 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
     topics: answer.repositoryTopics.nodes
       .map(({ topic }) => topic.name)
       .filter((name) => recordTag.safeParse(name).success)
-      .toSorted(),
+      .toSorted(byCodeUnits),
   };
 }
 
