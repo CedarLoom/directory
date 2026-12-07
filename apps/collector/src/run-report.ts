@@ -23,7 +23,7 @@ const summaryRun = z.strictObject({
   generated: count,
   /** Of those, the summaries of items whose record of the last run held none, new items included. */
   gained: count,
-  /** Summaries of the last run whose source texts and model are unchanged. */
+  /** Summaries of the last run whose source texts and prompt are unchanged. */
   reused: count,
   /**
    * Summaries of the last run kept unchecked: for unchanged source texts past the call cap or after a refused or

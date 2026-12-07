@@ -37,7 +37,7 @@ export class SummaryApiError extends Error {
 export type SummaryModel = (request: SummaryRequest) => Promise<SummaryAnswer>;
 
 export interface SummarySettings {
-  /** The Claude API; absent without an API key, so the run keeps the summaries of the last run and adds none. */
+  /** The summary model's API; absent without its API key, so the run keeps the summaries of the last run and adds none. */
   generate: SummaryModel | undefined;
   model: string;
   /** The most requests to the model in one run. */
@@ -228,21 +228,23 @@ async function ask({ settings, run, log }: SummaryStep, record: ItemRecord, sour
   }
 }
 
-/** The record with the last run's summary or dropped answer when its source text, model and prompt are unchanged. */
+/** The record with the last run's summary when its texts and prompt are unchanged, or its dropped answer for the same model. */
 function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
   { summary, dropped }: Previous,
   sourceHash: string,
 ): ItemRecord | undefined {
-  const same = (last: DroppedSummary | undefined) =>
-    last?.sourceHash === sourceHash && last.model === settings.model && last.promptVersion === promptVersion;
-  if (same(summary)) {
+  if (summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion) {
     run.reused += 1;
     return withSummary(record, summary);
   }
   // The same text goes to the same model and prompt only once, so an answer that keeps being dropped uses no call.
-  if (same(dropped)) {
+  if (
+    dropped?.sourceHash === sourceHash &&
+    dropped.model === settings.model &&
+    dropped.promptVersion === promptVersion
+  ) {
     run.dropped += 1;
     return withDropped(record, dropped);
   }
@@ -327,9 +329,9 @@ export interface SummaryOptions {
 }
 
 /**
- * Adds a summary to each record from its own text and its repository's description: the last run's when these texts,
- * the model and the prompt are unchanged, else a new one from the model, one request at a time up to the call cap and
- * the time budget, unless the model's answer for the same texts was dropped before.
+ * Adds a summary to each record from its own text and its repository's description: the last run's when these texts
+ * and the prompt are unchanged, whatever model wrote it, else a new one from the model, one request at a time up to
+ * the call cap and the time budget, unless the model's answer for the same texts was dropped before.
  * Past the cap or the budget and after a refused or failed request, the last run's summary stays for a source text that
  * did not change; without an API key, whose run reads no source text, every one stays.
  */

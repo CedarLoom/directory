@@ -275,9 +275,11 @@ function Summaries() {
         <List.Item>
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
-            words, which a Claude model writes from the item's README, from the SKILL.md of a skill or from the own file
-            of an agent or output style, and from the description of its repository on GitHub where the Directory reads
-            one, which it does not publish. The page names the model and the date it wrote the summary.
+            words, written from the item's README, from the SKILL.md of a skill or from the own file of an agent or
+            output style, and from the description of its repository on GitHub where the Directory reads one, which it
+            does not publish. Claude Haiku wrote the initial summaries, and Gemini writes summaries in the daily refresh
+            for items without one and for items whose text or instructions changed. Each item page names the model and
+            the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>
@@ -291,7 +293,7 @@ function Summaries() {
           <Trans id="method.summaries.checked">
             A summary is published only as plain text of at most two sentences and 300 characters, with no link,
             Markdown, HTML or word that claims the item is safe, official or endorsed; one that fails these checks is
-            left out. A summary is written again only when these texts, the model or the model's instructions change.
+            left out. A summary is written again only when these texts or the model's instructions change.
           </Trans>
         </List.Item>
         <List.Item>
