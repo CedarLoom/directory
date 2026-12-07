@@ -181,6 +181,17 @@
       ],
       "additionalProperties": false
     },
+    "ownerAvatarUrl": {
+      "description": "The avatar of the owner of the repository the item lives in.",
+      "type": "string",
+      "pattern": "^https:\\/\\/avatars\\.githubusercontent\\.com\\/u\\/[0-9]{1,20}\\?(?:u=[0-9a-f]{40}&)?v=[0-9]{1,3}$"
+    },
+    "itemLastCommit": {
+      "description": "The date of the last commit at the item's ref that touched its folder or file, its whole repository at the root.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
     "popularity": {
       "type": "array",
       "items": {
@@ -576,6 +587,32 @@
         "scripts",
         "references",
         "assets"
+      ],
+      "additionalProperties": false
+    },
+    "copyFrom": {
+      "description": "The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.",
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]{1,39}\\/[A-Za-z0-9._-]{1,100}$"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$",
+          "description": "The skill folder in the repository; empty for the repository root."
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "required": [
+        "repository",
+        "path",
+        "commit"
       ],
       "additionalProperties": false
     }

@@ -19,6 +19,7 @@ import {
 import { readComponentFiles, readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
 import { type ItemFile, readItemFiles } from './item-files.ts';
+import { withLastCommits } from './item-last-commits.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
 import { detectedLicenseFileNames, licenseFileNames, UnknownLicenseError } from './license-class.ts';
 import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
@@ -898,7 +899,7 @@ export async function collect(
   const all = mergeCandidates([...sourced, ...found, ...topicFound]);
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
-  const { records, run: summaries } = await withSummaries(client, built, options);
+  const { records, run: summaries } = await withSummaries(client, await withLastCommits(client, built), options);
   const report: RunReport = {
     format: 'directory-run-report',
     schemaVersion: 7,
