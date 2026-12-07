@@ -183,6 +183,8 @@ declare module '@lingui/core' {
       | 'item.signal'
       | 'item.skillCopyFolder'
       | 'item.skillCopyNote'
+      | 'item.skillInstallCommand'
+      | 'item.skillInstallNote'
       | 'item.source'
       | 'item.starsCounted'
       | 'item.starsLabel'
