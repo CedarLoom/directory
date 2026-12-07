@@ -1,5 +1,6 @@
 import {
   agentRecord,
+  gitSha,
   hookRecord,
   type ItemRecord as RecordValue,
   marketplaceRecord,
@@ -201,6 +202,18 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
   );
 }
 
+/** The commit a location names, or the default branch head the run read for `HEAD`; a branch or tag names none. */
+function locationCommit(ref: string, headSha: string | undefined): string | undefined {
+  if (gitSha.safeParse(ref).success) return ref;
+  return ref === 'HEAD' ? headSha : undefined;
+}
+
+/** The skill folder at a known commit. */
+function copyFrom({ owner, repo, path, ref }: GitHubLocation, headSha: string | undefined) {
+  const commit = locationCommit(ref, headSha);
+  return commit === undefined ? {} : { copyFrom: { repository: `${owner}/${repo}`, path, commit } };
+}
+
 function skill(input: InputOf<'skill'>, runDate: string) {
   const analysis = analyzeSkill(input.text);
   // The scoring-only facts stay out of the record.
@@ -225,6 +238,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
       kind: 'skill',
       ...facts,
       files: input.folders,
+      ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
     },
     runDate,
   );
