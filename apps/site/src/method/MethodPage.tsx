@@ -372,21 +372,32 @@ function LicenseFacts() {
       whose template in the SPDX License List 3.29 its text matches once whitespace, case, dash and quote styles, the
       spaces next to punctuation, title lines that hold only words of the license's name or id and a version, and
       copyright notices are set aside as the SPDX matching guidelines describe; the templates are those of the licenses
-      GitHub detects, their earlier versions and other licenses items state. A copyright notice opens with Copyright (c)
-      or Copyright ©, or with Copyright, (c) or © and then a year or a placeholder in brackets, and may name its holders
-      in any case or script; an email address in it, or a web address that opens with http or www, is not read for words
-      of terms. The next line is set aside with it when it holds no word of terms and continues the notice: the notice
-      ends with a comma, and, the, of or &; or the notice ends with Inc., Corp., Ltd. or Co., or the line opens with a
-      digit, and the line's first sentence holds a comma and each of its words opens with a capital or a digit, as in an
-      address. Any other line after a notice is kept. A copyright line that holds a word of terms, such as only,
-      commercial, NC, proprietary, confidential, evaluation, trial, expires, internal, not, prohibited, restricted or
-      permission, is kept, so the text matches no template. Terms in other words, such as "ask first", pass as a
-      holder's name and do not change the match. A part that a template leaves free, such as the copyright holders in
-      MIT's warranty disclaimer, takes any text, so terms added there do not change the match. A license file that
-      matches none of the templates, and one of several license files in the folder, is recorded without an SPDX id.
-      SPDX ids match in any case and are recorded as the SPDX License List writes them. An expression takes the class of
-      its most permissive part when OR joins its parts and of its least permissive part when AND joins them. "No license
-      detected" means that none of these was found, not that the item has no license.
+      GitHub detects, their earlier versions and other licenses items state.
+    </Trans>
+  );
+}
+
+function LicenseNoticeFacts() {
+  return (
+    <Trans id="method.licenseNoticeFacts">
+      A copyright notice opens with Copyright (c) or Copyright ©, or with Copyright, (c) or © and then a year or a
+      placeholder in brackets, and may name its holders in any case or script; an email address in it, or a web address
+      that opens with http or www, is not read for words of terms. Up to three next lines are set aside with it, one
+      after another, when each holds no word of terms and continues the notice so far: the notice ends with a comma,
+      and, the, of or &; or the notice ends with Inc., Corp., Ltd. or Co., or the line opens with a digit, and the
+      line's first sentence holds a comma and each of its words opens with a capital or a digit, as in an address. Any
+      other line after a notice is kept. A notice within a line of license text, license text on a line the notice wraps
+      onto and an added line such as ACCEPT keep a text from matching, and so does The names where the Apache 1.0 and
+      1.1 templates allow The name or The name(s); for these reasons the SPDX sample texts of AGPL-1.0, Apache-1.0,
+      Apache-1.1, GPL-2.0, LPPL-1.3a and Python-2.0.1 match no template. A copyright line that holds a word of terms,
+      such as only, commercial, NC, proprietary, confidential, evaluation, trial, expires, internal, not, prohibited,
+      restricted or permission, is kept, so the text matches no template. Terms in other words, such as "ask first",
+      pass as a holder's name and do not change the match. A part that a template leaves free, such as the copyright
+      holders in MIT's warranty disclaimer, takes any text, so terms added there do not change the match. A license file
+      that matches none of the templates, and one of several license files in the folder, is recorded without an SPDX
+      id. SPDX ids match in any case and are recorded as the SPDX License List writes them. An expression takes the
+      class of its most permissive part when OR joins its parts and of its least permissive part when AND joins them.
+      "No license detected" means that none of these was found, not that the item has no license.
     </Trans>
   );
 }
@@ -438,6 +449,9 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
         </summary>
         <Text>
           <LicenseFacts />
+        </Text>
+        <Text>
+          <LicenseNoticeFacts />
         </Text>
       </details>
     </section>
