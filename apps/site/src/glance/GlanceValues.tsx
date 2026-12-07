@@ -6,6 +6,16 @@ import type { FlagSeverity, TopSeverity } from '../flag-severity.ts';
 import { scoreBandLabels, severityCountLabels } from '../labels.ts';
 import { scoreBand } from '../score-band.ts';
 
+/** A label and its value in a list of facts, `<dl>`. */
+export function GlanceFact({ label, children }: { label: ReactNode; children: ReactNode }) {
+  return (
+    <div className="glance-fact">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
 /** The score with its band named in words, so the band color is never the only sign of it. */
 export function ScoreBadge({ score }: { score: number | undefined }) {
   const { i18n } = useLingui();
@@ -17,16 +27,6 @@ export function ScoreBadge({ score }: { score: number | undefined }) {
       <span>{i18n._(scoreBandLabels[band])}</span>
     </span>
   );
-}
-
-export function LastPush({ pushedAt }: { pushedAt: string | undefined }) {
-  const { i18n } = useLingui();
-  if (pushedAt === undefined) return <Trans id="list.notKnown">not known</Trans>;
-  return i18n.date(pushedAt, { dateStyle: 'medium', timeZone: 'UTC' });
-}
-
-export function OfficialListing({ listed }: { listed: boolean }) {
-  return listed ? <Trans id="list.listed">listed</Trans> : <Trans id="list.notListed">not listed</Trans>;
 }
 
 const severityIcons = {

@@ -5,7 +5,7 @@ import { licenseClasses, maintenanceStates } from './vocabulary.ts';
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
 
-export const columnIds = [
+export const sortIds = [
   'score',
   'name',
   'repository',
@@ -17,7 +17,7 @@ export const columnIds = [
   'stars',
   'starsGained30d',
 ] as const;
-export type ColumnId = (typeof columnIds)[number];
+export type SortId = (typeof sortIds)[number];
 
 export const defaultSearch = {
   q: '',
@@ -32,16 +32,6 @@ export const defaultSearch = {
   noFlags: false,
   official: false,
   sort: 'score.desc',
-  cols: [
-    'score',
-    'name',
-    'repository',
-    'kind',
-    'licenseClass',
-    'pushedAt',
-    'listedOfficial',
-    'flagCount',
-  ] as ColumnId[],
   page: 1,
 };
 
@@ -54,7 +44,7 @@ function bound(schema: z.ZodNumber) {
   return schema.optional().catch(undefined);
 }
 
-/** The list route's search parameters: the whole table state, so a reload or a shared link restores it. */
+/** The list route's search parameters: the whole list state, so a reload or a shared link restores it. */
 export const listSearch = z.object({
   q: field(z.string().max(200), defaultSearch.q),
   tag: field(z.string().max(64), defaultSearch.tag),
@@ -67,10 +57,9 @@ export const listSearch = z.object({
   gainMin: bound(z.int()),
   noFlags: field(z.boolean(), defaultSearch.noFlags),
   official: field(z.boolean(), defaultSearch.official),
-  sort: field(z.string().regex(new RegExp(`^(?:${columnIds.join('|')})\\.(?:asc|desc)$`)), defaultSearch.sort),
-  cols: field(z.array(z.enum(columnIds)).min(1), defaultSearch.cols),
+  sort: field(z.string().regex(new RegExp(`^(?:${sortIds.join('|')})\\.(?:asc|desc)$`)), defaultSearch.sort),
   page: field(z.int().min(1), defaultSearch.page),
 });
 
 export type ListSearch = z.output<typeof listSearch>;
-export type ListFilters = Omit<ListSearch, 'sort' | 'cols' | 'page'>;
+export type ListFilters = Omit<ListSearch, 'sort' | 'page'>;

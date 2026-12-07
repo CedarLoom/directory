@@ -53,7 +53,8 @@ body {
 .site-header a,
 .site-footer a,
 .disclosure summary,
-.sort-button,
+.card-aside a,
+.facts-list a,
 .link-row a,
 .mantine-Table-td a,
 .kind-counts a,
@@ -94,55 +95,115 @@ body {
   margin-block-end: var(--space-sm);
 }
 
-.sort-button {
-  gap: var(--space-2xs);
-  font-weight: 600;
-  white-space: nowrap;
+.sort-select {
+  max-inline-size: 24rem;
 }
 
-[data-numeric] .sort-button {
-  flex-direction: row-reverse;
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.list-row {
+.item-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  block-size: 100%;
 }
 
-/* Part of the item link that covers its row, so the whole row opens the item. */
-.row-cover {
+.card-name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+/* Part of the item link that covers its card, so the whole card opens the item. */
+.card-cover {
   position: absolute;
   inset: 0;
 }
 
-.list-row:hover .row-name {
+.item-card:hover .card-name a {
   text-decoration: underline;
 }
 
-.list-row:has(:focus-visible) {
-  background-color: var(--tr-hover-bg);
+.item-card:has(:focus-visible) {
+  background-color: var(--surface-alt);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-sm);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-sm);
 }
 
 /* Above the item link's cover, so the repository link stays a link of its own. */
-.row-aside {
+.card-aside {
   position: relative;
   z-index: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-.row-aside a {
+.card-aside a {
   color: var(--muted);
 }
 
-.cell-text {
-  max-inline-size: 20rem;
+.card-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
 }
 
-/* One line per row where the screen is wide enough; the title holds the full text. */
-@media (min-width: 48em) {
-  .cell-text {
-    min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.card-tags li {
+  padding-inline: var(--space-xs);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+  color: var(--muted);
+}
+
+.item-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.facts-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+}
+
+@media (width >= 62em) {
+  .item-page {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .item-facts {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
   }
 }
 
@@ -205,19 +266,13 @@ body {
 }
 
 /* The boxed blocks: a raised surface with the rounded corners of the CedarLoom sites. */
-.glance,
+.item-card,
+.item-facts,
 .tile {
   padding: var(--space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-default);
   background: var(--surface);
-}
-
-.glance {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--space-sm) var(--space-md);
-  margin: 0;
 }
 
 /* A long repository or plugin name scrolls inside the block, never the page. */

@@ -41,7 +41,7 @@ msgstr "{0} below {1}"
 #. js-lingui-explicit-id
 #. placeholder {0}: shown.length
 #. placeholder {1}: rows.length
-#: src/list/ListPage.tsx:73
+#: src/list/ListPage.tsx:112
 msgid "list.count"
 msgstr "{0} of {1} items"
 
@@ -71,6 +71,11 @@ msgid "severityCount.high"
 msgstr "{count} serious"
 
 #. js-lingui-explicit-id
+#: src/list/ListPage.tsx:61
+msgid "list.sortOption"
+msgstr "{field}, {order}"
+
+#. js-lingui-explicit-id
 #: src/glance/GlanceValues.tsx:53
 msgid "glance.flags"
 msgstr "{flagCount, plural, =0 {No flags} one {# flag} other {# flags}}"
@@ -86,7 +91,7 @@ msgid "method.rubricHeading"
 msgstr "{kind}, rubric {version}"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:60
+#: src/item/PluginContents.tsx:25
 msgid "item.namesAndMore"
 msgstr "{list} and {more} more"
 
@@ -126,9 +131,9 @@ msgid "method.gate"
 msgstr "{signals}: no points without {gate}, so an empty item gets none."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:148
-msgid "item.stars"
-msgstr "{stars} stars on the whole repository, counted {date}"
+#: src/item/ItemFacts.tsx:106
+msgid "item.starsCounted"
+msgstr "{stars}, counted {date}"
 
 #. js-lingui-explicit-id
 #: src/item/WhyScore.tsx:70
@@ -206,7 +211,7 @@ msgid "signal.alwaysOnComponents"
 msgstr "Always-on components"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:105
+#: src/item/PluginContents.tsx:42
 msgid "item.agentInheritsAllTools"
 msgstr "An agent names no tools, so it can use every tool of the session."
 
@@ -236,9 +241,19 @@ msgid "maintenance.archived"
 msgstr "Archived"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:45
+#: src/item/ItemFacts.tsx:91
 msgid "item.archived"
 msgstr "Archived"
+
+#. js-lingui-explicit-id
+#: src/labels.ts:219
+msgid "sort.asc"
+msgstr "ascending"
+
+#. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:117
+msgid "item.author"
+msgstr "Author"
 
 #. js-lingui-explicit-id
 #: src/labels.ts:173
@@ -296,7 +311,7 @@ msgid "site.description"
 msgstr "Claude Code plugins, skills, agents, hooks, MCP servers and output styles, scored by an open rubric."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:119
+#: src/item/ItemFacts.tsx:59
 msgid "item.codex"
 msgstr "Codex"
 
@@ -306,17 +321,7 @@ msgid "method.contentFacts.codex"
 msgstr "Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, and a skill whose SKILL.md frontmatter has a name and a description, the two fields Codex requires. Nothing is installed or run, so an item without this fact may still work in Codex."
 
 #. js-lingui-explicit-id
-#: src/list/ColumnChooser.tsx:16
-msgid "columns.label"
-msgstr "Columns"
-
-#. js-lingui-explicit-id
-#: src/list/ListPage.tsx:85
-msgid "list.columns"
-msgstr "Columns"
-
-#. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:78
+#: src/item/PluginContents.tsx:61
 msgid "item.commands"
 msgstr "Commands"
 
@@ -331,7 +336,7 @@ msgid "signal.recentCommits"
 msgstr "Commits in the last 90 days"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:34
+#: src/item/ItemFacts.tsx:87
 msgid "item.recentCommits"
 msgstr "Commits in the last 90 days"
 
@@ -351,12 +356,17 @@ msgid "flag.mcp-remote"
 msgstr "Connects to a remote MCP server."
 
 #. js-lingui-explicit-id
+#: src/item/PluginContents.tsx:77
+msgid "item.contentsHeading"
+msgstr "Contents"
+
+#. js-lingui-explicit-id
 #: src/labels.ts:39
 msgid "license.copyleft"
 msgstr "Copyleft"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:107
+#: src/item/ItemPage.tsx:84
 msgid "item.dataAsOf"
 msgstr "Data as of {changedAt}; last collector run {runDate}."
 
@@ -391,6 +401,11 @@ msgid "flag.agent-inherits-all-tools"
 msgstr "Declares no tools, so it can use every tool of the session."
 
 #. js-lingui-explicit-id
+#: src/labels.ts:218
+msgid "sort.desc"
+msgstr "descending"
+
+#. js-lingui-explicit-id
 #: src/labels.ts:171
 msgid "signal.descriptionLength"
 msgstr "Description length"
@@ -416,7 +431,7 @@ msgid "toolClass.write"
 msgstr "Edit files"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:232
+#: src/labels.ts:237
 msgid "group.evals"
 msgstr "Evals"
 
@@ -436,12 +451,17 @@ msgid "signal.versionPinned"
 msgstr "Exact package versions"
 
 #. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:159
+msgid "item.factsHeading"
+msgstr "Facts"
+
+#. js-lingui-explicit-id
 #: src/home/Tile.tsx:43
 msgid "home.tile.empty"
 msgstr "Fewer than 3 items fit this list in the current data."
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:79
+#: src/list/ListPage.tsx:118
 msgid "list.filters"
 msgstr "Filters"
 
@@ -456,12 +476,12 @@ msgid "home.new.window"
 msgstr "First listed in the 7 days to {dataDate}, by score."
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:26
+#: src/list/ListPage.tsx:27
 msgid "list.firstPage"
 msgstr "First page"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:52
+#: src/item/ItemFacts.tsx:48
 msgid "item.flagsNote"
 msgstr "Flags point at patterns that need care. They are no audit: an item without flags is not proven safe."
 
@@ -561,7 +581,7 @@ msgid "flag.network-indicator"
 msgstr "Has hook commands with signs of network access."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:218
+#: src/labels.ts:223
 msgid "band.high"
 msgstr "High"
 
@@ -586,12 +606,12 @@ msgid "kinds.hook"
 msgstr "Hooks"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:247
+#: src/labels.ts:252
 msgid "groupSentence.token-cost"
 msgstr "How few tokens the item adds to Claude's context, from {signals}: fewer tokens earn more points."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:238
+#: src/labels.ts:243
 msgid "groupSentence.maintenance"
 msgstr "How recently and how often the repository changes, from {signals}."
 
@@ -606,7 +626,7 @@ msgid "item.installHeading"
 msgstr "Install"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:28
+#: src/item/ItemPage.tsx:27
 msgid "item.install"
 msgstr "Install instructions"
 
@@ -626,14 +646,14 @@ msgid "method.summariesHeading"
 msgstr "Item summaries"
 
 #. js-lingui-explicit-id
+#: src/list/ListPage.tsx:85
+msgid "list.caption"
+msgstr "Items"
+
+#. js-lingui-explicit-id
 #: src/home/HomePage.tsx:88
 msgid "home.safety.window"
 msgstr "Items with safety flags on {dataDate}, the most serious first, then the most flags."
-
-#. js-lingui-explicit-id
-#: src/list/ListPage.tsx:91
-msgid "list.caption"
-msgstr "Items, sorted by the chosen column"
 
 #. js-lingui-explicit-id
 #: src/labels.ts:207
@@ -641,12 +661,7 @@ msgid "column.kind"
 msgstr "Kind"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:162
-msgid "item.kind"
-msgstr "Kind"
-
-#. js-lingui-explicit-id
-#: src/list/ListPage.tsx:29
+#: src/list/ListPage.tsx:30
 msgid "list.lastPage"
 msgstr "Last page"
 
@@ -661,12 +676,7 @@ msgid "column.pushedAt"
 msgstr "Last push"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:31
-msgid "item.lastPush"
-msgstr "Last push"
-
-#. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:37
+#: src/item/ItemFacts.tsx:83
 msgid "item.release"
 msgstr "Latest release"
 
@@ -681,7 +691,7 @@ msgid "column.licenseClass"
 msgstr "License"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:228
+#: src/labels.ts:233
 msgid "group.license"
 msgstr "License"
 
@@ -691,7 +701,7 @@ msgid "filter.license"
 msgstr "License"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:163
+#: src/item/ItemFacts.tsx:129
 msgid "item.license"
 msgstr "License"
 
@@ -701,17 +711,12 @@ msgid "method.policiesHeading"
 msgstr "License, corrections and removal"
 
 #. js-lingui-explicit-id
-#: src/glance/GlanceValues.tsx:29
-msgid "list.listed"
-msgstr "listed"
-
-#. js-lingui-explicit-id
 #: src/home/HomePage.tsx:115
 msgid "home.new.listed"
 msgstr "listed {listed}"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:137
+#: src/item/ItemFacts.tsx:143
 msgid "item.listedIn"
 msgstr "Listed in"
 
@@ -726,7 +731,7 @@ msgid "flag.mod-module"
 msgstr "Loads code modules into Claude Code as a mod."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:220
+#: src/labels.ts:225
 msgid "band.low"
 msgstr "Low"
 
@@ -736,7 +741,7 @@ msgid "nav.label"
 msgstr "Main"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:227
+#: src/labels.ts:232
 msgid "group.maintenance"
 msgstr "Maintenance"
 
@@ -751,7 +756,7 @@ msgid "signal.manifestFields"
 msgstr "Manifest fields"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:33
+#: src/item/ItemPage.tsx:32
 msgid "item.registry"
 msgstr "MCP Registry entry"
 
@@ -776,7 +781,7 @@ msgid "item.measured"
 msgstr "Measured"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:219
+#: src/labels.ts:224
 msgid "band.medium"
 msgstr "Medium"
 
@@ -827,7 +832,7 @@ msgid "home.new.title"
 msgstr "New"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:28
+#: src/list/ListPage.tsx:29
 msgid "list.nextPage"
 msgstr "Next page"
 
@@ -847,7 +852,7 @@ msgid "signal.noDuplicateNames"
 msgstr "No duplicate names"
 
 #. js-lingui-explicit-id
-#: src/list/ListTable.tsx:52
+#: src/list/ListPage.tsx:81
 msgid "list.empty"
 msgstr "No item matches these filters."
 
@@ -867,17 +872,12 @@ msgid "maintenance.inactive"
 msgstr "No push in 90 days"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:100
+#: src/item/ItemPage.tsx:48
 msgid "item.notScored"
 msgstr "No rubric has scored this item yet."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:39
-msgid "item.noRelease"
-msgstr "none"
-
-#. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:102
+#: src/item/PluginContents.tsx:39
 msgid "item.noToolsNamed"
 msgstr "none"
 
@@ -902,33 +902,17 @@ msgid "licenseSource.none"
 msgstr "none of the places the method page lists"
 
 #. js-lingui-explicit-id
-#: src/glance/GlanceValues.tsx:24
-msgid "list.notKnown"
-msgstr "not known"
-
-#. js-lingui-explicit-id
 #: src/labels.ts:81
 msgid "maintenance.unknown"
 msgstr "Not known"
 
 #. js-lingui-explicit-id
-#: src/glance/GlanceValues.tsx:29
-msgid "list.notListed"
-msgstr "not listed"
-
-#. js-lingui-explicit-id
-#: src/list/columns.tsx:49
-msgid "list.notMeasured"
-msgstr "not measured"
-
-#. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:144
 #: src/item/ScoreBreakdown.tsx:30
 msgid "item.notMeasured"
 msgstr "not measured"
 
 #. js-lingui-explicit-id
-#: src/glance/GlanceValues.tsx:12
+#: src/glance/GlanceValues.tsx:22
 msgid "glance.notScored"
 msgstr "not scored"
 
@@ -969,7 +953,7 @@ msgid "kinds.output-style"
 msgstr "Output styles"
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:104
+#: src/list/ListPage.tsx:131
 msgid "list.page"
 msgstr "Page {item}"
 
@@ -1014,22 +998,17 @@ msgid "item.points"
 msgstr "Points"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:171
-msgid "item.popularity"
-msgstr "Popularity"
-
-#. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:146
 msgid "method.notMeasured.stars"
 msgstr "Popularity: stars count for the whole repository, not for one item in it, and do not change the score."
 
 #. js-lingui-explicit-id
-#: src/list/ListPage.tsx:27
+#: src/list/ListPage.tsx:28
 msgid "list.previousPage"
 msgstr "Previous page"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:233
+#: src/labels.ts:238
 msgid "group.provenance"
 msgstr "Provenance"
 
@@ -1039,7 +1018,7 @@ msgid "maintenance.active"
 msgstr "Pushed in the last 90 days"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:229
+#: src/labels.ts:234
 msgid "group.quality"
 msgstr "Quality"
 
@@ -1054,7 +1033,7 @@ msgid "home.releases.date"
 msgstr "released {released}"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:111
+#: src/item/ItemPage.tsx:88
 msgid "item.report"
 msgstr "Report a problem with this entry"
 
@@ -1062,6 +1041,16 @@ msgstr "Report a problem with this entry"
 #: src/labels.ts:206
 msgid "column.repository"
 msgstr "Repository"
+
+#. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:118
+msgid "item.repository"
+msgstr "Repository"
+
+#. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:79
+msgid "item.repositoryPushed"
+msgstr "Repository pushed"
 
 #. js-lingui-explicit-id
 #: src/home/HomePage.tsx:67
@@ -1104,7 +1093,7 @@ msgid "flag.hook-shell-command"
 msgstr "Runs shell commands from hooks."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:231
+#: src/labels.ts:236
 msgid "group.safety"
 msgstr "Safety"
 
@@ -1119,7 +1108,7 @@ msgid "column.flagCount"
 msgstr "Safety flags"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:49
+#: src/item/ItemFacts.tsx:34
 msgid "item.flagsHeading"
 msgstr "Safety flags"
 
@@ -1136,6 +1125,11 @@ msgstr "Safety watch"
 #. js-lingui-explicit-id
 #: src/labels.ts:208
 msgid "column.score"
+msgstr "Score"
+
+#. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:167
+msgid "item.score"
 msgstr "Score"
 
 #. js-lingui-explicit-id
@@ -1254,7 +1248,12 @@ msgid "nav.skip"
 msgstr "Skip to content"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:23
+#: src/list/ListPage.tsx:66
+msgid "list.sort"
+msgstr "Sort by"
+
+#. js-lingui-explicit-id
+#: src/item/ItemPage.tsx:22
 msgid "item.source"
 msgstr "Source"
 
@@ -1264,7 +1263,7 @@ msgid "license.source-available"
 msgstr "Source available"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:168
+#: src/item/ItemFacts.tsx:134
 msgid "item.licenseSource"
 msgstr "Source: {licenseSource}"
 
@@ -1291,6 +1290,11 @@ msgstr "Stars"
 #. js-lingui-explicit-id
 #: src/labels.ts:209
 msgid "column.stars"
+msgstr "Stars (repository)"
+
+#. js-lingui-explicit-id
+#: src/item/ItemFacts.tsx:105
+msgid "item.starsLabel"
 msgstr "Stars (repository)"
 
 #. js-lingui-explicit-id
@@ -1334,12 +1338,12 @@ msgid "flag.mcp-stdio-unpinned-package"
 msgstr "Starts a local MCP server from a package without an exact version."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:251
+#: src/labels.ts:256
 msgid "groupSentence.safety"
 msgstr "Starts at full points from {signals}; each flag below takes points off or gives some back, between 0 and full points."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:175
+#: src/item/ItemFacts.tsx:173
 msgid "item.tags"
 msgstr "Tags"
 
@@ -1362,11 +1366,6 @@ msgstr "The CedarLoom fit is not part of the score. It is not assessed for any i
 #: src/item/PluginInstalls.tsx:20
 msgid "item.installNote"
 msgstr "The Claude Code commands that add each catalog listing this plugin and install the plugin from it."
-
-#. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:58
-msgid "item.noFlags"
-msgstr "The collector raised no safety flag."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:18
@@ -1429,7 +1428,7 @@ msgid "licenseSource.manifest"
 msgstr "the plugin manifest"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:123
+#: src/item/ItemFacts.tsx:63
 msgid "item.codexPlugin"
 msgstr "The plugin ships a Codex plugin manifest, .codex-plugin/plugin.json."
 
@@ -1444,7 +1443,7 @@ msgid "method.fontLicense"
 msgstr "The site's font, Albert Sans, is copyright 2021 The Albert Sans Project Authors and licensed under the <0>SIL Open Font License 1.1</0>."
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:125
+#: src/item/ItemFacts.tsx:65
 msgid "item.codexSkill"
 msgstr "The SKILL.md frontmatter has a name and a description, the two fields Codex requires."
 
@@ -1469,7 +1468,7 @@ msgid "method.summaries.removal"
 msgstr "To have a summary corrected or removed, open an issue with the correction or removal form."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:230
+#: src/labels.ts:235
 msgid "group.token-cost"
 msgstr "Token cost"
 
@@ -1484,7 +1483,7 @@ msgid "signal.tokens"
 msgstr "Tokens (estimate)"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:101
+#: src/item/PluginContents.tsx:38
 msgid "item.requestedTools"
 msgstr "Tools its skills and agents name"
 
@@ -1504,7 +1503,7 @@ msgid "signal.nameValid"
 msgstr "Valid name"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:221
+#: src/labels.ts:226
 msgid "band.very-low"
 msgstr "Very low"
 
@@ -1524,7 +1523,7 @@ msgid "method.notMeasuredHeading"
 msgstr "What the score does not measure"
 
 #. js-lingui-explicit-id
-#: src/labels.ts:242
+#: src/labels.ts:247
 msgid "groupSentence.license"
 msgstr "Whether a license grants use of the item, from {signals}."
 
@@ -1534,17 +1533,17 @@ msgid "method.notMeasured.works"
 msgstr "Whether an item works or does what it describes: nothing is installed or run."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:243
+#: src/labels.ts:248
 msgid "groupSentence.quality"
 msgstr "Whether the item is complete and well formed, from {signals}."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:256
+#: src/labels.ts:261
 msgid "groupSentence.evals"
 msgstr "Whether the item ships evals or tests, from {signals}."
 
 #. js-lingui-explicit-id
-#: src/labels.ts:257
+#: src/labels.ts:262
 msgid "groupSentence.provenance"
 msgstr "Whether the item's origin can be traced, from {signals}."
 
@@ -1564,8 +1563,8 @@ msgid "license.withheld"
 msgstr "Withheld: no license granted"
 
 #. js-lingui-explicit-id
-#: src/item/ItemFacts.tsx:46
-#: src/item/ItemFacts.tsx:120
+#: src/item/ItemFacts.tsx:60
+#: src/item/ItemFacts.tsx:92
 #: src/item/ScoreBreakdown.tsx:18
 msgid "item.yes"
 msgstr "yes"
