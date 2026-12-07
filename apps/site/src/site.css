@@ -41,7 +41,8 @@ body {
   inset-block-start: var(--cl-space-sm);
 }
 
-.site-frame {
+/* Over Mantine's border color, which it sets per scheme. */
+[data-mantine-color-scheme] .site-frame {
   --app-shell-border-color: var(--cl-line);
 }
 
@@ -51,6 +52,11 @@ body {
   background: var(--cl-page);
 }
 
+/* A short window, such as a phone held sideways, scrolls the sidebar. */
+.site-nav {
+  overflow-y: auto;
+}
+
 /* Past the fixed sidebar, as the page is. */
 .site-footer {
   padding-inline-start: var(--app-shell-navbar-offset, 0rem);
@@ -58,14 +64,15 @@ body {
 }
 
 /* Top bar and sidebar links take the text color and the current site or page the accent, as on the other CedarLoom sites. */
-.site-header a,
+.site-header nav a,
+.site-brand,
 .site-nav a {
   gap: var(--cl-space-xs);
   color: var(--cl-ink);
   font-weight: var(--cl-font-weight-strong);
 }
 
-.site-header a[aria-current],
+.site-header nav a[aria-current],
 .site-nav a[aria-current] {
   color: var(--cl-accent);
 }
@@ -98,6 +105,7 @@ body {
   /* A closed phone sidebar sits off screen: out of the tab order and the accessibility tree too. */
   .site-nav[data-closed] {
     visibility: hidden;
+    transition: visibility 0s var(--app-shell-transition-duration);
   }
 
   /* On a phone the repository link shows its icon only; the name stays its accessible name. */

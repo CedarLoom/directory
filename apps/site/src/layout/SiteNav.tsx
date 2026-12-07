@@ -4,7 +4,7 @@ import { createLink } from '@tanstack/react-router';
 import type { Kind } from '../data-types.ts';
 import { kindPluralLabels } from '../labels.ts';
 import { kindPaths } from '../vocabulary.ts';
-import { SiteLinks } from './SiteHeader.tsx';
+import { SiteLinks } from './SiteLinks.tsx';
 
 const NavLink = createLink(Anchor);
 
@@ -15,7 +15,7 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
   const { i18n, t } = useLingui();
   return (
     <>
-      {/* A chosen page closes the phone sidebar; the click bubbles up from the link, also from the keyboard. */}
+      {/* A link to the open page closes the phone sidebar too; the click bubbles up from the link, also from the keyboard. */}
       <Stack gap={0} onClick={onNavigate}>
         <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
           <Trans id="nav.home">Overview</Trans>

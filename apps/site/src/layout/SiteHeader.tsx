@@ -1,19 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Burger, Group } from '@mantine/core';
-import { sites } from '../brand/sites.generated.ts';
 import { RepoWidget } from './RepoWidget.tsx';
-
-// This site's entry of the shared list, current on every page of the Directory.
-const ownSite = 'https://cedarloom.github.io/directory/';
-
-/** The CedarLoom sites, each in the same tab, so they read as one site. */
-export function SiteLinks() {
-  return sites.map(({ label, url }) => (
-    <Anchor key={url} href={url} aria-current={url === ownSite ? 'true' : undefined}>
-      {label}
-    </Anchor>
-  ));
-}
+import { SiteLinks } from './SiteLinks.tsx';
 
 /** The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the sites and the repository link. */
 export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onToggleNav: () => void }) {
