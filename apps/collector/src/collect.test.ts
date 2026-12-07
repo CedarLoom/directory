@@ -226,6 +226,29 @@ function facts(repository: FakeRepository, name: string) {
   };
 }
 
+/** The answer of the alias `a<index>`, read from its variables. */
+function aliasAnswer(
+  world: World,
+  { query, variables }: { query: string; variables: Record<string, string | null> },
+  index: number,
+): unknown {
+  const name = `${variables[`owner${index}`]}/${variables[`name${index}`]}`;
+  const repository = world.get(name);
+  if (query.startsWith('query LastCommits')) {
+    // A root item is read without a path, as GitHub refuses an empty one.
+    const committedDate = variables[`path${index}`] === null ? '2026-11-10T09:00:00Z' : '2026-11-05T08:00:00Z';
+    return repository && { object: { history: { nodes: [{ committedDate }] } } };
+  }
+  if (repository === undefined || query.startsWith('query Facts')) return repository && facts(repository, name);
+  const own = Object.entries(variables).filter(([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key));
+  return Object.fromEntries(
+    own.map(([key, value]) => [
+      key.slice(0, -String(index).length),
+      gitObject(repository, z.string().parse(value), listingDepth(query)),
+    ]),
+  );
+}
+
 /** Answers each alias `a<i>` from the variables `owner<i>`, `name<i>` and the expressions it binds. */
 function graphql(world: World, body: string): unknown {
   const { query, variables } = z
@@ -239,31 +262,14 @@ function graphql(world: World, body: string): unknown {
     return { errors: [{ type: 'PARSE_ERROR' }] };
   }
   // GitHub refuses a whole query when one listing in it passes its resource limits.
-  if (query.startsWith('query ComponentFolders') && Object.values(variables).some((value) => value.endsWith(':huge')))
+  if (
+    query.startsWith('query ComponentFolders') &&
+    Object.values(variables).some((value) => value?.endsWith(':huge') === true)
+  )
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
   const data: Record<string, unknown> = {};
-  for (let index = 0; `owner${index}` in variables; index += 1) {
-    const name = `${variables[`owner${index}`]}/${variables[`name${index}`]}`;
-    const repository = world.get(name);
-    const own = Object.entries(variables).filter(
-      ([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key),
-    );
-    if (query.startsWith('query LastCommits')) {
-      // A root item is read without a path, as GitHub refuses an empty one.
-      const committedDate = variables[`path${index}`] === null ? '2026-11-10T09:00:00Z' : '2026-11-05T08:00:00Z';
-      data[`a${index}`] = repository && { object: { history: { nodes: [{ committedDate }] } } };
-      continue;
-    }
-    data[`a${index}`] =
-      repository === undefined || query.startsWith('query Facts')
-        ? repository && facts(repository, name)
-        : Object.fromEntries(
-            own.map(([key, value]) => [
-              key.slice(0, -String(index).length),
-              gitObject(repository, value, listingDepth(query)),
-            ]),
-          );
-  }
+  for (let index = 0; `owner${index}` in variables; index += 1)
+    data[`a${index}`] = aliasAnswer(world, { query, variables }, index);
   return { data };
 }
 
