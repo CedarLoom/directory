@@ -21,15 +21,14 @@ function cards(page: Page) {
 
 async function expectState(shown: Page): Promise<void> {
   await expect(shown.getByRole('status')).toHaveText('1 of 3 items');
-  await expect(shown.getByLabel('Search names, owners, tags and summaries')).toHaveValue('review');
+  await expect(shown.getByLabel('Search names, repositories, tags and summaries')).toHaveValue('review');
   await expect(sortSelect(shown)).toHaveValue('name.asc');
   await expect(cards(shown).first()).toContainText('code-review');
 }
 
 test('a filter and a sort survive a reload and a copied URL', async ({ page, browser }) => {
   await openList(page);
-  await page.locator('summary', { hasText: 'Filters' }).click();
-  await page.getByLabel('Search names, owners, tags and summaries').fill('review');
+  await page.getByLabel('Search names, repositories, tags and summaries').fill('review');
   await sortSelect(page).selectOption('name.asc');
 
   await expectState(page);
@@ -83,8 +82,7 @@ test('the pointer on an item name reaches an element that titles it with the who
 
 test('typing in the search field keeps every character and the caret', async ({ page }) => {
   await openList(page);
-  await page.locator('summary', { hasText: 'Filters' }).click();
-  const search = page.getByLabel('Search names, owners, tags and summaries');
+  const search = page.getByLabel('Search names, repositories, tags and summaries');
   await search.pressSequentially('rw');
   await search.press('ArrowLeft');
   await search.pressSequentially('evie');

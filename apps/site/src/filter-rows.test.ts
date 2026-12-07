@@ -59,6 +59,14 @@ describe('filterRows', () => {
     expect(search('spreadsheet')).toEqual([]);
   });
 
+  it('matches when each search word is in some field, the repository included', () => {
+    const listed = [row('code-review', { repo: 'claude-plugins-official' }), row('lint', { repo: 'tools' })];
+    const search = (q: string) => filterRows(listed, { ...defaultSearch, q }, runAt, {}).map((match) => match.id);
+    expect(search('official  review')).toEqual(['code-review']);
+    expect(search('example-org/tools')).toEqual(['lint']);
+    expect(search('official lint')).toEqual([]);
+  });
+
   it('keeps the rows of a chosen code use and drops rows without one', () => {
     expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
     expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);

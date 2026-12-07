@@ -11,12 +11,15 @@ export function maintenanceOf(row: Row, runAt: string): Maintenance {
   return Date.parse(runAt) - Date.parse(row.pushedAt) <= activeDays * day ? 'active' : 'inactive';
 }
 
+/** Each word of the query is in the name, the repository, a tag or the summary; an empty query matches. */
 function matchesText(row: Row, query: string): boolean {
-  const needle = query.trim().toLowerCase();
-  if (needle === '') return true;
-  return [row.name, row.owner ?? '', ...row.tags, row.summary ?? ''].some((text) =>
-    text.toLowerCase().includes(needle),
-  );
+  const repository = [row.owner, row.repo].filter((part) => part !== undefined).join('/');
+  const texts = [row.name, repository, ...row.tags, row.summary ?? ''].map((text) => text.toLowerCase());
+  const words = query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((word) => word !== '');
+  return words.every((word) => texts.some((text) => text.includes(word)));
 }
 
 function within(value: number | undefined, min: number | undefined, max: number | undefined): boolean {

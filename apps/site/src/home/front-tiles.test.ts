@@ -56,7 +56,7 @@ test('shows one item per repository, the highest-scoring one, and at most 6 rows
   expect(ids(tiles.top)).toEqual(['a2', 'b', 'c', 'd', 'e', 'f']);
 });
 
-test('shows the empty state when fewer than 3 items qualify', () => {
+test('leaves a tile empty when fewer than 3 items qualify', () => {
   const tiles = frontTiles(
     [
       item('a', { flagCount: 2, top: { severity: 'medium', count: 2 } }),
