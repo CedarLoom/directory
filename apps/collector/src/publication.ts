@@ -2,6 +2,7 @@ import {
   type CorrectionsFile,
   count,
   departuresFile,
+  isIndexSlice,
   metaFile,
   recordContracts,
   type SourceId,
@@ -75,7 +76,7 @@ function excludedHistory(path: string, excludedHistories: ReadonlySet<string>, e
 /** The files kept for items that left the index, as `departures.json` lists them. */
 type Departures = ReadonlyMap<string, { since: string; ids: string[] }>;
 
-/** Published files the run drops: every record it lacks, the history of an excluded item and the popularity file of an excluded repository. */
+/** Published files the run drops: every record and slice it lacks, the history of an excluded item and the popularity file of an excluded repository. */
 function removals(candidate: DataFiles, published: DataFiles, excluded: Exclusions, departed: Departures): string[] {
   const excludedHistories = new Set<string>();
   // The run's copy of a record replaces the published one.
@@ -93,7 +94,7 @@ function removals(candidate: DataFiles, published: DataFiles, excluded: Exclusio
   }
   return [...published.keys()].filter((path) => {
     if (candidate.has(path) || path === 'index.json' || path === 'meta.json') return false;
-    if (path.startsWith('records/')) return true;
+    if (path.startsWith('records/') || isIndexSlice(path)) return true;
     if (path.startsWith('history/')) return excludedHistory(path, excludedHistories, excluded);
     // A popularity file holds the star counts of the repository its file name names, which every item in it shares.
     return path.startsWith('popularity/') && excluded.has(fileId(path));

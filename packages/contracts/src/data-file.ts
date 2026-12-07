@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { departuresFile } from './departures.ts';
-import { itemId, kind } from './fields.ts';
+import { itemId, kind, tag } from './fields.ts';
 import { historyFile } from './history.ts';
 import {
   agentRecord,
@@ -27,13 +27,21 @@ export const recordContracts = {
 } as const;
 
 const layoutPath = /^(?:(records|history)\/([^/]+)|popularity)\/([^/]+)\.json$/;
+const slicePath = /^(kinds|tags)\/([^/]+)\.json$/;
+
+/** A slice of the index, `kinds/<kind>.json` or `tags/<tag>.json`: the rows of `index.json` of that kind or with that tag. */
+export function isIndexSlice(path: string): boolean {
+  const [, folder, name] = slicePath.exec(path) ?? [];
+  if (folder === undefined) return false;
+  return (folder === 'kinds' ? kind : tag).safeParse(name).success;
+}
 
 /**
  * The contract of a file of the data folder by its path relative to the folder, such as `records/<kind>/<id>.json`;
  * undefined for a path outside the layout.
  */
 export function dataFileContract(path: string): z.ZodType | undefined {
-  if (path === 'index.json') return indexFile;
+  if (path === 'index.json' || isIndexSlice(path)) return indexFile;
   if (path === 'meta.json') return metaFile;
   if (path === 'departures.json') return departuresFile;
   const [, folder, folderKind, id] = layoutPath.exec(path) ?? [];
