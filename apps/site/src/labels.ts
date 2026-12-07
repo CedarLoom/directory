@@ -13,7 +13,7 @@ import type {
   ToolClass,
 } from './data-types.ts';
 import type { FlagSeverity } from './flag-severity.ts';
-import type { ColumnId } from './list-search.ts';
+import type { SortId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
 export const kindLabels = {
@@ -227,7 +227,7 @@ export function signalName(i18n: I18n, id: string): string {
   return label === undefined ? id : i18n._(label);
 }
 
-export const columnLabels = {
+export const sortLabels = {
   name: msg({ id: 'column.name', message: 'Name' }),
   repository: msg({ id: 'column.repository', message: 'Repository' }),
   kind: msg({ id: 'column.kind', message: 'Kind' }),
@@ -238,7 +238,12 @@ export const columnLabels = {
   listedOfficial: msg({ id: 'column.listedOfficial', message: 'Official listing' }),
   pushedAt: msg({ id: 'column.pushedAt', message: 'Last push' }),
   flagCount: msg({ id: 'column.flagCount', message: 'Safety flags' }),
-} satisfies Record<ColumnId, MessageDescriptor>;
+} satisfies Record<SortId, MessageDescriptor>;
+
+export const sortDirectionLabels = {
+  desc: msg({ id: 'sort.desc', message: 'descending' }),
+  asc: msg({ id: 'sort.asc', message: 'ascending' }),
+};
 
 export const scoreBandLabels = {
   high: msg({ id: 'band.high', message: 'High' }),
