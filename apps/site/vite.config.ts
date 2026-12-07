@@ -62,6 +62,7 @@ const { index, tiles, summaries, uses, moved } = validatedData();
 const pages = [
   '/',
   '/method/',
+  '/for-agents/',
   ...Object.values(kindPaths).map((path) => `/${path}/`),
   ...index.items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),
 ].map((path) => ({ path, prerender: { enabled: true } }));

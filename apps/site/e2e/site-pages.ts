@@ -9,6 +9,7 @@ export const sitePages = [
   '/plugin/gh.example-org.plugins.code-review/',
   '/mcp-server/io.github.example-org.weather/',
   '/method/',
+  '/for-agents/',
   '/no-such-page/',
 ];
 

@@ -1,7 +1,8 @@
-import { dataFileContract, indexFile, kind, semver } from '@directory/contracts';
+import { isDeepStrictEqual } from 'node:util';
+import { dataFileContract, indexFile, isIndexSlice, kind, semver } from '@directory/contracts';
 import { lockedRubrics } from '@directory/scoring';
 import { z } from 'zod';
-import type { DataFiles } from './data-files.ts';
+import { type DataFiles, indexSlices } from './data-files.ts';
 import { issueSummary } from './issue-summary.ts';
 import { jsonText } from './json-text.ts';
 import type { RunReport } from './run-report.ts';
@@ -22,7 +23,7 @@ export interface RunFiles {
   lock: unknown;
 }
 
-// Bytes per file: a record, history or popularity file is a few kilobytes, the index of 500 items a few hundred.
+// Bytes per file: a record, history or popularity file is a few kilobytes, the index of 500 items and its slices a few hundred.
 const fileCap = 64 * 1024;
 const indexCap = 2 * 1024 * 1024;
 // More vanished items than this share of the published ones of a kind points to a broken source, not to upstream removals.
@@ -62,17 +63,19 @@ function rubricRefusal(path: string, record: unknown, released: ReadonlySet<stri
     : `${path}: scored with rubric ${rubric.kind} ${rubric.version}, which is not released`;
 }
 
+const isListing = (path: string) => path === 'index.json' || isIndexSlice(path);
+
 /** The reason to refuse one file of the run, or undefined when it holds. */
 function fileRefusal(path: string, text: string, released: ReadonlySet<string> | undefined): string | undefined {
   const bytes = Buffer.byteLength(text);
-  const cap = path === 'index.json' ? indexCap : fileCap;
+  const cap = isListing(path) ? indexCap : fileCap;
   if (bytes > cap) return `${path}: ${bytes} bytes, over the cap of ${cap}`;
   if (publishedOnly.has(path)) return `${path}: written by publish, never by a run`;
   const contract = dataFileContract(path);
   if (contract === undefined) return `${path}: not a file of the data layout`;
   const parsed = jsonText.pipe(contract).safeParse(text);
   if (!parsed.success) return `${path}: ${issueSummary(parsed.error, 'value')}`;
-  if (path === 'index.json') return undefined;
+  if (isListing(path)) return undefined;
   const own = ownPath(path, parsed.data);
   if (own !== path) return `${path}: its kind and id belong at ${own}`;
   return released !== undefined && path.startsWith('records/') ? rubricRefusal(path, parsed.data, released) : undefined;
@@ -83,6 +86,22 @@ function listingRefusals(items: readonly IndexRow[], candidate: DataFiles): stri
   return items
     .filter((item) => !candidate.has(`records/${itemKey(item)}.json`))
     .map((item) => `index.json: ${itemKey(item)} has no record`);
+}
+
+/** Slices that the run lacks or whose rows differ from those of the index they name. */
+function sliceRefusals(index: z.infer<typeof indexFile>, candidate: DataFiles): string[] {
+  const expected = indexSlices(index);
+  const paths = new Set([...expected.keys(), ...[...candidate.keys()].filter(isIndexSlice)]);
+  return [...paths].flatMap((path) => {
+    const text = candidate.get(path);
+    if (text === undefined) return [`${path}: missing`];
+    const rows = expected.get(path);
+    const parsed = jsonText.safeParse(text);
+    // Compared as values, as a formatter may have rewritten the text.
+    return rows !== undefined && parsed.success && isDeepStrictEqual(parsed.data, JSON.parse(rows))
+      ? []
+      : [`${path}: differs from the rows of index.json it names`];
+  });
 }
 
 /** Index counts per kind that differ from the run report's: the report and the files come from different runs. */
@@ -123,7 +142,7 @@ function vanishedKinds(
 
 /** What `validate` found: the reasons to refuse the run and the vanished items it accepts for the allowed kinds. */
 export interface RunCheck {
-  /** Every file that breaks its contract, size cap or path, an index row without its record, index counts that differ from the run report, too many vanished items of a kind whose removals are not allowed, or rubric files that differ from their lock; empty when the run holds. */
+  /** Every file that breaks its contract, size cap or path, an index row without its record, a slice that is missing or differs from the index, index counts that differ from the run report, too many vanished items of a kind whose removals are not allowed, or rubric files that differ from their lock; empty when the run holds. */
   refused: string[];
   /** Too many vanished items of a kind whose removals are allowed. */
   accepted: string[];
@@ -156,6 +175,7 @@ export function checkRun(files: RunFiles): RunCheck {
     refused: [
       ...refusals,
       ...listingRefusals(index.data.items, files.candidate),
+      ...sliceRefusals(index.data, files.candidate),
       ...reportRefusals(index.data.items, files.reportedItems),
       ...vanished.filter((loss) => !files.allowRemovals.has(loss.kind)).map(({ line }) => line),
     ],
