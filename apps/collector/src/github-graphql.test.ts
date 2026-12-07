@@ -20,22 +20,32 @@ const spec = {
   batchSize: 2,
 };
 
-it('stops at a rate limit instead of reading each item alone', async () => {
-  const [limited, refused] = await Promise.allSettled([
-    queryEachApart(answering('RATE_LIMITED'), ['a', 'b'], spec),
-    queryEachApart(answering('RESOURCE_LIMITS_EXCEEDED'), ['a', 'b'], spec),
+it('stops at a rate limit, and at an error answer that every item of a batch gives alone too', async () => {
+  await expect(queryEachApart(answering('RATE_LIMITED'), ['a', 'b'], spec)).rejects.toThrow(
+    'GraphQL answered RATE_LIMITED at the query',
+  );
+  await expect(queryEachApart(answering('INVALID_QUERY'), ['a', 'b'], spec)).rejects.toThrow(
+    'GraphQL answered INVALID_QUERY at the query',
+  );
+});
+
+it('reads a refused batch again one item at a time and gives the error of the item that fails alone', async () => {
+  // The batch and item b alone answer with an error; item a alone reads.
+  const client: HttpClient = {
+    getText: () => Promise.reject(new Error('not used')),
+    postText: async (_url, body) =>
+      JSON.stringify(
+        JSON.parse(body).variables.path0 === 'a' && !body.includes('path1')
+          ? { data: { a0: { id: 'x' } } }
+          : { data: null, errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] },
+      ),
+    requests: 0,
+  };
+  const read = await queryEachApart(client, ['a', 'b'], spec);
+  expect(read.map((answer) => ('field' in answer ? answer.field : String(answer.error)))).toEqual([
+    { id: 'x' },
+    'AnswerError: GraphQL answered RESOURCE_LIMITS_EXCEEDED at the query',
   ]);
-  expect({
-    limited: limited.status === 'rejected' ? String(limited.reason) : 'read',
-    refused:
-      refused.status === 'fulfilled' ? refused.value.map((answer) => String(Object.values(answer)[0])) : 'stopped',
-  }).toEqual({
-    limited: 'RequestError: GraphQL answered RATE_LIMITED at the query',
-    refused: [
-      'AnswerError: GraphQL answered RESOURCE_LIMITS_EXCEEDED at the query',
-      'AnswerError: GraphQL answered RESOURCE_LIMITS_EXCEEDED at the query',
-    ],
-  });
 });
 
 /** A client over a fetch that answers with `responses` in turn and a clock whose sleeps end at once. */
