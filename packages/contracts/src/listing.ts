@@ -33,14 +33,42 @@ const row = z.strictObject({
   summary: summaryText.optional().describe(`The text of the item record's summary. ${summaryText.description}`),
 });
 
-/** `index.json`: one compact row per item for the list page. */
-export const indexFile = z.strictObject({
-  schemaVersion: z.literal(1),
-  items: z.array(
-    // An MCP server keeps its registry name, which may be longer than the names of the other kinds.
-    z.discriminatedUnion('kind', [
-      row.extend({ kind: z.literal('mcp-server'), name: registryName }),
-      row.extend({ kind: kind.exclude(['mcp-server']) }),
-    ]),
-  ),
+const mcpServerRow = row.extend({ kind: z.literal('mcp-server'), name: registryName });
+
+const v2SkillRow = row.extend({
+  kind: z.literal('skill'),
+  installs: count.optional().describe('All-time installs reported on skills.sh; never counted in the score.'),
+  installs24h: count
+    .optional()
+    .describe('24-hour installs on the skills.sh Trending board; never counted in the score.'),
+  hotChange24h: z
+    .int()
+    .optional()
+    .describe('24-hour install gain on the skills.sh Hot board; never counted in the score.'),
+  hotRank: z
+    .int()
+    .min(1)
+    .optional()
+    .describe('1-based rank on the skills.sh Hot board, preserving exact Hot order across equal gains.'),
 });
+
+/** `index.json`: one compact row per item for the list page. */
+export const indexFile = z.discriminatedUnion('schemaVersion', [
+  z.strictObject({
+    schemaVersion: z.literal(1),
+    items: z.array(
+      // An MCP server keeps its registry name, which may be longer than the names of the other kinds.
+      z.discriminatedUnion('kind', [mcpServerRow, row.extend({ kind: kind.exclude(['mcp-server']) })]),
+    ),
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(2),
+    items: z.array(
+      z.discriminatedUnion('kind', [
+        mcpServerRow,
+        v2SkillRow,
+        row.extend({ kind: kind.exclude(['mcp-server', 'skill']) }),
+      ]),
+    ),
+  }),
+]);

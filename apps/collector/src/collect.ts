@@ -30,7 +30,14 @@ import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, manifestPath } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
-import { currentSkillsSh, matchSkillsSh, readSkillsSh, type SkillsShBoard, skillsShCandidateKey } from './skills-sh.ts';
+import {
+  currentSkillsSh,
+  matchSkillsSh,
+  readSkillsSh,
+  type SkillsShBoard,
+  skillsShCandidateKey,
+  skillsShMetrics,
+} from './skills-sh.ts';
 import { inspectPlaces } from './place-inspection.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
@@ -1167,13 +1174,21 @@ async function inspectAndSelect(
     log,
   });
   const merged = mergeWithPrevious(discovered, { found, topicFound, skillsShFound, refuse: reading.refuse, log });
+  // Tag every skill candidate listed on skills.sh with `skills-sh` provenance so meta.json and records name the source.
+  const located = merged.located.map((candidate) =>
+    candidate.kind === 'skill' &&
+    skillsShCandidateKey(candidate, board) !== undefined &&
+    !candidate.provenance.includes('skills-sh')
+      ? { ...candidate, provenance: [...candidate.provenance, 'skills-sh' as const] }
+      : candidate,
+  );
   const built = await itemRecords(reading, {
-    candidates: merged.located,
+    candidates: located,
     facts,
     plugins,
     board,
     previousIds: merged.previousIds,
-    skillsShRanks: matchSkillsSh(merged.located, board).rankById,
+    skillsShRanks: matchSkillsSh(located, board).rankById,
     skillsShOnlyIds: merged.skillsShOnlyIds,
   });
   return { all: merged.all, kept: merged.kept, built };
@@ -1189,7 +1204,7 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { results, facts, containers } = discovered;
+  const { results, board, facts, containers } = discovered;
   const reading: Reading = {
     client,
     refuse,
@@ -1213,7 +1228,8 @@ export async function collect(
     sources: results.flatMap(({ read }) => (read === undefined ? [] : [read])),
     summaries,
   });
-  return { report, files: dataFiles(records, facts, options.previous, runDate) };
+  const metrics = skillsShMetrics(records, board);
+  return { report, files: dataFiles(records, facts, { previous: options.previous, runDate, metrics }) };
 }
 
 export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {

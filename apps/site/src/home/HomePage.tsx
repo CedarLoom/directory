@@ -14,6 +14,7 @@ function useFormats() {
   const { i18n } = useLingui();
   return {
     day: (date: string) => i18n.date(date, { dateStyle: 'medium', timeZone: 'UTC' }),
+    count: (value: number) => i18n.number(value),
     signed: (value: number) => i18n.number(value, { maximumFractionDigits: 1, signDisplay: 'always' }),
   };
 }
@@ -58,6 +59,66 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
         </Text>
       )}
     </Stack>
+  );
+}
+
+function PopularSkillsTile({ rows, dataDate }: { rows: FrontTiles['popularSkills']; dataDate: string }) {
+  const { count } = useFormats();
+  return (
+    <Tile
+      id="popular-skills"
+      title={<Trans id="home.popularSkills.title">Popular skills</Trans>}
+      scope={<Trans id="home.popularSkills.window">All-time installs on skills.sh as of {dataDate}.</Trans>}
+      rows={rows.map((row) => {
+        const installs = count(row.installs);
+        return { row, figure: <Trans id="home.popularSkills.installs">{installs} installs</Trans> };
+      })}
+      more={{
+        label: <Trans id="home.popularSkills.more">All time skills</Trans>,
+        board: 'all-time',
+        sort: 'installs.desc',
+      }}
+    />
+  );
+}
+
+function TrendingSkillsTile({ rows, dataDate }: { rows: FrontTiles['trendingSkills']; dataDate: string }) {
+  const { count } = useFormats();
+  return (
+    <Tile
+      id="trending-skills"
+      title={<Trans id="home.trendingSkills.title">Trending skills</Trans>}
+      scope={<Trans id="home.trendingSkills.window">24-hour installs on skills.sh as of {dataDate}.</Trans>}
+      rows={rows.map((row) => {
+        const installs = count(row.installs24h);
+        return { row, figure: <Trans id="home.trendingSkills.installs">{installs} / 24h</Trans> };
+      })}
+      more={{
+        label: <Trans id="home.trendingSkills.more">All trending skills</Trans>,
+        board: 'trending',
+        sort: 'installs24h.desc',
+      }}
+    />
+  );
+}
+
+function HotSkillsTile({ rows, dataDate }: { rows: FrontTiles['hotSkills']; dataDate: string }) {
+  const { signed } = useFormats();
+  return (
+    <Tile
+      id="hot-skills"
+      title={<Trans id="home.hotSkills.title">Hot skills</Trans>}
+      scope={<Trans id="home.hotSkills.window">24-hour momentum on skills.sh as of {dataDate}.</Trans>}
+      rows={rows.map((row) => {
+        const change = signed(row.change);
+        return { row, figure: <Trans id="home.hotSkills.change">{change} / 24h</Trans> };
+      })}
+      more={{
+        label: <Trans id="home.hotSkills.more">All hot skills</Trans>,
+        board: 'hot',
+        sort: 'hotRank.asc',
+      }}
+    />
   );
 }
 
@@ -171,6 +232,9 @@ export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles })
     <Stack gap="xl">
       <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
       <div className="tiles">
+        <PopularSkillsTile rows={tiles.popularSkills} dataDate={dataDate} />
+        <TrendingSkillsTile rows={tiles.trendingSkills} dataDate={dataDate} />
+        <HotSkillsTile rows={tiles.hotSkills} dataDate={dataDate} />
         <RisingTile rows={tiles.rising} dataDate={dataDate} />
         <SafetyTile rows={tiles.safety} dataDate={dataDate} />
         <NewTile rows={tiles.new} dataDate={dataDate} />

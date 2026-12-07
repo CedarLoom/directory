@@ -68,6 +68,7 @@ const sourceOrder: readonly SourceId[] = [
   'anthropic-marketplaces',
   'github',
   'mcp-registry',
+  'skills-sh',
   'seeds',
 ];
 
@@ -203,6 +204,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
+      schemaVersion: 3,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       ...facts,

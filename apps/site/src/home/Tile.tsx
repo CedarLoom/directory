@@ -3,6 +3,7 @@ import { Anchor, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { kindLabels } from '../labels.ts';
+import type { SkillBoard } from '../list-search.ts';
 import { kindPaths } from '../vocabulary.ts';
 import type { TileRow } from './front-tiles.ts';
 
@@ -17,6 +18,12 @@ interface ShownRow {
   detail?: ReactNode;
 }
 
+interface MoreLink {
+  label: ReactNode;
+  board: SkillBoard;
+  sort: string;
+}
+
 interface Props {
   id: string;
   title: ReactNode;
@@ -25,10 +32,11 @@ interface Props {
   /** The columns of 12 the tile spans on a wide screen. */
   span?: 4 | 8 | 12;
   note?: ReactNode;
+  more?: MoreLink;
 }
 
 /** One front page tile: its title and scope, then its rows; without rows, nothing. */
-export function Tile({ id, title, scope, rows, span = 4, note }: Props) {
+export function Tile({ id, title, scope, rows, span = 4, note, more }: Props) {
   const { i18n } = useLingui();
   if (rows.length === 0) return null;
   return (
@@ -55,6 +63,13 @@ export function Tile({ id, title, scope, rows, span = 4, note }: Props) {
           </li>
         ))}
       </ol>
+      {more !== undefined && (
+        <div className="tile-more">
+          <AnchorLink to="/$kind/" params={{ kind: 'skill' }} search={{ board: more.board, sort: more.sort }}>
+            {more.label}
+          </AnchorLink>
+        </div>
+      )}
       {note !== undefined && (
         <Text size="sm" c="dimmed">
           {note}

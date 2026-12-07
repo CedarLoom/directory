@@ -12,6 +12,10 @@ function item(id: string, fields: Partial<TileItem> = {}): TileItem {
     score: undefined,
     stars: undefined,
     starsGained30d: undefined,
+    installs: undefined,
+    installs24h: undefined,
+    hotChange24h: undefined,
+    hotRank: undefined,
     archived: false,
     flagCount: 0,
     top: undefined,
@@ -164,4 +168,39 @@ test('lists releases of the last 14 days, newest first', () => {
     ['d', 'v0.1.0'],
     ['a', 'v1.0.0'],
   ]);
+});
+
+test('ranks Popular, Trending and Hot skills one per repo, with hotRank 1 first, and omits archived or fewer than 3', () => {
+  const items = [
+    item('s1', { repo: 'r1', installs: 5000, installs24h: 400, hotChange24h: 19, hotRank: 2 }),
+    item('s1-dup', { repo: 'r1', installs: 1000, installs24h: 100, hotChange24h: 5, hotRank: 4 }),
+    item('s2', { repo: 'r2', installs: 9000, installs24h: 200, hotChange24h: 19, hotRank: 1 }),
+    item('s3', { repo: 'r3', installs: 3000, installs24h: 800, hotChange24h: 12, hotRank: 3 }),
+    item('arch', { repo: 'r4', installs: 99_999, installs24h: 9999, hotChange24h: 99, hotRank: 1, archived: true }),
+    item('plug', { kind: 'plugin', repo: 'r5', installs: 99_999, installs24h: 9999, hotChange24h: 99, hotRank: 1 }),
+  ];
+  const tiles = frontTiles(items, runAt);
+  expect({
+    popular: tiles.popularSkills.map((row) => [row.id, row.installs]),
+    trending: tiles.trendingSkills.map((row) => [row.id, row.installs24h]),
+    hot: tiles.hotSkills.map((row) => [row.id, row.change]),
+    tooFew: frontTiles(items.slice(0, 2), runAt).popularSkills,
+  }).toEqual({
+    popular: [
+      ['s2', 9000],
+      ['s1', 5000],
+      ['s3', 3000],
+    ],
+    trending: [
+      ['s3', 800],
+      ['s1', 400],
+      ['s2', 200],
+    ],
+    hot: [
+      ['s2', 19],
+      ['s1', 19],
+      ['s3', 12],
+    ],
+    tooFew: [],
+  });
 });

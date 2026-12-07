@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import type { Located } from './candidate.ts';
 import { locationId, locationLink } from './github-location.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
-import { currentSkillsSh, matchSkillsSh, readSkillsSh } from './skills-sh.ts';
+import { currentSkillsSh, matchSkillsSh, readSkillsSh, skillsShMetrics } from './skills-sh.ts';
 
 /** Wraps an `initialSkills` array in a minimal Next.js RSC push script matching skills.sh HTML. */
 function ssrPage(skills: readonly unknown[]): string {
@@ -32,19 +32,24 @@ function client(pages: Readonly<Record<string, string>>) {
 
 const samplePages = {
   '/': ssrPage([
-    { source: 'vercel-labs/skills', skillId: 'find-skills' },
-    { source: 'open.feishu.cn', skillId: 'lark-doc' },
-    { source: `example-org/${'_'.repeat(70)}`, skillId: 'too-long' },
-    { source: 'acme/broken', skillId: '' },
+    { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 4_000_000 },
+    { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 1 },
+    { source: 'open.feishu.cn', skillId: 'lark-doc', installs: 900_000 },
+    { source: `example-org/${'_'.repeat(70)}`, skillId: 'too-long', installs: 500 },
+    { source: 'acme/broken', skillId: '', installs: 10 },
+    { source: 'acme/neg', skillId: 'neg', installs: -5 },
   ]),
   '/trending': ssrPage([
-    { source: 'acme/tools', skillId: 'deploy' },
-    { source: 'vercel-labs/skills', skillId: 'find-skills' },
+    { source: 'acme/tools', skillId: 'deploy', installs: 12_000 },
+    { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 9_000 },
   ]),
-  '/hot': ssrPage([{ source: 'superagent-ai/skills', skillId: 'ci-cd-security' }]),
+  '/hot': ssrPage([
+    { source: 'superagent-ai/skills', skillId: 'ci-cd-security', installs: 42, change: 41 },
+    { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 9_000, change: 41 },
+  ]),
 };
 
-it('reads All time, Trending and Hot, skips non-GitHub hosts, refuses malformed or overlong entries and interleaves ranks', async () => {
+it('reads All time, Trending and Hot, refuses malformed entries, keeps first occurrence per board and interleaves ranks', async () => {
   const lines: string[] = [];
   const board = await readSkillsSh(client(samplePages), (line) => lines.push(line), new AbortController().signal);
   expect({
@@ -52,10 +57,15 @@ it('reads All time, Trending and Hot, skips non-GitHub hosts, refuses malformed 
     lines,
     repositories: board.repositories,
     ranks: [...board.ranks.entries()],
+    metrics: [...board.metrics.entries()],
     soleSkillIds: [...board.soleSkillIds.entries()],
   }).toEqual({
-    refused: 2,
-    lines: ['skills.sh /: refused a skill: value too_big', 'skills.sh /: refused a skill: skillId too_small'],
+    refused: 3,
+    lines: [
+      'skills.sh /: refused a skill: value too_big',
+      'skills.sh /: refused a skill: skillId too_small',
+      'skills.sh /: refused a skill: installs too_small',
+    ],
     repositories: [
       { owner: 'vercel-labs', repo: 'skills' },
       { owner: 'acme', repo: 'tools' },
@@ -65,6 +75,11 @@ it('reads All time, Trending and Hot, skips non-GitHub hosts, refuses malformed 
       ['gh.vercel-labs.skills/find-skills', 0],
       ['gh.acme.tools/deploy', 1],
       ['gh.superagent-ai.skills/ci-cd-security', 2],
+    ],
+    metrics: [
+      ['gh.vercel-labs.skills/find-skills', { installs: 4_000_000, installs24h: 9_000, hotChange24h: 41, hotRank: 2 }],
+      ['gh.acme.tools/deploy', { installs24h: 12_000 }],
+      ['gh.superagent-ai.skills/ci-cd-security', { hotChange24h: 41, hotRank: 1 }],
     ],
     soleSkillIds: [
       ['gh.vercel-labs.skills', 'find-skills'],
@@ -77,7 +92,7 @@ it('reads All time, Trending and Hot, skips non-GitHub hosts, refuses malformed 
 it('handles brackets and quotes inside skill values when scanning the embedded array', async () => {
   const board = await readSkillsSh(
     client({
-      '/': ssrPage([{ source: 'acme/repo', skillId: 'a]b', name: 'a]"[b' }]),
+      '/': ssrPage([{ source: 'acme/repo', skillId: 'a]b', name: 'a]"[b', installs: 10 }]),
       '/trending': ssrPage([]),
       '/hot': ssrPage([]),
     }),
@@ -139,15 +154,15 @@ function skillCandidate(owner: string, repo: string, path: string, name: string)
   };
 }
 
-it('deduplicates mirrored skill folders by path priority, falls back to a sole root skill, and follows repo renames', async () => {
+it('deduplicates mirrored folders by path priority, falls back to sole root skills, follows renames and deduplicates metrics', async () => {
   const board = await readSkillsSh(
     client({
       '/': ssrPage([
-        { source: 'old-org/mirror', skillId: 'alpha' },
-        { source: 'acme/sole-repo', skillId: 'custom-name' },
+        { source: 'old-org/mirror', skillId: 'alpha', installs: 100 },
+        { source: 'acme/sole-repo', skillId: 'custom-name', installs: 50 },
       ]),
-      '/trending': ssrPage([]),
-      '/hot': ssrPage([]),
+      '/trending': ssrPage([{ source: 'old-org/mirror', skillId: 'alpha', installs: 12 }]),
+      '/hot': ssrPage([{ source: 'old-org/mirror', skillId: 'alpha', installs: 12, change: 8 }]),
     }),
     () => undefined,
     new AbortController().signal,
@@ -161,9 +176,23 @@ it('deduplicates mirrored skill folders by path priority, falls back to a sole r
     skillCandidate('acme', 'other', 'skills/unlisted', 'unlisted'),
   ];
   const { matched, rankById } = matchSkillsSh(candidates, renamed);
-  expect(matched.map(({ id }) => id)).toEqual(['gh.new-org.mirror.skills.alpha', 'gh.acme.sole-repo']);
-  expect([...rankById.entries()]).toEqual([
-    ['gh.new-org.mirror.skills.alpha', 0],
-    ['gh.acme.sole-repo', 1],
-  ]);
+  const metrics = skillsShMetrics(
+    candidates.flatMap(({ kind, id, location }) => (kind === 'skill' ? [{ kind, id, location }] : [])),
+    renamed,
+  );
+  expect({
+    matched: matched.map(({ id }) => id),
+    rankById: [...rankById.entries()],
+    metrics: [...metrics.entries()],
+  }).toEqual({
+    matched: ['gh.new-org.mirror.skills.alpha', 'gh.acme.sole-repo'],
+    rankById: [
+      ['gh.new-org.mirror.skills.alpha', 0],
+      ['gh.acme.sole-repo', 1],
+    ],
+    metrics: [
+      ['gh.new-org.mirror.skills.alpha', { installs: 100, installs24h: 12, hotChange24h: 8, hotRank: 1 }],
+      ['gh.acme.sole-repo', { installs: 50 }],
+    ],
+  });
 });

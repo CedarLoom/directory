@@ -5,6 +5,20 @@ import { codeUses, licenseClasses, maintenanceStates } from './vocabulary.ts';
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
 
+export const skillBoards = ['all', 'all-time', 'trending', 'hot'] as const;
+export type SkillBoard = (typeof skillBoards)[number];
+
+/** Default sort applied when switching to a skill board view. */
+export const boardDefaultSort: Readonly<Record<SkillBoard, string>> = {
+  all: 'score.desc',
+  'all-time': 'installs.desc',
+  trending: 'installs24h.desc',
+  hot: 'hotRank.asc',
+};
+
+/** Sort fields available only on the Skills list. */
+export const skillSortIds = ['installs', 'installs24h', 'hotRank'] as const;
+
 export const sortIds = [
   'score',
   'name',
@@ -16,11 +30,13 @@ export const sortIds = [
   'flagCount',
   'stars',
   'starsGained30d',
+  ...skillSortIds,
 ] as const;
 export type SortId = (typeof sortIds)[number];
 
 export const defaultSearch = {
   q: '',
+  board: 'all' as SkillBoard,
   tag: '',
   license: [] as LicenseClass[],
   maintenance: [] as Maintenance[],
@@ -48,6 +64,7 @@ function bound(schema: z.ZodNumber) {
 /** The list route's search parameters: the whole list state, so a reload or a shared link restores it. */
 export const listSearch = z.object({
   q: field(z.string().max(200), defaultSearch.q),
+  board: field(z.enum(skillBoards), defaultSearch.board),
   tag: field(z.string().max(64), defaultSearch.tag),
   license: field(z.array(z.enum(licenseClasses)), defaultSearch.license),
   maintenance: field(z.array(z.enum(maintenanceStates)), defaultSearch.maintenance),

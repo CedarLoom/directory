@@ -26,6 +26,25 @@ test('on an item page the link to its kind list is not marked as the current pag
   await expect(plugins).not.toHaveAttribute('aria-current');
 });
 
+test('shows skills.sh install facts only on matched skills and never on unmatched skills or plugins', async ({
+  page,
+}) => {
+  await page.goto('/skill/gh.example-org.skills.pdf-forms/');
+  const facts = page.getByRole('complementary', { name: 'Facts' });
+  await expect(facts).toContainText('Installs (skills.sh)');
+  await expect(facts).toContainText('124,500');
+  await expect(facts).toContainText('Trending 24h (skills.sh)');
+  await expect(facts).toContainText('3,420');
+  await expect(facts).toContainText('Hot 24h (skills.sh)');
+  await expect(facts).toContainText('+85');
+
+  await page.goto('/skill/gh.example-org.skills.sql-review/');
+  await expect(page.getByRole('complementary', { name: 'Facts' })).not.toContainText('Installs (skills.sh)');
+
+  await page.goto('/plugin/gh.example-org.plugins.code-review/');
+  await expect(page.getByRole('complementary', { name: 'Facts' })).not.toContainText('Installs (skills.sh)');
+});
+
 test.describe('retired category paths return not found', () => {
   for (const path of [
     '/catalog/',

@@ -1,5 +1,5 @@
 import type { CodeUse, Maintenance, Row } from './data-types.ts';
-import type { ListFilters } from './list-search.ts';
+import type { ListFilters, SkillBoard } from './list-search.ts';
 
 const activeDays = 90;
 const day = 86_400_000;
@@ -33,6 +33,13 @@ function oneOf<T>(selected: readonly T[], value: T): boolean {
   return selected.length === 0 || selected.includes(value);
 }
 
+function matchesBoard(row: Row, board: SkillBoard): boolean {
+  if (row.kind !== 'skill' || board === 'all') return true;
+  if (board === 'all-time') return row.installs !== undefined;
+  if (board === 'trending') return row.installs24h !== undefined;
+  return row.hotRank !== undefined;
+}
+
 /** The rows that pass every filter; an empty choice or an absent bound does not filter. */
 export function filterRows(
   rows: readonly Row[],
@@ -41,6 +48,7 @@ export function filterRows(
   codeUses: Readonly<Record<string, CodeUse>>,
 ): Row[] {
   const tests: ((row: Row) => boolean)[] = [
+    (row) => matchesBoard(row, filters.board),
     (row) => matchesText(row, filters.q),
     (row) => filters.tag === '' || row.tags.includes(filters.tag),
     (row) => oneOf(filters.license, row.licenseClass),
