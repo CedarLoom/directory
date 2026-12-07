@@ -1,122 +1,66 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Table, Text } from '@mantine/core';
-import type { ReactNode } from 'react';
-import type { ItemRecord, PopularityFile } from '../data-types.ts';
+import { Text, Title } from '@mantine/core';
+import { codeUse } from '../code-use.ts';
+import type { ItemRecord, PopularityFile, Rubric } from '../data-types.ts';
+import { flagSeverity, severityOrder } from '../flag-severity.ts';
+import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
-  kindLabels,
-  kindPluralLabels,
+  codeUseLabels,
+  flagLabels,
   licenseClassOfId,
   licenseSourceLabels,
   licenseWithoutId,
   recentCommitsLabels,
-  toolClassLabels,
+  severityLabels,
 } from '../labels.ts';
+import { ExternalLink } from '../layout/ExternalLink.tsx';
 
-type PluginRecord = Extract<ItemRecord, { kind: 'plugin' }>;
-
-function Fact({ label, children }: { label: ReactNode; children: ReactNode }) {
-  return (
-    <Table.Tr>
-      <Table.Th scope="row">{label}</Table.Th>
-      <Table.Td>{children}</Table.Td>
-    </Table.Tr>
-  );
+/** The owner and name of the GitHub repository the source link points into. */
+function githubRepository(source: string | undefined): { owner: string; repo: string } | undefined {
+  if (source === undefined) return undefined;
+  const url = new URL(source);
+  const [, owner, repo] = url.pathname.split('/');
+  return url.hostname === 'github.com' && owner && repo ? { owner, repo } : undefined;
 }
 
-function MaintenanceFacts({ maintenance }: { maintenance: NonNullable<ItemRecord['maintenance']> }) {
+/** Each flag with its severity under the rubric that scored the item, the most serious first. */
+function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
-  const release = maintenance.latestRelease;
+  const graded = flags
+    .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
+    .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
   return (
-    <>
-      <Fact label={<Trans id="item.lastPush">Last push</Trans>}>
-        {i18n.date(maintenance.pushedAt, { dateStyle: 'medium', timeZone: 'UTC' })}
-      </Fact>
-      <Fact label={<Trans id="item.recentCommits">Commits in the last 90 days</Trans>}>
-        {i18n._(recentCommitsLabels[maintenance.recentCommits])}
-      </Fact>
-      <Fact label={<Trans id="item.release">Latest release</Trans>}>
-        {release === undefined ? (
-          <Trans id="item.noRelease">none</Trans>
-        ) : (
-          `${release.tag} (${i18n.date(release.date, { dateStyle: 'medium', timeZone: 'UTC' })})`
-        )}
-      </Fact>
-      {maintenance.archived && (
-        <Fact label={<Trans id="item.archived">Archived</Trans>}>
-          <Trans id="item.yes">yes</Trans>
-        </Fact>
+    <section aria-labelledby="flags-heading">
+      <Title order={3} id="flags-heading">
+        <Trans id="item.flagsHeading">Safety flags</Trans>
+      </Title>
+      {flags.length === 0 ? (
+        <Text>
+          <Trans id="item.noFlags">The collector raised no safety flag.</Trans>
+        </Text>
+      ) : (
+        <ul className="flag-list" role="list">
+          {graded.map(({ flag, severity }) => (
+            <li key={flag}>
+              <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
+              <span>{i18n._(flagLabels[flag])}</span>
+            </li>
+          ))}
+        </ul>
       )}
-    </>
-  );
-}
-
-/** Up to ten names of a kind of component and how many more the plugin holds; only the count for a record without names. */
-function Names({ names, count }: { names: readonly string[] | undefined; count: number }) {
-  const { i18n } = useLingui();
-  if (names === undefined || names.length === 0) return i18n.number(count);
-  const list = names.join(', ');
-  const more = count - names.length;
-  return more > 0 ? (
-    <Trans id="item.namesAndMore">
-      {list} and {more} more
-    </Trans>
-  ) : (
-    list
-  );
-}
-
-/** The skills, agents, commands and MCP servers a plugin holds, by name, and the tools its skills and agents name. */
-function PluginContents({ record }: { record: PluginRecord }) {
-  const { i18n } = useLingui();
-  const { components, componentNames, requestedTools } = record;
-  const servers = Object.values(components.mcpServersByTransport).reduce((sum, count) => sum + count, 0);
-  const rows = [
-    { key: 'skills', label: i18n._(kindPluralLabels.skill), names: componentNames?.skills, count: components.skills },
-    { key: 'agents', label: i18n._(kindPluralLabels.agent), names: componentNames?.agents, count: components.agents },
-    {
-      key: 'commands',
-      label: <Trans id="item.commands">Commands</Trans>,
-      names: componentNames?.commands,
-      count: components.commands,
-    },
-    {
-      key: 'mcpServers',
-      label: i18n._(kindPluralLabels['mcp-server']),
-      names: componentNames?.mcpServers,
-      count: servers,
-    },
-  ];
-  const classes = requestedTools?.toolClasses.map((toolClass) => i18n._(toolClassLabels[toolClass])).join(', ');
-  return (
-    <>
-      {rows.map(
-        ({ key, label, names, count }) =>
-          count > 0 && (
-            <Fact key={key} label={label}>
-              <Names names={names} count={count} />
-            </Fact>
-          ),
-      )}
-      {requestedTools !== undefined && components.skills + components.agents > 0 && (
-        <Fact label={<Trans id="item.requestedTools">Tools its skills and agents name</Trans>}>
-          {classes === '' ? <Trans id="item.noToolsNamed">none</Trans> : classes}
-          {requestedTools.agentInheritsAllTools && (
-            <Text size="sm" c="dimmed">
-              <Trans id="item.agentInheritsAllTools">
-                An agent names no tools, so it can use every tool of the session.
-              </Trans>
-            </Text>
-          )}
-        </Fact>
-      )}
-    </>
+      <Text size="sm" c="dimmed">
+        <Trans id="item.flagsNote">
+          Flags point at patterns that need care. They are no audit: an item without flags is not proven safe.
+        </Trans>
+      </Text>
+    </section>
   );
 }
 
 /** Codex support, shown only where a file proves it, with the rule it was read by. */
 function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
   return (
-    <Fact label={<Trans id="item.codex">Codex</Trans>}>
+    <GlanceFact label={<Trans id="item.codex">Codex</Trans>}>
       <Trans id="item.yes">yes</Trans>
       <Text size="sm" c="dimmed">
         {kind === 'plugin' ? (
@@ -127,58 +71,141 @@ function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
           </Trans>
         )}
       </Text>
-    </Fact>
+    </GlanceFact>
+  );
+}
+
+function MaintenanceFacts({ maintenance }: { maintenance: NonNullable<ItemRecord['maintenance']> }) {
+  const { i18n } = useLingui();
+  const release = maintenance.latestRelease;
+  return (
+    <>
+      <GlanceFact label={<Trans id="item.repositoryPushed">Repository pushed</Trans>}>
+        {i18n.date(maintenance.pushedAt, { dateStyle: 'medium', timeZone: 'UTC' })}
+      </GlanceFact>
+      {release !== undefined && (
+        <GlanceFact label={<Trans id="item.release">Latest release</Trans>}>
+          {`${release.tag} (${i18n.date(release.date, { dateStyle: 'medium', timeZone: 'UTC' })})`}
+        </GlanceFact>
+      )}
+      <GlanceFact label={<Trans id="item.recentCommits">Commits in the last 90 days</Trans>}>
+        {i18n._(recentCommitsLabels[maintenance.recentCommits])}
+      </GlanceFact>
+      {maintenance.archived && (
+        <GlanceFact label={<Trans id="item.archived">Archived</Trans>}>
+          <Trans id="item.yes">yes</Trans>
+        </GlanceFact>
+      )}
+    </>
+  );
+}
+
+/** The newest star count of the repository; the record holds only a pointer to it. */
+function Stars({ snapshot }: { snapshot: PopularityFile['snapshots'][number] }) {
+  const { i18n } = useLingui();
+  const stars = i18n.number(snapshot.stars);
+  const date = i18n.date(snapshot.date, { dateStyle: 'medium', timeZone: 'UTC' });
+  return (
+    <GlanceFact label={<Trans id="item.starsLabel">Stars (repository)</Trans>}>
+      <Trans id="item.starsCounted">
+        {stars}, counted {date}
+      </Trans>
+    </GlanceFact>
+  );
+}
+
+/** The owner of the repository that holds the item, and the repository. */
+function RepositoryFacts({ owner, repo }: { owner: string; repo: string }) {
+  return (
+    <>
+      <GlanceFact label={<Trans id="item.author">Author</Trans>}>{owner}</GlanceFact>
+      <GlanceFact label={<Trans id="item.repository">Repository</Trans>}>
+        <ExternalLink href={`https://github.com/${owner}/${repo}`}>{`${owner}/${repo}`}</ExternalLink>
+      </GlanceFact>
+    </>
+  );
+}
+
+/** Whether the item runs code, with what that is read from; nothing for a catalog. */
+function CodeFact({ record }: { record: ItemRecord }) {
+  const { i18n } = useLingui();
+  const use = codeUse(record);
+  if (use === undefined) return null;
+  return (
+    <GlanceFact label={<Trans id="item.code">Code</Trans>}>
+      {i18n._(codeUseLabels[use])}
+      <Text size="sm" c="dimmed">
+        {use === 'unknown' ? (
+          <Trans id="item.codeUnknown">
+            No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
+            and the shell lines of its commands are not read.
+          </Trans>
+        ) : (
+          <Trans id="item.codeSource">
+            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands.
+          </Trans>
+        )}
+      </Text>
+    </GlanceFact>
+  );
+}
+
+function LicenseFact({ license }: { license: ItemRecord['license'] }) {
+  const { i18n } = useLingui();
+  const licenseSource = i18n._(licenseSourceLabels[license.source ?? 'none']);
+  return (
+    <GlanceFact label={<Trans id="item.license">License</Trans>}>
+      {license.spdx === undefined
+        ? i18n._(licenseWithoutId(license))
+        : `${license.spdx} (${i18n._(licenseClassOfId(license.class))})`}
+      <Text size="sm" c="dimmed">
+        <Trans id="item.licenseSource">Source: {licenseSource}</Trans>
+      </Text>
+    </GlanceFact>
   );
 }
 
 /** The places that list the item; a plugin's catalogs are named with their install commands instead. */
 function ListedIn({ record }: { record: ItemRecord }) {
   if (record.listedIn.length === 0 || (record.kind === 'plugin' && record.installs !== undefined)) return null;
-  return <Fact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</Fact>;
+  return <GlanceFact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</GlanceFact>;
 }
 
-/** The newest star count of the repository; the record holds only a pointer to it. */
-function Stars({ popularity }: { popularity: PopularityFile | undefined }) {
-  const { i18n } = useLingui();
-  const latest = popularity?.snapshots.at(-1);
-  if (latest === undefined) return <Trans id="item.notMeasured">not measured</Trans>;
-  const stars = i18n.number(latest.stars);
-  const date = i18n.date(latest.date, { dateStyle: 'medium', timeZone: 'UTC' });
-  return (
-    <Trans id="item.stars">
-      {stars} stars on the whole repository, counted {date}
-    </Trans>
-  );
+interface Props {
+  record: ItemRecord;
+  popularity: PopularityFile | undefined;
+  rubric: Rubric | undefined;
 }
 
-/** Kind, license, popularity, maintenance and, for a plugin or skill, its contents and Codex support. */
-export function ItemFacts({ record, popularity }: { record: ItemRecord; popularity: PopularityFile | undefined }) {
-  const { i18n } = useLingui();
-  const { spdx, source } = record.license;
-  const licenseSource = i18n._(licenseSourceLabels[source ?? 'none']);
+/** The facts beside the item page: author, repository, stars, maintenance, code, license, score, flags. */
+export function ItemFacts({ record, popularity, rubric }: Props) {
+  const repository = githubRepository(record.links.source);
+  const stars = popularity?.snapshots.at(-1);
   return (
-    <Table>
-      <Table.Tbody>
-        <Fact label={<Trans id="item.kind">Kind</Trans>}>{i18n._(kindLabels[record.kind])}</Fact>
-        <Fact label={<Trans id="item.license">License</Trans>}>
-          {spdx === undefined
-            ? i18n._(licenseWithoutId(record.license))
-            : `${spdx} (${i18n._(licenseClassOfId(record.license.class))})`}
-          <Text size="sm" c="dimmed">
-            <Trans id="item.licenseSource">Source: {licenseSource}</Trans>
-          </Text>
-        </Fact>
-        <Fact label={<Trans id="item.popularity">Popularity</Trans>}>
-          <Stars popularity={popularity} />
-        </Fact>
-        <ListedIn record={record} />
-        {record.tags.length > 0 && <Fact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</Fact>}
+    <aside className="item-facts" aria-labelledby="facts-heading">
+      <Title order={2} size="h3" id="facts-heading">
+        <Trans id="item.factsHeading">Facts</Trans>
+      </Title>
+      <dl className="facts-list">
+        {repository !== undefined && <RepositoryFacts {...repository} />}
+        {stars !== undefined && <Stars snapshot={stars} />}
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
-        {record.kind === 'plugin' && <PluginContents record={record} />}
+        <CodeFact record={record} />
+        <LicenseFact license={record.license} />
+        {record.score !== undefined && (
+          <GlanceFact label={<Trans id="item.score">Score</Trans>}>
+            <ScoreBadge score={record.score.total} />
+          </GlanceFact>
+        )}
+        <ListedIn record={record} />
+        {record.tags.length > 0 && (
+          <GlanceFact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</GlanceFact>
+        )}
         {(record.kind === 'plugin' || record.kind === 'skill') && record.codexSupport === true && (
           <CodexSupport kind={record.kind} />
         )}
-      </Table.Tbody>
-    </Table>
+      </dl>
+      <Flags flags={record.flags} rubric={rubric} />
+    </aside>
   );
 }

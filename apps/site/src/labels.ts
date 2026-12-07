@@ -1,17 +1,19 @@
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type {
+  CodeUse,
   Flag,
   ItemRecord,
   Kind,
   LicenseClass,
   Maintenance,
+  Pin,
   RecentCommits,
   Rubric,
   ToolClass,
 } from './data-types.ts';
 import type { FlagSeverity } from './flag-severity.ts';
-import type { ColumnId } from './list-search.ts';
+import type { SortId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
 export const kindLabels = {
@@ -81,6 +83,12 @@ export const maintenanceLabels = {
   unknown: msg({ id: 'maintenance.unknown', message: 'Not known' }),
 } satisfies Record<Maintenance, MessageDescriptor>;
 
+export const codeUseLabels = {
+  'no-code-found': msg({ id: 'codeUse.no-code-found', message: 'No code found' }),
+  'runs-code': msg({ id: 'codeUse.runs-code', message: 'Runs code' }),
+  unknown: msg({ id: 'codeUse.unknown', message: 'Not known' }),
+} satisfies Record<CodeUse, MessageDescriptor>;
+
 export const toolClassLabels = {
   read: msg({ id: 'toolClass.read', message: 'Read files' }),
   write: msg({ id: 'toolClass.write', message: 'Edit files' }),
@@ -90,6 +98,24 @@ export const toolClassLabels = {
   agent: msg({ id: 'toolClass.agent', message: 'Start subagents' }),
   other: msg({ id: 'toolClass.other', message: 'Other tools' }),
 } satisfies Record<ToolClass, MessageDescriptor>;
+
+/** What the catalog entry of a plugin pins, as it decides what an install gets. */
+export const pinLabels = {
+  sha: msg({ id: 'pin.sha', message: 'The catalog entry pins the plugin to a commit.' }),
+  ref: msg({
+    id: 'pin.ref',
+    message: 'The catalog entry names a branch or tag of the plugin, which can move to another commit.',
+  }),
+  version: msg({ id: 'pin.version', message: 'The catalog entry pins an exact package version of the plugin.' }),
+  'marketplace-commit': msg({
+    id: 'pin.marketplace-commit',
+    message: "The plugin sits in the catalog's repository and installs as the catalog's current commit holds it.",
+  }),
+  none: msg({
+    id: 'pin.none',
+    message: 'The catalog entry pins no version: the plugin installs as its source stands at install time.',
+  }),
+} satisfies Record<Pin, MessageDescriptor>;
 
 /** Each safety flag in plain words. */
 export const flagLabels = {
@@ -201,7 +227,7 @@ export function signalName(i18n: I18n, id: string): string {
   return label === undefined ? id : i18n._(label);
 }
 
-export const columnLabels = {
+export const sortLabels = {
   name: msg({ id: 'column.name', message: 'Name' }),
   repository: msg({ id: 'column.repository', message: 'Repository' }),
   kind: msg({ id: 'column.kind', message: 'Kind' }),
@@ -212,7 +238,12 @@ export const columnLabels = {
   listedOfficial: msg({ id: 'column.listedOfficial', message: 'Official listing' }),
   pushedAt: msg({ id: 'column.pushedAt', message: 'Last push' }),
   flagCount: msg({ id: 'column.flagCount', message: 'Safety flags' }),
-} satisfies Record<ColumnId, MessageDescriptor>;
+} satisfies Record<SortId, MessageDescriptor>;
+
+export const sortDirectionLabels = {
+  desc: msg({ id: 'sort.desc', message: 'descending' }),
+  asc: msg({ id: 'sort.asc', message: 'ascending' }),
+};
 
 export const scoreBandLabels = {
   high: msg({ id: 'band.high', message: 'High' }),

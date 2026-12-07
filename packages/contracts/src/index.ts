@@ -8,6 +8,7 @@ export {
   count,
   dateTime,
   gitSha,
+  githubAvatarUrl,
   httpsUrl,
   itemId,
   itemName,
@@ -17,6 +18,7 @@ export {
   semver,
   type SourceId,
   sourceId,
+  tag,
   versionLabel,
 } from './fields.ts';
 export { type HistoryFile, historyFile } from './history.ts';
@@ -36,7 +38,7 @@ export { gitSourceLocation, marketplaceEntry, marketplaceFile, relativePath } fr
 export { metaFile } from './meta.ts';
 export { officialMarketplace } from './official-marketplace.ts';
 export { type PopularityFile, popularityFile } from './popularity.ts';
-export { classifySource, type Pin, type SourceKind, sourceKind } from './plugin-source.ts';
+export { classifySource, npmExactSpec, type Pin, type SourceKind, sourceKind } from './plugin-source.ts';
 export { type Rubric, rubricFile } from './rubric.ts';
 export {
   listedLicenseId,
