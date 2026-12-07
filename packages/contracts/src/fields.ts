@@ -50,6 +50,11 @@ export const httpsUrl = z
     ),
   );
 
+/** A GitHub avatar of a user or organization as GitHub's API gives it. */
+export const githubAvatarUrl = z
+  .string()
+  .regex(/^https:\/\/avatars\.githubusercontent\.com\/u\/[0-9]{1,20}\?(?:u=[0-9a-f]{40}&)?v=[0-9]{1,3}$/);
+
 export const date = z.iso.date();
 export const dateTime = z.iso.datetime();
 export const count = z.int().nonnegative();

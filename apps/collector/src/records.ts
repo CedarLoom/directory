@@ -119,6 +119,7 @@ function baseFields(
       ...(candidate.location.path === '' ? { rootLicenseText: folderLicenseText } : {}),
     }),
     ...(facts.maintenance === undefined ? {} : { maintenance: facts.maintenance }),
+    ...(facts.ownerAvatarUrl === undefined ? {} : { ownerAvatarUrl: facts.ownerAvatarUrl }),
     popularity: [
       { signal: 'stars', ...pointer },
       { signal: 'starsGained30d', ...pointer },
