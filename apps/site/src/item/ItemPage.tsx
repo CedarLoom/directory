@@ -81,7 +81,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const changedAt = i18n.date(record.changedAt, { dateStyle: 'long', timeZone: 'UTC' });
   const runDate = i18n.date(runAt, { dateStyle: 'long', timeZone: 'UTC' });
   return (
-    <Stack gap="lg">
+    <Stack gap="lg" maw="60rem">
       <Title order={1}>{record.name}</Title>
       {record.fromMakers === true && <MakersMark />}
       {record.summary !== undefined && <GeneratedSummary kind={record.kind} summary={record.summary} />}

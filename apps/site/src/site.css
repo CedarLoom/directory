@@ -1,6 +1,25 @@
+/* The Directory's own control sizes; a coarse pointer gets the shared coarse target. */
+:root {
+  --size-target: var(--cl-size-target);
+  --size-field: 1.5rem;
+  --size-control-row: 1.875rem;
+  --size-control-bar: 2.25rem;
+  --font-size-field: 0.8125rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --size-target: var(--cl-size-target-coarse);
+    --size-field: var(--cl-size-target-coarse);
+    --size-control-row: var(--cl-size-target-coarse);
+    --size-control-bar: var(--cl-size-target-coarse);
+    --font-size-field: 16px;
+  }
+}
+
 body {
-  background: var(--page);
-  color: var(--ink);
+  background: var(--cl-page);
+  color: var(--cl-ink);
 }
 
 /* Tabular figures keep the digits of a score column aligned. */
@@ -11,43 +30,44 @@ body {
 
 .skip-link {
   position: absolute;
-  inset-inline-start: var(--space-sm);
+  inset-inline-start: var(--cl-space-sm);
   inset-block-start: -10rem;
-  padding: var(--space-xs) var(--space-sm);
-  background: var(--page);
-  color: var(--link);
+  padding: var(--cl-space-xs) var(--cl-space-sm);
+  background: var(--cl-page);
+  color: var(--cl-accent);
 }
 
 .skip-link:focus {
-  inset-block-start: var(--space-sm);
+  inset-block-start: var(--cl-space-sm);
 }
 
 .site-header,
 .site-footer {
-  background: var(--page);
+  background: var(--cl-page);
 }
 
 .site-header {
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--cl-line);
 }
 
 .site-footer {
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--cl-line);
 }
 
 /* Header links take the text color and the current page the accent, as on the other CedarLoom sites. */
 .site-header nav a {
-  gap: var(--space-xs);
-  color: var(--ink);
+  gap: var(--cl-space-xs);
+  color: var(--cl-ink);
+  font-weight: var(--cl-font-weight-strong);
 }
 
 .site-header nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--cl-accent);
 }
 
 /* The site name keeps the text color on its own page too. */
 .site-header nav strong {
-  color: var(--ink);
+  color: var(--cl-ink);
 }
 
 .site-header a,
@@ -69,14 +89,46 @@ body {
   min-inline-size: var(--size-control-bar);
 }
 
+/* The repository link: an outlined button of the icon, the name and its counts, as on the other CedarLoom sites. */
+.site-header .repo-widget {
+  gap: var(--cl-space-sm);
+  min-block-size: var(--cl-size-target-coarse);
+  padding: var(--cl-space-2xs) var(--cl-space-sm-md);
+  border: 1px solid var(--cl-control-line);
+  border-radius: var(--cl-radius-md);
+  background: var(--cl-raised);
+  color: var(--cl-ink);
+  font-size: var(--cl-type-ui-small-font-size);
+  line-height: 1.2;
+}
+
+.site-header .repo-widget:hover {
+  border-color: var(--cl-accent);
+  text-decoration: none;
+}
+
+.repo-widget-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.repo-widget-name {
+  font-weight: var(--cl-font-weight-strong);
+}
+
+.repo-widget-facts {
+  color: var(--cl-ink-2);
+  font-size: var(--cl-type-caption-font-size);
+}
+
 /* The label toggles its checkbox, so the label is the tap target. */
 .mantine-Checkbox-body {
   align-items: center;
 }
 
-/* At the radius of the boxes a checkbox would read as a radio button. */
+/* At the radius of the controls a checkbox would read as a radio button. */
 .mantine-Checkbox-input {
-  --checkbox-radius: var(--space-2xs);
+  --checkbox-radius: var(--cl-radius-sm);
 }
 
 .mantine-Checkbox-label {
@@ -91,17 +143,32 @@ body {
 }
 
 .disclosure[open] summary {
-  margin-block-end: var(--space-sm);
+  margin-block-end: var(--cl-space-sm);
 }
 
 .sort-button {
-  gap: var(--space-2xs);
+  gap: var(--cl-space-2xs);
   font-weight: 600;
   white-space: nowrap;
 }
 
 [data-numeric] .sort-button {
   flex-direction: row-reverse;
+}
+
+/* Tables in a rounded frame: separate borders let the corners clip, so the row lines move from the rows to the cells. */
+.mantine-Table-table {
+  --table-border-color: var(--cl-line);
+  --table-hover-color: var(--cl-raised);
+  border-collapse: separate;
+  overflow: hidden;
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-md);
+}
+
+.mantine-Table-thead .mantine-Table-th,
+.mantine-Table-tbody .mantine-Table-tr:not(:last-child) > * {
+  border-block-end: 1px solid var(--table-border-color);
 }
 
 .list-row {
@@ -129,7 +196,7 @@ body {
 }
 
 .row-aside a {
-  color: var(--muted);
+  color: var(--cl-ink-2);
 }
 
 .cell-text {
@@ -164,19 +231,19 @@ body {
 .score-badge,
 .flag-severity {
   display: inline-flex;
-  gap: var(--space-xs);
+  gap: var(--cl-space-xs);
   align-items: baseline;
-  padding-inline: var(--space-xs);
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius-default);
-  background: var(--surface-alt);
-  color: var(--ink);
+  padding-inline: var(--cl-space-xs);
+  border: 1px solid var(--cl-control-line);
+  border-radius: var(--cl-radius-sm);
+  background: var(--cl-raised);
+  color: var(--cl-ink);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .flag-severity {
-  gap: var(--space-2xs);
+  gap: var(--cl-space-2xs);
   align-items: center;
 }
 
@@ -186,54 +253,55 @@ body {
 
 .score-badge[data-band="high"],
 .flag-severity[data-severity="positive"] {
-  border-color: var(--accent);
-  background: var(--accent-tint);
+  border-color: var(--cl-accent);
+  background: var(--cl-accent-soft);
 }
 
 .score-badge[data-band="low"],
 .flag-severity[data-severity="medium"] {
-  border-color: var(--warn-border);
-  background: var(--warn-fill);
-  color: var(--warn-text);
+  border-color: var(--cl-warn-line);
+  background: var(--cl-warn-fill);
+  color: var(--cl-warn-text);
 }
 
 .score-badge[data-band="very-low"],
 .flag-severity[data-severity="high"] {
-  border-color: var(--error-text);
-  background: var(--warn-fill);
-  color: var(--error-text);
+  border-color: var(--cl-danger);
+  background: var(--cl-danger-fill);
+  color: var(--cl-danger-text);
 }
 
-/* The boxed blocks: a raised surface with the rounded corners of the CedarLoom sites. */
+/* The cards: a surface set off from the page with the card corners of the CedarLoom sites. */
 .glance,
 .tile {
-  padding: var(--space-md);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-default);
-  background: var(--surface);
+  padding: var(--cl-space-md);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  background: var(--cl-surface);
 }
 
 .glance {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--space-sm) var(--space-md);
+  gap: var(--cl-space-sm) var(--cl-space-md);
   margin: 0;
 }
 
 /* A long repository or plugin name scrolls inside the block, never the page. */
 .install-commands {
   margin: 0;
-  padding: var(--space-sm);
+  padding: var(--cl-space-sm);
   overflow-x: auto;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--font-size-sm);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-md);
+  background: var(--cl-surface);
+  color: var(--cl-ink);
+  font-size: var(--cl-type-ui-small-font-size);
 }
 
 .glance-fact dt {
-  color: var(--muted);
-  font-size: var(--font-size-sm);
+  color: var(--cl-ink-2);
+  font-size: var(--cl-type-ui-small-font-size);
 }
 
 .glance-fact dd {
@@ -243,8 +311,8 @@ body {
 
 .score-groups {
   display: grid;
-  gap: var(--space-md);
-  margin: var(--space-sm) 0 0;
+  gap: var(--cl-space-md);
+  margin: var(--cl-space-sm) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -253,7 +321,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-xs);
+  gap: var(--cl-space-xs);
 }
 
 .score-group-name {
@@ -261,21 +329,23 @@ body {
 }
 
 .score-bar {
-  block-size: var(--space-xs);
-  margin-block: var(--space-2xs);
-  border: 1px solid var(--control-line);
-  background: var(--surface-alt);
+  block-size: var(--cl-space-xs);
+  margin-block: var(--cl-space-2xs);
+  overflow: hidden;
+  border: 1px solid var(--cl-control-line);
+  border-radius: var(--cl-radius-sm);
+  background: var(--cl-raised);
 }
 
 .score-bar-fill {
   block-size: 100%;
-  background: var(--accent);
+  background: var(--cl-accent);
 }
 
 .safety-line {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: var(--cl-space-xs);
   align-items: center;
 }
 
@@ -288,8 +358,8 @@ body {
 .flag-list {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: var(--space-xs) var(--space-sm);
-  margin: var(--space-sm) 0 0;
+  gap: var(--cl-space-xs) var(--cl-space-sm);
+  margin: var(--cl-space-sm) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -308,7 +378,7 @@ body {
 .kind-counts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-md);
+  gap: 0 var(--cl-space-md);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -316,19 +386,19 @@ body {
 
 .tiles {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--cl-space-md);
 }
 
 .tile {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--cl-space-sm);
   min-inline-size: 0;
 }
 
 .tile-list {
   display: grid;
-  gap: 0 var(--space-lg);
+  gap: 0 var(--cl-space-lg);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -338,9 +408,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-sm);
-  padding-block: var(--space-xs);
-  border-block-start: 1px solid var(--line);
+  gap: var(--cl-space-sm);
+  padding-block: var(--cl-space-xs);
+  border-block-start: 1px solid var(--cl-line);
 }
 
 .tile-item {
@@ -357,9 +427,9 @@ body {
 .tile-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-sm);
-  color: var(--muted);
-  font-size: var(--font-size-sm);
+  gap: 0 var(--cl-space-sm);
+  color: var(--cl-ink-2);
+  font-size: var(--cl-type-ui-small-font-size);
 }
 
 .tile-figure {

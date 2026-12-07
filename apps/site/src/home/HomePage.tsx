@@ -25,7 +25,7 @@ function Intro({ meta, dataDate }: { meta: MetaFile; dataDate: string }) {
       <Title order={1}>
         <Trans id="home.heading">Claude Code extensions, scored</Trans>
       </Title>
-      <Text size="lg">
+      <Text size="lg" c="dimmed">
         <Trans id="home.lead">
           Find plugins, skills and other add-ons for Claude Code, Anthropic's coding assistant. Each item has a score
           from 0 to 100, built from public facts such as how recently it was updated, its license and risky patterns in

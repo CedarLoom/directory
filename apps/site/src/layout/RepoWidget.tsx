@@ -24,29 +24,33 @@ export function RepoWidget({ facts }: { facts: { readonly stars?: number; readon
   const { i18n } = useLingui();
   const count = (n: number) => i18n.number(n, { notation: 'compact' });
   return (
-    <Anchor href={`https://github.com/${repo}`} rel="noopener noreferrer" c="var(--ink)">
-      <Group gap="xs" wrap="nowrap" component="span">
-        <Octicon path={markGithub} size={18} />
-        <span>{repo}</span>
-        {facts.stars !== undefined && (
-          <Group gap={4} wrap="nowrap" component="span" data-numeric>
-            <Octicon path={star} size={14} />
-            <VisuallyHidden>
-              <Trans id="repo.stars">Stars</Trans>
-            </VisuallyHidden>
-            {count(facts.stars)}
+    <Anchor href={`https://github.com/${repo}`} rel="noopener noreferrer" className="repo-widget">
+      <Octicon path={markGithub} size={24} />
+      <span className="repo-widget-text">
+        <span className="repo-widget-name">{repo}</span>
+        {(facts.stars !== undefined || facts.forks !== undefined) && (
+          <Group gap="xs" wrap="nowrap" component="span" className="repo-widget-facts" data-numeric>
+            {facts.stars !== undefined && (
+              <Group gap={4} wrap="nowrap" component="span">
+                <Octicon path={star} size={12} />
+                <VisuallyHidden>
+                  <Trans id="repo.stars">Stars</Trans>
+                </VisuallyHidden>
+                {count(facts.stars)}
+              </Group>
+            )}
+            {facts.forks !== undefined && (
+              <Group gap={4} wrap="nowrap" component="span">
+                <Octicon path={repoForked} size={12} />
+                <VisuallyHidden>
+                  <Trans id="repo.forks">Forks</Trans>
+                </VisuallyHidden>
+                {count(facts.forks)}
+              </Group>
+            )}
           </Group>
         )}
-        {facts.forks !== undefined && (
-          <Group gap={4} wrap="nowrap" component="span" data-numeric>
-            <Octicon path={repoForked} size={14} />
-            <VisuallyHidden>
-              <Trans id="repo.forks">Forks</Trans>
-            </VisuallyHidden>
-            {count(facts.forks)}
-          </Group>
-        )}
-      </Group>
+      </span>
     </Anchor>
   );
 }

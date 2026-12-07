@@ -11,7 +11,7 @@ const NavLink = createLink(Anchor);
 // Catalogs and output styles stay reachable from the front page's counts.
 const navKinds: readonly Kind[] = ['skill', 'plugin', 'agent', 'hook', 'mcp-server'];
 
-/** The site name, the links to the front page, the main lists and the method page, and the repository link. */
+/** The icon and site name as the front page link, the main lists, the method page and the repository link. */
 export function SiteHeader() {
   const { i18n, t } = useLingui();
   return (
@@ -24,13 +24,10 @@ export function SiteHeader() {
           <nav aria-label={t({ id: 'nav.label', message: 'Main' })}>
             <Group gap="md" wrap="wrap">
               <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
-                <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={24} height={24} />
+                <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} />
                 <strong>
                   <Trans id="nav.brand">CedarLoom Directory</Trans>
                 </strong>
-              </NavLink>
-              <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
-                <Trans id="nav.home">Home</Trans>
               </NavLink>
               {navKinds.map((kind) => (
                 <NavLink
