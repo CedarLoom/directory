@@ -10,6 +10,7 @@ export type LicenseClass = Row['licenseClass'];
 export type MetaFile = z.infer<typeof metaFile>;
 export type Flag = ItemRecord['flags'][number];
 export type RecentCommits = NonNullable<ItemRecord['maintenance']>['recentCommits'];
+export type Pin = Extract<ItemRecord, { kind: 'plugin' }>['pin'];
 export type ToolClass = Extract<ItemRecord, { kind: 'skill' }>['allowedTools'][number];
 export type { HistoryFile, ItemRecord, PopularityFile, Rubric };
 

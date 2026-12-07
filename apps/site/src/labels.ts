@@ -7,6 +7,7 @@ import type {
   Kind,
   LicenseClass,
   Maintenance,
+  Pin,
   RecentCommits,
   Rubric,
   ToolClass,
@@ -97,6 +98,24 @@ export const toolClassLabels = {
   agent: msg({ id: 'toolClass.agent', message: 'Start subagents' }),
   other: msg({ id: 'toolClass.other', message: 'Other tools' }),
 } satisfies Record<ToolClass, MessageDescriptor>;
+
+/** What the catalog entry of a plugin pins, as it decides what an install gets. */
+export const pinLabels = {
+  sha: msg({ id: 'pin.sha', message: 'The catalog entry pins the plugin to a commit.' }),
+  ref: msg({
+    id: 'pin.ref',
+    message: 'The catalog entry names a branch or tag of the plugin, which can move to another commit.',
+  }),
+  version: msg({ id: 'pin.version', message: 'The catalog entry pins an exact package version of the plugin.' }),
+  'marketplace-commit': msg({
+    id: 'pin.marketplace-commit',
+    message: "The plugin sits in the catalog's repository and installs as the catalog's current commit holds it.",
+  }),
+  none: msg({
+    id: 'pin.none',
+    message: 'The catalog entry pins no version: the plugin installs as its source stands at install time.',
+  }),
+} satisfies Record<Pin, MessageDescriptor>;
 
 /** Each safety flag in plain words. */
 export const flagLabels = {

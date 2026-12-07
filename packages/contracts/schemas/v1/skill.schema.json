@@ -578,6 +578,32 @@
         "assets"
       ],
       "additionalProperties": false
+    },
+    "copyFrom": {
+      "description": "The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.",
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]{1,39}\\/[A-Za-z0-9._-]{1,100}$"
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$",
+          "description": "The skill folder in the repository; empty for the repository root."
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "required": [
+        "repository",
+        "path",
+        "commit"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
