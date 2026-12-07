@@ -29,6 +29,7 @@ export function ItemCard({ row }: { row: Row }) {
           </span>
         )}
       </p>
+      {row.summary !== undefined && <p className="card-summary">{row.summary}</p>}
       {row.fromMakers === true && <MakersMark />}
       <dl className="card-facts">
         {row.score !== undefined && (

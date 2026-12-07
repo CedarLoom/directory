@@ -26,6 +26,8 @@ interface FakeRepository {
   pinned?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
+  /** The repository's GitHub topics. */
+  topics?: string[];
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -223,6 +225,7 @@ function facts(repository: FakeRepository, name: string) {
     owner: { kind: 'Organization', avatarUrl: 'https://avatars.githubusercontent.com/u/9919?v=4' },
     defaultBranchRef: { target: { oid: sha, history: { totalCount: 3 } } },
     latestRelease: { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
+    repositoryTopics: { nodes: (repository.topics ?? []).map((topic) => ({ topic: { name: topic } })) },
   };
 }
 
@@ -655,6 +658,55 @@ it('refuses a plugin with hooks on more than 64 events before selection, so the 
     next: true,
     refusals: ['gh.example-org.plugin-0: refused: hooksByEvent too_big'],
   });
+});
+
+const reviewSkill = `---\nname: review\ndescription: ${marker}\n---\n${marker}\n`;
+
+/** The ids of the skill rows of `example-org/top`. */
+function topSkills(files: ReadonlyMap<string, string>): string[] {
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  return rows.filter((row) => row.kind === 'skill' && row.id.startsWith('gh.example-org.top.')).map((row) => row.id);
+}
+
+it.each([
+  { name: '.agents/skills/', files: { '.agents/skills/review/SKILL.md': reviewSkill }, id: '_2eagents.skills.review' },
+  {
+    name: 'skills/.curated/, as no skill itself',
+    files: { 'skills/.curated/review/SKILL.md': reviewSkill },
+    id: 'skills._2ecurated.review',
+  },
+  {
+    name: 'a folder that skills.sh.json names',
+    files: {
+      'skills.sh.json': JSON.stringify({ paths: ['./tools/skills/'] }),
+      'tools/skills/review/SKILL.md': reviewSkill,
+    },
+    id: 'tools.skills.review',
+  },
+])('lists a skill in $name', async ({ files, id }) => {
+  const { files: written, refusals } = await runWithTop(files);
+  expect({ skills: topSkills(written), refusals }).toEqual({ skills: [`gh.example-org.top.${id}`], refusals: [] });
+});
+
+it('leaves out a skill whose metadata marks it internal, so the next skill takes its place', async () => {
+  // 30 topic repositories with 10 skills each take every place, the internal skill one of them.
+  const world = fakeWorld();
+  const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
+    const name = `example-org/top-${repository}`;
+    const files = Object.fromEntries(
+      Array.from({ length: 10 }, (_skill, index) => [`skills/skill-${index}/SKILL.md`, reviewSkill]),
+    );
+    if (repository === 0)
+      files['skills/skill-0/SKILL.md'] = `---\nname: draft\nmetadata:\n  author: example\n  internal: true\n---\n`;
+    world.set(name, { stars: 99_999 - repository, files });
+    return name;
+  });
+  const { report, files } = await run(world, '2026-11-16', new Map(), { topicRepositories });
+  expect({
+    skills: report.items.skill,
+    internal: files.has('records/skill/gh.example-org.top-0.skills.skill-0.json'),
+    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+  }).toEqual({ skills: 300, internal: false, next: true });
 });
 
 it('counts the components at the manifest paths of a plugin, also in subfolders of a folder', async () => {
@@ -1659,6 +1711,22 @@ it('records the facts read for each kind', async () => {
     ownFields(files, 'records/mcp-server/io.github.example-org.mcp-0.json'),
     ownFields(files, 'records/output-style/gh.example-org.plugin-0.output-styles.terse_2emd.json'),
   ]).toEqual(expectedFacts);
+});
+
+it("tags each item with its repository's topics, sorted, without a topic that opens with a digit", async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('example-org/plugin-0 is missing');
+  world.set('example-org/plugin-0', { ...repository, topics: ['claude-code-skill', '3d', 'agent-skills'] });
+  const { files } = await run(world, '2026-11-16');
+  const tags = (path: string) =>
+    z.object({ tags: z.array(z.string()) }).parse(JSON.parse(files.get(path) ?? '{}')).tags;
+  expect(tags('records/plugin/gh.example-org.plugin-0.json')).toEqual(['agent-skills', 'claude-code-skill']);
+  expect(tags('records/skill/gh.example-org.plugin-0.skills.skill-0.json')).toEqual([
+    'agent-skills',
+    'claude-code-skill',
+  ]);
+  expect(tags('records/marketplace/gh.example-org.market-3.json')).toEqual([]);
 });
 
 const scoredPaths = [
