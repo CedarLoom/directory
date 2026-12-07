@@ -124,7 +124,7 @@ function baseFields(
     ],
     signals: { release: facts.maintenance?.latestRelease !== undefined || version !== undefined, ...signals },
     flags,
-    tags: [],
+    tags: facts.topics,
     cedarloomFit: { label: 'not-assessed', tags: [] },
     provenance: sourceOrder.filter((source) => provenance.has(source)),
     changedAt: runDate,

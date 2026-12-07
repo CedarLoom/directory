@@ -1,4 +1,4 @@
-import { gitSha, versionLabel } from '@directory/contracts';
+import { gitSha, tag as recordTag, versionLabel } from '@directory/contracts';
 import { z } from 'zod';
 import type { Repository } from './github-contents.ts';
 import { queryEach } from './github-graphql.ts';
@@ -21,6 +21,7 @@ const factsAnswer = z
       .object({ target: z.object({ oid: gitSha, history: z.object({ totalCount: z.int() }) }) })
       .nullable(),
     latestRelease: z.object({ tagName: z.string(), publishedAt: z.iso.datetime().nullable() }).nullable(),
+    repositoryTopics: z.object({ nodes: z.array(z.object({ topic: z.object({ name: z.string() }) })) }),
   })
   .nullable();
 type FactsAnswer = NonNullable<z.infer<typeof factsAnswer>>;
@@ -40,6 +41,8 @@ export interface RepositoryFacts {
   license?: string;
   /** Absent for an empty repository. */
   maintenance?: Maintenance;
+  /** The repository's GitHub topics that are tags, in code unit order. */
+  topics: string[];
 }
 
 // Commits in the 90 days before the run date.
@@ -77,10 +80,15 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
     ownerType: answer.owner.kind === 'User' ? 'user' : 'organization',
     ...(license == null ? {} : { license }),
     ...maintenance(answer),
+    // A topic that opens with a digit, which GitHub allows, is no tag and is left out.
+    topics: answer.repositoryTopics.nodes
+      .map(({ topic }) => topic.name)
+      .filter((name) => recordTag.safeParse(name).success)
+      .toSorted(),
   };
 }
 
-const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } }`;
+const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
 
 /**
  * Reads the facts of each repository, keyed by the id of its current name, as GitHub answers for a renamed repository
