@@ -27,7 +27,7 @@ export interface TileRow {
   name: string;
 }
 
-/** The rows of each tile with the figures it shows; an empty list stands for the tile's empty state. */
+/** The rows of each tile with the figures it shows; an empty list hides the tile. */
 export interface FrontTiles {
   rising: (TileRow & { gain: number })[];
   safety: (TileRow & { flagCount: number; top: TopSeverity })[];

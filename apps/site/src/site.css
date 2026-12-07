@@ -28,6 +28,11 @@ body {
   text-align: end;
 }
 
+/* A figure such as "10 of 10" stays on one line; a figure with a note may wrap. */
+[data-numeric]:not(.history-change) {
+  white-space: nowrap;
+}
+
 .skip-link {
   position: absolute;
   inset-inline-start: var(--cl-space-sm);
@@ -120,7 +125,6 @@ body {
 
 .site-header a,
 .site-nav a,
-.disclosure summary,
 .card-aside a,
 .facts-list a,
 .copy-button,
@@ -188,7 +192,10 @@ body {
   min-block-size: var(--size-control-row);
 }
 
+/* A list item, so the summary keeps its disclosure triangle. */
 .disclosure summary {
+  align-content: center;
+  min-block-size: var(--size-target);
   cursor: pointer;
   font-weight: 600;
 }
@@ -199,6 +206,10 @@ body {
 
 .sort-select {
   max-inline-size: 24rem;
+}
+
+.list-search {
+  max-inline-size: 36rem;
 }
 
 .card-list {
@@ -242,6 +253,11 @@ body {
   margin: 0;
   font-size: var(--cl-type-ui-h2-font-size);
   overflow-wrap: anywhere;
+}
+
+/* The name outweighs the facts below it; the anchor sets its own weight. */
+.card-name a {
+  font-weight: 600;
 }
 
 /* Part of the item link that covers its card, so the whole card opens the item. */

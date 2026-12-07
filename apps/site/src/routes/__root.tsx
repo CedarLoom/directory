@@ -1,7 +1,7 @@
 import '../styles.ts';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
+import { Anchor, ColorSchemeScript, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { SiteFrame } from '../layout/SiteFrame.tsx';
@@ -52,8 +52,16 @@ function Shell({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <p>
-      <Trans id="notFound.body">This page does not exist.</Trans>
-    </p>
+    <Stack gap="sm">
+      <Title order={1}>
+        <Trans id="notFound.heading">Page not found</Trans>
+      </Title>
+      <Text>
+        <Trans id="notFound.body">This page does not exist.</Trans>{' '}
+        <Anchor href={import.meta.env.BASE_URL} underline="always">
+          <Trans id="notFound.home">Go to the front page</Trans>
+        </Anchor>
+      </Text>
+    </Stack>
   );
 }

@@ -6,7 +6,6 @@ import { codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.
 import type { ListFilters as Filters } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
-import { SearchInput } from './SearchInput.tsx';
 
 interface Props {
   filters: Filters;
@@ -83,25 +82,23 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
   );
 }
 
-function SearchAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>) {
+function TagAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>) {
   const { t } = useLingui();
   return (
     <Stack gap="xs">
-      <SearchInput
-        label={<Trans id="filter.q">Search names, owners, tags and summaries</Trans>}
-        value={filters.q}
-        onChange={(q) => onChange({ q })}
-      />
-      <NativeSelect
-        label={<Trans id="filter.tag">Category tag</Trans>}
-        value={filters.tag}
-        data={[
-          { value: '', label: t({ id: 'filter.anyTag', message: 'Any tag' }) },
-          // A tag from the address that no row has stays shown, so it can be cleared.
-          ...(filters.tag === '' || tags.includes(filters.tag) ? tags : [filters.tag, ...tags]),
-        ]}
-        onChange={(event) => onChange({ tag: event.currentTarget.value })}
-      />
+      {/* Without tags in the rows the choice has nothing to offer, unless the address holds one to clear. */}
+      {(tags.length > 0 || filters.tag !== '') && (
+        <NativeSelect
+          label={<Trans id="filter.tag">Category tag</Trans>}
+          value={filters.tag}
+          data={[
+            { value: '', label: t({ id: 'filter.anyTag', message: 'Any tag' }) },
+            // A tag from the address that no row has stays shown, so it can be cleared.
+            ...(filters.tag === '' || tags.includes(filters.tag) ? tags : [filters.tag, ...tags]),
+          ]}
+          onChange={(event) => onChange({ tag: event.currentTarget.value })}
+        />
+      )}
       <Checkbox
         label={<Trans id="filter.noFlags">Only items without safety flags</Trans>}
         checked={filters.noFlags}
@@ -120,7 +117,7 @@ function SearchAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>
 export function ListFilters({ filters, tags, codeFilter, onChange }: Props) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-      <SearchAndToggles filters={filters} tags={tags} onChange={onChange} />
+      <TagAndToggles filters={filters} tags={tags} onChange={onChange} />
       <Bounds filters={filters} onChange={onChange} />
       <Choices
         label={<Trans id="filter.license">License</Trans>}

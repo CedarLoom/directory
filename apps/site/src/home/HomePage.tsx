@@ -18,7 +18,7 @@ function useFormats() {
   };
 }
 
-function Intro({ meta, dataDate }: { meta: MetaFile; dataDate: string }) {
+function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string; hasTiles: boolean }) {
   const { i18n } = useLingui();
   return (
     <Stack gap="sm">
@@ -50,11 +50,13 @@ function Intro({ meta, dataDate }: { meta: MetaFile; dataDate: string }) {
           </li>
         ))}
       </ul>
-      <Text size="sm" c="dimmed">
-        <Trans id="home.tiles.rules">
-          Data as of {dataDate}. Each list below shows up to 6 items, one per repository.
-        </Trans>
-      </Text>
+      {hasTiles && (
+        <Text size="sm" c="dimmed">
+          <Trans id="home.tiles.rules">
+            Data as of {dataDate}. Each list below shows up to 6 items, one per repository.
+          </Trans>
+        </Text>
+      )}
     </Stack>
   );
 }
@@ -167,7 +169,7 @@ export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles })
   const dataDate = day(meta.runAt);
   return (
     <Stack gap="xl">
-      <Intro meta={meta} dataDate={dataDate} />
+      <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
       <div className="tiles">
         <RisingTile rows={tiles.rising} dataDate={dataDate} />
         <SafetyTile rows={tiles.safety} dataDate={dataDate} />
