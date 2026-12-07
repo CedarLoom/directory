@@ -33,8 +33,10 @@ const rows = [
   row('losing-stars', { stars: 340, starsGained30d: -12 }),
 ];
 
+const codeUses = { 'plugin/few-stars': 'runs-code', 'plugin/mid-stars': 'no-code-found' } as const;
+
 function ids(filters: Partial<typeof defaultSearch>): string[] {
-  return filterRows(rows, { ...defaultSearch, ...filters }, runAt).map((match) => match.id);
+  return filterRows(rows, { ...defaultSearch, ...filters }, runAt, codeUses).map((match) => match.id);
 }
 
 describe('filterRows', () => {
@@ -48,6 +50,11 @@ describe('filterRows', () => {
 
   it('keeps the rows that gained at least the minimum and drops a gain that is not measured', () => {
     expect(ids({ gainMin: 0 })).toEqual(['few-stars', 'mid-stars', 'many-stars']);
+  });
+
+  it('keeps the rows of a chosen code use and drops rows without one', () => {
+    expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
+    expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);
   });
 });
 
