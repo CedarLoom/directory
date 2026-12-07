@@ -53,7 +53,8 @@ body {
 .site-header a,
 .site-footer a,
 .disclosure summary,
-.sort-button,
+.card-aside a,
+.facts-list a,
 .copy-button,
 .link-row a,
 .mantine-Table-td a,
@@ -95,105 +96,119 @@ body {
   margin-block-end: var(--space-sm);
 }
 
-.sort-button {
-  gap: var(--space-2xs);
-  font-weight: 600;
-  white-space: nowrap;
+.sort-select {
+  max-inline-size: 24rem;
 }
 
-[data-numeric] .sort-button {
-  flex-direction: row-reverse;
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.list-row {
+.item-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  block-size: 100%;
 }
 
-/* Part of the item link that covers its row, so the whole row opens the item. */
-.row-cover {
+.card-name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+/* Part of the item link that covers its card, so the whole card opens the item. */
+.card-cover {
   position: absolute;
   inset: 0;
 }
 
-.list-row:hover .row-name {
+.item-card:hover .card-name a {
   text-decoration: underline;
 }
 
-.list-row:has(:focus-visible) {
-  background-color: var(--tr-hover-bg);
+.item-card:has(:focus-visible) {
+  background-color: var(--surface-alt);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-sm);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.card-summary {
+  margin: 0;
 }
 
 /* Above the item link's cover, so the repository link stays a link of its own. */
-.row-aside {
+.card-aside {
   position: relative;
   z-index: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-.row-aside a {
+.card-aside a {
   color: var(--muted);
 }
 
-.cell-text {
-  max-inline-size: 20rem;
+.card-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
 }
 
-/* Only the first line of the summary, at every width, so a long summary adds one line to its row, not several. */
-.row-summary {
-  display: block;
-  max-inline-size: 20rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.card-tags li {
+  padding-inline: var(--space-xs);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
   color: var(--muted);
 }
 
-/* One line per row where the screen is wide enough; the title holds the full text. */
-@media (min-width: 48em) {
-  .cell-text {
-    min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .cell-label {
-    display: none;
-  }
+.item-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
 }
 
-/* On a phone each row stacks: score and name first, then one labeled line per other fact. */
-@media (width < 48em) {
-  [role="grid"],
-  [role="grid"] > caption,
-  [role="grid"] > [role="rowgroup"] {
-    display: block;
+.facts-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+}
+
+@media (width >= 62em) {
+  .item-page {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 20rem;
   }
 
-  /* The column headers stay as the sort buttons, wrapped into lines. */
-  [role="grid"] [role="row"] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--space-sm);
-  }
-
-  .list-row {
-    padding-block: var(--space-xs);
-  }
-
-  .list-row > [role="gridcell"] {
-    padding-block: 0;
-    overflow-wrap: anywhere;
-    text-align: start;
-  }
-
-  .list-row > :has(> .cell-label) {
-    flex-basis: 100%;
-  }
-
-  .cell-label {
-    margin-inline-end: var(--space-xs);
-    color: var(--muted);
+  .item-facts {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
   }
 }
 
@@ -256,19 +271,13 @@ body {
 }
 
 /* The boxed blocks: a raised surface with the rounded corners of the CedarLoom sites. */
-.glance,
+.item-card,
+.item-facts,
 .tile {
   padding: var(--space-md);
   border: 1px solid var(--line);
   border-radius: var(--radius-default);
   background: var(--surface);
-}
-
-.glance {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--space-sm) var(--space-md);
-  margin: 0;
 }
 
 /* A long repository or plugin name scrolls inside the block, never the page. */

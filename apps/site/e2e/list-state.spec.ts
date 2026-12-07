@@ -11,31 +11,26 @@ async function reload(page: Page): Promise<void> {
   await hydrated(page);
 }
 
-function header(page: Page, name: string) {
-  return page.getByRole('columnheader', { name, exact: true });
+function sortSelect(page: Page) {
+  return page.getByLabel('Sort by');
 }
 
-async function sortBy(page: Page, name: string): Promise<string | null> {
-  await page.getByRole('button', { name, exact: true }).click();
-  await expect(header(page, name)).toHaveAttribute('aria-sort', /^(ascending|descending)$/);
-  return header(page, name).getAttribute('aria-sort');
+function cards(page: Page) {
+  return page.getByRole('list', { name: 'Items' }).getByRole('listitem');
 }
 
 async function expectState(shown: Page): Promise<void> {
   await expect(shown.getByRole('status')).toHaveText('1 of 3 items');
   await expect(shown.getByLabel('Search names, owners, tags and summaries')).toHaveValue('review');
-  await expect(header(shown, 'Name')).toHaveAttribute('aria-sort', 'ascending');
-  await expect(header(shown, 'License')).toBeVisible();
-  await expect(shown.getByRole('row').nth(1)).toContainText('code-review');
+  await expect(sortSelect(shown)).toHaveValue('name.asc');
+  await expect(cards(shown).first()).toContainText('code-review');
 }
 
-test('a filter, a sort and a column choice survive a reload and a copied URL', async ({ page, browser }) => {
+test('a filter and a sort survive a reload and a copied URL', async ({ page, browser }) => {
   await openList(page);
   await page.locator('summary', { hasText: 'Filters' }).click();
   await page.getByLabel('Search names, owners, tags and summaries').fill('review');
-  await page.getByRole('button', { name: 'Name', exact: true }).click();
-  await page.locator('summary', { hasText: 'Columns' }).click();
-  await page.getByRole('checkbox', { name: 'License', exact: true }).check();
+  await sortSelect(page).selectOption('name.asc');
 
   await expectState(page);
   await reload(page);
@@ -53,11 +48,12 @@ async function expectStarFilters(page: Page): Promise<void> {
   await expect(page.getByLabel('Stars gained in 30 days, at least')).toHaveValue('10');
 }
 
-async function expectSortSurvivesReload(page: Page, column: string): Promise<void> {
-  const direction = await sortBy(page, column);
+async function expectSortSurvivesReload(page: Page, sort: string): Promise<void> {
+  await sortSelect(page).selectOption(sort);
+  await expect.poll(() => new URL(page.url()).searchParams.get('sort')).toBe(sort);
   await reload(page);
   await expectStarFilters(page);
-  await expect(header(page, column)).toHaveAttribute('aria-sort', direction ?? '');
+  await expect(sortSelect(page)).toHaveValue(sort);
 }
 
 test('the star range filter, the minimum gain filter and the sorts by stars and by stars +30d survive a reload', async ({
@@ -69,17 +65,8 @@ test('the star range filter, the minimum gain filter and the sorts by stars and 
   await page.getByLabel('Stars to').fill('1000');
   await page.getByLabel('Stars gained in 30 days, at least').fill('10');
   await expectStarFilters(page);
-  await page.locator('summary', { hasText: 'Columns' }).click();
-  await page.getByRole('checkbox', { name: 'Stars (repository)', exact: true }).check();
-  await page.getByRole('checkbox', { name: 'Stars +30d (repository)', exact: true }).check();
-  await expectSortSurvivesReload(page, 'Stars (repository)');
-  await expectSortSurvivesReload(page, 'Stars +30d (repository)');
-});
-
-test('a shift-click on a column header sorts by that column', async ({ page }) => {
-  await openList(page);
-  await page.getByRole('button', { name: 'Name', exact: true }).click({ modifiers: ['Shift'] });
-  await expect(header(page, 'Name')).toHaveAttribute('aria-sort', 'ascending');
+  await expectSortSurvivesReload(page, 'stars.asc');
+  await expectSortSurvivesReload(page, 'starsGained30d.desc');
 });
 
 test('the pointer on an item name reaches an element that titles it with the whole name', async ({ page }) => {
@@ -122,14 +109,4 @@ test('text that is not a number marks a bound invalid and keeps the bound', asyn
   await from.pressSequentially('e');
   await expect(from).toHaveAttribute('aria-invalid', 'true');
   await expect(page).toHaveURL(/starsMin=100/);
-});
-
-test('on a phone the list shows the eight default facts of an item without scrolling sideways', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 900 });
-  await openList(page);
-  const cells = page.getByRole('row').nth(1).getByRole('gridcell');
-  await expect(cells).toHaveCount(8);
-  const rightEdges = await cells.evaluateAll((all) => all.map((cell) => cell.getBoundingClientRect().right));
-  expect(rightEdges.filter((right) => right > 390)).toEqual([]);
-  expect(await page.getByRole('grid').evaluate((grid) => grid.scrollWidth <= grid.clientWidth)).toBe(true);
 });
