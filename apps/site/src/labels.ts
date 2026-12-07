@@ -149,7 +149,7 @@ export const flagLabels = {
     id: 'flag.hidden-unicode',
     message: 'Holds invisible characters that can hide text from a reader.',
   }),
-  'pipe-to-shell': msg({ id: 'flag.pipe-to-shell', message: 'Tells to pipe a download into a shell.' }),
+  'pipe-to-shell': msg({ id: 'flag.pipe-to-shell', message: 'Says to pipe a download into a shell.' }),
   'permission-bypass': msg({
     id: 'flag.permission-bypass',
     message: 'Names a way to skip permission prompts.',
