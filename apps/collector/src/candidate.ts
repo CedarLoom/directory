@@ -1,6 +1,6 @@
 import type { Pin, SourceId, SourceKind } from '@directory/contracts';
 import { byCodeUnits } from './code-unit-order.ts';
-import { type GitHubLocation, repositoryId } from './github-location.ts';
+import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
 import type { HookFileFacts } from './hook-analyzer.ts';
 import type { MarketplaceEntries } from './marketplace-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
@@ -151,26 +151,41 @@ export function sole<T>(values: readonly T[]): T | undefined {
 }
 
 /**
- * Gives a plugin listed at the root of a repository whose own marketplace lists one plugin there that plugin's id, and
- * its listed skills that container, so both listings join; with several there, which one it is cannot be told.
+ * Gives a plugin listed at the root of a repository whose own marketplace lists one plugin there that plugin's id, name,
+ * links, location and source, as its own entry is authoritative, and its listed skills that container and its ref, so
+ * both listings join; with several there, which one it is cannot be told.
  */
 export function joinRootPlugins(candidates: readonly Candidate[]): Candidate[] {
-  const own = new Map<string, Set<string>>();
-  for (const { kind, id, location } of candidates) {
+  const own = new Map<string, Map<string, Located>>();
+  for (const candidate of candidates) {
+    const { kind, id, location } = candidate;
     // At a repository root only an entry of the repository's own marketplace has an id other than the repository's.
     if (kind !== 'plugin' || location?.path !== '' || id === repositoryId(location)) continue;
-    own.set(repositoryId(location), (own.get(repositoryId(location)) ?? new Set()).add(id));
+    const named = own.get(repositoryId(location)) ?? new Map<string, Located>();
+    if (!named.has(id)) named.set(id, { ...candidate, location });
+    own.set(repositoryId(location), named);
   }
-  const ids = new Map(
+  const entries = new Map(
     [...own].flatMap(([repository, named]) => {
-      const only = sole([...named]);
+      const only = sole([...named.values()]);
       return only === undefined ? [] : [[repository, only] as const];
     }),
   );
   return candidates.map((candidate) => {
-    const id = candidate.kind === 'plugin' ? ids.get(candidate.id) : undefined;
-    const container = candidate.container === undefined ? undefined : ids.get(candidate.container);
-    if (id === undefined && container === undefined) return candidate;
-    return { ...candidate, ...(id === undefined ? {} : { id }), ...(container === undefined ? {} : { container }) };
+    const entry = candidate.kind === 'plugin' ? entries.get(candidate.id) : undefined;
+    if (entry !== undefined) {
+      const { source: _source, ...rest } = candidate;
+      const { id, name, links, location } = entry;
+      return { ...rest, id, name, links, location, ...(entry.source === undefined ? {} : { source: entry.source }) };
+    }
+    const container = candidate.container === undefined ? undefined : entries.get(candidate.container);
+    if (container === undefined) return candidate;
+    // A listed skill is read at its plugin's ref, so both come from one commit.
+    const location = candidate.location && { ...candidate.location, ref: container.location.ref };
+    return {
+      ...candidate,
+      container: container.id,
+      ...(location === undefined ? {} : { location, links: { ...candidate.links, source: locationLink(location) } }),
+    };
   });
 }
