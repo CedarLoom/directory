@@ -49,6 +49,13 @@ describe('filterRows', () => {
   it('keeps the rows that gained at least the minimum and drops a gain that is not measured', () => {
     expect(ids({ gainMin: 0 })).toEqual(['few-stars', 'mid-stars', 'many-stars']);
   });
+
+  it('matches a search word found only in the summary and nothing for a word found nowhere', () => {
+    const summarized = [row('reader', { summary: 'Extracts the text and tables of PDF files.' }), row('plain', {})];
+    const search = (q: string) => filterRows(summarized, { ...defaultSearch, q }, runAt).map((match) => match.id);
+    expect(search('pdf')).toEqual(['reader']);
+    expect(search('spreadsheet')).toEqual([]);
+  });
 });
 
 describe('maintenanceOf', () => {
