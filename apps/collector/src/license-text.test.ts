@@ -39,6 +39,16 @@ it('names a license whatever its copyright lines say, and without them', () => {
   ]).toEqual(['MIT', 'MIT', 'MIT', 'MIT']);
 });
 
+it('names a license whose copyright notice wraps onto up to three more lines, unless one of them adds terms', () => {
+  expect([
+    licenseTextId(mit('Copyright (c) 2009 Example Corp.\n1600 Example Parkway,\nMountain View, CA 94043')),
+    licenseTextId(mit('Copyright (c) 2024 Jane Doe,\n2 Main Street,\nSpringfield, IL 62701,\nUSA')),
+    licenseTextId(mit('Copyright (c) 2009 Example Corp.\n1600 Example Parkway,\nfor non-commercial use only')),
+    licenseTextId(mit('Copyright (c) 2024 Jane Doe,\nfor non-commercial use only,\nSpringfield')),
+    licenseTextId(mit('Copyright (c) 2024 Jane Doe,\n2 Main Street,\nSpringfield,\nIllinois,\nUSA')),
+  ]).toEqual(['MIT', 'MIT', undefined, undefined, undefined]);
+});
+
 it('names a license whose copyright notice wraps onto a second line, unless that line adds terms', () => {
   expect([
     licenseTextId(

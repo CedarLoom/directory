@@ -44,7 +44,7 @@ const source = 'Lint runs ESLint on every file Claude edits.';
 const sourceHash = '3af691fd03a0adf5af78c7e7398ea5b953cebed466c2d0de47b758d2569eae96';
 const earlier = {
   text: 'Runs ESLint on each file Claude edits.',
-  model: 'gemini-3.1-flash-lite',
+  model: 'claude-haiku-5-5',
   promptVersion: 3,
   sourceHash,
   generatedAt: '2026-11-20T06:00:00Z',
@@ -61,7 +61,7 @@ function previousRun(entries: readonly [string, object][]): Map<string, string> 
 }
 
 // The summary of the source text of `lint` by an earlier model, which the run neither reuses nor drops.
-const byEarlierModel = { summary: { ...earlier, model: 'gemini-2.5-flash-lite' } };
+const byEarlierModel = { summary: { ...earlier, model: 'claude-haiku-4-5' } };
 
 /** A model that answers every request with `answer` and keeps the requests. */
 function model(answer: SummaryAnswer): SummaryModel & { requests: SummaryRequest[] } {
@@ -98,7 +98,7 @@ async function run(
   }>,
 ) {
   const result = await summarize(records, {
-    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls, maxMinutes, now },
+    settings: { generate, model: 'claude-haiku-5-5', maxCalls, maxMinutes, now },
     previous,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
@@ -116,7 +116,7 @@ it('reuses the summary of the last run when the source text and the model are un
   expect(result).toEqual({
     summaries: ['Runs ESLint on each file Claude edits.'],
     run: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 0,
       generated: 0,
       gained: 0,
@@ -150,7 +150,7 @@ it('sends no request past the call cap and keeps only the summaries of an unchan
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each file Claude edits.', undefined],
     run: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 1,
       generated: 1,
       gained: 1,
@@ -179,7 +179,7 @@ it('starts no request once the time budget is spent and keeps what it generated'
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.', earlier.text],
     run: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 2,
       generated: 2,
       gained: 2,
@@ -199,7 +199,7 @@ it('keeps the summaries of the last run and adds none without an API key', async
   expect(result).toEqual({
     summaries: [undefined, 'Runs ESLint on each file Claude edits.'],
     run: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 0,
       generated: 0,
       gained: 0,
@@ -274,7 +274,7 @@ it.each([
   let requests = 0;
   const generate: SummaryModel = async () => {
     requests += 1;
-    if (requests > 1) throw new SummaryApiError('Gemini API failed', status);
+    if (requests > 1) throw new SummaryApiError('Claude API failed', status);
     return written;
   };
   const result = await run(
@@ -291,7 +291,7 @@ it.each([
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', undefined, 'Runs ESLint on each file Claude edits.', undefined],
     run: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 2,
       generated: 1,
       gained: 1,
@@ -307,7 +307,7 @@ it.each([
 /** The options of a run of `lint` and `format`, whose source text changed since the last run. */
 function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
   return {
-    settings: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 50, maxMinutes: 60, now: () => 0 },
+    settings: { generate, model: 'claude-haiku-5-5', maxCalls: 50, maxMinutes: 60, now: () => 0 },
     previous,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [source, `${source} It also fixes them.`],
@@ -317,7 +317,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'gemini-3.1-flash-lite', promptVersion: 3, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 3, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -335,9 +335,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'gemini-3.1-flash-lite', promptVersion: 3, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 3, sourceHash }],
     second: [
-      [undefined, { model: 'gemini-3.1-flash-lite', promptVersion: 3, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 3, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -350,7 +350,7 @@ it('asks again for a summary or a dropped answer of an earlier prompt, though th
     generate: model(written),
     previous: previousRun([
       ['lint', { summary: { ...earlier, promptVersion: 1 } }],
-      ['format', { droppedSummary: { model: 'gemini-3.1-flash-lite', promptVersion: 1, sourceHash } }],
+      ['format', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 1, sourceHash } }],
     ]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.']);

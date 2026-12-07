@@ -42,7 +42,9 @@ function metaText(report: RunReport, candidate: DataFiles): string {
     schemaVersion: 1,
     runAt: report.runAt,
     license: 'MIT',
-    schemaVersions: Object.fromEntries(kinds.map(([kind, contract]) => [kind, contract.shape.schemaVersion.value])),
+    schemaVersions: Object.fromEntries(
+      kinds.map(([kind, contract]) => [kind, Math.max(...contract.shape.schemaVersion.values)]),
+    ),
     rubricVersions: Object.fromEntries(
       kinds.map(([kind, contract]) => [kind, currentRubric(contract.shape.kind.value).version]),
     ),
@@ -104,10 +106,10 @@ function removals(candidate: DataFiles, published: DataFiles, excluded: Exclusio
 /** Days a history or popularity file stays once no item in the index uses it; a return within them continues it. */
 const retentionDays = 90;
 
-/** The popularity files the run's records point to, including one the run lacks as it read no star count for it. */
-function listedPopularity(candidate: DataFiles): Set<string> {
+/** The popularity files the records of the data point to, including one the data lacks as no star count was read for it. */
+function listedPopularity(files: DataFiles): Set<string> {
   const listed = new Set<string>();
-  for (const [path, text] of candidate) {
+  for (const [path, text] of files) {
     if (!path.startsWith('records/')) continue;
     for (const ref of popularityRefs(recordLinks.parse(JSON.parse(text)))) listed.add(`popularity/${ref}.json`);
   }
@@ -148,11 +150,16 @@ function departures(
   { removed, departed, runDate }: { removed: ReadonlySet<string>; departed: Departures; runDate: string },
 ) {
   const leaving = leavingIds(candidate, published);
+  const usedPopularity = listedPopularity(published);
   const kept = new Map<string, { since: string; ids: string[] }>();
   const expired: string[] = [];
   for (const path of keptFiles(candidate, published, removed)) {
+    // A record on disk uses the file again, as after a stopped publish, so its earlier date no longer holds.
+    const used = path.startsWith('history/')
+      ? published.has(`records/${path.slice('history/'.length)}`)
+      : usedPopularity.has(path);
     // A popularity file, which only its own id excludes, and a history kept with no record to read have no ids.
-    const entry = departed.get(path) ?? { since: runDate, ids: leaving.get(path) ?? [] };
+    const entry = (used ? undefined : departed.get(path)) ?? { since: runDate, ids: leaving.get(path) ?? [] };
     if (Date.parse(runDate) - Date.parse(entry.since) >= retentionDays * dayMs) expired.push(path);
     else kept.set(path, entry);
   }
@@ -166,6 +173,8 @@ export interface Publication {
   files: Map<string, string>;
   /** Paths of the published files to remove: those the run drops and those past their retention period. */
   removed: string[];
+  /** The files the earlier `departures.json` dates, kept for items that left the index. */
+  dated: Set<string>;
   /** The corrections that name no entry of a history the data keeps, so they mark nothing. */
   uncorrected: CorrectionsFile['points'];
 }
@@ -204,6 +213,7 @@ export function publication(
   return {
     files: new Map([...files].filter(([path, text]) => published.get(path) !== text)),
     removed,
+    dated: new Set(departed.keys()),
     uncorrected: corrected.unmatched,
   };
 }

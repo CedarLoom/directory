@@ -15,7 +15,7 @@ const report: RunReport = {
   items: { ...none, skill: 1 },
   sources: [],
   summaries: {
-    model: 'gemini-3.1-flash-lite',
+    model: 'claude-haiku-5-5',
     calls: 0,
     generated: 0,
     gained: 0,
@@ -212,6 +212,32 @@ it('removes the history and popularity file of an item 90 days after it left the
   expect({ expired, departures: JSON.parse(written.get('departures.json') ?? '').files }).toEqual({
     expired: ['history/agent/gh.acme.old.json', 'popularity/gh.acme.old.json'],
     departures: { 'history/agent/gh.acme.recent.json': { since: '2026-08-26', ids: [] } },
+  });
+});
+
+it('dates the files of an item from the run when a stopped publish left their earlier date beside an index that uses them', () => {
+  const files = new Map([
+    ...itemFiles('agent', 'gh.acme.back', 'gh.acme.back'),
+    popularity('gh.acme.back'),
+    [
+      'departures.json',
+      departuresText({
+        'history/agent/gh.acme.back.json': { since: '2026-08-25', ids: [] },
+        'popularity/gh.acme.back.json': { since: '2026-08-25', ids: [] },
+      }),
+    ],
+  ]);
+  const { files: written, removed: gone } = publication(candidate, files, report, {
+    excluded: new Set(),
+    license,
+    corrections: [],
+  });
+  expect({ gone, departures: JSON.parse(written.get('departures.json') ?? '').files }).toEqual({
+    gone: ['records/agent/gh.acme.back.json'],
+    departures: {
+      'history/agent/gh.acme.back.json': { since: '2026-11-23', ids: ['gh.acme.back'] },
+      'popularity/gh.acme.back.json': { since: '2026-11-23', ids: [] },
+    },
   });
 });
 

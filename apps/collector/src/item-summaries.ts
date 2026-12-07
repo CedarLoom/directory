@@ -36,7 +36,7 @@ export class SummaryApiError extends Error {
 export type SummaryModel = (request: SummaryRequest) => Promise<SummaryAnswer>;
 
 export interface SummarySettings {
-  /** The Gemini API; absent without an API key, so the run keeps the summaries of the last run and adds none. */
+  /** The Claude API; absent without an API key, so the run keeps the summaries of the last run and adds none. */
   generate: SummaryModel | undefined;
   model: string;
   /** The most requests to the model in one run. */

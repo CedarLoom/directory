@@ -4,11 +4,11 @@ import { Command, CommanderError, InvalidArgumentError } from '@commander-js/ext
 import { correctionsFile, itemId, kind, summaryModel } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
+import { claudeSummaryModel } from './claude-summary-model.ts';
 import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
-import { geminiSummaryModel } from './gemini-summary-model.ts';
 import { gitHubHeaders } from './github-contents.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
 import type { SummarySettings } from './item-summaries.ts';
@@ -36,9 +36,10 @@ const maxTotalDelayMs = 10 * 60_000;
 // A full crawl reads 100 servers a page, and 200 pages reached only names starting with `dev.`: 2,000 pages leave room
 // for the whole registry and its growth, at one request a second, and still stop a cursor that never ends.
 const registryRequestCap = 2000;
-// The cheapest text model the Gemini API free tier offers new projects: https://ai.google.dev/gemini-api/docs/pricing
-const defaultSummaryModel = 'gemini-3.1-flash-lite';
-const defaultSummaryCalls = 50;
+// The cheapest current Claude model: https://platform.claude.com/docs/en/about-claude/pricing
+const defaultSummaryModel = 'claude-haiku-5-5';
+// More than every item a run lists, so a change of the model or the prompt redoes all summaries in one run.
+const defaultSummaryCalls = 2000;
 // Half of the collect job's 120 minutes: the sources take about 20, a call started before the budget ends up to 5 with
 // its retries, and validate and the upload a few, which leaves a margin of more than half an hour.
 const defaultSummaryMinutes = 60;
@@ -70,7 +71,7 @@ function setting(name: string): string | undefined {
 }
 
 /**
- * The summary step as the environment sets it: `GEMINI_API_KEY` turns it on, `SUMMARY_MODEL` names the model,
+ * The summary step as the environment sets it: `ANTHROPIC_API_KEY` turns it on, `SUMMARY_MODEL` names the model,
  * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries, and
  * `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
  */
@@ -81,9 +82,9 @@ function summarySettings(): SummarySettings {
   if (!/^\d{1,4}$/.test(calls)) program.error('collect: SUMMARY_MAX_CALLS is no count from 0 to 9999');
   const minutes = setting('SUMMARY_MAX_MINUTES') ?? String(defaultSummaryMinutes);
   if (!/^\d{1,4}$/.test(minutes)) program.error('collect: SUMMARY_MAX_MINUTES is no count from 0 to 9999');
-  const apiKey = setting('GEMINI_API_KEY');
+  const apiKey = setting('ANTHROPIC_API_KEY');
   return {
-    generate: apiKey === undefined ? undefined : geminiSummaryModel({ apiKey, fetch, clock: systemClock, log }),
+    generate: apiKey === undefined ? undefined : claudeSummaryModel({ apiKey, fetch, clock: systemClock, log }),
     model,
     maxCalls: Number(calls),
     maxMinutes: Number(minutes),
@@ -240,7 +241,7 @@ program
       readFile(correctionsPath, 'utf8'),
     ]);
     if (!candidateFiles.has('index.json')) program.error(`publish: ${candidate} holds no index.json`);
-    const { files, removed, uncorrected } = publication(candidateFiles, published, report, {
+    const { files, removed, dated, uncorrected } = publication(candidateFiles, published, report, {
       excluded,
       license,
       corrections: correctionsFile.parse(JSON.parse(corrections)).points,
@@ -248,7 +249,7 @@ program
     for (const point of uncorrected) {
       log(`publish: correction names no history entry: ${point.kind} ${point.id} ${point.date} ${point.total}`);
     }
-    await updateDataFolder(data, files, removed);
+    await updateDataFolder(data, { files, removed, dated });
     // Also commits what an earlier publish wrote but failed to commit.
     const committed = await commitDataFolder(data, `chore(data): refresh of ${report.runAt}`);
     log(
