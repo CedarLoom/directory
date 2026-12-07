@@ -39,7 +39,7 @@ it('names a license whatever its copyright lines say, and without them', () => {
   ]).toEqual(['MIT', 'MIT', 'MIT', 'MIT']);
 });
 
-it('names a license whose copyright notice wraps onto up to three lines, unless one of them adds terms', () => {
+it('names a license whose copyright notice wraps onto up to three more lines, unless one of them adds terms', () => {
   expect([
     licenseTextId(mit('Copyright (c) 2009 Example Corp.\n1600 Example Parkway,\nMountain View, CA 94043')),
     licenseTextId(mit('Copyright (c) 2024 Jane Doe,\n2 Main Street,\nSpringfield, IL 62701,\nUSA')),
