@@ -660,6 +660,55 @@ it('refuses a plugin with hooks on more than 64 events before selection, so the 
   });
 });
 
+const reviewSkill = `---\nname: review\ndescription: ${marker}\n---\n${marker}\n`;
+
+/** The ids of the skill rows of `example-org/top`. */
+function topSkills(files: ReadonlyMap<string, string>): string[] {
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  return rows.filter((row) => row.kind === 'skill' && row.id.startsWith('gh.example-org.top.')).map((row) => row.id);
+}
+
+it.each([
+  { name: '.agents/skills/', files: { '.agents/skills/review/SKILL.md': reviewSkill }, id: '_2eagents.skills.review' },
+  {
+    name: 'skills/.curated/, as no skill itself',
+    files: { 'skills/.curated/review/SKILL.md': reviewSkill },
+    id: 'skills._2ecurated.review',
+  },
+  {
+    name: 'a folder that skills.sh.json names',
+    files: {
+      'skills.sh.json': JSON.stringify({ paths: ['./tools/skills/'] }),
+      'tools/skills/review/SKILL.md': reviewSkill,
+    },
+    id: 'tools.skills.review',
+  },
+])('lists a skill in $name', async ({ files, id }) => {
+  const { files: written, refusals } = await runWithTop(files);
+  expect({ skills: topSkills(written), refusals }).toEqual({ skills: [`gh.example-org.top.${id}`], refusals: [] });
+});
+
+it('leaves out a skill whose metadata marks it internal, so the next skill takes its place', async () => {
+  // 30 topic repositories with 10 skills each take every place, the internal skill one of them.
+  const world = fakeWorld();
+  const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
+    const name = `example-org/top-${repository}`;
+    const files = Object.fromEntries(
+      Array.from({ length: 10 }, (_skill, index) => [`skills/skill-${index}/SKILL.md`, reviewSkill]),
+    );
+    if (repository === 0)
+      files['skills/skill-0/SKILL.md'] = `---\nname: draft\nmetadata:\n  author: example\n  internal: true\n---\n`;
+    world.set(name, { stars: 99_999 - repository, files });
+    return name;
+  });
+  const { report, files } = await run(world, '2026-11-16', new Map(), { topicRepositories });
+  expect({
+    skills: report.items.skill,
+    internal: files.has('records/skill/gh.example-org.top-0.skills.skill-0.json'),
+    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+  }).toEqual({ skills: 300, internal: false, next: true });
+});
+
 it('counts the components at the manifest paths of a plugin, also in subfolders of a folder', async () => {
   const world = fakeWorld();
   const files = repositoryOf(world, 'example-org/plugin-2').files;
