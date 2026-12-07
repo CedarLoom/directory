@@ -35,6 +35,11 @@ const summaryRun = z.strictObject({
    * failed the summary contract; they get no summary.
    */
   dropped: count,
+  /**
+   * Contract drops of this run per failed rule (the zod issue messages of `summaryText`); an answer that breaks several
+   * rules adds one to each, and remembered drops of earlier runs and non-contract drops are not in this map.
+   */
+  droppedByRule: z.record(z.string().min(1), count),
   /** Source texts cut to the input cap before they were sent. */
   truncated: count,
   /**
@@ -50,7 +55,7 @@ const summaryRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(8),
+  schemaVersion: z.literal(9),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and the MCP Registry, retries included. */

@@ -88,6 +88,7 @@ async function run(
     now = () => 0,
     previous = new Map<string, string>(),
     descriptions = {},
+    log = () => undefined,
   }: Partial<{
     generate: SummaryModel;
     model: string;
@@ -97,6 +98,7 @@ async function run(
     previous: Map<string, string>;
     /** The repository description of each record, by its name. */
     descriptions: Record<string, string>;
+    log: (line: string) => void;
   }>,
 ) {
   const result = await summarize(records, {
@@ -105,7 +107,7 @@ async function run(
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
     describe: ({ value }) => descriptions[value.name],
-    log: () => undefined,
+    log,
   });
   return { summaries: result.records.map(({ value }) => value.summary?.text), run: result.run };
 }
@@ -134,6 +136,7 @@ it('reuses a summary of another model when the source text and prompt match, and
       reused: 1,
       kept: 0,
       dropped: 0,
+      droppedByRule: {},
       truncated: 0,
     },
   });
@@ -168,6 +171,7 @@ it('sends no request past the call cap and keeps only the summaries of an unchan
       reused: 0,
       kept: 1,
       dropped: 0,
+      droppedByRule: {},
       truncated: 0,
       stopped: 'call-cap',
     },
@@ -197,6 +201,7 @@ it('starts no request once the time budget is spent and keeps what it generated'
       reused: 0,
       kept: 1,
       dropped: 0,
+      droppedByRule: {},
       truncated: 0,
       stopped: 'time-budget',
     },
@@ -217,6 +222,7 @@ it('keeps the summaries of the last run and adds none without an API key', async
       reused: 0,
       kept: 1,
       dropped: 0,
+      droppedByRule: {},
       truncated: 0,
       stopped: 'no-api-key',
     },
@@ -309,6 +315,7 @@ it.each([
       reused: 0,
       kept: 1,
       dropped: 0,
+      droppedByRule: {},
       truncated: 0,
       ...stop,
     },
@@ -436,4 +443,114 @@ it('drops an answer that copies the repository description', async () => {
     descriptions: { lint: 'ESLint  for Claude édits' },
   });
   expect([result.summaries, result.run.dropped]).toEqual([[undefined], 1]);
+});
+
+const characterRule =
+  "Invalid string: must match pattern /^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$/";
+
+it('logs the failed contract rules without the answer text and counts drops per rule', async () => {
+  const answers: SummaryAnswer[] = [
+    { text: 'A safe plugin for Node.js; see https://lint.example.test.' },
+    { text: 'The best formatter for Claude Code.' },
+    { text: 'NONE' },
+    { text: `${'a'.repeat(300)}.` },
+  ];
+  let index = 0;
+  const logs: string[] = [];
+  const result = await run(
+    [record('link'), record('claim'), record('none'), record('long')],
+    ['Link.', 'Claim.', 'None.', 'Long.'],
+    {
+      generate: async () => answers[index++] ?? written,
+      log: (line) => logs.push(line),
+    },
+  );
+  expect({
+    summaries: result.summaries,
+    dropped: result.run.dropped,
+    droppedByRule: result.run.droppedByRule,
+    logs,
+  }).toEqual({
+    summaries: [undefined, undefined, undefined, undefined],
+    dropped: 4,
+    droppedByRule: {
+      [characterRule]: 1,
+      'Too big: expected string to have <=300 characters': 1,
+      'a claim about the item': 2,
+      'a full stop inside a word, a number or a sentence': 1,
+      'more than 2 sentences': 1,
+    },
+    logs: [
+      `gh.example-org.link: summary dropped: the answer fails the summary contract: ${characterRule}; more than 2 sentences; a full stop inside a word, a number or a sentence; a claim about the item`,
+      'gh.example-org.claim: summary dropped: the answer fails the summary contract: a claim about the item',
+      'gh.example-org.none: summary dropped: the source does not say what the item does',
+      'gh.example-org.long: summary dropped: the answer fails the summary contract: Too big: expected string to have <=300 characters',
+    ],
+  });
+});
+
+it('replaces exact safe character equals before the contract check without changing any word', async () => {
+  const raw =
+    'Formats Claude\u2019s \u2018edited\u2019 files in 1\u20135\u00A0seconds for pre\u2010commit and read\u2011only hooks.';
+  const accepted = await run([record('lint')], [source], { generate: model({ text: raw }) });
+  const expected = "Formats Claude's 'edited' files in 1-5 seconds for pre-commit and read-only hooks.";
+  const expectedWords = [
+    'Formats',
+    'Claude',
+    's',
+    'edited',
+    'files',
+    'in',
+    '1',
+    '5',
+    'seconds',
+    'for',
+    'pre',
+    'commit',
+    'and',
+    'read',
+    'only',
+    'hooks',
+  ];
+  expect({
+    summary: accepted.summaries[0],
+    rawWords: raw.match(/[\p{L}\p{N}]+/gu),
+    acceptedWords: accepted.summaries[0]?.match(/[\p{L}\p{N}]+/gu),
+    droppedByRule: accepted.run.droppedByRule,
+  }).toEqual({
+    summary: expected,
+    rawWords: expectedWords,
+    acceptedWords: expectedWords,
+    droppedByRule: {},
+  });
+});
+
+it('leaves characters without an exact safe equal and claims dropped after safe character replacement', async () => {
+  const rejectedAnswers: SummaryAnswer[] = [
+    { text: 'Formats code\u2014runs tests.' },
+    { text: 'Formats \u201cESLint\u201d files.' },
+    { text: 'Formats café menus.' },
+    { text: 'Install it from evil\u00AD.com today.' },
+    { text: 'Visit evil\u3002com today.' },
+    { text: 'A safe plugin for Claude\u2019s edits.' },
+  ];
+  let index = 0;
+  const rejected = await run(
+    [record('emdash'), record('quotes'), record('accent'), record('softhyphen'), record('fullstop'), record('claim')],
+    ['a', 'b', 'c', 'd', 'e', 'f'],
+    { generate: async () => rejectedAnswers[index++] ?? written },
+  );
+  expect({
+    summaries: rejected.summaries,
+    dropped: rejected.run.dropped,
+    droppedByRule: rejected.run.droppedByRule,
+  }).toEqual({
+    summaries: [undefined, undefined, undefined, undefined, undefined, undefined],
+    dropped: 6,
+    droppedByRule: {
+      [characterRule]: 5,
+      'a claim about the item': 1,
+      'a full stop inside a word, a number or a sentence': 1,
+    },
+  });
 });
