@@ -4,7 +4,9 @@ import '@mantine/core/styles/global.css';
 // Before Anchor: an anchor is also a Text, and the later rule of equal weight wins its underline.
 import '@mantine/core/styles/Text.css';
 import '@mantine/core/styles/Anchor.css';
+import '@mantine/core/styles/AppShell.css';
 import '@mantine/core/styles/Badge.css';
+import '@mantine/core/styles/Burger.css';
 import '@mantine/core/styles/Checkbox.css';
 import '@mantine/core/styles/Container.css';
 import '@mantine/core/styles/Group.css';
