@@ -19,6 +19,7 @@ it('gives each entry of the fixture marketplace its source kind and pin', () =>
     'npm-unpinned': { kind: 'npm', pin: 'none' },
     'npm-exact-in-package': { kind: 'npm', pin: 'version' },
     'npm-range-in-package': { kind: 'npm', pin: 'none' },
+    'npm-tarball-version': { kind: 'npm', pin: 'none' },
     archive: { kind: 'archive', pin: 'none' },
     'archive-sha256': { kind: 'archive', pin: 'sha' },
     command: { kind: 'command', pin: 'none' },
