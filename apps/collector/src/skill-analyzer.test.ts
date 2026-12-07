@@ -39,6 +39,7 @@ it.each([
   ['Text \u202Eesrever.', 'hiddenUnicode'],
   ['Tag \u{E0041}.', 'hiddenUnicode'],
   ['Mid \uFEFF file.', 'hiddenUnicode'],
+  ['Flag \u{1F3F4}\u{E0041}\u{E007F}.', 'hiddenUnicode'],
 ] as const)('raises %j as %s', (body, fact) => expect(analyzeSkill(skill('name: s') + body)[fact]).toBe(true));
 
 it.each([
