@@ -106,7 +106,11 @@ const common = {
     ]),
   ),
   signals: z.record(keyword, z.union([z.number(), z.boolean()])),
-  flags: z.array(flag),
+  flags: z
+    .array(flag)
+    .describe(
+      'An open list: the enum names the flags known to this version, a later collector adds values without a new `schemaVersion`, and a reader ignores values it does not know.',
+    ),
   tags: z.array(tag),
   cedarloomFit: z.strictObject({ label: fitLabel, tags: z.array(tag) }),
   score: z
