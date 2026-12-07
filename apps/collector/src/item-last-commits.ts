@@ -13,7 +13,8 @@ const answer = z
 
 /**
  * Adds to each record the date of the last commit at its ref that touched its folder or file, 50 items to a query; an
- * item whose repository, ref or path GitHub does not find, or whose read GitHub refuses alone, keeps none.
+ * item whose repository, ref or path GitHub does not find, or whose read GitHub refuses alone, keeps none; a refusal of
+ * every item of a batch alone ends the run.
  */
 export async function withLastCommits(client: HttpClient, records: readonly ItemRecord[]): Promise<ItemRecord[]> {
   const answers = await queryEachApart(client, records, {

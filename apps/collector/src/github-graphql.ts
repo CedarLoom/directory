@@ -124,8 +124,11 @@ export async function queryEachApart<T>(
       if (!(error instanceof AnswerError || error instanceof BodyCapError)) throw error;
       if (batch.length === 1) return [{ error }];
       const answers = (await Promise.all(batch.map((item) => read([item])))).flat();
+      const refused = answers.flatMap((single) =>
+        'error' in single && single.error instanceof AnswerError ? [single.error] : [],
+      );
       // An error answer that every item gives alone comes from the query, not from one item, so it stops the run.
-      if (answers.every((single) => 'error' in single && single.error instanceof AnswerError)) throw error;
+      if (refused.length === answers.length) throw refused[0];
       return answers;
     }
   };
