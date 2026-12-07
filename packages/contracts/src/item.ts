@@ -8,6 +8,7 @@ import {
   fitLabel,
   flag,
   gitSha,
+  githubAvatarUrl,
   githubRepository,
   httpsUrl,
   itemId,
@@ -22,6 +23,7 @@ import {
   tag,
   versionLabel,
 } from './fields.ts';
+import { relativePath } from './marketplace-file.ts';
 import { pin, sourceKind } from './plugin-source.ts';
 import { spdxExpression } from './spdx-expression.ts';
 import { droppedSummary, itemSummary } from './summary.ts';
@@ -78,6 +80,12 @@ const common = {
     }),
   ]),
   maintenance: maintenance.optional(),
+  ownerAvatarUrl: githubAvatarUrl.optional().describe('The avatar of the owner of the repository the item lives in.'),
+  itemLastCommit: date
+    .optional()
+    .describe(
+      "The date of the last commit at the item's ref that touched its folder or file, its whole repository at the root.",
+    ),
   popularity: z.array(
     z.discriminatedUnion('signal', [
       z.strictObject({
@@ -211,6 +219,16 @@ export const skillRecord = z.strictObject({
       'The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.',
     ),
   files: z.strictObject({ scripts: count, references: count, assets: count }),
+  copyFrom: z
+    .strictObject({
+      repository: githubRepository,
+      path: relativePath.describe('The skill folder in the repository; empty for the repository root.'),
+      commit: gitSha,
+    })
+    .optional()
+    .describe(
+      'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
+    ),
 });
 
 export const agentRecord = z.strictObject({

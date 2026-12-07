@@ -13,6 +13,8 @@ export const topics = [
   'claude-code-plugin',
   'claude-code-plugins',
   'claude-skills',
+  'claude-skill',
+  'claude-code-skill',
   'agent-skills',
   'claude-code-skills',
   'claude-code-subagents',

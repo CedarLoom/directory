@@ -53,7 +53,7 @@ export interface AliasedQuery<T> {
   variables: Readonly<Record<string, string>>;
   /** The field of one item; `variable(name)` gives the item's own variable. */
   field(variable: (name: string) => string): string;
-  values(item: T): Readonly<Record<string, string>>;
+  values(item: T): Readonly<Record<string, string | null>>;
   fragments: string;
   /** Variables all items share, declared and bound once. */
   shared?: { types: Readonly<Record<string, string>>; values: Readonly<Record<string, unknown>> };

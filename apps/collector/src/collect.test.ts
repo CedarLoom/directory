@@ -26,6 +26,8 @@ interface FakeRepository {
   pinned?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
+  /** The repository's GitHub topics. */
+  topics?: string[];
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -220,16 +222,40 @@ function facts(repository: FakeRepository, name: string) {
     pushedAt: '2026-11-10T09:00:00Z',
     isArchived: false,
     licenseInfo: repository.unlicensed === true ? null : { spdxId: repository.license ?? 'MIT' },
-    owner: { kind: 'Organization' },
+    owner: { kind: 'Organization', avatarUrl: 'https://avatars.githubusercontent.com/u/9919?v=4' },
     defaultBranchRef: { target: { oid: sha, history: { totalCount: 3 } } },
     latestRelease: { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
+    repositoryTopics: { nodes: (repository.topics ?? []).map((topic) => ({ topic: { name: topic } })) },
   };
+}
+
+/** The answer of the alias `a<index>`, read from its variables. */
+function aliasAnswer(
+  world: World,
+  { query, variables }: { query: string; variables: Record<string, string | null> },
+  index: number,
+): unknown {
+  const name = `${variables[`owner${index}`]}/${variables[`name${index}`]}`;
+  const repository = world.get(name);
+  if (query.startsWith('query LastCommits')) {
+    // A root item is read without a path, as GitHub refuses an empty one.
+    const committedDate = variables[`path${index}`] === null ? '2026-11-10T09:00:00Z' : '2026-11-05T08:00:00Z';
+    return repository && { object: { history: { nodes: [{ committedDate }] } } };
+  }
+  if (repository === undefined || query.startsWith('query Facts')) return repository && facts(repository, name);
+  const own = Object.entries(variables).filter(([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key));
+  return Object.fromEntries(
+    own.map(([key, value]) => [
+      key.slice(0, -String(index).length),
+      gitObject(repository, z.string().parse(value), listingDepth(query)),
+    ]),
+  );
 }
 
 /** Answers each alias `a<i>` from the variables `owner<i>`, `name<i>` and the expressions it binds. */
 function graphql(world: World, body: string): unknown {
   const { query, variables } = z
-    .object({ query: z.string(), variables: z.record(z.string(), z.string()) })
+    .object({ query: z.string(), variables: z.record(z.string(), z.string().nullable()) })
     .parse(JSON.parse(body));
   // GitHub refuses a query that is no valid GraphQL, such as a selection set without a field.
   try {
@@ -239,25 +265,14 @@ function graphql(world: World, body: string): unknown {
     return { errors: [{ type: 'PARSE_ERROR' }] };
   }
   // GitHub refuses a whole query when one listing in it passes its resource limits.
-  if (query.startsWith('query ComponentFolders') && Object.values(variables).some((value) => value.endsWith(':huge')))
+  if (
+    query.startsWith('query ComponentFolders') &&
+    Object.values(variables).some((value) => value?.endsWith(':huge') === true)
+  )
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
   const data: Record<string, unknown> = {};
-  for (let index = 0; `owner${index}` in variables; index += 1) {
-    const name = `${variables[`owner${index}`]}/${variables[`name${index}`]}`;
-    const repository = world.get(name);
-    const own = Object.entries(variables).filter(
-      ([key]) => key.endsWith(String(index)) && !/^(owner|name)\d/.test(key),
-    );
-    data[`a${index}`] =
-      repository === undefined || query.startsWith('query Facts')
-        ? repository && facts(repository, name)
-        : Object.fromEntries(
-            own.map(([key, value]) => [
-              key.slice(0, -String(index).length),
-              gitObject(repository, value, listingDepth(query)),
-            ]),
-          );
-  }
+  for (let index = 0; `owner${index}` in variables; index += 1)
+    data[`a${index}`] = aliasAnswer(world, { query, variables }, index);
   return { data };
 }
 
@@ -738,6 +753,55 @@ it('refuses a plugin with hooks on more than 64 events before selection, so the 
   });
 });
 
+const reviewSkill = `---\nname: review\ndescription: ${marker}\n---\n${marker}\n`;
+
+/** The ids of the skill rows of `example-org/top`. */
+function topSkills(files: ReadonlyMap<string, string>): string[] {
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  return rows.filter((row) => row.kind === 'skill' && row.id.startsWith('gh.example-org.top.')).map((row) => row.id);
+}
+
+it.each([
+  { name: '.agents/skills/', files: { '.agents/skills/review/SKILL.md': reviewSkill }, id: '_2eagents.skills.review' },
+  {
+    name: 'skills/.curated/, as no skill itself',
+    files: { 'skills/.curated/review/SKILL.md': reviewSkill },
+    id: 'skills._2ecurated.review',
+  },
+  {
+    name: 'a folder that skills.sh.json names',
+    files: {
+      'skills.sh.json': JSON.stringify({ paths: ['./tools/skills/'] }),
+      'tools/skills/review/SKILL.md': reviewSkill,
+    },
+    id: 'tools.skills.review',
+  },
+])('lists a skill in $name', async ({ files, id }) => {
+  const { files: written, refusals } = await runWithTop(files);
+  expect({ skills: topSkills(written), refusals }).toEqual({ skills: [`gh.example-org.top.${id}`], refusals: [] });
+});
+
+it('leaves out a skill whose metadata marks it internal, so the next skill takes its place', async () => {
+  // 30 topic repositories with 10 skills each take every place, the internal skill one of them.
+  const world = fakeWorld();
+  const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
+    const name = `example-org/top-${repository}`;
+    const files = Object.fromEntries(
+      Array.from({ length: 10 }, (_skill, index) => [`skills/skill-${index}/SKILL.md`, reviewSkill]),
+    );
+    if (repository === 0)
+      files['skills/skill-0/SKILL.md'] = `---\nname: draft\nmetadata:\n  author: example\n  internal: true\n---\n`;
+    world.set(name, { stars: 99_999 - repository, files });
+    return name;
+  });
+  const { report, files } = await run(world, '2026-11-16', new Map(), { topicRepositories });
+  expect({
+    skills: report.items.skill,
+    internal: files.has('records/skill/gh.example-org.top-0.skills.skill-0.json'),
+    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+  }).toEqual({ skills: 300, internal: false, next: true });
+});
+
 it('counts the components at the manifest paths of a plugin, also in subfolders of a folder', async () => {
   const world = fakeWorld();
   const files = repositoryOf(world, 'example-org/plugin-2').files;
@@ -1132,6 +1196,31 @@ it('keeps the pinned manifest of a listed plugin that is also a topic repository
       .object({ container: z.unknown(), license: z.unknown() })
       .parse(JSON.parse(files.get('records/agent/gh.example-org.pinned.agents.helper_2emd.json') ?? '')),
   ).toEqual({ container: 'gh.example-org.pinned', license: withheld });
+});
+
+it('records the copy source of a listed skill only at a commit, not at a branch or tag', async () => {
+  const world = fakeWorld();
+  const skill = `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`;
+  for (const name of ['at-commit', 'at-branch'])
+    world.set(`example-org/${name}`, { stars: 1, files: { [`skills/${name}/SKILL.md`]: skill } });
+  listInMarket(world, {
+    name: 'at-commit',
+    source: { source: 'github', repo: 'example-org/at-commit', sha: 'd'.repeat(40) },
+    skills: ['./skills/at-commit'],
+  });
+  listInMarket(world, {
+    name: 'at-branch',
+    source: { source: 'github', repo: 'example-org/at-branch', ref: 'main' },
+    skills: ['./skills/at-branch'],
+  });
+  const { files } = await run(world, '2026-11-16');
+  const copyFrom = (id: string) =>
+    z.object({ copyFrom: z.unknown().optional() }).parse(JSON.parse(files.get(`records/skill/${id}.json`) ?? ''))
+      .copyFrom;
+  expect([
+    copyFrom('gh.example-org.at-commit.skills.at-commit'),
+    copyFrom('gh.example-org.at-branch.skills.at-branch'),
+  ]).toEqual([{ repository: 'example-org/at-commit', path: 'skills/at-commit', commit: 'd'.repeat(40) }, undefined]);
 });
 
 it('shows a topic marketplace of one plugin as that plugin, whatever its rank, and one of two plugins as itself', async () => {
@@ -1563,6 +1652,7 @@ const maintenance = {
 const github = { spdx: 'MIT', source: 'github-detected', class: 'permissive' };
 const listed = ['official-marketplace', 'community-marketplace', 'github'];
 
+const avatar = 'https://avatars.githubusercontent.com/u/9919?v=4';
 const expectedFacts = [
   {
     id: 'gh.example-org.market-3',
@@ -1571,6 +1661,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: ['github'],
     pluginCount: 2,
     sourceKinds: { path: 1, github: 1, url: 0, 'git-subdir': 0, npm: 0, archive: 0, command: 0, other: 0 },
@@ -1584,6 +1676,8 @@ const expectedFacts = [
     listedIn: ['gh.anthropics.claude-plugins-official', 'gh.example-org.market'],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: listed,
     version: '1.4.0',
     components: {
@@ -1622,6 +1716,8 @@ const expectedFacts = [
     listedIn: [],
     license: { spdx: 'Apache-2.0', source: 'frontmatter', class: 'permissive' },
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-05',
     provenance: listed,
     frontmatterFields: ['name', 'description', 'license', 'allowed-tools'],
     bodyLines: 3,
@@ -1629,6 +1725,7 @@ const expectedFacts = [
     allowedTools: ['read', 'bash'],
     codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
+    copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
   },
   {
     id: 'gh.example-org.plugin-0.agents.agent-0_2emd',
@@ -1638,6 +1735,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-05',
     provenance: listed,
     toolsDeclared: true,
     toolClasses: ['read', 'mcp'],
@@ -1652,6 +1751,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: listed,
     events: ['PreToolUse'],
     handlerTypes: ['command'],
@@ -1665,6 +1766,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-10',
     provenance: ['github', 'mcp-registry'],
     version: '1.0.0',
     registryStatus: 'active',
@@ -1682,6 +1785,8 @@ const expectedFacts = [
     listedIn: [],
     license: github,
     maintenance,
+    ownerAvatarUrl: avatar,
+    itemLastCommit: '2026-11-05',
     provenance: listed,
     tokens: 46,
     frontmatterFields: ['name', 'description', 'keep-coding-instructions'],
@@ -1699,6 +1804,22 @@ it('records the facts read for each kind', async () => {
     ownFields(files, 'records/mcp-server/io.github.example-org.mcp-0.json'),
     ownFields(files, 'records/output-style/gh.example-org.plugin-0.output-styles.terse_2emd.json'),
   ]).toEqual(expectedFacts);
+});
+
+it("tags each item with its repository's topics, sorted, without a topic that opens with a digit", async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('example-org/plugin-0 is missing');
+  world.set('example-org/plugin-0', { ...repository, topics: ['claude-code-skill', '3d', 'agent-skills'] });
+  const { files } = await run(world, '2026-11-16');
+  const tags = (path: string) =>
+    z.object({ tags: z.array(z.string()) }).parse(JSON.parse(files.get(path) ?? '{}')).tags;
+  expect(tags('records/plugin/gh.example-org.plugin-0.json')).toEqual(['agent-skills', 'claude-code-skill']);
+  expect(tags('records/skill/gh.example-org.plugin-0.skills.skill-0.json')).toEqual([
+    'agent-skills',
+    'claude-code-skill',
+  ]);
+  expect(tags('records/marketplace/gh.example-org.market-3.json')).toEqual([]);
 });
 
 const scoredPaths = [

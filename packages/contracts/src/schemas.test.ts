@@ -245,3 +245,23 @@ describe('links', () => {
     ]),
   );
 });
+
+describe('ownerAvatarUrl', () => {
+  it.each([
+    'https://avatars.githubusercontent.com/u/583231?v=4',
+    'https://avatars.githubusercontent.com/u/583231?u=a59fef2a493e2b67dd13754231daf220c82ba84d&v=4',
+  ])('accepts %s with the item last commit', (ownerAvatarUrl) =>
+    expect(skillRecord.safeParse({ ...skill, ownerAvatarUrl, itemLastCommit: '2026-11-05' }).error).toBeUndefined(),
+  );
+
+  it.each([
+    'https://example.org/u/583231?v=4',
+    'http://avatars.githubusercontent.com/u/583231?v=4',
+    'https://avatars.githubusercontent.com/u/583231?v=4&s=40',
+    'https://avatars.githubusercontent.com.example.org/u/583231?v=4',
+  ])('refuses %s', (ownerAvatarUrl) =>
+    expect(skillRecord.safeParse({ ...skill, ownerAvatarUrl }).error?.issues).toMatchObject([
+      { code: 'invalid_format', path: ['ownerAvatarUrl'] },
+    ]),
+  );
+});

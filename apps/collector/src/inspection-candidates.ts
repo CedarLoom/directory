@@ -35,9 +35,19 @@ function itemCandidate(place: InspectedPlace, kind: FileKind, path: string, name
   };
 }
 
-const skillFolders: readonly DirectoryKey[] = ['skills', 'claudeSkills'];
+// Folders where the skills CLI also looks for skills; skills.sh.json can name more.
+const skillFolders: readonly DirectoryKey[] = [
+  'skills',
+  'curatedSkills',
+  'experimentalSkills',
+  'systemSkills',
+  'claudeSkills',
+  'agentsSkills',
+];
 const agentFolders: readonly DirectoryKey[] = ['agents', 'claudeAgents'];
 const outputStyleFolders: readonly DirectoryKey[] = ['outputStyles', 'claudeOutputStyles'];
+// A plugin's component locations replace these default folders when they were read.
+const componentFolders: ReadonlySet<DirectoryKey> = new Set(['skills', 'agents', 'outputStyles']);
 
 interface ItemPath {
   kind: FileKind;
@@ -52,6 +62,23 @@ function folderEntries(place: InspectedPlace, { directories }: Inspection, keys:
       type,
       path: joinPath(place.location.path, directoryPaths[key], name),
     })),
+  );
+}
+
+/**
+ * The subfolders of the skill folders and of the folders skills.sh.json names; a subfolder that is itself one of these
+ * folders holds skills and is no skill.
+ */
+function skillFolderEntries(place: InspectedPlace, inspection: Inspection, keys: readonly DirectoryKey[]) {
+  const named = Object.entries(inspection.skillsShFolders ?? {}).flatMap(([folder, entries]) =>
+    entries.map(({ name, type }) => ({ name, type, path: joinPath(place.location.path, folder, name) })),
+  );
+  const containers = new Set([
+    ...keys.map((key) => joinPath(place.location.path, directoryPaths[key])),
+    ...Object.keys(inspection.skillsShFolders ?? {}).map((folder) => joinPath(place.location.path, folder)),
+  ]);
+  return [...folderEntries(place, inspection, keys), ...named].filter(
+    (entry) => entry.type === 'tree' && !containers.has(entry.path),
   );
 }
 
@@ -83,10 +110,12 @@ function componentPaths(place: InspectedPlace, { skills, agents, outputStyles }:
  */
 function itemPaths(place: InspectedPlace, inspection: Inspection, components: ComponentItems | undefined): ItemPath[] {
   const keys = (all: readonly DirectoryKey[]) =>
-    components === undefined ? all : all.filter((key) => key.startsWith('claude'));
-  const skills = folderEntries(place, inspection, keys(skillFolders))
-    .filter((entry) => entry.type === 'tree')
-    .map(({ path, name }) => ({ kind: 'skill' as const, path, name }));
+    components === undefined ? all : all.filter((key) => !componentFolders.has(key));
+  const skills = skillFolderEntries(place, inspection, keys(skillFolders)).map(({ path, name }) => ({
+    kind: 'skill' as const,
+    path,
+    name,
+  }));
   const agents = markdownFiles(place, inspection, keys(agentFolders), 'agent');
   const outputStyles = markdownFiles(place, inspection, keys(outputStyleFolders), 'output-style');
   // A repository that is one skill holds SKILL.md at its root; a marketplace repository keeps its id for the marketplace.

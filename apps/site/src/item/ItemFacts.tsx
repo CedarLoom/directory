@@ -1,8 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Table, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
+import { codeUse } from '../code-use.ts';
 import type { ItemRecord, PopularityFile } from '../data-types.ts';
 import {
+  codeUseLabels,
   kindLabels,
   kindPluralLabels,
   licenseClassOfId,
@@ -151,7 +153,31 @@ function Stars({ popularity }: { popularity: PopularityFile | undefined }) {
   );
 }
 
-/** Kind, license, popularity, maintenance and, for a plugin or skill, its contents and Codex support. */
+/** Whether the item runs code, with what that is read from; nothing for a catalog. */
+function CodeFact({ record }: { record: ItemRecord }) {
+  const { i18n } = useLingui();
+  const use = codeUse(record);
+  if (use === undefined) return null;
+  return (
+    <Fact label={<Trans id="item.code">Code</Trans>}>
+      {i18n._(codeUseLabels[use])}
+      <Text size="sm" c="dimmed">
+        {use === 'unknown' ? (
+          <Trans id="item.codeUnknown">
+            No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
+            and the shell lines of its commands are not read.
+          </Trans>
+        ) : (
+          <Trans id="item.codeSource">
+            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands.
+          </Trans>
+        )}
+      </Text>
+    </Fact>
+  );
+}
+
+/** Kind, code, license, popularity, maintenance and, for a plugin or skill, its contents and Codex support. */
 export function ItemFacts({ record, popularity }: { record: ItemRecord; popularity: PopularityFile | undefined }) {
   const { i18n } = useLingui();
   const { spdx, source } = record.license;
@@ -160,6 +186,7 @@ export function ItemFacts({ record, popularity }: { record: ItemRecord; populari
     <Table>
       <Table.Tbody>
         <Fact label={<Trans id="item.kind">Kind</Trans>}>{i18n._(kindLabels[record.kind])}</Fact>
+        <CodeFact record={record} />
         <Fact label={<Trans id="item.license">License</Trans>}>
           {spdx === undefined
             ? i18n._(licenseWithoutId(record.license))

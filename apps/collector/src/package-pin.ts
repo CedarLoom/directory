@@ -1,11 +1,11 @@
+import { npmExactSpec } from '@directory/contracts';
+
 /** An image names a tag or digest other than `latest`; the tag follows the last `/`, after any registry port. */
 export function imagePinned(identifier: string): boolean {
   const image = identifier.slice(identifier.lastIndexOf('/') + 1);
   return /[:@]/.test(image) && !image.endsWith(':latest');
 }
 
-// `name@1.2.3` or `@scope/name@1.2.3`: a range, a tag or a URL resolves to whatever the registry holds at start.
-const npmExact = /^(?:@[^@/\s]+\/)?[^@/\s]+@v?\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/;
 // `name==1.2.3` or `name@1.2.3`, extras allowed; `latest`, a URL, a wildcard or a second specifier is not one version.
 const uvExact = /^[\w.-]+(?:\[[\w.,-]*\])?(?:==|@)v?\d[\w.!+-]*$/;
 
@@ -61,7 +61,7 @@ const npm: Runner = {
       '--bun',
     ],
   ),
-  pinned: (reference: string) => npmExact.test(reference),
+  pinned: npmExactSpec,
 };
 
 // In pnpm, `-c` is the shell mode flag, where npx reads a command string after it.
