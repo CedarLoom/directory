@@ -1,15 +1,16 @@
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Pagination, Stack, Text, Title } from '@mantine/core';
-import type { SortingState } from '@tanstack/react-table';
+import { NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, useMemo } from 'react';
 import type { Row } from '../data-types.ts';
 import { filterRows } from '../filter-rows.ts';
-import type { ColumnId, ListFilters as Filters, ListSearch } from '../list-search.ts';
-import { ColumnChooser } from './ColumnChooser.tsx';
+import { sortDirectionLabels, sortLabels } from '../labels.ts';
+import { type ListFilters as Filters, type ListSearch, sortIds } from '../list-search.ts';
+import { sortRows } from '../sort-rows.ts';
+import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
-import { ListTable } from './ListTable.tsx';
-import { pageSize } from './table-features.ts';
+
+const pageSize = 50;
 
 interface Props {
   title: ReactNode;
@@ -29,12 +30,7 @@ const pageControlLabels = {
   last: msg({ id: 'list.lastPage', message: 'Last page' }),
 };
 
-function parseSort(sort: string): SortingState[number] {
-  const [id = 'score', direction] = sort.split('.');
-  return { id, desc: direction === 'desc' };
-}
-
-/** The filter fields of the search, as an object that a sort, column or page change leaves as it is. */
+/** The filter fields of the search, as an object that a sort or page change leaves as it is. */
 function useFilters(search: ListSearch): Filters {
   const { q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } =
     search;
@@ -57,6 +53,48 @@ function useFilters(search: ListSearch): Filters {
   );
 }
 
+/** Each sort of the list, high or late values first and then low or early ones. */
+function SortSelect({ value, onChange }: { value: string; onChange: (sort: string) => void }) {
+  const { t, i18n } = useLingui();
+  const options = sortIds.flatMap((id) =>
+    (['desc', 'asc'] as const).map((direction) => {
+      const field = i18n._(sortLabels[id]);
+      const order = i18n._(sortDirectionLabels[direction]);
+      return { value: `${id}.${direction}`, label: t({ id: 'list.sortOption', message: `${field}, ${order}` }) };
+    }),
+  );
+  return (
+    <NativeSelect
+      label={<Trans id="list.sort">Sort by</Trans>}
+      data={options}
+      value={value}
+      onChange={(event) => onChange(event.currentTarget.value)}
+      className="sort-select"
+    />
+  );
+}
+
+/** One page of the filtered and sorted items as cards. */
+function ItemCards({ rows }: { rows: readonly Row[] }) {
+  const { t } = useLingui();
+  if (rows.length === 0)
+    return (
+      <Text>
+        <Trans id="list.empty">No item matches these filters.</Trans>
+      </Text>
+    );
+  return (
+    <ul className="card-list" role="list" aria-label={t({ id: 'list.caption', message: 'Items' })}>
+      {rows.map((row) => (
+        // An id is unique within its kind only: a catalog and a root skill of one repository share it.
+        <li key={`${row.kind}/${row.id}`}>
+          <ItemCard row={row} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** The rows that pass the filters, and whether the rows have the code fact to filter by. */
 function useShownRows(rows: readonly Row[], filters: Filters, runAt: string) {
   const uses = import.meta.env.CODE_USES;
@@ -69,12 +107,13 @@ function useShownRows(rows: readonly Row[], filters: Filters, runAt: string) {
   return { shown, codeFilter };
 }
 
-/** A list page: filters, column choice, the table and its pages, all held in the search parameters. */
+/** A list page: filters, sort, the item cards and their pages, all held in the search parameters. */
 export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: Props) {
   const { t, i18n } = useLingui();
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search);
   const { shown, codeFilter } = useShownRows(rows, filters, runAt);
+  const sorted = useMemo(() => sortRows(shown, search.sort), [shown, search.sort]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);
   // A filter change returns to the first page.
@@ -94,20 +133,8 @@ export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: 
         </summary>
         <ListFilters filters={search} tags={tags} codeFilter={codeFilter} onChange={onFilterChange} />
       </details>
-      <details className="disclosure">
-        <summary>
-          <Trans id="list.columns">Columns</Trans>
-        </summary>
-        <ColumnChooser value={search.cols} onChange={(cols: ColumnId[]) => onSearchChange({ cols }, false)} />
-      </details>
-      <ListTable
-        rows={shown}
-        caption={t({ id: 'list.caption', message: 'Items, sorted by the chosen column' })}
-        sort={parseSort(search.sort)}
-        cols={search.cols}
-        page={page}
-        onSortChange={({ id, desc }) => onSearchChange({ sort: `${id}.${desc ? 'desc' : 'asc'}` }, false)}
-      />
+      <SortSelect value={search.sort} onChange={(sort) => onSearchChange({ sort }, false)} />
+      <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} />
       {pages > 1 && (
         <Pagination
           total={pages}
