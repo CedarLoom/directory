@@ -41,7 +41,7 @@ const sourceHash = z
   .string()
   .regex(/^[0-9a-f]{64}$/)
   .describe(
-    "The content hash of the source texts the model read: the item's own text, after it was cut to the input cap, and its repository's description.",
+    "The content hash of the source texts the model read: the item's own text, after it was cut to the input cap, its repository's description, or both; for prompt versions 1 and 2, the item's own text alone.",
   );
 
 const model = summaryModel.describe('The model asked for the summary, as its API names it.');
@@ -61,7 +61,7 @@ export const itemSummary = z
     generatedAt: dateTime,
   })
   .describe(
-    "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file and its repository's description; never copied.",
+    "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file, its repository's description, or both; never copied.",
   );
 
 export type ItemSummary = z.infer<typeof itemSummary>;

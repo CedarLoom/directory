@@ -261,15 +261,15 @@ function Summaries() {
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
             words, which a Gemini model writes from the item's README, from the SKILL.md of a skill or from the own file
-            of an agent or output style, and from the description of its repository on GitHub, which the Directory does
-            not publish. The page names the model.
+            of an agent or output style, and from the description of its repository on GitHub where the Directory reads
+            one, which it does not publish. The page names the model.
           </Trans>
         </List.Item>
         <List.Item>
           <Trans id="method.summaries.prompt">
-            The model reads at most the first 8,000 bytes of that text, and both texts as data rather than instructions.
-            It is asked for a neutral description of what the item does, never for a judgment of its safety, its quality
-            or an endorsement.
+            The model reads at most the first 8,000 bytes of the item's own text, and both texts as data rather than
+            instructions. It is asked for a neutral description of what the item does, never for a judgment of its
+            safety, its quality or an endorsement.
           </Trans>
         </List.Item>
         <List.Item>

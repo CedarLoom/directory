@@ -144,11 +144,22 @@ function withDropped(record: ItemRecord, dropped: DroppedSummary | undefined): I
   return dropped === undefined ? record : { ...record, value: { ...record.value, droppedSummary: dropped } };
 }
 
+/** The text in lower case without its marks and with single spaces, so a copy matches whatever its spacing or case. */
+function wording(text: string): string {
+  return text
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
 /** The summary text of an answer, or why it is dropped. */
-function answerText(answer: SummaryAnswer): string | { dropped: string } {
+function answerText(answer: SummaryAnswer, description: string | undefined): string | { dropped: string } {
   if ('dropped' in answer) return answer;
   const trimmed = answer.text.trim();
   if (trimmed.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
+  // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
+  if (description !== undefined && wording(trimmed) === wording(description))
+    return { dropped: 'the answer copies the repository description' };
   const parsed = summaryText.safeParse(trimmed);
   return parsed.success ? parsed.data : { dropped: 'the answer fails the summary contract' };
 }
@@ -231,8 +242,9 @@ function readable(text: string | undefined, description: string | undefined) {
 /** The last run's summary while it still describes the item: written from the same texts, or the same own text alone. */
 function stillCurrent(summary: ItemSummary | undefined, { source }: Sources, sourceHash: string) {
   if (summary === undefined) return undefined;
-  const hash = summary.promptVersion < firstWithDescription ? contentHash(source ?? '') : sourceHash;
-  return summary.sourceHash === hash ? summary : undefined;
+  if (summary.promptVersion >= firstWithDescription) return summary.sourceHash === sourceHash ? summary : undefined;
+  // An earlier prompt read the item's own text alone, so a summary of it lapses once that text is gone.
+  return source !== undefined && summary.sourceHash === contentHash(source) ? summary : undefined;
 }
 
 /** The record with a summary reused, generated or kept, or without one when its answer is dropped. */
@@ -256,7 +268,7 @@ async function summarizeOne(
   if (truncated) run.truncated += 1;
   const generated = await ask(step, record, sources);
   if (generated === undefined) return kept(step, record, current);
-  const answer = answerText(generated);
+  const answer = answerText(generated, description);
   if (typeof answer !== 'string') {
     run.dropped += 1;
     // The answer is never logged: it may echo the third-party text.

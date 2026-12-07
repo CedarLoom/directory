@@ -394,3 +394,22 @@ it('keeps past the call cap a summary of an earlier prompt whose README is uncha
   });
   expect([result.summaries, result.run.kept]).toEqual([['Runs ESLint on each edited file.', earlier.text], 1]);
 });
+
+it('keeps past the call cap no summary of an earlier prompt whose empty README is gone', async () => {
+  const emptyHash = '12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126';
+  const result = await run([record('format'), record('lint')], ['Format.', undefined], {
+    generate: model(written),
+    maxCalls: 1,
+    descriptions: { lint: 'ESLint for Claude edits.' },
+    previous: previousRun([['lint', { summary: { ...earlier, promptVersion: 2, sourceHash: emptyHash } }]]),
+  });
+  expect([result.summaries, result.run.kept]).toEqual([['Runs ESLint on each edited file.', undefined], 0]);
+});
+
+it('drops an answer that copies the repository description', async () => {
+  const result = await run([record('lint')], [undefined], {
+    generate: model({ text: 'ESLint for Claude edits.' }),
+    descriptions: { lint: 'ESLint  for Claude edits' },
+  });
+  expect([result.summaries, result.run.dropped]).toEqual([[undefined], 1]);
+});
