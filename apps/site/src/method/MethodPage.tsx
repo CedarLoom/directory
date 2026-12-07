@@ -346,9 +346,9 @@ function LicenseFacts() {
       The license of an item is the license field of a skill's frontmatter, else the license GitHub detects at the
       repository root, else the license field of a plugin's manifest, else a license file in a skill's or plugin's own
       folder. A license file at the repository root that GitHub cannot name comes after the license field of a plugin's
-      manifest and, without one, before a license file in the item's own folder; for every item of the repository, at
-      its root or in a folder below it, it is named by its text like a license file in the item's folder when it is the
-      only license file GitHub reads at the root of the default branch, and otherwise it is recorded without an SPDX id. A frontmatter or manifest field that withholds
+      manifest and, without one, before a license file in the item's own folder; for every item of the repository, also
+      in a subfolder, it is named by its text like a license file in the item's folder when it is the only license file
+      GitHub reads at the default branch's root, else it has no SPDX id. A frontmatter or manifest field that withholds
       the license, which is UNLICENSED, NONE or the word proprietary alone, reads "Withheld: no license granted" in the
       list and on the item's page and scores as no license whatever the repository grants. A plugin manifest that
       withholds the license withholds it also for the skills, agents, hooks and output styles found in or listed for the

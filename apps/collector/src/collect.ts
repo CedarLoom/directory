@@ -56,7 +56,8 @@ const perSmallKind = 20;
 // Skills are found by the thousand, at 25 skill files a request.
 const perSkill = 300;
 const perTopic = 30;
-// The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests.
+// The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests, and two
+// more per 25 whose root license GitHub cannot name.
 const serverRepositories = 500;
 const kinds = [
   'marketplace',

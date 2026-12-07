@@ -279,11 +279,15 @@ function graphql(world: World, body: string): unknown {
   return { data };
 }
 
-function fakeFetch(world: World, topicRepositories: readonly string[]) {
+/** Answers GitHub's API from `world` and adds the body of each GraphQL request to `queries`. */
+function fakeFetch(world: World, topicRepositories: readonly string[], queries: string[] = []) {
   return async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = new URL(new Request(input).url);
-    if (url.pathname === '/graphql')
-      return Response.json(graphql(world, typeof init?.body === 'string' ? init.body : ''));
+    if (url.pathname === '/graphql') {
+      const body = typeof init?.body === 'string' ? init.body : '';
+      queries.push(body);
+      return Response.json(graphql(world, body));
+    }
     if (url.pathname === '/search/repositories')
       return Response.json({
         items: topicRepositories.map((name) => ({ name: name.split('/')[1], owner: { login: name.split('/')[0] } })),
@@ -341,18 +345,21 @@ async function run(
     excluded = new Set(['gh.example-org.plugin-1']),
     summaries = noApiKey,
     adapters = [],
-    queries = [],
+    queries,
   }: RunOptions = {},
 ) {
-  const fetch = fakeFetch(world, [
-    ...Array.from({ length: 25 }, (_, index) => `example-org/market-${index}`),
-    'example-org/plugin-1',
-    ...topicRepositories,
-  ]);
-  const client = fakeClient(async (input, init) => {
-    if (typeof init?.body === 'string') queries.push(init.body);
-    return fetch(input, init);
-  }, 600);
+  const client = fakeClient(
+    fakeFetch(
+      world,
+      [
+        ...Array.from({ length: 25 }, (_, index) => `example-org/market-${index}`),
+        'example-org/plugin-1',
+        ...topicRepositories,
+      ],
+      queries,
+    ),
+    600,
+  );
   const registryClient = fakeClient(registryFetch(registry), 10);
   return collect(client, {
     adapters: [
@@ -1620,9 +1627,11 @@ it('names the items below a root license file GitHub cannot name by its text, re
   repository.files['skills/skill-0/LICENSE.txt'] = marker;
   const queries: string[] = [];
   const { files } = await run(world, '2026-11-16', new Map(), { queries });
-  const rootReads = queries.flatMap((body) =>
-    Object.values(z.object({ variables: z.record(z.string(), z.unknown()) }).parse(JSON.parse(body)).variables),
-  ).filter((value) => typeof value === 'string' && value.endsWith(':LICENSE'));
+  const rootReads = queries
+    .flatMap((body) =>
+      Object.values(z.object({ variables: z.record(z.string(), z.unknown()) }).parse(JSON.parse(body)).variables),
+    )
+    .filter((value) => typeof value === 'string' && value.endsWith(':LICENSE'));
   const license = (path: string) => recordLicense(files, path);
   const named = { spdx: 'ISC', source: 'license-file', class: 'permissive' };
   expect({

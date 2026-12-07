@@ -24,7 +24,8 @@ const defaultExclusions = fileURLToPath(new URL('../../../curation/exclusions.js
 const correctionsPath = fileURLToPath(new URL('../../../curation/corrections.json', import.meta.url));
 const rubricsFolder = fileURLToPath(new URL('../../../rubrics', import.meta.url));
 const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
-// A hard cap well under the 1,000 requests per hour of the workflow token; repository facts take one request per 50 registry servers.
+// A hard cap well under the 1,000 requests per hour of the workflow token; repository facts take one request per 50 registry servers,
+// and two more per 25 whose root license GitHub cannot name.
 const requestCap = 600;
 // GitHub's secondary limit allows 900 REST points per minute; one request per second stays far below it.
 const requestIntervalMs = 1000;
