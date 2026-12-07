@@ -145,6 +145,15 @@ export const flagLabels = {
     id: 'flag.allowed-tools-unrestricted-bash',
     message: 'Allows any shell command without asking.',
   }),
+  'hidden-unicode': msg({
+    id: 'flag.hidden-unicode',
+    message: 'Holds invisible characters that can hide text from a reader.',
+  }),
+  'pipe-to-shell': msg({ id: 'flag.pipe-to-shell', message: 'Tells to pipe a download into a shell.' }),
+  'permission-bypass': msg({
+    id: 'flag.permission-bypass',
+    message: 'Names a way to skip permission prompts.',
+  }),
   'agent-inherits-all-tools': msg({
     id: 'flag.agent-inherits-all-tools',
     message: 'Declares no tools, so it can use every tool of the session.',

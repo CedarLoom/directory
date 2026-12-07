@@ -17,6 +17,7 @@ import plugin130 from '../../../rubrics/plugin/1.3.0.json' with { type: 'json' }
 import plugin140 from '../../../rubrics/plugin/1.4.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
+import skill120 from '../../../rubrics/skill/1.2.0.json' with { type: 'json' };
 
 /** `rubrics/lock.json`: the content hash of each released rubric file by its path under `rubrics/`. */
 const lock = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
@@ -56,6 +57,7 @@ const released = lockedRubrics(
     'plugin/1.4.0.json': plugin140,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
+    'skill/1.2.0.json': skill120,
   },
   lockFile,
 );

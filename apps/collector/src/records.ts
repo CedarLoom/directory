@@ -189,6 +189,9 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     declaredName: _declaredName,
     descriptionLength: _descriptionLength,
     unrestrictedBash: _unrestrictedBash,
+    hiddenUnicode: _hiddenUnicode,
+    pipeToShell: _pipeToShell,
+    permissionBypass: _permissionBypass,
     ...facts
   } = analysis;
   const assessment = skillAssessment(

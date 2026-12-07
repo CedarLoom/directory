@@ -80,6 +80,9 @@ const licenseField = (declaredLicense: string | undefined) =>
       declaredLicense,
       scripts: 0,
       tests: false,
+      hiddenUnicode: false,
+      pipeToShell: false,
+      permissionBypass: false,
     },
     'lint',
   ).signals['licenseField'];

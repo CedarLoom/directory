@@ -1937,8 +1937,8 @@ const expectedScores = [
       bodyTokens: 18,
       testsShipped: false,
     },
-    flags: ['scripts-present'],
-    total: 77.5,
+    flags: ['scripts-present', 'pipe-to-shell'],
+    total: 67.5,
   },
   {
     signals: {
@@ -2076,8 +2076,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '1.1.0', total: 78 },
-        { date: '2027-02-10', rubric: '1.1.0', total: 75 },
+        { date: '2026-11-16', rubric: '1.2.0', total: 68 },
+        { date: '2027-02-10', rubric: '1.2.0', total: 65 },
       ],
     },
   });
@@ -2111,7 +2111,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '1.4.0',
-      skill: '1.1.0',
+      skill: '1.2.0',
       agent: '1.1.0',
       hook: '1.1.0',
       'mcp-server': '1.0.0',

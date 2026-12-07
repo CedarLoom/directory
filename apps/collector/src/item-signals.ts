@@ -32,7 +32,14 @@ interface FileFacts {
 }
 
 export function skillAssessment(
-  facts: FileFacts & { declaredLicense: string | undefined; scripts: number; tests: boolean },
+  facts: FileFacts & {
+    declaredLicense: string | undefined;
+    scripts: number;
+    tests: boolean;
+    hiddenUnicode: boolean;
+    pipeToShell: boolean;
+    permissionBypass: boolean;
+  },
   folderName: string | undefined,
 ): Assessment {
   return {
@@ -49,6 +56,9 @@ export function skillAssessment(
     flags: raised([
       ['scripts-present', facts.scripts > 0],
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
+      ['hidden-unicode', facts.hiddenUnicode],
+      ['pipe-to-shell', facts.pipeToShell],
+      ['permission-bypass', facts.permissionBypass],
     ]),
   };
 }
