@@ -152,7 +152,7 @@ function departures(
   const kept = new Map<string, { since: string; ids: string[] }>();
   const expired: string[] = [];
   for (const path of keptFiles(candidate, published, removed)) {
-    // A publish that stopped after its index left the earlier date of a file its index uses again; it no longer holds.
+    // A record on disk uses the file again, as after a stopped publish, so its earlier date no longer holds.
     const used = path.startsWith('history/')
       ? published.has(`records/${path.slice('history/'.length)}`)
       : usedPopularity.has(path);

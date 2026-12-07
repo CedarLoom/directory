@@ -227,13 +227,13 @@ it('dates the files of an item from the run when a stopped publish left their ea
       }),
     ],
   ]);
-  const { files: written, removed } = publication(candidate, files, report, {
+  const { files: written, removed: gone } = publication(candidate, files, report, {
     excluded: new Set(),
     license,
     corrections: [],
   });
-  expect({ removed, departures: JSON.parse(written.get('departures.json') ?? '').files }).toEqual({
-    removed: ['records/agent/gh.acme.back.json'],
+  expect({ gone, departures: JSON.parse(written.get('departures.json') ?? '').files }).toEqual({
+    gone: ['records/agent/gh.acme.back.json'],
     departures: {
       'history/agent/gh.acme.back.json': { since: '2026-11-23', ids: ['gh.acme.back'] },
       'popularity/gh.acme.back.json': { since: '2026-11-23', ids: [] },
