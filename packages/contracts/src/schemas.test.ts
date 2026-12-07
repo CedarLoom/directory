@@ -279,3 +279,36 @@ describe('ownerAvatarUrl', () => {
     ]),
   );
 });
+
+describe('skills.sh versioning', () => {
+  const pluginRow = indexFixture.items.find((item) => item.kind === 'plugin');
+  const serverRow = indexFixture.items.find((item) => item.kind === 'mcp-server');
+  const skillRow = { ...pluginRow, kind: 'skill' };
+
+  it('refuses skills.sh fields in index v1, accepts them on v2 skill rows, and refuses them on v2 plugin and MCP rows', () => {
+    const metrics = { installs: 4200, installs24h: 120, hotChange24h: 15, hotRank: 1 };
+    expect([
+      indexFile.safeParse({ schemaVersion: 1, items: [{ ...skillRow, ...metrics }] }).success,
+      indexFile.safeParse({ schemaVersion: 2, items: [{ ...skillRow, ...metrics }] }).success,
+      indexFile.safeParse({ schemaVersion: 2, items: [{ ...pluginRow, installs: 10 }] }).success,
+      indexFile.safeParse({ schemaVersion: 2, items: [{ ...serverRow, installs: 10 }] }).success,
+    ]).toEqual([false, true, false, false]);
+  });
+
+  it('requires meta v2 and skillRecord v3 for skills-sh provenance while keeping closed gates enforced on v3', () => {
+    const metaSource = { id: 'skills-sh', readAt: '2026-11-16T06:00:00Z' };
+    const gatedV3 = {
+      ...skill,
+      schemaVersion: 3,
+      score: { ...skill.score, parts: [{ signal: 'hasEvals', points: 5, max: 5, closedGate: 'hasComponents' }] },
+    };
+    expect([
+      metaFile.safeParse({ ...metaFixture, schemaVersion: 1, sources: [...metaFixture.sources, metaSource] }).success,
+      metaFile.safeParse({ ...metaFixture, schemaVersion: 2, sources: [...metaFixture.sources, metaSource] }).success,
+      skillRecord.safeParse({ ...skill, schemaVersion: 1, provenance: ['skills-sh', 'github'] }).success,
+      skillRecord.safeParse({ ...skill, schemaVersion: 2, provenance: ['skills-sh', 'github'] }).success,
+      skillRecord.safeParse({ ...skill, schemaVersion: 3, provenance: ['skills-sh', 'github'] }).success,
+      skillRecord.safeParse(gatedV3).error?.issues,
+    ]).toMatchObject([false, true, false, false, true, [{ code: 'custom', path: ['score', 'parts', 0] }]]);
+  });
+});

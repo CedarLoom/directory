@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
@@ -8,6 +8,29 @@ import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kindPaths } from '../vocabulary.ts';
 
 const AnchorLink = createLink(Anchor);
+
+/** Public skills.sh install and momentum counts shown on skill cards when present; never part of the score. */
+function SkillInstallFacts({ row }: { row: Row }) {
+  const { i18n } = useLingui();
+  if (row.kind !== 'skill') return null;
+  return (
+    <>
+      {row.installs !== undefined && (
+        <GlanceFact label={i18n._(sortLabels.installs)}>{i18n.number(row.installs)}</GlanceFact>
+      )}
+      {row.installs24h !== undefined && (
+        <GlanceFact label={<Trans id="card.trending24h">Trending 24h</Trans>}>
+          {i18n.number(row.installs24h)}
+        </GlanceFact>
+      )}
+      {row.hotChange24h !== undefined && (
+        <GlanceFact label={<Trans id="card.hot24h">Hot 24h</Trans>}>
+          {i18n.number(row.hotChange24h, { signDisplay: 'always' })}
+        </GlanceFact>
+      )}
+    </>
+  );
+}
 
 /** One item of the list; its name link covers the card (site.css), so a click anywhere on it opens the item. */
 export function ItemCard({ row }: { row: Row }) {
@@ -37,6 +60,7 @@ export function ItemCard({ row }: { row: Row }) {
             <ScoreBadge score={row.score} />
           </GlanceFact>
         )}
+        <SkillInstallFacts row={row} />
         {row.stars !== undefined && <GlanceFact label={i18n._(sortLabels.stars)}>{i18n.number(row.stars)}</GlanceFact>}
         {row.pushedAt !== undefined && (
           <GlanceFact label={i18n._(sortLabels.pushedAt)}>

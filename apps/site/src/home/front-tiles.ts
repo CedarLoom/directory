@@ -11,6 +11,10 @@ export interface TileItem {
   score: number | undefined;
   stars: number | undefined;
   starsGained30d: number | undefined;
+  installs: number | undefined;
+  installs24h: number | undefined;
+  hotChange24h: number | undefined;
+  hotRank: number | undefined;
   archived: boolean;
   flagCount: number;
   /** The most serious of the counted flags; undefined without them. */
@@ -29,6 +33,9 @@ export interface TileRow {
 
 /** The rows of each tile with the figures it shows; an empty list hides the tile. */
 export interface FrontTiles {
+  popularSkills: (TileRow & { installs: number })[];
+  trendingSkills: (TileRow & { installs24h: number })[];
+  hotSkills: (TileRow & { change: number })[];
   rising: (TileRow & { gain: number })[];
   safety: (TileRow & { flagCount: number; top: TopSeverity })[];
   new: (TileRow & { listed: string; score?: number })[];
@@ -47,6 +54,12 @@ interface Candidate<R> {
   row: R;
 }
 
+function skillFields(row: Row): Pick<TileItem, 'installs' | 'installs24h' | 'hotChange24h' | 'hotRank'> {
+  if (row.kind !== 'skill')
+    return { installs: undefined, installs24h: undefined, hotChange24h: undefined, hotRank: undefined };
+  return { installs: row.installs, installs24h: row.installs24h, hotChange24h: row.hotChange24h, hotRank: row.hotRank };
+}
+
 /** What the tiles read of an item; `history` is undefined when the item has no score history file. */
 export function tileItem(
   row: Row,
@@ -63,6 +76,7 @@ export function tileItem(
     score: row.score,
     stars: row.stars,
     starsGained30d: row.starsGained30d,
+    ...skillFields(row),
     archived: row.archived,
     flagCount: row.flagCount,
     top: flags,
@@ -97,6 +111,36 @@ function tileRows<R>(candidates: Candidate<R>[]): R[] {
 
 function ref({ kind, id, name }: TileItem): TileRow {
   return { kind, id, name };
+}
+
+function popularSkills(items: readonly TileItem[]): FrontTiles['popularSkills'] {
+  return tileRows(
+    items.flatMap((item) =>
+      item.kind === 'skill' && item.installs !== undefined
+        ? [{ item, key: item.installs, row: { ...ref(item), installs: item.installs } }]
+        : [],
+    ),
+  );
+}
+
+function trendingSkills(items: readonly TileItem[]): FrontTiles['trendingSkills'] {
+  return tileRows(
+    items.flatMap((item) =>
+      item.kind === 'skill' && item.installs24h !== undefined
+        ? [{ item, key: item.installs24h, row: { ...ref(item), installs24h: item.installs24h } }]
+        : [],
+    ),
+  );
+}
+
+function hotSkills(items: readonly TileItem[]): FrontTiles['hotSkills'] {
+  return tileRows(
+    items.flatMap((item) =>
+      item.kind === 'skill' && item.hotRank !== undefined && item.hotChange24h !== undefined
+        ? [{ item, key: -item.hotRank, row: { ...ref(item), change: item.hotChange24h } }]
+        : [],
+    ),
+  );
 }
 
 function rising(items: readonly TileItem[]): FrontTiles['rising'] {
@@ -175,6 +219,9 @@ export function frontTiles(items: readonly TileItem[], runAt: string): FrontTile
   const runDate = runAt.slice(0, 10);
   const listed = items.filter((item) => !item.archived);
   return {
+    popularSkills: popularSkills(listed),
+    trendingSkills: trendingSkills(listed),
+    hotSkills: hotSkills(listed),
     rising: rising(listed),
     safety: safety(listed),
     new: newItems(listed, runDate),

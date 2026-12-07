@@ -22,6 +22,7 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
   'mcp-registry': msg({ id: 'source.mcp-registry', message: 'The MCP Registry' }),
+  'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time, Trending and Hot skill lists' }),
   seeds: msg({ id: 'source.seeds', message: 'A curated list of repositories' }),
 };
 
@@ -97,9 +98,10 @@ function Places() {
   return (
     <Text>
       <Trans id="method.places">
-        Skills have a set number of places in a run, filled in turns: each repository, most GitHub stars first, gives
-        its first skill, then each gives its second, and so on, so a repository with many skills takes more places only
-        while places remain.
+        Skills grow up to 2,000 places. Previously listed skills stay while they remain live on GitHub and are not
+        excluded. Each daily run reads the public All time, Trending and Hot lists on skills.sh and adds up to 100 new
+        skills across all three lists, and fills up to 300 baseline places in turns by repository stars when fewer than
+        300 skills stay from earlier runs.
       </Trans>
     </Text>
   );
@@ -136,7 +138,8 @@ function InShort() {
       <List.Item>
         <Trans id="method.short.stars">
           Reception (stars, 30-day star gain or loss, forks and independent catalog listings, and issue reactions and
-          resolution) is weighted alongside maintenance, quality and safety.
+          resolution) is weighted alongside maintenance, quality and safety. skills.sh install counts are shown, but
+          never counted in the score.
         </Trans>
       </List.Item>
       <List.Item>
@@ -170,7 +173,8 @@ function NotMeasured() {
         <List.Item>
           <Trans id="method.notMeasured.stars">
             Per-item popularity: stars, star trends, forks, issues and reactions count for the whole repository, not for
-            one item inside a multi-item repository.
+            one item inside a multi-item repository. skills.sh install counts and Trending or Hot rankings come from
+            skills.sh and never change the score.
           </Trans>
         </List.Item>
         <List.Item>

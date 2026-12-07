@@ -5,4 +5,5 @@ import { isListedRow } from './vocabulary.ts';
 const [index] = Object.values(import.meta.glob<IndexFile>('/data/v1/index.json', { eager: true, import: 'default' }));
 if (index === undefined) throw new Error('data/v1/index.json is missing');
 
-export const rows: readonly Row[] = index.items.filter(isListedRow);
+const rawItems: readonly IndexFile['items'][number][] = index.items;
+export const rows: readonly Row[] = rawItems.filter(isListedRow);

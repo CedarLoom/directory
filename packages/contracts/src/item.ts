@@ -21,6 +21,7 @@ import {
   share,
   sourceId,
   tag,
+  v1SourceId,
   versionLabel,
 } from './fields.ts';
 import { relativePath } from './marketplace-file.ts';
@@ -94,7 +95,7 @@ const common = {
         signal: z.literal('listed'),
         value: count,
         scope: z.enum(['item', 'repository', 'marketplace']),
-        source: sourceId,
+        source: v1SourceId,
       }),
       // A pointer, not the value: the count lives in the popularity file, so a star change leaves the record as it is.
       z.strictObject({
@@ -126,7 +127,7 @@ const common = {
     })
     .optional()
     .describe('Stored apart from the raw signals; optional, and absent while no rubric has scored the record.'),
-  provenance: z.array(sourceId),
+  provenance: z.array(v1SourceId),
   summary: itemSummary.optional(),
   droppedSummary: droppedSummary.optional(),
   changedAt: date,
@@ -135,18 +136,33 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2;
+    schemaVersion: 1 | 2 | 3;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
 ): void {
-  if (record.schemaVersion !== 2) return;
+  if (record.schemaVersion < 2) return;
   for (const [index, part] of (record.score?.parts ?? []).entries())
     if (part.closedGate !== undefined && part.points > 0)
       context.addIssue({
         code: 'custom',
         message: 'A part with a closed gate has 0 points.',
         path: ['score', 'parts', index],
+      });
+}
+
+// Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
+function skillsShSourceRequiresV3(
+  record: { schemaVersion: 1 | 2 | 3; provenance: readonly string[] },
+  context: z.RefinementCtx,
+): void {
+  if (record.schemaVersion >= 3) return;
+  for (const [index, source] of record.provenance.entries())
+    if (source === 'skills-sh')
+      context.addIssue({
+        code: 'custom',
+        message: 'Provenance `skills-sh` requires schemaVersion 3.',
+        path: ['provenance', index],
       });
 }
 
@@ -234,6 +250,12 @@ export const pluginRecord = z
 export const skillRecord = z
   .strictObject({
     ...common,
+    schemaVersion: z
+      .literal([1, 2, 3])
+      .describe(
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; the collector writes 3.',
+      ),
+    provenance: z.array(sourceId),
     kind: z.literal('skill'),
     frontmatterFields: authorKeys,
     bodyLines: count,
@@ -257,7 +279,8 @@ export const skillRecord = z
         'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
       ),
   })
-  .superRefine(closedGatesScoreNothing);
+  .superRefine(closedGatesScoreNothing)
+  .superRefine(skillsShSourceRequiresV3);
 
 export const agentRecord = z
   .strictObject({

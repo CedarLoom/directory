@@ -131,7 +131,8 @@ body {
 .link-row a,
 .mantine-Table-td a,
 .kind-counts a,
-.tile-item a {
+.tile-item a,
+.tile-more a {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--size-target);
@@ -143,10 +144,9 @@ body {
   min-inline-size: var(--size-control-bar);
 }
 
-/* The repository link: an outlined button of the icon, the name and its counts, as on the other CedarLoom sites. */
-.site-header .repo-widget {
-  gap: var(--cl-space-sm);
-  min-block-size: var(--cl-size-target-coarse);
+/* Outlined control surface shared by the header repository link and the Skills board switcher. */
+.site-header .repo-widget,
+.skill-board-button {
   padding: var(--cl-space-2xs) var(--cl-space-sm-md);
   border: 1px solid var(--cl-control-line);
   border-radius: var(--cl-radius-md);
@@ -154,6 +154,12 @@ body {
   color: var(--cl-ink);
   font-size: var(--cl-type-ui-small-font-size);
   line-height: 1.2;
+}
+
+/* The repository link: an outlined button of the icon, the name and its counts, as on the other CedarLoom sites. */
+.site-header .repo-widget {
+  gap: var(--cl-space-sm);
+  min-block-size: var(--cl-size-target-coarse);
 }
 
 .site-header .repo-widget:hover {
@@ -210,6 +216,34 @@ body {
 
 .list-search {
   max-inline-size: 36rem;
+}
+
+.skill-boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cl-space-xs);
+}
+
+.skill-board-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-target);
+  min-inline-size: var(--size-target);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.skill-board-button:hover {
+  border-color: var(--cl-accent);
+}
+
+.skill-board-button[aria-pressed="true"] {
+  border-width: 2px;
+  border-color: var(--cl-accent);
+  background: var(--cl-accent-soft);
+  color: var(--cl-accent);
+  font-weight: var(--cl-font-weight-strong);
 }
 
 .card-list {
@@ -571,6 +605,11 @@ body {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   text-align: end;
+}
+
+.tile-more {
+  margin-block-start: auto;
+  font-size: var(--cl-type-ui-small-font-size);
 }
 
 @media (width >= 62em) {
