@@ -26,6 +26,8 @@ interface FakeRepository {
   pinned?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
+  /** The repository description, none when not set. */
+  description?: string;
   /** The repository's GitHub topics. */
   topics?: string[];
 }
@@ -219,6 +221,7 @@ function facts(repository: FakeRepository, name: string) {
   return {
     nameWithOwner: repository.renamedTo ?? name,
     stargazerCount: repository.stars,
+    description: repository.description ?? null,
     pushedAt: '2026-11-10T09:00:00Z',
     isArchived: false,
     licenseInfo: repository.unlicensed === true ? null : { spdxId: repository.license ?? 'MIT' },
@@ -378,7 +381,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 7,
+    schemaVersion: 8,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -398,6 +401,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       model: 'gemini-3.1-flash-lite',
       calls: 0,
       generated: 0,
+      gained: 0,
       reused: 0,
       kept: 0,
       dropped: 0,
@@ -572,6 +576,149 @@ it('refuses only the marketplace of a topic repository whose marketplace file pa
     skill: true,
     agent: true,
     refusals: ['gh.example-org.top: refused: a file is cut by GitHub or over the size cap'],
+  });
+});
+
+it('keeps the marketplace of a topic repository whose marketplace file passes the size cap when a source lists it', async () => {
+  const world = fakeWorld();
+  const market = repositoryOf(world, 'example-org/market');
+  const { plugins } = z
+    .object({ plugins: z.array(z.unknown()) })
+    .parse(JSON.parse(market.files['.claude-plugin/marketplace.json'] ?? ''));
+  market.files['.claude-plugin/marketplace.json'] = JSON.stringify({
+    name: 'market',
+    description: 'x'.repeat(256 * 1024),
+    plugins,
+  });
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/market'],
+    log: (line) => lines.push(line),
+  });
+  expect({
+    marketplace: files.has('records/marketplace/gh.example-org.market.json'),
+    refused: report.refused,
+    refusals: lines.filter((line) => line.startsWith('gh.example-org.market:')),
+  }).toEqual({ marketplace: true, refused: 1, refusals: [] });
+});
+
+/** The fake world with a marketplace whose plugins list the skill folders `skills/foo` and `Skills/Foo`. */
+function caseOnlyWorld(
+  plugins: readonly unknown[] = [{ name: 'kit', source: './', skills: ['./skills/foo', './Skills/Foo'] }],
+) {
+  const world = fakeWorld();
+  world.set('example-org/market', {
+    stars: 99_999,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({ name: 'market', plugins }),
+      'skills/foo/SKILL.md': `---\nname: foo\ndescription: ${marker}\n---\n${marker}\n`,
+      'Skills/Foo/SKILL.md': `---\nname: Foo\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  });
+  return world;
+}
+
+it('refuses a skill whose folder differs only by case from another one of its repository and keeps the first by path', async () => {
+  const lines: string[] = [];
+  const { report, files } = await run(caseOnlyWorld(), '2026-11-16', new Map(), { log: (line) => lines.push(line) });
+  const record = files.get('records/skill/gh.example-org.market.skills.foo.json') ?? '';
+  expect({
+    source: z.object({ links: z.object({ source: z.string() }) }).parse(JSON.parse(record)).links.source,
+    refused: report.refused,
+    refusals: lines.filter((line) => line.startsWith('gh.example-org.market.skills.foo:')),
+  }).toEqual({
+    source: 'https://github.com/example-org/market/tree/HEAD/Skills/Foo',
+    refused: 2,
+    refusals: ['gh.example-org.market.skills.foo: refused: the path skills/foo has the id of the path Skills/Foo'],
+  });
+});
+
+it('logs no refusal for a collision of an excluded id, as the log would name it', async () => {
+  const lines: string[] = [];
+  await run(caseOnlyWorld(), '2026-11-16', new Map(), {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.market.skills.foo']),
+    log: (line) => lines.push(line),
+  });
+  expect(lines.filter((line) => line.includes('gh.example-org.market.skills.foo'))).toEqual([]);
+});
+
+it('refuses the listing of an eligible plugin when an excluded plugin lists the same path first', async () => {
+  const lines: string[] = [];
+  const world = caseOnlyWorld([
+    { name: 'kit', source: './', skills: ['./skills/foo', './Skills/Foo'] },
+    { name: 'other', source: './', skills: ['./skills/foo'] },
+  ]);
+  await run(world, '2026-11-16', new Map(), {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.market._.kit']),
+    log: (line) => lines.push(line),
+  });
+  expect(lines.filter((line) => line.startsWith('gh.example-org.market.skills.foo:'))).toEqual([
+    'gh.example-org.market.skills.foo: refused: the path skills/foo has the id of the path Skills/Foo',
+  ]);
+});
+
+it('drops the record of a plugin refused for the id of an agent file', async () => {
+  const world = fakeWorld();
+  world.set('example-org/clash', {
+    stars: 99_999,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'clash',
+        plugins: [{ name: 'foo', source: './agents/Foo.md' }],
+      }),
+      'agents/Foo.md/.claude-plugin/plugin.json': JSON.stringify({
+        name: 'foo',
+        version: '1.0.0',
+        description: marker,
+      }),
+      'agents/foo.md': `---\nname: foo\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  });
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/clash'],
+    log: (line) => lines.push(line),
+  });
+  expect({
+    records: [...files.keys()].filter((path) => path.startsWith('records/') && path.includes('clash')),
+    refused: report.refused,
+    refusals: lines.filter((line) => line.includes('clash')),
+  }).toEqual({
+    records: [
+      'records/agent/gh.example-org.clash.agents.foo_2emd.json',
+      'records/marketplace/gh.example-org.clash.json',
+    ],
+    refused: 2,
+    refusals: ['gh.example-org.clash.agents.foo_2emd: refused: the plugin has the id of the agent'],
+  });
+});
+
+it('refuses a registry server whose id is the id of a repository item of a kind before it', async () => {
+  const world = fakeWorld();
+  world.set('example/x', {
+    stars: 99_999,
+    files: { '.claude-plugin/marketplace.json': JSON.stringify({ name: 'x', plugins: [] }) },
+  });
+  const server = {
+    server: { name: 'gh.example/x', version: '1.0.0', remotes: [{ type: 'sse', url: 'https://example.test/sse' }] },
+    _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
+  };
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example/x'],
+    registry: [...registryEntries, server],
+    log: (line) => lines.push(line),
+  });
+  expect({
+    marketplace: files.has('records/marketplace/gh.example.x.json'),
+    servers: report.discovered['mcp-server'],
+    refused: report.refused,
+    refusals: lines.filter((line) => line.startsWith('gh.example.x:')),
+  }).toEqual({
+    marketplace: true,
+    servers: 26,
+    refused: 2,
+    refusals: ['gh.example.x: refused: the mcp-server has the id of the marketplace'],
   });
 });
 
@@ -1500,6 +1647,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     skill: prompts.get('The skill skill-0 and its SKILL.md')?.includes('<source>\n---\nname: skill-0\n'),
     agent: prompts.get('The agent agent-0 and its agent file')?.includes('<source>\n---\nname: agent-0\n'),
     calls: report.summaries.calls,
+    gained: report.summaries.gained,
     record: summary('records/plugin/gh.example-org.plugin-0.json'),
     withoutReadme: summary('records/plugin/gh.example-org.plugin-2.json'),
   }).toEqual({
@@ -1508,14 +1656,50 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     skill: true,
     agent: true,
     calls: 125,
+    gained: 125,
     record: {
       text: 'Reviews code.',
       model: 'gemini-3.1-flash-lite',
-      promptVersion: 2,
+      promptVersion: 3,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },
     withoutReadme: undefined,
+  });
+});
+
+it('writes a summary from the repository description, which no file holds', async () => {
+  const world = fakeWorld();
+  const described = world.get('example-org/plugin-2');
+  if (described === undefined) throw new Error('The world has plugin-2.');
+  described.description = 'Repository description of plugin-2.';
+  const prompts: string[] = [];
+  const generate = async ({ prompt }: SummaryRequest): Promise<SummaryAnswer> => {
+    prompts.push(prompt);
+    return { text: 'Reviews code.' };
+  };
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
+  });
+  const record = z
+    .object({ summary: z.unknown().optional() })
+    .parse(JSON.parse(files.get('records/plugin/gh.example-org.plugin-2.json') ?? '{}'));
+  expect({
+    prompt: prompts.includes(
+      'The plugin plugin-2.\nThe description of its repository:\n<description>\nRepository description of plugin-2.\n</description>',
+    ),
+    summary: record.summary,
+    held: [...files].filter(([, text]) => text.includes('Repository description')).map(([path]) => path),
+  }).toEqual({
+    prompt: true,
+    summary: {
+      text: 'Reviews code.',
+      model: 'gemini-3.1-flash-lite',
+      promptVersion: 3,
+      sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
+      generatedAt: '2026-11-16T06:00:00Z',
+    },
+    held: [],
   });
 });
 
