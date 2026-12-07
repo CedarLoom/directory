@@ -2215,8 +2215,8 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     license: 'MIT',
     schemaVersions: versions(1),
     rubricVersions: {
-      marketplace: '1.0.0',
-      plugin: '1.3.0',
+      marketplace: '1.1.0',
+      plugin: '1.4.0',
       skill: '1.1.0',
       agent: '1.1.0',
       hook: '1.1.0',
