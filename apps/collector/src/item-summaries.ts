@@ -144,9 +144,11 @@ function withDropped(record: ItemRecord, dropped: DroppedSummary | undefined): I
   return dropped === undefined ? record : { ...record, value: { ...record.value, droppedSummary: dropped } };
 }
 
-/** The text in lower case without its marks and with single spaces, so a copy matches whatever its spacing or case. */
+/** The text in lower case without accents or marks and with single spaces, so a copy matches whatever its spelling. */
 function wording(text: string): string {
   return text
+    .normalize('NFKD')
+    .replaceAll(/\p{M}/gu, '')
     .toLowerCase()
     .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();

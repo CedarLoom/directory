@@ -409,7 +409,7 @@ it('keeps past the call cap no summary of an earlier prompt whose empty README i
 it('drops an answer that copies the repository description', async () => {
   const result = await run([record('lint')], [undefined], {
     generate: model({ text: 'ESLint for Claude edits.' }),
-    descriptions: { lint: 'ESLint  for Claude edits' },
+    descriptions: { lint: 'ESLint  for Claude édits' },
   });
   expect([result.summaries, result.run.dropped]).toEqual([[undefined], 1]);
 });
