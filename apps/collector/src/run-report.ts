@@ -21,15 +21,17 @@ const summaryRun = z.strictObject({
   calls: count,
   /** Summaries written in this run. */
   generated: count,
-  /** Summaries of the last run whose source text and model are unchanged. */
+  /** Of those, the summaries of items whose record of the last run held none, new items included. */
+  gained: count,
+  /** Summaries of the last run whose source texts and model are unchanged. */
   reused: count,
   /**
-   * Summaries of the last run kept unchecked: for an unchanged source text past the call cap or after a refused or
+   * Summaries of the last run kept unchecked: for unchanged source texts past the call cap or after a refused or
    * failed request, and every one without an API key.
    */
   kept: count,
   /**
-   * Items whose answer, in this run or for the same source text and model in an earlier one, was blocked, cut, empty or
+   * Items whose answer, in this run or for the same source texts and model in an earlier one, was blocked, cut, empty or
    * failed the summary contract; they get no summary.
    */
   dropped: count,
@@ -48,7 +50,7 @@ const summaryRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(7),
+  schemaVersion: z.literal(8),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and the MCP Registry, retries included. */

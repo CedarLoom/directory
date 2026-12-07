@@ -26,6 +26,8 @@ interface FakeRepository {
   pinned?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
+  /** The repository description, none when not set. */
+  description?: string;
   /** The repository's GitHub topics. */
   topics?: string[];
 }
@@ -219,6 +221,7 @@ function facts(repository: FakeRepository, name: string) {
   return {
     nameWithOwner: repository.renamedTo ?? name,
     stargazerCount: repository.stars,
+    description: repository.description ?? null,
     pushedAt: '2026-11-10T09:00:00Z',
     isArchived: false,
     licenseInfo: repository.unlicensed === true ? null : { spdxId: repository.license ?? 'MIT' },
@@ -378,7 +381,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 7,
+    schemaVersion: 8,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -398,6 +401,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       model: 'gemini-3.1-flash-lite',
       calls: 0,
       generated: 0,
+      gained: 0,
       reused: 0,
       kept: 0,
       dropped: 0,
@@ -1629,6 +1633,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     skill: prompts.get('The skill skill-0 and its SKILL.md')?.includes('<source>\n---\nname: skill-0\n'),
     agent: prompts.get('The agent agent-0 and its agent file')?.includes('<source>\n---\nname: agent-0\n'),
     calls: report.summaries.calls,
+    gained: report.summaries.gained,
     record: summary('records/plugin/gh.example-org.plugin-0.json'),
     withoutReadme: summary('records/plugin/gh.example-org.plugin-2.json'),
   }).toEqual({
@@ -1637,14 +1642,50 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     skill: true,
     agent: true,
     calls: 125,
+    gained: 125,
     record: {
       text: 'Reviews code.',
       model: 'gemini-3.1-flash-lite',
-      promptVersion: 2,
+      promptVersion: 3,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },
     withoutReadme: undefined,
+  });
+});
+
+it('writes a summary from the repository description, which no file holds', async () => {
+  const world = fakeWorld();
+  const described = world.get('example-org/plugin-2');
+  if (described === undefined) throw new Error('The world has plugin-2.');
+  described.description = 'Repository description of plugin-2.';
+  const prompts: string[] = [];
+  const generate = async ({ prompt }: SummaryRequest): Promise<SummaryAnswer> => {
+    prompts.push(prompt);
+    return { text: 'Reviews code.' };
+  };
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
+  });
+  const record = z
+    .object({ summary: z.unknown().optional() })
+    .parse(JSON.parse(files.get('records/plugin/gh.example-org.plugin-2.json') ?? '{}'));
+  expect({
+    prompt: prompts.includes(
+      'The plugin plugin-2.\nThe description of its repository:\n<description>\nRepository description of plugin-2.\n</description>',
+    ),
+    summary: record.summary,
+    held: [...files].filter(([, text]) => text.includes('Repository description')).map(([path]) => path),
+  }).toEqual({
+    prompt: true,
+    summary: {
+      text: 'Reviews code.',
+      model: 'gemini-3.1-flash-lite',
+      promptVersion: 3,
+      sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
+      generatedAt: '2026-11-16T06:00:00Z',
+    },
+    held: [],
   });
 });
 

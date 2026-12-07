@@ -40,7 +40,9 @@ export const summaryModel = z.string().regex(/^[a-z0-9][a-z0-9.-]{0,63}$/);
 const sourceHash = z
   .string()
   .regex(/^[0-9a-f]{64}$/)
-  .describe('The content hash of the source text the model read, after it was cut to the input cap.');
+  .describe(
+    "The content hash of the source texts the model read: the item's own text, after it was cut to the input cap, its repository's description, or both; for prompt versions 1 and 2, the item's own text alone.",
+  );
 
 const model = summaryModel.describe('The model asked for the summary, as its API names it.');
 
@@ -59,7 +61,7 @@ export const itemSummary = z
     generatedAt: dateTime,
   })
   .describe(
-    "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file; never copied.",
+    "What the item does in the Directory's own words, generated from its README, its SKILL.md or its own file, its repository's description, or both; never copied.",
   );
 
 export type ItemSummary = z.infer<typeof itemSummary>;
@@ -67,7 +69,7 @@ export type ItemSummary = z.infer<typeof itemSummary>;
 export const droppedSummary = z
   .strictObject({ model, promptVersion, sourceHash })
   .describe(
-    'The model, instructions and source text of an item whose answer was dropped, so the same text goes to the same model with the same instructions again only once one of them changes.',
+    'The model, instructions and source texts of an item whose answer was dropped, so the same texts go to the same model with the same instructions again only once one of them changes.',
   );
 
 export type DroppedSummary = z.infer<typeof droppedSummary>;

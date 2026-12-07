@@ -14,6 +14,7 @@ const factsAnswer = z
       .transform((value) => parseRepository(value))
       .pipe(z.object({ owner: z.string(), repo: z.string() })),
     stargazerCount: z.int().nonnegative(),
+    description: z.string().nullable(),
     pushedAt: z.iso.datetime().nullable(),
     isArchived: z.boolean(),
     licenseInfo: z.object({ spdxId: z.string().nullable() }).nullable(),
@@ -46,6 +47,8 @@ export interface RepositoryFacts {
   maintenance?: Maintenance;
   /** The repository's GitHub topics that are tags, in code unit order. */
   topics: string[];
+  /** Third-party prose, only an input of the summary model; no record or file holds it. */
+  description?: string;
 }
 
 // Commits in the 90 days before the run date.
@@ -90,10 +93,11 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
       .map(({ topic }) => topic.name)
       .filter((name) => recordTag.safeParse(name).success)
       .toSorted(byCodeUnits),
+    ...(answer.description === null || answer.description.trim() === '' ? {} : { description: answer.description }),
   };
 }
 
-const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
+const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount description pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
 
 /**
  * Reads the facts of each repository, keyed by the id of its current name, as GitHub answers for a renamed repository
