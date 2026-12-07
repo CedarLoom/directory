@@ -6,9 +6,10 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { flagSummary } from './scripts/flag-summaries.ts';
+import { skillInstalls } from './scripts/listed-records.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
 import { codeUses } from './src/code-use.ts';
-import type { ItemRecord } from './src/data-types.ts';
+import type { IndexFile, ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 import { isListedRow, kindPaths } from './src/vocabulary.ts';
@@ -28,7 +29,8 @@ function validatedData() {
     .filter((path) => path.endsWith('.json'))
     .map((path) => path.split(sep).join('/'));
   const index = indexFile.parse(readJson('index.json'));
-  const items = index.items.filter(isListedRow);
+  const rawItems: readonly IndexFile['items'][number][] = index.items;
+  const items = rawItems.filter(isListedRow);
   // An item that left the index keeps its history and popularity file, which no page loads: the build checks only its path.
   const used = new Set<string>();
   const tileItems: TileItem[] = [];
@@ -55,10 +57,11 @@ function validatedData() {
     tiles: frontTiles(tileItems, runAt),
     summaries,
     uses: codeUses(records),
+    installs: skillInstalls(items),
   };
 }
 
-const { items, tiles, summaries, uses } = validatedData();
+const { items, tiles, summaries, uses, installs } = validatedData();
 const pages = [
   '/',
   '/method/',
@@ -78,6 +81,7 @@ export default defineConfig({
     'import.meta.env.REPO_FACTS': JSON.stringify(facts),
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
     'import.meta.env.CODE_USES': JSON.stringify(uses),
+    'import.meta.env.SKILL_INSTALLS': JSON.stringify(installs),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.

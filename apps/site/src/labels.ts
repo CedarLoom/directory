@@ -13,7 +13,7 @@ import type {
   ToolClass,
 } from './data-types.ts';
 import type { FlagSeverity } from './flag-severity.ts';
-import type { SortId } from './list-search.ts';
+import type { SkillBoard, SortId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
 export const kindLabels = {
@@ -218,11 +218,21 @@ export const sortLabels = {
   score: msg({ id: 'column.score', message: 'Score' }),
   stars: msg({ id: 'column.stars', message: 'Stars (repository)' }),
   starsGained30d: msg({ id: 'column.starsGained30d', message: 'Stars +30d (repository)' }),
+  installs: msg({ id: 'column.installs', message: 'Installs (skills.sh)' }),
+  installs24h: msg({ id: 'column.installs24h', message: 'Trending 24h (skills.sh)' }),
+  hotRank: msg({ id: 'column.hotRank', message: 'Hot rank (skills.sh)' }),
   licenseClass: msg({ id: 'column.licenseClass', message: 'License' }),
   listedOfficial: msg({ id: 'column.listedOfficial', message: 'Official listing' }),
   pushedAt: msg({ id: 'column.pushedAt', message: 'Last push' }),
   flagCount: msg({ id: 'column.flagCount', message: 'Safety flags' }),
 } satisfies Record<SortId, MessageDescriptor>;
+
+export const skillBoardLabels = {
+  all: msg({ id: 'board.all', message: 'All' }),
+  'all-time': msg({ id: 'board.all-time', message: 'All time' }),
+  trending: msg({ id: 'board.trending', message: 'Trending' }),
+  hot: msg({ id: 'board.hot', message: 'Hot' }),
+} satisfies Record<SkillBoard, MessageDescriptor>;
 
 export const sortDirectionLabels = {
   desc: msg({ id: 'sort.desc', message: 'descending' }),

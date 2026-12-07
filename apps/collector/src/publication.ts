@@ -32,7 +32,7 @@ function metaText(report: RunReport, candidate: DataFiles): string {
   }
   const kinds = Object.entries(recordContracts);
   const meta = metaFile.parse({
-    schemaVersion: 1,
+    schemaVersion: 2,
     runAt: report.runAt,
     license: 'MIT',
     schemaVersions: Object.fromEntries(

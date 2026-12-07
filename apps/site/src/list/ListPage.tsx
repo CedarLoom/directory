@@ -2,19 +2,29 @@ import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, useMemo } from 'react';
-import type { Row } from '../data-types.ts';
+import type { Kind, Row } from '../data-types.ts';
 import { filterRows } from '../filter-rows.ts';
-import { sortDirectionLabels, sortLabels } from '../labels.ts';
-import { type ListFilters as Filters, type ListSearch, sortIds } from '../list-search.ts';
+import { skillBoardLabels, sortDirectionLabels, sortLabels } from '../labels.ts';
+import {
+  boardDefaultSort,
+  type ListFilters as Filters,
+  type ListSearch,
+  type SkillBoard,
+  skillBoards,
+  skillSortIds,
+  sortIds,
+} from '../list-search.ts';
 import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
 import { SearchInput } from './SearchInput.tsx';
 
 const pageSize = 50;
+const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
 
 interface Props {
   title: ReactNode;
+  kind?: Kind;
   rows: readonly Row[];
   runAt: string;
   search: ListSearch;
@@ -30,12 +40,14 @@ const pageControlLabels = {
 };
 
 /** The filter fields of the search, as an object that a sort or page change leaves as it is. */
-function useFilters(search: ListSearch): Filters {
+function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
   const { q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } =
     search;
+  const board: SkillBoard = kind === 'skill' ? search.board : 'all';
   return useMemo(
     () => ({
       q,
+      board,
       tag,
       license,
       maintenance,
@@ -48,14 +60,61 @@ function useFilters(search: ListSearch): Filters {
       noFlags,
       official,
     }),
-    [q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
+    [q, board, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
+  );
+}
+
+/** Accessible board switcher on the Skills list for All, All time, Trending and Hot views. */
+function SkillBoards({
+  kind,
+  board,
+  onSelect,
+}: {
+  kind: Kind | undefined;
+  board: SkillBoard;
+  onSelect: (next: SkillBoard) => void;
+}) {
+  const { t, i18n } = useLingui();
+  if (kind !== 'skill') return null;
+  return (
+    <Stack gap="xs">
+      <div className="skill-boards" role="group" aria-label={t({ id: 'list.boards', message: 'Skill lists' })}>
+        {skillBoards.map((option) => (
+          <button
+            key={option}
+            type="button"
+            className="skill-board-button"
+            aria-pressed={board === option}
+            onClick={() => onSelect(option)}
+          >
+            {i18n._(skillBoardLabels[option])}
+          </button>
+        ))}
+      </div>
+      {board !== 'all' && (
+        <Text size="sm" c="dimmed">
+          <Trans id="list.boardsNote">
+            All time, Trending and Hot rankings come from skills.sh and are not counted in the Directory score.
+          </Trans>
+        </Text>
+      )}
+    </Stack>
   );
 }
 
 /** Each sort of the list, high or late values first and then low or early ones. */
-function SortSelect({ value, onChange }: { value: string; onChange: (sort: string) => void }) {
+function SortSelect({
+  value,
+  kind,
+  onChange,
+}: {
+  value: string;
+  kind: Kind | undefined;
+  onChange: (sort: string) => void;
+}) {
   const { t, i18n } = useLingui();
-  const options = sortIds.flatMap((id) =>
+  const available = kind === 'skill' ? sortIds : sortIds.filter((id) => !skillSortSet.has(id));
+  const options = available.flatMap((id) =>
     (['desc', 'asc'] as const).map((direction) => {
       const field = i18n._(sortLabels[id]);
       const order = i18n._(sortDirectionLabels[direction]);
@@ -94,13 +153,35 @@ function ItemCards({ rows }: { rows: readonly Row[] }) {
   );
 }
 
-/** A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. */
-export function ListPage({ title, rows, runAt, search, onSearchChange }: Props) {
+/** Falls back to score descending when a non-skill URL carries a skills.sh-only sort. */
+function effectiveSort(sort: string, kind: Kind | undefined): string {
+  const field = sort.slice(0, sort.lastIndexOf('.'));
+  return kind !== 'skill' && skillSortSet.has(field) ? 'score.desc' : sort;
+}
+
+/** Page controls shown when the filtered list spans more than one page. */
+function ListPagination({ pages, page, onChange }: { pages: number; page: number; onChange: (next: number) => void }) {
   const { t, i18n } = useLingui();
+  if (pages <= 1) return null;
+  return (
+    <Pagination
+      total={pages}
+      value={page}
+      classNames={{ control: 'page-link' }}
+      onChange={onChange}
+      getControlProps={(control) => ({ 'aria-label': i18n._(pageControlLabels[control]) })}
+      getItemProps={(item) => ({ 'aria-label': t({ id: 'list.page', message: `Page ${item}` }) })}
+    />
+  );
+}
+
+/** A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. */
+export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: Props) {
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
-  const filters = useFilters(search);
+  const filters = useFilters(search, kind);
+  const sort = effectiveSort(search.sort, kind);
   const shown = useMemo(() => filterRows(rows, filters, runAt, import.meta.env.CODE_USES), [rows, filters, runAt]);
-  const sorted = useMemo(() => sortRows(shown, search.sort), [shown, search.sort]);
+  const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);
   // A filter change returns to the first page.
@@ -108,6 +189,11 @@ export function ListPage({ title, rows, runAt, search, onSearchChange }: Props) 
   return (
     <Stack gap="md">
       <Title order={1}>{title}</Title>
+      <SkillBoards
+        kind={kind}
+        board={search.board}
+        onSelect={(board) => onSearchChange({ board, sort: boardDefaultSort[board], page: 1 }, false)}
+      />
       <div className="list-search">
         <SearchInput
           label={<Trans id="filter.q">Search names, repositories, tags and summaries</Trans>}
@@ -126,18 +212,9 @@ export function ListPage({ title, rows, runAt, search, onSearchChange }: Props) 
         </summary>
         <ListFilters filters={search} tags={tags} onChange={onFilterChange} />
       </details>
-      <SortSelect value={search.sort} onChange={(sort) => onSearchChange({ sort }, false)} />
+      <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />
       <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} />
-      {pages > 1 && (
-        <Pagination
-          total={pages}
-          value={page}
-          classNames={{ control: 'page-link' }}
-          onChange={(next) => onSearchChange({ page: next }, false)}
-          getControlProps={(control) => ({ 'aria-label': i18n._(pageControlLabels[control]) })}
-          getItemProps={(item) => ({ 'aria-label': t({ id: 'list.page', message: `Page ${item}` }) })}
-        />
-      )}
+      <ListPagination pages={pages} page={page} onChange={(next) => onSearchChange({ page: next }, false)} />
     </Stack>
   );
 }

@@ -22,6 +22,7 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
   'mcp-registry': msg({ id: 'source.mcp-registry', message: 'The MCP Registry' }),
+  'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time, Trending and Hot skill lists' }),
   seeds: msg({ id: 'source.seeds', message: 'A curated list of repositories' }),
 };
 
@@ -135,7 +136,9 @@ function InShort() {
         <Trans id="method.short.noPerson">No person scores an item, and no score is set by hand.</Trans>
       </List.Item>
       <List.Item>
-        <Trans id="method.short.stars">Stars are shown, but never counted in the score.</Trans>
+        <Trans id="method.short.stars">
+          Stars and skills.sh install counts are shown, but never counted in the score.
+        </Trans>
       </List.Item>
       <List.Item>
         <Trans id="method.short.itemPage">Each item's page shows where every point of its score came from.</Trans>
@@ -167,7 +170,8 @@ function NotMeasured() {
         </List.Item>
         <List.Item>
           <Trans id="method.notMeasured.stars">
-            Popularity: stars count for the whole repository, not for one item in it, and do not change the score.
+            Popularity: GitHub stars count for the whole repository, and skills.sh install counts and Trending or Hot
+            rankings come from skills.sh; none of them change the score.
           </Trans>
         </List.Item>
         <List.Item>
