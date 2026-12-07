@@ -23,9 +23,11 @@ function NameCell({ row }: { row: Row }) {
         <span className="row-name cell-text">{row.name}</span>
         <span className="row-cover" title={row.name} aria-hidden="true" />
       </AnchorLink>
+      {row.summary !== undefined && <span className="row-summary">{row.summary}</span>}
       {row.fromMakers === true && (
         <>
-          <br />
+          {/* The block summary already ends the line. */}
+          {row.summary === undefined && <br />}
           <MakersMark />
         </>
       )}

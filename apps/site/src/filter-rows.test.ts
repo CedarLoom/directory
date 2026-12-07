@@ -52,6 +52,13 @@ describe('filterRows', () => {
     expect(ids({ gainMin: 0 })).toEqual(['few-stars', 'mid-stars', 'many-stars']);
   });
 
+  it('matches a search word found only in the summary and nothing for a word found nowhere', () => {
+    const summarized = [row('reader', { summary: 'Extracts the text and tables of PDF files.' }), row('plain', {})];
+    const search = (q: string) => filterRows(summarized, { ...defaultSearch, q }, runAt, {}).map((match) => match.id);
+    expect(search('pdf')).toEqual(['reader']);
+    expect(search('spreadsheet')).toEqual([]);
+  });
+
   it('keeps the rows of a chosen code use and drops rows without one', () => {
     expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
     expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);

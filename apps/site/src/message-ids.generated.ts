@@ -254,6 +254,7 @@ declare module '@lingui/core' {
       | 'method.short.rubric'
       | 'method.short.stars'
       | 'method.signal'
+      | 'method.skillLocations'
       | 'method.sourceRead'
       | 'method.sourcesHeading'
       | 'method.summaries.checked'
