@@ -18,6 +18,7 @@ export {
   semver,
   type SourceId,
   sourceId,
+  tag,
   versionLabel,
 } from './fields.ts';
 export { type HistoryFile, historyFile } from './history.ts';

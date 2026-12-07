@@ -26,6 +26,8 @@ interface FakeRepository {
   pinned?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
+  /** The repository's GitHub topics. */
+  topics?: string[];
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -223,6 +225,7 @@ function facts(repository: FakeRepository, name: string) {
     owner: { kind: 'Organization', avatarUrl: 'https://avatars.githubusercontent.com/u/9919?v=4' },
     defaultBranchRef: { target: { oid: sha, history: { totalCount: 3 } } },
     latestRelease: { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
+    repositoryTopics: { nodes: (repository.topics ?? []).map((topic) => ({ topic: { name: topic } })) },
   };
 }
 
@@ -1659,6 +1662,22 @@ it('records the facts read for each kind', async () => {
     ownFields(files, 'records/mcp-server/io.github.example-org.mcp-0.json'),
     ownFields(files, 'records/output-style/gh.example-org.plugin-0.output-styles.terse_2emd.json'),
   ]).toEqual(expectedFacts);
+});
+
+it("tags each item with its repository's topics, sorted, without a topic that opens with a digit", async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('example-org/plugin-0 is missing');
+  world.set('example-org/plugin-0', { ...repository, topics: ['claude-code-skill', '3d', 'agent-skills'] });
+  const { files } = await run(world, '2026-11-16');
+  const tags = (path: string) =>
+    z.object({ tags: z.array(z.string()) }).parse(JSON.parse(files.get(path) ?? '{}')).tags;
+  expect(tags('records/plugin/gh.example-org.plugin-0.json')).toEqual(['agent-skills', 'claude-code-skill']);
+  expect(tags('records/skill/gh.example-org.plugin-0.skills.skill-0.json')).toEqual([
+    'agent-skills',
+    'claude-code-skill',
+  ]);
+  expect(tags('records/marketplace/gh.example-org.market-3.json')).toEqual([]);
 });
 
 const scoredPaths = [
