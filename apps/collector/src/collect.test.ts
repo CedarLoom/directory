@@ -1041,6 +1041,31 @@ it('keeps the pinned manifest of a listed plugin that is also a topic repository
   ).toEqual({ container: 'gh.example-org.pinned', license: withheld });
 });
 
+it('records the copy source of a listed skill only at a commit, not at a branch or tag', async () => {
+  const world = fakeWorld();
+  const skill = `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`;
+  for (const name of ['at-commit', 'at-branch'])
+    world.set(`example-org/${name}`, { stars: 1, files: { [`skills/${name}/SKILL.md`]: skill } });
+  listInMarket(world, {
+    name: 'at-commit',
+    source: { source: 'github', repo: 'example-org/at-commit', sha: 'd'.repeat(40) },
+    skills: ['./skills/at-commit'],
+  });
+  listInMarket(world, {
+    name: 'at-branch',
+    source: { source: 'github', repo: 'example-org/at-branch', ref: 'main' },
+    skills: ['./skills/at-branch'],
+  });
+  const { files } = await run(world, '2026-11-16');
+  const copyFrom = (id: string) =>
+    z.object({ copyFrom: z.unknown().optional() }).parse(JSON.parse(files.get(`records/skill/${id}.json`) ?? ''))
+      .copyFrom;
+  expect([
+    copyFrom('gh.example-org.at-commit.skills.at-commit'),
+    copyFrom('gh.example-org.at-branch.skills.at-branch'),
+  ]).toEqual([{ repository: 'example-org/at-commit', path: 'skills/at-commit', commit: 'd'.repeat(40) }, undefined]);
+});
+
 it('shows a topic marketplace of one plugin as that plugin, whatever its rank, and one of two plugins as itself', async () => {
   const world = fakeWorld();
   world.set('example-org/solo', {
@@ -1536,6 +1561,7 @@ const expectedFacts = [
     allowedTools: ['read', 'bash'],
     codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
+    copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
   },
   {
     id: 'gh.example-org.plugin-0.agents.agent-0_2emd',
