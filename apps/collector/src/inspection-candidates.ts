@@ -35,7 +35,7 @@ function itemCandidate(place: InspectedPlace, kind: FileKind, path: string, name
   };
 }
 
-// The folders where the skills CLI looks for skills, besides the ones skills.sh.json names.
+// Folders where the skills CLI also looks for skills; skills.sh.json can name more.
 const skillFolders: readonly DirectoryKey[] = [
   'skills',
   'curatedSkills',

@@ -28,7 +28,7 @@ import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, manifestPath } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
-import { inspectPlaces } from './skills-sh-folders.ts';
+import { inspectPlaces } from './place-inspection.ts';
 import type { RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 import { readSummarySources } from './summary-sources.ts';
@@ -514,8 +514,10 @@ function fileInput(
     return 'refused';
   }
   const text = read?.file.text;
-  // An internal skill stays out of the index, as the skills CLI does not show it.
-  if (read === undefined || text === undefined || (kind === 'skill' && internalSkill(text))) return undefined;
+  if (read === undefined || text === undefined) return undefined;
+  // An internal skill stays out of the index, as the skills CLI does not show it, and frees its place; it still counts
+  // toward its repository's skills, which are capped before any SKILL.md is read.
+  if (kind === 'skill' && internalSkill(text)) return 'refused';
   const { folders, tests, licenseFiles, detectedLicenseFiles } = read;
   return {
     input:
