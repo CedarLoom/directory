@@ -109,7 +109,8 @@ export type ItemAnswer = { field: unknown } | { error: RequestError };
 
 /**
  * Runs the query as queryEach does, but reads a batch that GraphQL refuses or that answers over the cap again one item
- * at a time, so one item's answer cannot fail the others; an item that fails alone gives its error.
+ * at a time, so one item's answer cannot fail the others; an item that fails alone gives its error, unless every item of
+ * the batch fails alone with an error answer.
  */
 export async function queryEachApart<T>(
   client: HttpClient,
@@ -122,7 +123,13 @@ export async function queryEachApart<T>(
     } catch (error) {
       if (!(error instanceof AnswerError || error instanceof BodyCapError)) throw error;
       if (batch.length === 1) return [{ error }];
-      return (await Promise.all(batch.map((item) => read([item])))).flat();
+      const answers = (await Promise.all(batch.map((item) => read([item])))).flat();
+      const refused = answers.flatMap((single) =>
+        'error' in single && single.error instanceof AnswerError ? [single.error] : [],
+      );
+      // An error answer that every item gives alone comes from the query, not from one item, so it stops the run.
+      if (refused.length === answers.length) throw refused[0];
+      return answers;
     }
   };
   return (await Promise.all(batchesOf(items, spec.batchSize).map(read))).flat();

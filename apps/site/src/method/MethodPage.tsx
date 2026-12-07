@@ -162,8 +162,9 @@ function NotMeasured() {
         <List.Item>
           <Trans id="method.notMeasured.themesWorkflows">
             Plugin themes and workflows: they are not counted and only keep the plugin from counting as empty; a .js
-            file directly in a workflow folder raises a flag, as Claude Code runs it as code. Plugin files more than two
-            subfolders below a component folder and manifest paths outside the plugin folder are not read.
+            file directly in a workflow folder, or one that the manifest names as a workflow, raises a flag, as Claude
+            Code runs it as code. Plugin files more than two subfolders below a component folder and manifest paths
+            outside the plugin folder are not read.
           </Trans>
         </List.Item>
       </List>
@@ -260,9 +261,9 @@ function Summaries() {
         <List.Item>
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
-            words, which a Gemini model writes from the item's README, from the SKILL.md of a skill or from the own file
+            words, which a Claude model writes from the item's README, from the SKILL.md of a skill or from the own file
             of an agent or output style, and from the description of its repository on GitHub where the Directory reads
-            one, which it does not publish. The page names the model.
+            one, which it does not publish. The page names the model and the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>
@@ -346,9 +347,9 @@ function LicenseFacts() {
       The license of an item is the license field of a skill's frontmatter, else the license GitHub detects at the
       repository root, else the license field of a plugin's manifest, else a license file in a skill's or plugin's own
       folder. A license file at the repository root that GitHub cannot name comes after the license field of a plugin's
-      manifest and, without one, before a license file in the item's own folder; for a plugin or skill at the repository
-      root it is named by its text like a license file in the item's folder when it is the only license file GitHub
-      reads at the root, and otherwise it is recorded without an SPDX id. A frontmatter or manifest field that withholds
+      manifest and, without one, before a license file in the item's own folder; for every item of the repository, also
+      in a subfolder, it is named by its text like a license file in the item's folder when it is the only license file
+      GitHub reads at the default branch's root, else it has no SPDX id. A frontmatter or manifest field that withholds
       the license, which is UNLICENSED, NONE or the word proprietary alone, reads "Withheld: no license granted" in the
       list and on the item's page and scores as no license whatever the repository grants. A plugin manifest that
       withholds the license withholds it also for the skills, agents, hooks and output styles found in or listed for the

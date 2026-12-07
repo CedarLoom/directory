@@ -6,6 +6,7 @@ import hook from '../../../rubrics/hook/1.0.0.json' with { type: 'json' };
 import hook110 from '../../../rubrics/hook/1.1.0.json' with { type: 'json' };
 import lockFile from '../../../rubrics/lock.json' with { type: 'json' };
 import marketplace from '../../../rubrics/marketplace/1.0.0.json' with { type: 'json' };
+import marketplace110 from '../../../rubrics/marketplace/1.1.0.json' with { type: 'json' };
 import mcpServer from '../../../rubrics/mcp-server/1.0.0.json' with { type: 'json' };
 import outputStyle from '../../../rubrics/output-style/1.0.0.json' with { type: 'json' };
 import outputStyle110 from '../../../rubrics/output-style/1.1.0.json' with { type: 'json' };
@@ -13,6 +14,7 @@ import plugin from '../../../rubrics/plugin/1.0.0.json' with { type: 'json' };
 import plugin110 from '../../../rubrics/plugin/1.1.0.json' with { type: 'json' };
 import plugin120 from '../../../rubrics/plugin/1.2.0.json' with { type: 'json' };
 import plugin130 from '../../../rubrics/plugin/1.3.0.json' with { type: 'json' };
+import plugin140 from '../../../rubrics/plugin/1.4.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
 
@@ -43,6 +45,7 @@ const released = lockedRubrics(
     'hook/1.0.0.json': hook,
     'hook/1.1.0.json': hook110,
     'marketplace/1.0.0.json': marketplace,
+    'marketplace/1.1.0.json': marketplace110,
     'mcp-server/1.0.0.json': mcpServer,
     'output-style/1.0.0.json': outputStyle,
     'output-style/1.1.0.json': outputStyle110,
@@ -50,6 +53,7 @@ const released = lockedRubrics(
     'plugin/1.1.0.json': plugin110,
     'plugin/1.2.0.json': plugin120,
     'plugin/1.3.0.json': plugin130,
+    'plugin/1.4.0.json': plugin140,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
   },

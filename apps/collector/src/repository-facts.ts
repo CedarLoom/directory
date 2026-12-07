@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { gitSha, githubAvatarUrl, tag as recordTag, versionLabel } from '@directory/contracts';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -5,6 +6,7 @@ import type { Repository } from './github-contents.ts';
 import { queryEach } from './github-graphql.ts';
 import { parseRepository, repositoryId } from './github-location.ts';
 import type { HttpClient } from './http-client.ts';
+import { readItemFiles } from './item-files.ts';
 import type { Renames } from './repository-renames.ts';
 
 const factsAnswer = z
@@ -49,6 +51,11 @@ export interface RepositoryFacts {
   topics: string[];
   /** Third-party prose, only an input of the summary model; no record or file holds it. */
   description?: string;
+  /**
+   * The text of the root license file GitHub cannot name (`NOASSERTION`), when it is the one license file at the root
+   * and the only file GitHub's license detection reads there; only matched against license templates, never stored.
+   */
+  rootLicenseText?: string;
 }
 
 // Commits in the 90 days before the run date.
@@ -100,6 +107,32 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
 const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount description pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
 
 /**
+ * The text of the root license file of each repository, by id, where that file is the one license file at the root and
+ * the only file GitHub's license detection reads there, as NOASSERTION may come from another one, such as PATENTS.
+ */
+async function rootLicenseTexts(client: HttpClient, repositories: ReadonlyMap<string, Repository>) {
+  const roots = [...repositories].map(([id, repository]) => ({
+    id,
+    location: { ...repository, path: '', ref: 'HEAD' },
+    file: '',
+  }));
+  const listings = await readItemFiles(client, roots, true);
+  const named = roots.flatMap((root, index) => {
+    const [file, ...others] = listings[index]?.licenseFiles ?? [];
+    const sole = file !== undefined && others.length === 0;
+    return sole && isDeepStrictEqual(listings[index]?.detectedLicenseFiles, [file]) ? [{ ...root, file }] : [];
+  });
+  const reads = await readItemFiles(client, named, false);
+  // A license file over the size cap stays unnamed.
+  return new Map(
+    named.flatMap(({ id }, index) => {
+      const file = reads[index]?.file;
+      return typeof file === 'object' && file.text !== undefined ? [[id, file.text]] : [];
+    }),
+  );
+}
+
+/**
  * Reads the facts of each repository, keyed by the id of its current name, as GitHub answers for a renamed repository
  * under its old name too, and the current names of the renamed ones; a repository GitHub does not find has none.
  */
@@ -120,12 +153,19 @@ export async function readFacts(
   });
   const facts = new Map<string, RepositoryFacts>();
   const renames: Renames = new Map();
+  const unnamed = new Map<string, Repository>();
   for (const [index, repository] of repositories.entries()) {
     const answer = factsAnswer.parse(answers[index]);
     if (answer === null) continue;
     const current = repositoryId(answer.nameWithOwner);
-    facts.set(current, toFacts(answer));
+    const found = toFacts(answer);
+    facts.set(current, found);
+    if (found.license === 'NOASSERTION') unnamed.set(current, answer.nameWithOwner);
     if (repositoryId(repository) !== current) renames.set(repositoryId(repository), answer.nameWithOwner);
+  }
+  for (const [id, text] of await rootLicenseTexts(client, unnamed)) {
+    const found = facts.get(id);
+    if (found !== undefined) facts.set(id, { ...found, rootLicenseText: text });
   }
   return { facts, renames };
 }

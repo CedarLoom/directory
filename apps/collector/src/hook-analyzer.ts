@@ -87,7 +87,7 @@ export function handledEvents(hooks: HookEvents): [string, Group[]][] {
   );
 }
 
-const recordEvents = hookRecord.pick({ events: true });
+const recordEvents = z.strictObject({ events: hookRecord.shape.events });
 
 /** The facts of a hooks file; more events than the record holds throw a ZodError. */
 export function analyzeHooks(text: string): HookFileFacts | undefined {

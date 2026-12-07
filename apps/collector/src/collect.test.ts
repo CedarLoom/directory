@@ -285,10 +285,20 @@ async function graphqlAnswer(world: World, body: string, slow: RunOptions['slow'
   return Response.json(graphql(world, body));
 }
 
-function fakeFetch(world: World, topicRepositories: readonly string[], slow: RunOptions['slow']) {
+/** Answers GitHub's API from `world` and adds the body of each GraphQL request to `queries`. */
+function fakeFetch(
+  world: World,
+  topicRepositories: readonly string[],
+  slow: RunOptions['slow'],
+  queries: string[] = [],
+) {
   return async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = new URL(new Request(input).url);
-    if (url.pathname === '/graphql') return graphqlAnswer(world, typeof init?.body === 'string' ? init.body : '', slow);
+    if (url.pathname === '/graphql') {
+      const body = typeof init?.body === 'string' ? init.body : '';
+      queries.push(body);
+      return graphqlAnswer(world, body, slow);
+    }
     if (url.pathname === '/search/repositories')
       return Response.json({
         items: topicRepositories.map((name) => ({ name: name.split('/')[1], owner: { login: name.split('/')[0] } })),
@@ -309,6 +319,8 @@ interface RunOptions {
   adapters?: readonly SourceAdapter[];
   /** Whether a GraphQL request is answered after the others, by its body. */
   slow?: (body: string) => boolean;
+  /** Collects the body of each GraphQL request. */
+  queries?: string[];
 }
 
 function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
@@ -328,7 +340,7 @@ function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
 
 const noApiKey: SummarySettings = {
   generate: undefined,
-  model: 'gemini-3.1-flash-lite',
+  model: 'claude-haiku-5-5',
   maxCalls: 50,
   maxMinutes: 60,
   now: () => 0,
@@ -347,6 +359,7 @@ async function run(
     summaries = noApiKey,
     adapters = [],
     slow,
+    queries,
   }: RunOptions = {},
 ) {
   const client = fakeClient(
@@ -358,6 +371,7 @@ async function run(
         ...topicRepositories,
       ],
       slow,
+      queries,
     ),
     600,
   );
@@ -410,7 +424,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
     items: firstItems,
     sources: ['mcp-registry'],
     summaries: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       calls: 0,
       generated: 0,
       gained: 0,
@@ -1651,6 +1665,33 @@ it('records a root license file GitHub cannot name or does not detect by its tex
   ]);
 });
 
+it('names the items below a root license file GitHub cannot name by its text, read once for the repository', async () => {
+  const world = fakeWorld();
+  const repository = repositoryOf(world, 'example-org/plugin-0');
+  repository.license = 'NOASSERTION';
+  repository.files['LICENSE'] = isc;
+  repository.files['skills/skill-0/SKILL.md'] = `---\nname: skill-0\ndescription: ${marker}\n---\n# Skill\n`;
+  // The root license file comes before a license file in the skill's own folder.
+  repository.files['skills/skill-0/LICENSE.txt'] = marker;
+  const queries: string[] = [];
+  const { files } = await run(world, '2026-11-16', new Map(), { queries });
+  const rootReads = queries
+    .flatMap((body) =>
+      Object.values(z.object({ variables: z.record(z.string(), z.unknown()) }).parse(JSON.parse(body)).variables),
+    )
+    .filter((value) => typeof value === 'string' && value.endsWith(':LICENSE'));
+  const license = (path: string) => recordLicense(files, path);
+  const named = { spdx: 'ISC', source: 'license-file', class: 'permissive' };
+  expect({
+    licenses: [
+      license('records/plugin/gh.example-org.plugin-0.json'),
+      license('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+      license('records/agent/gh.example-org.plugin-0.agents.agent-0_2emd.json'),
+    ],
+    rootReads: rootReads.length,
+  }).toEqual({ licenses: [named, named, named], rootReads: 1 });
+});
+
 it('keeps a root license file GitHub cannot name unnamed beside another file GitHub reads for the license', async () => {
   const world = fakeWorld();
   const pairs = [
@@ -1721,7 +1762,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     return { text: 'Reviews code.' };
   };
   const { files, report } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
+    summaries: { generate, model: 'claude-haiku-5-5', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
   });
   const summary = (path: string) =>
     z.object({ summary: z.unknown().optional() }).parse(JSON.parse(files.get(path) ?? '{}')).summary;
@@ -1743,7 +1784,7 @@ it('writes the summary of each item from its README, its SKILL.md or its own fil
     gained: 125,
     record: {
       text: 'Reviews code.',
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       promptVersion: 3,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
@@ -1763,7 +1804,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     return { text: 'Reviews code.' };
   };
   const { files } = await run(world, '2026-11-16', new Map(), {
-    summaries: { generate, model: 'gemini-3.1-flash-lite', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
+    summaries: { generate, model: 'claude-haiku-5-5', maxCalls: 1000, maxMinutes: 60, now: () => 0 },
   });
   const record = z
     .object({ summary: z.unknown().optional() })
@@ -1778,7 +1819,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     prompt: true,
     summary: {
       text: 'Reviews code.',
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-haiku-5-5',
       promptVersion: 3,
       sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
       generatedAt: '2026-11-16T06:00:00Z',
@@ -2258,10 +2299,10 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 1,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: versions(1),
+    schemaVersions: versions(2),
     rubricVersions: {
-      marketplace: '1.0.0',
-      plugin: '1.3.0',
+      marketplace: '1.1.0',
+      plugin: '1.4.0',
       skill: '1.1.0',
       agent: '1.1.0',
       hook: '1.1.0',
