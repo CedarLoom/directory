@@ -14,22 +14,19 @@ const codeFlags: ReadonlySet<Flag> = new Set<Flag>([
   'install-command-source',
 ]);
 
-// A prompt or agent hook hands text to a model; a command or HTTP hook runs code here or at its endpoint.
-const isCodeHandler = (type: string) => type === 'command' || type === 'http';
-
 /**
  * Whether an item runs code, read from its flags and MCP servers; undefined for a catalog, which only lists plugins.
+ * `no-code-found` claims only that no signal was raised: a skill's code outside its scripts folder is not counted.
  * A plugin with skills or commands and no such signal is `unknown`, as the scripts of its skills and the shell lines of
  * its commands are not read.
  */
 export function codeUse(record: ItemRecord): CodeUse | undefined {
   if (record.kind === 'marketplace') return undefined;
   if (record.kind === 'mcp-server' || record.flags.some((flag) => codeFlags.has(flag))) return 'runs-code';
-  if (record.kind === 'hook') return record.handlerTypes.some(isCodeHandler) ? 'runs-code' : 'instructions-only';
-  if (record.kind !== 'plugin') return 'instructions-only';
+  if (record.kind !== 'plugin') return 'no-code-found';
   const { mcpServersByTransport, skills, commands } = record.components;
   if (Object.values(mcpServersByTransport).some((count) => count > 0)) return 'runs-code';
-  return skills + commands > 0 ? 'unknown' : 'instructions-only';
+  return skills + commands > 0 ? 'unknown' : 'no-code-found';
 }
 
 /** The code use of each item that has one, by `kind/id`. */

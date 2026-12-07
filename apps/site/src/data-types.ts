@@ -16,5 +16,5 @@ export type { HistoryFile, ItemRecord, PopularityFile, Rubric };
 /** Maintenance as the list filters it: a push in the 90 days before the run date counts as active. */
 export type Maintenance = 'active' | 'inactive' | 'archived' | 'unknown';
 
-/** Whether an item runs code: `unknown` where the collector does not read every place code can sit. */
-export type CodeUse = 'runs-code' | 'instructions-only' | 'unknown';
+/** Whether an item runs code: `unknown` where the collector does not read the components that can hold it. */
+export type CodeUse = 'runs-code' | 'no-code-found' | 'unknown';

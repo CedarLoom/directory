@@ -83,7 +83,7 @@ export const maintenanceLabels = {
 } satisfies Record<Maintenance, MessageDescriptor>;
 
 export const codeUseLabels = {
-  'instructions-only': msg({ id: 'codeUse.instructions-only', message: 'Instructions only' }),
+  'no-code-found': msg({ id: 'codeUse.no-code-found', message: 'No code found' }),
   'runs-code': msg({ id: 'codeUse.runs-code', message: 'Runs code' }),
   unknown: msg({ id: 'codeUse.unknown', message: 'Not known' }),
 } satisfies Record<CodeUse, MessageDescriptor>;

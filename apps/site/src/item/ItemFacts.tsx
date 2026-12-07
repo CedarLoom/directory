@@ -164,8 +164,8 @@ function CodeFact({ record }: { record: ItemRecord }) {
       <Text size="sm" c="dimmed">
         {use === 'unknown' ? (
           <Trans id="item.codeUnknown">
-            No hooks, executables, MCP, LSP or monitor commands found; the scripts of its skills and the shell lines of
-            its commands are not read.
+            No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
+            and the shell lines of its commands are not read.
           </Trans>
         ) : (
           <Trans id="item.codeSource">

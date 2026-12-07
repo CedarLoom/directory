@@ -7,7 +7,7 @@ declare module '@lingui/core' {
       | 'band.low'
       | 'band.medium'
       | 'band.very-low'
-      | 'codeUse.instructions-only'
+      | 'codeUse.no-code-found'
       | 'codeUse.runs-code'
       | 'codeUse.unknown'
       | 'column.flagCount'

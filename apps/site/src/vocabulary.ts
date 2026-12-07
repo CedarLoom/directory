@@ -41,4 +41,4 @@ export const licenseClasses = everyValueOf<LicenseClass>()([
   'withheld',
 ]);
 export const maintenanceStates = everyValueOf<Maintenance>()(['active', 'inactive', 'archived', 'unknown']);
-export const codeUses = everyValueOf<CodeUse>()(['instructions-only', 'runs-code', 'unknown']);
+export const codeUses = everyValueOf<CodeUse>()(['no-code-found', 'runs-code', 'unknown']);

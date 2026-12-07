@@ -33,7 +33,7 @@ const rows = [
   row('losing-stars', { stars: 340, starsGained30d: -12 }),
 ];
 
-const codeUses = { 'plugin/few-stars': 'runs-code', 'plugin/mid-stars': 'instructions-only' } as const;
+const codeUses = { 'plugin/few-stars': 'runs-code', 'plugin/mid-stars': 'no-code-found' } as const;
 
 function ids(filters: Partial<typeof defaultSearch>): string[] {
   return filterRows(rows, { ...defaultSearch, ...filters }, runAt, codeUses).map((match) => match.id);
@@ -53,8 +53,8 @@ describe('filterRows', () => {
   });
 
   it('keeps the rows of a chosen code use and drops rows without one', () => {
-    expect(ids({ code: ['instructions-only'] })).toEqual(['mid-stars']);
-    expect(ids({ code: ['runs-code', 'instructions-only'] })).toEqual(['few-stars', 'mid-stars']);
+    expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
+    expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);
   });
 });
 
