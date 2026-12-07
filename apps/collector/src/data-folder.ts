@@ -82,8 +82,8 @@ const listing = (path: string) => path === 'index.json' || isIndexSlice(path);
 
 /**
  * The files in the three stages to write one after another: every other file, then `index.json` and its slices, then
- * `meta.json`. A stop never leaves a new index or slice listing a file not yet written, nor the `meta.json` of the new run beside the earlier
- * index.
+ * `meta.json`. A stop never leaves a new index or slice listing a file not yet written, nor the `meta.json` of the new
+ * run beside the earlier index.
  */
 function writeStages(files: DataFiles): [DataFiles, DataFiles, DataFiles] {
   const entries = [...files];

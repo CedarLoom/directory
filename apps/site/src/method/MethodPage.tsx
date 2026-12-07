@@ -309,7 +309,7 @@ function Policies() {
           text.
         </Trans>{' '}
         <Trans id="method.agentData">
-          Agents and programs read it as JSON files, which{' '}
+          Agents and programs read the Directory's data as JSON files, which{' '}
           <Anchor href={`${import.meta.env.BASE_URL}for-agents/`} underline="always">
             Data for agents
           </Anchor>{' '}
