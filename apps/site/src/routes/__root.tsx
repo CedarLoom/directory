@@ -1,11 +1,10 @@
 import '../styles.ts';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { Anchor, ColorSchemeScript, Container, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';
+import { Anchor, ColorSchemeScript, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
-import { SiteFooter } from '../layout/SiteFooter.tsx';
-import { SiteHeader } from '../layout/SiteHeader.tsx';
+import { SiteFrame } from '../layout/SiteFrame.tsx';
 import { colorSchemeKey, SiteProviders } from '../layout/SiteProviders.tsx';
 import { pageColors } from '../theme/theme.generated.ts';
 
@@ -43,11 +42,7 @@ function Shell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <SiteProviders>
-          <SiteHeader />
-          <Container component="main" id="main" size="xl" py="lg">
-            {children}
-          </Container>
-          <SiteFooter />
+          <SiteFrame>{children}</SiteFrame>
         </SiteProviders>
         <Scripts />
       </body>
