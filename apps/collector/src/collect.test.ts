@@ -279,11 +279,16 @@ function graphql(world: World, body: string): unknown {
   return { data };
 }
 
-function fakeFetch(world: World, topicRepositories: readonly string[]) {
+/** Answers a GraphQL request, after the others when `slow` holds for its body. */
+async function graphqlAnswer(world: World, body: string, slow: RunOptions['slow']): Promise<Response> {
+  if (slow?.(body) === true) await new Promise((resolve) => setTimeout(resolve, 50));
+  return Response.json(graphql(world, body));
+}
+
+function fakeFetch(world: World, topicRepositories: readonly string[], slow: RunOptions['slow']) {
   return async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = new URL(new Request(input).url);
-    if (url.pathname === '/graphql')
-      return Response.json(graphql(world, typeof init?.body === 'string' ? init.body : ''));
+    if (url.pathname === '/graphql') return graphqlAnswer(world, typeof init?.body === 'string' ? init.body : '', slow);
     if (url.pathname === '/search/repositories')
       return Response.json({
         items: topicRepositories.map((name) => ({ name: name.split('/')[1], owner: { login: name.split('/')[0] } })),
@@ -302,6 +307,8 @@ interface RunOptions {
   excluded?: ReadonlySet<string>;
   summaries?: SummarySettings;
   adapters?: readonly SourceAdapter[];
+  /** Whether a GraphQL request is answered after the others, by its body. */
+  slow?: (body: string) => boolean;
 }
 
 function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
@@ -339,14 +346,19 @@ async function run(
     excluded = new Set(['gh.example-org.plugin-1']),
     summaries = noApiKey,
     adapters = [],
+    slow,
   }: RunOptions = {},
 ) {
   const client = fakeClient(
-    fakeFetch(world, [
-      ...Array.from({ length: 25 }, (_, index) => `example-org/market-${index}`),
-      'example-org/plugin-1',
-      ...topicRepositories,
-    ]),
+    fakeFetch(
+      world,
+      [
+        ...Array.from({ length: 25 }, (_, index) => `example-org/market-${index}`),
+        'example-org/plugin-1',
+        ...topicRepositories,
+      ],
+      slow,
+    ),
     600,
   );
   const registryClient = fakeClient(registryFetch(registry), 10);
@@ -1490,12 +1502,13 @@ it("gives the items in a folder that several plugins share the plugin whose entr
         name: 'market',
         plugins: [
           { name: 'first', source: './', skills: ['./skills/listed'] },
-          { name: 'second', source: './' },
+          { name: 'second', source: './', agents: './agents/listed.md' },
         ],
       }),
       '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'UNLICENSED' }),
       'skills/listed/SKILL.md': `---\nname: listed\ndescription: ${marker}\n---\n${marker}\n`,
       'skills/loose/SKILL.md': `---\nname: loose\ndescription: ${marker}\n---\n${marker}\n`,
+      'agents/listed.md': agent('listed'),
       'agents/loose.md': agent('loose'),
     },
   });
@@ -1505,13 +1518,45 @@ it("gives the items in a folder that several plugins share the plugin whose entr
   expect([
     holder('records/skill/gh.example-org.market.skills.listed.json'),
     holder('records/skill/gh.example-org.market.skills.loose.json'),
+    holder('records/agent/gh.example-org.market.agents.listed_2emd.json'),
     holder('records/agent/gh.example-org.market.agents.loose_2emd.json'),
   ]).toEqual([
     { container: 'gh.example-org.market._.first', license: withheld },
     { license: withheld },
+    { container: 'gh.example-org.market._.second', license: withheld },
     { license: withheld },
   ]);
 });
+
+it.each(['"v1:', '"HEAD:'])(
+  'gives the items in a shared folder one license whichever plugin read of it ends last (%s answered last)',
+  async (ref) => {
+    const world = marketAgentWorld();
+    // A one-plugin marketplace lists the folder at a pin, so its plugin is read apart from the folder's other plugins.
+    world.set('example-org/solo', {
+      stars: 1,
+      files: {
+        '.claude-plugin/marketplace.json': JSON.stringify({
+          name: 'solo',
+          plugins: [{ name: 'pinned', source: { source: 'github', repo: 'example-org/market', ref: 'v1' } }],
+        }),
+      },
+    });
+    listInMarket(world, { name: 'first', source: './' });
+    const market = listInMarket(world, { name: 'second', source: './' });
+    market.stars = 99_999;
+    Object.assign(market.files, {
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'MIT' }),
+      'agents/self.md': agent('self'),
+    });
+    market.pinned = { '.claude-plugin/plugin.json': JSON.stringify({ name: 'market', license: 'UNLICENSED' }) };
+    const { files } = await run(world, '2026-11-16', new Map(), {
+      topicRepositories: ['example-org/solo'],
+      slow: (body) => body.includes('"market"') && body.includes(ref),
+    });
+    expect(recordLicense(files, 'records/agent/gh.example-org.market.agents.self_2emd.json')).toEqual(withheld);
+  },
+);
 
 it('gives a skill folder and an agent file of one name ids of their own', async () => {
   const world = fakeWorld();

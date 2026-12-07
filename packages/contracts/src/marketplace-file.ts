@@ -14,6 +14,17 @@ export const relativePath = z
 /** `.claude-plugin/marketplace.json`; each entry is parsed on its own, so one malformed entry does not refuse the file. */
 export const marketplaceFile = z.object({ name: itemName, plugins: z.array(z.unknown()) });
 
+/**
+ * The Markdown files of a path or list of paths, as `agents` and `outputStyles` take them; a folder, or a value that is
+ * no relative path, is dropped and leaves the entry and its plugin listed.
+ */
+const listedFiles = z.unknown().transform((value) =>
+  [value].flat().flatMap((path) => {
+    const parsed = relativePath.safeParse(path);
+    return parsed.success && parsed.data.endsWith('.md') ? [parsed.data] : [];
+  }),
+);
+
 /** An entry of `plugins`; `source` is read by `classifySource` and `gitSourceLocation`. */
 export const marketplaceEntry = z.object({
   name: itemName,
@@ -22,6 +33,8 @@ export const marketplaceEntry = z.object({
   // Read like a plugin manifest's license field, so a value of another type refuses nothing.
   license: z.unknown().optional(),
   skills: z.array(relativePath).optional(),
+  agents: listedFiles.optional(),
+  outputStyles: listedFiles.optional(),
 });
 
 /** Where a `github`, `url` or `git-subdir` source points: `repo` or `url` (a git URL or `owner/repo`), a path and a pin. */

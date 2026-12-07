@@ -9,6 +9,7 @@ import {
 import { ZodError } from 'zod';
 import type { Candidate } from './candidate.ts';
 import { readRepositoryFile, type Repository } from './github-contents.ts';
+import type { FileKind } from './inspection-candidates.ts';
 import {
   entryNameId,
   type GitHubLocation,
@@ -37,11 +38,13 @@ interface Listing {
   name: string;
 }
 
-function skillCandidate(location: GitHubLocation, container: string, listing: Listing): Candidate {
+/** A skill folder, agent file or output style file an entry lists, named by its folder or file stem. */
+function componentCandidate(kind: FileKind, location: GitHubLocation, container: string, listing: Listing): Candidate {
+  const base = location.path.split('/').at(-1) ?? '';
   return {
-    kind: 'skill',
+    kind,
     id: locationId(location),
-    name: itemName.parse(location.path.split('/').at(-1)),
+    name: itemName.parse(kind === 'skill' ? base : base.slice(0, -'.md'.length)),
     links: { source: locationLink(location) },
     location,
     container,
@@ -59,7 +62,7 @@ function ownLicense(value: unknown, location: GitHubLocation | undefined, listin
   return own ? licenseField(value) : undefined;
 }
 
-/** The plugin of one entry and the skills it lists; a plugin without a location of its own is identified by its name. */
+/** The plugin of one entry and the skills, agents and output styles it lists; a plugin without a location of its own is identified by its name. */
 export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   const entry = marketplaceEntry.parse(raw);
   const source = classifySource(entry.source);
@@ -91,13 +94,18 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
     source,
     ...(license === undefined ? {} : { entryLicense: license }),
   };
-  const skills =
+  const listed = (kind: FileKind, paths: readonly string[]) =>
     location === undefined
       ? []
-      : (entry.skills ?? []).map((path) =>
-          skillCandidate({ ...location, path: joinPath(location.path, path) }, id, listing),
+      : paths.map((path) =>
+          componentCandidate(kind, { ...location, path: joinPath(location.path, path) }, id, listing),
         );
-  return [plugin, ...skills];
+  return [
+    plugin,
+    ...listed('skill', entry.skills ?? []),
+    ...listed('agent', entry.agents ?? []),
+    ...listed('output-style', entry.outputStyles ?? []),
+  ];
 }
 
 async function readMarketplace(
