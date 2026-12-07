@@ -40,7 +40,7 @@ test('a page carries the theme color of each scheme', async ({ page }) => {
     .evaluateAll((metas) => metas.map((meta) => [meta.getAttribute('media'), meta.getAttribute('content')]));
   expect(tags).toEqual([
     ['(prefers-color-scheme: light)', '#ffffff'],
-    ['(prefers-color-scheme: dark)', 'oklch(0.16 0.004 250)'],
+    ['(prefers-color-scheme: dark)', '#0c0d0f'],
   ]);
 });
 

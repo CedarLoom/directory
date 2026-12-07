@@ -6,7 +6,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-r
 import type { ReactNode } from 'react';
 import { SiteFooter } from '../layout/SiteFooter.tsx';
 import { SiteHeader } from '../layout/SiteHeader.tsx';
-import { SiteProviders } from '../layout/SiteProviders.tsx';
+import { colorSchemeKey, SiteProviders } from '../layout/SiteProviders.tsx';
 import { pageColors } from '../theme/theme.generated.ts';
 
 export const Route = createRootRoute({
@@ -39,7 +39,7 @@ function Shell({ children }: { children: ReactNode }) {
         {/* The browser bar takes the page color, as on the other CedarLoom sites. Not in head(): HeadContent keeps one meta per name. */}
         <meta name="theme-color" content={pageColors.light} media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content={pageColors.dark} media="(prefers-color-scheme: dark)" />
-        <ColorSchemeScript defaultColorScheme="auto" />
+        <ColorSchemeScript defaultColorScheme="auto" localStorageKey={colorSchemeKey} />
       </head>
       <body>
         <SiteProviders>

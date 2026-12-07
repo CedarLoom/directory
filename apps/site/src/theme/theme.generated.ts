@@ -108,5 +108,5 @@ export const cssVariables = {
 /** The page color per scheme, for the browser bar. */
 export const pageColors = {
   "light": "#ffffff",
-  "dark": "oklch(0.16 0.004 250)"
+  "dark": "#0c0d0f"
 } as const;
