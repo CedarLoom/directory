@@ -766,11 +766,11 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
   );
 }
 
-/** True when `location` sits inside (or at) any folder where a listed plugin lives, so its manifest must be inspected. */
-function underListedPlugin(location: GitHubLocation, folders: ReadonlyMap<string, readonly string[]>): boolean {
-  const segments = location.path === '' ? [] : location.path.split('/');
-  for (let depth = 0; depth <= segments.length; depth += 1) {
-    if (folders.has(locationId({ ...location, path: segments.slice(0, depth).join('/') }))) return true;
+/** True when `id` sits inside (or at) any folder where a listed plugin lives, so its manifest must be inspected. */
+function underListedPlugin(id: string, folders: ReadonlyMap<string, readonly string[]>): boolean {
+  const segments = id.split('.');
+  for (let depth = 3; depth <= segments.length; depth += 1) {
+    if (folders.has(segments.slice(0, depth).join('.'))) return true;
   }
   return false;
 }
@@ -779,7 +779,7 @@ function underListedPlugin(location: GitHubLocation, folders: ReadonlyMap<string
  * Keeps previously published skills not already discovered in this run when their container manifest can still be
  * verified: standalone skills (excluding shared-folder manifest ones and any sitting under a listed plugin folder),
  * skills of currently listed plugins, and skills whose container is their own repository root (registered so
- * `readManifestLicenses` checks its manifest).
+ * `readManifestLicenses` checks its manifest, unless the root now holds a listed plugin).
  */
 function retainablePrevious(
   previousCurrent: readonly Located[],
@@ -798,9 +798,9 @@ function retainablePrevious(
     if (discoveredIds.has(candidate.id) || sharedManifestIds.has(candidate.id)) continue;
     const { container, location } = candidate;
     if (container === undefined) {
-      if (underListedPlugin(location, containers.folders)) continue;
+      if (underListedPlugin(candidate.id, containers.folders)) continue;
     } else if (!containers.locations.has(container)) {
-      if (container !== repositoryId(location)) continue;
+      if (container !== repositoryId(location) || containers.folders.has(container)) continue;
       containers.locations.set(container, { ...location, path: '' });
     }
     kept.push(candidate);
