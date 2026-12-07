@@ -84,7 +84,7 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
     ...(avatar.success ? { ownerAvatarUrl: avatar.data } : {}),
     ...(license == null ? {} : { license }),
     ...maintenance(answer),
-    ...(answer.description === null || answer.description === '' ? {} : { description: answer.description }),
+    ...(answer.description === null || answer.description.trim() === '' ? {} : { description: answer.description }),
   };
 }
 

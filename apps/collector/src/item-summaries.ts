@@ -224,7 +224,7 @@ interface Sources {
 function readable(text: string | undefined, description: string | undefined) {
   const { source, truncated } = text === undefined ? { source: undefined, truncated: false } : cut(text);
   // The hash of a text without a description stays the hash of the text alone, as earlier prompt versions wrote it.
-  const sourceHash = contentHash(description === undefined ? (source ?? '') : [source ?? '', description]);
+  const sourceHash = contentHash(description === undefined ? (source ?? '') : [source ?? null, description]);
   return { sources: { source, description }, truncated, sourceHash };
 }
 

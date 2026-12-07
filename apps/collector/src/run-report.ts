@@ -23,15 +23,15 @@ const summaryRun = z.strictObject({
   generated: count,
   /** Of those, the summaries of items whose record of the last run held none, new items included. */
   gained: count,
-  /** Summaries of the last run whose source text and model are unchanged. */
+  /** Summaries of the last run whose source texts and model are unchanged. */
   reused: count,
   /**
-   * Summaries of the last run kept unchecked: for an unchanged source text past the call cap or after a refused or
+   * Summaries of the last run kept unchecked: for unchanged source texts past the call cap or after a refused or
    * failed request, and every one without an API key.
    */
   kept: count,
   /**
-   * Items whose answer, in this run or for the same source text and model in an earlier one, was blocked, cut, empty or
+   * Items whose answer, in this run or for the same source texts and model in an earlier one, was blocked, cut, empty or
    * failed the summary contract; they get no summary.
    */
   dropped: count,

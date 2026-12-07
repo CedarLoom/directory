@@ -1487,7 +1487,7 @@ it('writes a summary from the repository description, which no file holds', asyn
       text: 'Reviews code.',
       model: 'gemini-3.1-flash-lite',
       promptVersion: 3,
-      sourceHash: '6e5d9e3600dfb094ff139d1664d749234f673f035581ee8e0112617d14e8ba0b',
+      sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
       generatedAt: '2026-11-16T06:00:00Z',
     },
     held: [],
