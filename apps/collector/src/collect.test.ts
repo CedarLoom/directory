@@ -749,7 +749,7 @@ it('refuses a registry server whose id is the id of a repository item of a kind 
 });
 
 it('refuses a skill with more than 64 frontmatter fields before selection, so the next skill takes its place', async () => {
-  // 30 topic repositories with 10 skills each take every place, the refused skill one of them.
+  // In turns, the second to ninth skills of 30 topic repositories with 10 skills each fill the last places.
   const world = fakeWorld();
   const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
     const skills = Object.fromEntries(
@@ -768,7 +768,7 @@ it('refuses a skill with more than 64 frontmatter fields before selection, so th
   });
   expect({
     skills: report.items.skill,
-    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    next: files.has('records/skill/gh.example-org.top-1.skills.skill-8.json'),
     refusals: lines.filter((line) => line.includes(': refused: ')),
   }).toEqual({
     skills: 300,
@@ -786,6 +786,26 @@ it('lists every skill of one repository', async () => {
     skills: report.items.skill,
     last: files.has('records/skill/gh.example-org.top.skills.skill-11.json'),
   }).toEqual({ skills: 71, last: true });
+});
+
+/** `count` skills, their folders numbered in the order of their ids. */
+function skillFiles(count: number): Record<string, string> {
+  return Object.fromEntries(
+    Array.from({ length: count }, (_, index) => [`skills/skill-${String(index).padStart(3, '0')}/SKILL.md`, marker]),
+  );
+}
+
+it("fills the skill places in turns, each repository's first skill before any repository's second", async () => {
+  const world = fakeWorld();
+  world.set('example-org/top-a', { stars: 99_999, files: skillFiles(300) });
+  world.set('example-org/top-b', { stars: 99_998, files: skillFiles(2) });
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/top-a', 'example-org/top-b'],
+  });
+  const listed = (repository: string) =>
+    [...files.keys()].filter((path) => path.startsWith(`records/skill/gh.example-org.${repository}.`)).length;
+  // The 59 plugin repositories hold one skill each, top-b two; top-a takes the 239 places left.
+  expect({ a: listed('top-a'), b: listed('top-b'), plugin: listed('plugin-0') }).toEqual({ a: 239, b: 2, plugin: 1 });
 });
 
 it('refuses an output style with more than 64 frontmatter fields before selection, so the next one takes its place', async () => {
@@ -861,7 +881,7 @@ it.each([
 });
 
 it('leaves out a skill whose metadata marks it internal, so the next skill takes its place', async () => {
-  // 30 topic repositories with 10 skills each take every place, the internal skill one of them.
+  // In turns, the second to ninth skills of 30 topic repositories with 10 skills each fill the last places.
   const world = fakeWorld();
   const topicRepositories = Array.from({ length: 30 }, (_, repository) => {
     const name = `example-org/top-${repository}`;
@@ -877,7 +897,7 @@ it('leaves out a skill whose metadata marks it internal, so the next skill takes
   expect({
     skills: report.items.skill,
     internal: files.has('records/skill/gh.example-org.top-0.skills.skill-0.json'),
-    next: files.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    next: files.has('records/skill/gh.example-org.top-1.skills.skill-8.json'),
   }).toEqual({ skills: 300, internal: false, next: true });
 });
 

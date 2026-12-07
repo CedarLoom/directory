@@ -88,7 +88,21 @@ function Sources({ meta }: { meta: MetaFile }) {
           sets metadata.internal to true, which hides it in the skills CLI, is not listed.
         </Trans>
       </Text>
+      <Places />
     </section>
+  );
+}
+
+/** How the skills get their places. */
+function Places() {
+  return (
+    <Text>
+      <Trans id="method.places">
+        Skills have a set number of places in a run, filled in turns: each repository, most GitHub stars first, gives
+        its first skill, then each gives its second, and so on, so a repository with many skills takes more places only
+        while places remain.
+      </Trans>
+    </Text>
   );
 }
 
