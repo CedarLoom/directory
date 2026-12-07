@@ -2,17 +2,19 @@ import { expect, test } from '@playwright/test';
 import { hydrated } from './site-pages.ts';
 
 const pages = [
+  { name: 'home', path: '/' },
   { name: 'list', path: '/plugin/' },
   { name: 'item', path: '/plugin/gh.example-org.plugins.code-review/' },
   { name: 'method', path: '/method/' },
+  { name: 'not-found', path: '/no-such-page/' },
 ];
 
-// The front page also at the narrowest phone width and in the dark scheme.
+// Every page on a phone and a desktop in both schemes, and the front page also at the narrowest phone width.
 const shots = [
-  ...pages.flatMap(({ name, path }) => [390, 1280].map((width) => ({ name, path, width, scheme: 'light' as const }))),
+  ...pages.flatMap(({ name, path }) =>
+    [390, 1440].flatMap((width) => (['light', 'dark'] as const).map((scheme) => ({ name, path, width, scheme }))),
+  ),
   { name: 'home', path: '/', width: 375, scheme: 'light' as const },
-  { name: 'home', path: '/', width: 1280, scheme: 'light' as const },
-  { name: 'home', path: '/', width: 1280, scheme: 'dark' as const },
 ];
 
 for (const { name, path, width, scheme } of shots) {
