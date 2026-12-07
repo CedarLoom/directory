@@ -49,8 +49,13 @@ function Files({ tags }: { tags: readonly string[] }) {
         </List.Item>
         <List.Item>
           <Code>tags/&lt;tag&gt;.json</Code>:{' '}
-          <Trans id="agents.tags">the rows with one tag, for each tag an item has in this run:</Trans>{' '}
-          <Links paths={tags.map((tag) => `tags/${tag}.json`)} />.
+          <Trans id="agents.tags">the rows with one tag, for each tag an item has in this run.</Trans>
+          {tags.length > 0 && (
+            <>
+              {' '}
+              <Links paths={tags.map((tag) => `tags/${tag}.json`)} />
+            </>
+          )}
         </List.Item>
         <List.Item>
           <Code>records/&lt;kind&gt;/&lt;id&gt;.json</Code>:{' '}
@@ -149,7 +154,9 @@ function StateFields() {
         <Trans id="agents.field.archived">whether the repository is archived.</Trans>
       </Field>
       <Field name="flagCount">
-        <Trans id="agents.field.flagCount">the number of safety flags of the item's record.</Trans>
+        <Trans id="agents.field.flagCount">
+          the number of safety flags of the item's record, without the official listing, which listedOfficial shows.
+        </Trans>
       </Field>
       <Field name="tags">
         <Trans id="agents.field.tags">the item's tags, each with its own slice.</Trans>

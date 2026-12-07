@@ -308,9 +308,13 @@ function Policies() {
           belong to their authors; the Directory shows their names, links to them and copies no description or README
           text.
         </Trans>{' '}
-        <Anchor href={`${import.meta.env.BASE_URL}for-agents/`} underline="always">
-          <Trans id="method.agentData">The data files for agents</Trans>
-        </Anchor>
+        <Trans id="method.agentData">
+          Agents and programs read it as JSON files, which{' '}
+          <Anchor href={`${import.meta.env.BASE_URL}for-agents/`} underline="always">
+            Data for agents
+          </Anchor>{' '}
+          describes.
+        </Trans>
       </Text>
       <Text>
         <Trans id="method.fontLicense">

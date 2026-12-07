@@ -82,18 +82,19 @@ function heldWrites(folder: string) {
   return { write, release };
 }
 
-it('writes index.json after every other file and meta.json after index.json', async () => {
+it('writes index.json and its slices after every other file and meta.json after them', async () => {
   await using folder = await mkdtempDisposable(join(tmpdir(), 'data-folder-'));
   const files = new Map([
     ['meta.json', 'meta'],
     ['index.json', 'index'],
+    ['kinds/skill.json', 'slice'],
     ['records/skill/a.json', 'record'],
     ['history/skill/a.json', 'history'],
   ]);
   const writes = heldWrites(folder.path);
   const written = writeDataFolder(folder.path, files, writes.write);
   expect(await writes.release(2)).toEqual(['history/skill/a.json.tmp', 'records/skill/a.json.tmp']);
-  expect(await writes.release(1)).toEqual(['index.json.tmp']);
+  expect(await writes.release(2)).toEqual(['index.json.tmp', 'kinds/skill.json.tmp']);
   expect(await writes.release(1)).toEqual(['meta.json.tmp']);
   await written;
 });

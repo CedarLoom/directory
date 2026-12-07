@@ -1,6 +1,7 @@
 import type { Dirent } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, sep } from 'node:path';
+import { isIndexSlice } from '@directory/contracts';
 import type { DataFiles } from './data-files.ts';
 
 const missing = (error: unknown) => error instanceof Error && 'code' in error && error.code === 'ENOENT';
@@ -77,17 +78,19 @@ export async function updateDataFolder(folder: string, files: DataFiles, removed
   await writeDataFolder(folder, files);
 }
 
+const listing = (path: string) => path === 'index.json' || isIndexSlice(path);
+
 /**
- * The files in the three stages to write one after another: every other file, then `index.json`, then `meta.json`. A
- * stop never leaves a new index listing a file not yet written, nor the `meta.json` of the new run beside the earlier
+ * The files in the three stages to write one after another: every other file, then `index.json` and its slices, then
+ * `meta.json`. A stop never leaves a new index or slice listing a file not yet written, nor the `meta.json` of the new run beside the earlier
  * index.
  */
 function writeStages(files: DataFiles): [DataFiles, DataFiles, DataFiles] {
   const entries = [...files];
   const stage = (keep: (path: string) => boolean) => new Map(entries.filter(([path]) => keep(path)));
   return [
-    stage((path) => path !== 'index.json' && path !== 'meta.json'),
-    stage((path) => path === 'index.json'),
+    stage((path) => !listing(path) && path !== 'meta.json'),
+    stage(listing),
     stage((path) => path === 'meta.json'),
   ];
 }
