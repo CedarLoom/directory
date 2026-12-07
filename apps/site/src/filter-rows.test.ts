@@ -33,8 +33,10 @@ const rows = [
   row('losing-stars', { stars: 340, starsGained30d: -12 }),
 ];
 
+const codeUses = { 'plugin/few-stars': 'runs-code', 'plugin/mid-stars': 'no-code-found' } as const;
+
 function ids(filters: Partial<typeof defaultSearch>): string[] {
-  return filterRows(rows, { ...defaultSearch, ...filters }, runAt).map((match) => match.id);
+  return filterRows(rows, { ...defaultSearch, ...filters }, runAt, codeUses).map((match) => match.id);
 }
 
 describe('filterRows', () => {
@@ -52,9 +54,14 @@ describe('filterRows', () => {
 
   it('matches a search word found only in the summary and nothing for a word found nowhere', () => {
     const summarized = [row('reader', { summary: 'Extracts the text and tables of PDF files.' }), row('plain', {})];
-    const search = (q: string) => filterRows(summarized, { ...defaultSearch, q }, runAt).map((match) => match.id);
+    const search = (q: string) => filterRows(summarized, { ...defaultSearch, q }, runAt, {}).map((match) => match.id);
     expect(search('pdf')).toEqual(['reader']);
     expect(search('spreadsheet')).toEqual([]);
+  });
+
+  it('keeps the rows of a chosen code use and drops rows without one', () => {
+    expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
+    expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);
   });
 });
 
