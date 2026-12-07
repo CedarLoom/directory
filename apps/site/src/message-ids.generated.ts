@@ -282,6 +282,7 @@ declare module '@lingui/core' {
       | 'method.ownInterest.sameRubric'
       | 'method.ownInterestHeading'
       | 'method.penalties'
+      | 'method.places'
       | 'method.policiesHeading'
       | 'method.rubricHeading'
       | 'method.rubricsHeading'

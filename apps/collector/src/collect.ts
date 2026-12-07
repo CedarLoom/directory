@@ -106,6 +106,20 @@ function ranked(candidates: readonly Located[], kind: ItemKind, facts: ReadonlyM
     );
 }
 
+/** The ranked items in turns: each repository's first item in ranked order, then each one's second, and so on. */
+function inTurns(items: readonly Ranked[]): Ranked[] {
+  const counts = new Map<string, number>();
+  return items
+    .map((item) => {
+      const id = repositoryId(item.candidate.location);
+      const turn = counts.get(id) ?? 0;
+      counts.set(id, turn + 1);
+      return { item, turn };
+    })
+    .toSorted((first, second) => first.turn - second.turn)
+    .map(({ item }) => item);
+}
+
 /** What was read for a selected item: its record, nothing (it keeps its place without a record) or a refusal. */
 type Read = ItemRecord | undefined | 'refused';
 
@@ -769,7 +783,7 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
 
 /**
  * The run's records: every marketplace but a one-plugin one whose plugin has a record, the selected plugins and the most
- * starred items of the other kinds, and every item of the makers' repositories,
+ * starred items of the other kinds, skills in turns by repository, and every item of the makers' repositories,
  * outside those places; a refused item frees its place, and a built plugin the candidates no longer hold has no record.
  */
 async function itemRecords(
@@ -791,7 +805,8 @@ async function itemRecords(
   const { makers, others } = byMakers(candidates);
   const select = (kind: ItemKind, limit: number) => read(kind, ranked(others, kind, facts), limit);
   const [skills, agents, hooks, mcpServers, outputStyles, ...makersItems] = await Promise.all([
-    select('skill', perSkill),
+    // A few repositories hold most of the skills found; in turns, a repository's second skill waits for every first one.
+    read('skill', inTurns(ranked(others, 'skill', facts)), perSkill),
     select('agent', perKind),
     select('hook', perSmallKind),
     select('mcp-server', perKind),
