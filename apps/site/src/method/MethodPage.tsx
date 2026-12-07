@@ -137,7 +137,9 @@ function InShort() {
       </List.Item>
       <List.Item>
         <Trans id="method.short.stars">
-          Stars and skills.sh install counts are shown, but never counted in the score.
+          Reception (stars, 30-day star gain or loss, forks and independent catalog listings, and issue reactions and
+          resolution) is weighted alongside maintenance, quality and safety. skills.sh install counts are shown, but
+          never counted in the score.
         </Trans>
       </List.Item>
       <List.Item>
@@ -170,8 +172,9 @@ function NotMeasured() {
         </List.Item>
         <List.Item>
           <Trans id="method.notMeasured.stars">
-            Popularity: GitHub stars count for the whole repository, and skills.sh install counts and Trending or Hot
-            rankings come from skills.sh; none of them change the score.
+            Per-item popularity: stars, star trends, forks, issues and reactions count for the whole repository, not for
+            one item inside a multi-item repository. skills.sh install counts and Trending or Hot rankings come from
+            skills.sh and never change the score.
           </Trans>
         </List.Item>
         <List.Item>

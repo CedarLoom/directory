@@ -8,6 +8,7 @@ import lockFile from '../../../rubrics/lock.json' with { type: 'json' };
 import marketplace from '../../../rubrics/marketplace/1.0.0.json' with { type: 'json' };
 import marketplace110 from '../../../rubrics/marketplace/1.1.0.json' with { type: 'json' };
 import mcpServer from '../../../rubrics/mcp-server/1.0.0.json' with { type: 'json' };
+import mcpServer200 from '../../../rubrics/mcp-server/2.0.0.json' with { type: 'json' };
 import outputStyle from '../../../rubrics/output-style/1.0.0.json' with { type: 'json' };
 import outputStyle110 from '../../../rubrics/output-style/1.1.0.json' with { type: 'json' };
 import plugin from '../../../rubrics/plugin/1.0.0.json' with { type: 'json' };
@@ -15,8 +16,10 @@ import plugin110 from '../../../rubrics/plugin/1.1.0.json' with { type: 'json' }
 import plugin120 from '../../../rubrics/plugin/1.2.0.json' with { type: 'json' };
 import plugin130 from '../../../rubrics/plugin/1.3.0.json' with { type: 'json' };
 import plugin140 from '../../../rubrics/plugin/1.4.0.json' with { type: 'json' };
+import plugin200 from '../../../rubrics/plugin/2.0.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
+import skill200 from '../../../rubrics/skill/2.0.0.json' with { type: 'json' };
 
 /** `rubrics/lock.json`: the content hash of each released rubric file by its path under `rubrics/`. */
 const lock = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
@@ -47,6 +50,7 @@ const released = lockedRubrics(
     'marketplace/1.0.0.json': marketplace,
     'marketplace/1.1.0.json': marketplace110,
     'mcp-server/1.0.0.json': mcpServer,
+    'mcp-server/2.0.0.json': mcpServer200,
     'output-style/1.0.0.json': outputStyle,
     'output-style/1.1.0.json': outputStyle110,
     'plugin/1.0.0.json': plugin,
@@ -54,8 +58,10 @@ const released = lockedRubrics(
     'plugin/1.2.0.json': plugin120,
     'plugin/1.3.0.json': plugin130,
     'plugin/1.4.0.json': plugin140,
+    'plugin/2.0.0.json': plugin200,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
+    'skill/2.0.0.json': skill200,
   },
   lockFile,
 );

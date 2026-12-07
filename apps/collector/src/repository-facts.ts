@@ -9,6 +9,10 @@ import type { HttpClient } from './http-client.ts';
 import { readItemFiles } from './item-files.ts';
 import type { Renames } from './repository-renames.ts';
 
+const reactionGroup = z.object({ content: z.string(), reactors: z.object({ totalCount: z.int().nonnegative() }) });
+const reactionNode = z.object({ reactionGroups: z.array(reactionGroup).nullish() }).nullable();
+const countField = z.object({ totalCount: z.int().nonnegative() }).nullish();
+
 const factsAnswer = z
   .object({
     nameWithOwner: z
@@ -16,6 +20,11 @@ const factsAnswer = z
       .transform((value) => parseRepository(value))
       .pipe(z.object({ owner: z.string(), repo: z.string() })),
     stargazerCount: z.int().nonnegative(),
+    forkCount: z.int().nonnegative().optional(),
+    openIssues: countField,
+    closedIssues: countField,
+    recentIssues: z.object({ nodes: z.array(reactionNode).nullish() }).nullish(),
+    recentReleases: z.object({ nodes: z.array(reactionNode).nullish() }).nullish(),
     description: z.string().nullable(),
     pushedAt: z.iso.datetime().nullable(),
     isArchived: z.boolean(),
@@ -40,6 +49,11 @@ interface Maintenance {
 
 export interface RepositoryFacts {
   stars: number;
+  forks?: number;
+  openIssues?: number;
+  closedIssues?: number;
+  positiveReactions?: number;
+  negativeReactions?: number;
   ownerType: 'user' | 'organization';
   /** Absent when GitHub gives an avatar URL of another form. */
   ownerAvatarUrl?: string;
@@ -86,11 +100,35 @@ function maintenance({ pushedAt, defaultBranchRef, ...answer }: FactsAnswer): Pi
   };
 }
 
+const positiveContents = new Set(['THUMBS_UP', 'HEART', 'HOORAY', 'ROCKET']);
+const negativeContents = new Set(['THUMBS_DOWN', 'CONFUSED']);
+
+function reactionTotals(answer: FactsAnswer): { positiveReactions: number; negativeReactions: number } {
+  const groups = [...(answer.recentIssues?.nodes ?? []), ...(answer.recentReleases?.nodes ?? [])].flatMap(
+    (node) => node?.reactionGroups ?? [],
+  );
+  const sum = (allowed: ReadonlySet<string>) =>
+    groups.reduce((total, group) => total + (allowed.has(group.content) ? group.reactors.totalCount : 0), 0);
+  return { positiveReactions: sum(positiveContents), negativeReactions: sum(negativeContents) };
+}
+
+function receptionFacts(answer: FactsAnswer) {
+  const { positiveReactions, negativeReactions } = reactionTotals(answer);
+  return {
+    ...(answer.forkCount === undefined ? {} : { forks: answer.forkCount }),
+    ...(answer.openIssues == null ? {} : { openIssues: answer.openIssues.totalCount }),
+    ...(answer.closedIssues == null ? {} : { closedIssues: answer.closedIssues.totalCount }),
+    ...(positiveReactions > 0 ? { positiveReactions } : {}),
+    ...(negativeReactions > 0 ? { negativeReactions } : {}),
+  };
+}
+
 function toFacts(answer: FactsAnswer): RepositoryFacts {
   const license = answer.licenseInfo?.spdxId;
   const avatar = githubAvatarUrl.safeParse(answer.owner.avatarUrl);
   return {
     stars: answer.stargazerCount,
+    ...receptionFacts(answer),
     ownerType: answer.owner.kind === 'User' ? 'user' : 'organization',
     ...(avatar.success ? { ownerAvatarUrl: avatar.data } : {}),
     ...(license == null ? {} : { license }),
@@ -104,7 +142,7 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
   };
 }
 
-const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount description pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
+const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount forkCount openIssues: issues(states: OPEN) { totalCount } closedIssues: issues(states: CLOSED) { totalCount } recentIssues: issues(first: 10, orderBy: { field: UPDATED_AT, direction: DESC }) { nodes { reactionGroups { content reactors { totalCount } } } } recentReleases: releases(first: 5, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { reactionGroups { content reactors { totalCount } } } } description pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
 
 /**
  * The text of the root license file of each repository, by id, where that file is the one license file at the root and
