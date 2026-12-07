@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { LicenseClass, Maintenance } from './data-types.ts';
-import { licenseClasses, maintenanceStates } from './vocabulary.ts';
+import type { CodeUse, LicenseClass, Maintenance } from './data-types.ts';
+import { codeUses, licenseClasses, maintenanceStates } from './vocabulary.ts';
 
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
@@ -24,6 +24,7 @@ export const defaultSearch = {
   tag: '',
   license: [] as LicenseClass[],
   maintenance: [] as Maintenance[],
+  code: [] as CodeUse[],
   scoreMin: undefined as number | undefined,
   scoreMax: undefined as number | undefined,
   starsMin: undefined as number | undefined,
@@ -50,6 +51,7 @@ export const listSearch = z.object({
   tag: field(z.string().max(64), defaultSearch.tag),
   license: field(z.array(z.enum(licenseClasses)), defaultSearch.license),
   maintenance: field(z.array(z.enum(maintenanceStates)), defaultSearch.maintenance),
+  code: field(z.array(z.enum(codeUses)), defaultSearch.code),
   scoreMin: bound(z.number().min(0).max(100)),
   scoreMax: bound(z.number().min(0).max(100)),
   starsMin: bound(z.int().min(0)),

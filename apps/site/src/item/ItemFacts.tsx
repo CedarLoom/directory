@@ -1,9 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
+import { codeUse } from '../code-use.ts';
 import type { ItemRecord, PopularityFile, Rubric } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
 import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
+  codeUseLabels,
   flagLabels,
   licenseClassOfId,
   licenseSourceLabels,
@@ -124,6 +126,30 @@ function RepositoryFacts({ owner, repo }: { owner: string; repo: string }) {
   );
 }
 
+/** Whether the item runs code, with what that is read from; nothing for a catalog. */
+function CodeFact({ record }: { record: ItemRecord }) {
+  const { i18n } = useLingui();
+  const use = codeUse(record);
+  if (use === undefined) return null;
+  return (
+    <GlanceFact label={<Trans id="item.code">Code</Trans>}>
+      {i18n._(codeUseLabels[use])}
+      <Text size="sm" c="dimmed">
+        {use === 'unknown' ? (
+          <Trans id="item.codeUnknown">
+            No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
+            and the shell lines of its commands are not read.
+          </Trans>
+        ) : (
+          <Trans id="item.codeSource">
+            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands.
+          </Trans>
+        )}
+      </Text>
+    </GlanceFact>
+  );
+}
+
 function LicenseFact({ license }: { license: ItemRecord['license'] }) {
   const { i18n } = useLingui();
   const licenseSource = i18n._(licenseSourceLabels[license.source ?? 'none']);
@@ -151,7 +177,7 @@ interface Props {
   rubric: Rubric | undefined;
 }
 
-/** The facts beside the item page: author, repository, stars, maintenance, license, score, flags. */
+/** The facts beside the item page: author, repository, stars, maintenance, code, license, score, flags. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -164,6 +190,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         {repository !== undefined && <RepositoryFacts {...repository} />}
         {stars !== undefined && <Stars snapshot={stars} />}
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
+        <CodeFact record={record} />
         <LicenseFact license={record.license} />
         {record.score !== undefined && (
           <GlanceFact label={<Trans id="item.score">Score</Trans>}>

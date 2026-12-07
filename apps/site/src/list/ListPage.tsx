@@ -32,13 +32,15 @@ const pageControlLabels = {
 
 /** The filter fields of the search, as an object that a sort or page change leaves as it is. */
 function useFilters(search: ListSearch): Filters {
-  const { q, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } = search;
+  const { q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } =
+    search;
   return useMemo(
     () => ({
       q,
       tag,
       license,
       maintenance,
+      code,
       scoreMin,
       scoreMax,
       starsMin,
@@ -47,7 +49,7 @@ function useFilters(search: ListSearch): Filters {
       noFlags,
       official,
     }),
-    [q, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
+    [q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
   );
 }
 
@@ -93,12 +95,24 @@ function ItemCards({ rows }: { rows: readonly Row[] }) {
   );
 }
 
+/** The rows that pass the filters, and whether the rows have the code fact to filter by. */
+function useShownRows(rows: readonly Row[], filters: Filters, runAt: string) {
+  const uses = import.meta.env.CODE_USES;
+  // Catalogs have no code fact: on their list the choice is hidden and a code choice from the address is ignored.
+  const codeFilter = useMemo(() => rows.some((row) => `${row.kind}/${row.id}` in uses), [rows, uses]);
+  const shown = useMemo(
+    () => filterRows(rows, codeFilter ? filters : { ...filters, code: [] }, runAt, uses),
+    [rows, filters, runAt, codeFilter, uses],
+  );
+  return { shown, codeFilter };
+}
+
 /** A list page: filters, sort, the item cards and their pages, all held in the search parameters. */
 export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: Props) {
   const { t, i18n } = useLingui();
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search);
-  const shown = useMemo(() => filterRows(rows, filters, runAt), [rows, filters, runAt]);
+  const { shown, codeFilter } = useShownRows(rows, filters, runAt);
   const sorted = useMemo(() => sortRows(shown, search.sort), [shown, search.sort]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);
@@ -117,7 +131,7 @@ export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: 
         <summary>
           <Trans id="list.filters">Filters</Trans>
         </summary>
-        <ListFilters filters={search} tags={tags} onChange={onFilterChange} />
+        <ListFilters filters={search} tags={tags} codeFilter={codeFilter} onChange={onFilterChange} />
       </details>
       <SortSelect value={search.sort} onChange={(sort) => onSearchChange({ sort }, false)} />
       <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} />
