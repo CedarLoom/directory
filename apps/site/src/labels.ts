@@ -1,6 +1,7 @@
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type {
+  CodeUse,
   Flag,
   ItemRecord,
   Kind,
@@ -80,6 +81,12 @@ export const maintenanceLabels = {
   archived: msg({ id: 'maintenance.archived', message: 'Archived' }),
   unknown: msg({ id: 'maintenance.unknown', message: 'Not known' }),
 } satisfies Record<Maintenance, MessageDescriptor>;
+
+export const codeUseLabels = {
+  'instructions-only': msg({ id: 'codeUse.instructions-only', message: 'Instructions only' }),
+  'runs-code': msg({ id: 'codeUse.runs-code', message: 'Runs code' }),
+  unknown: msg({ id: 'codeUse.unknown', message: 'Not known' }),
+} satisfies Record<CodeUse, MessageDescriptor>;
 
 export const toolClassLabels = {
   read: msg({ id: 'toolClass.read', message: 'Read files' }),

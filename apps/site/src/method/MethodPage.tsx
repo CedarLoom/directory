@@ -166,7 +166,7 @@ function ContentFacts() {
   return (
     <section aria-labelledby="content-facts-heading">
       <Title order={2} id="content-facts-heading">
-        <Trans id="method.contentFactsHeading">What a plugin holds and Codex support</Trans>
+        <Trans id="method.contentFactsHeading">What a plugin holds, code and Codex support</Trans>
       </Title>
       <List>
         <List.Item>
@@ -182,6 +182,14 @@ function ContentFacts() {
             Tools its skills and agents name: the tool classes that the allowed-tools field of each skill's SKILL.md and
             the tools field of each agent file name, together, and whether an agent names no tools and so can use every
             tool of the session; not shown when one of these files cannot be read.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.contentFacts.code">
+            Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP
+            hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper or an install
+            command; instructions only otherwise. A plugin with skills or commands and none of these is not known, as
+            the scripts of its skills and the shell lines of its commands are not read. Catalogs get no such fact.
           </Trans>
         </List.Item>
         <List.Item>

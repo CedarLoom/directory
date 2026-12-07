@@ -36,13 +36,15 @@ function parseSort(sort: string): SortingState[number] {
 
 /** The filter fields of the search, as an object that a sort, column or page change leaves as it is. */
 function useFilters(search: ListSearch): Filters {
-  const { q, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } = search;
+  const { q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } =
+    search;
   return useMemo(
     () => ({
       q,
       tag,
       license,
       maintenance,
+      code,
       scoreMin,
       scoreMax,
       starsMin,
@@ -51,7 +53,7 @@ function useFilters(search: ListSearch): Filters {
       noFlags,
       official,
     }),
-    [q, tag, license, maintenance, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
+    [q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
   );
 }
 
@@ -60,7 +62,7 @@ export function ListPage({ title, intro, rows, runAt, search, onSearchChange }: 
   const { t, i18n } = useLingui();
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search);
-  const shown = useMemo(() => filterRows(rows, filters, runAt), [rows, filters, runAt]);
+  const shown = useMemo(() => filterRows(rows, filters, runAt, import.meta.env.CODE_USES), [rows, filters, runAt]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);
   // A filter change returns to the first page.

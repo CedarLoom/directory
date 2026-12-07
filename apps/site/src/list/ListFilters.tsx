@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Checkbox, Group, NativeSelect, SimpleGrid, Stack } from '@mantine/core';
 import type { ReactNode } from 'react';
-import { licenseClassLabels, maintenanceLabels } from '../labels.ts';
+import { codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
 import type { ListFilters as Filters } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
@@ -133,6 +133,13 @@ export function ListFilters({ filters, tags, onChange }: Props) {
         labels={maintenanceLabels}
         value={filters.maintenance}
         onChange={(maintenance) => onChange({ maintenance })}
+      />
+      <Choices
+        label={<Trans id="filter.code">Code</Trans>}
+        options={vocabulary.codeUses}
+        labels={codeUseLabels}
+        value={filters.code}
+        onChange={(code) => onChange({ code })}
       />
     </SimpleGrid>
   );
