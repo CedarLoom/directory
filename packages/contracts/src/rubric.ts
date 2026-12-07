@@ -51,7 +51,7 @@ const v1Scales = [
 
 const logScale = z
   .strictObject({ type: z.literal('log'), full: z.number().nonnegative(), zero: z.number().nonnegative() })
-  .refine(({ full, zero }) => full !== zero, 'full and zero differ')
+  .refine(({ full, zero }) => Math.log10(full + 1) !== Math.log10(zero + 1), 'full and zero differ on the log scale')
   .describe(
     'A non-negative number in `signals`: the maximum at `full`, 0 at `zero`, linear in log10(value + 1) between them.',
   );
