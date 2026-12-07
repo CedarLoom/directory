@@ -1,8 +1,8 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import type { ItemRecord, PopularityFile, Rubric } from '../data-types.ts';
-import { flagSeverity, severityOrder, topSeverity } from '../flag-severity.ts';
-import { GlanceFact, SafetyLine, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
+import { flagSeverity, severityOrder } from '../flag-severity.ts';
+import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
   flagLabels,
   licenseClassOfId,
@@ -12,7 +12,6 @@ import {
   severityLabels,
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
-import { countedFlags } from './summary-facts.ts';
 
 /** The owner and name of the GitHub repository the source link points into. */
 function githubRepository(source: string | undefined): { owner: string; repo: string } | undefined {
@@ -30,11 +29,14 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
     .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
   return (
     <section aria-labelledby="flags-heading">
-      <Title order={2} size="h3" id="flags-heading">
+      <Title order={3} id="flags-heading">
         <Trans id="item.flagsHeading">Safety flags</Trans>
       </Title>
-      <SafetyLine flagCount={countedFlags(flags).length} top={topSeverity(countedFlags(flags), rubric)} />
-      {flags.length > 0 && (
+      {flags.length === 0 ? (
+        <Text>
+          <Trans id="item.noFlags">The collector raised no safety flag.</Trans>
+        </Text>
+      ) : (
         <ul className="flag-list" role="list">
           {graded.map(({ flag, severity }) => (
             <li key={flag}>

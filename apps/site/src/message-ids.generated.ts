@@ -127,6 +127,7 @@ declare module '@lingui/core' {
       | 'item.measurementError'
       | 'item.namesAndMore'
       | 'item.no'
+      | 'item.noFlags'
       | 'item.noToolsNamed'
       | 'item.notMeasured'
       | 'item.notScored'

@@ -50,7 +50,7 @@ async function expectStarFilters(page: Page): Promise<void> {
 
 async function expectSortSurvivesReload(page: Page, sort: string): Promise<void> {
   await sortSelect(page).selectOption(sort);
-  await expect(page).toHaveURL(new RegExp(`sort=${sort}`));
+  await expect.poll(() => new URL(page.url()).searchParams.get('sort')).toBe(sort);
   await reload(page);
   await expectStarFilters(page);
   await expect(sortSelect(page)).toHaveValue(sort);
