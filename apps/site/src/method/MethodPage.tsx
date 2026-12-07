@@ -307,7 +307,10 @@ function Policies() {
           The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items
           belong to their authors; the Directory shows their names, links to them and copies no description or README
           text.
-        </Trans>
+        </Trans>{' '}
+        <Anchor href={`${import.meta.env.BASE_URL}for-agents/`} underline="always">
+          <Trans id="method.agentData">The data files for agents</Trans>
+        </Anchor>
       </Text>
       <Text>
         <Trans id="method.fontLicense">

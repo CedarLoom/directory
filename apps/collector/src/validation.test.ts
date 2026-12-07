@@ -1,7 +1,8 @@
 import { fileURLToPath } from 'node:url';
-import { semver } from '@directory/contracts';
+import { indexFile, semver } from '@directory/contracts';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
+import { indexSlices } from './data-files.ts';
 import { readDataFolder } from './data-folder.ts';
 import { readRubricFiles } from './rubric-files.ts';
 import { checkRun, type RunFiles } from './validation.ts';
@@ -39,22 +40,22 @@ const check = (files: Partial<RunFiles> = {}) =>
 
 const refusals = (files: Partial<RunFiles> = {}) => check(files).refused;
 
-/** The index without the items at the given positions. */
+/** `index.json` with these items and its slices. */
+function indexWith(items: unknown[]): Map<string, string> {
+  const index = { ...fixtureIndex, items };
+  return new Map([...indexSlices(indexFile.parse(index)), ['index.json', JSON.stringify(index)]]);
+}
+
+/** The index without the items at the given positions, and its slices. */
 function indexWithout(positions: readonly number[]) {
-  return {
-    'index.json': JSON.stringify({
-      ...fixtureIndex,
-      items: fixtureIndex.items.filter((_, position) => !positions.includes(position)),
-    }),
-  };
+  return Object.fromEntries(indexWith(fixtureIndex.items.filter((_, position) => !positions.includes(position))));
 }
 
 /** A run with this many copies of the first fixture skill and of the first fixture marketplace, each under its own id. */
 function copies(skills: number, marketplaces: number) {
   const files = new Map<string, string>();
   const items = [...copiesOf(0, marketplaces, files), ...copiesOf(6, skills, files)];
-  files.set('index.json', JSON.stringify({ ...fixtureIndex, items }));
-  return files;
+  return new Map([...files, ...indexWith(items)]);
 }
 
 function copiesOf(position: number, count: number, files: Map<string, string>) {
@@ -159,6 +160,15 @@ it('refuses a record at a path its kind and id do not name, and an index row wit
   expect(refusals({ candidate: files })).toEqual([
     'records/skill/gh.example-org.skills.pdf-form.json: its kind and id belong at records/skill/gh.example-org.skills.pdf-forms.json',
     'index.json: skill/gh.example-org.skills.pdf-forms has no record',
+  ]);
+});
+
+it('refuses a run that lacks a slice of the index or whose slice differs from the index rows it names', () => {
+  const files = candidate({ 'tags/docs.json': published.get('tags/review.json') ?? '' });
+  files.delete('kinds/hook.json');
+  expect(refusals({ candidate: files })).toEqual([
+    'kinds/hook.json: missing',
+    'tags/docs.json: differs from the rows of index.json it names',
   ]);
 });
 

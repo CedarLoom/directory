@@ -1,5 +1,12 @@
 import { isDeepStrictEqual } from 'node:util';
-import { historyFile, indexFile, officialMarketplace, type PopularityFile, popularityFile } from '@directory/contracts';
+import {
+  historyFile,
+  indexFile,
+  kind as itemKind,
+  officialMarketplace,
+  type PopularityFile,
+  popularityFile,
+} from '@directory/contracts';
 import { nextHistory } from '@directory/scoring';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -81,7 +88,18 @@ function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity
   };
 }
 
-/** The record and history files, the popularity file of each repository the records point to, and index.json. */
+/** `kinds/<kind>.json` of every kind and `tags/<tag>.json` of every tag in use, each with the rows of the index it names. */
+export function indexSlices({ schemaVersion, items }: z.infer<typeof indexFile>): Map<string, string> {
+  const slice = (keep: (row: (typeof items)[number]) => boolean) =>
+    jsonFile({ schemaVersion, items: items.filter(keep) });
+  const tags = new Set(items.flatMap((row) => row.tags));
+  return new Map([
+    ...itemKind.options.map((one) => [`kinds/${one}.json`, slice((row) => row.kind === one)] as const),
+    ...[...tags].map((one) => [`tags/${one}.json`, slice((row) => row.tags.includes(one))] as const),
+  ]);
+}
+
+/** The record and history files, the popularity file of each repository the records point to, index.json and its slices. */
 export function dataFiles(
   records: readonly ItemRecord[],
   facts: ReadonlyMap<string, RepositoryFacts>,
@@ -104,5 +122,5 @@ export function dataFiles(
     schemaVersion: 1,
     items: sorted.map((record) => indexRow(record, counts.get(record.repository))),
   });
-  return new Map([...files, ...popularity, ['index.json', jsonFile(index)]]);
+  return new Map([...files, ...popularity, ...indexSlices(index), ['index.json', jsonFile(index)]]);
 }

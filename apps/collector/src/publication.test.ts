@@ -56,6 +56,15 @@ it('removes the record, history and popularity file of an excluded item whose id
     'popularity/gh.acme.tool.json',
   ]));
 
+const slice = (path: string): [string, string] => [path, '{}'];
+
+it('removes the slice of a tag that no item of the run has any more', () => {
+  const run = new Map([slice('kinds/skill.json'), slice('tags/docs.json'), ['index.json', '{}']]);
+  const before = new Map([...run, slice('tags/review.json')]);
+  const nothingExcluded = { excluded: new Set<string>(), license, corrections: [] };
+  expect(publication(run, before, report, nothingExcluded).removed).toEqual(['tags/review.json']);
+});
+
 it('removes the record of an item that left the index and keeps its history and popularity file', () =>
   expect(removed.filter((path) => path.includes('gh.acme.helper'))).toEqual(['records/agent/gh.acme.helper.json']));
 

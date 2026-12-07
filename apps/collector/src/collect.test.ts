@@ -604,16 +604,15 @@ it('refuses a skill with more than 64 frontmatter fields before selection, so th
   });
 });
 
-it('lists at most 10 skills of one repository, so the skills of other repositories keep their places', async () => {
+it('lists every skill of one repository', async () => {
   const skills = Object.fromEntries(
     Array.from({ length: 12 }, (_, index) => [`skills/skill-${String(index).padStart(2, '0')}/SKILL.md`, marker]),
   );
   const { report, files } = await runWithTop(skills);
   expect({
     skills: report.items.skill,
-    tenth: files.has('records/skill/gh.example-org.top.skills.skill-09.json'),
-    eleventh: files.has('records/skill/gh.example-org.top.skills.skill-10.json'),
-  }).toEqual({ skills: 69, tenth: true, eleventh: false });
+    last: files.has('records/skill/gh.example-org.top.skills.skill-11.json'),
+  }).toEqual({ skills: 71, last: true });
 });
 
 it('refuses an output style with more than 64 frontmatter fields before selection, so the next one takes its place', async () => {
@@ -1448,7 +1447,7 @@ it('keeps a root license file GitHub cannot name unnamed beside another file Git
   ).toEqual(pairs.map(() => ({ source: 'github-detected', class: 'none' })));
 });
 
-it('writes records, popularity files and the index, and no third-party text', async () => {
+it('writes records, popularity files, the index and its slices, and no third-party text', async () => {
   const { files } = await run(fakeWorld(), '2026-11-16');
   const paths = [...files.keys()];
   expect({
@@ -1462,7 +1461,22 @@ it('writes records, popularity files and the index, and no third-party text', as
         ),
     ),
     quoting: paths.filter((path) => files.get(path)?.includes('curl') === true),
-  }).toEqual({ records: 254, history: 254, popularity: 111, others: ['index.json'], quoting: [] });
+  }).toEqual({
+    records: 254,
+    history: 254,
+    popularity: 111,
+    others: [
+      'kinds/marketplace.json',
+      'kinds/plugin.json',
+      'kinds/skill.json',
+      'kinds/agent.json',
+      'kinds/hook.json',
+      'kinds/mcp-server.json',
+      'kinds/output-style.json',
+      'index.json',
+    ],
+    quoting: [],
+  });
 });
 
 it('writes the summary of each item from its README, its SKILL.md or its own file', async () => {
@@ -1512,7 +1526,7 @@ it('leaves every file byte-identical on a later run with unchanged star counts',
   expect(second.files.size).toBe(first.files.size);
 });
 
-it('rewrites the popularity file and the index, but no record, when a star count changes', async () => {
+it('rewrites the popularity file, the index and the slices of its kinds, but no record, when a star count changes', async () => {
   const first = await run(fakeWorld(), '2026-11-16');
   const world = fakeWorld();
   const changed = world.get('example-org/plugin-0');
@@ -1520,6 +1534,11 @@ it('rewrites the popularity file and the index, but no record, when a star count
   const second = await run(world, '2026-11-25', first.files);
   expect([...second.files.keys()].filter((path) => first.files.get(path) !== second.files.get(path))).toEqual([
     'popularity/gh.example-org.plugin-0.json',
+    'kinds/plugin.json',
+    'kinds/skill.json',
+    'kinds/agent.json',
+    'kinds/hook.json',
+    'kinds/output-style.json',
     'index.json',
   ]);
   expect(JSON.parse(second.files.get('popularity/gh.example-org.plugin-0.json') ?? '')).toEqual({
