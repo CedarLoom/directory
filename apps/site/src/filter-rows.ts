@@ -14,7 +14,9 @@ export function maintenanceOf(row: Row, runAt: string): Maintenance {
 function matchesText(row: Row, query: string): boolean {
   const needle = query.trim().toLowerCase();
   if (needle === '') return true;
-  return [row.name, row.owner ?? '', ...row.tags].some((text) => text.toLowerCase().includes(needle));
+  return [row.name, row.owner ?? '', ...row.tags, row.summary ?? ''].some((text) =>
+    text.toLowerCase().includes(needle),
+  );
 }
 
 function within(value: number | undefined, min: number | undefined, max: number | undefined): boolean {

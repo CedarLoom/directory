@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { count, dateTime, fitLabel, itemId, itemName, kind, licenseClass, registryName, tag } from './fields.ts';
+import { summaryText } from './summary.ts';
 
 const row = z.strictObject({
   id: itemId,
@@ -29,6 +30,7 @@ const row = z.strictObject({
   archived: z.boolean(),
   flagCount: count,
   tags: z.array(tag),
+  summary: summaryText.optional().describe(`The text of the item record's summary. ${summaryText.description}`),
 });
 
 /** `index.json`: one compact row per item for the list page. */

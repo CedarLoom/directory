@@ -23,7 +23,7 @@ async function sortBy(page: Page, name: string): Promise<string | null> {
 
 async function expectState(shown: Page): Promise<void> {
   await expect(shown.getByRole('status')).toHaveText('1 of 3 items');
-  await expect(shown.getByLabel('Search names, owners and tags')).toHaveValue('review');
+  await expect(shown.getByLabel('Search names, owners, tags and summaries')).toHaveValue('review');
   await expect(header(shown, 'Name')).toHaveAttribute('aria-sort', 'ascending');
   await expect(header(shown, 'License')).toBeVisible();
   await expect(shown.getByRole('row').nth(1)).toContainText('code-review');
@@ -32,7 +32,7 @@ async function expectState(shown: Page): Promise<void> {
 test('a filter, a sort and a column choice survive a reload and a copied URL', async ({ page, browser }) => {
   await openList(page);
   await page.locator('summary', { hasText: 'Filters' }).click();
-  await page.getByLabel('Search names, owners and tags').fill('review');
+  await page.getByLabel('Search names, owners, tags and summaries').fill('review');
   await page.getByRole('button', { name: 'Name', exact: true }).click();
   await page.locator('summary', { hasText: 'Columns' }).click();
   await page.getByRole('checkbox', { name: 'License', exact: true }).check();
@@ -97,7 +97,7 @@ test('the pointer on an item name reaches an element that titles it with the who
 test('typing in the search field keeps every character and the caret', async ({ page }) => {
   await openList(page);
   await page.locator('summary', { hasText: 'Filters' }).click();
-  const search = page.getByLabel('Search names, owners and tags');
+  const search = page.getByLabel('Search names, owners, tags and summaries');
   await search.pressSequentially('rw');
   await search.press('ArrowLeft');
   await search.pressSequentially('evie');

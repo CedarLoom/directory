@@ -77,6 +77,7 @@ function indexRow({ value, owner, location }: ItemRecord, popularity: Popularity
     // The official listing is a flag that adds points, shown as listedOfficial rather than counted as a concern.
     flagCount: value.flags.filter((flag) => flag !== 'listed-official-marketplace').length,
     tags: value.tags,
+    ...(value.summary === undefined ? {} : { summary: value.summary.text }),
   };
 }
 

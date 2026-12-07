@@ -88,7 +88,7 @@ function SearchAndToggles({ filters, tags, onChange }: Omit<Props, 'codeFilter'>
   return (
     <Stack gap="xs">
       <SearchInput
-        label={<Trans id="filter.q">Search names, owners and tags</Trans>}
+        label={<Trans id="filter.q">Search names, owners, tags and summaries</Trans>}
         value={filters.q}
         onChange={(q) => onChange({ q })}
       />
