@@ -778,7 +778,7 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
 /**
  * The run's records: every marketplace but a one-plugin one whose plugin has a record, the selected plugins and the most
  * starred items of the other kinds, skills up to a limit per repository, and every item of the makers' repositories,
- * outside those places; a refused item frees its place.
+ * outside those places; a refused item frees its place, and a built plugin the candidates no longer hold has no record.
  */
 async function itemRecords(
   reading: Reading,
@@ -793,6 +793,9 @@ async function itemRecords(
       ? fill(items, limit, fileReader(reading, kind))
       : // A refill reads only manifests not read before, each once, so it needs no bound.
         fill(items, limit, listedReader(reading), Number.POSITIVE_INFINITY);
+  // A plugin the final merge refused for its id loses the record built before items of the other kinds joined.
+  const survivors = new Set(candidates.flatMap(({ kind, id }) => (kind === 'plugin' ? [id] : [])));
+  const shown = plugins.filter(({ id }) => survivors.has(id));
   const { makers, others } = byMakers(candidates);
   const select = (kind: ItemKind, limit: number, perRepository = Number.POSITIVE_INFINITY) =>
     read(kind, firstOfEachRepository(ranked(others, kind, facts), perRepository), limit);
@@ -805,8 +808,8 @@ async function itemRecords(
     ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
   return [
-    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins }),
-    ...plugins,
+    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins: shown }),
+    ...shown,
     ...skills,
     ...agents,
     ...hooks,
@@ -885,11 +888,19 @@ async function withTopicListings(
   return joinRootPlugins(underCurrentNames([...fromSources, ...topicListings], renames, log));
 }
 
-/** The run's candidates merged; a candidate left out for its id is refused, unlogged when excluded, as the log would name it. */
+/**
+ * The run's candidates merged; a candidate left out for its id is refused once per kind, id and reason, unlogged when
+ * excluded, as the log would name it.
+ */
 function mergedRun(candidates: readonly Candidate[], excluded: Exclusions, refuse: Refuse): Candidate[] {
   const { merged, collisions } = mergeCandidates(candidates);
-  for (const { candidate, detail } of collisions)
-    if (applyExclusions([candidate], excluded).length > 0) refuse(candidate.id, new Error(detail));
+  const refused = new Set<string>();
+  for (const { candidate, detail } of collisions) {
+    const key = `${candidate.kind} ${candidate.id} ${detail}`;
+    if (refused.has(key) || applyExclusions([candidate], excluded).length === 0) continue;
+    refuse(candidate.id, new Error(detail));
+    refused.add(key);
+  }
   return merged;
 }
 

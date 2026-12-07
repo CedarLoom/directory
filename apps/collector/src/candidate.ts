@@ -78,17 +78,14 @@ function keptPaths(candidates: readonly Candidate[]): Map<string, string> {
   return paths;
 }
 
-/** Leaves out a candidate at another path than the one its kind and id keep, once per path. */
+/** Leaves out a candidate at another path than the one its kind and id keep, each listing a collision of its own. */
 function firstPaths(candidates: readonly Candidate[], collisions: Collision[]): Candidate[] {
   const paths = keptPaths(candidates);
-  const refused = new Set<string>();
   return candidates.filter((candidate) => {
     const path = candidate.location?.path;
     const kept = paths.get(keyOf(candidate));
     if (path === undefined || kept === undefined || path === kept) return true;
-    const key = `${keyOf(candidate)} ${path}`;
-    if (!refused.has(key)) collisions.push({ candidate, detail: `the path ${path} has the id of the path ${kept}` });
-    refused.add(key);
+    collisions.push({ candidate, detail: `the path ${path} has the id of the path ${kept}` });
     return false;
   });
 }
