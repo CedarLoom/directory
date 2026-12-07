@@ -88,9 +88,18 @@ function licenseLevel({ license }: Scorable): keyof Extract<Scale, { type: 'lice
 }
 
 /** The share of a scale that reads the record's own signal value. */
-function signalShare(scale: Extract<Scale, { type: 'present' | 'linear' | 'within' }>, context: Context): number {
+function signalShare(
+  scale: Extract<Scale, { type: 'present' | 'linear' | 'log' | 'within' }>,
+  context: Context,
+): number {
   if (scale.type === 'present') return signalValue(context) === true ? 1 : 0;
   if (scale.type === 'linear') return clamp((numberSignal(context) - scale.zero) / (scale.full - scale.zero));
+  if (scale.type === 'log') {
+    const value = Math.max(0, numberSignal(context));
+    const lo = Math.log10(scale.zero + 1);
+    const hi = Math.log10(scale.full + 1);
+    return clamp((Math.log10(value + 1) - lo) / (hi - lo));
+  }
   const value = numberSignal(context);
   return value >= scale.min && value <= (scale.max ?? Number.POSITIVE_INFINITY) ? 1 : 0;
 }

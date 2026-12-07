@@ -37,3 +37,23 @@ export function starsGained30d(file: PopularityFile, stars: number, runDate: str
   const base = file.snapshots.findLast((snapshot) => snapshot.date <= cutoff);
   return base === undefined ? undefined : stars - base.stars;
 }
+
+/**
+ * Relative 30-day star change rate (`delta30 / max(baseStars, 20)`), negative when stars are lost and 0 while no
+ * snapshot is at least 7 days old; quantized to whole percentage points so daily noise does not rewrite records.
+ */
+export function starTrend30d(file: PopularityFile | undefined, stars: number, runDate: string): number {
+  if (file === undefined || file.snapshots.length === 0) return 0;
+  const runTime = Date.parse(runDate);
+  const cutoff30 = isoDate(runTime - 30 * dayMs);
+  const cutoff7 = isoDate(runTime - 7 * dayMs);
+  const base =
+    file.snapshots.findLast((snapshot) => snapshot.date <= cutoff30) ??
+    file.snapshots.find((snapshot) => snapshot.date <= cutoff7);
+  if (base === undefined) return 0;
+  const elapsedDays = Math.max(1, (runTime - Date.parse(base.date)) / dayMs);
+  const delta30 = elapsedDays >= 30 ? stars - base.stars : (stars - base.stars) * (30 / elapsedDays);
+  const rate = Math.min(1, Math.max(-1, delta30 / Math.max(base.stars, 20)));
+  const quantized = Math.round(rate * 100) / 100;
+  return quantized === 0 ? 0 : quantized;
+}

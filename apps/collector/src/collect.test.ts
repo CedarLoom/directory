@@ -1766,11 +1766,11 @@ it('leaves every file byte-identical on a later run with unchanged star counts',
   expect(second.files.size).toBe(first.files.size);
 });
 
-it('rewrites the popularity file, the index and the slices of its kinds, but no record, when a star count changes', async () => {
+it('rewrites the popularity file, the index and the slices of its kinds, but no record, when a minor star change stays inside its bucket', async () => {
   const first = await run(fakeWorld(), '2026-11-16');
   const world = fakeWorld();
   const changed = world.get('example-org/plugin-0');
-  if (changed !== undefined) changed.stars = 5100;
+  if (changed !== undefined) changed.stars = 5001;
   const second = await run(world, '2026-11-25', first.files);
   expect([...second.files.keys()].filter((path) => first.files.get(path) !== second.files.get(path))).toEqual([
     'popularity/gh.example-org.plugin-0.json',
@@ -1783,9 +1783,32 @@ it('rewrites the popularity file, the index and the slices of its kinds, but no 
     id: 'gh.example-org.plugin-0',
     snapshots: [
       { date: '2026-11-16', stars: 5000 },
-      { date: '2026-11-23', stars: 5100 },
+      { date: '2026-11-23', stars: 5001 },
     ],
   });
+});
+
+const indexScoreOf = (files: ReadonlyMap<string, string>, id: string) =>
+  indexFile.parse(JSON.parse(files.get('index.json') ?? '{}')).items.find((row) => row.id === id)?.score ?? 0;
+
+it('raises the score when stars grow and lowers it when stars drop over time', async () => {
+  const first = await run(fakeWorld(), '2026-11-16');
+  const growing = fakeWorld();
+  const gRepo = growing.get('example-org/plugin-0');
+  if (gRepo !== undefined) gRepo.stars = 5500;
+  const losing = fakeWorld();
+  const lRepo = losing.get('example-org/plugin-0');
+  if (lRepo !== undefined) lRepo.stars = 4500;
+  const [up, down] = await Promise.all([
+    run(growing, '2026-12-20', first.files),
+    run(losing, '2026-12-20', first.files),
+  ]);
+  expect(indexScoreOf(up.files, 'gh.example-org.plugin-0')).toBeGreaterThan(
+    indexScoreOf(first.files, 'gh.example-org.plugin-0'),
+  );
+  expect(indexScoreOf(down.files, 'gh.example-org.plugin-0')).toBeLessThan(
+    indexScoreOf(first.files, 'gh.example-org.plugin-0'),
+  );
 });
 
 /** A record without the fields every record of the run shares. */
@@ -1930,6 +1953,10 @@ const scoredFields = z.object({ signals: z.unknown(), flags: z.unknown(), score:
 const expectedScores = [
   {
     signals: {
+      stars: 5000,
+      starTrend: 0,
+      adoption: 20,
+      sentiment: 0.5,
       release: true,
       manifestFields: 2,
       nameValid: true,
@@ -1947,10 +1974,14 @@ const expectedScores = [
       'unpinned-source',
       'listed-official-marketplace',
     ],
-    total: 65.3,
+    total: 57.93,
   },
   {
     signals: {
+      stars: 5000,
+      starTrend: 0,
+      adoption: 0,
+      sentiment: 0.5,
       release: true,
       nameValid: true,
       descriptionLength: 59,
@@ -1961,10 +1992,14 @@ const expectedScores = [
       testsShipped: false,
     },
     flags: ['scripts-present', 'pipe-to-shell'],
-    total: 67.5,
+    total: 58.98,
   },
   {
     signals: {
+      stars: 300,
+      starTrend: 0,
+      adoption: 0,
+      sentiment: 0.5,
       release: true,
       transportDeclared: true,
       versionPinned: true,
@@ -1973,7 +2008,7 @@ const expectedScores = [
       namespaceMatches: true,
     },
     flags: ['mcp-remote', 'mcp-secrets-required'],
-    total: 72.5,
+    total: 64.86,
   },
 ];
 
@@ -1993,7 +2028,7 @@ it('counts the concern flags in the index row and shows the official listing on 
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
-    score: 65.3,
+    score: 57.93,
     flagCount: 5,
     listedOfficial: true,
   });
@@ -2099,8 +2134,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '1.2.0', total: 68 },
-        { date: '2027-02-10', rubric: '1.2.0', total: 65 },
+        { date: '2026-11-16', rubric: '2.1.0', total: 59 },
+        { date: '2027-02-10', rubric: '2.1.0', total: 57 },
       ],
     },
   });
@@ -2133,11 +2168,11 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersions: { ...versions(2), skill: 3 },
     rubricVersions: {
       marketplace: '1.1.0',
-      plugin: '1.4.0',
-      skill: '1.2.0',
+      plugin: '2.0.0',
+      skill: '2.1.0',
       agent: '1.1.0',
       hook: '1.1.0',
-      'mcp-server': '1.0.0',
+      'mcp-server': '2.0.0',
       'output-style': '1.1.0',
     },
     sources: [

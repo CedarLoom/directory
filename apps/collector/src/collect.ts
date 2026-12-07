@@ -1,3 +1,4 @@
+import { popularityFile } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -24,6 +25,7 @@ import { type SummarySettings, summarize } from './item-summaries.ts';
 import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
 import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
+import { starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
@@ -258,11 +260,17 @@ function holderOf({ id, container }: Located, { locations, licenses, shared }: C
   return location === undefined ? undefined : { location, license: licenses.get(container) };
 }
 
+function previousTrend(previous: DataFiles, repository: string, stars: number, runDate: string): number {
+  const text = previous.get(`popularity/${repository}.json`);
+  if (text === undefined) return 0;
+  return starTrend30d(popularityFile.parse(JSON.parse(text)), stars, runDate);
+}
+
 /**
  * Builds a record, with the manifest license of the plugin that holds the item, or logs a refusal when its facts do not
  * fit the record, its license is unknown or its plugin's manifest is too large or no JSON object.
  */
-function recordBuilder(runDate: string, refuse: Refuse, containers: Containers): Build {
+function recordBuilder(runDate: string, refuse: Refuse, containers: Containers, previous: DataFiles): Build {
   return (input) => {
     const { id, location } = input.candidate;
     const holder = holderOf(input.candidate, containers);
@@ -271,13 +279,15 @@ function recordBuilder(runDate: string, refuse: Refuse, containers: Containers):
       refuse(id, new Error(unreadManifest[manifest]));
       return 'refused';
     }
+    const starTrend = previousTrend(previous, repositoryId(location), input.facts.stars, runDate);
     try {
       // An item lives in its plugin's repository, so the same path is the plugin's own folder.
       return buildRecord(
         holder === undefined
-          ? input
+          ? { ...input, starTrend }
           : {
               ...input,
+              starTrend,
               containerLicense: manifest?.license,
               inContainerFolder: holder.location.path === location.path,
             },
@@ -1199,7 +1209,7 @@ export async function collect(
   client: HttpClient,
   options: CollectOptions,
 ): Promise<{ report: RunReport; files: Map<string, string> }> {
-  const { log, runAt } = options;
+  const { log, runAt, previous } = options;
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
@@ -1208,7 +1218,7 @@ export async function collect(
   const reading: Reading = {
     client,
     refuse,
-    build: recordBuilder(runDate, refuse, containers),
+    build: recordBuilder(runDate, refuse, containers, previous),
     containers,
     skillTexts: new Map(),
   };
