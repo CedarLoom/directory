@@ -6,7 +6,7 @@ function readHooks(file: object) {
   return events === undefined ? undefined : hookFacts(events);
 }
 
-it('reads a .* matcher as match-all and a command with args as exec', () => {
+it('reads a .* matcher as match-all and handler types from the file', () => {
   const file = {
     hooks: {
       Stop: [{ hooks: [{ type: 'prompt' }] }],
@@ -16,7 +16,6 @@ it('reads a .* matcher as match-all and a command with args as exec', () => {
   expect(readHooks(file)).toEqual({
     events: ['Stop', 'PreToolUse'],
     handlerTypes: ['command', 'prompt'],
-    commandForms: ['exec'],
     matcherBreadth: 'match-all',
     networkIndicator: false,
   });
@@ -41,7 +40,6 @@ it('reads the other handlers of a file that holds a handler type it does not kno
   expect(readHooks(file)).toEqual({
     events: ['Stop'],
     handlerTypes: ['command'],
-    commandForms: ['shell'],
     matcherBreadth: 'none',
     networkIndicator: true,
   });
@@ -63,7 +61,6 @@ it('reads no facts from the handlers of an event key that is no keyword', () => 
   expect(hookFacts(inlineHookEvents(inline))).toEqual({
     events: [],
     handlerTypes: [],
-    commandForms: [],
     matcherBreadth: 'none',
     networkIndicator: false,
   });

@@ -134,8 +134,8 @@ async function fill(
   return round(0, limit, rounds);
 }
 
-function countByKind(items: readonly { kind: ItemKind }[]): Record<ItemKind, number> {
-  const counts: Record<ItemKind, number> = {
+function countByKind(items: readonly { kind: Candidate['kind'] }[]): RunReport['items'] {
+  const counts: RunReport['items'] = {
     marketplace: 0,
     plugin: 0,
     skill: 0,
@@ -442,7 +442,7 @@ function pluginReader(reading: Reading, found: Candidate[]) {
         ? componentItems(manifest, read)
         : undefined;
     });
-    // A plugin refused for its component reads holds no items: none in any folder and no hooks file.
+    // A plugin refused for its component reads holds no skills.
     const held = inspections.map((inspection, index) => {
       const read = components[index];
       return read === 'too-large' || read instanceof Error ? undefined : inspection;
@@ -561,18 +561,13 @@ function skillReader(reading: Reading) {
   };
 }
 
-/**
- * Builds the records of a batch of MCP servers, whose facts were read with their candidates, after reading the
- * manifest license of each plugin that holds one and that no inspection read.
- */
-function serverReader(reading: Reading) {
-  return async (batch: readonly Ranked[]): Promise<Read[]> => {
-    await readManifestLicenses(reading, batch);
-    return batch.map(({ candidate, facts }): Read => {
+/** Builds the records of a batch of MCP servers, whose facts were read with their candidates. */
+function serverReader({ build }: Reading) {
+  return async (batch: readonly Ranked[]): Promise<Read[]> =>
+    batch.map(({ candidate, facts }): Read => {
       const { mcpServer } = candidate;
-      return mcpServer === undefined ? undefined : reading.build({ kind: 'mcp-server', candidate, facts, mcpServer });
+      return mcpServer === undefined ? undefined : build({ kind: 'mcp-server', candidate, facts, mcpServer });
     });
-  };
 }
 
 /**
@@ -759,7 +754,7 @@ async function itemRecords(
   const read = (kind: (typeof rankedKinds)[number], items: readonly Ranked[], limit: number) =>
     kind === 'skill'
       ? fill(items, limit, skillReader(reading))
-      : // A refill reads only manifests not read before, each once, so it needs no bound.
+      : // A refill reads no files, so it needs no bound.
         fill(items, limit, serverReader(reading), Number.POSITIVE_INFINITY);
   // A plugin the final merge refused for its id loses the record built before items of the other kinds joined.
   const survivors = new Set(candidates.flatMap(({ kind, id }) => (kind === 'plugin' ? [id] : [])));

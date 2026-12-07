@@ -10,7 +10,7 @@ import {
 } from '@directory/contracts';
 import { currentRubric, type Scorable, type Score, score } from '@directory/scoring';
 import type { z } from 'zod';
-import type { Candidate, Located } from './candidate.ts';
+import type { Located } from './candidate.ts';
 import type { ComponentReads } from './component-reads.ts';
 import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { SkillFolders } from './item-files.ts';
@@ -23,7 +23,7 @@ import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill } from './skill-analyzer.ts';
 
-export type ItemKind = Candidate['kind'];
+export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
 
 /**
  * A record that passed its contract, where the item lives, the repository whose popularity file it points to and that

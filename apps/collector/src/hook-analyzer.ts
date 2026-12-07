@@ -17,7 +17,6 @@ const inlineHooks = z.union([z.object({ hooks: events }), events.transform((hook
 export interface HookFacts {
   events: string[];
   handlerTypes: (typeof handlerTypes)[number][];
-  commandForms: ('shell' | 'exec')[];
   matcherBreadth: 'match-all' | 'specific' | 'none';
   /** A command or its arguments name a download tool or a URL; scored as a flag, not stored as a fact. */
   networkIndicator: boolean;
@@ -87,13 +86,10 @@ export function hookFacts(hooks: HookEvents): HookFacts {
   const groups = handled.flatMap(([event, list]) => list.map((entry) => [event, entry] as const));
   const handlers = groups.flatMap(([, { hooks: list }]) => list);
   const commands = handlers.filter(({ type }) => type === 'command');
-  // A command with an `args` list runs without a shell.
-  const forms = new Set(commands.map(({ args }) => (Array.isArray(args) ? 'exec' : 'shell')));
   const types = new Set(handlers.map(({ type }) => type));
   return {
     events: handled.map(([event]) => event),
     handlerTypes: handlerTypes.filter((type) => types.has(type)),
-    commandForms: (['shell', 'exec'] as const).filter((form) => forms.has(form)),
     matcherBreadth: matcherBreadth(groups),
     networkIndicator: commands
       .flatMap(({ command, args }) => (Array.isArray(args) ? [command].concat(args) : [command]))

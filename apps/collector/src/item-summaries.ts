@@ -83,13 +83,9 @@ const systemPrompt = [
 ].join(' ');
 
 const sourceNames: Record<ItemKind, string> = {
-  marketplace: 'README',
   plugin: 'README',
   skill: 'SKILL.md',
-  agent: 'agent file',
-  hook: 'README',
   'mcp-server': 'README',
-  'output-style': 'output style file',
 };
 
 /** The source text cut to the input cap at a character boundary. */
@@ -321,7 +317,7 @@ export interface SummaryOptions {
   previous: DataFiles;
   /** The run's start as an ISO date-time. */
   generatedAt: string;
-  /** The source text of each record, undefined where it has none: its README, its SKILL.md or its own file. */
+  /** The source text of each record, undefined where it has none: its README or its SKILL.md. */
   readSources: (records: readonly ItemRecord[]) => Promise<(string | undefined)[]>;
   /** The description of the record's repository: third-party prose that the model reads and no record holds. */
   describe: (record: ItemRecord) => string | undefined;
