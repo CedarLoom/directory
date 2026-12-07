@@ -114,19 +114,14 @@ const common = {
       rubric: z.strictObject({ kind, version: semver }),
       total: z.number().min(0).max(100),
       parts: z.array(
-        z
-          .strictObject({
-            signal: keyword,
-            points: z.number().min(0),
-            max: z.number().min(0),
-            closedGate: keyword
-              .optional()
-              .describe('The gate signal of the rubric that was not true or above 0, so the signal gave 0 points.'),
-          })
-          .refine(
-            (part) => part.closedGate === undefined || part.points === 0,
-            'A part with a closed gate has 0 points.',
-          ),
+        z.strictObject({
+          signal: keyword,
+          points: z.number().min(0),
+          max: z.number().min(0),
+          closedGate: keyword
+            .optional()
+            .describe('The gate signal of the rubric that was not true or above 0, so the signal gave 0 points.'),
+        }),
       ),
     })
     .optional()
@@ -137,145 +132,181 @@ const common = {
   changedAt: date,
 };
 
+// Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
+function closedGatesScoreNothing(
+  record: {
+    schemaVersion: 1 | 2;
+    score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
+  },
+  context: z.RefinementCtx,
+): void {
+  if (record.schemaVersion !== 2) return;
+  for (const [index, part] of (record.score?.parts ?? []).entries())
+    if (part.closedGate !== undefined && part.points > 0)
+      context.addIssue({
+        code: 'custom',
+        message: 'A part with a closed gate has 0 points.',
+        path: ['score', 'parts', index],
+      });
+}
+
 // Token figures are estimates: characters divided by 4.
 const tokens = z.strictObject({ metadata: count, body: count });
 const toolClass = z.enum(['read', 'write', 'bash', 'web', 'mcp', 'agent', 'other']);
 // Ten names keep a record and its item page short; the component counts hold the full number.
 export const maxComponentNames = 10;
 const componentNames = z.array(itemName).max(maxComponentNames);
-export const marketplaceRecord = z.strictObject({
-  ...common,
-  kind: z.literal('marketplace'),
-  pluginCount: count,
-  sourceKinds: z.record(sourceKind, count),
-  pinnedShare: share,
-  ownerType: z.enum(['user', 'organization']),
-});
+export const marketplaceRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('marketplace'),
+    pluginCount: count,
+    sourceKinds: z.record(sourceKind, count),
+    pinnedShare: share,
+    ownerType: z.enum(['user', 'organization']),
+  })
+  .superRefine(closedGatesScoreNothing);
 
-export const pluginRecord = z.strictObject({
-  ...common,
-  kind: z.literal('plugin'),
-  version: versionLabel.optional(),
-  components: z.strictObject({
-    skills: count,
-    agents: count,
-    commands: count,
-    hooksByEvent: countPerAuthorKey,
-    mcpServersByTransport: z.partialRecord(z.enum(['stdio', 'http', 'sse']), count),
-    lspServers: count,
-    outputStyles: count,
-    monitors: count,
-    binFiles: count,
-  }),
-  componentNames: z
-    .strictObject({
-      skills: componentNames,
-      agents: componentNames,
-      commands: componentNames,
-      mcpServers: componentNames,
-    })
-    .optional()
-    .describe(
-      'The first ten names in code unit order of each kind of component that passes the item name pattern: the folder of each skill, the file stem of each agent and command, the key of a command in a `commands` map, and the key of each MCP server.',
-    ),
-  requestedTools: z
-    .strictObject({
-      toolClasses: z.array(toolClass),
-      agentInheritsAllTools: z
-        .boolean()
-        .describe('An agent of the plugin declares no `tools`, so it inherits every tool of the session.'),
-    })
-    .optional()
-    .describe(
-      'The tool classes the `allowed-tools` of the plugin skills and the `tools` of its agents name, together; absent when a SKILL.md or agent file of the plugin could not be read.',
-    ),
-  codexSupport: z
-    .boolean()
-    .optional()
-    .describe(
-      'The plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest (https://developers.openai.com/plugins/build/plugins); false means only that this was not shown, as the portable root `plugin.json` that Codex also reads is not counted.',
-    ),
-  dependencies: z.array(itemId),
-  hasEvals: z.boolean(),
-  sourceKind,
-  pin,
-  installs: z
-    .array(
-      z.strictObject({
-        marketplace: itemId.describe('The id of the marketplace, as `listedIn` holds it.'),
-        repository: githubRepository.describe('The repository that `/plugin marketplace add` names.'),
-        name: itemName.describe('The `name` of the marketplace file, which `/plugin install <plugin>@<name>` names.'),
-        plugin: itemName.describe('The name of the marketplace entry, which `/plugin install <plugin>@<name>` names.'),
-      }),
-    )
-    .optional()
-    .describe('The marketplaces on GitHub that list the plugin, by id, with what their install commands name.'),
-});
+export const pluginRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('plugin'),
+    version: versionLabel.optional(),
+    components: z.strictObject({
+      skills: count,
+      agents: count,
+      commands: count,
+      hooksByEvent: countPerAuthorKey,
+      mcpServersByTransport: z.partialRecord(z.enum(['stdio', 'http', 'sse']), count),
+      lspServers: count,
+      outputStyles: count,
+      monitors: count,
+      binFiles: count,
+    }),
+    componentNames: z
+      .strictObject({
+        skills: componentNames,
+        agents: componentNames,
+        commands: componentNames,
+        mcpServers: componentNames,
+      })
+      .optional()
+      .describe(
+        'The first ten names in code unit order of each kind of component that passes the item name pattern: the folder of each skill, the file stem of each agent and command, the key of a command in a `commands` map, and the key of each MCP server.',
+      ),
+    requestedTools: z
+      .strictObject({
+        toolClasses: z.array(toolClass),
+        agentInheritsAllTools: z
+          .boolean()
+          .describe('An agent of the plugin declares no `tools`, so it inherits every tool of the session.'),
+      })
+      .optional()
+      .describe(
+        'The tool classes the `allowed-tools` of the plugin skills and the `tools` of its agents name, together; absent when a SKILL.md or agent file of the plugin could not be read.',
+      ),
+    codexSupport: z
+      .boolean()
+      .optional()
+      .describe(
+        'The plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest (https://developers.openai.com/plugins/build/plugins); false means only that this was not shown, as the portable root `plugin.json` that Codex also reads is not counted.',
+      ),
+    dependencies: z.array(itemId),
+    hasEvals: z.boolean(),
+    sourceKind,
+    pin,
+    installs: z
+      .array(
+        z.strictObject({
+          marketplace: itemId.describe('The id of the marketplace, as `listedIn` holds it.'),
+          repository: githubRepository.describe('The repository that `/plugin marketplace add` names.'),
+          name: itemName.describe('The `name` of the marketplace file, which `/plugin install <plugin>@<name>` names.'),
+          plugin: itemName.describe(
+            'The name of the marketplace entry, which `/plugin install <plugin>@<name>` names.',
+          ),
+        }),
+      )
+      .optional()
+      .describe('The marketplaces on GitHub that list the plugin, by id, with what their install commands name.'),
+  })
+  .superRefine(closedGatesScoreNothing);
 
-export const skillRecord = z.strictObject({
-  ...common,
-  kind: z.literal('skill'),
-  frontmatterFields: authorKeys,
-  bodyLines: count,
-  tokens,
-  allowedTools: z.array(toolClass),
-  codexSupport: z
-    .boolean()
-    .optional()
-    .describe(
-      'The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.',
-    ),
-  files: z.strictObject({ scripts: count, references: count, assets: count }),
-  copyFrom: z
-    .strictObject({
-      repository: githubRepository,
-      path: relativePath.describe('The skill folder in the repository; empty for the repository root.'),
-      commit: gitSha,
-    })
-    .optional()
-    .describe(
-      'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
-    ),
-});
+export const skillRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('skill'),
+    frontmatterFields: authorKeys,
+    bodyLines: count,
+    tokens,
+    allowedTools: z.array(toolClass),
+    codexSupport: z
+      .boolean()
+      .optional()
+      .describe(
+        'The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.',
+      ),
+    files: z.strictObject({ scripts: count, references: count, assets: count }),
+    copyFrom: z
+      .strictObject({
+        repository: githubRepository,
+        path: relativePath.describe('The skill folder in the repository; empty for the repository root.'),
+        commit: gitSha,
+      })
+      .optional()
+      .describe(
+        'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
+      ),
+  })
+  .superRefine(closedGatesScoreNothing);
 
-export const agentRecord = z.strictObject({
-  ...common,
-  kind: z.literal('agent'),
-  toolsDeclared: z.boolean(),
-  toolClasses: z.array(toolClass),
-  modelSet: z.boolean(),
-  tokens,
-});
+export const agentRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('agent'),
+    toolsDeclared: z.boolean(),
+    toolClasses: z.array(toolClass),
+    modelSet: z.boolean(),
+    tokens,
+  })
+  .superRefine(closedGatesScoreNothing);
 
-export const hookRecord = z.strictObject({
-  ...common,
-  kind: z.literal('hook'),
-  events: authorKeys,
-  handlerTypes: z.array(z.enum(['command', 'http', 'prompt', 'agent'])),
-  commandForms: z.array(z.enum(['shell', 'exec'])),
-  matcherBreadth: z.enum(['match-all', 'specific', 'none']),
-});
+export const hookRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('hook'),
+    events: authorKeys,
+    handlerTypes: z.array(z.enum(['command', 'http', 'prompt', 'agent'])),
+    commandForms: z.array(z.enum(['shell', 'exec'])),
+    matcherBreadth: z.enum(['match-all', 'specific', 'none']),
+  })
+  .superRefine(closedGatesScoreNothing);
 
-export const mcpServerRecord = z.strictObject({
-  ...common,
-  kind: z.literal('mcp-server'),
-  name: registryName.describe('The registry name of the MCP server, `<namespace>/<name>`.'),
-  links: links.extend({ registry: httpsUrl }),
-  version: versionLabel.optional().describe('The registry version; absent when it is no version label.'),
-  registryStatus: z.enum(['active', 'deprecated']),
-  transports: z.array(z.enum(['stdio', 'streamable-http', 'sse'])),
-  packageRegistryTypes: z.array(z.enum(['npm', 'pypi', 'oci', 'nuget', 'mcpb', 'cargo'])),
-  versionPinned: z.boolean().describe('Every package names an exact version; also true for a server without packages.'),
-  requiredSecrets: count,
-  remoteHosts: count,
-});
+export const mcpServerRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('mcp-server'),
+    name: registryName.describe('The registry name of the MCP server, `<namespace>/<name>`.'),
+    links: links.extend({ registry: httpsUrl }),
+    version: versionLabel.optional().describe('The registry version; absent when it is no version label.'),
+    registryStatus: z.enum(['active', 'deprecated']),
+    transports: z.array(z.enum(['stdio', 'streamable-http', 'sse'])),
+    packageRegistryTypes: z.array(z.enum(['npm', 'pypi', 'oci', 'nuget', 'mcpb', 'cargo'])),
+    versionPinned: z
+      .boolean()
+      .describe('Every package names an exact version; also true for a server without packages.'),
+    requiredSecrets: count,
+    remoteHosts: count,
+  })
+  .superRefine(closedGatesScoreNothing);
 
-export const outputStyleRecord = z.strictObject({
-  ...common,
-  kind: z.literal('output-style'),
-  tokens: count,
-  frontmatterFields: authorKeys,
-});
+export const outputStyleRecord = z
+  .strictObject({
+    ...common,
+    kind: z.literal('output-style'),
+    tokens: count,
+    frontmatterFields: authorKeys,
+  })
+  .superRefine(closedGatesScoreNothing);
 
 /** A record of any kind. */
 export type ItemRecord = z.infer<

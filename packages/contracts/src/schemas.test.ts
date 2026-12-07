@@ -124,13 +124,17 @@ describe.each(records)('%s record', (_kind, schema, fixture) => {
 });
 
 describe.each(records)('%s score', (_kind, schema, fixture) => {
-  it('refuses points beside a closed gate', () =>
-    expect(
-      schema.safeParse({
-        ...fixture,
-        score: { ...fixture.score, parts: [{ signal: 'hasEvals', points: 5, max: 5, closedGate: 'hasComponents' }] },
-      }).error?.issues,
-    ).toMatchObject([{ code: 'custom', path: ['score', 'parts', 0] }]));
+  const gated = (schemaVersion: number) => ({
+    ...fixture,
+    schemaVersion,
+    score: { ...fixture.score, parts: [{ signal: 'hasEvals', points: 5, max: 5, closedGate: 'hasComponents' }] },
+  });
+
+  it('refuses points beside a closed gate from schemaVersion 2 on', () =>
+    expect([schema.safeParse(gated(1)).error, schema.safeParse(gated(2)).error?.issues]).toMatchObject([
+      undefined,
+      [{ code: 'custom', path: ['score', 'parts', 0] }],
+    ]));
 });
 
 type Path = readonly (string | number)[];
