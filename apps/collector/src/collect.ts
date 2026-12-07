@@ -1,5 +1,6 @@
 import { ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
+import { byCodeUnits } from './code-unit-order.ts';
 import { type DataFiles, dataFiles } from './data-files.ts';
 import { applyExclusions, type Exclusions } from './exclusions.ts';
 import type { Repository } from './github-contents.ts';
@@ -184,7 +185,24 @@ interface Containers {
    * The shared folder of each item, by its id, found where several plugins share a folder and so held by none; the
    * folder's manifest, without any entry license, still gives its license.
    */
-  shared: Map<string, Holder>;
+  shared: Map<string, SharedHolder>;
+}
+
+/** A shared folder as the listed plugin `plugin` read it, at that plugin's ref, or as topic search read it, at HEAD. */
+interface SharedHolder extends Holder {
+  plugin?: string;
+}
+
+/**
+ * Records the shared folder of an item: as the listed plugin first in code-unit order of its id read it, else as topic
+ * search read it, so the license does not depend on which read ends first.
+ */
+function share(shared: Map<string, SharedHolder>, id: string, holder: SharedHolder): void {
+  const held = shared.get(id);
+  const first =
+    held === undefined ||
+    (holder.plugin !== undefined && (held.plugin === undefined || byCodeUnits(holder.plugin, held.plugin) < 0));
+  if (first) shared.set(id, holder);
 }
 
 /** The ids of the plugins at each folder, by the folder's id. */
@@ -344,16 +362,16 @@ function unshare(
   { folders, shared }: Containers,
 ): Candidate[] {
   const holders = new Map(
-    batch.flatMap(({ candidate: { id, location } }, index): [string, Holder][] => {
+    batch.flatMap(({ candidate: { id, location } }, index): [string, SharedHolder][] => {
       const inspection = inspected.inspections[index];
       if (typeof inspection !== 'object' || folders.get(locationId(location))?.length === 1) return [];
-      return [[id, { location, license: manifestLicense(inspection.files.manifest, undefined) }]];
+      return [[id, { location, license: manifestLicense(inspection.files.manifest, undefined), plugin: id }]];
     }),
   );
   return inspected.found.map(({ container, ...item }) => {
     const holder = container === undefined ? undefined : holders.get(container);
     if (holder === undefined) return container === undefined ? item : { ...item, container };
-    shared.set(item.id, holder);
+    share(shared, item.id, holder);
     return item;
   });
 }
@@ -502,7 +520,7 @@ function fileInput(
 
 /**
  * Reads the manifest license of each plugin that holds an item of the batch and that no inspection read, such as a
- * plugin outside the selection whose marketplace entry lists skills.
+ * plugin outside the selection whose marketplace entry lists items.
  */
 async function readManifestLicenses({ client, containers }: Reading, batch: readonly Ranked[]): Promise<void> {
   const { locations, entryLicenses, licenses } = containers;
@@ -690,7 +708,7 @@ async function inspectTopics(
 
 /**
  * The items found in the topic repositories, with the plugin that holds them as their container, like a listed plugin's;
- * the plugin of a one-plugin marketplace and the skills its entry lists keep the ids and container of their listing.
+ * the plugin of a one-plugin marketplace and the items its entry lists keep the ids and container of their listing.
  */
 function topicItems(containers: Containers, { places, inspections, found }: Awaited<ReturnType<typeof inspectTopics>>) {
   const holders = new Map<string, string | Holder>();
@@ -703,12 +721,12 @@ function topicItems(containers: Containers, { places, inspections, found }: Awai
     const holder = candidate.location === undefined ? undefined : holders.get(repositoryId(candidate.location));
     if (isListing(candidate) || candidate.kind === 'marketplace' || holder === undefined) continue;
     if (typeof holder === 'string') candidate.container = holder;
-    else containers.shared.set(candidate.id, holder);
+    else share(containers.shared, candidate.id, holder);
   }
   return found;
 }
 
-/** A plugin a marketplace entry names or a skill it lists, as opposed to an item found in a folder. */
+/** A plugin a marketplace entry names or an item it lists, as opposed to an item found in a folder. */
 function isListing({ kind, listedIn }: Candidate): boolean {
   return kind === 'plugin' || (kind !== 'marketplace' && listedIn.length > 0);
 }
@@ -834,7 +852,7 @@ async function topicSearch(client: HttpClient, { topics, excluded }: CollectOpti
 }
 
 /**
- * The source candidates with the plugin of each topic repository's one-plugin marketplace and the skills its entry lists,
+ * The source candidates with the plugin of each topic repository's one-plugin marketplace and the items its entry lists,
  * after adding the facts and current name of a repository such a plugin lives in that no other candidate named; each
  * repository goes by its current name, so the listings of a renamed one join.
  */

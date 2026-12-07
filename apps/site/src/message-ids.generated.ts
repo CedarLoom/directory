@@ -251,6 +251,7 @@ declare module '@lingui/core' {
       | 'method.bandFrom'
       | 'method.bands'
       | 'method.catalogs'
+      | 'method.containerLicenseFacts'
       | 'method.contentFacts.code'
       | 'method.contentFacts.codex'
       | 'method.contentFacts.names'

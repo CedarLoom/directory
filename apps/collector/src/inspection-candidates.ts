@@ -134,7 +134,7 @@ function itemPaths(place: InspectedPlace, inspection: Inspection, components: Co
 }
 
 /**
- * The marketplace and, when it lists one plugin, that entry's plugin and the skills it lists, as a marketplace of one
+ * The marketplace and, when it lists one plugin, that entry's plugin and the items it lists, as a marketplace of one
  * plugin is shown as that plugin.
  */
 function marketplaceCandidates(place: InspectedPlace, text: string, refuse: Refuse): Candidate[] {

@@ -356,24 +356,35 @@ function LicenseFacts() {
       plugin; a skill's own license field still applies, and so does a license file in a skill's folder other than the
       plugin's. A plugin manifest's license field that states a license applies to these items as well when GitHub names
       no license at the repository root, again after a skill's own license field and a license file in a skill's folder
-      other than the plugin's. A repository found by topic search is the plugin of its items when it is the one plugin
-      listed at its root or, with none listed, has a plugin manifest; an item in a folder several listed plugins share
-      belongs to the one whose entry lists it, else to none, with the license of the folder's plugin manifest. An item
-      whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not listed, as its license
-      cannot be read. For a plugin in its marketplace's own repository, the license field of its marketplace entry is
-      read as the manifest's when it has no plugin.json or one with an empty or no license field, also when another
-      marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a plugin in another
-      repository is not read, as a marketplace may hold no rights to grant that plugin's license. A blank field and one
-      that holds NOASSERTION state nothing, so the next of these sources applies. A blank, NOASSERTION or withholding
-      license field does not count as filled, neither for a skill's license field nor among a plugin's manifest fields.
-      A field that holds the full name of a license in the SPDX License List 3.29, other than a deprecated one, such as
-      MIT License, in any case and spacing, is recorded with that license's SPDX id. A field that holds neither such a
-      name nor an SPDX expression of listed license and exception ids, such as one with a LicenseRef or The MIT License,
-      is recorded without an SPDX id. A license file in the item's folder is recorded with the SPDX id of the license
-      whose template in the SPDX License List 3.29 its text matches once whitespace, case, dash and quote styles, the
-      spaces next to punctuation, title lines that hold only words of the license's name or id and a version, and
-      copyright notices are set aside as the SPDX matching guidelines describe; the templates are those of the licenses
-      GitHub detects, their earlier versions and other licenses items state.
+      other than the plugin's. A blank field and one that holds NOASSERTION state nothing, so the next of these sources
+      applies. A blank, NOASSERTION or withholding license field does not count as filled, neither for a skill's license
+      field nor among a plugin's manifest fields. A field that holds the full name of a license in the SPDX License List
+      3.29, other than a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's
+      SPDX id. A field that holds neither such a name nor an SPDX expression of listed license and exception ids, such
+      as one with a LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder
+      is recorded with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once
+      whitespace, case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the
+      license's name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe;
+      the templates are those of the licenses GitHub detects, their earlier versions and other licenses items state.
+    </Trans>
+  );
+}
+
+/** Which plugin holds an item found in a plugin's folder, so whose manifest gives its license. */
+function ContainerLicenseFacts() {
+  return (
+    <Trans id="method.containerLicenseFacts">
+      A repository found by topic search is the plugin of its items when it is the one plugin listed at its root or,
+      with none listed, has a plugin manifest; an item in a folder several listed plugins share belongs to the one whose
+      entry lists it, a skill folder in its skills, an agent file in its agents and an output style file in its output
+      styles, but no file of a folder named in its output styles, else to none, with the license of the folder's plugin
+      manifest at the ref of the listed plugin first in code-unit order of id among those the run reads, else at the
+      default branch as topic search reads it. A hooks file in such a folder belongs to none, as an entry holds its
+      hooks inline. An item whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not
+      listed, as its license cannot be read. For a plugin in its marketplace's own repository, the license field of its
+      marketplace entry is read as the manifest's when it has no plugin.json or one with an empty or no license field,
+      also when another marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a
+      plugin in another repository is not read, as a marketplace may hold no rights to grant that plugin's license.
     </Trans>
   );
 }
@@ -453,6 +464,9 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
         </Text>
         <Text>
           <LicenseNoticeFacts />
+        </Text>
+        <Text>
+          <ContainerLicenseFacts />
         </Text>
       </details>
     </section>
