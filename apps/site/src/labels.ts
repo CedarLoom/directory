@@ -17,23 +17,15 @@ import type { SortId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
 export const kindLabels = {
-  marketplace: msg({ id: 'kind.marketplace', message: 'Catalog' }),
-  plugin: msg({ id: 'kind.plugin', message: 'Plugin' }),
   skill: msg({ id: 'kind.skill', message: 'Skill' }),
-  agent: msg({ id: 'kind.agent', message: 'Agent' }),
-  hook: msg({ id: 'kind.hook', message: 'Hook' }),
+  plugin: msg({ id: 'kind.plugin', message: 'Plugin' }),
   'mcp-server': msg({ id: 'kind.mcp-server', message: 'MCP server' }),
-  'output-style': msg({ id: 'kind.output-style', message: 'Output style' }),
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const kindPluralLabels = {
-  marketplace: msg({ id: 'kinds.marketplace', message: 'Catalogs' }),
-  plugin: msg({ id: 'kinds.plugin', message: 'Plugins' }),
   skill: msg({ id: 'kinds.skill', message: 'Skills' }),
-  agent: msg({ id: 'kinds.agent', message: 'Agents' }),
-  hook: msg({ id: 'kinds.hook', message: 'Hooks' }),
+  plugin: msg({ id: 'kinds.plugin', message: 'Plugins' }),
   'mcp-server': msg({ id: 'kinds.mcp-server', message: 'MCP servers' }),
-  'output-style': msg({ id: 'kinds.output-style', message: 'Output styles' }),
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const licenseClassLabels = {
@@ -195,23 +187,15 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   license: msg({ id: 'signal.license', message: 'License' }),
   nameValid: msg({ id: 'signal.nameValid', message: 'Valid name' }),
   descriptionLength: msg({ id: 'signal.descriptionLength', message: 'Description length' }),
-  toolsDeclared: msg({ id: 'signal.toolsDeclared', message: 'Declares its tools' }),
   bodyLines: msg({ id: 'signal.bodyLines', message: 'Body lines' }),
   metadataTokens: msg({ id: 'signal.metadataTokens', message: 'Always-loaded tokens (estimate)' }),
   bodyTokens: msg({ id: 'signal.bodyTokens', message: 'Body tokens (estimate)' }),
   safety: msg({ id: 'signal.safety', message: 'Safety flags' }),
-  matchersSpecific: msg({ id: 'signal.matchersSpecific', message: 'Specific matchers' }),
-  validEntryShare: msg({ id: 'signal.validEntryShare', message: 'Share of valid entries' }),
-  describedShare: msg({ id: 'signal.describedShare', message: 'Share of described entries' }),
-  noDuplicateNames: msg({ id: 'signal.noDuplicateNames', message: 'No duplicate names' }),
   transportDeclared: msg({ id: 'signal.transportDeclared', message: 'Declares its transport' }),
   versionPinned: msg({ id: 'signal.versionPinned', message: 'Exact package versions' }),
   versionLabel: msg({ id: 'signal.versionLabel', message: 'Has a version' }),
   registryActive: msg({ id: 'signal.registryActive', message: 'Active in the MCP Registry' }),
   namespaceMatches: msg({ id: 'signal.namespaceMatches', message: 'Namespace matches the repository' }),
-  nameField: msg({ id: 'signal.nameField', message: 'Has a name field' }),
-  descriptionField: msg({ id: 'signal.descriptionField', message: 'Has a description field' }),
-  tokens: msg({ id: 'signal.tokens', message: 'Tokens (estimate)' }),
   manifestFields: msg({ id: 'signal.manifestFields', message: 'Manifest fields' }),
   noRootClaudeMd: msg({ id: 'signal.noRootClaudeMd', message: 'No CLAUDE.md at the plugin root' }),
   alwaysOnComponents: msg({ id: 'signal.alwaysOnComponents', message: 'Always-on components' }),

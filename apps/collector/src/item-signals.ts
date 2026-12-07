@@ -1,8 +1,7 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
 import type { Scorable } from '@directory/scoring';
-import type { HookFacts, HookFileFacts } from './hook-analyzer.ts';
+import type { HookFacts } from './hook-analyzer.ts';
 import { isLicenseValue } from './license-class.ts';
-import { type MarketplaceEntries, share } from './marketplace-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 
 type Flag = Scorable['flags'][number];
@@ -54,40 +53,6 @@ export function skillAssessment(
   };
 }
 
-export function agentAssessment(facts: FileFacts & { toolsDeclared: boolean }): Assessment {
-  return {
-    signals: {
-      nameValid: validName(facts.declaredName),
-      descriptionLength: facts.descriptionLength,
-      toolsDeclared: facts.toolsDeclared,
-      bodyLines: facts.bodyLines,
-      metadataTokens: facts.tokens.metadata,
-      bodyTokens: facts.tokens.body,
-    },
-    flags: raised([
-      ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
-      ['agent-inherits-all-tools', !facts.toolsDeclared],
-    ]),
-  };
-}
-
-export function outputStyleAssessment(facts: {
-  named: boolean;
-  described: boolean;
-  bodyLines: number;
-  tokens: number;
-}): Assessment {
-  return {
-    signals: {
-      nameField: facts.named,
-      descriptionField: facts.described,
-      bodyLines: facts.bodyLines,
-      tokens: facts.tokens,
-    },
-    flags: [],
-  };
-}
-
 /** The hook flags raised by any of the hook configurations. */
 function hookFlags(configs: readonly HookFacts[]) {
   return [
@@ -96,17 +61,6 @@ function hookFlags(configs: readonly HookFacts[]) {
     ['hook-match-all', configs.some(({ matcherBreadth }) => matcherBreadth === 'match-all')],
     ['hook-http', configs.some(({ handlerTypes }) => handlerTypes.includes('http'))],
   ] as const;
-}
-
-export function hookAssessment(hooks: HookFileFacts): Assessment {
-  return {
-    signals: { matchersSpecific: hooks.matcherBreadth !== 'match-all' },
-    flags: raised([
-      ...hookFlags([hooks]),
-      ['mod-module', hooks.modules > 0],
-      ['network-indicator', hooks.networkIndicator],
-    ]),
-  };
 }
 
 export interface PluginFacts {
@@ -185,20 +139,6 @@ export function pluginAssessment(facts: PluginFacts): Assessment {
       ['install-command-source', facts.source.kind === 'command'],
       ['unpinned-source', facts.source.pin === 'none'],
       ['listed-official-marketplace', facts.listedIn.includes(officialMarketplace)],
-    ]),
-  };
-}
-
-export function marketplaceAssessment({ count, sources, described, duplicateNames }: MarketplaceEntries): Assessment {
-  return {
-    signals: {
-      validEntryShare: share(sources.length, count),
-      describedShare: share(described, count),
-      noDuplicateNames: !duplicateNames,
-    },
-    flags: raised([
-      ['install-command-source', sources.some(({ kind }) => kind === 'command')],
-      ['unpinned-source', sources.some(({ pin }) => pin === 'none')],
     ]),
   };
 }

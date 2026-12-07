@@ -1,4 +1,4 @@
-import { hookRecord, keyword } from '@directory/contracts';
+import { keyword } from '@directory/contracts';
 import { z } from 'zod';
 import { jsonText } from './json-text.ts';
 
@@ -21,11 +21,6 @@ export interface HookFacts {
   matcherBreadth: 'match-all' | 'specific' | 'none';
   /** A command or its arguments name a download tool or a URL; scored as a flag, not stored as a fact. */
   networkIndicator: boolean;
-}
-
-export interface HookFileFacts extends HookFacts {
-  /** The mod modules the hooks file lists; scored as a flag, not stored as a fact. */
-  modules: number;
 }
 
 // A command that fetches or posts over the network; `\b` keeps names such as `curling` out.
@@ -85,17 +80,6 @@ export function handledEvents(hooks: HookEvents): [string, Group[]][] {
   return Object.entries(hooks).filter(
     ([event, list]) => keyword.safeParse(event).success && list.some((entry) => entry.hooks.length > 0),
   );
-}
-
-const recordEvents = z.strictObject({ events: hookRecord.shape.events });
-
-/** The facts of a hooks file; more events than the record holds throw a ZodError. */
-export function analyzeHooks(text: string): HookFileFacts | undefined {
-  const file = jsonText.parse(text);
-  const { hooks } = hooksFile.parse(file);
-  if (hooks === undefined) return undefined;
-  const facts = hookFacts(hooks);
-  return { ...facts, events: recordEvents.parse({ events: facts.events }).events, modules: hookModules([file]) };
 }
 
 export function hookFacts(hooks: HookEvents): HookFacts {

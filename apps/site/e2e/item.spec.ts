@@ -11,9 +11,11 @@ test('an item page shows its score breakdown', async ({ page }) => {
 });
 
 test('a signal that an empty item gets no points for names the gate signal it lacks', async ({ page }) => {
-  await page.goto('/output-style/gh.example-org.terse/');
-  const breakdown = page.getByRole('region', { name: 'Score 50 of 100, rubric 1.1.0' });
-  const tokens = breakdown.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Tokens (estimate)' }) });
+  await page.goto('/skill/gh.quiet-coder.brainstorm-skill.brainstorm/');
+  const breakdown = page.getByRole('region', { name: 'Score 53 of 100, rubric 1.1.0' });
+  const tokens = breakdown
+    .getByRole('row')
+    .filter({ has: page.getByRole('rowheader', { name: 'Body tokens (estimate)' }) });
   await expect(tokens).toContainText('Body lines');
 });
 
@@ -24,16 +26,17 @@ test('on an item page the link to its kind list is not marked as the current pag
   await expect(plugins).not.toHaveAttribute('aria-current');
 });
 
-test.describe('a former catalog address', () => {
-  for (const { from, to } of [
-    { from: '/marketplace/', to: '/catalog/' },
-    { from: '/marketplace/?q=plugins', to: '/catalog/?q=plugins' },
-    { from: '/marketplace/gh.example-org.plugins/', to: '/catalog/gh.example-org.plugins/' },
-    // The fixture lists no catalog of ci-helper's own one-plugin marketplace: it is shown as the plugin.
-    { from: '/marketplace/gh.nightly-build.ci-helper/', to: '/plugin/gh.nightly-build.ci-helper/' },
+test.describe('retired category paths return not found', () => {
+  for (const path of [
+    '/catalog/',
+    '/marketplace/',
+    '/agent/',
+    '/hook/',
+    '/output-style/',
+    '/catalog/gh.example-org.plugins/',
   ])
-    test(`${from} leads to ${to}`, async ({ page }) => {
-      await page.goto(from);
-      await expect(page).toHaveURL(to);
+    test(`${path} shows the not-found page`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
     });
 });

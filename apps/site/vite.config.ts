@@ -8,10 +8,10 @@ import { defineConfig } from 'vite';
 import { flagSummary } from './scripts/flag-summaries.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
 import { codeUses } from './src/code-use.ts';
+import type { ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
-import { movedCatalogs } from './src/moved-catalogs.ts';
-import { kindPaths } from './src/vocabulary.ts';
+import { isListedRow, kindPaths } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
 
@@ -28,13 +28,14 @@ function validatedData() {
     .filter((path) => path.endsWith('.json'))
     .map((path) => path.split(sep).join('/'));
   const index = indexFile.parse(readJson('index.json'));
+  const items = index.items.filter(isListedRow);
   // An item that left the index keeps its history and popularity file, which no page loads: the build checks only its path.
   const used = new Set<string>();
   const tileItems: TileItem[] = [];
   const summaries: Record<string, TopSeverity> = {};
-  const records = [];
-  for (const row of index.items) {
-    const record = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
+  const records: ItemRecord[] = [];
+  for (const row of items) {
+    const record: ItemRecord = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
     records.push(record);
     for (const entry of record.popularity) if ('ref' in entry) used.add(`popularity/${entry.ref}.json`);
     const historyPath = `history/${row.kind}/${row.id}.json`;
@@ -50,21 +51,20 @@ function validatedData() {
   }
   const { runAt } = metaFile.parse(readJson('meta.json'));
   return {
-    index,
+    items,
     tiles: frontTiles(tileItems, runAt),
     summaries,
     uses: codeUses(records),
-    moved: movedCatalogs(index.items, records),
   };
 }
 
-const { index, tiles, summaries, uses, moved } = validatedData();
+const { items, tiles, summaries, uses } = validatedData();
 const pages = [
   '/',
   '/method/',
   '/for-agents/',
   ...Object.values(kindPaths).map((path) => `/${path}/`),
-  ...index.items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),
+  ...items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),
 ].map((path) => ({ path, prerender: { enabled: true } }));
 
 // Anonymous requests from shared runner addresses hit GitHub's rate limit; the test builds run without a token and show no counts.
@@ -79,7 +79,6 @@ export default defineConfig({
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
     'import.meta.env.CODE_USES': JSON.stringify(uses),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
-    'import.meta.env.MOVED_CATALOGS': JSON.stringify(moved),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },

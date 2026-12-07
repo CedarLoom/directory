@@ -14,21 +14,16 @@ export const directoryPaths = {
   systemSkills: 'skills/.system',
   claudeSkills: '.claude/skills',
   agentsSkills: '.agents/skills',
-  agents: 'agents',
-  claudeAgents: '.claude/agents',
-  outputStyles: 'output-styles',
-  claudeOutputStyles: '.claude/output-styles',
   bin: 'bin',
 } as const;
 
 export const manifestPath = '.claude-plugin/plugin.json';
-export const hooksPath = 'hooks/hooks.json';
 
 /** The layout files an inspection reads, by key. */
 export const filePaths = {
   manifest: manifestPath,
   marketplace: '.claude-plugin/marketplace.json',
-  hooks: hooksPath,
+  hooks: 'hooks/hooks.json',
   mcp: '.mcp.json',
   lsp: '.lsp.json',
   monitors: 'monitors/monitors.json',
@@ -60,7 +55,7 @@ export function fileRead(file: z.infer<typeof blob> | undefined): FileRead {
   return text === undefined ? {} : { text };
 }
 
-/** What one location holds of the plugin, skill, agent and marketplace layout. */
+/** What one location holds of the plugin, skill and marketplace layout. */
 export interface Inspection {
   directories: Partial<Record<DirectoryKey, Entry[]>>;
   /** The text of each layout file; a binary file has none. */

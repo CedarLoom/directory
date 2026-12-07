@@ -9,7 +9,6 @@ import {
 import { ZodError } from 'zod';
 import type { Candidate } from './candidate.ts';
 import { readRepositoryFile, type Repository } from './github-contents.ts';
-import type { FileKind } from './inspection-candidates.ts';
 import {
   entryNameId,
   type GitHubLocation,
@@ -22,7 +21,6 @@ import {
 import type { HttpClient } from './http-client.ts';
 import { issueSummary } from './issue-summary.ts';
 import { jsonText } from './json-text.ts';
-import { entrySources } from './marketplace-analyzer.ts';
 import { licenseField } from './plugin-analyzer.ts';
 import type { SourceAdapter, SourceResult } from './source-adapter.ts';
 
@@ -38,13 +36,13 @@ interface Listing {
   name: string;
 }
 
-/** A skill folder, agent file or output style file an entry lists, named by its folder or file stem. */
-function componentCandidate(kind: FileKind, location: GitHubLocation, container: string, listing: Listing): Candidate {
+/** A skill folder an entry lists, named by its folder. */
+function skillCandidate(location: GitHubLocation, container: string, listing: Listing): Candidate {
   const base = location.path.split('/').at(-1) ?? '';
   return {
-    kind,
+    kind: 'skill',
     id: locationId(location),
-    name: itemName.parse(kind === 'skill' ? base : base.slice(0, -'.md'.length)),
+    name: itemName.parse(base),
     links: { source: locationLink(location) },
     location,
     container,
@@ -62,7 +60,7 @@ function ownLicense(value: unknown, location: GitHubLocation | undefined, listin
   return own ? licenseField(value) : undefined;
 }
 
-/** The plugin of one entry and the skills, agents and output styles it lists; a plugin without a location of its own is identified by its name. */
+/** The plugin of one entry and the skills it lists; a plugin without a location of its own is identified by its name. */
 export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   const entry = marketplaceEntry.parse(raw);
   const source = classifySource(entry.source);
@@ -94,18 +92,13 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
     source,
     ...(license === undefined ? {} : { entryLicense: license }),
   };
-  const listed = (kind: FileKind, paths: readonly string[]) =>
+  const skills =
     location === undefined
       ? []
-      : paths.map((path) =>
-          componentCandidate(kind, { ...location, path: joinPath(location.path, path) }, id, listing),
+      : (entry.skills ?? []).map((path) =>
+          skillCandidate({ ...location, path: joinPath(location.path, path) }, id, listing),
         );
-  return [
-    plugin,
-    ...listed('skill', entry.skills ?? []),
-    ...listed('agent', entry.agents ?? []),
-    ...listed('output-style', entry.outputStyles ?? []),
-  ];
+  return [plugin, ...skills];
 }
 
 async function readMarketplace(
@@ -127,7 +120,7 @@ async function readMarketplace(
       location: marketplace,
       listedIn: [],
       provenance: [source],
-      entries: entrySources(file.plugins),
+      pluginCount: file.plugins.length,
     },
   ];
   let refused = 0;

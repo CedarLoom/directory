@@ -55,7 +55,12 @@ export function PluginContents({ record }: { record: PluginRecord }) {
   const servers = Object.values(components.mcpServersByTransport).reduce((sum, count) => sum + count, 0);
   const rows = [
     { key: 'skills', label: i18n._(kindPluralLabels.skill), names: componentNames?.skills, count: components.skills },
-    { key: 'agents', label: i18n._(kindPluralLabels.agent), names: componentNames?.agents, count: components.agents },
+    {
+      key: 'agents',
+      label: <Trans id="item.agents">Agents</Trans>,
+      names: componentNames?.agents,
+      count: components.agents,
+    },
     {
       key: 'commands',
       label: <Trans id="item.commands">Commands</Trans>,

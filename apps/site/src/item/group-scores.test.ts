@@ -4,7 +4,7 @@ import { groupScores } from './group-scores.ts';
 
 const rubric: Rubric = {
   schemaVersion: 1,
-  kind: 'hook',
+  kind: 'skill',
   version: '1.0.0',
   signals: [
     { id: 'lastPush', group: 'maintenance', max: 10, scale: { type: 'present' } },

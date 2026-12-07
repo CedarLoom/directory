@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest';
-import type { HookFacts } from './hook-analyzer.ts';
-import { type PluginFacts, hookAssessment, pluginAssessment, skillAssessment } from './item-signals.ts';
+import { type PluginFacts, pluginAssessment, skillAssessment } from './item-signals.ts';
 
 const emptyPlugin: PluginFacts = {
   name: 'lint',
@@ -59,20 +58,6 @@ it('flags monitors, LSP servers, mod modules, workflow code and an MCP headers h
       'mcp-remote',
       'mcp-headers-helper',
     ],
-  ]);
-});
-
-it('flags a hooks file that lists mod modules', () => {
-  const hooks: HookFacts = {
-    events: ['Stop'],
-    handlerTypes: ['prompt'],
-    commandForms: [],
-    matcherBreadth: 'none',
-    networkIndicator: false,
-  };
-  expect([hookAssessment({ ...hooks, modules: 0 }).flags, hookAssessment({ ...hooks, modules: 1 }).flags]).toEqual([
-    [],
-    ['mod-module'],
   ]);
 });
 

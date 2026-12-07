@@ -90,15 +90,7 @@ it('reads the official marketplace and refuses an entry with an invalid name', a
         listedIn: [],
         provenance: ['official-marketplace'],
         location: { owner: 'anthropics', repo: 'claude-plugins-official', path: '', ref: 'HEAD' },
-        entries: {
-          count: 3,
-          sources: [
-            { kind: 'path', pin: 'marketplace-commit' },
-            { kind: 'github', pin: 'sha' },
-          ],
-          described: 0,
-          duplicateNames: false,
-        },
+        pluginCount: 3,
       },
       {
         kind: 'plugin',

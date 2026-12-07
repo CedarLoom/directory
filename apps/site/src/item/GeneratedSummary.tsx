@@ -11,12 +11,6 @@ function SourceNote({ kind, model, date }: { kind: ItemRecord['kind']; model: st
         Generated from its SKILL.md by {model} on {date}; it can be wrong.
       </Trans>
     );
-  if (kind === 'agent' || kind === 'output-style')
-    return (
-      <Trans id="item.summaryFromFile">
-        Generated from its own file by {model} on {date}; it can be wrong.
-      </Trans>
-    );
   return (
     <Trans id="item.summaryFromReadme">
       Generated from the README by {model} on {date}; it can be wrong.

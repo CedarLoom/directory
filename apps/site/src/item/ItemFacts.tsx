@@ -119,11 +119,10 @@ function RepositoryFacts({ owner, repo }: { owner: string; repo: string }) {
   );
 }
 
-/** Whether the item runs code, with what that is read from; nothing for a catalog. */
+/** Whether the item runs code, with what that is read from. */
 function CodeFact({ record }: { record: ItemRecord }) {
   const { i18n } = useLingui();
   const use = codeUse(record);
-  if (use === undefined) return null;
   return (
     <GlanceFact label={<Trans id="item.code">Code</Trans>}>
       {i18n._(codeUseLabels[use])}

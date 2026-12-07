@@ -6,7 +6,7 @@ import { applyExclusions, type Exclusions } from './exclusions.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationId, repositoryId } from './github-location.ts';
 import type { HttpClient } from './http-client.ts';
-import { type FileKind, type InspectedPlace, inspectionCandidates } from './inspection-candidates.ts';
+import { type InspectedPlace, inspectionCandidates } from './inspection-candidates.ts';
 import {
   type ComponentItems,
   componentDocuments,
@@ -52,25 +52,15 @@ export interface CollectOptions {
 
 // Records per kind and run, most starred repositories first; it keeps a run well below the request cap.
 export const perKind = 60;
-// Hooks and output styles are fewer; v1 keeps up to 20 of each.
-const perSmallKind = 20;
 // Skills are found by the thousand, at 25 skill files a request.
 const perSkill = 300;
 const perTopic = 30;
 // The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests, and two
 // more per 25 whose root license GitHub cannot name.
 const serverRepositories = 500;
-const kinds = [
-  'marketplace',
-  'plugin',
-  'skill',
-  'agent',
-  'hook',
-  'mcp-server',
-  'output-style',
-] as const satisfies readonly ItemKind[];
-// The kinds read after the marketplaces and plugins, ranked by the stars of their repository.
-const rankedKinds = ['skill', 'agent', 'hook', 'mcp-server', 'output-style'] as const satisfies readonly ItemKind[];
+const listedKinds = ['skill', 'plugin', 'mcp-server'] as const satisfies readonly ItemKind[];
+// The listed kinds read after the plugins, ranked by the stars of their repository.
+const rankedKinds = ['skill', 'mcp-server'] as const satisfies readonly ItemKind[];
 
 function isLocated(candidate: Candidate): candidate is Located {
   return candidate.location !== undefined;
@@ -440,7 +430,7 @@ function pluginReader(reading: Reading, found: Candidate[]) {
     const manifests = inspections.map((inspection) =>
       typeof inspection === 'object' ? readManifest(inspection.files.manifest) : undefined,
     );
-    // Only a plugin that gets a record has its component locations read, and its skills, agents and output styles found there.
+    // Only a plugin that gets a record has its component locations read, and its skills found there.
     const readable = batch.map(({ candidate }, index) => {
       const manifest = manifests[index];
       return candidate.source !== undefined && manifest?.success === true ? manifest.data : undefined;
@@ -507,8 +497,7 @@ function pluginInput(
   };
 }
 
-function fileInput(
-  kind: FileKind,
+function skillInput(
   { candidate, facts }: Ranked,
   read: ItemFile | undefined,
   refuse: Refuse,
@@ -519,15 +508,11 @@ function fileInput(
   }
   const text = read?.file.text;
   if (read === undefined || text === undefined) return undefined;
-  // An internal skill stays out of the index, as the skills CLI does not show it, and frees its place; it still counts
-  // toward its repository's skills, which are capped before any SKILL.md is read.
-  if (kind === 'skill' && internalSkill(text)) return 'refused';
+  // An internal skill stays out of the index, as the skills CLI does not show it, and frees its place.
+  if (internalSkill(text)) return 'refused';
   const { folders, tests, licenseFiles } = read;
   return {
-    input:
-      kind === 'skill'
-        ? { kind, candidate, facts, text, folders, tests, licenseFile: licenseFiles.length > 0 }
-        : { kind, candidate, facts, text },
+    input: { kind: 'skill', candidate, facts, text, folders, tests, licenseFile: licenseFiles.length > 0 },
     licenseFiles,
   };
 }
@@ -558,56 +543,33 @@ async function readManifestLicenses({ client, containers }: Reading, batch: read
   }
 }
 
-/** Reads a batch of skills' SKILL.md, folders and license file, or of agents' or output styles' own files, and builds their records. */
-function fileReader(reading: Reading, kind: FileKind) {
+/** Reads a batch of skills' SKILL.md, folders and license file, and builds their records. */
+function skillReader(reading: Reading) {
   return async (batch: readonly Ranked[]): Promise<Read[]> => {
-    const skill = kind === 'skill';
     const [files] = await Promise.all([
       readItemFiles(
         reading.client,
-        batch.map(({ candidate: { location } }) => ({ location, file: skill ? 'SKILL.md' : '' })),
-        skill,
+        batch.map(({ candidate: { location } }) => ({ location, file: 'SKILL.md' })),
+        true,
       ),
       readManifestLicenses(reading, batch),
     ]);
     return buildRecords(
       reading,
-      batch.map((item, index) => fileInput(kind, item, files[index], reading.refuse)),
+      batch.map((item, index) => skillInput(item, files[index], reading.refuse)),
     );
   };
 }
 
 /**
- * The marketplace records, but none of a one-plugin marketplace whose plugin has a record, as that plugin is shown in its
- * place; one whose plugin gets no record keeps its own, so it stays listed.
- */
-function marketplaceRecords(
-  candidates: readonly Located[],
-  facts: ReadonlyMap<string, RepositoryFacts>,
-  { build, plugins }: { build: Build; plugins: readonly ItemRecord[] },
-): ItemRecord[] {
-  const shownAsPlugin = new Set(plugins.flatMap(({ value }) => value.listedIn));
-  return candidates.flatMap((candidate): ItemRecord[] => {
-    const found = facts.get(repositoryId(candidate.location));
-    const { entries } = candidate;
-    if (candidate.kind !== 'marketplace' || entries === undefined || found === undefined) return [];
-    if (entries.count === 1 && shownAsPlugin.has(candidate.id)) return [];
-    const record = build({ kind: 'marketplace', candidate, facts: found, entries });
-    return record === 'refused' ? [] : [record];
-  });
-}
-
-/**
- * Builds the records of a batch of hooks or MCP servers, whose facts were read with their candidates, after reading the
+ * Builds the records of a batch of MCP servers, whose facts were read with their candidates, after reading the
  * manifest license of each plugin that holds one and that no inspection read.
  */
-function listedReader(reading: Reading) {
+function serverReader(reading: Reading) {
   return async (batch: readonly Ranked[]): Promise<Read[]> => {
     await readManifestLicenses(reading, batch);
     return batch.map(({ candidate, facts }): Read => {
-      const { hooks, mcpServer } = candidate;
-      if (candidate.kind === 'hook')
-        return hooks === undefined ? undefined : reading.build({ kind: 'hook', candidate, facts, hooks });
+      const { mcpServer } = candidate;
       return mcpServer === undefined ? undefined : reading.build({ kind: 'mcp-server', candidate, facts, mcpServer });
     });
   };
@@ -774,17 +736,17 @@ async function pluginRecords(
   return [...selected, ...own];
 }
 
-/** The ids of the marketplaces that list one plugin, which is shown in place of the marketplace. */
+/** The ids of the marketplaces that list one plugin, which is listed unranked. */
 function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
   return new Set(
-    candidates.flatMap(({ kind, id, entries }) => (kind === 'marketplace' && entries?.count === 1 ? [id] : [])),
+    candidates.flatMap(({ kind, id, pluginCount }) => (kind === 'marketplace' && pluginCount === 1 ? [id] : [])),
   );
 }
 
 /**
- * The run's records: every marketplace but a one-plugin one whose plugin has a record, the selected plugins and the most
- * starred items of the other kinds, skills in turns by repository, and every item of the makers' repositories,
- * outside those places; a refused item frees its place, and a built plugin the candidates no longer hold has no record.
+ * The run's records: the selected plugins, the top skills in turns by repository, the most starred MCP servers, and
+ * every listed-kind item of the makers' repositories outside those places; a refused item frees its place, and a built
+ * plugin the candidates no longer hold has no record.
  */
 async function itemRecords(
   reading: Reading,
@@ -794,35 +756,22 @@ async function itemRecords(
     plugins,
   }: { candidates: readonly Located[]; facts: ReadonlyMap<string, RepositoryFacts>; plugins: readonly ItemRecord[] },
 ): Promise<ItemRecord[]> {
-  const read = (kind: ItemKind, items: readonly Ranked[], limit: number) =>
-    kind === 'skill' || kind === 'agent' || kind === 'output-style'
-      ? fill(items, limit, fileReader(reading, kind))
+  const read = (kind: (typeof rankedKinds)[number], items: readonly Ranked[], limit: number) =>
+    kind === 'skill'
+      ? fill(items, limit, skillReader(reading))
       : // A refill reads only manifests not read before, each once, so it needs no bound.
-        fill(items, limit, listedReader(reading), Number.POSITIVE_INFINITY);
+        fill(items, limit, serverReader(reading), Number.POSITIVE_INFINITY);
   // A plugin the final merge refused for its id loses the record built before items of the other kinds joined.
   const survivors = new Set(candidates.flatMap(({ kind, id }) => (kind === 'plugin' ? [id] : [])));
   const shown = plugins.filter(({ id }) => survivors.has(id));
   const { makers, others } = byMakers(candidates);
-  const select = (kind: ItemKind, limit: number) => read(kind, ranked(others, kind, facts), limit);
-  const [skills, agents, hooks, mcpServers, outputStyles, ...makersItems] = await Promise.all([
+  const [skills, mcpServers, ...makersItems] = await Promise.all([
     // A few repositories hold most of the skills found; in turns, a repository's second skill waits for every first one.
     read('skill', inTurns(ranked(others, 'skill', facts)), perSkill),
-    select('agent', perKind),
-    select('hook', perSmallKind),
-    select('mcp-server', perKind),
-    select('output-style', perSmallKind),
+    read('mcp-server', ranked(others, 'mcp-server', facts), perKind),
     ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
-  return [
-    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins: shown }),
-    ...shown,
-    ...skills,
-    ...agents,
-    ...hooks,
-    ...mcpServers,
-    ...outputStyles,
-    ...makersItems.flat(),
-  ];
+  return [...shown, ...skills, ...mcpServers, ...makersItems.flat()];
 }
 
 /** The records with their summaries, whose source texts the run's client reads, next to their repositories' descriptions. */
@@ -901,7 +850,7 @@ async function withTopicListings(
  * excluded, as the log would name it.
  */
 function mergedRun(candidates: readonly Candidate[], excluded: Exclusions, refuse: Refuse): Candidate[] {
-  const { merged, collisions } = mergeCandidates(candidates);
+  const { merged, collisions } = mergeCandidates(candidates.filter(({ kind }) => kind !== 'marketplace'));
   const refused = new Set<string>();
   for (const { candidate, detail } of collisions) {
     const key = `${candidate.kind} ${candidate.id} ${detail}`;
@@ -966,7 +915,7 @@ export async function collect(
 }
 
 export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {
-  const counts = kinds.map((kind) => `${items[kind]} of ${discovered[kind]} ${kind}`).join(', ');
+  const counts = listedKinds.map((kind) => `${items[kind]} of ${discovered[kind]} ${kind}`).join(', ');
   const { calls, generated, gained, reused, kept, dropped, truncated, stopped } = summaries;
   const summaryCounts = `summaries: ${generated} generated (${gained} gained), ${reused} reused, ${kept} kept, ${dropped} dropped, ${truncated} truncated in ${calls} calls${stopped === undefined ? '' : `, stopped: ${stopped}`}`;
   return `collect: ${counts} items; ${excluded} excluded, ${refused} refused; ${requests} requests; ${summaryCounts}`;
