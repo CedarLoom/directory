@@ -19,7 +19,8 @@ export function SkillCopy({ name, copyFrom: { repository, path, commit } }: { na
       </Title>
       <Text size="sm" c="dimmed">
         <Trans id="item.skillCopyNote">
-          Copy this folder at commit {short} into {user} for every project or into {project} for one project.
+          The address below opens the skill folder at commit {short}. Copy that folder into {user} for every project or
+          into {project} for one project.
         </Trans>
       </Text>
       <CopyableCode

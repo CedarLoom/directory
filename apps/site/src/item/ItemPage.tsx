@@ -72,11 +72,14 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
   );
 }
 
+// The skill name rule of Claude Code; an author's name with `/` or `..` would point the copy elsewhere.
+const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 /** A plugin's catalogs with their install commands, or a skill's folder at a commit; nothing without either. */
 function Install({ record, catalogs }: { record: ItemRecord; catalogs: readonly string[] }) {
   if (record.kind === 'plugin' && record.installs !== undefined)
     return <PluginInstalls installs={record.installs} pin={record.pin} catalogs={catalogs} />;
-  if (record.kind === 'skill' && record.copyFrom !== undefined)
+  if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
     return <SkillCopy name={record.name} copyFrom={record.copyFrom} />;
   return null;
 }
