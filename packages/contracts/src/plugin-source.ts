@@ -11,8 +11,18 @@ export type Pin = z.infer<typeof pin>;
 
 // Upstream entries carry more keys than these; only the keys that decide the pin are read.
 const gitSource = z.looseObject({ sha: gitSha.optional(), ref: z.string().min(1).optional() });
-const npmSource = z.looseObject({ version: z.string().min(1).optional() });
+const npmSource = z.looseObject({ package: z.string().min(1).optional(), version: z.string().min(1).optional() });
+// The reference writes the digest as 64 hex characters in either case.
+const archiveSource = z.looseObject({
+  sha256: z
+    .string()
+    .regex(/^[0-9a-fA-F]{64}$/)
+    .optional(),
+});
 const entrySource = z.union([z.string().min(1), z.looseObject({ source: z.string() })]);
+
+// A package name with a version appended, such as `@org/name@2.0.0`; a tarball URL never matches.
+const appendedVersion = /^(?:@[^/@]+\/)?[^/@]+@(.+)$/;
 
 // A range, a tag or a prefixed version such as `^1.2.3` or `latest` resolves to different releases over time.
 const exactVersion = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
@@ -24,7 +34,9 @@ function gitPin(source: unknown): Pin {
 }
 
 function npmPin(source: unknown): Pin {
-  const { version } = npmSource.parse(source);
+  const parsed = npmSource.parse(source);
+  // `version` applies only to a package name without a version appended.
+  const version = appendedVersion.exec(parsed.package ?? '')?.[1] ?? parsed.version;
   return version !== undefined && exactVersion.test(version) ? 'version' : 'none';
 }
 
@@ -40,8 +52,10 @@ export function classifySource(source: unknown): { kind: SourceKind; pin: Pin } 
     case 'npm':
       return { kind: 'npm', pin: npmPin(parsed) };
     case 'archive':
+      // A digest pins the archive's content as a commit pins a git source, so it keeps the v1 pin value `sha`.
+      return { kind: 'archive', pin: archiveSource.parse(parsed).sha256 === undefined ? 'none' : 'sha' };
     case 'command':
-      return { kind: parsed.source, pin: 'none' };
+      return { kind: 'command', pin: 'none' };
     default:
       return { kind: 'other', pin: 'none' };
   }
