@@ -215,6 +215,32 @@ it('removes the history and popularity file of an item 90 days after it left the
   });
 });
 
+it('dates the files of an item from the run when a stopped publish left their earlier date beside an index that uses them', () => {
+  const files = new Map([
+    ...itemFiles('agent', 'gh.acme.back', 'gh.acme.back'),
+    popularity('gh.acme.back'),
+    [
+      'departures.json',
+      departuresText({
+        'history/agent/gh.acme.back.json': { since: '2026-08-25', ids: [] },
+        'popularity/gh.acme.back.json': { since: '2026-08-25', ids: [] },
+      }),
+    ],
+  ]);
+  const { files: written, removed: gone } = publication(candidate, files, report, {
+    excluded: new Set(),
+    license,
+    corrections: [],
+  });
+  expect({ gone, departures: JSON.parse(written.get('departures.json') ?? '').files }).toEqual({
+    gone: ['records/agent/gh.acme.back.json'],
+    departures: {
+      'history/agent/gh.acme.back.json': { since: '2026-11-23', ids: ['gh.acme.back'] },
+      'popularity/gh.acme.back.json': { since: '2026-11-23', ids: [] },
+    },
+  });
+});
+
 it('marks a history entry of a correction by its date and total and leaves a later total of that date unmarked', () => {
   const path = 'history/skill/gh.acme.skills.kept.json';
   const entries = [

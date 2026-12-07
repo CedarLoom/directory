@@ -256,6 +256,7 @@ declare module '@lingui/core' {
       | 'method.intro'
       | 'method.license'
       | 'method.licenseFacts'
+      | 'method.licenseNoticeFacts'
       | 'method.licenseRules'
       | 'method.licenseShort'
       | 'method.maxPoints'
