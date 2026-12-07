@@ -7,6 +7,7 @@ import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { flagSummary } from './scripts/flag-summaries.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
+import { codeUses } from './src/code-use.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 import { movedCatalogs } from './src/moved-catalogs.ts';
@@ -20,7 +21,7 @@ function readJson(path: string): unknown {
 
 /**
  * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
- * and selects the front page tiles and grades the flags from them.
+ * and selects the front page tiles, grades the flags and reads whether each item runs code from them.
  */
 function validatedData() {
   const paths = readdirSync(dataFolder, { recursive: true, encoding: 'utf8' })
@@ -48,10 +49,16 @@ function validatedData() {
     if (used.has(path)) contract.parse(readJson(path));
   }
   const { runAt } = metaFile.parse(readJson('meta.json'));
-  return { index, tiles: frontTiles(tileItems, runAt), summaries, moved: movedCatalogs(index.items, records) };
+  return {
+    index,
+    tiles: frontTiles(tileItems, runAt),
+    summaries,
+    uses: codeUses(records),
+    moved: movedCatalogs(index.items, records),
+  };
 }
 
-const { index, tiles, summaries, moved } = validatedData();
+const { index, tiles, summaries, uses, moved } = validatedData();
 const pages = [
   '/',
   '/method/',
@@ -69,6 +76,7 @@ export default defineConfig({
   define: {
     'import.meta.env.REPO_FACTS': JSON.stringify(facts),
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
+    'import.meta.env.CODE_USES': JSON.stringify(uses),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
     'import.meta.env.MOVED_CATALOGS': JSON.stringify(moved),
   },

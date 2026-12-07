@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { indexFile, type ItemRecord, recordContracts, type Rubric, rubricFile } from '@directory/contracts';
+import { type ItemRecord, type Rubric, rubricFile } from '@directory/contracts';
 import { type TopSeverity, topSeverity } from '../src/flag-severity.ts';
 import { countedFlags } from '../src/item/summary-facts.ts';
 
@@ -26,11 +26,11 @@ export function flagSummary(record: ItemRecord): TopSeverity | undefined {
 }
 
 /** The flag summary of each item with any, by `kind/id`. */
-export function flagSummaries(dataFolder: string): Record<string, TopSeverity> {
+export function flagSummaries(records: readonly ItemRecord[]): Record<string, TopSeverity> {
   const summaries: Record<string, TopSeverity> = {};
-  for (const { kind, id } of indexFile.parse(readJson(dataFolder, 'index.json')).items) {
-    const top = flagSummary(recordContracts[kind].parse(readJson(dataFolder, `records/${kind}/${id}.json`)));
-    if (top !== undefined) summaries[`${kind}/${id}`] = top;
+  for (const record of records) {
+    const top = flagSummary(record);
+    if (top !== undefined) summaries[`${record.kind}/${record.id}`] = top;
   }
   return summaries;
 }

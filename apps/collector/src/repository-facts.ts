@@ -1,5 +1,6 @@
-import { gitSha, githubAvatarUrl, versionLabel } from '@directory/contracts';
+import { gitSha, githubAvatarUrl, tag as recordTag, versionLabel } from '@directory/contracts';
 import { z } from 'zod';
+import { byCodeUnits } from './code-unit-order.ts';
 import type { Repository } from './github-contents.ts';
 import { queryEach } from './github-graphql.ts';
 import { parseRepository, repositoryId } from './github-location.ts';
@@ -22,6 +23,7 @@ const factsAnswer = z
       .object({ target: z.object({ oid: gitSha, history: z.object({ totalCount: z.int() }) }) })
       .nullable(),
     latestRelease: z.object({ tagName: z.string(), publishedAt: z.iso.datetime().nullable() }).nullable(),
+    repositoryTopics: z.object({ nodes: z.array(z.object({ topic: z.object({ name: z.string() }) })) }),
   })
   .nullable();
 type FactsAnswer = NonNullable<z.infer<typeof factsAnswer>>;
@@ -43,6 +45,8 @@ export interface RepositoryFacts {
   license?: string;
   /** Absent for an empty repository. */
   maintenance?: Maintenance;
+  /** The repository's GitHub topics that are tags, in code unit order. */
+  topics: string[];
   /** Third-party prose, only an input of the summary model; no record or file holds it. */
   description?: string;
 }
@@ -84,11 +88,16 @@ function toFacts(answer: FactsAnswer): RepositoryFacts {
     ...(avatar.success ? { ownerAvatarUrl: avatar.data } : {}),
     ...(license == null ? {} : { license }),
     ...maintenance(answer),
+    // A topic that opens with a digit, which GitHub allows, is no tag and is left out.
+    topics: answer.repositoryTopics.nodes
+      .map(({ topic }) => topic.name)
+      .filter((name) => recordTag.safeParse(name).success)
+      .toSorted(byCodeUnits),
     ...(answer.description === null || answer.description.trim() === '' ? {} : { description: answer.description }),
   };
 }
 
-const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount description pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } }`;
+const fragments = `fragment Facts on Repository { nameWithOwner stargazerCount description pushedAt isArchived licenseInfo { spdxId } owner { kind: __typename avatarUrl } defaultBranchRef { target { ... on Commit { oid history(since: $since) { totalCount } } } } latestRelease { tagName publishedAt } repositoryTopics(first: 20) { nodes { topic { name } } } }`;
 
 /**
  * Reads the facts of each repository, keyed by the id of its current name, as GitHub answers for a renamed repository

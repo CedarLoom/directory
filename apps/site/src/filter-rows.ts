@@ -1,4 +1,4 @@
-import type { Maintenance, Row } from './data-types.ts';
+import type { CodeUse, Maintenance, Row } from './data-types.ts';
 import type { ListFilters } from './list-search.ts';
 
 const activeDays = 90;
@@ -29,12 +29,19 @@ function oneOf<T>(selected: readonly T[], value: T): boolean {
 }
 
 /** The rows that pass every filter; an empty choice or an absent bound does not filter. */
-export function filterRows(rows: readonly Row[], filters: ListFilters, runAt: string): Row[] {
+export function filterRows(
+  rows: readonly Row[],
+  filters: ListFilters,
+  runAt: string,
+  codeUses: Readonly<Record<string, CodeUse>>,
+): Row[] {
   const tests: ((row: Row) => boolean)[] = [
     (row) => matchesText(row, filters.q),
     (row) => filters.tag === '' || row.tags.includes(filters.tag),
     (row) => oneOf(filters.license, row.licenseClass),
     (row) => oneOf(filters.maintenance, maintenanceOf(row, runAt)),
+    // A row without the fact, a catalog, fails any choice.
+    (row) => filters.code.length === 0 || filters.code.some((use) => codeUses[`${row.kind}/${row.id}`] === use),
     (row) => within(row.score, filters.scoreMin, filters.scoreMax),
     (row) => within(row.stars, filters.starsMin, filters.starsMax),
     // A gain that is not measured fails a minimum gain.
