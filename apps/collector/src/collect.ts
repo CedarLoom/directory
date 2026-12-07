@@ -294,7 +294,7 @@ type ComponentRead = Awaited<ReturnType<typeof readComponents>>[number];
 
 /**
  * The items the inspected places hold, those of a plugin at the component locations read for it; a place with a layout
- * file over its size cap is refused, and of a topic repository whose marketplace file is, only the marketplace.
+ * file over its size cap is refused.
  */
 function placeItems(
   places: readonly InspectedPlace[],
@@ -306,12 +306,8 @@ function placeItems(
   for (const [index, place] of places.entries()) {
     const inspection = inspections[index];
     if (inspection === 'too-large') refuse(place.container ?? repositoryId(place.location), new Error(tooLarge));
-    else if (inspection !== undefined) {
-      // Only a topic repository's marketplace is an item; the other items of the place keep theirs.
-      if (inspection.marketplaceTooLarge === true && place.container === undefined)
-        refuse(repositoryId(place.location), new Error(tooLarge));
+    else if (inspection !== undefined)
       found.push(...inspectionCandidates(place, inspection, refuse, components[index]));
-    }
   }
   return found;
 }
@@ -622,7 +618,7 @@ function readListedFacts(
   topicRepositories: readonly Repository[],
   { excluded, log, runAt }: CollectOptions,
 ) {
-  const listed = mergeCandidates(fromSources);
+  const listed = mergeCandidates(fromSources).merged;
   const servers = repositoriesOf(applyExclusions(listed, excluded), true);
   if (servers.length > serverRepositories)
     log(`mcp-registry: facts of the first ${serverRepositories} of ${servers.length} server repositories`);
@@ -682,12 +678,39 @@ function topicHolder(
   return sole(listed) ?? { location, license: manifestLicense(files.manifest, undefined) };
 }
 
-/** The topic repositories' inspections and the items they hold, before any is given the plugin that holds it. */
-async function inspectTopics(client: HttpClient, refuse: Refuse, places: readonly InspectedPlace[]) {
+/**
+ * The topic repositories' inspections and the items they hold, before any is given the plugin that holds it; of a
+ * repository whose marketplace file passes the size cap, only the marketplace is refused, unless a source adapter, which
+ * reads it under a larger cap, returned it.
+ */
+async function inspectTopics(
+  client: HttpClient,
+  refuse: Refuse,
+  {
+    topicRepositories,
+    fromSources,
+    facts,
+    renames,
+  }: {
+    topicRepositories: readonly Repository[];
+    fromSources: readonly Candidate[];
+    facts: ReadonlyMap<string, RepositoryFacts>;
+    renames: Renames;
+  },
+) {
+  const places = topicPlaces(topicRepositories, { facts, renames });
+  const marketplaces = currentNames(fromSources, renames).filter(({ kind }) => kind === 'marketplace');
+  const sourced = new Set(marketplaces.map(({ id }) => id));
   const inspections = await inspectPlaces(
     client,
     places.map((place) => place.location),
   );
+  for (const [index, { location }] of places.entries()) {
+    const inspection = inspections[index];
+    const id = repositoryId(location);
+    if (typeof inspection === 'object' && inspection.marketplaceTooLarge === true && !sourced.has(id))
+      refuse(id, new Error(tooLarge));
+  }
   return { places, inspections, found: placeItems(places, inspections, refuse) };
 }
 
@@ -755,7 +778,7 @@ function oneEntryMarketplaces(candidates: readonly Candidate[]): Set<string> {
 /**
  * The run's records: every marketplace but a one-plugin one whose plugin has a record, the selected plugins and the most
  * starred items of the other kinds, skills up to a limit per repository, and every item of the makers' repositories,
- * outside those places; a refused item frees its place.
+ * outside those places; a refused item frees its place, and a built plugin the candidates no longer hold has no record.
  */
 async function itemRecords(
   reading: Reading,
@@ -770,6 +793,9 @@ async function itemRecords(
       ? fill(items, limit, fileReader(reading, kind))
       : // A refill reads only manifests not read before, each once, so it needs no bound.
         fill(items, limit, listedReader(reading), Number.POSITIVE_INFINITY);
+  // A plugin the final merge refused for its id loses the record built before items of the other kinds joined.
+  const survivors = new Set(candidates.flatMap(({ kind, id }) => (kind === 'plugin' ? [id] : [])));
+  const shown = plugins.filter(({ id }) => survivors.has(id));
   const { makers, others } = byMakers(candidates);
   const select = (kind: ItemKind, limit: number, perRepository = Number.POSITIVE_INFINITY) =>
     read(kind, firstOfEachRepository(ranked(others, kind, facts), perRepository), limit);
@@ -782,8 +808,8 @@ async function itemRecords(
     ...rankedKinds.map((kind) => read(kind, ranked(makers, kind, facts), Number.POSITIVE_INFINITY)),
   ]);
   return [
-    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins }),
-    ...plugins,
+    ...marketplaceRecords(candidates, facts, { build: reading.build, plugins: shown }),
+    ...shown,
     ...skills,
     ...agents,
     ...hooks,
@@ -862,6 +888,22 @@ async function withTopicListings(
   return joinRootPlugins(underCurrentNames([...fromSources, ...topicListings], renames, log));
 }
 
+/**
+ * The run's candidates merged; a candidate left out for its id is refused once per kind, id and reason, unlogged when
+ * excluded, as the log would name it.
+ */
+function mergedRun(candidates: readonly Candidate[], excluded: Exclusions, refuse: Refuse): Candidate[] {
+  const { merged, collisions } = mergeCandidates(candidates);
+  const refused = new Set<string>();
+  for (const { candidate, detail } of collisions) {
+    const key = `${candidate.kind} ${candidate.id} ${detail}`;
+    if (refused.has(key) || applyExclusions([candidate], excluded).length === 0) continue;
+    refuse(candidate.id, new Error(detail));
+    refused.add(key);
+  }
+  return merged;
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -884,10 +926,10 @@ export async function collect(
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
   const topicRepositories = await topicSearch(client, options, refuse);
   const { facts, renames } = await readListedFacts(client, fromSources, topicRepositories, options);
-  const inspected = await inspectTopics(client, refuse, topicPlaces(topicRepositories, { facts, renames }));
+  const inspected = await inspectTopics(client, refuse, { topicRepositories, fromSources, facts, renames });
   const topics = { ...inspected, found: inspected.found.filter(fromMakersOrOthers(log)) };
   const sourced = await withTopicListings(client, options, { fromSources, topics, facts, renames });
-  const merged = mergeCandidates(sourced);
+  const { merged } = mergeCandidates(sourced);
   const excluded = withEarlierNames(options.excluded, renames);
   const listed = applyExclusions(merged, excluded).filter(isLocated);
   const containers = listedContainers(listed, merged);
@@ -896,7 +938,7 @@ export async function collect(
   const topicFound = topicItems(containers, { ...topics, found: underCurrentNames(topics.found, renames, log) });
   const soleListings = oneEntryMarketplaces([...sourced, ...topicFound]);
   const plugins = await pluginRecords(reading, { listed, facts, found, soleListings });
-  const all = mergeCandidates([...sourced, ...found, ...topicFound]);
+  const all = mergedRun([...sourced, ...found, ...topicFound], excluded, refuse);
   const kept = applyExclusions(all, excluded);
   const built = await itemRecords(reading, { candidates: kept.filter(isLocated), facts, plugins });
   const { records, run: summaries } = await withSummaries(client, await withLastCommits(client, built), options);

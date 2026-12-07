@@ -575,6 +575,149 @@ it('refuses only the marketplace of a topic repository whose marketplace file pa
   });
 });
 
+it('keeps the marketplace of a topic repository whose marketplace file passes the size cap when a source lists it', async () => {
+  const world = fakeWorld();
+  const market = repositoryOf(world, 'example-org/market');
+  const { plugins } = z
+    .object({ plugins: z.array(z.unknown()) })
+    .parse(JSON.parse(market.files['.claude-plugin/marketplace.json'] ?? ''));
+  market.files['.claude-plugin/marketplace.json'] = JSON.stringify({
+    name: 'market',
+    description: 'x'.repeat(256 * 1024),
+    plugins,
+  });
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/market'],
+    log: (line) => lines.push(line),
+  });
+  expect({
+    marketplace: files.has('records/marketplace/gh.example-org.market.json'),
+    refused: report.refused,
+    refusals: lines.filter((line) => line.startsWith('gh.example-org.market:')),
+  }).toEqual({ marketplace: true, refused: 1, refusals: [] });
+});
+
+/** The fake world with a marketplace whose plugins list the skill folders `skills/foo` and `Skills/Foo`. */
+function caseOnlyWorld(
+  plugins: readonly unknown[] = [{ name: 'kit', source: './', skills: ['./skills/foo', './Skills/Foo'] }],
+) {
+  const world = fakeWorld();
+  world.set('example-org/market', {
+    stars: 99_999,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({ name: 'market', plugins }),
+      'skills/foo/SKILL.md': `---\nname: foo\ndescription: ${marker}\n---\n${marker}\n`,
+      'Skills/Foo/SKILL.md': `---\nname: Foo\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  });
+  return world;
+}
+
+it('refuses a skill whose folder differs only by case from another one of its repository and keeps the first by path', async () => {
+  const lines: string[] = [];
+  const { report, files } = await run(caseOnlyWorld(), '2026-11-16', new Map(), { log: (line) => lines.push(line) });
+  const record = files.get('records/skill/gh.example-org.market.skills.foo.json') ?? '';
+  expect({
+    source: z.object({ links: z.object({ source: z.string() }) }).parse(JSON.parse(record)).links.source,
+    refused: report.refused,
+    refusals: lines.filter((line) => line.startsWith('gh.example-org.market.skills.foo:')),
+  }).toEqual({
+    source: 'https://github.com/example-org/market/tree/HEAD/Skills/Foo',
+    refused: 2,
+    refusals: ['gh.example-org.market.skills.foo: refused: the path skills/foo has the id of the path Skills/Foo'],
+  });
+});
+
+it('logs no refusal for a collision of an excluded id, as the log would name it', async () => {
+  const lines: string[] = [];
+  await run(caseOnlyWorld(), '2026-11-16', new Map(), {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.market.skills.foo']),
+    log: (line) => lines.push(line),
+  });
+  expect(lines.filter((line) => line.includes('gh.example-org.market.skills.foo'))).toEqual([]);
+});
+
+it('refuses the listing of an eligible plugin when an excluded plugin lists the same path first', async () => {
+  const lines: string[] = [];
+  const world = caseOnlyWorld([
+    { name: 'kit', source: './', skills: ['./skills/foo', './Skills/Foo'] },
+    { name: 'other', source: './', skills: ['./skills/foo'] },
+  ]);
+  await run(world, '2026-11-16', new Map(), {
+    excluded: new Set(['gh.example-org.plugin-1', 'gh.example-org.market._.kit']),
+    log: (line) => lines.push(line),
+  });
+  expect(lines.filter((line) => line.startsWith('gh.example-org.market.skills.foo:'))).toEqual([
+    'gh.example-org.market.skills.foo: refused: the path skills/foo has the id of the path Skills/Foo',
+  ]);
+});
+
+it('drops the record of a plugin refused for the id of an agent file', async () => {
+  const world = fakeWorld();
+  world.set('example-org/clash', {
+    stars: 99_999,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'clash',
+        plugins: [{ name: 'foo', source: './agents/Foo.md' }],
+      }),
+      'agents/Foo.md/.claude-plugin/plugin.json': JSON.stringify({
+        name: 'foo',
+        version: '1.0.0',
+        description: marker,
+      }),
+      'agents/foo.md': `---\nname: foo\ndescription: ${marker}\n---\n${marker}\n`,
+    },
+  });
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example-org/clash'],
+    log: (line) => lines.push(line),
+  });
+  expect({
+    records: [...files.keys()].filter((path) => path.startsWith('records/') && path.includes('clash')),
+    refused: report.refused,
+    refusals: lines.filter((line) => line.includes('clash')),
+  }).toEqual({
+    records: [
+      'records/agent/gh.example-org.clash.agents.foo_2emd.json',
+      'records/marketplace/gh.example-org.clash.json',
+    ],
+    refused: 2,
+    refusals: ['gh.example-org.clash.agents.foo_2emd: refused: the plugin has the id of the agent'],
+  });
+});
+
+it('refuses a registry server whose id is the id of a repository item of a kind before it', async () => {
+  const world = fakeWorld();
+  world.set('example/x', {
+    stars: 99_999,
+    files: { '.claude-plugin/marketplace.json': JSON.stringify({ name: 'x', plugins: [] }) },
+  });
+  const server = {
+    server: { name: 'gh.example/x', version: '1.0.0', remotes: [{ type: 'sse', url: 'https://example.test/sse' }] },
+    _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
+  };
+  const lines: string[] = [];
+  const { report, files } = await run(world, '2026-11-16', new Map(), {
+    topicRepositories: ['example/x'],
+    registry: [...registryEntries, server],
+    log: (line) => lines.push(line),
+  });
+  expect({
+    marketplace: files.has('records/marketplace/gh.example.x.json'),
+    servers: report.discovered['mcp-server'],
+    refused: report.refused,
+    refusals: lines.filter((line) => line.startsWith('gh.example.x:')),
+  }).toEqual({
+    marketplace: true,
+    servers: 26,
+    refused: 2,
+    refusals: ['gh.example.x: refused: the mcp-server has the id of the marketplace'],
+  });
+});
+
 it('refuses a skill with more than 64 frontmatter fields before selection, so the next skill takes its place', async () => {
   // 30 topic repositories with 10 skills each take every place, the refused skill one of them.
   const world = fakeWorld();
