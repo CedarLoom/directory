@@ -30,7 +30,7 @@ export function MatrixView({ network }: { network: Network }) {
             </Table.Th>
             {items.map((item) => (
               <Table.Th key={item.key} scope="col">
-                <GraphLink to={{ view: 'ego', node: item.key }}>{item.name}</GraphLink>
+                <GraphLink to={{ view: 'ego', node: item.key }}>{item.label}</GraphLink>
               </Table.Th>
             ))}
           </Table.Tr>

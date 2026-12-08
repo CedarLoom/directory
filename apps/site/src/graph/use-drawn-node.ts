@@ -10,8 +10,8 @@ export function useDrawnNode(): (node: GraphNode, to: DrawnNode['to']) => DrawnN
     node.type === 'item'
       ? {
           key: node.key,
-          label: node.name,
-          name: t({ id: 'graph.itemName', message: `${node.name}, ${i18n._(kindLabels[node.kind])}` }),
+          label: node.label,
+          name: t({ id: 'graph.itemName', message: `${node.label}, ${i18n._(kindLabels[node.kind])}` }),
           size: 6,
           marketplace: false,
           to,

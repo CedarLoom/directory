@@ -28,20 +28,27 @@ interface Place {
   readonly angle: number;
   /** Whether the label points outward along the radius, else it sits below the node. */
   readonly radial: boolean;
+  /** The radius that takes taps and shows the focus ring, short of the next node on the ring. */
+  readonly hit: number;
 }
 
 const ringGap = 110;
 // A ring of more nodes than this turns its labels outward, so neighbors do not overlap.
 const radialLabels = 12;
 const charWidth = 7;
-// A node takes taps and shows its focus ring within 22 px, so its target is 44 px wide at full size.
+// A node takes taps within 22 px where its ring leaves room, so its target is 44 px wide at full size.
 const hitRadius = 22;
+
+/** How far a node's label reaches from the node's center, outward or to either side. */
+function labelReach({ label, size }: DrawnNode, radial: boolean): number {
+  return radial ? size + 8 + label.length * charWidth : Math.max(size + 20, (label.length * charWidth) / 2 + 8);
+}
 
 /** The place of each node and the half width of the drawing with its labels. */
 function placeNodes(rings: readonly (readonly DrawnNode[])[]): { places: Map<string, Place>; extent: number } {
   const places = new Map<string, Place>();
   let radius = 0;
-  let labelRoom = 40;
+  let extent = hitRadius;
   for (const [index, ring] of rings.entries()) {
     if (ring.length === 0) continue;
     const radial = ring.length > radialLabels;
@@ -50,13 +57,15 @@ function placeNodes(rings: readonly (readonly DrawnNode[])[]): { places: Map<str
       0,
     );
     radius = index === 0 && ring.length === 1 ? 0 : Math.max(radius + ringGap, room / (2 * Math.PI));
-    if (radial) labelRoom = Math.max(...ring.map((node) => node.size + 8 + node.label.length * charWidth));
+    extent = Math.max(extent, radius + Math.max(...ring.map((node) => labelReach(node, radial))));
+    const spacing = ring.length === 1 ? Infinity : 2 * radius * Math.sin(Math.PI / ring.length);
     for (const [position, node] of ring.entries()) {
       const angle = (2 * Math.PI * position) / ring.length - Math.PI / 2;
-      places.set(node.key, { x: radius * Math.cos(angle), y: radius * Math.sin(angle), angle, radial });
+      const hit = Math.max(node.size, Math.min(hitRadius, spacing / 2));
+      places.set(node.key, { x: radius * Math.cos(angle), y: radius * Math.sin(angle), angle, radial, hit });
     }
   }
-  return { places, extent: Math.ceil(radius + labelRoom) };
+  return { places, extent: Math.ceil(extent) };
 }
 
 /** Nodes on concentric rings, a single node of the first ring in the center, with straight edges between them. */
@@ -94,7 +103,7 @@ export function RadialGraph({
         return place === undefined ? null : (
           <NodeLink key={node.key} node={node}>
             <g transform={`translate(${place.x} ${place.y})`}>
-              <circle className="graph-hit" r={Math.max(node.size, hitRadius)} />
+              <circle className="graph-hit" r={place.hit} />
               {node.marketplace ? (
                 <rect x={-node.size} y={-node.size} width={2 * node.size} height={2 * node.size} />
               ) : (

@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { List, Text } from '@mantine/core';
+import { Fragment } from 'react';
 import { kindLabels } from '../labels.ts';
 import { AsList } from './AsList.tsx';
 import { GraphLink } from './GraphLink.tsx';
@@ -43,18 +44,25 @@ export function ItemList({ network }: { network: Network }) {
     <AsList>
       <List>
         {network.items.map((item) => {
-          const marketplaces = network.edges
-            .filter(([key]) => key === item.key)
-            .map(([, marketplace]) => network.marketplaces.find((node) => node.key === marketplace)?.id)
-            .join(', ');
+          const marketplaces = network.marketplaces.filter((marketplace) =>
+            network.edges.some(([key, target]) => key === item.key && target === marketplace.key),
+          );
           const kind = i18n._(kindLabels[item.kind]);
           return (
             <List.Item key={item.key}>
-              <GraphLink to={{ view: 'ego', node: item.key }}>{item.name}</GraphLink> ({kind}):{' '}
-              {marketplaces === '' ? (
+              <GraphLink to={{ view: 'ego', node: item.key }}>{item.label}</GraphLink> ({kind}):{' '}
+              {marketplaces.length === 0 ? (
                 <Trans id="graph.notListed">listed in no marketplace</Trans>
               ) : (
-                <Trans id="graph.listedIn">listed in {marketplaces}</Trans>
+                <>
+                  <Trans id="graph.listedIn">listed in</Trans>{' '}
+                  {marketplaces.map((marketplace, index) => (
+                    <Fragment key={marketplace.key}>
+                      {index > 0 && ', '}
+                      <GraphLink to={{ view: 'ego', node: marketplace.key }}>{marketplace.id}</GraphLink>
+                    </Fragment>
+                  ))}
+                </>
               )}
             </List.Item>
           );

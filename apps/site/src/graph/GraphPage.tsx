@@ -19,9 +19,6 @@ interface Props {
 /** The listed items, the marketplaces that list them and their tag clusters, in four views with a list beside each. */
 export function GraphPage({ graph, search, onSearchChange }: Props) {
   const { t, i18n } = useLingui();
-  // Without a chosen tag, the network and the matrix show the largest tag, as every item at once is unreadable.
-  const tag = search.tag || (graph.clusters[0]?.tag ?? '');
-  const network = networkOf(graph, tag, search.kind || undefined);
   return (
     <Stack gap="md">
       <Title order={1}>
@@ -41,19 +38,31 @@ export function GraphPage({ graph, search, onSearchChange }: Props) {
       />
       {search.view === 'clusters' && <ClusterView graph={graph} />}
       {(search.view === 'network' || search.view === 'matrix') && (
-        <>
-          <Filters
-            tags={graph.clusters.map((cluster) => cluster.tag)}
-            tag={tag}
-            search={search}
-            onSearchChange={onSearchChange}
-          />
-          {search.view === 'network' ? <NetworkView network={network} /> : <MatrixView network={network} />}
-          <ItemList network={network} />
-        </>
+        <TagViews graph={graph} search={search} onSearchChange={onSearchChange} />
       )}
       {search.view === 'ego' && <EgoView graph={graph} search={search} onSearchChange={onSearchChange} />}
     </Stack>
+  );
+}
+
+/** The network or the matrix of one tag, with its filters and its list. */
+function TagViews({ graph, search, onSearchChange }: Props) {
+  // Without a known tag, the views show the largest tag, as every item at once is unreadable.
+  const tag = graph.clusters.some((cluster) => cluster.tag === search.tag)
+    ? search.tag
+    : (graph.clusters[0]?.tag ?? '');
+  const network = networkOf(graph, tag, search.kind || undefined);
+  return (
+    <>
+      <Filters
+        tags={graph.clusters.map((cluster) => cluster.tag)}
+        tag={tag}
+        search={search}
+        onSearchChange={onSearchChange}
+      />
+      {search.view === 'network' ? <NetworkView network={network} /> : <MatrixView network={network} />}
+      {network.items.length > 0 && <ItemList network={network} />}
+    </>
   );
 }
 

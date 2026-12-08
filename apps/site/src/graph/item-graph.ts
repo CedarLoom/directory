@@ -12,6 +12,8 @@ export type GraphNode =
       readonly kind: Kind;
       readonly id: string;
       readonly name: string;
+      /** The name, with the repository name added where another item of the kind has the same name. */
+      readonly label: string;
       readonly tags: readonly string[];
       /** Groups the items of one repository, never shown as a label. */
       readonly repository: string;
@@ -37,7 +39,6 @@ export interface ItemGraph {
   readonly neighbors: ReadonlyMap<string, readonly string[]>;
   /** Largest first. */
   readonly clusters: readonly Cluster[];
-  readonly clusterLinks: readonly ClusterLink[];
 }
 
 function itemKey(kind: Kind, id: string): string {
@@ -54,18 +55,31 @@ function push(map: Map<string, string[]>, key: string, value: string): void {
   else list.push(value);
 }
 
+/** Names each item, adding its repository name, never its owner, where its kind and name are not unique. */
+function labelsOf(rows: readonly GraphRow[]): (row: GraphRow) => string {
+  const counts = new Map<string, number>();
+  for (const { kind, name } of rows) counts.set(`${kind}/${name}`, (counts.get(`${kind}/${name}`) ?? 0) + 1);
+  return ({ kind, name, repo }) =>
+    (counts.get(`${kind}/${name}`) ?? 0) > 1 && repo !== undefined ? `${name} (${repo})` : name;
+}
+
 /** The graph of the listed items, the marketplaces that list them and their tag clusters. */
 export function itemGraph(rows: readonly GraphRow[], listings: Listings): ItemGraph {
   const nodes = new Map<string, GraphNode>();
   const edges: [string, string][] = [];
   const neighbors = new Map<string, string[]>();
   const tagItems = new Map<string, string[]>();
-  for (const { kind, id, name, owner, repo, tags } of rows) {
+  const labelOf = labelsOf(rows);
+  for (const row of rows) {
+    const { kind, id, name, owner, repo } = row;
     const key = itemKey(kind, id);
+    // The data contracts do not rule out repeats, which would count an item twice.
+    const tags = [...new Set(row.tags)];
     // An item without a repository forms a group of its own.
-    nodes.set(key, { type: 'item', key, kind, id, name, tags, repository: `${owner ?? ''}/${repo ?? key}` });
+    const repository = `${owner ?? ''}/${repo ?? key}`;
+    nodes.set(key, { type: 'item', key, kind, id, name, label: labelOf(row), tags, repository });
     for (const tag of tags) push(tagItems, tag, key);
-    for (const marketplace of listings[key] ?? []) {
+    for (const marketplace of new Set(listings[key])) {
       const target = marketplaceKey(marketplace);
       if (!nodes.has(target)) nodes.set(target, { type: 'marketplace', key: target, id: marketplace });
       edges.push([key, target]);
@@ -76,11 +90,11 @@ export function itemGraph(rows: readonly GraphRow[], listings: Listings): ItemGr
   const clusters = [...tagItems]
     .map(([tag, items]) => ({ tag, items }))
     .toSorted((a, b) => b.items.length - a.items.length || a.tag.localeCompare(b.tag, 'en'));
-  return { nodes, edges, neighbors, clusters, clusterLinks: clusterLinksOf(clusters) };
+  return { nodes, edges, neighbors, clusters };
 }
 
-/** A link between each two clusters that share items, the larger cluster first. */
-function clusterLinksOf(clusters: readonly Cluster[]): ClusterLink[] {
+/** A link between each two of the clusters that share items, in the order of the clusters. */
+export function clusterLinksOf(clusters: readonly Cluster[]): ClusterLink[] {
   const links: ClusterLink[] = [];
   for (const [index, a] of clusters.entries()) {
     const inA = new Set(a.items);

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { egoOf, type GraphRow, itemGraph, networkOf } from './item-graph.ts';
+import { clusterLinksOf, egoOf, type GraphRow, itemGraph, networkOf } from './item-graph.ts';
 
 // Two repositories, three items, one marketplace that lists an item of each.
 const rows: GraphRow[] = [
@@ -27,7 +27,7 @@ it('clusters the items by tag and counts the items two tags share', () => {
     { tag: 'docs', items: ['skill/gh.a.tools.docs'] },
     { tag: 'review', items: ['plugin/gh.a.tools.lint'] },
   ]);
-  expect(graph.clusterLinks).toEqual([{ tags: ['testing', 'review'], shared: 1 }]);
+  expect(clusterLinksOf(graph.clusters)).toEqual([{ tags: ['testing', 'review'], shared: 1 }]);
 });
 
 it('reaches the other items of a shared marketplace in two hops', () => {

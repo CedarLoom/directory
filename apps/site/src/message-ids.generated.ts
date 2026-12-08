@@ -110,6 +110,7 @@ declare module '@lingui/core' {
       | 'graph.clusterLink'
       | 'graph.clusterName'
       | 'graph.clusterPeers'
+      | 'graph.clustersCap'
       | 'graph.clustersLabel'
       | 'graph.clustersNote'
       | 'graph.depth'
