@@ -54,7 +54,7 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
       {hasTiles && (
         <Text size="sm" c="dimmed">
           <Trans id="home.tiles.rules">
-            Data as of {dataDate}. Each list below shows up to 6 items, one per repository.
+            Data as of {dataDate}. Each ranked list below shows up to 6 items, one per repository.
           </Trans>
         </Text>
       )}
@@ -67,8 +67,9 @@ function FromMakersTile({ rows }: { rows: FrontTiles['fromMakers'] }) {
     <Tile
       id="from-makers"
       title={<Trans id="home.fromMakers.title">From the makers of this Directory</Trans>}
-      scope={<Trans id="home.fromMakers.window">The items of CedarLoom, the plugin of the Directory's maker.</Trans>}
+      scope={<Trans id="home.fromMakers.window">The items of CedarLoom's own repository.</Trans>}
       rows={rows.map((row) => ({ row, figure: null }))}
+      span={12}
       note={
         <Trans id="home.fromMakers.note">
           Listed apart from the ranked tiles, whatever their rank, and scored with the same rubric as every other item.

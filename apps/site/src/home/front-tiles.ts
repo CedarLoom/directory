@@ -118,15 +118,10 @@ function ref({ kind, id, name }: TileItem): TileRow {
 
 /** Every makers' item, whatever its rank: plugins first, then by name. */
 function fromMakers(items: readonly TileItem[]): FrontTiles['fromMakers'] {
-  const order = (item: TileItem) => [item.kind === 'plugin' ? 0 : 1, item.name, item.id] as const;
+  const rank = (item: TileItem) => (item.kind === 'plugin' ? 0 : 1);
   return items
     .filter((item) => item.fromMakers)
-    .toSorted((a, b) => {
-      const [x, y] = [order(a), order(b)];
-      if (x[0] !== y[0]) return x[0] - y[0];
-      if (x[1] !== y[1]) return x[1] < y[1] ? -1 : 1;
-      return x[2] < y[2] ? -1 : 1;
-    })
+    .toSorted((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'))
     .map(ref);
 }
 
