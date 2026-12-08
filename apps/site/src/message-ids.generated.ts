@@ -121,7 +121,6 @@ declare module '@lingui/core' {
       | 'groupSentence.safety'
       | 'groupSentence.token-cost'
       | 'home.fromMakers.cta'
-      | 'home.fromMakers.more'
       | 'home.fromMakers.note'
       | 'home.fromMakers.pitch'
       | 'home.fromMakers.title'

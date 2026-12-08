@@ -1,4 +1,4 @@
-import { Plural, Trans, useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Stack, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { MetaFile } from '../data-types.ts';
@@ -62,17 +62,16 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
   );
 }
 
-/** The makers' plugin as one card beside the intro, with a count of their other items; shown whatever its rank. */
+/** The makers' plugin as one card beside the intro, shown whatever its rank; nothing without a makers' plugin. */
 function FromMakersCard({ rows }: { rows: FrontTiles['fromMakers'] }) {
-  const [lead, ...others] = rows;
-  if (lead === undefined) return null;
-  const more = others.length;
+  const plugin = rows.find((row) => row.kind === 'plugin');
+  if (plugin === undefined) return null;
   return (
-    <aside className="tile makers-card" aria-labelledby="tile-from-makers">
-      <Text className="makers-eyebrow">
-        <Trans id="home.fromMakers.title">From the makers of this Directory</Trans>
-      </Text>
+    <section className="tile makers-card" aria-labelledby="tile-from-makers">
       <Title order={2} size="h3" id="tile-from-makers">
+        <span className="makers-eyebrow">
+          <Trans id="home.fromMakers.title">From the makers of this Directory</Trans>
+        </span>{' '}
         CedarLoom
       </Title>
       <Text size="sm">
@@ -81,22 +80,15 @@ function FromMakersCard({ rows }: { rows: FrontTiles['fromMakers'] }) {
           than for a small one.
         </Trans>
       </Text>
-      <div className="makers-actions">
-        <span className="makers-cta">
-          <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[lead.kind], id: lead.id }}>
-            <Trans id="home.fromMakers.cta">See {lead.name}</Trans>
-          </AnchorLink>
-        </span>
-        {more > 0 && (
-          <Text size="sm" c="dimmed">
-            <Plural id="home.fromMakers.more" value={more} one="and # more item" other="and # more items" />
-          </Text>
-        )}
-      </div>
+      <span className="makers-cta">
+        <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[plugin.kind], id: plugin.id }}>
+          <Trans id="home.fromMakers.cta">See the plugin</Trans>
+        </AnchorLink>
+      </span>
       <Text size="xs" c="dimmed">
         <Trans id="home.fromMakers.note">Scored with the same rubric as every other item.</Trans>
       </Text>
-    </aside>
+    </section>
   );
 }
 
@@ -266,11 +258,13 @@ function TopTile({ rows, dataDate }: { rows: FrontTiles['top']; dataDate: string
 export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles }) {
   const { day } = useFormats();
   const dataDate = day(meta.runAt);
+  const { fromMakers, ...ranked } = tiles;
+  const hasRankedTiles = Object.values(ranked).some((rows) => rows.length > 0);
   return (
     <Stack gap="xl">
       <div className="home-top">
-        <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
-        <FromMakersCard rows={tiles.fromMakers} />
+        <Intro meta={meta} dataDate={dataDate} hasTiles={hasRankedTiles} />
+        <FromMakersCard rows={fromMakers} />
       </div>
       <div className="tiles">
         <PopularSkillsTile rows={tiles.popularSkills} dataDate={dataDate} />
