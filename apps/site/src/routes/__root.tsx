@@ -22,7 +22,15 @@ export const Route = createRootRoute({
       },
       { title: t({ id: 'site.title', message: 'CedarLoom Directory' }) },
     ],
-    links: [{ rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' }],
+    links: [
+      { rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' },
+      {
+        rel: 'alternate',
+        type: 'application/atom+xml',
+        href: `${import.meta.env.BASE_URL}feed.xml`,
+        title: t({ id: 'site.feed', message: 'New and changed items' }),
+      },
+    ],
   }),
   shellComponent: Shell,
   component: Outlet,

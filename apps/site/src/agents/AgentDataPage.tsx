@@ -68,6 +68,17 @@ function Files({ tags }: { tags: readonly string[] }) {
           <DataLink path="meta.json" />:{' '}
           <Trans id="agents.meta">the time of the run, the schema and rubric versions and the sources read.</Trans>
         </List.Item>
+        <List.Item>
+          <Anchor href={`${import.meta.env.BASE_URL}feed.xml`} underline="always">
+            <Code>feed.xml</Code>
+          </Anchor>
+          :{' '}
+          <Trans id="agents.feed">
+            an Atom feed beside the data folder, at the site's root, with one entry for each item that the latest run
+            added or whose score total it changed: the item's name, kind, new score and rubric version, and a link to
+            its page.
+          </Trans>
+        </List.Item>
       </List>
     </section>
   );
