@@ -30,9 +30,14 @@ const hiddenUnicode = /[\u200B\u2060-\u2064\u202A-\u202E\u2066-\u2069\u{E0000}-\
 // The flag emoji of England, Scotland and Wales are spelled in tag characters, so they become their base flag before the test, keeping a later BOM off the start.
 const subdivisionFlag =
   /\u{1F3F4}(?:\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}|\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}|\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073})\u{E007F}/gu;
-// A download with an argument piped into a shell, in POSIX shells or PowerShell; a pipe escaped for a Markdown table counts, but not as the argument; sudo may carry options, with the value of those that take one.
-const pipeToShell =
-  /\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)[ \t]+(?!\\\|)[^\s|][^\n|]{0,200}\|[ \t]*(?:sudo(?:[ \t]+-[CDghpRrTtUu][ \t]+[^\s-]\S*|[ \t]+-\S+)*[ \t]+)?(?:\/\S*\/)?(?:bash|zsh|sh|iex|Invoke-Expression)(?![\w-])/i;
+// A download with an argument run by a shell, in POSIX shells or PowerShell: piped into it, also after a backslash line break or through env
+// (a pipe escaped for a Markdown table counts, but not as the argument; sudo may carry options, with the value of those that take one),
+// or read by it through process substitution, `-c "$(...)"` or `iex (...)`.
+const pipeToShell = [
+  /\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)[ \t]+(?!\\\|)[^\s|](?:[^\n|]|\\\r?\n){0,200}\|[ \t]*(?:sudo(?:[ \t]+-[CDghpRrTtUu][ \t]+[^\s-]\S*|[ \t]+-\S+)*[ \t]+)?(?:(?:\/\S*\/)?env[ \t]+)?(?:\/\S*\/)?(?:bash|zsh|sh|iex|Invoke-Expression)(?![\w-])/i,
+  /(?<![\w-])(?:bash|zsh|sh)[ \t]+(?:<\(|-c[ \t]+["']?\$\()[ \t]*(?:curl|wget)\b/i,
+  /(?<![\w-])(?:iex|Invoke-Expression)[ \t]*\([ \t]*(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b/i,
+];
 // Claude Code's and Codex's switches that skip permission prompts.
 const permissionBypass =
   /--dangerously-skip-permissions|\bbypassPermissions\b|--dangerously-bypass-approvals-and-sandbox/;
@@ -51,7 +56,7 @@ export function analyzeSkill(text: string) {
     unrestrictedBash: unrestrictedBash(frontmatter.fields.get('allowed-tools')),
     codexSupport: codexReadable(frontmatter),
     hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '\u{1F3F4}')),
-    pipeToShell: pipeToShell.test(text),
+    pipeToShell: pipeToShell.some((pattern) => pattern.test(text)),
     permissionBypass: permissionBypass.test(text),
   };
 }
