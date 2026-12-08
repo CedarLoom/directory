@@ -528,10 +528,11 @@
       "description": "The Claude Code versions the plugin states it works on, `engines[\"claude-code\"]` of plugin.json as written.",
       "type": "string",
       "maxLength": 64,
-      "pattern": "^[0-9A-Za-z.+<>=~^*|-]+(?: +[0-9A-Za-z.+<>=~^*|-]+)*$"
+      "pattern": "^(?:[<>]=?|[=~^])?v?[0-9xX*]+(?:\\.[0-9xX*]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?(?:(?: +| *\\|\\| *| +- +)(?:[<>]=?|[=~^])?v?[0-9xX*]+(?:\\.[0-9xX*]+){0,2}(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?)*$"
     },
     "optionalDependencies": {
       "description": "The first ten plugin names in code unit order of `optionalDependencies` in plugin.json that pass the item name pattern, without a `@marketplace` suffix; absent when plugin.json names none.",
+      "minItems": 1,
       "maxItems": 10,
       "type": "array",
       "items": {

@@ -96,7 +96,14 @@ it('reads the engine range as written and the optional dependency names without 
   const { engineRange, optionalDependencies } = analyzeManifest({
     name: 'deploy-kit',
     engines: { 'claude-code': '>=2.1.323 <3' },
-    optionalDependencies: ['audit-logger', 'secrets-vault@acme-tools', { name: 'notify', version: '~2.1.0' }, 42],
+    optionalDependencies: [
+      'audit-logger',
+      'secrets-vault@acme-tools',
+      { name: 'notify', version: '~2.1.0' },
+      'lint@a@b',
+      { name: 'docs@acme-tools' },
+      42,
+    ],
   });
   expect({ engineRange, optionalDependencies }).toEqual({
     engineRange: '>=2.1.323 <3',
@@ -109,6 +116,7 @@ it.each([
   { engines: { node: '>=20' }, optionalDependencies: [] },
   { engines: { 'claude-code': 2 }, optionalDependencies: 'audit-logger' },
   { engines: '>=2.1.323' },
+  { engines: { 'claude-code': 'latest' } },
 ])('records no engine range and no optional dependencies for manifest %j', (fields) => {
   const facts = analyzeManifest(fields);
   expect(['engineRange' in facts, 'optionalDependencies' in facts]).toEqual([false, false]);

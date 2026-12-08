@@ -34,7 +34,7 @@ export function npmExactSpec(spec: string): boolean {
 
 function gitPin(source: unknown): Pin {
   const { sha, ref } = gitSource.parse(source);
-  // Claude Code 2.1.325 and later also take a full commit id as `ref`.
+  // A full commit id as `ref` names one commit, as `sha` does.
   if (sha !== undefined || gitSha.safeParse(ref).success) return 'sha';
   return ref === undefined ? 'none' : 'ref';
 }

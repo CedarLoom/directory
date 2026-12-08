@@ -243,17 +243,26 @@ function stem(path: string, extension: string): string {
 const engines = z.object({ 'claude-code': z.unknown().optional() });
 const engineRange = pluginRecord.shape.engineRange;
 // An entry is `name`, `name@marketplace` or an object with `name`, as for `dependencies`.
-const dependencyEntry = z.union([z.string(), z.object({ name: z.string() }).transform(({ name }) => name)]);
+const dependencyEntry = z.union([
+  z
+    .string()
+    .regex(/^[^@]+(?:@[^@]+)?$/)
+    .transform((entry) => entry.split('@')[0] ?? ''),
+  z.object({ name: z.string() }).transform(({ name }) => name),
+]);
 
 /** The Claude Code version range of `engines`, when it is a range. */
 const engineRangeOf = (plugin: PluginManifest) =>
   engineRange.safeParse(engines.safeParse(plugin.engines).data?.['claude-code']).data;
 
-/** The engine range and the plugin names of `optionalDependencies` without their marketplace, up to the cap, when stated. */
-function engineAndOptionalDependencies(plugin: PluginManifest) {
+/**
+ * What the plugin states it needs beside itself, when it does: the Claude Code version range, and the plugin names of
+ * `optionalDependencies` without their marketplace, up to the cap.
+ */
+function statedRequirements(plugin: PluginManifest) {
   const range = engineRangeOf(plugin);
   const entries = z.array(z.unknown()).safeParse(plugin.optionalDependencies).data ?? [];
-  const names = nameList(entries.flatMap((entry) => dependencyEntry.safeParse(entry).data?.split('@')[0] ?? []));
+  const names = nameList(entries.flatMap((entry) => dependencyEntry.safeParse(entry).data ?? []));
   return {
     ...(range === undefined ? {} : { engineRange: range }),
     ...(names.length === 0 ? {} : { optionalDependencies: names }),
@@ -415,7 +424,7 @@ export function analyzePlugin(
   const workflowCode = filesAt(reads, folders.workflows, '.js', true).length > 0;
   return {
     ...(version.success ? { version: version.data } : {}),
-    ...engineAndOptionalDependencies(plugin),
+    ...statedRequirements(plugin),
     components: {
       skills: skills.length,
       agents: agents.length,

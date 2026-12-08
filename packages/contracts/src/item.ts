@@ -231,6 +231,7 @@ export const pluginRecord = z
         'The Claude Code versions the plugin states it works on, `engines["claude-code"]` of plugin.json as written.',
       ),
     optionalDependencies: componentNames
+      .min(1)
       .optional()
       .describe(
         'The first ten plugin names in code unit order of `optionalDependencies` in plugin.json that pass the item name pattern, without a `@marketplace` suffix; absent when plugin.json names none.',

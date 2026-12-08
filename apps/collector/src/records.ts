@@ -167,7 +167,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       schemaVersion: 3,
       kind: 'plugin',
       ...facts,
-      // The dependency format is not read yet.
+      // Required dependencies are not read yet.
       dependencies: [],
       sourceKind: input.source.kind,
       pin: input.source.pin,
