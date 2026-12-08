@@ -20,19 +20,20 @@ const coverageMap = z.record(
 export function changedLines(diff: string): Map<string, Set<number>> {
   const files = new Map<string, Set<number>>();
   let lines: Set<number> | undefined;
-  let previous = '';
+  // A removed line can start with `--- ` and an added one with `+++ `: file headers come only between `diff --git` and the first hunk.
+  let inHeader = false;
   for (const line of diff.split('\n')) {
-    // An added line that starts with `++ ` also starts with `+++ `; a file header follows its `--- ` line.
-    const header = line.startsWith('+++ ') && previous.startsWith('--- ');
-    previous = line;
-    if (header) {
+    if (line.startsWith('diff --git ')) {
+      inHeader = true;
+      lines = undefined;
+    } else if (inHeader && line.startsWith('+++ ')) {
       const path = line.slice(4);
-      lines = path.startsWith('b/') ? new Set() : undefined;
-      if (lines) files.set(path.slice(2), lines);
-      continue;
+      if (path.startsWith('b/')) files.set(path.slice(2), (lines = new Set()));
     }
     const hunk = /^@@ -\S+ \+(\d+)(?:,(\d+))? @@/.exec(line);
-    if (!hunk || !lines) continue;
+    if (!hunk) continue;
+    inHeader = false;
+    if (!lines) continue;
     const start = Number(hunk[1]);
     const count = hunk[2] === undefined ? 1 : Number(hunk[2]);
     for (let n = start; n < start + count; n++) lines.add(n);

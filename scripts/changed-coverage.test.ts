@@ -8,8 +8,8 @@ const diff = `diff --git a/scripts/a.ts b/scripts/a.ts
 +const a = 1;
 +++ counter;
 @@ -9 +12 @@
--old
-+new
+--- old
++++ new
 diff --git a/scripts/gone.ts b/scripts/gone.ts
 --- a/scripts/gone.ts
 +++ /dev/null

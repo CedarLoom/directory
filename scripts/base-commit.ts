@@ -1,7 +1,8 @@
 // The commit a gate compares the branch with.
 
 /**
- * Where HEAD left origin/main; on main itself, and in a CI checkout of a pull request's merge commit, its first parent.
+ * Where HEAD left origin/main; on main itself, and in a CI checkout of a pull request's merge commit, its first parent,
+ * or HEAD while tracked files hold uncommitted changes.
  * That compares one commit: the pull request run covers the whole range, a push or merge queue run only its last commit.
  */
 export async function baseCommit(readGit: (...args: string[]) => Promise<string>): Promise<string> {
@@ -10,6 +11,7 @@ export async function baseCommit(readGit: (...args: string[]) => Promise<string>
   const main = await readGit('for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/main');
   const forkPoint = main === '' ? head : await readGit('merge-base', 'HEAD', main);
   if (forkPoint !== head) return forkPoint;
+  if ((await readGit('status', '--porcelain', '--untracked-files=no')) !== '') return head;
   if (firstParent === '') throw new Error('HEAD has no parent in this clone; fetch at least two commits');
   return firstParent;
 }
