@@ -9,11 +9,11 @@ export const git = async (...args: string[]) => (await run('git', args, { maxBuf
  * Where HEAD left origin/main; on main itself, and in a CI checkout of a pull request's merge commit, its first parent.
  * That compares one commit: the pull request run covers the whole range, a push or merge queue run only its last commit.
  */
-export async function baseCommit(): Promise<string> {
+export async function baseCommit(readGit: (...args: string[]) => Promise<string>): Promise<string> {
   // `rev-list` prints no signature line under `log.showSignature`, unlike `log`.
-  const [head = '', firstParent = ''] = (await git('rev-list', '--parents', '-1', 'HEAD')).split(' ');
-  const main = await git('for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/main');
-  const forkPoint = main === '' ? head : await git('merge-base', 'HEAD', main);
+  const [head = '', firstParent = ''] = (await readGit('rev-list', '--parents', '-1', 'HEAD')).split(' ');
+  const main = await readGit('for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/main');
+  const forkPoint = main === '' ? head : await readGit('merge-base', 'HEAD', main);
   if (forkPoint !== head) return forkPoint;
   if (firstParent === '') throw new Error('HEAD has no parent in this clone; fetch at least two commits');
   return firstParent;

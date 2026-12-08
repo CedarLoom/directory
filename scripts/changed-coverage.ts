@@ -55,16 +55,34 @@ export function changedLineCoverage(coverage: unknown, changed: Map<string, Set<
   return { covered, total };
 }
 
-if (import.meta.main) {
-  const base = await baseCommit();
-  const diff = await git('diff', '--unified=0', '--no-color', '--no-ext-diff', '--src-prefix=a/', '--dst-prefix=b/', base);
-  const coverage = JSON.parse(await readFile('coverage/coverage-final.json', 'utf8'));
-  const { covered, total } = changedLineCoverage(coverage, changedLines(diff), process.cwd());
+/** Whether the run share of the changed coverable lines reaches the floor, and the line that says so; no such line passes. */
+export function changedLineVerdict({ covered, total }: { covered: number; total: number }, base: string) {
   const percent = total === 0 ? 100 : (100 * covered) / total;
   const summary = `${covered} of ${total} changed coverable lines since ${base} run in the tests (${percent.toFixed(1)}%)`;
-  if (percent < changedLineFloor) {
-    console.error(`${summary}, below the changed-line floor of ${changedLineFloor}%.`);
+  return percent < changedLineFloor
+    ? { passed: false, message: `${summary}, below the changed-line floor of ${changedLineFloor}%.` }
+    : { passed: true, message: `${summary}.` };
+}
+
+if (import.meta.main) {
+  const base = await baseCommit(git);
+  const diff = await git(
+    'diff',
+    '--unified=0',
+    '--no-color',
+    '--no-ext-diff',
+    '--src-prefix=a/',
+    '--dst-prefix=b/',
+    base,
+  );
+  const coverage = JSON.parse(await readFile('coverage/coverage-final.json', 'utf8'));
+  const { passed, message } = changedLineVerdict(
+    changedLineCoverage(coverage, changedLines(diff), process.cwd()),
+    base,
+  );
+  if (!passed) {
+    console.error(message);
     process.exit(1);
   }
-  console.log(`${summary}.`);
+  console.log(message);
 }

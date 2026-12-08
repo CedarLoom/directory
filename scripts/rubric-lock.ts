@@ -17,7 +17,7 @@ export function lockEdits(baseJson: unknown, currentJson: unknown): string[] {
 }
 
 if (import.meta.main) {
-  const base = await baseCommit();
+  const base = await baseCommit(git);
   const edits = lockEdits(
     JSON.parse(await git('show', `${base}:rubrics/lock.json`)),
     JSON.parse(await readFile('rubrics/lock.json', 'utf8')),

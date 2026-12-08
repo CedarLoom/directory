@@ -15,7 +15,7 @@ export default defineConfig({
         'packages/scoring/**': { lines: 100, branches: 92, functions: 100, statements: 97 },
         'apps/collector/**': { lines: 95, branches: 89, functions: 97, statements: 93 },
         'apps/site/**': { lines: 42, branches: 47, functions: 49, statements: 43 },
-        'scripts/**': { lines: 66, branches: 61, functions: 86, statements: 68 },
+        'scripts/**': { lines: 76, branches: 81, functions: 93, statements: 78 },
       },
       reporter: ['text-summary', 'json'],
     },
