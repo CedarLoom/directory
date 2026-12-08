@@ -62,6 +62,22 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
   );
 }
 
+function FromMakersTile({ rows }: { rows: FrontTiles['fromMakers'] }) {
+  return (
+    <Tile
+      id="from-makers"
+      title={<Trans id="home.fromMakers.title">From the makers of this Directory</Trans>}
+      scope={<Trans id="home.fromMakers.window">The items of CedarLoom, the plugin of the Directory's maker.</Trans>}
+      rows={rows.map((row) => ({ row, figure: null }))}
+      note={
+        <Trans id="home.fromMakers.note">
+          Listed apart from the ranked tiles, whatever their rank, and scored with the same rubric as every other item.
+        </Trans>
+      }
+    />
+  );
+}
+
 function PopularSkillsTile({ rows, dataDate }: { rows: FrontTiles['popularSkills']; dataDate: string }) {
   const { count } = useFormats();
   return (
@@ -232,6 +248,7 @@ export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles })
     <Stack gap="xl">
       <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
       <div className="tiles">
+        <FromMakersTile rows={tiles.fromMakers} />
         <PopularSkillsTile rows={tiles.popularSkills} dataDate={dataDate} />
         <TrendingSkillsTile rows={tiles.trendingSkills} dataDate={dataDate} />
         <HotSkillsTile rows={tiles.hotSkills} dataDate={dataDate} />

@@ -17,6 +17,7 @@ function item(id: string, fields: Partial<TileItem> = {}): TileItem {
     hotChange24h: undefined,
     hotRank: undefined,
     archived: false,
+    fromMakers: false,
     flagCount: 0,
     top: undefined,
     history: [],
@@ -203,4 +204,17 @@ test('ranks Popular, Trending and Hot skills one per repo, with hotRank 1 first,
     ],
     tooFew: [],
   });
+});
+
+test('lists every makers item, plugins first, then by name, whether it ranks or not', () => {
+  const tiles = frontTiles(
+    [
+      item('m1', { name: 'zeta', fromMakers: true }),
+      item('m2', { kind: 'plugin', name: 'workflow', fromMakers: true }),
+      item('m3', { kind: 'mcp-server', name: 'alpha', fromMakers: true }),
+      item('o1', { name: 'beta', score: 99, installs: 900 }),
+    ],
+    runAt,
+  );
+  expect(ids(tiles.fromMakers)).toEqual(['m2', 'm3', 'm1']);
 });

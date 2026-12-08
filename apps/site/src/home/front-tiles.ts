@@ -16,6 +16,7 @@ export interface TileItem {
   hotChange24h: number | undefined;
   hotRank: number | undefined;
   archived: boolean;
+  fromMakers: boolean;
   flagCount: number;
   /** The most serious of the counted flags; undefined without them. */
   top: TopSeverity | undefined;
@@ -33,6 +34,7 @@ export interface TileRow {
 
 /** The rows of each tile with the figures it shows; an empty list hides the tile. */
 export interface FrontTiles {
+  fromMakers: TileRow[];
   popularSkills: (TileRow & { installs: number })[];
   trendingSkills: (TileRow & { installs24h: number })[];
   hotSkills: (TileRow & { change: number })[];
@@ -78,6 +80,7 @@ export function tileItem(
     starsGained30d: row.starsGained30d,
     ...skillFields(row),
     archived: row.archived,
+    fromMakers: row.fromMakers === true,
     flagCount: row.flagCount,
     top: flags,
     history: history?.entries ?? [],
@@ -111,6 +114,20 @@ function tileRows<R>(candidates: Candidate<R>[]): R[] {
 
 function ref({ kind, id, name }: TileItem): TileRow {
   return { kind, id, name };
+}
+
+/** Every makers' item, whatever its rank: plugins first, then by name. */
+function fromMakers(items: readonly TileItem[]): FrontTiles['fromMakers'] {
+  const order = (item: TileItem) => [item.kind === 'plugin' ? 0 : 1, item.name, item.id] as const;
+  return items
+    .filter((item) => item.fromMakers)
+    .toSorted((a, b) => {
+      const [x, y] = [order(a), order(b)];
+      if (x[0] !== y[0]) return x[0] - y[0];
+      if (x[1] !== y[1]) return x[1] < y[1] ? -1 : 1;
+      return x[2] < y[2] ? -1 : 1;
+    })
+    .map(ref);
 }
 
 function popularSkills(items: readonly TileItem[]): FrontTiles['popularSkills'] {
@@ -219,6 +236,7 @@ export function frontTiles(items: readonly TileItem[], runAt: string): FrontTile
   const runDate = runAt.slice(0, 10);
   const listed = items.filter((item) => !item.archived);
   return {
+    fromMakers: fromMakers(listed),
     popularSkills: popularSkills(listed),
     trendingSkills: trendingSkills(listed),
     hotSkills: hotSkills(listed),
