@@ -3,6 +3,7 @@
 declare module '@lingui/core' {
   interface Register {
     messageIds:
+      | 'agents.feed'
       | 'agents.field.archived'
       | 'agents.field.fit'
       | 'agents.field.flagCount'
@@ -421,6 +422,7 @@ declare module '@lingui/core' {
       | 'signal.versionLabel'
       | 'signal.versionPinned'
       | 'site.description'
+      | 'site.feed'
       | 'site.title'
       | 'sort.asc'
       | 'sort.desc'
