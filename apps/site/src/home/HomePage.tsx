@@ -1,4 +1,4 @@
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Stack, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { MetaFile } from '../data-types.ts';
@@ -62,20 +62,41 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
   );
 }
 
-function FromMakersTile({ rows }: { rows: FrontTiles['fromMakers'] }) {
+/** The makers' plugin as one card beside the intro, with a count of their other items; shown whatever its rank. */
+function FromMakersCard({ rows }: { rows: FrontTiles['fromMakers'] }) {
+  const [lead, ...others] = rows;
+  if (lead === undefined) return null;
+  const more = others.length;
   return (
-    <Tile
-      id="from-makers"
-      title={<Trans id="home.fromMakers.title">From the makers of this Directory</Trans>}
-      scope={<Trans id="home.fromMakers.window">The items of CedarLoom's own repository.</Trans>}
-      rows={rows.map((row) => ({ row, figure: null }))}
-      span={12}
-      note={
-        <Trans id="home.fromMakers.note">
-          Listed apart from the ranked tiles, whatever their rank, and scored with the same rubric as every other item.
+    <aside className="tile makers-card" aria-labelledby="tile-from-makers">
+      <Text className="makers-eyebrow">
+        <Trans id="home.fromMakers.title">From the makers of this Directory</Trans>
+      </Text>
+      <Title order={2} size="h3" id="tile-from-makers">
+        CedarLoom
+      </Title>
+      <Text size="sm">
+        <Trans id="home.fromMakers.pitch">
+          One plugin that makes your coding agent plan, test and review its own work, with more checks for a risky task
+          than for a small one.
         </Trans>
-      }
-    />
+      </Text>
+      <div className="makers-actions">
+        <span className="makers-cta">
+          <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[lead.kind], id: lead.id }}>
+            <Trans id="home.fromMakers.cta">See {lead.name}</Trans>
+          </AnchorLink>
+        </span>
+        {more > 0 && (
+          <Text size="sm" c="dimmed">
+            <Plural id="home.fromMakers.more" value={more} one="and # more item" other="and # more items" />
+          </Text>
+        )}
+      </div>
+      <Text size="xs" c="dimmed">
+        <Trans id="home.fromMakers.note">Scored with the same rubric as every other item.</Trans>
+      </Text>
+    </aside>
   );
 }
 
@@ -247,9 +268,11 @@ export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles })
   const dataDate = day(meta.runAt);
   return (
     <Stack gap="xl">
-      <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
+      <div className="home-top">
+        <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
+        <FromMakersCard rows={tiles.fromMakers} />
+      </div>
       <div className="tiles">
-        <FromMakersTile rows={tiles.fromMakers} />
         <PopularSkillsTile rows={tiles.popularSkills} dataDate={dataDate} />
         <TrendingSkillsTile rows={tiles.trendingSkills} dataDate={dataDate} />
         <HotSkillsTile rows={tiles.hotSkills} dataDate={dataDate} />
