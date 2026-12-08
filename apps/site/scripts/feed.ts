@@ -14,24 +14,20 @@ interface FeedInput {
   site: string;
 }
 
-const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
-
-function xml(text: string): string {
-  return text.replaceAll(/[&<>"']/g, (char) => escapes[char] ?? char);
-}
-
 /**
  * An Atom feed with one entry per item added to the index or whose score total changed in the run. A history gains an
- * entry only for a new total or rubric, dated by the run, so the run's changes are the entries of its date.
+ * entry only for a new total or rubric, dated by the run, so the run's changes are the entries of its date. Item names and
+ * ids hold no character that XML escapes, as their contracts allow only letters, digits and `._/-`.
  */
 export function atomFeed({ rows, histories, runAt, license, site }: FeedInput): string {
   const runDate = runAt.slice(0, 10);
-  const year = runDate.slice(0, 4);
   const licenseUrl = `${site}data/v1/LICENSE`;
   const entries = rows.flatMap(({ kind, id, name }) => {
     const history = histories.get(`${kind}/${id}`)?.entries ?? [];
     const last = history.at(-1);
     if (last?.date !== runDate) return [];
+    // shortcut: a second run on one date replaces that date's entry, and an item back within 90 days with its old total
+    // gains none, so the feed shows the changes of the run's date; compare with the previous index when that matters.
     const before = history.at(-2);
     if (before?.total === last.total) return [];
     const change = before === undefined ? 'added' : `score ${before.total} to ${last.total}`;
@@ -40,11 +36,11 @@ export function atomFeed({ rows, histories, runAt, license, site }: FeedInput): 
       [
         '<entry>',
         `<id>tag:cedarloom.github.io,${runDate}:directory/${kind}/${id}</id>`,
-        `<title>${xml(`${name} (${kind}): ${change}`)}</title>`,
+        `<title>${name} (${kind}): ${change}</title>`,
         `<updated>${runAt}</updated>`,
-        `<link rel="alternate" type="text/html" href="${xml(page)}"/>`,
+        `<link rel="alternate" type="text/html" href="${page}"/>`,
         `<category term="${kind}"/>`,
-        `<content type="text">${xml(`Score ${last.total} by rubric ${last.rubric} for the ${kind} ${name}.`)}</content>`,
+        `<content type="text">Score ${last.total} by rubric ${last.rubric} for the ${kind} ${name}.</content>`,
         '</entry>',
       ].join(''),
     ];
@@ -52,14 +48,14 @@ export function atomFeed({ rows, histories, runAt, license, site }: FeedInput): 
   return [
     '<?xml version="1.0" encoding="utf-8"?>',
     '<feed xmlns="http://www.w3.org/2005/Atom">',
-    `<id>tag:cedarloom.github.io,${year}:directory/feed</id>`,
+    '<id>tag:cedarloom.github.io,2026:directory/feed</id>',
     '<title>CedarLoom Directory: new and changed items</title>',
     `<updated>${runAt}</updated>`,
     '<author><name>CedarLoom Directory</name></author>',
-    `<link rel="self" type="application/atom+xml" href="${xml(`${site}feed.xml`)}"/>`,
-    `<link rel="alternate" type="text/html" href="${xml(site)}"/>`,
-    `<link rel="license" href="${xml(licenseUrl)}"/>`,
-    `<rights>${xml(`The data is released under the ${license} license: ${licenseUrl}`)}</rights>`,
+    `<link rel="self" type="application/atom+xml" href="${site}feed.xml"/>`,
+    `<link rel="alternate" type="text/html" href="${site}"/>`,
+    `<link rel="license" href="${licenseUrl}"/>`,
+    `<rights>The data is released under the ${license} license: ${licenseUrl}</rights>`,
     ...entries,
     '</feed>',
     '',

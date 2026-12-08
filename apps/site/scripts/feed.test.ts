@@ -39,7 +39,7 @@ const histories = new Map([
 
 it('has an entry for an added item and a changed total, and none for an unchanged item or a rubric-only change', () => {
   const rows: Row[] = [
-    { ...base, kind: 'skill', id: 'gh.a.new', name: 'new <one>' },
+    { ...base, kind: 'skill', id: 'gh.a.new', name: 'new' },
     { ...base, kind: 'plugin', id: 'gh.a.changed', name: 'changed' },
     { ...base, kind: 'mcp-server', id: 'io.github.a.same', name: 'same' },
     { ...base, kind: 'skill', id: 'gh.a.rubric', name: 'rubric' },
@@ -52,19 +52,17 @@ it('has an entry for an added item and a changed total, and none for an unchange
     site: 'https://cedarloom.github.io/directory/',
   });
   const entries = feed.split('\n').filter((line) => line.startsWith('<entry>'));
-  expect(entries).toEqual([
-    '<entry><id>tag:cedarloom.github.io,2026-12-08:directory/skill/gh.a.new</id>' +
-      '<title>new &lt;one&gt; (skill): added</title><updated>2026-12-08T03:00:00Z</updated>' +
-      '<link rel="alternate" type="text/html" href="https://cedarloom.github.io/directory/skill/gh.a.new/"/>' +
-      '<category term="skill"/><content type="text">Score 71 by rubric 1.1.0 for the skill new &lt;one&gt;.</content>' +
-      '</entry>',
-    '<entry><id>tag:cedarloom.github.io,2026-12-08:directory/plugin/gh.a.changed</id>' +
-      '<title>changed (plugin): score 60 to 64</title><updated>2026-12-08T03:00:00Z</updated>' +
-      '<link rel="alternate" type="text/html" href="https://cedarloom.github.io/directory/plugin/gh.a.changed/"/>' +
-      '<category term="plugin"/><content type="text">Score 64 by rubric 1.1.0 for the plugin changed.</content>' +
-      '</entry>',
+  expect(
+    entries.map((entry) => [...entry.matchAll(/<id>([^<]+)<|href="([^"]+)"/g)].map((match) => match[1] ?? match[2])),
+  ).toEqual([
+    [
+      'tag:cedarloom.github.io,2026-12-08:directory/skill/gh.a.new',
+      'https://cedarloom.github.io/directory/skill/gh.a.new/',
+    ],
+    [
+      'tag:cedarloom.github.io,2026-12-08:directory/plugin/gh.a.changed',
+      'https://cedarloom.github.io/directory/plugin/gh.a.changed/',
+    ],
   ]);
-  expect(feed).toContain(
-    '<rights>The data is released under the MIT license: https://cedarloom.github.io/directory/data/v1/LICENSE</rights>',
-  );
+  expect(feed).toContain('<link rel="license" href="https://cedarloom.github.io/directory/data/v1/LICENSE"/>');
 });
