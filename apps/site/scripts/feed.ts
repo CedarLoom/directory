@@ -6,6 +6,8 @@ import { isListedRow, kindPaths } from '../src/vocabulary.ts';
 
 interface FeedInput {
   rows: readonly Row[];
+  /** The rows of the previous published run's index, or none before the first published run. */
+  previous: readonly Row[];
   /** The score history of each row that has one, keyed by `<kind>/<id>`. */
   histories: ReadonlyMap<string, HistoryFile>;
   runAt: string;
@@ -15,22 +17,22 @@ interface FeedInput {
 }
 
 /**
- * An Atom feed with one entry per item added to the index or whose score total changed in the run. A history gains an
- * entry only for a new total or rubric, dated by the run, so the run's changes are the entries of its date. Item names and
- * ids hold no character that XML escapes, as their contracts allow only letters, digits and `._/-`.
+ * An Atom feed with one entry per scored item added to the index or whose score total changed since the previous
+ * published run, with the total and rubric of its score history's last entry. Item names and ids hold no character that
+ * XML escapes, as their contracts allow only letters, digits and `._/-`.
  */
-export function atomFeed({ rows, histories, runAt, license, site }: FeedInput): string {
+export function atomFeed({ rows, previous, histories, runAt, license, site }: FeedInput): string {
   const runDate = runAt.slice(0, 10);
   const licenseUrl = `${site}data/v1/LICENSE`;
+  const before = new Map(previous.map((row) => [`${row.kind}/${row.id}`, row]));
   const entries = rows.flatMap(({ kind, id, name }) => {
-    const history = histories.get(`${kind}/${id}`)?.entries ?? [];
-    const last = history.at(-1);
-    if (last?.date !== runDate) return [];
-    // shortcut: a second run on one date replaces that date's entry, and an item back within 90 days with its old total
-    // gains none, so the feed shows the changes of the run's date; compare with the previous index when that matters.
-    const before = history.at(-2);
-    if (before?.total === last.total) return [];
-    const change = before === undefined ? 'added' : `score ${before.total} to ${last.total}`;
+    const last = histories.get(`${kind}/${id}`)?.entries.at(-1);
+    if (last === undefined) return [];
+    const row = before.get(`${kind}/${id}`);
+    // A history holds totals rounded the same way.
+    const total = row?.score === undefined ? undefined : Math.round(row.score);
+    if (row !== undefined && total === last.total) return [];
+    const change = row === undefined ? 'added' : `score ${total ?? 'none'} to ${last.total}`;
     const page = `${site}${kindPaths[kind]}/${id}/`;
     return [
       [
@@ -62,11 +64,18 @@ export function atomFeed({ rows, histories, runAt, license, site }: FeedInput): 
   ].join('\n');
 }
 
+function listedRows(text: string): Row[] {
+  const items: readonly IndexFile['items'][number][] = indexFile.parse(JSON.parse(text)).items;
+  return items.filter(isListedRow);
+}
+
 if (import.meta.main) {
   const data = join(import.meta.dirname, '../data/v1');
   const read = (path: string): unknown => JSON.parse(readFileSync(join(data, path), 'utf8'));
-  const raw: readonly IndexFile['items'][number][] = indexFile.parse(read('index.json')).items;
-  const rows = raw.filter(isListedRow);
+  const rows = listedRows(readFileSync(join(data, 'index.json'), 'utf8'));
+  // The site build action sets PREVIOUS_INDEX to the previous published run's index.json, or empty when there is none.
+  const previousIndex = process.env['PREVIOUS_INDEX'] ?? '';
+  const previous = previousIndex === '' ? [] : listedRows(readFileSync(previousIndex, 'utf8'));
   const histories = new Map<string, HistoryFile>();
   for (const { kind, id } of rows) {
     const path = `history/${kind}/${id}.json`;
@@ -75,7 +84,7 @@ if (import.meta.main) {
   const { runAt, license } = metaFile.parse(read('meta.json'));
   // GitHub Pages serves the site at this origin, under BASE_URL.
   const site = new URL(process.env['BASE_URL'] ?? '/', 'https://cedarloom.github.io').href;
-  const feed = atomFeed({ rows, histories, runAt, license, site });
+  const feed = atomFeed({ rows, previous, histories, runAt, license, site });
   writeFileSync(join(import.meta.dirname, '../dist/client/feed.xml'), feed);
   console.log(`Atom feed written with ${feed.split('<entry>').length - 1} entries`);
 }

@@ -1,5 +1,5 @@
 name: Data branch
-description: Fetches the data branch, which holds the published data folder, as origin/data when the repository has one.
+description: Fetches the data branch, which holds the published data folder, as origin/data with its previous commit when the repository has one.
 outputs:
   exists:
     description: '"true" when origin/data holds the data branch, "false" before the first refresh created it.'
@@ -11,7 +11,7 @@ runs:
       shell: bash
       run: |
         if git ls-remote --exit-code --heads origin refs/heads/data > /dev/null; then
-          git fetch --no-tags --depth=1 origin +refs/heads/data:refs/remotes/origin/data
+          git fetch --no-tags --depth=2 origin +refs/heads/data:refs/remotes/origin/data
           echo "exists=true" >> "$GITHUB_OUTPUT"
         else
           status=$?

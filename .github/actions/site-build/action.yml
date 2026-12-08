@@ -11,8 +11,15 @@ runs:
     - id: data
       if: github.event_name != 'pull_request'
       uses: ./.github/actions/data-branch
-    - if: steps.data.outputs.exists == 'true'
-      run: mkdir -p apps/site/data/v1 && git archive origin/data | tar -x -C apps/site/data/v1
+    - id: published
+      if: steps.data.outputs.exists == 'true'
+      run: |
+        mkdir -p apps/site/data/v1 && git archive origin/data | tar -x -C apps/site/data/v1
+        # The feed compares with the previous published run; the first one has none, so its items count as added.
+        if git rev-parse -q --verify origin/data~1 > /dev/null; then
+          git show origin/data~1:index.json > "$RUNNER_TEMP/previous-index.json"
+          echo "previous-index=$RUNNER_TEMP/previous-index.json" >> "$GITHUB_OUTPUT"
+        fi
       shell: bash
     # Without collected data the site builds from the fixtures and says so in its header.
     - if: steps.data.outputs.exists != 'true'
@@ -23,5 +30,6 @@ runs:
       shell: bash
       env:
         BASE_URL: ${{ inputs.base-url }}
+        PREVIOUS_INDEX: ${{ steps.published.outputs.previous-index }}
         VITE_FIXTURE_DATA: ${{ steps.data.outputs.exists != 'true' }}
         GITHUB_TOKEN: ${{ github.token }}

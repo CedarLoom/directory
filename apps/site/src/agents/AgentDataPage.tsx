@@ -74,9 +74,9 @@ function Files({ tags }: { tags: readonly string[] }) {
           </Anchor>
           :{' '}
           <Trans id="agents.feed">
-            an Atom feed beside the data folder, at the site's root, with one entry for each item whose score history
-            gained an entry with a new total on the date of the latest run, as a new item or a changed score: the item's
-            name, kind, new score and rubric version, and a link to its page.
+            an Atom feed beside the data folder, at the site's root, with one entry for each item added or whose score
+            total changed since the previous published run: the item's name, kind, new score and rubric version, and a
+            link to its page.
           </Trans>
         </List.Item>
       </List>
