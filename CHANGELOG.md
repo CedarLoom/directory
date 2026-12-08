@@ -1,5 +1,59 @@
 # Changelog
 
+## [0.3.0](https://github.com/CedarLoom/directory/compare/v0.2.0...v0.3.0) (2026-12-08)
+
+
+### Features
+
+* add skills.sh All time, Trending and Hot rankings ([#197](https://github.com/CedarLoom/directory/issues/197)) ([62bc3b1](https://github.com/CedarLoom/directory/commit/62bc3b12e0ac3c839d64a0b1af55ecc8f39e2179))
+* **collector:** fill missing summaries with Gemini and keep summaries of other models ([#187](https://github.com/CedarLoom/directory/issues/187)) ([48936a5](https://github.com/CedarLoom/directory/commit/48936a508101b0ad1947d0a5590647adb7688696))
+* **collector:** fill tags from repository topics and search two more skill topics ([#154](https://github.com/CedarLoom/directory/issues/154)) ([d8c5b2b](https://github.com/CedarLoom/directory/commit/d8c5b2b0252efa38ab8b9901a3935bb2b67a9837))
+* **collector:** find skills where the skills CLI finds them ([#161](https://github.com/CedarLoom/directory/issues/161)) ([5af72c1](https://github.com/CedarLoom/directory/commit/5af72c135e7f52ef88f6b2ea3edef62f9803539a))
+* **collector:** read skills.sh boards, retain live skills, and raise skill cap to 2000 ([#191](https://github.com/CedarLoom/directory/issues/191)) ([5ccca35](https://github.com/CedarLoom/directory/commit/5ccca35e56cade4b02ba6a3f6d78169004a7aeee))
+* **collector:** read the remaining official Anthropic marketplaces ([#218](https://github.com/CedarLoom/directory/issues/218)) ([2937af6](https://github.com/CedarLoom/directory/commit/2937af61bea089748448a83bda585103ed468b2c))
+* **collector:** record the engine range, optional dependencies and commit refs of plugins ([#219](https://github.com/CedarLoom/directory/issues/219)) ([49711f9](https://github.com/CedarLoom/directory/commit/49711f94bdbc5a4d47be2b2b7742257854c09fdd))
+* **collector:** summaries from the repository description too, with the gained count in the run report ([#166](https://github.com/CedarLoom/directory/issues/166)) ([34beb4b](https://github.com/CedarLoom/directory/commit/34beb4b240c8098d83ccce5c7bc587d2c232c72e))
+* **collector:** write item summaries with Claude Haiku 5.5, every item in one run ([#171](https://github.com/CedarLoom/directory/issues/171)) ([a6b75ac](https://github.com/CedarLoom/directory/commit/a6b75ac0c6e6e0f1147aed6259cae8604846c68c))
+* focus Directory on skills, plugins, and MCP servers ([#189](https://github.com/CedarLoom/directory/issues/189)) ([4054548](https://github.com/CedarLoom/directory/commit/405454891753a8aa6323b68104bebc303e93eec0))
+* index slices per kind and tag for agents, and every skill of a repository ([#167](https://github.com/CedarLoom/directory/issues/167)) ([bddedc3](https://github.com/CedarLoom/directory/commit/bddedc34d624ef0f97e397f6cbcd2f1fa807992c))
+* records carry the owner avatar and the item's last commit ([#155](https://github.com/CedarLoom/directory/issues/155)) ([53f0e41](https://github.com/CedarLoom/directory/commit/53f0e410419d54fc3cc0a31724f9db226c305378))
+* **scoring:** add 30-point user reception category and v2.0.0 rubrics ([#190](https://github.com/CedarLoom/directory/issues/190)) ([13fd8ea](https://github.com/CedarLoom/directory/commit/13fd8ea730d884caf2274a76305b7713b86379dd))
+* **scoring:** flag hidden Unicode, piped installs and permission bypass in skills ([#196](https://github.com/CedarLoom/directory/issues/196)) ([76c2d2b](https://github.com/CedarLoom/directory/commit/76c2d2ba948f58394661dc9218c6d5abc7ee2a67))
+* search and list rows reach the generated summary ([#158](https://github.com/CedarLoom/directory/issues/158)) ([577507f](https://github.com/CedarLoom/directory/commit/577507f3ae562a14f04ead3841913f4bc868b2a8))
+* show a skill's folder at a commit and a plugin's pin on item pages ([#163](https://github.com/CedarLoom/directory/issues/163)) ([8c189a3](https://github.com/CedarLoom/directory/commit/8c189a335007e2a4686bcd9e6db740e2b42db99a))
+* **site:** add the item graph of items, marketplaces and tag clusters ([#223](https://github.com/CedarLoom/directory/issues/223)) ([3de5700](https://github.com/CedarLoom/directory/commit/3de570054bf2bfaa4b4aee2d9f544ea8855b7f46))
+* **site:** install commands for Claude Code, Gemini and ChatGPT on skill, plugin and catalog pages ([#173](https://github.com/CedarLoom/directory/issues/173)) ([a8923d9](https://github.com/CedarLoom/directory/commit/a8923d9064d6de68661c5d457fc675510af6a6f7))
+* **site:** publish an Atom feed of added items and changed scores ([#215](https://github.com/CedarLoom/directory/issues/215)) ([72a140d](https://github.com/CedarLoom/directory/commit/72a140dd2bfd5673c2127138f2aa8216e29ba9a5))
+* **site:** show the list as item cards and the item facts in a sidebar ([#160](https://github.com/CedarLoom/directory/issues/160)) ([78e1d4a](https://github.com/CedarLoom/directory/commit/78e1d4aa1c798889e08f71868994243461bfe2c7))
+* **site:** show the makers' items in a front page tile ([#207](https://github.com/CedarLoom/directory/issues/207)) ([4047198](https://github.com/CedarLoom/directory/commit/4047198e728ea5838216bbadd6d24d2564943f72))
+* **site:** show the makers' plugin as one card beside the intro ([#211](https://github.com/CedarLoom/directory/issues/211)) ([0d5d481](https://github.com/CedarLoom/directory/commit/0d5d481abde86f5ac380bf3ea16860381acddd90))
+* **site:** show whether an item runs code and filter the list by it ([#162](https://github.com/CedarLoom/directory/issues/162)) ([7a19a26](https://github.com/CedarLoom/directory/commit/7a19a26c9f8ee561155966d945cb0f371d8f62fa))
+* **site:** stack the list rows on a phone ([#159](https://github.com/CedarLoom/directory/issues/159)) ([f3dbb2f](https://github.com/CedarLoom/directory/commit/f3dbb2ff9654f412b073de3077a632e0109313c6))
+* **site:** take the shared CedarLoom tokens and make a design pass over every page ([#164](https://github.com/CedarLoom/directory/issues/164)) ([99a020e](https://github.com/CedarLoom/directory/commit/99a020efdad3af00a5dd5ce00322664b92475a81))
+* **site:** the shared CedarLoom top bar and a sidebar of the Directory's pages ([#181](https://github.com/CedarLoom/directory/issues/181)) ([22e1118](https://github.com/CedarLoom/directory/commit/22e111841fdbe9d5d2210677c4aa3e6d381420c2))
+
+
+### Bug Fixes
+
+* **collector:** an escaped table pipe is no download argument for pipe-to-shell ([#208](https://github.com/CedarLoom/directory/issues/208)) ([805a5ba](https://github.com/CedarLoom/directory/commit/805a5ba0fe0d10e67ca056b8ce8bb9fb52dfa696))
+* **collector:** catch process substitution, bash -c, iex and wrapped pipes in the pipe-to-shell flag ([#221](https://github.com/CedarLoom/directory/issues/221)) ([eb6dfd0](https://github.com/CedarLoom/directory/commit/eb6dfd06ce8d1eab4c4af2fa8ea347a8bc2bda14))
+* **collector:** fill the skill places in turns by repository ([#182](https://github.com/CedarLoom/directory/issues/182)) ([e1ea633](https://github.com/CedarLoom/directory/commit/e1ea633eea382aae07229b73e1f8c890a9c48d7f))
+* **collector:** log and count dropped summary rules and replace exact safe characters ([#188](https://github.com/CedarLoom/directory/issues/188)) ([7abaacd](https://github.com/CedarLoom/directory/commit/7abaacdc9b64486d690d3a29647e51d7455a2e66))
+* **collector:** order removals and writes in a publish and refuse writes through a linked folder ([#174](https://github.com/CedarLoom/directory/issues/174)) ([7e977b3](https://github.com/CedarLoom/directory/commit/7e977b398ee8cd97d6ca299c06131c70ad40fbd4))
+* **collector:** read a NOASSERTION root license file once and name the items below it ([#172](https://github.com/CedarLoom/directory/issues/172)) ([13ecc98](https://github.com/CedarLoom/directory/commit/13ecc9885c5d1041b34baef2ad478d6106820d9d))
+* **collector:** read repository facts 25 repositories a query ([#224](https://github.com/CedarLoom/directory/issues/224)) ([d986011](https://github.com/CedarLoom/directory/commit/d98601153c5e124f332a62f646cb16b3b6ec4a82))
+* **collector:** refuse case-only and cross-kind id collisions ([#152](https://github.com/CedarLoom/directory/issues/152)) ([e86c905](https://github.com/CedarLoom/directory/commit/e86c9057e7bb7089479e835468bcab30f8342420))
+* **collector:** set aside a copyright notice wrapped onto up to three more lines ([#170](https://github.com/CedarLoom/directory/issues/170)) ([5c39b64](https://github.com/CedarLoom/directory/commit/5c39b64138e2ef3ba50b51a636ec2f7cd34ed73c))
+* **collector:** shared plugin folders get one license, and entries credit listed agents and output styles ([#180](https://github.com/CedarLoom/directory/issues/180)) ([5659f54](https://github.com/CedarLoom/directory/commit/5659f54f4f2c22a65a9e67d761bfa5ff7ed762e3))
+* **collector:** stop on a query-wide GraphQL error, and name manifest workflow paths on the method page ([#178](https://github.com/CedarLoom/directory/issues/178)) ([513111e](https://github.com/CedarLoom/directory/commit/513111efcaeff037298f7365745ef7c510586584))
+* **collector:** take a root plugin's name, ref and pin from its own marketplace entry ([#153](https://github.com/CedarLoom/directory/issues/153)) ([2213bcb](https://github.com/CedarLoom/directory/commit/2213bcb90c391d507b15db36ecf535a8c2be1702))
+* **contracts:** count an archive with a SHA-256 and an npm package with an appended exact version as pinned ([#156](https://github.com/CedarLoom/directory/issues/156)) ([48bc9ce](https://github.com/CedarLoom/directory/commit/48bc9ceebad8ec9c4adc3b8c29e87a16af72854e))
+* count the method page's rubric chunks, leave artifact headroom, refuse points beside a closed gate ([#179](https://github.com/CedarLoom/directory/issues/179)) ([b423b3f](https://github.com/CedarLoom/directory/commit/b423b3f36cea4ffcdeab23fd1a8f5f25985654a3))
+* label correction and removal reports cl:triage ([#169](https://github.com/CedarLoom/directory/issues/169)) ([5ea36e5](https://github.com/CedarLoom/directory/commit/5ea36e578784ba7aa2f835c57ab6abcb760c7bb8))
+* **rubrics:** plugin rubric 1.4.0 and marketplace rubric 1.1.0 for the changed pin checks ([#176](https://github.com/CedarLoom/directory/issues/176)) ([75ad42f](https://github.com/CedarLoom/directory/commit/75ad42f9b46a6ef427eedc2cb4327627bda9fc8b))
+* **site:** Mantine styles in their order, search above the filters, bold card names, no empty tiles and a titled not-found page ([#185](https://github.com/CedarLoom/directory/issues/185)) ([177db1f](https://github.com/CedarLoom/directory/commit/177db1f7a362ad43fa94cd1b577143f7f8265b8a))
+* **site:** the top bar names Workflow, from the shared site list ([#183](https://github.com/CedarLoom/directory/issues/183)) ([fc9a2f5](https://github.com/CedarLoom/directory/commit/fc9a2f50887433e1ca5d61040be80aa0325ae5c6))
+
 ## [0.2.0](https://github.com/CedarLoom/directory/compare/v0.1.0...v0.2.0) (2026-12-04)
 
 
