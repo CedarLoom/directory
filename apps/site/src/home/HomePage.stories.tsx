@@ -22,6 +22,7 @@ const meta = {
   args: {
     meta: runMeta,
     tiles: {
+      fromMakers: [plugin, skill],
       popularSkills: [
         { ...pdfSkill, installs: 124_500 },
         { ...brainstormSkill, installs: 48_200 },
@@ -80,6 +81,7 @@ export const EveryTile: Story = {};
 export const WhileDataIsCollected: Story = {
   args: {
     tiles: {
+      fromMakers: [],
       popularSkills: [],
       trendingSkills: [],
       hotSkills: [],
