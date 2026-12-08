@@ -35,7 +35,19 @@ const marketplaces: Record<string, unknown> = {
     name: 'knowledge-work-plugins',
     plugins: [{ name: 'sales', source: './sales' }],
   },
+  'anthropics/healthcare': { name: 'healthcare', plugins: [] },
+  'anthropics/life-sciences': { name: 'life-sciences', plugins: [] },
+  'anthropics/claude-for-legal': { name: 'claude-for-legal', plugins: [] },
+  'anthropics/financial-services': { name: 'claude-for-financial-services', plugins: [] },
 };
+
+/** The marketplace candidate of a repository whose marketplace file lists no plugin, as the tests compare it. */
+const emptyMarketplace = (repo: string) => ({
+  kind: 'marketplace',
+  id: `gh.anthropics.${repo}`,
+  links: { source: `https://github.com/anthropics/${repo}` },
+  container: undefined,
+});
 
 const contentsUrl = /^https:\/\/api\.github\.com\/repos\/(.+)\/contents\/\.claude-plugin\/marketplace\.json$/;
 
@@ -118,7 +130,7 @@ it('reads the official marketplace and refuses an entry with an invalid name', a
   });
 });
 
-it('reads the community marketplace and refuses a path out of the repository', async () => {
+it('reads the community marketplaces and refuses a path out of the repository', async () => {
   const [, adapter] = sourceAdapters;
   const result = await adapter?.collect(client(), () => undefined);
   expect(result?.refused).toBe(1);
@@ -155,10 +167,20 @@ it('reads the community marketplace and refuses a path out of the repository', a
       installs: communityInstall('helper'),
       source: { kind: 'npm', pin: 'version' },
     },
+    {
+      kind: 'marketplace',
+      id: 'gh.anthropics.healthcare',
+      name: 'healthcare',
+      links: { source: 'https://github.com/anthropics/healthcare' },
+      listedIn: [],
+      provenance: ['community-marketplace'],
+      location: { owner: 'anthropics', repo: 'healthcare', path: '', ref: 'HEAD' },
+      pluginCount: 0,
+    },
   ]);
 });
 
-it('reads both Anthropic topic marketplaces with the skills a plugin lists', async () => {
+it('reads the official Anthropic topic marketplaces with the skills a plugin lists', async () => {
   const [, , adapter] = sourceAdapters;
   const result = await adapter?.collect(client(), () => undefined);
   expect(result?.refused).toBe(0);
@@ -199,5 +221,8 @@ it('reads both Anthropic topic marketplaces with the skills a plugin lists', asy
       links: { source: 'https://github.com/anthropics/knowledge-work-plugins/tree/HEAD/sales' },
       container: undefined,
     },
+    emptyMarketplace('life-sciences'),
+    emptyMarketplace('claude-for-legal'),
+    emptyMarketplace('financial-services'),
   ]);
 });

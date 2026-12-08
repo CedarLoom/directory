@@ -15,10 +15,10 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
     id: 'source.official-marketplace',
     message: 'The official Claude Code plugin catalog',
   }),
-  'community-marketplace': msg({ id: 'source.community-marketplace', message: 'The community plugin catalog' }),
+  'community-marketplace': msg({ id: 'source.community-marketplace', message: 'The community plugin catalogs' }),
   'anthropic-marketplaces': msg({
     id: 'source.anthropic-marketplaces',
-    message: 'The catalogs of two more Anthropic repositories',
+    message: 'The catalogs of five more official Anthropic repositories',
   }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
   'mcp-registry': msg({ id: 'source.mcp-registry', message: 'The MCP Registry' }),
@@ -29,8 +29,14 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
 // The repositories behind each source, by GitHub owner and name.
 const sourceRepositories: Readonly<Record<string, readonly string[]>> = {
   'official-marketplace': ['anthropics/claude-plugins-official'],
-  'community-marketplace': ['anthropics/claude-plugins-community'],
-  'anthropic-marketplaces': ['anthropics/skills', 'anthropics/knowledge-work-plugins'],
+  'community-marketplace': ['anthropics/claude-plugins-community', 'anthropics/healthcare'],
+  'anthropic-marketplaces': [
+    'anthropics/skills',
+    'anthropics/knowledge-work-plugins',
+    'anthropics/life-sciences',
+    'anthropics/claude-for-legal',
+    'anthropics/financial-services',
+  ],
   'mcp-registry': ['modelcontextprotocol/registry'],
 };
 
