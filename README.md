@@ -33,7 +33,7 @@ The [Method page](https://cedarloom.github.io/directory/method/) explains how ea
 
 - It is computed the same way for every item of a kind, from public facts. Nobody sets a score by hand.
 - Nothing is installed or run, so the score does not say whether an item works.
-- Stars are shown but do not count toward the score.
+- Stars and their 30-day gain or loss count toward the score, beside maintenance, quality and safety. They count for the whole repository, not for one item inside it.
 - Safety flags mark patterns that need care, such as a skill that allows any shell command without asking. They are not a security audit.
 - The collector runs every day. When a run fails, the site keeps the data of the last run that passed.
 
