@@ -2,7 +2,8 @@
 import { readFile } from 'node:fs/promises';
 import { relative } from 'node:path';
 import { z } from 'zod';
-import { baseCommit, git } from './base-commit.ts';
+import { baseCommit } from './base-commit.ts';
+import { git } from './git.ts';
 
 /** Percent of the changed coverable lines that the tests run. */
 const changedLineFloor = 80;
@@ -19,8 +20,12 @@ const coverageMap = z.record(
 export function changedLines(diff: string): Map<string, Set<number>> {
   const files = new Map<string, Set<number>>();
   let lines: Set<number> | undefined;
+  let previous = '';
   for (const line of diff.split('\n')) {
-    if (line.startsWith('+++ ')) {
+    // An added line that starts with `++ ` also starts with `+++ `; a file header follows its `--- ` line.
+    const header = line.startsWith('+++ ') && previous.startsWith('--- ');
+    previous = line;
+    if (header) {
       const path = line.slice(4);
       lines = path.startsWith('b/') ? new Set() : undefined;
       if (lines) files.set(path.slice(2), lines);
@@ -58,7 +63,7 @@ export function changedLineCoverage(coverage: unknown, changed: Map<string, Set<
 /** Whether the run share of the changed coverable lines reaches the floor, and the line that says so; no such line passes. */
 export function changedLineVerdict({ covered, total }: { covered: number; total: number }, base: string) {
   const percent = total === 0 ? 100 : (100 * covered) / total;
-  const summary = `${covered} of ${total} changed coverable lines since ${base} run in the tests (${percent.toFixed(1)}%)`;
+  const summary = `${covered} of ${total} changed coverable lines since ${base} run in the tests (${Math.floor(percent * 10) / 10}%)`;
   return percent < changedLineFloor
     ? { passed: false, message: `${summary}, below the changed-line floor of ${changedLineFloor}%.` }
     : { passed: true, message: `${summary}.` };

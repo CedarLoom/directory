@@ -1,7 +1,8 @@
 // A released rubric never changes: refuses a `rubrics/lock.json` entry of the base commit that is changed or gone.
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { baseCommit, git } from './base-commit.ts';
+import { baseCommit } from './base-commit.ts';
+import { git } from './git.ts';
 
 const lock = z.record(z.string(), z.string());
 

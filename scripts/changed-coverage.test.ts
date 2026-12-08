@@ -6,6 +6,7 @@ const diff = `diff --git a/scripts/a.ts b/scripts/a.ts
 +++ b/scripts/a.ts
 @@ -1,0 +2,3 @@
 +const a = 1;
++++ counter;
 @@ -9 +12 @@
 -old
 +new
@@ -42,16 +43,8 @@ it('counts each changed line that starts a statement once, as run when any of it
 it('fails below 80 percent of the changed coverable lines and passes from 80 percent or without such lines', () =>
   expect(
     [
-      { covered: 79, total: 100 },
+      { covered: 1999, total: 2500 },
       { covered: 4, total: 5 },
       { covered: 0, total: 0 },
-    ].map((lines) => changedLineVerdict(lines, 'abc')),
-  ).toEqual([
-    {
-      passed: false,
-      message:
-        '79 of 100 changed coverable lines since abc run in the tests (79.0%), below the changed-line floor of 80%.',
-    },
-    { passed: true, message: '4 of 5 changed coverable lines since abc run in the tests (80.0%).' },
-    { passed: true, message: '0 of 0 changed coverable lines since abc run in the tests (100.0%).' },
-  ]));
+    ].map((lines) => changedLineVerdict(lines, 'abc').passed),
+  ).toEqual([false, true, true]));

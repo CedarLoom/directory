@@ -1,9 +1,4 @@
 // The commit a gate compares the branch with.
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-
-const run = promisify(execFile);
-export const git = async (...args: string[]) => (await run('git', args, { maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
 
 /**
  * Where HEAD left origin/main; on main itself, and in a CI checkout of a pull request's merge commit, its first parent.
