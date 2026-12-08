@@ -4,6 +4,7 @@ import { NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, useMemo } from 'react';
 import type { Kind, Row } from '../data-types.ts';
 import { filterRows } from '../filter-rows.ts';
+import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import { skillBoardLabels, sortDirectionLabels, sortLabels } from '../labels.ts';
 import {
   boardDefaultSort,
@@ -78,19 +79,12 @@ function SkillBoards({
   if (kind !== 'skill') return null;
   return (
     <Stack gap="xs">
-      <div className="skill-boards" role="group" aria-label={t({ id: 'list.boards', message: 'Skill lists' })}>
-        {skillBoards.map((option) => (
-          <button
-            key={option}
-            type="button"
-            className="skill-board-button"
-            aria-pressed={board === option}
-            onClick={() => onSelect(option)}
-          >
-            {i18n._(skillBoardLabels[option])}
-          </button>
-        ))}
-      </div>
+      <ToggleButtons
+        label={t({ id: 'list.boards', message: 'Skill lists' })}
+        options={skillBoards.map((option) => ({ value: option, label: i18n._(skillBoardLabels[option]) }))}
+        value={board}
+        onSelect={onSelect}
+      />
       {board !== 'all' && (
         <Text size="sm" c="dimmed">
           <Trans id="list.boardsNote">

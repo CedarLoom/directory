@@ -27,6 +27,9 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
             {i18n._(kindPluralLabels[kind])}
           </NavLink>
         ))}
+        <NavLink to="/graph/" activeOptions={{ includeSearch: false }}>
+          <Trans id="nav.graph">Graph</Trans>
+        </NavLink>
         <NavLink to="/method/">
           <Trans id="nav.method">Method</Trans>
         </NavLink>
