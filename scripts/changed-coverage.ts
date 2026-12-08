@@ -1,0 +1,70 @@
+// The lines a branch changes keep the changed-line floor: reads the coverage of `pnpm run test` and the diff to the base commit.
+import { readFile } from 'node:fs/promises';
+import { relative } from 'node:path';
+import { z } from 'zod';
+import { baseCommit, git } from './base-commit.ts';
+
+/** Percent of the changed coverable lines that the tests run. */
+const changedLineFloor = 80;
+
+const coverageMap = z.record(
+  z.string(),
+  z.object({
+    statementMap: z.record(z.string(), z.object({ start: z.object({ line: z.number() }) })),
+    s: z.record(z.string(), z.number()),
+  }),
+);
+
+/** The added and changed lines of each file in the output of `git diff --unified=0`. */
+export function changedLines(diff: string): Map<string, Set<number>> {
+  const files = new Map<string, Set<number>>();
+  let lines: Set<number> | undefined;
+  for (const line of diff.split('\n')) {
+    if (line.startsWith('+++ ')) {
+      const path = line.slice(4);
+      lines = path.startsWith('b/') ? new Set() : undefined;
+      if (lines) files.set(path.slice(2), lines);
+      continue;
+    }
+    const hunk = /^@@ -\S+ \+(\d+)(?:,(\d+))? @@/.exec(line);
+    if (!hunk || !lines) continue;
+    const start = Number(hunk[1]);
+    const count = hunk[2] === undefined ? 1 : Number(hunk[2]);
+    for (let n = start; n < start + count; n++) lines.add(n);
+  }
+  return files;
+}
+
+/**
+ * The changed lines that start a statement, and those of them that ran; a line counts as run when any statement starting on it ran,
+ * as istanbul counts lines. Coverage keys are absolute paths, the diff's are relative to `root`.
+ */
+export function changedLineCoverage(coverage: unknown, changed: Map<string, Set<number>>, root: string) {
+  let covered = 0;
+  let total = 0;
+  for (const [file, { statementMap, s }] of Object.entries(coverageMap.parse(coverage))) {
+    const lines = changed.get(relative(root, file));
+    if (!lines) continue;
+    const runs = new Map<number, number>();
+    for (const [id, { start }] of Object.entries(statementMap)) {
+      if (lines.has(start.line)) runs.set(start.line, Math.max(runs.get(start.line) ?? 0, s[id] ?? 0));
+    }
+    total += runs.size;
+    covered += [...runs.values()].filter((count) => count > 0).length;
+  }
+  return { covered, total };
+}
+
+if (import.meta.main) {
+  const base = await baseCommit();
+  const diff = await git('diff', '--unified=0', '--no-color', '--no-ext-diff', '--src-prefix=a/', '--dst-prefix=b/', base);
+  const coverage = JSON.parse(await readFile('coverage/coverage-final.json', 'utf8'));
+  const { covered, total } = changedLineCoverage(coverage, changedLines(diff), process.cwd());
+  const percent = total === 0 ? 100 : (100 * covered) / total;
+  const summary = `${covered} of ${total} changed coverable lines since ${base} run in the tests (${percent.toFixed(1)}%)`;
+  if (percent < changedLineFloor) {
+    console.error(`${summary}, below the changed-line floor of ${changedLineFloor}%.`);
+    process.exit(1);
+  }
+  console.log(`${summary}.`);
+}

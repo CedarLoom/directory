@@ -22,6 +22,7 @@ step typecheck pnpm run typecheck
 step lint pnpm run lint
 step format pnpm run format:check
 step test pnpm run test
+step changed-coverage node scripts/changed-coverage.ts
 step knip pnpm run knip
 step jscpd pnpm run jscpd
 step licenses pnpm run licenses

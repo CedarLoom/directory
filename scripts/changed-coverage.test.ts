@@ -1,0 +1,40 @@
+import { expect, it } from 'vitest';
+import { changedLineCoverage, changedLines } from './changed-coverage.ts';
+
+const diff = `diff --git a/scripts/a.ts b/scripts/a.ts
+--- a/scripts/a.ts
++++ b/scripts/a.ts
+@@ -1,0 +2,3 @@
++const a = 1;
+@@ -9 +12 @@
+-old
++new
+diff --git a/scripts/gone.ts b/scripts/gone.ts
+--- a/scripts/gone.ts
++++ /dev/null
+@@ -1,2 +0,0 @@
+-const gone = 1;`;
+
+it('reads the added and changed lines of each file and skips removed files', () =>
+  expect(changedLines(diff)).toEqual(new Map([['scripts/a.ts', new Set([2, 3, 4, 12])]])));
+
+it('counts each changed line that starts a statement once, as run when any of its statements ran', () =>
+  expect(
+    changedLineCoverage(
+      {
+        '/repo/scripts/a.ts': {
+          statementMap: {
+            0: { start: { line: 2 } },
+            1: { start: { line: 2 } },
+            2: { start: { line: 4 } },
+            3: { start: { line: 12 } },
+            4: { start: { line: 20 } },
+          },
+          s: { 0: 0, 1: 3, 2: 0, 3: 1, 4: 0 },
+        },
+        '/repo/scripts/unchanged.ts': { statementMap: { 0: { start: { line: 2 } } }, s: { 0: 0 } },
+      },
+      changedLines(diff),
+      '/repo',
+    ),
+  ).toEqual({ covered: 2, total: 3 }));
