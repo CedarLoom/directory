@@ -187,7 +187,8 @@ export async function readFacts(
     values: ({ owner, repo }) => ({ owner, name: repo }),
     fragments,
     shared: { types: { since: 'GitTimestamp!' }, values: { since } },
-    batchSize: 50,
+    // GitHub answers RESOURCE_LIMITS_EXCEEDED for the reaction groups of 50 starred repositories at once; 25 pass.
+    batchSize: 25,
   });
   const facts = new Map<string, RepositoryFacts>();
   const renames: Renames = new Map();

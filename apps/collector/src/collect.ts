@@ -72,7 +72,7 @@ const perGitHubSkills = 300;
 // Maximum new skills added from skills.sh per daily run, pacing summary generation and growth.
 const newSkillsShPerRun = 100;
 const perTopic = 30;
-// The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 10 GitHub requests, and two
+// The MCP Registry lists tens of thousands of servers; 500 repositories keep their facts at 20 GitHub requests, and two
 // more per 25 whose root license GitHub cannot name.
 const serverRepositories = 500;
 const listedKinds = ['skill', 'plugin', 'mcp-server'] as const satisfies readonly ItemKind[];
