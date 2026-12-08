@@ -23,6 +23,7 @@ import {
   tag,
   v1SourceId,
   versionLabel,
+  versionRange,
 } from './fields.ts';
 import { relativePath } from './marketplace-file.ts';
 import { pin, sourceKind } from './plugin-source.ts';
@@ -182,6 +183,21 @@ function contentSafetyFlagsRequireV4(
       });
 }
 
+// Version 3 adds the manifest's engine range and optional dependencies, so a reader of an earlier plugin contract never meets them.
+function manifestFactsRequireV3(
+  record: {
+    schemaVersion: 1 | 2 | 3;
+    engineRange?: string | undefined;
+    optionalDependencies?: readonly string[] | undefined;
+  },
+  context: z.RefinementCtx,
+): void {
+  if (record.schemaVersion >= 3) return;
+  for (const key of ['engineRange', 'optionalDependencies'] as const)
+    if (record[key] !== undefined)
+      context.addIssue({ code: 'custom', message: `\`${key}\` requires schemaVersion 3.`, path: [key] });
+}
+
 // Token figures are estimates: characters divided by 4.
 const tokens = z.strictObject({ metadata: count, body: count });
 const toolClass = z.enum(['read', 'write', 'bash', 'web', 'mcp', 'agent', 'other']);
@@ -202,8 +218,24 @@ export const marketplaceRecord = z
 export const pluginRecord = z
   .strictObject({
     ...common,
+    schemaVersion: z
+      .literal([1, 2, 3])
+      .describe(
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; the collector writes 3.',
+      ),
     kind: z.literal('plugin'),
     version: versionLabel.optional(),
+    engineRange: versionRange
+      .optional()
+      .describe(
+        'The Claude Code versions the plugin states it works on, `engines["claude-code"]` of plugin.json as written.',
+      ),
+    optionalDependencies: componentNames
+      .min(1)
+      .optional()
+      .describe(
+        'The first ten plugin names in code unit order of `optionalDependencies` in plugin.json that pass the item name pattern, without a `@marketplace` suffix; absent when plugin.json names none.',
+      ),
     components: z.strictObject({
       skills: count,
       agents: count,
@@ -261,7 +293,8 @@ export const pluginRecord = z
       .optional()
       .describe('The marketplaces on GitHub that list the plugin, by id, with what their install commands name.'),
   })
-  .superRefine(closedGatesScoreNothing);
+  .superRefine(closedGatesScoreNothing)
+  .superRefine(manifestFactsRequireV3);
 
 export const skillRecord = z
   .strictObject({
