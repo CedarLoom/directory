@@ -62,20 +62,33 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
   );
 }
 
-function FromMakersTile({ rows }: { rows: FrontTiles['fromMakers'] }) {
+/** The makers' plugin as one card beside the intro, shown whatever its rank; nothing without a makers' plugin. */
+function FromMakersCard({ rows }: { rows: FrontTiles['fromMakers'] }) {
+  const plugin = rows.find((row) => row.kind === 'plugin');
+  if (plugin === undefined) return null;
   return (
-    <Tile
-      id="from-makers"
-      title={<Trans id="home.fromMakers.title">From the makers of this Directory</Trans>}
-      scope={<Trans id="home.fromMakers.window">The items of CedarLoom's own repository.</Trans>}
-      rows={rows.map((row) => ({ row, figure: null }))}
-      span={12}
-      note={
-        <Trans id="home.fromMakers.note">
-          Listed apart from the ranked tiles, whatever their rank, and scored with the same rubric as every other item.
+    <section className="tile makers-card" aria-labelledby="tile-from-makers">
+      <Title order={2} size="h3" id="tile-from-makers">
+        <span className="makers-eyebrow">
+          <Trans id="home.fromMakers.title">From the makers of this Directory</Trans>
+        </span>{' '}
+        CedarLoom
+      </Title>
+      <Text size="sm">
+        <Trans id="home.fromMakers.pitch">
+          One plugin that makes your coding agent plan, test and review its own work, with more checks for a risky task
+          than for a small one.
         </Trans>
-      }
-    />
+      </Text>
+      <span className="makers-cta">
+        <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[plugin.kind], id: plugin.id }}>
+          <Trans id="home.fromMakers.cta">See the plugin</Trans>
+        </AnchorLink>
+      </span>
+      <Text size="xs" c="dimmed">
+        <Trans id="home.fromMakers.note">Scored with the same rubric as every other item.</Trans>
+      </Text>
+    </section>
   );
 }
 
@@ -245,11 +258,15 @@ function TopTile({ rows, dataDate }: { rows: FrontTiles['top']; dataDate: string
 export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles }) {
   const { day } = useFormats();
   const dataDate = day(meta.runAt);
+  const { fromMakers, ...ranked } = tiles;
+  const hasRankedTiles = Object.values(ranked).some((rows) => rows.length > 0);
   return (
     <Stack gap="xl">
-      <Intro meta={meta} dataDate={dataDate} hasTiles={Object.values(tiles).some((rows) => rows.length > 0)} />
+      <div className="home-top">
+        <Intro meta={meta} dataDate={dataDate} hasTiles={hasRankedTiles} />
+        <FromMakersCard rows={fromMakers} />
+      </div>
       <div className="tiles">
-        <FromMakersTile rows={tiles.fromMakers} />
         <PopularSkillsTile rows={tiles.popularSkills} dataDate={dataDate} />
         <TrendingSkillsTile rows={tiles.trendingSkills} dataDate={dataDate} />
         <HotSkillsTile rows={tiles.hotSkills} dataDate={dataDate} />

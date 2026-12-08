@@ -265,8 +265,7 @@ function OwnInterest() {
             The items of CedarLoom's own repository are included regardless of rank, in addition to the items each kind
             keeps, so they take no place from any other item. They are scored with the same rubric as every other item,
             no score is set by hand, and the list and the item pages mark them as from the makers of this Directory. The
-            front page shows them in a tile of their own, from the makers of this Directory, apart from the ranked
-            tiles.
+            front page shows the makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
           </Trans>
         </List.Item>
       </List>
