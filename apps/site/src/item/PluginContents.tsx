@@ -48,7 +48,29 @@ function RequestedTools({ tools }: { tools: NonNullable<PluginRecord['requestedT
   );
 }
 
-/** The skills, agents, commands and MCP servers a plugin holds, by name, and the tools its skills and agents name. */
+/** The Claude Code versions and the optional plugins the plugin's manifest states. */
+function ManifestRows({ engineRange, optionalDependencies }: PluginRecord) {
+  return (
+    <>
+      {engineRange !== undefined && (
+        <Content label={<Trans id="item.engineRange">Claude Code versions</Trans>}>{engineRange}</Content>
+      )}
+      {optionalDependencies !== undefined && (
+        <Content label={<Trans id="item.optionalDependencies">Optional plugins</Trans>}>
+          {optionalDependencies.join(', ')}
+        </Content>
+      )}
+    </>
+  );
+}
+
+const statesManifestFacts = ({ engineRange, optionalDependencies }: PluginRecord): boolean =>
+  engineRange !== undefined || optionalDependencies !== undefined;
+
+/**
+ * The skills, agents, commands and MCP servers a plugin holds, by name, the tools its skills and agents name, and the
+ * Claude Code versions and optional plugins its manifest states.
+ */
 export function PluginContents({ record }: { record: PluginRecord }) {
   const { i18n } = useLingui();
   const { components, componentNames, requestedTools } = record;
@@ -75,7 +97,7 @@ export function PluginContents({ record }: { record: PluginRecord }) {
     },
   ].filter(({ count }) => count > 0);
   const namesTools = requestedTools !== undefined && components.skills + components.agents > 0;
-  if (rows.length === 0 && !namesTools) return null;
+  if (rows.length === 0 && !namesTools && !statesManifestFacts(record)) return null;
   return (
     <section aria-labelledby="contents-heading">
       <Title order={2} id="contents-heading">
@@ -89,6 +111,7 @@ export function PluginContents({ record }: { record: PluginRecord }) {
             </Content>
           ))}
           {namesTools && <RequestedTools tools={requestedTools} />}
+          <ManifestRows {...record} />
         </Table.Tbody>
       </Table>
     </section>

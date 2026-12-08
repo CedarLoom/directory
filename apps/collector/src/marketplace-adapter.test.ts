@@ -56,6 +56,14 @@ it('reads an entry of every source kind, an unknown kind included', async () => 
       homepage: 'https://example.test/gh',
     },
     { name: 'git', source: { source: 'url', url: 'https://gitlab.example/acme/git.git', ref: 'main' } },
+    {
+      name: 'git-commit',
+      source: {
+        source: 'url',
+        url: 'https://gitlab.example/acme/git.git',
+        ref: '9f2c4e1a7b3d5f8e0c6a2b4d1e3f5a7c9b0d2e4f',
+      },
+    },
     { name: 'sub', source: { source: 'git-subdir', url: 'acme/mono', path: 'sub' } },
     { name: 'pkg', source: { source: 'npm', package: 'pkg', version: '2.0.0' } },
     { name: 'zip', source: { source: 'archive', url: 'https://example.test/zip.tar.gz' } },
@@ -68,11 +76,12 @@ it('reads an entry of every source kind, an unknown kind included', async () => 
     sources: result.candidates.slice(1).map(({ source }) => source),
   }).toEqual({
     refused: 0,
-    pluginCount: 8,
+    pluginCount: 9,
     sources: [
       { kind: 'path', pin: 'marketplace-commit' },
       { kind: 'github', pin: 'sha' },
       { kind: 'url', pin: 'ref' },
+      { kind: 'url', pin: 'sha' },
       { kind: 'git-subdir', pin: 'none' },
       { kind: 'npm', pin: 'version' },
       { kind: 'archive', pin: 'none' },
