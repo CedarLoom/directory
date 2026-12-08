@@ -19,6 +19,13 @@ diff --git a/scripts/gone.ts b/scripts/gone.ts
 it('reads the added and changed lines of each file and skips removed files', () =>
   expect(changedLines(diff)).toEqual(new Map([['scripts/a.ts', new Set([2, 3, 4, 12])]])));
 
+it('reads a name with a space without its trailing tab and refuses a quoted name', () => {
+  expect(changedLines('diff --git a/a b.ts b/a b.ts\n--- a/a b.ts\t\n+++ b/a b.ts\t\n@@ -1 +1 @@')).toEqual(
+    new Map([['a b.ts', new Set([1])]]),
+  );
+  expect(() => changedLines('diff --git "a/a\\"b.ts" "b/a\\"b.ts"\n+++ "b/a\\"b.ts"')).toThrow('Rename');
+});
+
 it('counts each changed line that starts a statement once, as run when any of its statements ran', () =>
   expect(
     changedLineCoverage(

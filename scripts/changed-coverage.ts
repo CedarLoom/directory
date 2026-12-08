@@ -16,6 +16,14 @@ const coverageMap = z.record(
   }),
 );
 
+/** The path in a `+++ ` header line, none for a removed file. */
+function newPath(line: string): string | undefined {
+  // Git ends a name that holds a space with a tab, and quotes one that holds a quote, backslash or control character.
+  const path = line.slice(4).replace(/\t$/, '');
+  if (path.startsWith('"')) throw new Error(`Rename ${path}: the changed-line floor reads no quoted file name.`);
+  return path.startsWith('b/') ? path.slice(2) : undefined;
+}
+
 /** The added and changed lines of each file in the output of `git diff --unified=0`. */
 export function changedLines(diff: string): Map<string, Set<number>> {
   const files = new Map<string, Set<number>>();
@@ -27,8 +35,8 @@ export function changedLines(diff: string): Map<string, Set<number>> {
       inHeader = true;
       lines = undefined;
     } else if (inHeader && line.startsWith('+++ ')) {
-      const path = line.slice(4);
-      if (path.startsWith('b/')) files.set(path.slice(2), (lines = new Set()));
+      const path = newPath(line);
+      if (path !== undefined) files.set(path, (lines = new Set()));
     }
     const hunk = /^@@ -\S+ \+(\d+)(?:,(\d+))? @@/.exec(line);
     if (!hunk) continue;
@@ -73,6 +81,8 @@ export function changedLineVerdict({ covered, total }: { covered: number; total:
 if (import.meta.main) {
   const base = await baseCommit(git);
   const diff = await git(
+    '-c',
+    'core.quotePath=false',
     'diff',
     '--unified=0',
     '--no-color',

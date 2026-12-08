@@ -15,10 +15,12 @@ it('takes the first parent on main and without origin/main', async () => {
   expect(await baseCommit(history({ parents: 'head first', main: '' }))).toBe('first');
 });
 
-it('takes HEAD on origin/main while tracked files hold uncommitted changes', async () =>
+it('takes HEAD on origin/main while tracked files hold uncommitted changes, the first parent without origin/main', async () => {
   expect(await baseCommit(history({ parents: 'head first', main: 'main', mergeBase: 'head', status: ' M a.ts' }))).toBe(
     'head',
-  ));
+  );
+  expect(await baseCommit(history({ parents: 'head first', main: '', status: ' M a.ts' }))).toBe('first');
+});
 
 it('refuses a commit without a parent', () =>
   expect(baseCommit(history({ parents: 'head', main: '' }))).rejects.toThrow('HEAD has no parent'));
