@@ -92,6 +92,28 @@ it('reads the default monitors file when the manifest names it by path', () => {
 const analyzeManifest = (fields: object, reads = none, directories: Inspection['directories'] = {}) =>
   analyze({ directories, files: { manifest: JSON.stringify(fields) } }, reads);
 
+it('reads the engine range as written and the optional dependency names without their marketplace', () => {
+  const { engineRange, optionalDependencies } = analyzeManifest({
+    name: 'deploy-kit',
+    engines: { 'claude-code': '>=2.1.323 <3' },
+    optionalDependencies: ['audit-logger', 'secrets-vault@acme-tools', { name: 'notify', version: '~2.1.0' }, 42],
+  });
+  expect({ engineRange, optionalDependencies }).toEqual({
+    engineRange: '>=2.1.323 <3',
+    optionalDependencies: ['audit-logger', 'notify', 'secrets-vault'],
+  });
+});
+
+it.each([
+  { name: 'deploy-kit' },
+  { engines: { node: '>=20' }, optionalDependencies: [] },
+  { engines: { 'claude-code': 2 }, optionalDependencies: 'audit-logger' },
+  { engines: '>=2.1.323' },
+])('records no engine range and no optional dependencies for manifest %j', (fields) => {
+  const facts = analyzeManifest(fields);
+  expect(['engineRange' in facts, 'optionalDependencies' in facts]).toEqual([false, false]);
+});
+
 it('counts a root SKILL.md as the one skill of a plugin without a skills folder', () =>
   expect(
     [

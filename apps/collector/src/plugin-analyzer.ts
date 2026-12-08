@@ -48,6 +48,8 @@ const manifest = z.object({
   themes: z.unknown().optional(),
   userConfig,
   channels: z.array(z.object({ userConfig })).optional(),
+  engines: z.unknown().optional(),
+  optionalDependencies: z.unknown().optional(),
 });
 export type PluginManifest = z.infer<typeof manifest>;
 const strings = z.record(z.string(), z.string()).optional();
@@ -238,6 +240,26 @@ function stem(path: string, extension: string): string {
   return base.slice(0, base.length - extension.length);
 }
 
+const engines = z.object({ 'claude-code': z.unknown().optional() });
+const engineRange = pluginRecord.shape.engineRange;
+// An entry is `name`, `name@marketplace` or an object with `name`, as for `dependencies`.
+const dependencyEntry = z.union([z.string(), z.object({ name: z.string() }).transform(({ name }) => name)]);
+
+/** The Claude Code version range of `engines`, when it is a range. */
+const engineRangeOf = (plugin: PluginManifest) =>
+  engineRange.safeParse(engines.safeParse(plugin.engines).data?.['claude-code']).data;
+
+/** The engine range and the plugin names of `optionalDependencies` without their marketplace, up to the cap, when stated. */
+function engineAndOptionalDependencies(plugin: PluginManifest) {
+  const range = engineRangeOf(plugin);
+  const entries = z.array(z.unknown()).safeParse(plugin.optionalDependencies).data ?? [];
+  const names = nameList(entries.flatMap((entry) => dependencyEntry.safeParse(entry).data?.split('@')[0] ?? []));
+  return {
+    ...(range === undefined ? {} : { engineRange: range }),
+    ...(names.length === 0 ? {} : { optionalDependencies: names }),
+  };
+}
+
 /** The names that pass the item name pattern, each once, the first in code unit order up to the cap. */
 const nameList = (names: readonly string[]): string[] =>
   unique(names.filter((name) => itemName.safeParse(name).success))
@@ -393,6 +415,7 @@ export function analyzePlugin(
   const workflowCode = filesAt(reads, folders.workflows, '.js', true).length > 0;
   return {
     ...(version.success ? { version: version.data } : {}),
+    ...engineAndOptionalDependencies(plugin),
     components: {
       skills: skills.length,
       agents: agents.length,

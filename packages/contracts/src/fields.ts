@@ -81,6 +81,12 @@ export const semver = z.string().regex(/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1
 /** A version, tag or ref as an upstream sets it. */
 export const versionLabel = z.string().regex(/^[0-9A-Za-z][0-9A-Za-z._+/-]{0,63}$/);
 
+/** A semver range as an upstream writes it, such as `>=2.1.0 <3` or `^2.1 || ~3.0`. */
+export const versionRange = z
+  .string()
+  .max(64)
+  .regex(/^[0-9A-Za-z.+<>=~^*|-]+(?: +[0-9A-Za-z.+<>=~^*|-]+)*$/);
+
 // GitHub's license detection returns deprecated ids such as GPL-3.0; its NOASSERTION is stored as no `spdx` with class `none`.
 export const spdxId = z.enum([...spdxIds, ...deprecatedSpdxIds]);
 
