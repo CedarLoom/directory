@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.4.0](https://github.com/CedarLoom/directory/compare/v0.3.0...v0.4.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **scoring:** score only risk flags; show capabilities and shipped evals as information labels ([#245](https://github.com/CedarLoom/directory/issues/245))
+
+### Features
+
+* CedarLoom fit labels with reasons ([#238](https://github.com/CedarLoom/directory/issues/238)) ([3b26b4b](https://github.com/CedarLoom/directory/commit/3b26b4b3a285778d883e1ef16b36ef7ff5f92d03))
+* **scoring:** flag injection phrases, hidden comments, remote instructions, credential access and prompt capture in skills ([#240](https://github.com/CedarLoom/directory/issues/240)) ([311be2d](https://github.com/CedarLoom/directory/commit/311be2d4a8a4e009c260a82d9a94a453a3bdc330))
+* **scoring:** score only risk flags; show capabilities and shipped evals as information labels ([#245](https://github.com/CedarLoom/directory/issues/245)) ([2c7a8be](https://github.com/CedarLoom/directory/commit/2c7a8bed68344d68791b8a729e0ad8353f394b3d))
+* **site:** check a pasted SKILL.md or plugin.json against the rubric ([#237](https://github.com/CedarLoom/directory/issues/237)) ([f33ed66](https://github.com/CedarLoom/directory/commit/f33ed66bdb8598e9d6f450ce130ad4d2508992ca))
+* **site:** show related items on item pages and remove the graph page ([#231](https://github.com/CedarLoom/directory/issues/231)) ([409f208](https://github.com/CedarLoom/directory/commit/409f208e67f9f5396a0ff128dfb4c5f5f5e1cee6))
+* **site:** write a score badge per item and show its Markdown on the item page ([#235](https://github.com/CedarLoom/directory/issues/235)) ([490b191](https://github.com/CedarLoom/directory/commit/490b19139ed9df335899de7926bfb1aa64d56585))
+
+
+### Bug Fixes
+
+* **site:** take the shared top bar of Home, Workflow, CLI, Directory, Orca plugins and App ([#232](https://github.com/CedarLoom/directory/issues/232)) ([e03bcd8](https://github.com/CedarLoom/directory/commit/e03bcd823f2c28dbc931f246bf08f7852cd331d4))
+
 ## [0.3.0](https://github.com/CedarLoom/directory/compare/v0.2.0...v0.3.0) (2026-12-08)
 
 
