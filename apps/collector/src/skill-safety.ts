@@ -72,7 +72,7 @@ const promptRead = [
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
 // A fence opens with three or more backticks, whose info string holds none, or tildes, and closes with at least as many
 // of the same character.
-const fenceOpen = /^ {0,3}(?:(`{3,})[^`]*|(~{3,}).*)$/;
+const fenceOpen = /^ {0,3}(?:(`{3,})[^`]*|(~{3,})[^\n]*)$/;
 const fenceClose = /^ {0,3}(`{3,}|~{3,})\s*$/;
 const codeSpan = /`([^`]+)`/g;
 
