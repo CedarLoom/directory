@@ -6,8 +6,10 @@ import { MakersMark } from '../glance/GlanceValues.tsx';
 import type { Item } from '../item-data.ts';
 import { kindLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import { ownSite } from '../layout/SiteLinks.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { kindPaths } from '../vocabulary.ts';
+import { CopyableCode } from './CopyableCode.tsx';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { PluginContents } from './PluginContents.tsx';
@@ -15,6 +17,7 @@ import { PluginInstalls } from './PluginInstalls.tsx';
 import type { RelatedItem } from './related-items.ts';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
 import { ScoreHistory } from './ScoreHistory.tsx';
+import { badgePath } from './score-badge.ts';
 import { SkillInstall } from './SkillInstall.tsx';
 import { WhyScore } from './WhyScore.tsx';
 
@@ -104,9 +107,32 @@ function ScoreParts({ item: { record, rubric, history } }: { item: Item }) {
   );
 }
 
+/** The Markdown that embeds the item's score badge and links it to the item page on the published site. */
+function BadgeSnippet({ record }: { record: ItemRecord }) {
+  const { t } = useLingui();
+  const page = `${ownSite}${kindPaths[record.kind]}/${record.id}/`;
+  return (
+    <section aria-labelledby="badge-heading">
+      <Title order={2} id="badge-heading">
+        <Trans id="item.badgeHeading">Badge</Trans>
+      </Title>
+      <Text size="sm" c="dimmed">
+        <Trans id="item.badgeNote">
+          Paste this Markdown into a README to show the score and rubric version with a link to this page.
+        </Trans>
+      </Text>
+      <CopyableCode
+        code={`[![CedarLoom Directory score](${ownSite}${badgePath(record.kind, record.id)})](${page})`}
+        label={t({ id: 'item.badgeCode', message: `Markdown of the score badge of ${record.name}` })}
+      />
+    </section>
+  );
+}
+
 /**
  * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents or a skill's install commands, why it has its score, the score breakdown and history, and its related items. On a narrow screen the sidebar follows the summary.
+ * contents or a skill's install commands, why it has its score, the score breakdown and history, the badge snippet and
+ * its related items. On a narrow screen the sidebar follows the summary.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -127,6 +153,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         <Install item={item} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
         <ScoreParts item={item} />
+        <BadgeSnippet record={record} />
         <Related items={item.related} />
         <Text size="sm" c="dimmed">
           <Trans id="item.dataAsOf">
