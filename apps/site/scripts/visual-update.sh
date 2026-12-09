@@ -20,16 +20,18 @@ if [ -z "$image" ]; then
   exit 1
 fi
 
+mkdir -p "$root/$shots"
 # The checkout is copied without node_modules, as the host's hold binaries of another platform; CI runs on x64.
-"$engine" run --rm -i --platform linux/amd64 \
+"$engine" run --rm --platform linux/amd64 \
   -v "$root:/src:ro,z" -v "$root/$shots:/work/$shots:z" -w /work \
-  "$image" bash -eu <<EOF
-trap 'chown -R --reference=$shots $shots' EXIT
-tar -C /src --exclude=node_modules --exclude=./.git --exclude=./$shots --exclude=./apps/site/data \
-  --exclude=./apps/site/dist --exclude=./apps/site/test-results -cf - . | tar -xf -
-npm install --global --silent "\$(node -p 'require("./package.json").packageManager')"
+  "$image" bash -euo pipefail -c '
+shots=$1
+trap "chown -R --reference=$shots $shots" EXIT
+tar -C /src --exclude=node_modules --exclude=./.git --exclude="./$shots" --exclude=./apps/site/data \
+  --exclude=./apps/site/dist --exclude=./apps/site/test-results -cf - . | tar --no-same-owner -xf -
+npm install --global --silent "$(node -p "require(\"./package.json\").packageManager")"
 pnpm install --frozen-lockfile --ignore-scripts
 cp -R apps/site/fixtures/data apps/site/data
 pnpm --filter @directory/site run build
 pnpm --filter @directory/site run visual --update-snapshots
-EOF
+' visual-update "$shots"
