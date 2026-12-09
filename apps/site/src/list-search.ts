@@ -53,7 +53,7 @@ export const defaultSearch = {
 };
 
 /** A field that falls back to its default on an invalid value, so an old or edited link still opens. */
-export function field<T extends z.ZodType>(schema: T, fallback: Exclude<z.output<T>, undefined>) {
+function field<T extends z.ZodType>(schema: T, fallback: Exclude<z.output<T>, undefined>) {
   return schema.optional().default(fallback).catch(fallback);
 }
 

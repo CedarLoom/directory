@@ -12,7 +12,6 @@ export const sitePages = [
   '/mcp-server/io.github.example-org.weather/',
   '/method/',
   '/for-agents/',
-  '/graph/',
   '/no-such-page/',
 ];
 

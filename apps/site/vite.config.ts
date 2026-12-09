@@ -12,6 +12,7 @@ import { codeUses } from './src/code-use.ts';
 import type { IndexFile, ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
+import { relatedByItem } from './src/item/related-items.ts';
 import { isListedRow, kindPaths } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
@@ -22,7 +23,7 @@ function readJson(path: string): unknown {
 
 /**
  * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
- * and selects the front page tiles, grades the flags and reads whether each item runs code and where it is listed from them.
+ * and selects the front page tiles and each item's related items, grades the flags and reads whether each item runs code from them.
  */
 function validatedData() {
   const paths = readdirSync(dataFolder, { recursive: true, encoding: 'utf8' })
@@ -35,12 +36,10 @@ function validatedData() {
   const used = new Set<string>();
   const tileItems: TileItem[] = [];
   const summaries: Record<string, TopSeverity> = {};
-  const listings: Record<string, readonly string[]> = {};
   const records: ItemRecord[] = [];
   for (const row of items) {
     const record: ItemRecord = recordContracts[row.kind].parse(readJson(`records/${row.kind}/${row.id}.json`));
     records.push(record);
-    if (record.listedIn.length > 0) listings[`${row.kind}/${row.id}`] = record.listedIn;
     for (const entry of record.popularity) if ('ref' in entry) used.add(`popularity/${entry.ref}.json`);
     const historyPath = `history/${row.kind}/${row.id}.json`;
     const history = paths.includes(historyPath) ? historyFile.parse(readJson(historyPath)) : undefined;
@@ -57,19 +56,18 @@ function validatedData() {
   return {
     items,
     tiles: frontTiles(tileItems, runAt),
+    related: relatedByItem(items),
     summaries,
-    listings,
     uses: codeUses(records),
     installs: skillInstalls(items),
   };
 }
 
-const { items, tiles, summaries, listings, uses, installs } = validatedData();
+const { items, tiles, related, summaries, uses, installs } = validatedData();
 const pages = [
   '/',
   '/method/',
   '/for-agents/',
-  '/graph/',
   ...Object.values(kindPaths).map((path) => `/${path}/`),
   ...items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),
 ].map((path) => ({ path, prerender: { enabled: true } }));
@@ -84,10 +82,10 @@ export default defineConfig({
   define: {
     'import.meta.env.REPO_FACTS': JSON.stringify(facts),
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
-    'import.meta.env.ITEM_LISTINGS': JSON.stringify(listings),
     'import.meta.env.CODE_USES': JSON.stringify(uses),
     'import.meta.env.SKILL_INSTALLS': JSON.stringify(installs),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
+    'import.meta.env.RELATED_ITEMS': JSON.stringify(related),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },
