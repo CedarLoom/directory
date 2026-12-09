@@ -1,4 +1,5 @@
 import { itemName, maxComponentNames, pluginRecord, versionLabel } from '@directory/contracts';
+import { readFrontmatter } from '@directory/scoring';
 import { z } from 'zod';
 import { agentTools } from './agent-analyzer.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -12,10 +13,8 @@ import {
 } from './hook-analyzer.ts';
 import { componentLocations, isObject, pluginPath } from './component-locations.ts';
 import type { ComponentReads } from './component-reads.ts';
-import { readFrontmatter } from './frontmatter.ts';
 import { joinPath } from './github-location.ts';
 import { jsonText } from './json-text.ts';
-import { isLicenseValue } from './license-class.ts';
 import { unpinnedPackage } from './package-pin.ts';
 import { type Entry, type Inspection, filePaths } from './repository-tree.ts';
 import { skillToolClasses } from './skill-analyzer.ts';
@@ -318,23 +317,6 @@ function countEntries(entries: readonly Entry[] | undefined): number {
 }
 
 const text = z.string().min(1);
-const filled = (value: unknown): boolean => text.safeParse(value).success;
-const namedAuthor = z.object({ name: text });
-
-/**
- * Of version, description, author, repository or homepage, and license: each given with a value, the license read like
- * a skill's license field.
- */
-function manifestFields(plugin: z.infer<typeof manifest>, versioned: boolean): number {
-  return [
-    versioned,
-    filled(plugin.description),
-    filled(plugin.author) || namedAuthor.safeParse(plugin.author).success,
-    filled(plugin.repository) || filled(plugin.homepage),
-    typeof plugin.license === 'string' && isLicenseValue(plugin.license),
-  ].filter(Boolean).length;
-}
-
 export const licenseField = (value: unknown): string | undefined => text.safeParse(value).data;
 const manifestObject = jsonText.pipe(manifest.pick({ license: true }));
 
@@ -443,8 +425,6 @@ export function analyzePlugin(
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
     workflowCode,
     hasEvals: directories.root?.some((entry) => entry.name === 'evals') ?? false,
-    ...(typeof plugin.name === 'string' ? { manifestName: plugin.name } : {}),
-    manifestFields: manifestFields(plugin, version.success),
     manifestLicense: pluginLicense(plugin.license, entryLicense),
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),

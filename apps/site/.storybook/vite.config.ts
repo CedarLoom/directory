@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import { flagSummaries } from '../scripts/flag-summaries.ts';
 import { listedData, skillInstalls } from '../scripts/listed-records.ts';
 import { codeUses } from '../src/code-use.ts';
+import { relatedByItem } from '../src/item/related-items.ts';
 
 const { items, records } = listedData(join(import.meta.dirname, '../data/v1'));
 
@@ -14,6 +15,7 @@ export default defineConfig({
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(flagSummaries(records)),
     'import.meta.env.CODE_USES': JSON.stringify(codeUses(records)),
     'import.meta.env.SKILL_INSTALLS': JSON.stringify(skillInstalls(items)),
+    'import.meta.env.RELATED_ITEMS': JSON.stringify(relatedByItem(items)),
   },
   plugins: [
     viteReact(),

@@ -1,7 +1,6 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
-import type { Scorable } from '@directory/scoring';
+import type { pluginFileSignals, Scorable, skillFileSignals } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
-import { isLicenseValue } from './license-class.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 
 type Flag = Scorable['flags'][number];
@@ -12,47 +11,23 @@ export interface Assessment {
   flags: Flag[];
 }
 
-const kebabCase = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
 function raised(checks: readonly (readonly [Flag, boolean])[]): Flag[] {
   return checks.filter(([, on]) => on).map(([flag]) => flag);
 }
 
-/** Lowercase letters, digits and single hyphens, up to 64 characters. */
-function validName(name: string | undefined): name is string {
-  return name !== undefined && name.length <= 64 && kebabCase.test(name);
-}
-
-interface FileFacts {
-  declaredName: string | undefined;
-  descriptionLength: number;
-  bodyLines: number;
-  tokens: { metadata: number; body: number };
-  unrestrictedBash: boolean;
-}
-
 export function skillAssessment(
-  facts: FileFacts & {
-    declaredLicense: string | undefined;
+  facts: {
     scripts: number;
     tests: boolean;
+    unrestrictedBash: boolean;
     hiddenUnicode: boolean;
     pipeToShell: boolean;
     permissionBypass: boolean;
   },
-  folderName: string | undefined,
+  fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
   return {
-    signals: {
-      // The name must match the skill's folder, where it has one.
-      nameValid: validName(facts.declaredName) && (folderName === undefined || facts.declaredName === folderName),
-      descriptionLength: facts.descriptionLength,
-      bodyLines: facts.bodyLines,
-      licenseField: facts.declaredLicense !== undefined && isLicenseValue(facts.declaredLicense),
-      metadataTokens: facts.tokens.metadata,
-      bodyTokens: facts.tokens.body,
-      testsShipped: facts.tests,
-    },
+    signals: { ...fileSignals, testsShipped: facts.tests },
     flags: raised([
       ['scripts-present', facts.scripts > 0],
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
@@ -74,8 +49,6 @@ function hookFlags(configs: readonly HookFacts[]) {
 }
 
 export interface PluginFacts {
-  name: string;
-  manifestFields: number;
   rootClaudeMd: boolean;
   components: {
     skills: number;
@@ -108,13 +81,12 @@ export interface PluginFacts {
 const sum = (counts: Readonly<Record<string, number>>): number =>
   Object.values(counts).reduce((total, count) => total + count, 0);
 
-export function pluginAssessment(facts: PluginFacts): Assessment {
+export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typeof pluginFileSignals>): Assessment {
   const { components, hooks } = facts;
   const { http = 0, sse = 0 } = components.mcpServersByTransport;
   return {
     signals: {
-      manifestFields: facts.manifestFields,
-      nameValid: validName(facts.name),
+      ...fileSignals,
       noRootClaudeMd: !facts.rootClaudeMd,
       alwaysOnComponents: components.skills + components.agents + components.commands,
       // A plugin without a counted component, a mod module, a theme or a workflow is empty.

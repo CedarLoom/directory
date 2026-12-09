@@ -13,7 +13,6 @@ import type {
   ToolClass,
 } from './data-types.ts';
 import type { FlagSeverity } from './flag-severity.ts';
-import type { GraphView } from './graph/graph-search.ts';
 import type { SkillBoard, SortId } from './list-search.ts';
 import type { ScoreBand } from './score-band.ts';
 
@@ -247,13 +246,6 @@ export const skillBoardLabels = {
   trending: msg({ id: 'board.trending', message: 'Trending' }),
   hot: msg({ id: 'board.hot', message: 'Hot' }),
 } satisfies Record<SkillBoard, MessageDescriptor>;
-
-export const graphViewLabels = {
-  clusters: msg({ id: 'graphView.clusters', message: 'Tag clusters' }),
-  network: msg({ id: 'graphView.network', message: 'Network' }),
-  ego: msg({ id: 'graphView.ego', message: 'Neighbors' }),
-  matrix: msg({ id: 'graphView.matrix', message: 'Matrix' }),
-} satisfies Record<GraphView, MessageDescriptor>;
 
 export const sortDirectionLabels = {
   desc: msg({ id: 'sort.desc', message: 'descending' }),

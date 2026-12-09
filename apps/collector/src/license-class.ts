@@ -6,6 +6,7 @@ import {
   spdxExpression,
   spdxText,
 } from '@directory/contracts';
+import { givenLicense, withholdsLicense } from '@directory/scoring';
 import { licenseNameId } from './license-name.ts';
 import { licenseTextId } from './license-text.ts';
 
@@ -284,25 +285,15 @@ function stated(value: string, source: 'manifest' | 'frontmatter'): License {
     : { source, class: licenseClass };
 }
 
-// npm's UNLICENSED, SPDX's NONE or the bare word proprietary grants no license; a sentence that starts with it is a license of its own.
-const withholdsLicense = /^\s*(?:unlicensed|none|proprietary\.?)\s*$/i;
-// A blank value and SPDX's NOASSERTION, which implies no meaning (SPDX 2.3), state nothing: the next source applies.
-const statesNothing = /^\s*(?:noassertion\s*)?$/i;
-
-const given = (value: string | undefined): value is string => value !== undefined && !statesNothing.test(value);
-
-/** Whether a license field has a value that is neither blank, NOASSERTION nor a withholding word; its text is not read. */
-export function isLicenseValue(value: string): boolean {
-  return given(value) && !withholdsLicense.test(value);
-}
-
 // The field that decides over GitHub's detection: any frontmatter value, or a manifest value that withholds the license.
 function ownField(
   declared: string | undefined,
   manifest: string | undefined,
 ): { value: string; source: 'manifest' | 'frontmatter' } | undefined {
-  if (given(declared)) return { value: declared, source: 'frontmatter' };
-  return given(manifest) && withholdsLicense.test(manifest) ? { value: manifest, source: 'manifest' } : undefined;
+  if (givenLicense(declared)) return { value: declared, source: 'frontmatter' };
+  return givenLicense(manifest) && withholdsLicense.test(manifest)
+    ? { value: manifest, source: 'manifest' }
+    : undefined;
 }
 
 // A license file whose text matches an SPDX license.
@@ -319,7 +310,7 @@ function byContainer(
   containerFolder: boolean | undefined,
   rootNamed: boolean,
 ): License | undefined {
-  if (!given(container) || (rootNamed && !withholdsLicense.test(container))) return undefined;
+  if (!givenLicense(container) || (rootNamed && !withholdsLicense.test(container))) return undefined;
   const own = containerFolder === true ? undefined : folderLicense();
   if (own !== undefined) return own;
   return withholdsLicense.test(container)
@@ -335,7 +326,7 @@ function detectedOrStated(
 ): License {
   if (detected !== undefined && detected !== 'NOASSERTION')
     return { spdx: detected, source: 'github-detected', class: classOf(detected) };
-  if (given(manifest)) return stated(manifest, 'manifest');
+  if (givenLicense(manifest)) return stated(manifest, 'manifest');
   // NOASSERTION: GitHub found a license file it could not name, which says less than a manifest value.
   if (detected === 'NOASSERTION') return namedFile(rootLicenseText) ?? { source: 'github-detected', class: 'none' };
   return folderLicense() ?? { class: 'none' };

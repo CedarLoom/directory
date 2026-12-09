@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Group, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Group, List, Stack, Text, Title } from '@mantine/core';
+import { createLink } from '@tanstack/react-router';
 import type { ItemRecord } from '../data-types.ts';
 import { MakersMark } from '../glance/GlanceValues.tsx';
 import type { Item } from '../item-data.ts';
@@ -13,6 +14,7 @@ import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { PluginContents } from './PluginContents.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
+import type { RelatedItem } from './related-items.ts';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
 import { ScoreHistory } from './ScoreHistory.tsx';
 import { badgePath } from './score-badge.ts';
@@ -38,6 +40,36 @@ function Links({ links }: { links: ItemRecord['links'] }) {
         </ExternalLink>
       )}
     </Group>
+  );
+}
+
+const AnchorLink = createLink(Anchor);
+
+/** The items that share the most tags with this one, each linked to its page; nothing without any. */
+function Related({ items }: { items: readonly RelatedItem[] }) {
+  const { i18n } = useLingui();
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="related-heading">
+      <Title order={2} id="related-heading">
+        <Trans id="item.relatedHeading">Related items</Trans>
+      </Title>
+      <Text size="sm" c="dimmed">
+        <Trans id="item.relatedNote">The items that share the most tags with this one, then the higher score.</Trans>
+      </Text>
+      <List mt="xs">
+        {items.map(({ kind, id, name }) => (
+          <List.Item key={`${kind}/${id}`}>
+            <AnchorLink to="/$kind/$id/" params={{ kind: kindPaths[kind], id }}>
+              {name}
+            </AnchorLink>{' '}
+            <Text span size="sm" c="dimmed">
+              {i18n._(kindLabels[kind])}
+            </Text>
+          </List.Item>
+        ))}
+      </List>
+    </section>
   );
 }
 
@@ -99,8 +131,8 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
 
 /**
  * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents or a skill's install commands, why it has its score, the score breakdown and history, and the badge snippet.
- * On a narrow screen the sidebar follows the summary.
+ * contents or a skill's install commands, why it has its score, the score breakdown and history, the badge snippet and
+ * its related items. On a narrow screen the sidebar follows the summary.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -122,6 +154,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         {record.kind === 'plugin' && <PluginContents record={record} />}
         <ScoreParts item={item} />
         <BadgeSnippet record={record} />
+        <Related items={item.related} />
         <Text size="sm" c="dimmed">
           <Trans id="item.dataAsOf">
             Data as of {changedAt}; last collector run {runDate}.

@@ -7,7 +7,7 @@ import { SiteLinks } from './SiteLinks.tsx';
 
 const NavLink = createLink(Anchor);
 
-/** The sidebar's links: the Directory's own pages, and on a phone also the CedarLoom sites of the top bar. */
+/** The sidebar's links: the Directory's own pages, and below the top bar's width for them also the CedarLoom sites. */
 export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
   const { i18n, t } = useLingui();
   return (
@@ -27,18 +27,18 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
             {i18n._(kindPluralLabels[kind])}
           </NavLink>
         ))}
-        <NavLink to="/graph/" activeOptions={{ includeSearch: false }}>
-          <Trans id="nav.graph">Graph</Trans>
-        </NavLink>
         <NavLink to="/method/">
           <Trans id="nav.method">Method</Trans>
+        </NavLink>
+        <NavLink to="/check/">
+          <Trans id="nav.check">Check a file</Trans>
         </NavLink>
       </Stack>
       <Stack
         component="nav"
         aria-label={t({ id: 'nav.sites', message: 'CedarLoom sites' })}
         gap={0}
-        hiddenFrom="sm"
+        hiddenFrom="md"
         className="site-nav-sites"
       >
         <SiteLinks />

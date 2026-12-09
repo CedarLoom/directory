@@ -1,9 +1,9 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Table, Text, Title } from '@mantine/core';
+import { Table, Title } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
 import { flagLabels, signalName } from '../labels.ts';
 import { type Measured, measuredValue } from './measured-value.ts';
-import { ScrollTable } from '../layout/ScrollTable.tsx';
+import { ClosedGate, PointsCell, PointsTable } from './PointsTable.tsx';
 
 type Score = NonNullable<ItemRecord['score']>;
 
@@ -31,20 +31,8 @@ function MeasuredCell({ measured }: { measured: Measured }) {
   }
 }
 
-function ClosedGate({ gate }: { gate: string }) {
-  const { i18n } = useLingui();
-  const name = signalName(i18n, gate);
-  return (
-    <Text size="sm" c="dimmed">
-      <Trans id="item.closedGate">{name}: none, so the item counts as empty and gets no points for this signal.</Trans>
-    </Text>
-  );
-}
-
 function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][number] }) {
   const { i18n } = useLingui();
-  const points = i18n.number(part.points, { maximumFractionDigits: 1 });
-  const max = i18n.number(part.max, { maximumFractionDigits: 1 });
   return (
     <Table.Tr>
       <Table.Th scope="row">{signalName(i18n, part.signal)}</Table.Th>
@@ -52,11 +40,7 @@ function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][nu
         <MeasuredCell measured={measuredValue(record, part.signal)} />
         {part.closedGate !== undefined && <ClosedGate gate={part.closedGate} />}
       </Table.Td>
-      <Table.Td data-numeric>
-        <Trans id="item.pointsOf">
-          {points} of {max}
-        </Trans>
-      </Table.Td>
+      <PointsCell part={part} />
     </Table.Tr>
   );
 }
@@ -73,23 +57,11 @@ export function ScoreBreakdown({ record, score }: { record: ItemRecord; score: S
           Score {total} of 100, rubric {version}
         </Trans>
       </Title>
-      <ScrollTable
-        headers={[
-          <Trans key="item.signal" id="item.signal">
-            Signal
-          </Trans>,
-          <Trans key="item.measured" id="item.measured">
-            Measured
-          </Trans>,
-          <Trans key="item.points" id="item.points">
-            Points
-          </Trans>,
-        ]}
-      >
+      <PointsTable>
         {score.parts.map((part) => (
           <PartRow key={part.signal} record={record} part={part} />
         ))}
-      </ScrollTable>
+      </PointsTable>
     </section>
   );
 }

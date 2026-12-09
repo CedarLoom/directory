@@ -39,7 +39,7 @@ Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignor
 | Package              | Layer                  | Holds                                                            | May import               |
 | -------------------- | ---------------------- | ---------------------------------------------------------------- | ------------------------ |
 | `packages/contracts` | logic: no Node, no DOM | schemas, generated JSON Schemas, canonical JSON and content hash | nothing of the workspace |
-| `packages/scoring`   | logic: no Node, no DOM | rubric loader, scorer, fit labeler                               | `contracts`              |
+| `packages/scoring`   | logic: no Node, no DOM | rubric loader, scorer, fit labeler, file signals                 | `contracts`              |
 | `apps/collector`     | Node                   | source adapters, HTTP client, analyzers, the command line        | `contracts`, `scoring`   |
 | `apps/site`          | DOM                    | the site                                                         | `contracts`, `scoring`   |
 

@@ -285,23 +285,6 @@ it.each([
   expect(analyzeManifest({}, holding(files)).workflowCode).toBe(found),
 );
 
-const manifestFields = (fields: object) => analyzeManifest(fields).manifestFields;
-
-it('counts only manifest fields that hold a value', () => {
-  expect([
-    manifestFields({ description: '', author: {}, homepage: null, license: '' }),
-    manifestFields({ version: '1.0.0', description: 'Lints.', author: { name: 'Ada' }, homepage: 'x', license: 'MIT' }),
-  ]).toEqual([0, 5]);
-});
-
-it('counts a license field that is blank, NOASSERTION or withholds the license as not filled', () => {
-  expect(
-    [' ', 'NOASSERTION', 'UNLICENSED', 'none', 'Proprietary', 'Proprietary, see TERMS.md'].map((license) =>
-      manifestFields({ license }),
-    ),
-  ).toEqual([0, 0, 0, 0, 0, 1]);
-});
-
 const facts = (servers: object, manifest: object = {}) => {
   const { mcpUnpinnedPackage, mcpSecretsRequired } = analyze(
     { directories: {}, files: { mcp: JSON.stringify({ mcpServers: servers }), manifest: JSON.stringify(manifest) } },

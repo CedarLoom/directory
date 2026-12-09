@@ -61,7 +61,9 @@ export function RubricTable({ rubric }: { rubric: Rubric }) {
       >
         {rubric.signals.map((signal) => (
           <Table.Tr key={signal.id}>
-            <Table.Th scope="row">{signalName(i18n, signal.id)}</Table.Th>
+            <Table.Th scope="row" id={`signal-${rubric.kind}-${signal.id}`}>
+              {signalName(i18n, signal.id)}
+            </Table.Th>
             <Table.Td>{i18n._(groupLabels[signal.group])}</Table.Td>
             <Table.Td data-numeric>{i18n.number(signal.max)}</Table.Td>
           </Table.Tr>

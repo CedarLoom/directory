@@ -1,4 +1,4 @@
-import type { Frontmatter } from './frontmatter.ts';
+import type { Frontmatter } from '@directory/scoring';
 import { toolClasses } from './tool-classes.ts';
 
 /** The tools an agent's frontmatter declares. */
