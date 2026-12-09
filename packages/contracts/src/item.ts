@@ -217,6 +217,9 @@ function fieldsFrom(version: number, keys: readonly string[]) {
   };
 }
 
+// Ten files of ten flagged lines keep a record far below the size cap of a data file, whatever a repository adds.
+export const maxChangeEntries = 10;
+
 const changedFile = z.strictObject({
   path: relativePath.describe(
     'The file in the item folder, such as `SKILL.md` or `scripts/run.sh`; `scripts/` for the scripts whose names are no such path.',
@@ -225,7 +228,10 @@ const changedFile = z.strictObject({
   removed: count,
   flagged: z
     .array(z.strictObject({ line: z.int().positive(), flags: z.array(flag).min(1) }))
-    .describe('The added lines that raise a flag of the line checks, by line number in the file at `ratedCommit`.'),
+    .max(maxChangeEntries)
+    .describe(
+      'The first ten added lines that raise a flag of the line checks, by line number in the file at `ratedCommit`.',
+    ),
 });
 
 // The kinds the collector writes name the commit they rate; a reader of an earlier contract never meets it.
@@ -244,16 +250,23 @@ const rating = {
         .positive()
         .optional()
         .describe(
-          'The authors of the commits since that rating that changed instruction files, who have no earlier commit in the repository.',
+          'The authors of the commits since that rating that touched the SKILL.md or the scripts folder, who have no earlier commit in the repository.',
         ),
       files: z
         .array(changedFile)
         .min(1)
+        .max(maxChangeEntries)
         .optional()
         .describe(
-          "The instruction files whose lines changed since that rating, with counts and flags only: the lines' text stays in the repository.",
+          "Up to ten instruction files whose lines changed since that rating, those with flagged lines first, with counts and flags only: the lines' text stays in the repository.",
         ),
     })
+    .refine(
+      (change) => change.ownerChanged !== undefined || change.newAuthors !== undefined || change.files !== undefined,
+      {
+        message: 'A rating change names a new owner, new authors or changed files.',
+      },
+    )
     .optional()
     .describe(
       'What the last rating that found a change saw against the rating before it: changed instruction lines or a new owner; later ratings that find none keep it.',

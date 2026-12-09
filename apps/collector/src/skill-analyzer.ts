@@ -42,7 +42,7 @@ const pipeToShell = [
 const permissionBypass =
   /--dangerously-skip-permissions|\bbypassPermissions\b|--dangerously-bypass-approvals-and-sandbox/;
 
-/** The checks of a SKILL.md that hold for any part of its text, such as one line. */
+/** The checks of a SKILL.md that read any part of its text, such as one line with the lines it continues into. */
 export function textChecks(text: string) {
   return {
     hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '\u{1F3F4}')),

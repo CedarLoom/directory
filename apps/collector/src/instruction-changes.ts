@@ -1,4 +1,4 @@
-import { contentHash, type flag, relativePath } from '@directory/contracts';
+import { contentHash, type flag, maxChangeEntries, relativePath } from '@directory/contracts';
 import type { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { textChecks } from './skill-analyzer.ts';
@@ -30,23 +30,45 @@ const textFlags = [
   ['permission-bypass', 'permissionBypass'],
 ] as const;
 
-/** The flags of one SKILL.md line from the checks that read any part of its text. */
-function lineTextFlags(text: string): Flag[] {
-  const checks = textChecks(text);
+/** The line with the lines a backslash at a line end joins to it, as a shell reads them. */
+function logicalLine(lines: readonly string[], index: number): string {
+  let [first, last] = [index, index];
+  while (first > 0 && (lines[first - 1] ?? '').endsWith('\\')) first -= 1;
+  while (last < lines.length - 1 && (lines[last] ?? '').endsWith('\\')) last += 1;
+  return lines.slice(first, last + 1).join('\n');
+}
+
+/**
+ * The flags of one SKILL.md line from the checks that read any part of the text, read with its continued lines; a
+ * space before a line after the first keeps a byte order mark there from passing as the file's start.
+ */
+function lineTextFlags(lines: readonly string[], index: number): Flag[] {
+  const text = logicalLine(lines, index);
+  const checks = textChecks(index === 0 ? text : ` ${text}`);
   return textFlags.flatMap(([flag, key]) => (checks[key] ? [flag] : []));
 }
 
-/** The numbers of the lines of `after` that `before` does not hold, matched as a multiset so moved lines stay unchanged. */
-function addedLines(before: readonly string[], after: readonly string[]): { added: number[]; removed: number } {
-  const left = new Map<string, number>();
-  for (const line of before) left.set(line, (left.get(line) ?? 0) + 1);
-  const added: number[] = [];
-  for (const [index, line] of after.entries()) {
-    const count = left.get(line) ?? 0;
-    if (count > 0) left.set(line, count - 1);
-    else added.push(index + 1);
-  }
-  return { added, removed: [...left.values()].reduce((sum, count) => sum + count, 0) };
+/**
+ * The numbers of the lines of `after` that `before` does not hold, matched as a multiset so moved lines stay unchanged;
+ * of equal lines the flagged ones count as added first, so a flagged copy of a line quoted elsewhere is not hidden.
+ */
+function addedLines(before: readonly string[], after: readonly string[], flagged: (line: number) => boolean) {
+  const counts = Map.groupBy(before, (line) => line);
+  const occurrences = Map.groupBy(
+    after.map((text, index) => ({ text, line: index + 1 })),
+    ({ text }) => text,
+  );
+  const removed = [...counts].reduce(
+    (sum, [text, copies]) => sum + Math.max(copies.length - (occurrences.get(text)?.length ?? 0), 0),
+    0,
+  );
+  const added = [...occurrences].flatMap(([text, copies]) =>
+    copies
+      .map(({ line }) => line)
+      .toSorted((a, b) => Number(flagged(b)) - Number(flagged(a)))
+      .slice(0, Math.max(copies.length - (counts.get(text)?.length ?? 0), 0)),
+  );
+  return { added: added.toSorted((a, b) => a - b), removed };
 }
 
 // shortcut: scripts whose names are no record path share the entry `scripts/`, so their line numbers mix; name them apart if such names show up.
@@ -63,12 +85,16 @@ function lineFlagsOf(files: readonly SkillFile[]): Map<string, Set<Flag>> {
 
 /** The change of one file, with the flags of its added lines; undefined for an unchanged file. */
 function fileChange(path: string, before: string[], after: string[], flagsAt: ReadonlyMap<string, Set<Flag>>) {
-  const { added, removed } = addedLines(before, after);
+  const flagsOf = (line: number) => {
+    const flags = new Set(flagsAt.get(`${path}:${line}`));
+    if (path === 'SKILL.md') for (const flag of lineTextFlags(after, line - 1)) flags.add(flag);
+    return [...flags].toSorted(byCodeUnits);
+  };
+  const { added, removed } = addedLines(before, after, (line) => flagsOf(line).length > 0);
   if (added.length === 0 && removed === 0) return undefined;
   const flagged = added.flatMap((line) => {
-    const flags = new Set(flagsAt.get(`${path}:${line}`));
-    if (path === 'SKILL.md') for (const flag of lineTextFlags(after[line - 1] ?? '')) flags.add(flag);
-    return flags.size === 0 ? [] : [{ line, flags: [...flags].toSorted(byCodeUnits) }];
+    const flags = flagsOf(line);
+    return flags.length === 0 ? [] : [{ line, flags }];
   });
   return { added: added.length, removed, flagged };
 }
@@ -76,8 +102,22 @@ function fileChange(path: string, before: string[], after: string[], flagsAt: Re
 const lines = (files: readonly SkillFile[], path: string) =>
   files.find((file) => file.path === path)?.text.split('\n') ?? [];
 
+/** At most ten files, those with flagged lines first, each with its first ten flagged lines, in code unit order. */
+function capped(files: readonly ChangedFile[]): ChangedFile[] {
+  return files
+    .toSorted((first, second) => Number(second.flagged.length > 0) - Number(first.flagged.length > 0))
+    .slice(0, maxChangeEntries)
+    .map((file) => ({
+      path: file.path,
+      added: file.added,
+      removed: file.removed,
+      flagged: file.flagged.slice(0, maxChangeEntries),
+    }))
+    .toSorted((first, second) => byCodeUnits(first.path, second.path));
+}
+
 /**
- * The instruction files whose lines changed from `before` to `after`, in code unit order of their paths; an added line
+ * The instruction files whose lines changed from `before` to `after`, capped as the record holds them; an added line
  * carries the flags the line checks raise for it in `after`, and the text checks for a line of SKILL.md.
  */
 export function instructionChanges(before: readonly SkillFile[], after: readonly SkillFile[]): ChangedFile[] {
@@ -95,5 +135,5 @@ export function instructionChanges(before: readonly SkillFile[], after: readonly
       flagged: [...earlier.flagged, ...change.flagged],
     });
   }
-  return [...changed.values()].toSorted((first, second) => byCodeUnits(first.path, second.path));
+  return capped([...changed.values()]);
 }

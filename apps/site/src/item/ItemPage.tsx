@@ -2,7 +2,6 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Group, List, Stack, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { ItemRecord } from '../data-types.ts';
-import { githubRepository } from '../github-repository.ts';
 import { MakersMark } from '../glance/GlanceValues.tsx';
 import type { Item } from '../item-data.ts';
 import { kindLabels } from '../labels.ts';
@@ -78,28 +77,13 @@ function Related({ items }: { items: readonly RelatedItem[] }) {
 // The skill name rule of Claude Code; an author's name with `/` or `..` would point the copy elsewhere.
 const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** The plugin's repository and the commit it was rated at, which a catalog in that repository can be pinned to. */
-function ratedSource(record: Extract<ItemRecord, { kind: 'plugin' }>) {
-  const repository = githubRepository(record.links.source);
-  return repository === undefined || record.ratedCommit === undefined
-    ? undefined
-    : { repository: `${repository.owner}/${repository.repo}`, commit: record.ratedCommit };
-}
-
 /**
  * A plugin's catalogs with their install commands or a skill's commands per agent and folder at a commit; nothing
  * without any.
  */
 function Install({ item: { record, plugin } }: { item: Item }) {
   if (record.kind === 'plugin' && record.installs !== undefined)
-    return (
-      <PluginInstalls
-        installs={record.installs}
-        pin={record.pin}
-        codex={record.codexSupport === true}
-        rated={ratedSource(record)}
-      />
-    );
+    return <PluginInstalls installs={record.installs} pin={record.pin} codex={record.codexSupport === true} />;
   if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
     return <SkillInstall name={record.name} copyFrom={record.copyFrom} plugin={plugin} />;
   return null;
@@ -135,7 +119,8 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
       </Title>
       <Text size="sm" c="dimmed">
         <Trans id="item.badgeNote">
-          Paste this Markdown into a README to show the score and rubric version with a link to this page.
+          Paste this Markdown into a README to show the score, the rubric version and the rated commit with a link to
+          this page.
         </Trans>
       </Text>
       <CopyableCode

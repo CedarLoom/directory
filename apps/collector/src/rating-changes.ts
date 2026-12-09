@@ -24,6 +24,12 @@ interface Earlier {
 
 const ownerOf = (repositoryId: string) => repositoryId.split('.')[1];
 
+/** Whether the repository the published record's popularity pointer names has another owner than the current one. */
+function ownerChanged(published: { popularity: readonly ({ ref: string } | object)[] }, repository: string): boolean {
+  const before = published.popularity.flatMap((entry) => ('ref' in entry ? [entry.ref] : []))[0];
+  return before !== undefined && ownerOf(before) !== ownerOf(repository);
+}
+
 /** The earlier rating of each record that has one with a rated commit, while this one has a rated commit too. */
 function earlierRatings(records: readonly ItemRecord[], previous: DataFiles, renames: Renames): Earlier[] {
   const earlier = earlierNames(renames);
@@ -50,7 +56,7 @@ function earlierRatings(records: readonly ItemRecord[], previous: DataFiles, ren
         commit: published.ratedCommit,
         hash: 'instructionHash' in published ? published.instructionHash : undefined,
         kept: published.sinceLastRating,
-        ownerChanged: names.some((name) => ownerOf(name) !== ownerOf(record.repository)),
+        ownerChanged: ownerChanged(published, record.repository),
       },
     ];
   });
@@ -59,24 +65,20 @@ function earlierRatings(records: readonly ItemRecord[], previous: DataFiles, ren
 const textChanged = ({ record, hash }: Earlier) =>
   hash !== undefined && 'instructionHash' in record.value && record.value.instructionHash !== hash;
 
+// GitHub answers an object of another type without `history` and may answer null for a node.
+const history = <T extends z.ZodType>(node: T) => z.object({ nodes: z.array(node.nullable()).nullish() }).optional();
+const authorNode = z.object({ oid: z.string(), author: z.object({ email: z.string().nullable() }).nullable() });
+const oidNode = z.object({ oid: z.string() });
 const historyAnswer = z
   .object({
-    current: z
-      .object({
-        history: z.object({
-          nodes: z.array(z.object({ oid: z.string(), author: z.object({ email: z.string().nullable() }).nullable() })),
-        }),
-      })
-      .nullable(),
-    earlier: z.object({ history: z.object({ nodes: z.array(z.object({ oid: z.string() })) }) }).nullable(),
+    current: z.object({ skill: history(authorNode), scripts: history(authorNode) }).nullable(),
+    earlier: z.object({ skill: history(oidNode), scripts: history(oidNode) }).nullable(),
   })
   .nullable();
 
-const authoredAnswer = z
-  .object({ object: z.object({ history: z.object({ nodes: z.array(z.unknown()) }) }).nullable() })
-  .nullable();
+const authoredAnswer = z.object({ object: z.object({ history: history(oidNode) }).nullable() }).nullable();
 
-// shortcut: reads the last 50 commits that touched the item; an item with more since its earlier rating counts their authors only.
+// shortcut: reads the last 50 commits that touched each instruction path; more since the earlier rating count their authors only.
 const historyDepth = 50;
 
 interface Located {
@@ -85,31 +87,62 @@ interface Located {
   commit: string;
 }
 
-/** The lowercase emails of the authors of the commits after the item's last commit at the earlier rated commit. */
+const instructionPaths = ['skill', 'scripts'] as const;
+
+type AuthorNode = z.infer<typeof authorNode>;
+
+/** The commits of a path's history before `last`, its last commit at the earlier rated commit; all without it. */
+function commitsSince(
+  nodes: readonly (AuthorNode | null)[] | null | undefined,
+  last: string | undefined,
+): AuthorNode[] {
+  const found = (nodes ?? []).flatMap((node) => (node === null ? [] : [node]));
+  const at = found.findIndex(({ oid }) => oid === last);
+  return at === -1 ? found : found.slice(0, at);
+}
+
+/**
+ * The emails of the authors of the commits that touched the SKILL.md or the scripts folder after their last commit at
+ * the earlier rated commit, one per email in any case; none where GitHub does not hold either commit.
+ */
 function authorsSince(read: ItemAnswer | undefined): string[] | undefined {
   if (read === undefined || 'error' in read) return undefined;
   const answer = historyAnswer.parse(read.field);
-  if (answer?.current == null) return undefined;
-  const last = answer.earlier?.history.nodes[0]?.oid;
-  const nodes = answer.current.history.nodes;
-  const at = nodes.findIndex(({ oid }) => oid === last);
-  const since = at === -1 ? nodes : nodes.slice(0, at);
-  return [...new Set(since.flatMap(({ author }) => (author?.email ? [author.email.toLowerCase()] : [])))];
+  if (answer?.current == null || answer.earlier === null) return undefined;
+  const { current, earlier } = answer;
+  const since = instructionPaths.flatMap((key) => commitsSince(current[key]?.nodes, earlier[key]?.nodes?.[0]?.oid));
+  const emails = since.flatMap(({ author }) => (author?.email ? [author.email] : []));
+  return [...Map.groupBy(emails, (email) => email.toLowerCase()).values()].flatMap((same) => same.slice(0, 1));
 }
 
-/** The authors of each item's commits since its earlier rating; an item whose read GitHub refuses has none. */
+const inFolder = (folder: string, name: string) => (folder === '' ? name : `${folder}/${name}`);
+
+/** The authors of each skill's instruction commits since its earlier rating; a skill whose read GitHub refuses has none. */
 async function itemAuthors(client: HttpClient, located: readonly Located[]): Promise<(string[] | undefined)[]> {
   const histories = await queryEachApart(client, located, {
     name: 'ItemAuthors',
-    variables: { owner: 'String!', name: 'String!', current: 'String!', earlier: 'String!', path: 'String' },
-    field: (variable) =>
-      `repository(owner: ${variable('owner')}, name: ${variable('name')}) { current: object(expression: ${variable('current')}) { ... on Commit { history(first: ${historyDepth}, path: ${variable('path')}) { nodes { oid author { email } } } } } earlier: object(expression: ${variable('earlier')}) { ... on Commit { history(first: 1, path: ${variable('path')}) { nodes { oid } } } } }`,
+    variables: {
+      owner: 'String!',
+      name: 'String!',
+      current: 'String!',
+      earlier: 'String!',
+      skill: 'String!',
+      scripts: 'String!',
+    },
+    field: (variable) => {
+      const paths = (fields: string, depth: number) =>
+        instructionPaths
+          .map((key) => `${key}: history(first: ${depth}, path: ${variable(key)}) { nodes { ${fields} } }`)
+          .join(' ');
+      return `repository(owner: ${variable('owner')}, name: ${variable('name')}) { current: object(expression: ${variable('current')}) { ... on Commit { ${paths('oid author { email }', historyDepth)} } } earlier: object(expression: ${variable('earlier')}) { ... on Commit { ${paths('oid', 1)} } } }`;
+    },
     values: ({ location, current, commit }) => ({
       owner: location.owner,
       name: location.repo,
       current,
       earlier: commit,
-      path: location.path === '' ? null : location.path,
+      skill: inFolder(location.path, 'SKILL.md'),
+      scripts: inFolder(location.path, 'scripts'),
     }),
     fragments: '',
     batchSize: 25,
@@ -140,16 +173,16 @@ async function newAuthors(client: HttpClient, changed: readonly Earlier[]): Prom
   for (const [position, { index }] of asked.entries()) {
     const read = authored[position];
     const nodes =
-      read === undefined || 'error' in read ? undefined : authoredAnswer.parse(read.field)?.object?.history.nodes;
+      read === undefined || 'error' in read ? undefined : authoredAnswer.parse(read.field)?.object?.history?.nodes;
     const count = counts[index];
     // An author whose earlier commits GitHub does not answer for leaves the item without a count.
-    if (nodes === undefined || count === undefined) counts[index] = undefined;
+    if (nodes == null || count === undefined) counts[index] = undefined;
     else if (nodes.length === 0) counts[index] = count + 1;
   }
   return counts;
 }
 
-/** The instruction files of each skill at its earlier rated commit; a file that commit does not hold reads as empty. */
+/** The instruction files of each skill at its earlier rated commit; none where its SKILL.md there cannot be read. */
 async function earlierInstructions(client: HttpClient, changed: readonly Earlier[]) {
   const reads = await readItemFiles(
     client,
@@ -158,13 +191,14 @@ async function earlierInstructions(client: HttpClient, changed: readonly Earlier
   );
   return reads.map((read) => {
     const text = read.file === 'too-large' ? undefined : read.file.text;
-    return text === undefined ? [] : [{ path: 'SKILL.md', text }].concat(read.scripts);
+    return text === undefined ? undefined : [{ path: 'SKILL.md', text }].concat(read.scripts);
   });
 }
 
 /**
- * Adds to each record what changed since its earlier rating where its instruction text or its repository's owner
- * changed, else keeps what the earlier rating found; a record without an earlier rated commit gets nothing.
+ * Adds to each record what changed since its earlier rating where its instruction lines, its authors or its
+ * repository's owner changed, else keeps what the earlier rating found; a record without an earlier rated commit gets
+ * nothing.
  */
 export async function withRatingChanges(
   client: HttpClient,
@@ -177,18 +211,15 @@ export async function withRatingChanges(
   const found = new Map<ItemRecord, Rating | undefined>();
   for (const earlier of ratings) {
     const index = changed.indexOf(earlier);
-    if (index === -1 && !earlier.ownerChanged) {
-      found.set(earlier.record, earlier.kept);
-      continue;
-    }
-    const files = index === -1 ? [] : instructionChanges(before[index] ?? [], earlier.record.instructions);
-    const count = authors[index];
-    found.set(earlier.record, {
-      commit: earlier.commit,
+    const earlierFiles = before[index];
+    const files = earlierFiles === undefined ? [] : instructionChanges(earlierFiles, earlier.record.instructions);
+    const count = authors[index] ?? 0;
+    const change = {
       ...(earlier.ownerChanged ? { ownerChanged: true as const } : {}),
-      ...(count === undefined || count === 0 ? {} : { newAuthors: count }),
+      ...(count === 0 ? {} : { newAuthors: count }),
       ...(files.length === 0 ? {} : { files }),
-    });
+    };
+    found.set(earlier.record, Object.keys(change).length === 0 ? earlier.kept : { commit: earlier.commit, ...change });
   }
   return records.map((record) => {
     const rating = found.get(record);

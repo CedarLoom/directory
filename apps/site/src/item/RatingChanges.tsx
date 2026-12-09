@@ -8,9 +8,10 @@ import { ScrollTable } from '../layout/ScrollTable.tsx';
 
 type Rating = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['sinceLastRating']>;
 
-/** The last change of the score total when it fell under the same rubric. */
+/** The last change of the score total when it fell under the same rubric, leaving out totals from measurement errors. */
 function scoreDrop(history: HistoryFile | undefined) {
-  const [before, after] = history?.entries.slice(-2) ?? [];
+  const measured = history?.entries.filter((entry) => !('measurementError' in entry)) ?? [];
+  const [before, after] = measured.slice(-2);
   return before !== undefined && after !== undefined && after.rubric === before.rubric && after.total < before.total
     ? { from: before.total, to: after.total, date: after.date }
     : undefined;
@@ -114,7 +115,7 @@ function Compared({ record, commit }: { record: ItemRecord; commit: string }) {
   return (
     <Text size="sm" c="dimmed">
       <Trans id="item.ratingChangesNote">Compared with the rating of commit {earlier}.</Trans>{' '}
-      {repository !== undefined && rated !== undefined && (
+      {repository !== undefined && rated !== undefined && rated !== commit && (
         <ExternalLink href={`https://github.com/${repository.owner}/${repository.repo}/compare/${commit}...${rated}`}>
           <Trans id="item.ratingChangesCompare">The changed lines on GitHub</Trans>
         </ExternalLink>

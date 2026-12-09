@@ -18,8 +18,14 @@ const value = (fields: Record<string, unknown>) =>
     ...fields,
   });
 
-const published = (fields: Record<string, unknown>) =>
-  new Map([['records/skill/gh.example-org.skills.pdf-forms.json', JSON.stringify(value(fields))]]);
+/** The record published under the id of `owner`, whose popularity pointer names that owner's repository. */
+const published = (fields: Record<string, unknown>, owner = 'example-org') => {
+  const ref = `gh.${owner}.skills`;
+  const popularity = fixture.popularity.map(({ signal }) => ({ signal, ref, scope: 'repository', source: 'github' }));
+  return new Map([
+    [`records/skill/${ref}.pdf-forms.json`, JSON.stringify(value({ id: `${ref}.pdf-forms`, popularity, ...fields }))],
+  ]);
+};
 
 function rated(owner: string, fields: Record<string, unknown>): ItemRecord {
   const id = `gh.${owner}.skills.pdf-forms`;
@@ -52,15 +58,16 @@ const github: HttpClient = {
         data: {
           a0: {
             current: {
-              history: {
+              skill: {
                 nodes: [
                   { oid: '3', author: { email: 'New@example.com' } },
                   { oid: '2', author: { email: 'maintainer@example.com' } },
                   { oid: '1', author: { email: 'early@example.com' } },
                 ],
               },
+              scripts: { nodes: [{ oid: '2', author: { email: 'new@example.com' } }] },
             },
-            earlier: { history: { nodes: [{ oid: '1' }] } },
+            earlier: { skill: { nodes: [{ oid: '1' }] }, scripts: { nodes: [] } },
           },
         },
       });
@@ -84,10 +91,11 @@ const hashes = { earlier: '1'.repeat(64), rated: '2'.repeat(64) };
 async function sinceLastRating(
   earlier: Record<string, unknown>,
   renames = new Map<string, { owner: string; repo: string }>(),
+  publishedOwner = 'example-org',
 ) {
   const owner = renames.size === 0 ? 'example-org' : 'new-owner';
   const [record] = await withRatingChanges(github, [rated(owner, { instructionHash: hashes.rated })], {
-    previous: published(earlier),
+    previous: published(earlier, publishedOwner),
     renames,
   });
   return record?.value.sinceLastRating;
@@ -114,6 +122,13 @@ it('names an owner change from the record published under the earlier name', asy
     commit: earlierCommit,
     ownerChanged: true,
   });
+});
+
+it('keeps the earlier rating once the record is published under the new owner, while sources still name the old one', async () => {
+  const renames = new Map([['gh.example-org.skills', { owner: 'new-owner', repo: 'skills' }]]);
+  const kept = { commit: earlierCommit, ownerChanged: true };
+  const earlier = { ratedCommit: earlierCommit, instructionHash: hashes.rated, sinceLastRating: kept };
+  expect(await sinceLastRating(earlier, renames, 'new-owner')).toEqual(kept);
 });
 
 it('adds nothing where the earlier rating named no commit', async () => {

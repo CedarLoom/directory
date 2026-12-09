@@ -219,7 +219,6 @@ declare module '@lingui/core' {
       | 'item.installCommandsCodex'
       | 'item.installHeading'
       | 'item.installNote'
-      | 'item.installPinned'
       | 'item.installs'
       | 'item.license'
       | 'item.licenseSource'

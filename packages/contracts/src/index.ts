@@ -29,6 +29,7 @@ export {
   hookRecord,
   type ItemRecord,
   marketplaceRecord,
+  maxChangeEntries,
   maxComponentNames,
   mcpServerRecord,
   outputStyleRecord,
