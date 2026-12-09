@@ -15,3 +15,20 @@ export function githubRepository(source: string | undefined): { owner: string; r
     ? { owner: name, repo }
     : undefined;
 }
+
+/** The owner and name of the repository a `gh.<owner>.<repo>` id names, undoing the id's `_xx` escapes; undefined for another id. */
+export function repositoryOfId(id: string): { owner: string; repo: string } | undefined {
+  const [host, name, repo, ...rest] = id
+    .split('.')
+    .map((segment) =>
+      segment.replaceAll(/_([0-9a-f]{2})/g, (_, code: string) => String.fromCharCode(Number.parseInt(code, 16))),
+    );
+  return host === 'gh' &&
+    name !== undefined &&
+    repo !== undefined &&
+    rest.length === 0 &&
+    owner.test(name) &&
+    repository.test(repo)
+    ? { owner: name, repo }
+    : undefined;
+}

@@ -13,7 +13,6 @@ export const sitePages = [
   '/method/',
   '/for-agents/',
   '/check/',
-  '/graph/',
   '/no-such-page/',
 ];
 

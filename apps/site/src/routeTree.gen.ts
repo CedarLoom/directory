@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index.tsx'
 import { Route as KindIndexRouteImport } from './routes/$kind/index.tsx'
 import { Route as CheckIndexRouteImport } from './routes/check/index.tsx'
 import { Route as ForAgentsIndexRouteImport } from './routes/for-agents/index.tsx'
-import { Route as GraphIndexRouteImport } from './routes/graph/index.tsx'
 import { Route as MethodIndexRouteImport } from './routes/method/index.tsx'
 import { Route as KindIdIndexRouteImport } from './routes/$kind/$id/index.tsx'
 
@@ -37,11 +36,6 @@ const ForAgentsIndexRoute = ForAgentsIndexRouteImport.update({
   path: '/for-agents/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GraphIndexRoute = GraphIndexRouteImport.update({
-  id: '/graph/',
-  path: '/graph/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MethodIndexRoute = MethodIndexRouteImport.update({
   id: '/method/',
   path: '/method/',
@@ -58,7 +52,6 @@ export interface FileRoutesByFullPath {
   '/$kind/': typeof KindIndexRoute
   '/check/': typeof CheckIndexRoute
   '/for-agents/': typeof ForAgentsIndexRoute
-  '/graph/': typeof GraphIndexRoute
   '/method/': typeof MethodIndexRoute
   '/$kind/$id/': typeof KindIdIndexRoute
 }
@@ -67,7 +60,6 @@ export interface FileRoutesByTo {
   '/$kind': typeof KindIndexRoute
   '/check': typeof CheckIndexRoute
   '/for-agents': typeof ForAgentsIndexRoute
-  '/graph': typeof GraphIndexRoute
   '/method': typeof MethodIndexRoute
   '/$kind/$id': typeof KindIdIndexRoute
 }
@@ -77,36 +69,21 @@ export interface FileRoutesById {
   '/$kind/': typeof KindIndexRoute
   '/check/': typeof CheckIndexRoute
   '/for-agents/': typeof ForAgentsIndexRoute
-  '/graph/': typeof GraphIndexRoute
   '/method/': typeof MethodIndexRoute
   '/$kind/$id/': typeof KindIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/$kind/'
-    | '/check/'
-    | '/for-agents/'
-    | '/graph/'
-    | '/method/'
-    | '/$kind/$id/'
+    '/' | '/$kind/' | '/check/' | '/for-agents/' | '/method/' | '/$kind/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/$kind'
-    | '/check'
-    | '/for-agents'
-    | '/graph'
-    | '/method'
-    | '/$kind/$id'
+  to: '/' | '/$kind' | '/check' | '/for-agents' | '/method' | '/$kind/$id'
   id:
     | '__root__'
     | '/'
     | '/$kind/'
     | '/check/'
     | '/for-agents/'
-    | '/graph/'
     | '/method/'
     | '/$kind/$id/'
   fileRoutesById: FileRoutesById
@@ -116,7 +93,6 @@ export interface RootRouteChildren {
   KindIndexRoute: typeof KindIndexRoute
   CheckIndexRoute: typeof CheckIndexRoute
   ForAgentsIndexRoute: typeof ForAgentsIndexRoute
-  GraphIndexRoute: typeof GraphIndexRoute
   MethodIndexRoute: typeof MethodIndexRoute
   KindIdIndexRoute: typeof KindIdIndexRoute
 }
@@ -151,13 +127,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForAgentsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/graph/': {
-      id: '/graph/'
-      path: '/graph'
-      fullPath: '/graph/'
-      preLoaderRoute: typeof GraphIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/method/': {
       id: '/method/'
       path: '/method'
@@ -180,7 +149,6 @@ const rootRouteChildren: RootRouteChildren = {
   KindIndexRoute: KindIndexRoute,
   CheckIndexRoute: CheckIndexRoute,
   ForAgentsIndexRoute: ForAgentsIndexRoute,
-  GraphIndexRoute: GraphIndexRoute,
   MethodIndexRoute: MethodIndexRoute,
   KindIdIndexRoute: KindIdIndexRoute,
 }
