@@ -41,7 +41,7 @@ To correct an entry, or to have an item you made removed, [open an issue](https:
 
 ## Work on the Directory
 
-To change the site or the scoring, run the site on your computer with sample data. You need Git, Node.js 26 and pnpm 12.
+To change the site or the scoring, run the site on your computer with sample data. You need Git, Node.js 26 and pnpm 12, or a container engine such as Podman for the dev container in `.devcontainer/`, which holds them with uv and the Playwright browsers.
 
 ```bash
 git clone https://github.com/CedarLoom/directory.git
