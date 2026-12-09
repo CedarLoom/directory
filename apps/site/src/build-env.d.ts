@@ -3,8 +3,6 @@ interface ImportMetaEnv {
   readonly REPO_FACTS?: { readonly stars?: number; readonly forks?: number };
   /** The most serious counted flags of each listed item with any, by `kind/id`, read by scripts/flag-summaries.ts. */
   readonly FLAG_SUMMARIES: Readonly<Record<string, import('./flag-severity.ts').TopSeverity>>;
-  /** The marketplaces that list each listed item with any, by `kind/id`, from its record's `listedIn`. */
-  readonly ITEM_LISTINGS: import('./graph/item-graph.ts').Listings;
   /** Whether each listed item runs code, by `kind/id`, from src/code-use.ts. */
   readonly CODE_USES: Readonly<Record<string, import('./data-types.ts').CodeUse>>;
   /** Public skills.sh install and Hot figures for matched skills, by `skill/<id>`, read from index.json at build time. */
