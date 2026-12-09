@@ -1,0 +1,13 @@
+{
+  "name": "directory",
+  "initializeCommand": [
+    "sh",
+    "-c",
+    "set -e; common=$(cd \"$(git rev-parse --git-common-dir)\" && pwd); name=directory-$(printf %s \"$PWD\" | cksum | cut -d' ' -f1); printf 'NAME=%s\\nWORKSPACE=%s\\nGIT_COMMON=%s\\n' \"$name\" \"$PWD\" \"$common\" > .devcontainer/.env"
+  ],
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "remoteUser": "node",
+  "updateRemoteUserUID": false
+}
