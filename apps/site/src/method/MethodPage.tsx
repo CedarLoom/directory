@@ -262,8 +262,11 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.fit">
-            The CedarLoom fit is not part of the score. It is not assessed for any item yet, so the list and the item
-            pages leave it out.
+            The CedarLoom fit is not part of the score. An item may conflict with CedarLoom when it has hooks that
+            always run on SessionStart, UserPromptSubmit or PreToolUse, or skills or commands whose names take over
+            planning, review, worktrees or merges. Otherwise the model that writes the summary also reads CedarLoom's
+            capability list and labels the item as complementing or overlapping it. The list and the item pages show
+            each label with its reason; an item without one is not assessed.
           </Trans>
         </List.Item>
         <List.Item>

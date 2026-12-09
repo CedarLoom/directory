@@ -9,6 +9,7 @@ import type {
   Maintenance,
   Pin,
   RecentCommits,
+  Row,
   Rubric,
   ToolClass,
 } from './data-types.ts';
@@ -36,6 +37,13 @@ export const licenseClassLabels = {
   none: msg({ id: 'license.none', message: 'None detected or class not known' }),
   withheld: msg({ id: 'license.withheld', message: 'Withheld: no license granted' }),
 } satisfies Record<LicenseClass, MessageDescriptor>;
+
+/** The CedarLoom fit of an item that has a reason; `not-assessed` has none and is not shown. */
+export const fitLabels = {
+  complements: msg({ id: 'fit.complements', message: 'Complements CedarLoom' }),
+  overlaps: msg({ id: 'fit.overlaps', message: 'Overlaps CedarLoom' }),
+  'may-conflict': msg({ id: 'fit.may-conflict', message: 'May conflict with CedarLoom' }),
+} satisfies Record<Exclude<Row['fit'], 'not-assessed'>, MessageDescriptor>;
 
 /** The class next to an SPDX id: an id of class `none` names a license, so only its class is missing. */
 export function licenseClassOfId(licenseClass: LicenseClass): MessageDescriptor {

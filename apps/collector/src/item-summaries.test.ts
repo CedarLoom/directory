@@ -36,7 +36,8 @@ function record(name: string): ItemRecord {
     location: { owner: 'example-org', repo: name, path: '', ref: 'HEAD' },
     repository: id,
     owner: 'example-org',
-    value: { ...fields, id, name, score },
+    // The collector's record before the summary step: the signals set no fit.
+    value: { ...fields, id, name, score, cedarloomFit: { label: 'not-assessed', tags: [] } },
   };
 }
 
@@ -45,7 +46,7 @@ const sourceHash = '3af691fd03a0adf5af78c7e7398ea5b953cebed466c2d0de47b758d2569e
 const earlier = {
   text: 'Runs ESLint on each file Claude edits.',
   model: 'claude-haiku-5-5',
-  promptVersion: 3,
+  promptVersion: 4,
   sourceHash,
   generatedAt: '2026-11-20T06:00:00Z',
 };
@@ -76,6 +77,7 @@ function model(answer: SummaryAnswer): SummaryModel & { requests: SummaryRequest
 }
 
 const written = { text: 'Runs ESLint on each edited file.' };
+const readCapabilities = async () => ['Reviews a branch diff in a fresh subagent.', 'Opens the pull request.'];
 
 async function run(
   records: readonly ItemRecord[],
@@ -107,6 +109,7 @@ async function run(
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
     describe: ({ value }) => descriptions[value.name],
+    readCapabilities,
     log,
   });
   return { summaries: result.records.map(({ value }) => value.summary?.text), run: result.run };
@@ -119,6 +122,7 @@ it('reuses a summary of another model when the source text and prompt match, and
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [source, 'Format runs Biome.'],
     describe: () => undefined,
+    readCapabilities,
     log: () => undefined,
   });
   expect({
@@ -330,12 +334,13 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [source, `${source} It also fixes them.`],
     describe: () => undefined,
+    readCapabilities,
     log: () => undefined,
   };
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 3, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 4, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -353,9 +358,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'claude-haiku-5-5', promptVersion: 3, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 4, sourceHash }],
     second: [
-      [undefined, { model: 'claude-haiku-5-5', promptVersion: 3, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 4, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -367,7 +372,7 @@ it('asks again for a dropped answer of another model though the source text and 
   const result = await run([record('lint')], [source], {
     generate: model(written),
     model: 'gemini-3.1-flash-lite',
-    previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 3, sourceHash } }]]),
+    previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 4, sourceHash } }]]),
   });
   expect({ summaries: result.summaries, calls: result.run.calls, gained: result.run.gained }).toEqual({
     summaries: ['Runs ESLint on each edited file.'],
@@ -553,4 +558,67 @@ it('leaves characters without an exact safe equal and claims dropped after safe 
       'a full stop inside a word, a number or a sentence': 1,
     },
   });
+});
+
+const overlapReason = 'Both review the edited files before a pull request.';
+
+/** A run of `lint` whose model answers `text`, with the last run's record fields and the signal fit of the record. */
+async function fitRun(text: string, previous: object | undefined, signalFit?: ItemRecord['value']['cedarloomFit']) {
+  const generate = model({ text });
+  const lint = record('lint');
+  const logs: string[] = [];
+  const result = await summarize(
+    [signalFit === undefined ? lint : { ...lint, value: { ...lint.value, cedarloomFit: signalFit } }],
+    {
+      ...lintAndFormat(generate, previous === undefined ? new Map() : previousRun([['lint', previous]])),
+      log: (line) => logs.push(line),
+    },
+  );
+  return {
+    system: generate.requests[0]?.system.split('\n').slice(1, 4),
+    fit: result.records[0]?.value.cedarloomFit,
+    summary: result.records[0]?.value.summary?.text,
+    logs,
+  };
+}
+
+it('stores the fit of the second line of an answer and sends the capabilities in the instructions', async () => {
+  expect(await fitRun(`Runs ESLint on each edited file.\n\nOverlaps: ${overlapReason}`, undefined)).toEqual({
+    system: [
+      'CedarLoom is a Claude Code plugin with these capabilities:',
+      '- Reviews a branch diff in a fresh subagent.',
+      '- Opens the pull request.',
+    ],
+    fit: { label: 'overlaps', tags: [], reason: overlapReason },
+    summary: 'Runs ESLint on each edited file.',
+    logs: [],
+  });
+});
+
+it.each([
+  ['no fit line', 'Runs ESLint on each edited file.', 'no fit line'],
+  ['a fit line of another label', 'Runs ESLint on each edited file.\nconflicts: It reviews files.', 'no fit line'],
+  [
+    'a reason with a claim',
+    'Runs ESLint on each edited file.\ncomplements: The best linter for edits.',
+    'the reason fails the summary contract: a claim about the item',
+  ],
+])('keeps the summary without a fit on %s and logs why', async (_name, text, why) => {
+  expect(await fitRun(text, undefined)).toMatchObject({
+    fit: { label: 'not-assessed', tags: [] },
+    summary: 'Runs ESLint on each edited file.',
+    logs: [`gh.example-org.lint: fit dropped: ${why}`],
+  });
+});
+
+it('keeps a may-conflict fit of the signals over the fit of the answer', async () => {
+  const signals = { label: 'may-conflict' as const, tags: [], reason: 'Hooks that always run on SessionStart.' };
+  const result = await fitRun(`Runs ESLint on each edited file.\ncomplements: ${overlapReason}`, undefined, signals);
+  expect(result.fit).toEqual(signals);
+});
+
+it('reuses the fit of the last run with its unchanged summary', async () => {
+  const fit = { label: 'complements', tags: [], reason: overlapReason };
+  const result = await fitRun('NONE', { summary: earlier, cedarloomFit: fit });
+  expect([result.summary, result.fit]).toEqual([earlier.text, fit]);
 });

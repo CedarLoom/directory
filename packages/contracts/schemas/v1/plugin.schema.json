@@ -7,9 +7,10 @@
       "enum": [
         1,
         2,
-        3
+        3,
+        4
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; the collector writes 3."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; the collector writes 4."
     },
     "id": {
       "type": "string",
@@ -346,13 +347,20 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]{0,63}$"
           }
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+          "description": "Why the item has its CedarLoom fit label, in the Directory's own words or by the signals that set it, with the rules of a summary text."
         }
       },
       "required": [
         "label",
         "tags"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "How the item fits beside CedarLoom: `may-conflict` from its always-on hooks or its skills or commands for planning, review, worktrees or merges, `complements` or `overlaps` from the summary model, which reads CedarLoom's capability list, else `not-assessed`."
     },
     "score": {
       "description": "Stored apart from the raw signals; optional, and absent while no rubric has scored the record.",

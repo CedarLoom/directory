@@ -18,6 +18,8 @@ export interface HookFacts {
   events: string[];
   handlerTypes: (typeof handlerTypes)[number][];
   matcherBreadth: 'match-all' | 'specific' | 'none';
+  /** The events among SessionStart, UserPromptSubmit and PreToolUse on which a handler runs every time, in file order. */
+  alwaysOnEvents: string[];
   /** A command or its arguments name a download tool or a URL; scored as a flag, not stored as a fact. */
   networkIndicator: boolean;
 }
@@ -48,10 +50,23 @@ function wildcardOnly(matcher: string): boolean {
 type Group = z.infer<typeof group>;
 export type HookEvents = z.infer<typeof events>;
 
+const matchesAll = ([event, { matcher }]: readonly [string, Group]) =>
+  (matcher !== undefined && wildcardOnly(matcher)) ||
+  ((matcher === undefined || matcher === '') && toolEvents.has(event));
+
+// A handler on these events runs at each session start or prompt, whatever its matcher, which only picks the source.
+const everyTurnEvents: ReadonlySet<string> = new Set(['SessionStart', 'UserPromptSubmit']);
+
+/** The events of the groups that run every time: each SessionStart and UserPromptSubmit group, a PreToolUse one for every tool. */
+function alwaysOnEvents(groups: readonly (readonly [string, Group])[]): string[] {
+  const running = groups.flatMap((entry) => {
+    const [event] = entry;
+    return everyTurnEvents.has(event) || (event === 'PreToolUse' && matchesAll(entry)) ? [event] : [];
+  });
+  return [...new Set(running)];
+}
+
 function matcherBreadth(groups: readonly (readonly [string, Group])[]): HookFacts['matcherBreadth'] {
-  const matchesAll = ([event, { matcher }]: readonly [string, Group]) =>
-    (matcher !== undefined && wildcardOnly(matcher)) ||
-    ((matcher === undefined || matcher === '') && toolEvents.has(event));
   if (groups.some(matchesAll)) return 'match-all';
   return groups.some(([, { matcher }]) => matcher !== undefined && matcher !== '') ? 'specific' : 'none';
 }
@@ -91,6 +106,7 @@ export function hookFacts(hooks: HookEvents): HookFacts {
     events: handled.map(([event]) => event),
     handlerTypes: handlerTypes.filter((type) => types.has(type)),
     matcherBreadth: matcherBreadth(groups),
+    alwaysOnEvents: alwaysOnEvents(groups),
     networkIndicator: commands
       .flatMap(({ command, args }) => (Array.isArray(args) ? [command].concat(args) : [command]))
       .some((word) => typeof word === 'string' && networkCommand.test(word)),

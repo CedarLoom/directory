@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { count, dateTime, fitLabel, itemId, itemName, kind, licenseClass, registryName, tag } from './fields.ts';
-import { summaryText } from './summary.ts';
+import { fitReason, summaryText } from './summary.ts';
 
 const row = z.strictObject({
   id: itemId,
@@ -52,6 +52,13 @@ const v2SkillRow = row.extend({
     .describe('1-based rank on the skills.sh Hot board, preserving exact Hot order across equal gains.'),
 });
 
+// Version 3 adds the reason of the fit label, so a reader of an earlier index never meets it.
+const v3Fields = {
+  fitReason: fitReason
+    .optional()
+    .describe(`The reason of \`fit\`; absent for \`not-assessed\`. ${fitReason.description}`),
+};
+
 /** `index.json`: one compact row per item for the list page. */
 export const indexFile = z.discriminatedUnion('schemaVersion', [
   z.strictObject({
@@ -68,6 +75,16 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
         mcpServerRow,
         v2SkillRow,
         row.extend({ kind: kind.exclude(['mcp-server', 'skill']) }),
+      ]),
+    ),
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(3),
+    items: z.array(
+      z.discriminatedUnion('kind', [
+        mcpServerRow.extend(v3Fields),
+        v2SkillRow.extend(v3Fields),
+        row.extend({ kind: kind.exclude(['mcp-server', 'skill']), ...v3Fields }),
       ]),
     ),
   }),

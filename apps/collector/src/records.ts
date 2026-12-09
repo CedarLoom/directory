@@ -19,6 +19,7 @@ import {
 import type { z } from 'zod';
 import type { Located } from './candidate.ts';
 import type { ComponentReads } from './component-reads.ts';
+import { ownedSteps, signalFit } from './fit-signals.ts';
 import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { SkillFolders } from './item-files.ts';
 import { type Assessment, mcpServerAssessment, pluginAssessment, skillAssessment } from './item-signals.ts';
@@ -92,7 +93,7 @@ function baseFields(
   const pointer = { ref: repository, scope: 'repository', source: 'github' } as const;
   const provenance = new Set<SourceId>([...candidate.provenance, 'github']);
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     id: candidate.id,
     name: candidate.name,
     links: candidate.links,
@@ -142,7 +143,8 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
   const {
     manifestLicense,
     rootClaudeMd: _rootClaudeMd,
-    hooks: _hooks,
+    hooks,
+    steps,
     mcpUnpinnedPackage: _mcpUnpinnedPackage,
     mcpSecretsRequired: _mcpSecretsRequired,
     mcpHeadersHelper: _mcpHeadersHelper,
@@ -167,8 +169,13 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
           folderLicenseFile: licenseFileNames(input.inspection.directories.root).length > 0,
         },
       ),
-      schemaVersion: 3,
+      schemaVersion: 4,
       kind: 'plugin',
+      cedarloomFit: signalFit({
+        alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
+        steps,
+        owner: 'plugin',
+      }),
       ...facts,
       // Required dependencies are not read yet.
       dependencies: [],
@@ -213,9 +220,14 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 4,
+      schemaVersion: 5,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
+      cedarloomFit: signalFit({
+        alwaysOnEvents: [],
+        steps: ownedSteps([name ?? input.candidate.name]),
+        owner: 'skill',
+      }),
       ...facts,
       files: input.folders,
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),

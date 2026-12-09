@@ -8,6 +8,7 @@ import { githubRepository, repositoryOfId } from '../github-repository.ts';
 import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
   codeUseLabels,
+  fitLabels,
   flagLabels,
   licenseClassOfId,
   licenseSourceLabels,
@@ -144,6 +145,20 @@ function CodeFact({ record }: { record: ItemRecord }) {
   );
 }
 
+/** The CedarLoom fit and why the item has it; a fit without a reason is not shown. */
+function FitFact({ fit }: { fit: ItemRecord['cedarloomFit'] }) {
+  const { i18n } = useLingui();
+  if (fit.label === 'not-assessed' || fit.reason === undefined) return null;
+  return (
+    <GlanceFact label={<Trans id="item.fit">CedarLoom fit</Trans>}>
+      {i18n._(fitLabels[fit.label])}
+      <Text size="sm" c="dimmed">
+        {fit.reason}
+      </Text>
+    </GlanceFact>
+  );
+}
+
 function LicenseFact({ license }: { license: ItemRecord['license'] }) {
   const { i18n } = useLingui();
   const licenseSource = i18n._(licenseSourceLabels[license.source ?? 'none']);
@@ -213,7 +228,7 @@ function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   );
 }
 
-/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, code, license, score, flags. */
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, code, license, CedarLoom fit, score, flags. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -230,6 +245,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
         <CodeFact record={record} />
         <LicenseFact license={record.license} />
+        <FitFact fit={record.cedarloomFit} />
         {record.score !== undefined && (
           <GlanceFact label={<Trans id="item.score">Score</Trans>}>
             <ScoreBadge score={record.score.total} />

@@ -142,6 +142,17 @@ function marketplaceRepository(index: number): FakeRepository {
  * A GitHub of 1,000 listed plugin repositories, a listed plugin that moved away, two listing marketplaces, 25 topic
  * marketplaces and the repositories of 26 registry servers.
  */
+// The capability list the summary model reads beside each item.
+const cedarloomRepository: FakeRepository = {
+  stars: 1,
+  files: {
+    'brand/capabilities.json': JSON.stringify({
+      version: 1,
+      capabilities: [{ id: 'review', text: 'Reviews a diff.' }],
+    }),
+  },
+};
+
 function fakeWorld() {
   const listed = Array.from({ length: 1000 }, (_, index) => ({
     name: `plugin-${index}`,
@@ -171,6 +182,7 @@ function fakeWorld() {
       },
     ],
     ['example-org/moved', { stars: 9000, files: {} }],
+    ['CedarLoom/cedarloom', cedarloomRepository],
     ...listed.map((_, index): [string, FakeRepository] => [`example-org/plugin-${index}`, pluginRepository(index)]),
     ...Array.from({ length: 25 }, (_, index): [string, FakeRepository] => [
       `example-org/market-${index}`,
@@ -1716,11 +1728,42 @@ it('writes the summary of each item from its README or its SKILL.md', async () =
     record: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
-      promptVersion: 3,
+      promptVersion: 4,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },
     withoutReadme: undefined,
+  });
+});
+
+it('sets may-conflict from always-on hooks and from skills or commands for planning, review, worktrees or merges', async () => {
+  const world = fakeWorld();
+  const plugin = world.get('example-org/plugin-0');
+  if (plugin === undefined) throw new Error('The world has plugin-0.');
+  const handlers = [{ type: 'command', command: marker }];
+  plugin.files['hooks/hooks.json'] = JSON.stringify({
+    hooks: { PreToolUse: [{ matcher: '*', hooks: handlers }], SessionStart: [{ hooks: handlers }] },
+  });
+  plugin.files['skills/merge-queue/SKILL.md'] = `---\nname: merge-queue\ndescription: ${marker}\n---\n${marker}\n`;
+  const { files } = await run(world, '2026-11-16');
+  const fit = (path: string) =>
+    z.object({ cedarloomFit: z.unknown() }).parse(JSON.parse(files.get(path) ?? '{}')).cedarloomFit;
+  const row = indexFile
+    .parse(JSON.parse(files.get('index.json') ?? ''))
+    .items.find(({ id }) => id === 'gh.example-org.plugin-0');
+  const reason = 'Hooks that always run on SessionStart and PreToolUse; skills or commands for review and merges.';
+  expect({
+    plugin: fit('records/plugin/gh.example-org.plugin-0.json'),
+    row: row === undefined ? undefined : [row.fit, 'fitReason' in row ? row.fitReason : undefined],
+    skill: fit('records/skill/gh.example-org.plugin-0.skills.merge-queue.json'),
+    plain: fit('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    server: fit('records/mcp-server/io.github.example-org.mcp-0.json'),
+  }).toEqual({
+    plugin: { label: 'may-conflict', tags: [], reason },
+    row: ['may-conflict', reason],
+    skill: { label: 'may-conflict', tags: [], reason: 'A skill for merges.' },
+    plain: { label: 'not-assessed', tags: [] },
+    server: { label: 'not-assessed', tags: [] },
   });
 });
 
@@ -1751,7 +1794,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     summary: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
-      promptVersion: 3,
+      promptVersion: 4,
       sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
       generatedAt: '2026-11-16T06:00:00Z',
     },
@@ -2165,7 +2208,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 3, skill: 4 },
+    schemaVersions: { ...versions(2), plugin: 4, skill: 5, 'mcp-server': 3 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '2.0.0',
@@ -2669,7 +2712,7 @@ function skillsShRunOptions(installs: number, installs24h: number, change: numbe
   };
 }
 
-it('writes skills.sh metrics to index v2 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+it('writes skills.sh metrics to index v3 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
   world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
   const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
@@ -2677,7 +2720,7 @@ it('writes skills.sh metrics to index v2 and slices without churning skill recor
   const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
   const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
   const skillRow =
-    index.schemaVersion === 2
+    index.schemaVersion === 3
       ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
       : undefined;
   const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
@@ -2705,7 +2748,7 @@ it('writes skills.sh metrics to index v2 and slices without churning skill recor
     metaVersion: meta.schemaVersion,
     metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
   }).toEqual({
-    schemaVersion: 2,
+    schemaVersion: 3,
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,

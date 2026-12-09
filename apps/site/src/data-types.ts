@@ -12,9 +12,9 @@ import type { z } from 'zod';
 
 export type Kind = 'skill' | 'plugin' | 'mcp-server';
 export type IndexFile = z.infer<typeof indexFile>;
-type V2Row = Extract<IndexFile, { schemaVersion: 2 }>['items'][number];
-type SkillRow = Extract<V2Row, { kind: 'skill' }>;
-type BaseRow = Omit<Extract<V2Row, { kind: 'mcp-server' }>, 'kind'>;
+type V3Row = Extract<IndexFile, { schemaVersion: 3 }>['items'][number];
+type SkillRow = Extract<V3Row, { kind: 'skill' }>;
+type BaseRow = Omit<Extract<V3Row, { kind: 'mcp-server' }>, 'kind'>;
 export type Row = SkillRow | (BaseRow & { kind: 'plugin' }) | (BaseRow & { kind: 'mcp-server' });
 export type SkillInstalls = Pick<SkillRow, 'installs' | 'installs24h' | 'hotChange24h' | 'hotRank'>;
 export type ItemRecord = Extract<AnyRecord, { kind: Kind }>;

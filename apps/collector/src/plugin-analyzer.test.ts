@@ -36,6 +36,7 @@ it('reads hooks given inline in plugin.json like a hooks file', () => {
       events: ['PreToolUse'],
       handlerTypes: ['command'],
       matcherBreadth: 'specific',
+      alwaysOnEvents: [],
       networkIndicator: true,
     },
   ]);
