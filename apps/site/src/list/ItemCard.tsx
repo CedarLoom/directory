@@ -3,7 +3,7 @@ import { Anchor } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
 import { GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
-import { kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
+import { fitLabels, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kindPaths } from '../vocabulary.ts';
 
@@ -32,6 +32,17 @@ function SkillInstallFacts({ row }: { row: Row }) {
   );
 }
 
+/** The CedarLoom fit with its reason; a fit without a reason is not shown. */
+function FitLine({ row }: { row: Row }) {
+  const { i18n } = useLingui();
+  if (row.fit === 'not-assessed' || row.fitReason === undefined) return null;
+  return (
+    <p className="card-fit">
+      <strong>{i18n._(fitLabels[row.fit])}</strong> {row.fitReason}
+    </p>
+  );
+}
+
 /** One item of the list; its name link covers the card (site.css), so a click anywhere on it opens the item. */
 export function ItemCard({ row }: { row: Row }) {
   const { i18n } = useLingui();
@@ -53,6 +64,7 @@ export function ItemCard({ row }: { row: Row }) {
         )}
       </p>
       {row.summary !== undefined && <p className="card-summary">{row.summary}</p>}
+      <FitLine row={row} />
       {row.fromMakers === true && <MakersMark />}
       <dl className="card-facts">
         {row.score !== undefined && (

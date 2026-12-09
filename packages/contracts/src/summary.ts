@@ -73,3 +73,7 @@ export const droppedSummary = z
   );
 
 export type DroppedSummary = z.infer<typeof droppedSummary>;
+
+export const fitReason = summaryText.describe(
+  "Why the item has its CedarLoom fit label, in the Directory's own words or by the signals that set it, with the rules of a summary text.",
+);

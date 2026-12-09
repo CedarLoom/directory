@@ -2,6 +2,7 @@ import {
   contentHash,
   type DroppedSummary,
   droppedSummary,
+  fitReason,
   type ItemSummary,
   itemSummary,
   summaryText,
@@ -53,15 +54,15 @@ export type SummaryRun = RunReport['summaries'];
 
 // A token covers at least one UTF-8 byte, so the source text adds at most this many input tokens to a request.
 const maxSourceBytes = 8000;
-// Two sentences of at most 300 characters take about 75 tokens; the cap leaves room without paying for a long answer.
-const maxOutputTokens = 200;
+// Two sentences of at most 300 characters and a fit line take about 130 tokens; the cap leaves room without paying for a long answer.
+const maxOutputTokens = 300;
 const noSummary = 'NONE';
-// Raise it with each change to the system prompt, so the summaries and dropped answers of the earlier one are redone.
-const promptVersion = 3;
+// Raise it with each change to the system prompt or the pinned capability list, so the answers to the earlier one are redone.
+const promptVersion = 4;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.
 const firstWithDescription = 3;
 
-const systemPrompt = [
+const summaryRules = [
   'You write the summary line of an item page in the CedarLoom Directory, a list of Claude Code extensions.',
   'The user message names the item and holds a text from its repository between <source> and </source>, the',
   'description of the repository between <description> and </description>, or both. A repository may hold more items',
@@ -81,6 +82,29 @@ const systemPrompt = [
   'when the texts say so.',
   `When the texts do not say what the item does, answer ${noSummary}.`,
 ].join(' ');
+
+/** The summary rules, then CedarLoom's capabilities and how the second line of the answer places the item beside them. */
+function systemPrompt(capabilities: readonly string[]): string {
+  return [
+    summaryRules,
+    'CedarLoom is a Claude Code plugin with these capabilities:',
+    ...capabilities.map((capability) => `- ${capability}`),
+    [
+      'Write the summary on the first line of your answer. On the second line, write overlaps when the item does what',
+      'one of these capabilities does, else complements, then a colon, a space and one sentence of at most 200',
+      'characters, under the same rules as the summary, that names what it shares with them or what it adds beside them.',
+    ].join(' '),
+  ].join('\n');
+}
+
+/** The model's CedarLoom fit of an item: whether it overlaps a capability or complements them, and why. */
+interface Fit {
+  label: 'complements' | 'overlaps';
+  reason: string;
+}
+
+const modelFit = z.object({ label: z.enum(['complements', 'overlaps']), reason: fitReason });
+const fitLine = /^\**(complements|overlaps)\**\s*:\s*(.+)$/i;
 
 const sourceNames: Record<ItemKind, string> = {
   plugin: 'README',
@@ -115,26 +139,44 @@ function summaryPrompt({ kind, value }: ItemRecord, { source, description }: Sou
   ].join('\n');
 }
 
-const previousRecord = z.looseObject({ summary: z.unknown().optional(), droppedSummary: z.unknown().optional() });
+const previousRecord = z.looseObject({
+  summary: z.unknown().optional(),
+  droppedSummary: z.unknown().optional(),
+  cedarloomFit: z.unknown().optional(),
+});
 
-/** What the last run left on the item's record: its summary or its dropped answer, where each holds its contract. */
+/** What the last run left on the item's record: its summary with the model's fit, or its dropped answer, where each holds its contract. */
 interface Previous {
   summary: ItemSummary | undefined;
+  fit: Fit | undefined;
+  /** The signals set `may-conflict`, so the record holds no fit of the model. */
+  conflicted: boolean;
   dropped: DroppedSummary | undefined;
 }
 
+const anyFit = z.object({ label: z.string() });
+
 function previousOutcome(previous: DataFiles, { kind, id }: ItemRecord): Previous {
   const text = previous.get(`records/${kind}/${id}.json`);
-  if (text === undefined) return { summary: undefined, dropped: undefined };
+  if (text === undefined) return { summary: undefined, fit: undefined, conflicted: false, dropped: undefined };
   const fields = previousRecord.parse(JSON.parse(text));
   return {
     summary: itemSummary.safeParse(fields.summary).data,
+    fit: modelFit.safeParse(fields.cedarloomFit).data,
+    conflicted: anyFit.safeParse(fields.cedarloomFit).data?.label === 'may-conflict',
     dropped: droppedSummary.safeParse(fields.droppedSummary).data,
   };
 }
 
-function withSummary(record: ItemRecord, summary: ItemSummary | undefined): ItemRecord {
-  return summary === undefined ? record : { ...record, value: { ...record.value, summary } };
+/** The record with the summary and the model's fit of the same answer; a signal's `may-conflict` and the makers' own items stay. */
+function withSummary(record: ItemRecord, summary: ItemSummary | undefined, fit: Fit | undefined): ItemRecord {
+  if (summary === undefined) return record;
+  const { cedarloomFit, fromMakers } = record.value;
+  const placed =
+    fit === undefined || cedarloomFit.label !== 'not-assessed' || fromMakers === true
+      ? cedarloomFit
+      : { ...fit, tags: [] };
+  return { ...record, value: { ...record.value, summary, cedarloomFit: placed } };
 }
 
 function withDropped(record: ItemRecord, dropped: DroppedSummary | undefined): ItemRecord {
@@ -169,22 +211,45 @@ function withSafeCharacters(text: string): string {
 
 type DropOutcome = { dropped: string; rules?: readonly string[] };
 
-/** The summary text of an answer, or why it is dropped and which contract rules failed. */
-function answerText(answer: SummaryAnswer, description: string | undefined): string | DropOutcome {
+const ruleMessages = (error: z.ZodError) => [...new Set(error.issues.map(({ message }) => message))];
+
+/** The fit of the answer's fit line, or why it has none. */
+function answerFit(match: RegExpExecArray | undefined, description: string | undefined): Fit | string {
+  if (match === undefined) return 'no fit line';
+  const reason = fitReason.safeParse(withSafeCharacters(match[2]?.trim() ?? ''));
+  if (!reason.success) return `the reason fails the summary contract: ${ruleMessages(reason.error).join('; ')}`;
+  if (description !== undefined && wording(reason.data) === wording(description))
+    return 'the reason copies the repository description';
+  return { label: match[1]?.toLowerCase() === 'overlaps' ? 'overlaps' : 'complements', reason: reason.data };
+}
+
+/** The summary of an answer's lines with the fit of its fit line, or why it is dropped and which contract rules failed. */
+function answerText(
+  answer: SummaryAnswer,
+  description: string | undefined,
+): { text: string; fit: Fit | string } | DropOutcome {
   if ('dropped' in answer) return answer;
-  const trimmed = answer.text.trim();
-  if (trimmed.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
+  const lines = answer.text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line !== '');
+  const fitAt = lines.findIndex((line, index) => index > 0 && fitLine.test(line));
+  const fit = fitAt === -1 ? undefined : (fitLine.exec(lines[fitAt] ?? '') ?? undefined);
+  const first = lines.filter((_line, index) => index !== fitAt).join(' ');
+  if (first.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
   // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
-  if (description !== undefined && wording(trimmed) === wording(description))
+  if (description !== undefined && wording(first) === wording(description))
     return { dropped: 'the answer copies the repository description' };
-  const parsed = summaryText.safeParse(withSafeCharacters(trimmed));
-  if (parsed.success) return parsed.data;
-  const rules = [...new Set(parsed.error.issues.map(({ message }) => message))];
+  const parsed = summaryText.safeParse(withSafeCharacters(first));
+  if (parsed.success) return { text: parsed.data, fit: answerFit(fit, description) };
+  const rules = ruleMessages(parsed.error);
   return { dropped: `the answer fails the summary contract: ${rules.join('; ')}`, rules };
 }
 
 interface SummaryStep {
   settings: SummarySettings & { generate: SummaryModel };
+  /** The system prompt, read with the capability list at the first request. */
+  system: () => Promise<string>;
   run: SummaryRun;
   droppedByRule: Map<string, number>;
   generatedAt: string;
@@ -200,18 +265,18 @@ function stopReason({ settings, run, deadline }: SummaryStep): SummaryRun['stopp
   return settings.now() >= deadline ? 'time-budget' : undefined;
 }
 
-/** The record with the last run's summary, unchecked, once the step sends no further request. */
-function kept({ run }: SummaryStep, record: ItemRecord, before: ItemSummary | undefined): ItemRecord {
+/** The record with the last run's summary and fit, unchecked, once the step sends no further request. */
+function kept({ run }: SummaryStep, record: ItemRecord, before: ItemSummary | undefined, fit: Fit | undefined) {
   if (before !== undefined) run.kept += 1;
-  return withSummary(record, before);
+  return withSummary(record, before, fit);
 }
 
 /** The model's answer for the record, or undefined once a refused or failed request stops the step. */
-async function ask({ settings, run, log }: SummaryStep, record: ItemRecord, sources: Sources) {
+async function ask({ settings, system, run, log }: SummaryStep, record: ItemRecord, sources: Sources) {
   try {
     return await settings.generate({
       model: settings.model,
-      system: systemPrompt,
+      system: await system(),
       prompt: summaryPrompt(record, sources),
       maxTokens: maxOutputTokens,
     });
@@ -228,12 +293,14 @@ async function ask({ settings, run, log }: SummaryStep, record: ItemRecord, sour
 function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
-  { summary, dropped }: Previous,
+  { summary, fit, conflicted, dropped }: Previous,
   sourceHash: string,
 ): ItemRecord | undefined {
-  if (summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion) {
+  // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
+  const fitLost = conflicted && record.value.cedarloomFit.label !== 'may-conflict';
+  if (summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion && !fitLost) {
     run.reused += 1;
-    return withSummary(record, summary);
+    return withSummary(record, summary, fit);
   }
   // The same text goes to the same model and prompt only once, so an answer that keeps being dropped uses no call.
   if (
@@ -269,6 +336,18 @@ function stillCurrent(summary: ItemSummary | undefined, { source }: Sources, sou
   return source !== undefined && summary.sourceHash === contentHash(source) ? summary : undefined;
 }
 
+/** The record with the summary and the fit of an accepted answer; a fit that fails is logged by why, never by its text. */
+function withAnswer(
+  { settings, generatedAt, log }: SummaryStep,
+  record: ItemRecord,
+  { text, fit }: { text: string; fit: Fit | string },
+  sourceHash: string,
+): ItemRecord {
+  if (typeof fit === 'string') log(`${record.id}: fit dropped: ${fit}`);
+  const summary = { text, model: settings.model, promptVersion, sourceHash, generatedAt };
+  return withSummary(record, summary, typeof fit === 'string' ? undefined : fit);
+}
+
 /** The record with a summary reused, generated or kept, or without one when its answer is dropped. */
 async function summarizeOne(
   step: SummaryStep,
@@ -284,14 +363,14 @@ async function summarizeOne(
   const stopped = stopReason(step);
   if (stopped !== undefined) {
     run.stopped = stopped;
-    return kept(step, record, current);
+    return kept(step, record, current, before.fit);
   }
   run.calls += 1;
   if (truncated) run.truncated += 1;
   const generated = await ask(step, record, sources);
-  if (generated === undefined) return kept(step, record, current);
+  if (generated === undefined) return kept(step, record, current, before.fit);
   const answer = answerText(generated, description);
-  if (typeof answer !== 'string') {
+  if ('dropped' in answer) {
     run.dropped += 1;
     for (const rule of answer.rules ?? []) {
       step.droppedByRule.set(rule, (step.droppedByRule.get(rule) ?? 0) + 1);
@@ -302,13 +381,13 @@ async function summarizeOne(
   }
   run.generated += 1;
   if (before.summary === undefined) run.gained += 1;
-  return withSummary(record, {
-    text: answer,
-    model: settings.model,
-    promptVersion,
-    sourceHash,
-    generatedAt: step.generatedAt,
-  });
+  return withAnswer(step, record, answer, sourceHash);
+}
+
+/** The record with the last run's summary, fit and dropped answer, as a run without an API key keeps them. */
+function lastRun(record: ItemRecord, { summary, fit, dropped }: Previous, run: SummaryRun): ItemRecord {
+  if (summary !== undefined) run.kept += 1;
+  return withDropped(withSummary(record, summary, fit), dropped);
 }
 
 export interface SummaryOptions {
@@ -321,19 +400,22 @@ export interface SummaryOptions {
   readSources: (records: readonly ItemRecord[]) => Promise<(string | undefined)[]>;
   /** The description of the record's repository: third-party prose that the model reads and no record holds. */
   describe: (record: ItemRecord) => string | undefined;
+  /** CedarLoom's capability texts, which the model places the item beside. */
+  readCapabilities: () => Promise<readonly string[]>;
   log: (line: string) => void;
 }
 
 /**
- * Adds a summary to each record from its own text and its repository's description: the last run's when these texts
+ * Adds a summary and the model's CedarLoom fit to each record from its own text and its repository's description,
+ * with CedarLoom's capabilities in the instructions: the last run's when these texts
  * and the prompt are unchanged, whatever model wrote it, else a new one from the model, one request at a time up to
  * the call cap and the time budget, unless the model's answer for the same texts was dropped before.
- * Past the cap or the budget and after a refused or failed request, the last run's summary stays for a source text that
- * did not change; without an API key, whose run reads no source text, every one stays.
+ * Past the cap or the budget and after a refused or failed request, the last run's summary and fit stay for a source
+ * text that did not change; without an API key, whose run reads no source text, every one stays.
  */
 export async function summarize(
   records: readonly ItemRecord[],
-  { settings, previous, generatedAt, readSources, describe, log }: SummaryOptions,
+  { settings, previous, generatedAt, readSources, describe, readCapabilities, log }: SummaryOptions,
 ): Promise<{ records: ItemRecord[]; run: SummaryRun }> {
   const run: SummaryRun = {
     model: settings.model,
@@ -349,17 +431,21 @@ export async function summarize(
   const { generate } = settings;
   if (generate === undefined) {
     run.stopped = 'no-api-key';
-    const withLastRun = records.map((record) => {
-      const { summary, dropped } = previousOutcome(previous, record);
-      if (summary !== undefined) run.kept += 1;
-      return withDropped(withSummary(record, summary), dropped);
-    });
-    return { records: withLastRun, run };
+    return { records: records.map((record) => lastRun(record, previousOutcome(previous, record), run)), run };
   }
   const deadline = settings.now() + settings.maxMinutes * 60_000;
   const sources = await readSources(records);
   const droppedByRule = new Map<string, number>();
-  const step: SummaryStep = { settings: { ...settings, generate }, run, droppedByRule, generatedAt, log, deadline };
+  let system: Promise<string> | undefined;
+  const step: SummaryStep = {
+    settings: { ...settings, generate },
+    system: () => (system ??= readCapabilities().then(systemPrompt)),
+    run,
+    droppedByRule,
+    generatedAt,
+    log,
+    deadline,
+  };
   // One request at a time, so the call cap holds and the run stays within the rate limit.
   const summarized = await records.reduce<Promise<ItemRecord[]>>(async (earlier, record, index) => {
     const done = await earlier;

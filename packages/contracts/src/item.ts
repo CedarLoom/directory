@@ -28,7 +28,7 @@ import {
 import { relativePath } from './marketplace-file.ts';
 import { pin, sourceKind } from './plugin-source.ts';
 import { spdxExpression } from './spdx-expression.ts';
-import { droppedSummary, itemSummary } from './summary.ts';
+import { droppedSummary, fitReason, itemSummary } from './summary.ts';
 
 // Strict objects throughout: a key outside the contract, such as a copied description, is refused.
 
@@ -137,7 +137,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4;
+    schemaVersion: 1 | 2 | 3 | 4 | 5;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -154,7 +154,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -170,7 +170,7 @@ function skillsShSourceRequiresV3(
 // Version 4 adds the content safety flags, so a reader of an earlier skill contract never meets them.
 const contentSafetyFlags = new Set<string>(['hidden-unicode', 'pipe-to-shell', 'permission-bypass']);
 function contentSafetyFlagsRequireV4(
-  record: { schemaVersion: 1 | 2 | 3 | 4; flags: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5; flags: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 4) return;
@@ -183,10 +183,36 @@ function contentSafetyFlagsRequireV4(
       });
 }
 
+// The kinds the collector writes store why an item has its fit label; a reader of an earlier contract never meets it.
+const reasonedFit = z
+  .strictObject({ label: fitLabel, tags: z.array(tag), reason: fitReason.optional() })
+  .describe(
+    "How the item fits beside CedarLoom: `may-conflict` from its always-on hooks or its skills or commands for planning, review, worktrees or merges, `complements` or `overlaps` from the summary model, which reads CedarLoom's capability list, else `not-assessed`.",
+  );
+
+/** From `version` on, an assessed label has a reason and `not-assessed` has none; before it, no fit has a reason. */
+function fitReasonFrom(version: number) {
+  return (
+    record: { schemaVersion: number; cedarloomFit: { label: string; reason?: string | undefined } },
+    context: z.RefinementCtx,
+  ): void => {
+    const { label, reason } = record.cedarloomFit;
+    const wanted = record.schemaVersion >= version && label !== 'not-assessed';
+    if (wanted === (reason !== undefined)) return;
+    context.addIssue({
+      code: 'custom',
+      message: wanted
+        ? `An assessed fit has a reason from schemaVersion ${version} on.`
+        : `\`reason\` requires schemaVersion ${version} and an assessed fit.`,
+      path: ['cedarloomFit', 'reason'],
+    });
+  };
+}
+
 // Version 3 adds the manifest's engine range and optional dependencies, so a reader of an earlier plugin contract never meets them.
 function manifestFactsRequireV3(
   record: {
-    schemaVersion: 1 | 2 | 3;
+    schemaVersion: 1 | 2 | 3 | 4;
     engineRange?: string | undefined;
     optionalDependencies?: readonly string[] | undefined;
   },
@@ -219,11 +245,12 @@ export const pluginRecord = z
   .strictObject({
     ...common,
     schemaVersion: z
-      .literal([1, 2, 3])
+      .literal([1, 2, 3, 4])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; the collector writes 3.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; the collector writes 4.',
       ),
     kind: z.literal('plugin'),
+    cedarloomFit: reasonedFit,
     version: versionLabel.optional(),
     engineRange: versionRange
       .optional()
@@ -294,18 +321,20 @@ export const pluginRecord = z
       .describe('The marketplaces on GitHub that list the plugin, by id, with what their install commands name.'),
   })
   .superRefine(closedGatesScoreNothing)
-  .superRefine(manifestFactsRequireV3);
+  .superRefine(manifestFactsRequireV3)
+  .superRefine(fitReasonFrom(4));
 
 export const skillRecord = z
   .strictObject({
     ...common,
     schemaVersion: z
-      .literal([1, 2, 3, 4])
+      .literal([1, 2, 3, 4, 5])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; the collector writes 4.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; the collector writes 5.',
       ),
     provenance: z.array(sourceId),
     kind: z.literal('skill'),
+    cedarloomFit: reasonedFit,
     frontmatterFields: authorKeys,
     bodyLines: count,
     tokens,
@@ -330,7 +359,8 @@ export const skillRecord = z
   })
   .superRefine(closedGatesScoreNothing)
   .superRefine(skillsShSourceRequiresV3)
-  .superRefine(contentSafetyFlagsRequireV4);
+  .superRefine(contentSafetyFlagsRequireV4)
+  .superRefine(fitReasonFrom(5));
 
 export const agentRecord = z
   .strictObject({
@@ -357,7 +387,13 @@ export const hookRecord = z
 export const mcpServerRecord = z
   .strictObject({
     ...common,
+    schemaVersion: z
+      .literal([1, 2, 3])
+      .describe(
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `cedarloomFit.reason`; the collector writes 3.',
+      ),
     kind: z.literal('mcp-server'),
+    cedarloomFit: reasonedFit,
     name: registryName.describe('The registry name of the MCP server, `<namespace>/<name>`.'),
     links: links.extend({ registry: httpsUrl }),
     version: versionLabel.optional().describe('The registry version; absent when it is no version label.'),
@@ -370,7 +406,8 @@ export const mcpServerRecord = z
     requiredSecrets: count,
     remoteHosts: count,
   })
-  .superRefine(closedGatesScoreNothing);
+  .superRefine(closedGatesScoreNothing)
+  .superRefine(fitReasonFrom(3));
 
 export const outputStyleRecord = z
   .strictObject({
