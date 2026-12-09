@@ -7,6 +7,7 @@ export {
   authorKeys,
   count,
   dateTime,
+  flag,
   gitSha,
   githubAvatarUrl,
   githubRepository,

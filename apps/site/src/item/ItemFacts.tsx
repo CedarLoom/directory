@@ -121,6 +121,25 @@ function RepositoryFacts({ owner, repo }: { owner: string; repo: string }) {
   );
 }
 
+/** The commit the score rates, linked to the repository at that commit; nothing for a record without one. */
+function RatedCommit({
+  record,
+  repository,
+}: {
+  record: ItemRecord;
+  repository: { owner: string; repo: string } | undefined;
+}) {
+  const commit = 'ratedCommit' in record ? record.ratedCommit : undefined;
+  if (commit === undefined || repository === undefined) return null;
+  return (
+    <GlanceFact label={<Trans id="item.ratedCommit">Rated commit</Trans>}>
+      <ExternalLink href={`https://github.com/${repository.owner}/${repository.repo}/tree/${commit}`}>
+        {commit.slice(0, 7)}
+      </ExternalLink>
+    </GlanceFact>
+  );
+}
+
 /** Whether the item runs code, with what that is read from. */
 function CodeFact({ record }: { record: ItemRecord }) {
   const { i18n } = useLingui();
@@ -228,7 +247,7 @@ function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   );
 }
 
-/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, code, license, CedarLoom fit, score, flags. */
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, code, license, CedarLoom fit, score, flags. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -243,6 +262,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         {stars !== undefined && <Stars snapshot={stars} />}
         <SkillInstallFacts stats={stats} />
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
+        <RatedCommit record={record} repository={repository} />
         <CodeFact record={record} />
         <LicenseFact license={record.license} />
         <FitFact fit={record.cedarloomFit} />

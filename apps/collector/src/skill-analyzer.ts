@@ -42,6 +42,15 @@ const pipeToShell = [
 const permissionBypass =
   /--dangerously-skip-permissions|\bbypassPermissions\b|--dangerously-bypass-approvals-and-sandbox/;
 
+/** The checks of a SKILL.md that hold for any part of its text, such as one line. */
+export function textChecks(text: string) {
+  return {
+    hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '\u{1F3F4}')),
+    pipeToShell: pipeToShell.some((pattern) => pattern.test(text)),
+    permissionBypass: permissionBypass.test(text),
+  };
+}
+
 /** The facts of a SKILL.md; its name and license are read, its body is only counted. */
 export function analyzeSkill(text: string) {
   const frontmatter = readFrontmatter(text);
@@ -54,8 +63,6 @@ export function analyzeSkill(text: string) {
     allowedTools: skillToolClasses(frontmatter),
     unrestrictedBash: unrestrictedBash(frontmatter.fields.get('allowed-tools')),
     codexSupport: codexReadable(frontmatter),
-    hiddenUnicode: hiddenUnicode.test(text.replace(subdivisionFlag, '\u{1F3F4}')),
-    pipeToShell: pipeToShell.some((pattern) => pattern.test(text)),
-    permissionBypass: permissionBypass.test(text),
+    ...textChecks(text),
   };
 }

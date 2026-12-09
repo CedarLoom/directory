@@ -1956,6 +1956,7 @@ const expectedFacts = [
     ownerAvatarUrl: avatar,
     itemLastCommit: '2026-11-10',
     provenance: listed,
+    ratedCommit: sha,
     version: '1.4.0',
     components: {
       skills: 1,
@@ -2003,6 +2004,8 @@ const expectedFacts = [
     codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
+    ratedCommit: sha,
+    instructionHash: 'aa82bd2cfc6b6ad6f9f8c3aab41b0bc401e2f90accc51af7e880788ddd23c8c7',
   },
   {
     id: 'io.github.example-org.mcp-0',
@@ -2014,6 +2017,7 @@ const expectedFacts = [
     ownerAvatarUrl: avatar,
     itemLastCommit: '2026-11-10',
     provenance: ['github', 'mcp-registry'],
+    ratedCommit: sha,
     version: '1.0.0',
     registryStatus: 'active',
     transports: ['stdio', 'streamable-http'],
@@ -2271,7 +2275,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 4, skill: 6, 'mcp-server': 3 },
+    schemaVersions: { ...versions(2), plugin: 5, skill: 7, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '2.0.0',

@@ -18,18 +18,19 @@ const charWidth = 7;
 const padding = 6;
 
 /**
- * The badge of an item: its score total and the rubric version on opaque fills with white text, so it reads on light
- * and dark pages alike.
+ * The badge of an item: its score total, the rubric version and the rated commit on opaque fills with white text, so it
+ * reads on light and dark pages alike.
  */
-export function scoreBadge(record: Pick<ItemRecord, 'name' | 'score'>): string {
+export function scoreBadge(record: Pick<ItemRecord, 'name' | 'score'> & { ratedCommit?: string | undefined }): string {
   const label = 'CedarLoom Directory';
-  const { name, score } = record;
+  const { name, score, ratedCommit } = record;
   let value = 'not scored';
   let title = `${name}: not scored yet in the CedarLoom Directory`;
   if (score !== undefined) {
     const total = Math.round(score.total * 10) / 10;
-    value = `${total}/100 · rubric ${score.rubric.version}`;
-    title = `${name}: score ${total} of 100 in the CedarLoom Directory, rubric ${score.rubric.kind} ${score.rubric.version}`;
+    const commit = ratedCommit === undefined ? '' : ratedCommit.slice(0, 7);
+    value = `${total}/100 · rubric ${score.rubric.version}${commit === '' ? '' : ` · ${commit}`}`;
+    title = `${name}: score ${total} of 100 in the CedarLoom Directory, rubric ${score.rubric.kind} ${score.rubric.version}${commit === '' ? '' : `, rated at commit ${commit}`}`;
   }
   const labelWidth = label.length * charWidth + 2 * padding;
   const valueWidth = value.length * charWidth + 2 * padding;

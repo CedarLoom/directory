@@ -28,6 +28,7 @@ import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
+import { withRatingChanges } from './rating-changes.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
@@ -1227,7 +1228,7 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { results, board, facts, containers } = discovered;
+  const { results, board, facts, containers, renames } = discovered;
   const reading: Reading = {
     client,
     refuse,
@@ -1238,7 +1239,7 @@ export async function collect(
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
   const { records, run: summaries } = await withSummaries(
     reading,
-    await withLastCommits(client, built),
+    await withRatingChanges(client, await withLastCommits(client, built), { previous, renames }),
     facts,
     options,
   );

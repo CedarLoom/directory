@@ -30,6 +30,28 @@ test('a related item links to its page, and an item without a shared tag has no 
   await expect(page.getByRole('region', { name: 'Related items' })).toHaveCount(0);
 });
 
+test('a skill rated at a new commit shows its changes, the flagged added line and the pinned install', async ({
+  page,
+}) => {
+  await page.goto('/skill/gh.example-org.skills.sql-review/');
+  const changes = page.getByRole('region', { name: 'Since the last rating' });
+  await expect(changes).toContainText('Compared with the rating of commit fedcba9.');
+  await expect(changes).toContainText(
+    '1 author with no earlier commit in the repository changed the instruction files.',
+  );
+  await expect(changes.getByRole('row', { name: /SKILL\.md/ })).toContainText('line 14:');
+  await expect(page.getByRole('complementary', { name: 'Facts' })).toContainText('Rated commit0123456');
+  await expect(
+    page.getByText(
+      'npx skills add example-org/skills@0123456789abcdef0123456789abcdef01234567 --skill sql-review -a claude-code',
+    ),
+  ).toBeVisible();
+
+  await page.goto('/skill/gh.example-org.skills.pdf-forms/');
+  await expect(page.getByRole('heading', { level: 1, name: 'pdf-forms' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Since the last rating' })).toHaveCount(0);
+});
+
 test('on an item page the link to its kind list is not marked as the current page', async ({ page }) => {
   await page.goto('/plugin/gh.example-org.plugins.code-review/');
   const plugins = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plugins', exact: true });
