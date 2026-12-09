@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { agentTools } from './agent-analyzer.ts';
-import { readFrontmatter } from './frontmatter.ts';
+import { readFrontmatter } from '@directory/scoring';
 
 const read = (tools: string) => agentTools(readFrontmatter(`---\nname: shell\n${tools}\n---\nRun.\n`));
 

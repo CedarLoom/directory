@@ -113,6 +113,23 @@ function shareOf(scale: Scale, context: Context): number {
   return signalShare(scale, context);
 }
 
+function part(context: Context): Score['parts'][number] {
+  const { record, signal } = context;
+  if (record.maintenance?.archived === true && signal.group === 'maintenance')
+    return { signal: signal.id, points: 0, max: signal.max };
+  const gate = closedGate(context);
+  if (gate !== undefined) return { signal: signal.id, points: 0, max: signal.max, closedGate: gate };
+  return { signal: signal.id, points: hundredths(signal.max * shareOf(signal.scale, context)), max: signal.max };
+}
+
+/** The parts of the rubric's signals that `signals` holds, such as those one file decides before a run reads the rest. */
+export function signalParts(rubric: Rubric, signals: Scorable['signals']): Score['parts'] {
+  const record: Scorable = { kind: rubric.kind, license: { class: 'none' }, signals, flags: [] };
+  return rubric.signals
+    .filter(({ id }) => Object.hasOwn(signals, id))
+    .map((signal) => part({ record, rubric, signal, now: 0 }));
+}
+
 /**
  * Scores a record with a rubric of its kind. `now` is the run date as `YYYY-MM-DD`; the score depends on it only through
  * the push-age steps, so a later date changes the score only when the age crosses a step.
@@ -121,14 +138,7 @@ export function score(record: Scorable, rubric: Rubric, now: string): Score {
   if (record.kind !== rubric.kind) throw new Error(`A ${rubric.kind} rubric cannot score a ${record.kind} record`);
   const time = Date.parse(`${now}T00:00:00Z`);
   if (Number.isNaN(time)) throw new RangeError(`Not a run date: ${now}`);
-  const archived = record.maintenance?.archived === true;
-  const parts = rubric.signals.map((signal) => {
-    const context = { record, rubric, signal, now: time };
-    if (archived && signal.group === 'maintenance') return { signal: signal.id, points: 0, max: signal.max };
-    const gate = closedGate(context);
-    if (gate !== undefined) return { signal: signal.id, points: 0, max: signal.max, closedGate: gate };
-    return { signal: signal.id, points: hundredths(signal.max * shareOf(signal.scale, context)), max: signal.max };
-  });
+  const parts = rubric.signals.map((signal) => part({ record, rubric, signal, now: time }));
   return {
     rubric: { kind: rubric.kind, version: rubric.version },
     total: hundredths(parts.reduce((sum, { points }) => sum + points, 0)),

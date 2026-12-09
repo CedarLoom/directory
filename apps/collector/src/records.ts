@@ -8,7 +8,14 @@ import {
   type SourceKind,
   skillRecord,
 } from '@directory/contracts';
-import { currentRubric, type Scorable, type Score, score } from '@directory/scoring';
+import {
+  currentRubric,
+  pluginFileSignals,
+  type Scorable,
+  type Score,
+  score,
+  skillFileSignals,
+} from '@directory/scoring';
 import type { z } from 'zod';
 import type { Located } from './candidate.ts';
 import type { ComponentReads } from './component-reads.ts';
@@ -133,8 +140,6 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
   // The scoring-only facts stay out of the record; the manifest license feeds the record's license.
   const analyzed = analyzePlugin(input.inspection, input.manifest, input.components, input.candidate.entryLicense);
   const {
-    manifestName: _manifestName,
-    manifestFields: _manifestFields,
     manifestLicense,
     rootClaudeMd: _rootClaudeMd,
     hooks: _hooks,
@@ -146,12 +151,10 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     workflowCode: _workflowCode,
     ...facts
   } = analyzed;
-  const assessment = pluginAssessment({
-    ...analyzed,
-    name: analyzed.manifestName ?? input.candidate.name,
-    source: input.source,
-    listedIn: input.candidate.listedIn,
-  });
+  const assessment = pluginAssessment(
+    { ...analyzed, source: input.source, listedIn: input.candidate.listedIn },
+    pluginFileSignals(input.manifest, input.candidate.name),
+  );
   return scored(
     pluginRecord,
     {
@@ -196,7 +199,6 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     name,
     declaredLicense,
     declaredName: _declaredName,
-    descriptionLength: _descriptionLength,
     unrestrictedBash: _unrestrictedBash,
     hiddenUnicode: _hiddenUnicode,
     pipeToShell: _pipeToShell,
@@ -206,7 +208,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
   const assessment = skillAssessment(
     { ...analysis, scripts: input.folders.scripts, tests: input.tests },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
-    input.candidate.location.path === '' ? undefined : input.candidate.name,
+    skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
   );
   return scored(
     skillRecord,
