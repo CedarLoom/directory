@@ -29,7 +29,7 @@ export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onT
           component="nav"
           aria-label={t({ id: 'nav.sites', message: 'CedarLoom sites' })}
           gap="md"
-          visibleFrom="sm"
+          visibleFrom="md"
         >
           <SiteLinks />
         </Group>
