@@ -3,6 +3,7 @@ export {
   bodyLines,
   type Frontmatter,
   frontmatterFields,
+  mapBlock,
   mapValue,
   nameFields,
   readFrontmatter,

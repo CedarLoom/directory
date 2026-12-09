@@ -103,7 +103,7 @@ export async function readComponents(
     readItemFiles(
       client,
       textTargets.map(({ location, path }) => ({ location, file: path })),
-      false,
+      'file',
     ),
   ]);
   const reads = plugins.map((): Reads => ({ files: new Map(), texts: new Map() }));
@@ -139,7 +139,7 @@ export async function readComponentFiles(
   const files = await readItemFiles(
     client,
     targets.map(({ location, path }) => ({ location, file: path })),
-    false,
+    'file',
   );
   const added = plugins.map(() => new Map<string, string>());
   for (const [index, { plugin, path }] of targets.entries()) {

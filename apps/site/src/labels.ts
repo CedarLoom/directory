@@ -162,6 +162,26 @@ export const flagLabels = {
     id: 'flag.permission-bypass',
     message: 'Names a way to skip permission prompts.',
   }),
+  'injection-phrase': msg({
+    id: 'flag.injection-phrase',
+    message: 'Tells the model to ignore its instructions, hide something from the user or exfiltrate data.',
+  }),
+  'hidden-html-comment': msg({
+    id: 'flag.hidden-html-comment',
+    message: 'Holds an HTML comment, which the rendered page hides and the model reads.',
+  }),
+  'remote-instruction': msg({
+    id: 'flag.remote-instruction',
+    message: 'Says to follow instructions from a web address, run a package at its latest version or update itself.',
+  }),
+  'credential-access': msg({
+    id: 'flag.credential-access',
+    message: 'Has scripts or hooks that name SSH keys, .env files, credential stores or browser logins.',
+  }),
+  'prompt-capture': msg({
+    id: 'flag.prompt-capture',
+    message: 'Has a hook on each prompt, or scripts or hooks that read the transcript or send the session id.',
+  }),
   'agent-inherits-all-tools': msg({
     id: 'flag.agent-inherits-all-tools',
     message: 'Declares no tools, so it can use every tool of the session.',

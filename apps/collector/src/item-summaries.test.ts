@@ -38,6 +38,7 @@ function record(name: string): ItemRecord {
     owner: 'example-org',
     // The collector's record before the summary step: the signals set no fit.
     value: { ...fields, id, name, score, cedarloomFit: { label: 'not-assessed', tags: [] } },
+    findings: [],
   };
 }
 

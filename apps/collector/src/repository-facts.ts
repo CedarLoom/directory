@@ -154,13 +154,13 @@ async function rootLicenseTexts(client: HttpClient, repositories: ReadonlyMap<st
     location: { ...repository, path: '', ref: 'HEAD' },
     file: '',
   }));
-  const listings = await readItemFiles(client, roots, true);
+  const listings = await readItemFiles(client, roots, 'folders');
   const named = roots.flatMap((root, index) => {
     const [file, ...others] = listings[index]?.licenseFiles ?? [];
     const sole = file !== undefined && others.length === 0;
     return sole && isDeepStrictEqual(listings[index]?.detectedLicenseFiles, [file]) ? [{ ...root, file }] : [];
   });
-  const reads = await readItemFiles(client, named, false);
+  const reads = await readItemFiles(client, named, 'file');
   // A license file over the size cap stays unnamed.
   return new Map(
     named.flatMap(({ id }, index) => {

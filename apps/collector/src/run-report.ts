@@ -1,5 +1,6 @@
-import { count, dateTime, kind, sourceId, summaryModel } from '@directory/contracts';
+import { count, dateTime, itemId, kind, sourceId, summaryModel } from '@directory/contracts';
 import { z } from 'zod';
+import { lineFlags } from './skill-safety.ts';
 
 /** How an adapter with a client of its own read its source. */
 const sourceRead = z.strictObject({
@@ -52,10 +53,27 @@ const summaryRun = z.strictObject({
   status: z.int().min(100).max(599).optional(),
 });
 
+const lineFlag = z.enum(lineFlags);
+
+/** What the line checks of the skills found, for a hand check of each flag. */
+export const lineFlagRun = z.strictObject({
+  /** Items each flag was raised for. */
+  counts: z.record(lineFlag, count),
+  /** Per flagged item and flag, the first match: the file in the skill folder and its line number, but not its text. */
+  flagged: z.array(
+    z.strictObject({
+      id: itemId,
+      flag: lineFlag,
+      file: z.string().min(1),
+      line: z.int().min(1),
+    }),
+  ),
+});
+
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(9),
+  schemaVersion: z.literal(10),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub, the MCP Registry and skills.sh, retries included. */
@@ -69,6 +87,7 @@ export const runReport = z.strictObject({
   /** How each source with a client of its own was read. */
   sources: z.array(sourceRead),
   summaries: summaryRun,
+  lineFlags: lineFlagRun,
 });
 
 export type RunReport = z.infer<typeof runReport>;
