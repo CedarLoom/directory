@@ -1,4 +1,4 @@
-import { type Frontmatter, textField } from './frontmatter.ts';
+import { fencedLines } from './fenced-lines.ts';
 
 /** The topics that make an item high stakes, each with the words that name it, lower case and plural forms listed. */
 export const highStakesTopics = [
@@ -9,12 +9,15 @@ export const highStakesTopics = [
       'authentication',
       'authorization',
       'oauth',
+      'oauth2',
       'oidc',
       'openid',
       'saml',
       'sso',
       'jwt',
+      'jwts',
       'login',
+      'logins',
       'password',
       'passwords',
       'mfa',
@@ -50,7 +53,7 @@ export const highStakesTopics = [
       'api keys',
       'private key',
       'private keys',
-      'vault',
+      'hashicorp vault',
       'kms',
       'encryption',
     ],
@@ -89,16 +92,26 @@ function wordsOf(text: string): string {
 }
 
 // The body counts by its headings only: a passing mention, such as a password-protected PDF, names no topic of the item.
-const heading = /^ {0,3}#{1,6}[ \t]+(.*)$/gm;
+const heading = /^ {0,3}#{1,6}[ \t]+(.*)$/;
+
+/** The Markdown headings of a body; a `#` comment in a fenced code block is none. */
+function headingsOf(body: string): string[] {
+  const lines = body.split('\n').map((text, line) => ({ line, text }));
+  const fenced = fencedLines(lines);
+  return lines.flatMap(({ line, text }) => (fenced.has(line) ? [] : (heading.exec(text)?.slice(1, 2) ?? [])));
+}
 
 /**
- * Whether the item's name, tags, frontmatter `description` or Markdown headings name a high-stakes topic. Words match
- * whole and in any case; hyphens, underscores and other separators count as spaces, so `secure-database-setup` names
- * databases.
+ * Whether the item's name, description, tags or Markdown headings name a high-stakes topic. Words match whole and in
+ * any case, within one of these texts; hyphens, underscores and other separators count as spaces, so
+ * `secure-database-setup` names databases.
  */
-export function isHighStakes(frontmatter: Frontmatter, name: string, tags: readonly string[]): boolean {
-  const headings = [...frontmatter.body.matchAll(heading)].map(([, text]) => text ?? '');
-  const description = textField(frontmatter, 'description') ?? '';
-  const text = wordsOf([name, description, ...tags, ...headings].join('\n'));
-  return highStakesTopics.some(({ words }) => words.some((word) => text.includes(` ${word} `)));
+export function isHighStakes(item: {
+  name: string;
+  description: string | undefined;
+  tags: readonly string[];
+  body: string;
+}): boolean {
+  const texts = [item.name, item.description ?? '', ...item.tags, ...headingsOf(item.body)].map(wordsOf);
+  return highStakesTopics.some(({ words }) => words.some((word) => texts.some((text) => text.includes(` ${word} `))));
 }

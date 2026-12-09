@@ -1,4 +1,4 @@
-import { mapBlock } from '@directory/scoring';
+import { fencedLines, mapBlock } from '@directory/scoring';
 
 /** A file of a skill folder by its path in the folder, such as `scripts/run.sh`. */
 export interface SkillFile {
@@ -70,10 +70,6 @@ const promptRead = [
 ];
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
-// A fence opens with three or more backticks, whose info string holds none, or tildes, and closes with at least as many
-// of the same character.
-const fenceOpen = /^ {0,3}(?:(`{3,})[^`]*|(~{3,})[^\n]*)$/;
-const fenceClose = /^ {0,3}(`{3,}|~{3,})\s*$/;
 const codeSpan = /`([^`]+)`/g;
 
 // shortcut: a check reads the first 2,000 characters of a line, which bounds backtracking on crafted text; text past them
@@ -82,22 +78,6 @@ const checkedLength = 2000;
 
 function linesOf(file: string, text: string): Line[] {
   return text.split('\n').map((line, index) => ({ file, line: index + 1, text: line }));
-}
-
-/** The numbers of the lines inside fenced code blocks, fence lines included. */
-function fencedLines(lines: readonly Line[]): Set<number> {
-  let open: string | undefined;
-  const fenced = lines.filter(({ text }) => {
-    if (open === undefined) {
-      const opening = fenceOpen.exec(text);
-      open = opening?.[1] ?? opening?.[2];
-      return open !== undefined;
-    }
-    const close = fenceClose.exec(text)?.[1];
-    if (close !== undefined && close[0] === open[0] && close.length >= open.length) open = undefined;
-    return true;
-  });
-  return new Set(fenced.map(({ line }) => line));
 }
 
 /** The code of the text: its fenced lines whole, and of each other line its inline code spans. */

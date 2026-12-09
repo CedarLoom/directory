@@ -93,7 +93,8 @@ export function safetyFlags<F extends Flag>(flags: readonly F[], rubric: Penalti
 
 /**
  * The flags the rubric that scored the item takes no points off for, such as declared capabilities: information
- * labels, shown and never scored. Without a rubric every flag is one.
+ * labels, shown and never penalized; only the high-stakes rule reads one, to cap the total. Without a rubric every flag
+ * is one.
  */
 export function informationLabels<F extends Flag>(flags: readonly F[], rubric: Penalties): F[] {
   return flags.filter((flag) => !costsPoints(flag, rubric));
@@ -154,7 +155,7 @@ export function signalParts(rubric: Rubric, signals: Scorable['signals']): Score
  * proof signal or with broad tool access, else undefined.
  */
 export function highStakesCap(record: Pick<Scorable, 'signals' | 'flags'>, rubric: Rubric): number | undefined {
-  if (rubric.schemaVersion !== 3 || rubric.highStakes === undefined) return undefined;
+  if (rubric.schemaVersion !== 3) return undefined;
   const { flag, maxTotal, proof, broadAccess } = rubric.highStakes;
   if (!record.flags.includes(flag)) return undefined;
   const proven = record.signals[proof] === true && !broadAccess.some((broad) => record.flags.includes(broad));

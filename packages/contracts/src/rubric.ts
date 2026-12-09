@@ -114,7 +114,7 @@ export const rubricFile = z
   .discriminatedUnion('schemaVersion', [
     rubricVariant(1, v1Group, v1Scale),
     rubricVariant(2, v2Group, v2Scale),
-    rubricVariant(3, v2Group, v2Scale).extend({ highStakes: highStakes.optional() }),
+    rubricVariant(3, v2Group, v2Scale).extend({ highStakes }),
   ])
   .refine(({ signals }) => new Set(signals.map(({ id }) => id)).size === signals.length, 'signal ids are unique')
   .refine(

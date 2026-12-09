@@ -17,6 +17,7 @@ import {
   type Score,
   score,
   skillFileSignals,
+  textField,
 } from '@directory/scoring';
 import type { z } from 'zod';
 import type { Located } from './candidate.ts';
@@ -221,7 +222,14 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     permissionBypass: _permissionBypass,
     ...facts
   } = analysis;
-  const highStakes = isHighStakes(readFrontmatter(input.text), name ?? input.candidate.name, input.facts.topics);
+  const frontmatter = readFrontmatter(input.text);
+  const highStakes = isHighStakes({
+    name: name ?? input.candidate.name,
+    description: textField(frontmatter, 'description'),
+    // The tags are the repository's topics, so they speak for a skill only where the repository is the skill.
+    tags: input.candidate.location.path === '' ? input.facts.topics : [],
+    body: frontmatter.body,
+  });
   const assessment = skillAssessment(
     { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.

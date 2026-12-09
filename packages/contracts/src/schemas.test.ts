@@ -346,4 +346,12 @@ describe('skills.sh versioning', () => {
       skillRecord.safeParse({ ...unassessed, schemaVersion: 6, flags: ['prompt-capture'] }).success,
     ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
   });
+
+  it('requires skillRecord v7 for the high-stakes flag', () => {
+    const unassessed = { ...skill, cedarloomFit: { label: 'not-assessed', tags: [] } };
+    expect([
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 6, flags: ['high-stakes'] }).error?.issues,
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 7, flags: ['high-stakes'] }).success,
+    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true]);
+  });
 });

@@ -91,3 +91,6 @@ it('flags hidden Unicode, a pipe to a shell and a permission bypass in a skill',
   expect(
     skillAssessment({ ...skillFacts, hiddenUnicode: true, pipeToShell: true, permissionBypass: true }, skillFile).flags,
   ).toEqual(['hidden-unicode', 'pipe-to-shell', 'permission-bypass']));
+
+it('labels a high-stakes skill', () =>
+  expect(skillAssessment({ ...skillFacts, highStakes: true }, skillFile).flags).toEqual(['high-stakes']));
