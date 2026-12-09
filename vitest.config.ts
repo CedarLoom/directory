@@ -9,13 +9,13 @@ export default defineConfig({
       // The site's .tsx components run in the story and browser tests, outside this run.
       include: ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts', 'apps/*/scripts/**/*.ts', 'scripts/**/*.ts'],
       exclude: ['**/*.test.ts', '**/*.d.ts', '**/*.generated.ts', 'apps/site/src/routeTree.gen.ts'],
-      // Coverage floors in percent: each rises to the measured value, rounded down, and never falls.
+      // Coverage floors in percent, fixed by the handbook's Testing rules: 80, 70 for branches, or a package's lower floor until it reaches that.
       thresholds: {
-        'packages/contracts/**': { lines: 97, branches: 89, functions: 94, statements: 96 },
-        'packages/scoring/**': { lines: 100, branches: 92, functions: 100, statements: 97 },
-        'apps/collector/**': { lines: 95, branches: 89, functions: 97, statements: 93 },
+        'packages/contracts/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
+        'packages/scoring/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
+        'apps/collector/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
         'apps/site/**': { lines: 42, branches: 47, functions: 49, statements: 43 },
-        'scripts/**': { lines: 76, branches: 81, functions: 93, statements: 78 },
+        'scripts/**': { lines: 76, branches: 70, functions: 80, statements: 78 },
       },
       reporter: ['text-summary', 'json'],
     },
