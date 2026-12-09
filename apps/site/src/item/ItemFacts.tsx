@@ -1,9 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
+import { Fragment } from 'react';
 import { codeUse } from '../code-use.ts';
 import type { ItemRecord, PopularityFile, Rubric, SkillInstalls } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
-import { githubRepository } from '../github-repository.ts';
+import { githubRepository, repositoryOfId } from '../github-repository.ts';
 import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
   codeUseLabels,
@@ -158,10 +159,27 @@ function LicenseFact({ license }: { license: ItemRecord['license'] }) {
   );
 }
 
+/** A marketplace that lists the item, linked to its GitHub repository. */
+function Marketplace({ id }: { id: string }) {
+  const repository = repositoryOfId(id);
+  if (repository === undefined) return id;
+  const name = `${repository.owner}/${repository.repo}`;
+  return <ExternalLink href={`https://github.com/${name}`}>{name}</ExternalLink>;
+}
+
 /** The places that list the item; a plugin's catalogs are named with their install commands instead. */
 function ListedIn({ record }: { record: ItemRecord }) {
   if (record.listedIn.length === 0 || (record.kind === 'plugin' && record.installs !== undefined)) return null;
-  return <GlanceFact label={<Trans id="item.listedIn">Listed in</Trans>}>{record.listedIn.join(', ')}</GlanceFact>;
+  return (
+    <GlanceFact label={<Trans id="item.listedIn">Listed in</Trans>}>
+      {record.listedIn.map((id, index) => (
+        <Fragment key={id}>
+          {index > 0 && ', '}
+          <Marketplace id={id} />
+        </Fragment>
+      ))}
+    </GlanceFact>
+  );
 }
 
 interface Props {

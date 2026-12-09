@@ -19,6 +19,17 @@ test('a signal that an empty item gets no points for names the gate signal it la
   await expect(tokens).toContainText('Body lines');
 });
 
+test('a related item links to its page, and an item without a shared tag has no related section', async ({ page }) => {
+  await page.goto('/plugin/gh.example-org.plugins.code-review/');
+  await page.getByRole('region', { name: 'Related items' }).getByRole('link', { name: 'sql-review' }).click();
+  await expect(page).toHaveURL(/\/skill\/gh\.example-org\.skills\.sql-review\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'sql-review' })).toBeVisible();
+
+  await page.goto('/plugin/gh.nightly-build.ci-helper/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Related items' })).toHaveCount(0);
+});
+
 test('on an item page the link to its kind list is not marked as the current page', async ({ page }) => {
   await page.goto('/plugin/gh.example-org.plugins.code-review/');
   const plugins = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plugins', exact: true });
