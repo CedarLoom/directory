@@ -5,7 +5,7 @@ import { type Score, signalParts } from '@directory/scoring/score';
 import { useState } from 'react';
 import type { Rubric } from '../data-types.ts';
 import { signalName } from '../labels.ts';
-import { PointsCell, PointsTable } from '../item/PointsTable.tsx';
+import { ClosedGate, PointsCell, PointsTable } from '../item/PointsTable.tsx';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 
 type FileKind = 'skill' | 'plugin';
@@ -41,7 +41,10 @@ function PartRow({ kind, part, value }: { kind: FileKind; part: Score['parts'][n
           {signalName(i18n, part.signal)}
         </Anchor>
       </Table.Th>
-      <Table.Td>{measured ?? (value ? <Trans id="item.yes">yes</Trans> : <Trans id="item.no">no</Trans>)}</Table.Td>
+      <Table.Td>
+        {measured ?? (value ? <Trans id="item.yes">yes</Trans> : <Trans id="item.no">no</Trans>)}
+        {part.closedGate !== undefined && <ClosedGate gate={part.closedGate} />}
+      </Table.Td>
       <PointsCell part={part} />
     </Table.Tr>
   );
@@ -74,8 +77,8 @@ function Results({ rubric, signals }: { rubric: Rubric & { kind: FileKind }; sig
       )}
       <Text>
         <Trans id="check.unchecked">
-          Not checked here, as they need the repository, such as its stars, pushes, license file and scripts:{' '}
-          {unchecked}.
+          Not checked here: {unchecked}. These signals read the repository, such as its stars, pushes, license file and
+          scripts, or are not part of this check, such as the safety flags.
         </Trans>
       </Text>
     </section>
@@ -106,9 +109,9 @@ export function CheckPage({ rubrics }: { rubrics: readonly Rubric[] }) {
       </Title>
       <Text>
         <Trans id="check.intro">
-          Paste a skill's SKILL.md or a plugin's plugin.json to see the points the current rubric gives for what the
-          file decides on its own, before the next collection reads it. The check runs in your browser: the text is not
-          uploaded or stored.
+          Paste a skill's SKILL.md or a plugin's plugin.json to see the points that the rubric which scored the
+          published data gives for what the file decides on its own, before the next collection reads it. The check runs
+          in your browser: the text is not uploaded or stored.
         </Trans>
       </Text>
       <ToggleButtons
@@ -130,11 +133,11 @@ export function CheckPage({ rubrics }: { rubrics: readonly Rubric[] }) {
         spellCheck={false}
         styles={{ input: { fontFamily: 'var(--mantine-font-family-monospace)' } }}
       />
-      {signals === undefined && text.trim() !== '' && (
-        <Text role="status">
+      <Text role="status">
+        {signals === undefined && text.trim() !== '' && (
           <Trans id="check.notJson">This text is not a JSON object, so no signal can be read.</Trans>
-        </Text>
-      )}
+        )}
+      </Text>
       {signals !== undefined && <Results rubric={rubric} signals={signals} />}
     </Stack>
   );

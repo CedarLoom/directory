@@ -69,6 +69,7 @@ const pages = [
   '/',
   '/method/',
   '/for-agents/',
+  '/check/',
   '/graph/',
   ...Object.values(kindPaths).map((path) => `/${path}/`),
   ...items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),

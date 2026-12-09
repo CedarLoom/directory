@@ -158,11 +158,10 @@ export function textField(frontmatter: Frontmatter, key: string): string | undef
   return typeof value === 'string' && value !== '' ? value : undefined;
 }
 
-/** The `name` field as declared and, when it passes the item name pattern, as the item's name. */
+/** The `name` field as the item's name, when it passes the item name pattern. */
 export function nameFields(frontmatter: Frontmatter) {
-  const declaredName = textField(frontmatter, 'name');
-  const name = itemName.safeParse(declaredName);
-  return { ...(name.success ? { name: name.data } : {}), declaredName };
+  const name = itemName.safeParse(textField(frontmatter, 'name'));
+  return name.success ? { name: name.data } : {};
 }
 
 const fieldsInRecord = z.object({ frontmatterFields: authorKeys });

@@ -198,7 +198,6 @@ function skill(input: InputOf<'skill'>, runDate: string) {
   const {
     name,
     declaredLicense,
-    declaredName: _declaredName,
     unrestrictedBash: _unrestrictedBash,
     hiddenUnicode: _hiddenUnicode,
     pipeToShell: _pipeToShell,

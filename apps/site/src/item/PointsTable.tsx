@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Table } from '@mantine/core';
+import { Table, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
+import { signalName } from '../labels.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
 
 /** A table of rubric signals: each row names a signal, the value measured and its points. */
@@ -21,6 +22,17 @@ export function PointsTable({ children }: { children: ReactNode }) {
     >
       {children}
     </ScrollTable>
+  );
+}
+
+/** Why a signal gets no points: its gate signal is neither true nor above 0. */
+export function ClosedGate({ gate }: { gate: string }) {
+  const { i18n } = useLingui();
+  const name = signalName(i18n, gate);
+  return (
+    <Text size="sm" c="dimmed">
+      <Trans id="item.closedGate">{name}: none, so the item counts as empty and gets no points for this signal.</Trans>
+    </Text>
   );
 }
 

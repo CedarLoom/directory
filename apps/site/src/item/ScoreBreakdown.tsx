@@ -1,9 +1,9 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Table, Text, Title } from '@mantine/core';
+import { Table, Title } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
 import { flagLabels, signalName } from '../labels.ts';
 import { type Measured, measuredValue } from './measured-value.ts';
-import { PointsCell, PointsTable } from './PointsTable.tsx';
+import { ClosedGate, PointsCell, PointsTable } from './PointsTable.tsx';
 
 type Score = NonNullable<ItemRecord['score']>;
 
@@ -29,16 +29,6 @@ function MeasuredCell({ measured }: { measured: Measured }) {
     default:
       return <Trans id="item.notMeasured">not measured</Trans>;
   }
-}
-
-function ClosedGate({ gate }: { gate: string }) {
-  const { i18n } = useLingui();
-  const name = signalName(i18n, gate);
-  return (
-    <Text size="sm" c="dimmed">
-      <Trans id="item.closedGate">{name}: none, so the item counts as empty and gets no points for this signal.</Trans>
-    </Text>
-  );
 }
 
 function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][number] }) {
