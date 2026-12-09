@@ -28,7 +28,9 @@ const row = z.strictObject({
   fromMakers: z.literal(true).optional().describe('The item lives in a repository of the makers of this Directory.'),
   pushedAt: dateTime.optional(),
   archived: z.boolean(),
-  flagCount: count,
+  flagCount: count.describe(
+    'The safety flags of the record: the flags its rubric takes points off for. Information labels are not counted.',
+  ),
   tags: z.array(tag),
   summary: summaryText.optional().describe(`The text of the item record's summary. ${summaryText.description}`),
 });

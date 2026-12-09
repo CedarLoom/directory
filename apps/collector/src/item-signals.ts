@@ -108,6 +108,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
           facts.modules,
         ].some((count) => count > 0),
       hasEvals: facts.hasEvals,
+      listedOfficialMarketplace: facts.listedIn.includes(officialMarketplace),
     },
     flags: raised([
       ...hookFlags(hooks),
@@ -123,7 +124,6 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ['mcp-headers-helper', facts.mcpHeadersHelper],
       ['install-command-source', facts.source.kind === 'command'],
       ['unpinned-source', facts.source.pin === 'none'],
-      ['listed-official-marketplace', facts.listedIn.includes(officialMarketplace)],
     ]),
   };
 }

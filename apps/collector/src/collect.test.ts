@@ -2070,17 +2070,11 @@ const expectedScores = [
       alwaysOnComponents: 3,
       hasComponents: true,
       hasEvals: true,
+      listedOfficialMarketplace: true,
     },
     // The hook command holds `curl`; the stdio server runs `npx` without a package version.
-    flags: [
-      'hook-shell-command',
-      'network-indicator',
-      'mcp-stdio-unpinned-package',
-      'mcp-remote',
-      'unpinned-source',
-      'listed-official-marketplace',
-    ],
-    total: 57.93,
+    flags: ['hook-shell-command', 'network-indicator', 'mcp-stdio-unpinned-package', 'mcp-remote', 'unpinned-source'],
+    total: 62.93,
   },
   {
     signals: {
@@ -2128,14 +2122,14 @@ it('scores each kind from the signals and flags read for it', async () => {
   ).toEqual(expectedScores);
 });
 
-it('counts the concern flags in the index row and shows the official listing on its own', async () => {
+it('counts the flags that cost points in the index row and shows the official listing on its own', async () => {
   const { files } = await run(fakeWorld(), '2026-11-16');
   const row = indexFile
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
-    score: 57.93,
-    flagCount: 5,
+    score: 62.93,
+    flagCount: 2,
     listedOfficial: true,
   });
 });
@@ -2240,8 +2234,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '2.3.0', total: 54 },
-        { date: '2027-02-10', rubric: '2.3.0', total: 52 },
+        { date: '2026-11-16', rubric: '3.0.0', total: 54 },
+        { date: '2027-02-10', rubric: '3.0.0', total: 52 },
       ],
     },
   });
@@ -2274,8 +2268,8 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersions: { ...versions(2), plugin: 4, skill: 6, 'mcp-server': 3 },
     rubricVersions: {
       marketplace: '1.1.0',
-      plugin: '2.0.0',
-      skill: '2.3.0',
+      plugin: '3.0.0',
+      skill: '3.0.0',
       agent: '1.1.0',
       hook: '1.1.0',
       'mcp-server': '2.0.0',

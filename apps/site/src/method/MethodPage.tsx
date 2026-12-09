@@ -444,17 +444,34 @@ function LicenseNoticeFacts() {
   );
 }
 
-function FlagSeverities() {
+function FlagsAndLabels() {
   const { i18n } = useLingui();
   const points = i18n.number(highPenalty);
   return (
-    <Text>
-      <Trans id="method.flagSeverity">
-        Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it:
-        serious from {points} points, moderate below that, a good sign when the rubric gives points back, and info when
-        it takes none or the item has no score.
-      </Trans>
-    </Text>
+    <>
+      <Text>
+        <Trans id="method.safetyFlags">
+          Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
+          points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior cost points,
+          such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote
+          instructions, credential access and unpinned sources.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.informationLabels">
+          Every other flag is an information label, shown on the item page and in the list at no cost: in skill and
+          plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they
+          need. Shipped evals or tests show as a note and earn no points.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.rubricChange">
+          Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of
+          shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The
+          score history marks the new rubric beside its first total, so that change is no measurement error.
+        </Trans>
+      </Text>
+    </>
   );
 }
 
@@ -469,7 +486,7 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
           Each table below is the rubric of one kind: what is measured and the most points each measurement can give.
         </Trans>
       </Text>
-      <FlagSeverities />
+      <FlagsAndLabels />
       <Stack gap="md">
         {rubrics.map((rubric) => (
           <RubricTable key={rubric.kind} rubric={rubric} />
