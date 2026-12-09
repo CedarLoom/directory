@@ -10,7 +10,7 @@ async function fixtureItem(kind: Kind, id: string): Promise<Item> {
   return item;
 }
 
-// A plugin with two flags and a rubric change in its score history.
+// A plugin with two information labels, an evals note and a rubric change in its score history.
 const plugin = await fixtureItem('plugin', 'gh.example-org.plugins.code-review');
 // An MCP server: a registry link and no stars.
 const mcpServer = await fixtureItem('mcp-server', 'io.github.example-org.weather');

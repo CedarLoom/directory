@@ -1,3 +1,4 @@
+import { informationLabels, safetyFlags } from '@directory/scoring/score';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import { Fragment } from 'react';
@@ -18,18 +19,22 @@ import {
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 
-/** Each flag with its severity under the rubric that scored the item, the most serious first. */
+/** Each safety flag with its severity under the rubric that scored the item, the most serious first. */
 function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
-  const graded = flags
-    .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
-    .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
+  // An item without a score has no safety flags: every flag is an information label.
+  const graded =
+    rubric === undefined
+      ? []
+      : safetyFlags(flags, rubric)
+          .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
+          .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
   return (
     <section aria-labelledby="flags-heading">
       <Title order={3} id="flags-heading">
         <Trans id="item.flagsHeading">Safety flags</Trans>
       </Title>
-      {flags.length === 0 ? (
+      {graded.length === 0 ? (
         <Text>
           <Trans id="item.noFlags">The collector raised no safety flag.</Trans>
         </Text>
@@ -47,6 +52,41 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
         <Trans id="item.flagsNote">
           Flags point at patterns that need care. They are no audit: an item without flags is not proven safe.
         </Trans>
+      </Text>
+    </section>
+  );
+}
+
+/** The information labels under the rubric that scored the item, which cost no points, and whether it ships evals or tests. */
+function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
+  const { i18n } = useLingui();
+  const labels = informationLabels(record.flags, rubric);
+  const tests = record.signals['testsShipped'] === true || record.signals['hasEvals'] === true;
+  if (labels.length === 0 && !tests) return null;
+  const info = <SeverityBadge severity="info">{i18n._(severityLabels.info)}</SeverityBadge>;
+  return (
+    <section aria-labelledby="labels-heading">
+      <Title order={3} id="labels-heading">
+        <Trans id="item.labelsHeading">Information</Trans>
+      </Title>
+      <ul className="flag-list" role="list">
+        {labels.map((flag) => (
+          <li key={flag}>
+            {info}
+            <span>{i18n._(flagLabels[flag])}</span>
+          </li>
+        ))}
+        {tests && (
+          <li>
+            {info}
+            <span>
+              <Trans id="item.testsShipped">Ships evals or tests.</Trans>
+            </span>
+          </li>
+        )}
+      </ul>
+      <Text size="sm" c="dimmed">
+        <Trans id="item.labelsNote">What the item declares or ships. A label costs no points.</Trans>
       </Text>
     </section>
   );
@@ -247,7 +287,7 @@ function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   );
 }
 
-/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, code, license, CedarLoom fit, score, flags. */
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, code, license, CedarLoom fit, score, flags, labels. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -280,6 +320,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         )}
       </dl>
       <Flags flags={record.flags} rubric={rubric} />
+      <InformationLabels record={record} rubric={rubric} />
     </aside>
   );
 }

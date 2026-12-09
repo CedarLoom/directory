@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Table, Title } from '@mantine/core';
-import type { ItemRecord } from '../data-types.ts';
+import type { ItemRecord, Rubric } from '../data-types.ts';
 import { flagLabels, signalName } from '../labels.ts';
 import { type Measured, measuredValue } from './measured-value.ts';
 import { ClosedGate, PointsCell, PointsTable } from './PointsTable.tsx';
@@ -31,13 +31,21 @@ function MeasuredCell({ measured }: { measured: Measured }) {
   }
 }
 
-function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][number] }) {
+function PartRow({
+  record,
+  rubric,
+  part,
+}: {
+  record: ItemRecord;
+  rubric: Rubric | undefined;
+  part: Score['parts'][number];
+}) {
   const { i18n } = useLingui();
   return (
     <Table.Tr>
       <Table.Th scope="row">{signalName(i18n, part.signal)}</Table.Th>
       <Table.Td>
-        <MeasuredCell measured={measuredValue(record, part.signal)} />
+        <MeasuredCell measured={measuredValue(record, part.signal, rubric)} />
         {part.closedGate !== undefined && <ClosedGate gate={part.closedGate} />}
       </Table.Td>
       <PointsCell part={part} />
@@ -46,7 +54,15 @@ function PartRow({ record, part }: { record: ItemRecord; part: Score['parts'][nu
 }
 
 /** The points of each rubric signal beside the value the collector measured. */
-export function ScoreBreakdown({ record, score }: { record: ItemRecord; score: Score }) {
+export function ScoreBreakdown({
+  record,
+  score,
+  rubric,
+}: {
+  record: ItemRecord;
+  score: Score;
+  rubric: Rubric | undefined;
+}) {
   const { i18n } = useLingui();
   const total = i18n.number(score.total, { maximumFractionDigits: 1 });
   const version = score.rubric.version;
@@ -59,7 +75,7 @@ export function ScoreBreakdown({ record, score }: { record: ItemRecord; score: S
       </Title>
       <PointsTable>
         {score.parts.map((part) => (
-          <PartRow key={part.signal} record={record} part={part} />
+          <PartRow key={part.signal} record={record} rubric={rubric} part={part} />
         ))}
       </PointsTable>
     </section>

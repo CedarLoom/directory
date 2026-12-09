@@ -199,7 +199,8 @@ function StateFields() {
       </Field>
       <Field name="flagCount">
         <Trans id="agents.field.flagCount">
-          the number of safety flags of the item's record, without the official listing, which listedOfficial shows.
+          the number of safety flags of the item's record: the flags its rubric takes points off for. The other flags of
+          the record are information labels, such as declared capabilities, and cost no points.
         </Trans>
       </Field>
       <Field name="tags">

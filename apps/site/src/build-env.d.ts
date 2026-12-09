@@ -1,8 +1,10 @@
 interface ImportMetaEnv {
   /** Stars and forks of the Directory's repository, read once per build by scripts/repo-facts.ts. */
   readonly REPO_FACTS?: { readonly stars?: number; readonly forks?: number };
-  /** The most serious counted flags of each listed item with any, by `kind/id`, read by scripts/flag-summaries.ts. */
+  /** The most serious safety flags of each listed item with any, by `kind/id`, read by scripts/flag-summaries.ts. */
   readonly FLAG_SUMMARIES: Readonly<Record<string, import('./flag-severity.ts').TopSeverity>>;
+  /** The information labels of each listed item with any, by `kind/id`, read by scripts/flag-summaries.ts. */
+  readonly ITEM_LABELS: Readonly<Record<string, readonly import('./data-types.ts').Flag[]>>;
   /** Whether each listed item runs code, by `kind/id`, from src/code-use.ts. */
   readonly CODE_USES: Readonly<Record<string, import('./data-types.ts').CodeUse>>;
   /** Public skills.sh install and Hot figures for matched skills, by `skill/<id>`, read from index.json at build time. */

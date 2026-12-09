@@ -2,17 +2,17 @@ import { expect, test } from '@playwright/test';
 
 test('an item page shows its score breakdown', async ({ page }) => {
   await page.goto('/plugin/gh.example-org.plugins.code-review/');
-  const breakdown = page.getByRole('region', { name: 'Score 87.6 of 100, rubric 1.1.0' });
+  const breakdown = page.getByRole('region', { name: 'Score 76.1 of 100, rubric 3.0.0' });
   await expect(breakdown).toBeVisible();
   // A header row and one row per signal of the plugin rubric.
-  await expect(breakdown.getByRole('row')).toHaveCount(11);
+  await expect(breakdown.getByRole('row')).toHaveCount(15);
   await expect(breakdown.getByRole('rowheader', { name: 'Last push' })).toBeVisible();
   await expect(breakdown.getByRole('rowheader', { name: 'Safety flags' })).toBeVisible();
 });
 
 test('a signal that an empty item gets no points for names the gate signal it lacks', async ({ page }) => {
   await page.goto('/skill/gh.quiet-coder.brainstorm-skill.brainstorm/');
-  const breakdown = page.getByRole('region', { name: 'Score 53 of 100, rubric 1.1.0' });
+  const breakdown = page.getByRole('region', { name: 'Score 58.6 of 100, rubric 3.0.0' });
   const tokens = breakdown
     .getByRole('row')
     .filter({ has: page.getByRole('rowheader', { name: 'Body tokens (estimate)' }) });

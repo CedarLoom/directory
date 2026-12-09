@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Text } from '@mantine/core';
-import { CircleAlert, CircleCheck, Info, type LucideIcon, TriangleAlert } from 'lucide-react';
+import { CircleAlert, Info, type LucideIcon, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { FlagSeverity, TopSeverity } from '../flag-severity.ts';
 import { scoreBandLabels, severityCountLabels } from '../labels.ts';
@@ -33,11 +33,13 @@ const severityIcons = {
   high: TriangleAlert,
   medium: CircleAlert,
   info: Info,
-  positive: CircleCheck,
-} satisfies Record<FlagSeverity, LucideIcon>;
+} satisfies Record<FlagSeverity | 'info', LucideIcon>;
 
-/** A flag severity marked by its icon and color; the words inside say it, so the color is never the only sign. */
-export function SeverityBadge({ severity, children }: { severity: FlagSeverity; children: ReactNode }) {
+/**
+ * A safety flag severity, or info for an information label, marked by its icon and color; the words inside say it, so
+ * the color is never the only sign.
+ */
+export function SeverityBadge({ severity, children }: { severity: FlagSeverity | 'info'; children: ReactNode }) {
   const Icon = severityIcons[severity];
   return (
     <span className="flag-severity" data-severity={severity}>
@@ -47,7 +49,7 @@ export function SeverityBadge({ severity, children }: { severity: FlagSeverity; 
   );
 }
 
-/** The safety flags as a short line with the most serious severity; the official listing is not counted, as it adds points. */
+/** The safety flags as a short line with the most serious severity; information labels are not counted, as they cost no points. */
 export function SafetyLine({ flagCount, top }: { flagCount: number; top: TopSeverity | undefined }) {
   const { i18n } = useLingui();
   const count = <Plural id="glance.flags" value={flagCount} _0="No flags" one="# flag" other="# flags" />;

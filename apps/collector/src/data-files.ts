@@ -7,7 +7,7 @@ import {
   type PopularityFile,
   popularityFile,
 } from '@directory/contracts';
-import { nextHistory } from '@directory/scoring';
+import { currentRubric, nextHistory, safetyFlags } from '@directory/scoring';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { starsGained30d, withSnapshot } from './popularity-file.ts';
@@ -100,8 +100,8 @@ function indexRow(
     ...(value.fromMakers === undefined ? {} : { fromMakers: value.fromMakers }),
     ...(value.maintenance === undefined ? {} : { pushedAt: value.maintenance.pushedAt }),
     archived: value.maintenance?.archived ?? false,
-    // The official listing is a flag that adds points, shown as listedOfficial rather than counted as a concern.
-    flagCount: value.flags.filter((flag) => flag !== 'listed-official-marketplace').length,
+    // A flag that costs no points is an information label, not counted here.
+    flagCount: safetyFlags(value.flags, currentRubric(value.kind)).length,
     tags: value.tags,
     ...(value.summary === undefined ? {} : { summary: value.summary.text }),
   };

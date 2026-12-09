@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type ItemRecord, type Rubric, rubricFile } from '@directory/contracts';
+import { informationLabels } from '@directory/scoring/score';
+import type { Flag } from '../src/data-types.ts';
 import { type TopSeverity, topSeverity } from '../src/flag-severity.ts';
-import { countedFlags } from '../src/item/summary-facts.ts';
 
 const rubricsFolder = join(import.meta.dirname, '../../../rubrics');
 
@@ -20,9 +21,9 @@ function scoringRubric({ score }: ItemRecord): Rubric | undefined {
   return rubric;
 }
 
-/** The most serious flags the list counts for an item, under the rubric that scored it; undefined without such flags. */
+/** The most serious safety flags of an item, under the rubric that scored it; undefined without safety flags. */
 export function flagSummary(record: ItemRecord): TopSeverity | undefined {
-  return topSeverity(countedFlags(record.flags), scoringRubric(record));
+  return topSeverity(record.flags, scoringRubric(record));
 }
 
 /** The flag summary of each item with any, by `kind/id`. */
@@ -33,4 +34,14 @@ export function flagSummaries(records: readonly ItemRecord[]): Record<string, To
     if (top !== undefined) summaries[`${record.kind}/${record.id}`] = top;
   }
   return summaries;
+}
+
+/** The information labels of each item with any, by `kind/id`: its flags that the rubric that scored it takes no points off for. */
+export function itemLabels(records: readonly ItemRecord[]): Record<string, Flag[]> {
+  const labels: Record<string, Flag[]> = {};
+  for (const record of records) {
+    const flags = informationLabels(record.flags, scoringRubric(record));
+    if (flags.length > 0) labels[`${record.kind}/${record.id}`] = flags;
+  }
+  return labels;
 }
