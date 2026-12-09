@@ -57,7 +57,7 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
   );
 }
 
-/** The information labels under the rubric that scored the item and whether it ships evals or tests; none costs or earns points. */
+/** The information labels under the rubric that scored the item, which cost no points, and whether it ships evals or tests. */
 function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
   const labels = informationLabels(record.flags, rubric);
@@ -86,7 +86,7 @@ function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rub
         )}
       </ul>
       <Text size="sm" c="dimmed">
-        <Trans id="item.labelsNote">What the item declares or ships. It costs and earns no points.</Trans>
+        <Trans id="item.labelsNote">What the item declares or ships. A label costs no points.</Trans>
       </Text>
     </section>
   );
