@@ -26,7 +26,7 @@ export async function readSummarySources(
   const reads = await readItemFiles(
     client,
     missing.map(({ record: { kind, location } }) => ({ location, file: sourceFiles[kind] })),
-    false,
+    'file',
   );
   const texts: (string | undefined)[] = records.map(({ kind, id }) => known.get(summarySourceKey(kind, id)));
   for (const [at, { index }] of missing.entries()) {

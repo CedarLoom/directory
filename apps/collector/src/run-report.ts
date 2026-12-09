@@ -59,14 +59,13 @@ const lineFlag = z.enum(lineFlags);
 export const lineFlagRun = z.strictObject({
   /** Items each flag was raised for. */
   counts: z.record(lineFlag, count),
-  /** Per flagged item and flag, the first match: the file in the skill folder, its line number and the line's text. */
+  /** Per flagged item and flag, the first match: the file in the skill folder and its line number, but not its text. */
   flagged: z.array(
     z.strictObject({
       id: itemId,
       flag: lineFlag,
       file: z.string().min(1),
       line: z.int().min(1),
-      text: z.string().max(200),
     }),
   ),
 });

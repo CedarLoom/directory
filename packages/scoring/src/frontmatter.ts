@@ -118,7 +118,7 @@ export function readFrontmatter(text: string): Frontmatter {
 
 const blankOrComment = (line: string) => line.trim() === '' || commentLine.test(line);
 
-/** The lines of the block map under the top-level key `map` with their indent, each by its line number in the file. */
+/** The line of the top-level key `map`, which may hold a flow map, then its block map's lines with their indent, by line number. */
 export function mapBlock(text: string, map: string): { line: number; text: string }[] {
   const lines = (splitFrontmatter(text)?.block ?? '').split(/\r?\n/);
   const start = lines.findIndex((line) => keyLine.exec(line)?.[1] === map);
@@ -126,13 +126,14 @@ export function mapBlock(text: string, map: string): { line: number; text: strin
   const end = lines.findIndex((line, index) => index > start && !blankOrComment(line) && !/^[ \t]/.test(line));
   // The block starts on the line after the opening `---`, the file's line 2.
   return lines
-    .slice(start + 1, end === -1 ? undefined : end)
-    .map((line, index) => ({ line: start + index + 3, text: line }));
+    .slice(start, end === -1 ? undefined : end)
+    .map((line, index) => ({ line: start + index + 2, text: line }));
 }
 
 /** The lines of the block map under the top-level key `map` without its indent, and without blank and comment lines. */
 function mapLines(text: string, map: string): string[] {
   const own = mapBlock(text, map)
+    .slice(1)
     .map((line) => line.text)
     .filter((line) => !blankOrComment(line));
   const indent = /^[ \t]*/.exec(own[0] ?? '')?.[0] ?? '';

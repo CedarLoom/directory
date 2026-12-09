@@ -65,17 +65,23 @@ function scriptTexts(folder: z.infer<typeof scriptFolder> | null | undefined): S
 
 /**
  * Reads one file of each location, such as a skill's SKILL.md or a README, 25 to a query.
- * With `folders` it also counts the files in the location's scripts, references and assets folders, reads the scripts
- * and looks for tests.
+ * With `folders` it also counts the files in the location's scripts, references and assets folders and looks for tests;
+ * with `skill` it also reads the files of the scripts folder.
  */
 export async function readItemFiles(
   client: HttpClient,
   targets: readonly { location: GitHubLocation; file: string }[],
-  withFolders: boolean,
+  reads: 'file' | 'folders' | 'skill',
 ): Promise<ItemFile[]> {
+  const withFolders = reads !== 'file';
+  const withScripts = reads === 'skill';
   const folderField = (variable: (name: string) => string) =>
     withFolders
-      ? `directory: object(expression: ${variable('directory')}) { ... on Tree { entries { name type object { ... on Tree { entries { type } } } } } } scripts: object(expression: ${variable('scripts')}) { ... on Tree { entries { name type object { ... on Blob { text isTruncated } } } } }`
+      ? `directory: object(expression: ${variable('directory')}) { ... on Tree { entries { name type object { ... on Tree { entries { type } } } } } }`
+      : '';
+  const scriptsField = (variable: (name: string) => string) =>
+    withScripts
+      ? `scripts: object(expression: ${variable('scripts')}) { ... on Tree { entries { name type object { ... on Blob { text isTruncated } } } } }`
       : '';
   const answers = await queryEach(client, targets, {
     name: withFolders ? 'SkillFiles' : 'ItemFiles',
@@ -83,15 +89,17 @@ export async function readItemFiles(
       owner: 'String!',
       name: 'String!',
       file: 'String!',
-      ...(withFolders ? { directory: 'String!', scripts: 'String!' } : {}),
+      ...(withFolders ? { directory: 'String!' } : {}),
+      ...(withScripts ? { scripts: 'String!' } : {}),
     },
     field: (variable) =>
-      `repository(owner: ${variable('owner')}, name: ${variable('name')}) { file: object(expression: ${variable('file')}) { ... on Blob { text isTruncated } } ${folderField(variable)} }`,
+      `repository(owner: ${variable('owner')}, name: ${variable('name')}) { file: object(expression: ${variable('file')}) { ... on Blob { text isTruncated } } ${folderField(variable)} ${scriptsField(variable)} }`,
     values: ({ location, file }) => ({
       owner: location.owner,
       name: location.repo,
       file: expression(location, file),
-      ...(withFolders ? { directory: expression(location, ''), scripts: expression(location, 'scripts') } : {}),
+      ...(withFolders ? { directory: expression(location, '') } : {}),
+      ...(withScripts ? { scripts: expression(location, 'scripts') } : {}),
     }),
     fragments: '',
     batchSize: 25,

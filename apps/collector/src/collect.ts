@@ -377,7 +377,7 @@ async function buildRecords(
     const decides = license.source === 'license-file' && license.spdx === undefined;
     return decides && file !== undefined && others.length === 0 ? [{ index, input: item.input, location, file }] : [];
   });
-  const reads = await readItemFiles(client, targets, false);
+  const reads = await readItemFiles(client, targets, 'file');
   for (const [at, { index, input }] of targets.entries()) {
     const file = reads[at]?.file;
     // A license file over the size cap is no reason to refuse the item; it stays unnamed.
@@ -571,7 +571,7 @@ async function readManifestLicenses({ client, containers }: Reading, batch: read
   const manifests = await readItemFiles(
     client,
     plugins.map(({ location }) => ({ location, file: manifestPath })),
-    false,
+    'file',
   );
   for (const [index, { id }] of plugins.entries()) {
     const file = manifests[index]?.file;
@@ -586,7 +586,7 @@ function skillReader(reading: Reading) {
       readItemFiles(
         reading.client,
         batch.map(({ candidate: { location } }) => ({ location, file: 'SKILL.md' })),
-        true,
+        'skill',
       ),
       readManifestLicenses(reading, batch),
     ]);
