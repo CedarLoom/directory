@@ -1,3 +1,5 @@
+# NAME comes from .env and differs per checkout, so two checkouts never share a container.
+name: ${NAME}
 services:
   app:
     build:
@@ -10,12 +12,12 @@ services:
     # no core dumps: a crash can write files that fill the Podman machine's disk
     ulimits:
       core: 0
-    # WORKSPACE and GIT_COMMON come from .env, written by initializeCommand; host paths are kept so git worktree paths match
-    # on both sides. The shared .git is read-only: git commits on the host, and hooks or config written in the container
-    # would run there. Shared SELinux label (z): containers of other worktrees mount the same .git.
+    # Host paths from .env keep git worktree paths valid; .git is read-only, so hooks or config written here never run on the host.
     volumes:
       - ${WORKSPACE}:${WORKSPACE}:z
       - ${GIT_COMMON}:${GIT_COMMON}:ro,z
+    # Firefox and WebKit keep shared memory in /dev/shm, whose 64 MB default can crash them.
+    shm_size: 1gb
     command: sleep infinity
     environment:
       DO_NOT_TRACK: "1"
