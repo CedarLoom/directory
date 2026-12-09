@@ -12,6 +12,7 @@ import { codeUses } from './src/code-use.ts';
 import type { IndexFile, ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
+import { badgePath, scoreBadge } from './src/item/score-badge.ts';
 import { isListedRow, kindPaths } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
@@ -56,6 +57,7 @@ function validatedData() {
   const { runAt } = metaFile.parse(readJson('meta.json'));
   return {
     items,
+    records,
     tiles: frontTiles(tileItems, runAt),
     summaries,
     listings,
@@ -64,7 +66,7 @@ function validatedData() {
   };
 }
 
-const { items, tiles, summaries, listings, uses, installs } = validatedData();
+const { items, records, tiles, summaries, listings, uses, installs } = validatedData();
 const pages = [
   '/',
   '/method/',
@@ -101,6 +103,15 @@ export default defineConfig({
       pages,
       router: { addExtensions: true },
     }),
+    {
+      // One badge per item of this index, so an item that left it has none in the build.
+      name: 'score-badges',
+      applyToEnvironment: (environment) => environment.name === 'client',
+      generateBundle() {
+        for (const record of records)
+          this.emitFile({ type: 'asset', fileName: badgePath(record.kind, record.id), source: scoreBadge(record) });
+      },
+    },
     viteReact(),
     lingui({ configPath: join(import.meta.dirname, 'lingui.config.ts'), failOnMissing: true, macroTransform: true }),
   ],
