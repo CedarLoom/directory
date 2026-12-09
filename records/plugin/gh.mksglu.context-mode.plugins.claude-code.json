@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "id": "gh.mksglu.context-mode.plugins.claude-code",
   "name": "context-mode",
   "links": {
@@ -13,14 +13,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-07T03:30:22Z",
+    "pushedAt": "2026-12-09T03:32:46Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.2.7",
-      "date": "2026-12-04"
+      "tag": "v2.2.11",
+      "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "ffb609fc32889481ef6ba1bc20d2f57339be9bc8"
+    "headSha": "143b33c6246b1e2bc02766c5b774159471c64b53"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6067714?u=263fd8c4c1dda349256475eeeeda265ab95c2095&v=4",
   "popularity": [
@@ -38,6 +38,10 @@
     }
   ],
   "signals": {
+    "stars": 35000,
+    "starTrend": 0.04,
+    "adoption": 2400,
+    "sentiment": 0.85,
     "release": true,
     "manifestFields": 3,
     "nameValid": true,
@@ -73,60 +77,81 @@
     "zed-extension"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "may-conflict",
+    "tags": [],
+    "reason": "Hooks that always run on SessionStart and UserPromptSubmit."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "1.4.0"
+      "version": "2.0.0"
     },
-    "total": 75.2,
+    "total": 76.8,
     "parts": [
       {
-        "signal": "lastPush",
+        "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
+        "signal": "starTrend",
+        "points": 5.6,
+        "max": 8
+      },
+      {
+        "signal": "adoption",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "sentiment",
+        "points": 5.1,
+        "max": 6
+      },
+      {
+        "signal": "lastPush",
+        "points": 8,
+        "max": 8
+      },
+      {
         "signal": "recentCommits",
-        "points": 5,
-        "max": 5
+        "points": 4,
+        "max": 4
       },
       {
         "signal": "release",
-        "points": 5,
-        "max": 5
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "license",
-        "points": 5,
-        "max": 10
+        "points": 2.5,
+        "max": 5
       },
       {
         "signal": "manifestFields",
-        "points": 7.2,
-        "max": 12
+        "points": 3.6,
+        "max": 6
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "noRootClaudeMd",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "alwaysOnComponents",
-        "points": 15,
-        "max": 15
+        "points": 10,
+        "max": 10
       },
       {
         "signal": "safety",
-        "points": 20,
-        "max": 30
+        "points": 15,
+        "max": 25
       },
       {
         "signal": "hasEvals",
@@ -138,9 +163,9 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-07",
+  "changedAt": "2026-12-09",
   "kind": "plugin",
-  "version": "2.2.7",
+  "version": "2.2.11",
   "components": {
     "skills": 3,
     "agents": 0,
@@ -189,12 +214,12 @@
       "plugin": "context-mode"
     }
   ],
-  "itemLastCommit": "2026-12-04",
+  "itemLastCommit": "2026-12-08",
   "summary": {
-    "text": "Context Mode is a local plugin that keeps tool output out of a coding agent's context window by running work in a sandbox and searching a SQLite index. It supports 11 agents, including Claude Code, Codex and Gemini CLI.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 3,
-    "sourceHash": "7e215d2512fff2bec882436940c4d75662ca92f4e598d61b3c2613fdaaad34ad",
-    "generatedAt": "2026-12-07T15:29:08.464Z"
+    "text": "This plugin reduces the volume of data sent to an agent by storing tool outputs in a local database and providing only the requested information. It manages context size by filtering and summarizing terminal results before they enter the conversation window.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 4,
+    "sourceHash": "d7dc58e3bacf43d29ee88ad2dad6315a2683b7b46d1764a9838ba179e7eb8ee0",
+    "generatedAt": "2026-12-09T22:19:14.050Z"
   }
 }

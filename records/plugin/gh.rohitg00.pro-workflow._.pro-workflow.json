@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "id": "gh.rohitg00.pro-workflow._.pro-workflow",
   "name": "pro-workflow",
   "links": {
@@ -40,6 +40,10 @@
     }
   ],
   "signals": {
+    "stars": 3000,
+    "starTrend": 0.01,
+    "adoption": 300,
+    "sentiment": 0.45,
     "release": true,
     "manifestFields": 5,
     "nameValid": true,
@@ -76,60 +80,81 @@
     "worktrees"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "may-conflict",
+    "tags": [],
+    "reason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "1.4.0"
+      "version": "2.0.0"
     },
-    "total": 60,
+    "total": 55.78,
     "parts": [
       {
-        "signal": "lastPush",
-        "points": 10,
+        "signal": "stars",
+        "points": 8.23,
         "max": 10
+      },
+      {
+        "signal": "starTrend",
+        "points": 4.4,
+        "max": 8
+      },
+      {
+        "signal": "adoption",
+        "points": 5.45,
+        "max": 6
+      },
+      {
+        "signal": "sentiment",
+        "points": 2.7,
+        "max": 6
+      },
+      {
+        "signal": "lastPush",
+        "points": 8,
+        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 5,
-        "max": 5
+        "points": 4,
+        "max": 4
       },
       {
         "signal": "release",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "license",
         "points": 5,
         "max": 5
       },
       {
-        "signal": "license",
-        "points": 10,
-        "max": 10
-      },
-      {
         "signal": "manifestFields",
-        "points": 12,
-        "max": 12
+        "points": 6,
+        "max": 6
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "noRootClaudeMd",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "alwaysOnComponents",
         "points": 0,
-        "max": 15
+        "max": 10
       },
       {
         "signal": "safety",
-        "points": 10,
-        "max": 30
+        "points": 5,
+        "max": 25
       },
       {
         "signal": "hasEvals",
@@ -141,7 +166,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-07",
+  "changedAt": "2026-12-09",
   "kind": "plugin",
   "version": "3.4.0",
   "components": {
@@ -242,10 +267,10 @@
   ],
   "itemLastCommit": "2026-09-29",
   "summary": {
-    "text": "Pro Workflow is a Claude Code plugin that stores user corrections as searchable rules in a SQLite database and keeps persistent research wikis that can grow through an auto-research loop. It also provides 41 skills, 8 agents, 23 commands and hook scripts.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "text": "Pro Workflow adds persistent memory and research capabilities to Claude Code by using a SQLite store to save rules and wiki content.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 4,
     "sourceHash": "af9adaf6afd4e11d19d7b8f25683baa4a3584758cadd2a6fd903b6a6cde8e17c",
-    "generatedAt": "2026-12-07T15:29:08.464Z"
+    "generatedAt": "2026-12-09T22:19:14.050Z"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 6,
   "id": "gh.noluyorabi.claude-code-recap.skills.recap",
   "name": "recap",
   "links": {
@@ -34,6 +34,10 @@
     }
   ],
   "signals": {
+    "stars": 30,
+    "starTrend": 0,
+    "adoption": 2,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 805,
@@ -43,7 +47,9 @@
     "bodyTokens": 2286,
     "testsShipped": false
   },
-  "flags": [],
+  "flags": [
+    "permission-bypass"
+  ],
   "tags": [
     "agent-skills",
     "agentic-coding",
@@ -67,69 +73,90 @@
     "terminal"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "This tool provides session management and navigation features that assist in organizing and returning to development tasks across different project environments.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "1.1.0"
+      "version": "2.3.0"
     },
-    "total": 80.2,
+    "total": 53.58,
     "parts": [
       {
-        "signal": "lastPush",
-        "points": 7.5,
+        "signal": "stars",
+        "points": 1.52,
         "max": 10
+      },
+      {
+        "signal": "starTrend",
+        "points": 4,
+        "max": 8
+      },
+      {
+        "signal": "adoption",
+        "points": 0.44,
+        "max": 6
+      },
+      {
+        "signal": "sentiment",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "lastPush",
+        "points": 6,
+        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 5
+        "max": 4
       },
       {
         "signal": "release",
         "points": 0,
-        "max": 5
+        "max": 3
       },
       {
         "signal": "license",
-        "points": 10,
-        "max": 10
-      },
-      {
-        "signal": "nameValid",
-        "points": 8,
-        "max": 8
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 10,
-        "max": 10
-      },
-      {
-        "signal": "bodyLines",
-        "points": 7,
-        "max": 7
-      },
-      {
-        "signal": "licenseField",
         "points": 5,
         "max": 5
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.7,
+        "signal": "nameValid",
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "descriptionLength",
+        "points": 5,
         "max": 5
       },
       {
+        "signal": "bodyLines",
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "licenseField",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "metadataTokens",
+        "points": 1.62,
+        "max": 3
+      },
+      {
         "signal": "bodyTokens",
-        "points": 10,
-        "max": 10
+        "points": 7,
+        "max": 7
       },
       {
         "signal": "safety",
-        "points": 20,
+        "points": 10,
         "max": 20
       },
       {
@@ -142,7 +169,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-07",
+  "changedAt": "2026-12-09",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -169,10 +196,10 @@
   },
   "itemLastCommit": "2026-08-08",
   "summary": {
-    "text": "Lists and resumes recent Claude Code sessions across all projects, showing paths, summaries, and resume commands. It reads only local files, can reopen a working set in terminal tabs, and needs only Python 3.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "text": "This tool lists recent Claude Code sessions across all local projects to help users resume work or track activity. It provides details for each session and can re-open multiple sessions simultaneously in new terminal tabs.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 4,
     "sourceHash": "27dec970b52b7c55bb49591cfe75f3ab1d0523ca364d6657c1c9d88abfed27df",
-    "generatedAt": "2026-12-07T15:29:08.464Z"
+    "generatedAt": "2026-12-09T22:19:14.050Z"
   }
 }

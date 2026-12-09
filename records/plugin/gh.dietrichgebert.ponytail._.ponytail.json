@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "id": "gh.dietrichgebert.ponytail._.ponytail",
   "name": "ponytail",
   "links": {
@@ -40,6 +40,10 @@
     }
   ],
   "signals": {
+    "stars": 210000,
+    "starTrend": 0.07,
+    "adoption": 12000,
+    "sentiment": 0.85,
     "release": true,
     "manifestFields": 3,
     "nameValid": true,
@@ -66,60 +70,81 @@
     "yagni"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "may-conflict",
+    "tags": [],
+    "reason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "1.4.0"
+      "version": "2.0.0"
     },
-    "total": 75.2,
+    "total": 75.5,
     "parts": [
       {
-        "signal": "lastPush",
+        "signal": "stars",
         "points": 10,
         "max": 10
+      },
+      {
+        "signal": "starTrend",
+        "points": 6.8,
+        "max": 8
+      },
+      {
+        "signal": "adoption",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "sentiment",
+        "points": 5.1,
+        "max": 6
+      },
+      {
+        "signal": "lastPush",
+        "points": 8,
+        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 5,
-        "max": 5
+        "points": 4,
+        "max": 4
       },
       {
         "signal": "release",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "license",
         "points": 5,
         "max": 5
       },
       {
-        "signal": "license",
+        "signal": "manifestFields",
+        "points": 3.6,
+        "max": 6
+      },
+      {
+        "signal": "nameValid",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "noRootClaudeMd",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "alwaysOnComponents",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "manifestFields",
-        "points": 7.2,
-        "max": 12
-      },
-      {
-        "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "noRootClaudeMd",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "alwaysOnComponents",
-        "points": 15,
-        "max": 15
-      },
-      {
         "signal": "safety",
-        "points": 15,
-        "max": 30
+        "points": 10,
+        "max": 25
       },
       {
         "signal": "hasEvals",
@@ -132,7 +157,7 @@
     "community-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-07",
+  "changedAt": "2026-12-09",
   "kind": "plugin",
   "version": "5.3.3",
   "components": {
@@ -188,10 +213,10 @@
   ],
   "itemLastCommit": "2026-11-22",
   "summary": {
-    "text": "Ponytail is a plugin that makes an AI coding agent write the smallest code that does the job, skipping extra layers and reusing what the repo already has. It also offers review and audit commands that flag bugs, security gaps and missing tests.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "text": "Ponytail optimizes AI agent performance by prioritizing concise code and ensuring that functional logic is supported by tests.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 4,
     "sourceHash": "1b55900965ed94f873dfc23efa178618e6c7a5b0dbe3509444c5c8cffc65016e",
-    "generatedAt": "2026-12-07T15:29:08.464Z"
+    "generatedAt": "2026-12-09T22:19:14.050Z"
   }
 }

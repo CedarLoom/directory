@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 6,
   "id": "gh.boshu2.agentops.plugin.skills.agy-native",
   "name": "agy-native",
   "links": {
@@ -38,6 +38,10 @@
     }
   ],
   "signals": {
+    "stars": 470,
+    "starTrend": 0.02,
+    "adoption": 44,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 158,
@@ -47,7 +51,9 @@
     "bodyTokens": 1828,
     "testsShipped": false
   },
-  "flags": [],
+  "flags": [
+    "permission-bypass"
+  ],
   "tags": [
     "ai-agents",
     "claude",
@@ -62,69 +68,90 @@
     "opencode-plugin"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "This tool provides an interface to run tasks in external language models while maintaining strict separation between the task author and the validator.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "1.1.0"
+      "version": "2.3.0"
     },
-    "total": 88.83,
+    "total": 70.19,
     "parts": [
       {
+        "signal": "stars",
+        "points": 5.51,
+        "max": 10
+      },
+      {
+        "signal": "starTrend",
+        "points": 4.8,
+        "max": 8
+      },
+      {
+        "signal": "adoption",
+        "points": 3.38,
+        "max": 6
+      },
+      {
+        "signal": "sentiment",
+        "points": 4.2,
+        "max": 6
+      },
+      {
         "signal": "lastPush",
-        "points": 10,
-        "max": 10
-      },
-      {
-        "signal": "recentCommits",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "release",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "license",
-        "points": 10,
-        "max": 10
-      },
-      {
-        "signal": "nameValid",
         "points": 8,
         "max": 8
       },
       {
+        "signal": "recentCommits",
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "release",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "license",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "nameValid",
+        "points": 4,
+        "max": 4
+      },
+      {
         "signal": "descriptionLength",
-        "points": 10,
-        "max": 10
+        "points": 5,
+        "max": 5
       },
       {
         "signal": "bodyLines",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
       },
       {
         "signal": "licenseField",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "metadataTokens",
-        "points": 3.83,
-        "max": 5
+        "points": 2.3,
+        "max": 3
       },
       {
         "signal": "bodyTokens",
-        "points": 10,
-        "max": 10
+        "points": 7,
+        "max": 7
       },
       {
         "signal": "safety",
-        "points": 20,
+        "points": 10,
         "max": 20
       },
       {
@@ -137,7 +164,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-07",
+  "changedAt": "2026-12-09",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -171,10 +198,10 @@
   },
   "itemLastCommit": "2026-11-28",
   "summary": {
-    "text": "Runs a supplied task in headless AGY (Antigravity, Gemini) and returns the run's result and runtime evidence. It is used only when the caller explicitly selects AGY, and it reports timeouts and permission posture rather than fallbacks.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "text": "Agy-native executes tasks in a headless Antigravity or Gemini environment when explicitly requested by a caller. It manages the runtime session, enforces strict timeouts, and returns execution evidence while reporting on the permission posture used during the run.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 4,
     "sourceHash": "19e6051ea4d6b1f48b55bf2ae23ea9f442da593cf779754ca226660fb5f934f2",
-    "generatedAt": "2026-12-07T15:29:08.464Z"
+    "generatedAt": "2026-12-09T22:19:14.050Z"
   }
 }

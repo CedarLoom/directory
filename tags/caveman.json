@@ -1,100 +1,18 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "items": [
-    {
-      "id": "gh.juliusbrussee.caveman.agents.cavecrew-builder_2emd",
-      "kind": "agent",
-      "name": "cavecrew-builder",
-      "owner": "JuliusBrussee",
-      "repo": "caveman",
-      "score": 100,
-      "stars": 125393,
-      "licenseClass": "permissive",
-      "fit": "not-assessed",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "ai",
-        "anthropic",
-        "caveman",
-        "claude",
-        "claude-code",
-        "llm",
-        "meme",
-        "prompt-engineering",
-        "skill",
-        "tokens"
-      ]
-    },
-    {
-      "id": "gh.juliusbrussee.caveman.agents.cavecrew-investigator_2emd",
-      "kind": "agent",
-      "name": "cavecrew-investigator",
-      "owner": "JuliusBrussee",
-      "repo": "caveman",
-      "score": 90,
-      "stars": 125393,
-      "licenseClass": "permissive",
-      "fit": "not-assessed",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
-      "archived": false,
-      "flagCount": 1,
-      "tags": [
-        "ai",
-        "anthropic",
-        "caveman",
-        "claude",
-        "claude-code",
-        "llm",
-        "meme",
-        "prompt-engineering",
-        "skill",
-        "tokens"
-      ]
-    },
-    {
-      "id": "gh.juliusbrussee.caveman.agents.cavecrew-reviewer_2emd",
-      "kind": "agent",
-      "name": "cavecrew-reviewer",
-      "owner": "JuliusBrussee",
-      "repo": "caveman",
-      "score": 90,
-      "stars": 125393,
-      "licenseClass": "permissive",
-      "fit": "not-assessed",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
-      "archived": false,
-      "flagCount": 1,
-      "tags": [
-        "ai",
-        "anthropic",
-        "caveman",
-        "claude",
-        "claude-code",
-        "llm",
-        "meme",
-        "prompt-engineering",
-        "skill",
-        "tokens"
-      ],
-      "summary": "Reviews a diff, branch, or file and reports one line per finding, each tagged by severity (bug, risk, nit, or question). It is set to use the Haiku model with read-only tools (Read, Grep, and git diff, log, or show through Bash)."
-    },
     {
       "id": "gh.jaypokale.chisle._.chisle",
       "kind": "plugin",
       "name": "chisle",
       "owner": "JayPokale",
       "repo": "Chisle",
-      "score": 80,
-      "stars": 1327,
+      "score": 69.66,
+      "stars": 1348,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-11-27T10:34:26Z",
+      "pushedAt": "2026-12-09T05:38:55Z",
       "archived": false,
       "flagCount": 3,
       "tags": [
@@ -119,7 +37,8 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle is a plugin that reduces AI coding agent token use through terse prose, YAGNI-first code, and compressed tool output. It works with Claude Code and several other agents."
+      "summary": "Chisle reduces the token usage of coding agents by providing a ruleset that promotes concise communication, streamlined code generation, and compressed tool outputs.",
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.juliusbrussee.caveman",
@@ -127,12 +46,12 @@
       "name": "caveman",
       "owner": "JuliusBrussee",
       "repo": "caveman",
-      "score": 76.3,
-      "stars": 125393,
+      "score": 79.73,
+      "stars": 125831,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
+      "pushedAt": "2026-12-08T21:35:11Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -147,7 +66,8 @@
         "skill",
         "tokens"
       ],
-      "summary": "Caveman is a Claude Code plugin and agent skill that makes replies shorter by dropping filler words while keeping code and commands exact. It also includes a local proxy that shrinks tool output and keeps the original content recoverable."
+      "summary": "Caveman reduces the token usage of agent responses by compressing prose while maintaining technical accuracy.",
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle",
@@ -155,12 +75,12 @@
       "name": "chisle",
       "owner": "JayPokale",
       "repo": "Chisle",
-      "score": 90,
-      "stars": 1327,
+      "score": 82.66,
+      "stars": 1348,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-11-27T10:34:26Z",
+      "pushedAt": "2026-12-09T05:38:55Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -185,7 +105,8 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle is a skill that switches Claude into a terse, low-token working mode. It favors short prose, reuses existing code and skips unneeded additions, and it stays active until the user turns it off."
+      "summary": "This skill constrains the coding agent to use concise language and efficient code patterns to reduce token usage.",
+      "fitReason": "It adds instructions to control the style and brevity of the agent's reasoning and responses."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle-audit",
@@ -193,12 +114,12 @@
       "name": "chisle-audit",
       "owner": "JayPokale",
       "repo": "Chisle",
-      "score": 89.15,
-      "stars": 1327,
+      "score": 82.15,
+      "stars": 1348,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-11-27T10:34:26Z",
+      "pushedAt": "2026-12-09T05:38:55Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -223,7 +144,8 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Audits a file, diff or whole repo for over-engineered code and bloated prose, then reports ranked cuts with suggested replacements. It is read-only and changes nothing."
+      "summary": "This tool performs a read only audit of code and documentation to identify and report opportunities for reducing bloat and over engineering.",
+      "fitReason": "It focuses on providing a ranked report of potential cleanup suggestions without applying changes or performing automated maintenance passes."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.cavecrew",
@@ -231,39 +153,12 @@
       "name": "cavecrew",
       "owner": "JuliusBrussee",
       "repo": "caveman",
-      "score": 89.17,
-      "stars": 125393,
+      "score": 89.5,
+      "stars": 125831,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "ai",
-        "anthropic",
-        "caveman",
-        "claude",
-        "claude-code",
-        "llm",
-        "meme",
-        "prompt-engineering",
-        "skill",
-        "tokens"
-      ]
-    },
-    {
-      "id": "gh.juliusbrussee.caveman.skills.caveman",
-      "kind": "skill",
-      "name": "caveman",
-      "owner": "JuliusBrussee",
-      "repo": "caveman",
-      "score": 89.82,
-      "stars": 125393,
-      "licenseClass": "permissive",
-      "fit": "not-assessed",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
+      "pushedAt": "2026-12-08T21:35:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -278,7 +173,41 @@
         "skill",
         "tokens"
       ],
-      "summary": "Skill that makes Claude answer in terse caveman-style prose to cut output tokens. Adds a local proxy that shortens tool output while keeping every original recoverable."
+      "summary": "This skill provides specialized subagents that perform code investigation, editing and review tasks using highly compressed output formats to preserve context window space.",
+      "installs": 403270,
+      "installs24h": 908,
+      "fitReason": "It performs research, editing and review tasks using subagents similar to the worker and agent orchestration capabilities of the main system."
+    },
+    {
+      "id": "gh.juliusbrussee.caveman.skills.caveman",
+      "kind": "skill",
+      "name": "caveman",
+      "owner": "JuliusBrussee",
+      "repo": "caveman",
+      "score": 89.89,
+      "stars": 125831,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-08T21:35:11Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "ai",
+        "anthropic",
+        "caveman",
+        "claude",
+        "claude-code",
+        "llm",
+        "meme",
+        "prompt-engineering",
+        "skill",
+        "tokens"
+      ],
+      "summary": "Caveman modifies agent communication to use concise language by removing filler words and articles to reduce token consumption.",
+      "installs": 672933,
+      "installs24h": 1665,
+      "fitReason": "It provides a persistent output formatting style for coding sessions that functions independently of the automated repository management tasks."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman-commit",
@@ -287,11 +216,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 90,
-      "stars": 125393,
+      "stars": 125831,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T01:26:02Z",
+      "pushedAt": "2026-12-08T21:35:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -306,7 +235,39 @@
         "skill",
         "tokens"
       ],
-      "summary": "Skill that generates terse Conventional Commits messages from staged changes, with body only when the why is not obvious. It does not run git commit, stage files, or amend commits."
+      "summary": "This tool generates concise commit messages that follow conventional standards and emphasize reasoning.",
+      "installs": 462252,
+      "installs24h": 974,
+      "fitReason": "It provides a focused generation task that avoids running git operations or managing git worktrees."
+    },
+    {
+      "id": "gh.juliusbrussee.caveman.skills.caveman-compress",
+      "kind": "skill",
+      "name": "caveman-compress",
+      "owner": "JuliusBrussee",
+      "repo": "caveman",
+      "score": 75,
+      "stars": 125831,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-08T21:35:11Z",
+      "archived": false,
+      "flagCount": 2,
+      "tags": [
+        "ai",
+        "anthropic",
+        "caveman",
+        "claude",
+        "claude-code",
+        "llm",
+        "meme",
+        "prompt-engineering",
+        "skill",
+        "tokens"
+      ],
+      "installs": 465792,
+      "installs24h": 1012
     }
   ]
 }

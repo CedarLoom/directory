@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "items": [
     {
       "id": "gh.rohitg00.pro-workflow._.pro-workflow",
@@ -7,10 +7,10 @@
       "name": "pro-workflow",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 60,
-      "stars": 2978,
+      "score": 55.78,
+      "stars": 2982,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "may-conflict",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:12:13Z",
       "archived": false,
@@ -36,7 +36,8 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores user corrections as searchable rules in a SQLite database and keeps persistent research wikis that can grow through an auto-research loop. It also provides 41 skills, 8 agents, 23 commands and hook scripts."
+      "summary": "Pro Workflow adds persistent memory and research capabilities to Claude Code by using a SQLite store to save rules and wiki content.",
+      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -44,10 +45,10 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 90,
-      "stars": 2978,
+      "score": 83.78,
+      "stars": 2982,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:12:13Z",
       "archived": false,
@@ -73,7 +74,8 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Coordinates several Claude Code sessions as one team, with a lead and teammates sharing task lists, mailbox messages and file locks. Covers team sizing, task splitting and when to use teams instead of sub-agents or worktrees."
+      "summary": "This item coordinates multiple Claude Code sessions as a team by designating a lead to manage tasks and delegate implementation to teammates. Teammates work in parallel while sharing a task list, a message system and file locks to manage dependencies and avoid conflicts.",
+      "fitReason": "It performs task management, delegation and coordination similar to the capability of starting multiple workers for issues and tracking them through pull requests."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -81,10 +83,10 @@
       "name": "auto-setup",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 90,
-      "stars": 2978,
+      "score": 83.78,
+      "stars": 2982,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:12:13Z",
       "archived": false,
@@ -110,7 +112,8 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Sets up quality gates for a new project by detecting its type, which covers Node, Python, Rust and Go. It writes lint, typecheck, test and format commands into a settings file and reports any missing tools."
+      "summary": "This skill detects the project type of a codebase to automatically configure quality gates, hooks, and project settings.",
+      "fitReason": "It shares the ability to set up a repository with checks and project instructions."
     }
   ]
 }

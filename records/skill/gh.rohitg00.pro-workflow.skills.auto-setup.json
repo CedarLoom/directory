@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 6,
   "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
   "name": "auto-setup",
   "links": {
@@ -38,6 +38,10 @@
     }
   ],
   "signals": {
+    "stars": 3000,
+    "starTrend": 0.01,
+    "adoption": 300,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 158,
@@ -70,65 +74,86 @@
     "worktrees"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It shares the ability to set up a repository with checks and project instructions.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "1.1.0"
+      "version": "2.3.0"
     },
-    "total": 90,
+    "total": 83.78,
     "parts": [
       {
+        "signal": "stars",
+        "points": 8.23,
+        "max": 10
+      },
+      {
+        "signal": "starTrend",
+        "points": 4.4,
+        "max": 8
+      },
+      {
+        "signal": "adoption",
+        "points": 5.45,
+        "max": 6
+      },
+      {
+        "signal": "sentiment",
+        "points": 2.7,
+        "max": 6
+      },
+      {
         "signal": "lastPush",
-        "points": 10,
-        "max": 10
-      },
-      {
-        "signal": "recentCommits",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "release",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "license",
-        "points": 10,
-        "max": 10
-      },
-      {
-        "signal": "nameValid",
         "points": 8,
         "max": 8
       },
       {
-        "signal": "descriptionLength",
-        "points": 10,
-        "max": 10
+        "signal": "recentCommits",
+        "points": 4,
+        "max": 4
       },
       {
-        "signal": "bodyLines",
-        "points": 7,
-        "max": 7
+        "signal": "release",
+        "points": 3,
+        "max": 3
       },
       {
-        "signal": "licenseField",
-        "points": 0,
-        "max": 5
-      },
-      {
-        "signal": "metadataTokens",
+        "signal": "license",
         "points": 5,
         "max": 5
       },
       {
+        "signal": "nameValid",
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "descriptionLength",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "bodyLines",
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "licenseField",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "metadataTokens",
+        "points": 3,
+        "max": 3
+      },
+      {
         "signal": "bodyTokens",
-        "points": 10,
-        "max": 10
+        "points": 7,
+        "max": 7
       },
       {
         "signal": "safety",
@@ -145,7 +170,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-07",
+  "changedAt": "2026-12-09",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -171,10 +196,10 @@
   },
   "itemLastCommit": "2026-07-18",
   "summary": {
-    "text": "Sets up quality gates for a new project by detecting its type, which covers Node, Python, Rust and Go. It writes lint, typecheck, test and format commands into a settings file and reports any missing tools.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "text": "This skill detects the project type of a codebase to automatically configure quality gates, hooks, and project settings.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 4,
     "sourceHash": "54c7795fa6b2964cc836f95ecd18a0938fbef4ca8f00f55c262beda1c879ea16",
-    "generatedAt": "2026-12-07T15:29:08.464Z"
+    "generatedAt": "2026-12-09T22:19:14.050Z"
   }
 }
