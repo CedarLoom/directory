@@ -136,6 +136,7 @@ const flags = [
   'install-command-source',
   'unpinned-source',
   'listed-official-marketplace',
+  'high-stakes',
 ] as const;
 export const flag = z.enum(flags);
 

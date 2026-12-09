@@ -150,6 +150,18 @@ export function signalParts(rubric: Rubric, signals: Scorable['signals']): Score
 }
 
 /**
+ * The most points the rubric's high-stakes rule leaves a record: its `maxTotal` for a high-stakes record without the
+ * proof signal or with broad tool access, else undefined.
+ */
+export function highStakesCap(record: Pick<Scorable, 'signals' | 'flags'>, rubric: Rubric): number | undefined {
+  if (rubric.schemaVersion !== 3 || rubric.highStakes === undefined) return undefined;
+  const { flag, maxTotal, proof, broadAccess } = rubric.highStakes;
+  if (!record.flags.includes(flag)) return undefined;
+  const proven = record.signals[proof] === true && !broadAccess.some((broad) => record.flags.includes(broad));
+  return proven ? undefined : maxTotal;
+}
+
+/**
  * Scores a record with a rubric of its kind. `now` is the run date as `YYYY-MM-DD`; the score depends on it only through
  * the push-age steps, so a later date changes the score only when the age crosses a step.
  */
@@ -160,7 +172,10 @@ export function score(record: Scorable, rubric: Rubric, now: string): Score {
   const parts = rubric.signals.map((signal) => part({ record, rubric, signal, now: time }));
   return {
     rubric: { kind: rubric.kind, version: rubric.version },
-    total: hundredths(parts.reduce((sum, { points }) => sum + points, 0)),
+    total: Math.min(
+      hundredths(parts.reduce((sum, { points }) => sum + points, 0)),
+      highStakesCap(record, rubric) ?? Number.POSITIVE_INFINITY,
+    ),
     parts,
   };
 }

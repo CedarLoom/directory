@@ -1,3 +1,4 @@
+import type { HighStakesTopic } from '@directory/scoring/high-stakes';
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type {
@@ -198,7 +199,20 @@ export const flagLabels = {
     id: 'flag.listed-official-marketplace',
     message: 'Listed in the official Anthropic catalog.',
   }),
+  'high-stakes': msg({
+    id: 'flag.high-stakes',
+    message:
+      'High stakes: about authentication, databases, secrets, infrastructure or data access. Read every line before use.',
+  }),
 } satisfies Record<Flag, MessageDescriptor>;
+
+export const highStakesTopicLabels = {
+  authentication: msg({ id: 'highStakesTopic.authentication', message: 'Authentication' }),
+  databases: msg({ id: 'highStakesTopic.databases', message: 'Databases' }),
+  secrets: msg({ id: 'highStakesTopic.secrets', message: 'Secrets' }),
+  infrastructure: msg({ id: 'highStakesTopic.infrastructure', message: 'Infrastructure' }),
+  'data-access': msg({ id: 'highStakesTopic.data-access', message: 'Data access' }),
+} satisfies Record<HighStakesTopic, MessageDescriptor>;
 
 /** How serious a safety flag is, from its penalty in the rubric that scored the item, or info for an information label. */
 export const severityLabels = {

@@ -10,6 +10,7 @@ export {
   textField,
   tokenEstimate,
 } from './frontmatter.ts';
+export { isHighStakes } from './high-stakes.ts';
 export { nextHistory } from './history.ts';
 export { givenLicense, withholdsLicense } from './license-value.ts';
 export { currentRubric, lockedRubrics } from './rubrics.ts';

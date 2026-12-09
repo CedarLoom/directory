@@ -1,3 +1,4 @@
+import { highStakesCap } from '@directory/scoring/score';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { List, Text, Title } from '@mantine/core';
 import type { ItemRecord, Rubric } from '../data-types.ts';
@@ -61,6 +62,8 @@ export function WhyScore({ record, score, rubric }: { record: ItemRecord; score:
   const { i18n } = useLingui();
   const total = i18n.number(score.total, { maximumFractionDigits: 1 });
   const version = rubric.version;
+  const cap = highStakesCap(record, rubric);
+  const max = cap === undefined ? undefined : i18n.number(cap);
   return (
     <section aria-labelledby="why-heading">
       <Title order={2} id="why-heading">
@@ -72,6 +75,14 @@ export function WhyScore({ record, score, rubric }: { record: ItemRecord; score:
           signal.
         </Trans>
       </Text>
+      {max !== undefined && (
+        <Text>
+          <Trans id="item.highStakesCap">
+            A high-stakes item scores at most {max} points while it ships no tests or evals or allows unrestricted Bash,
+            so its total can stay below the sum of the groups.
+          </Trans>
+        </Text>
+      )}
       <ul className="score-groups">
         {groupScores(rubric, score.parts).map((group) => (
           <GroupRow key={group.group} group={group} record={record} rubric={rubric} />

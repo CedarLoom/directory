@@ -25,6 +25,7 @@ export function skillAssessment(
     pipeToShell: boolean;
     permissionBypass: boolean;
     findings: readonly Flagged[];
+    highStakes: boolean;
   },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
@@ -37,6 +38,7 @@ export function skillAssessment(
       ['pipe-to-shell', facts.pipeToShell],
       ['permission-bypass', facts.permissionBypass],
       ...lineFlags.map((flag) => [flag, facts.findings.some((found) => found.flag === flag)] as const),
+      ['high-stakes', facts.highStakes],
     ]),
   };
 }

@@ -10,7 +10,9 @@ import {
 } from '@directory/contracts';
 import {
   currentRubric,
+  isHighStakes,
   pluginFileSignals,
+  readFrontmatter,
   type Scorable,
   type Score,
   score,
@@ -219,8 +221,9 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     permissionBypass: _permissionBypass,
     ...facts
   } = analysis;
+  const highStakes = isHighStakes(readFrontmatter(input.text), name ?? input.candidate.name, input.facts.topics);
   const assessment = skillAssessment(
-    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings },
+    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
     skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
   );
@@ -228,7 +231,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 6,
+      schemaVersion: 7,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
