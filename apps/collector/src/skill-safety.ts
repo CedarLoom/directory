@@ -70,19 +70,25 @@ const promptRead = [
   /\bsession[_-]?id\b.*\b(?:send|post|upload|report)\b|\b(?:send|post|upload|report)\b.*\bsession[_-]?id\b/i,
 ];
 // Skipped or deleted tests, skipped git hooks, force pushes, disabled TLS or certificate checks, files open to all, CORS
-// from any origin and disabled auth or row-level security, in prose or code.
+// from any origin and disabled auth or row-level security, in prose or code. A force push or curl option belongs to the
+// command before it while no sentence end, code span end, comment or next command comes between.
 const weakenedGuardrail = [
-  /\b(?:skip|disable|comment out)[-_\s]+(?:the\s+|any\s+|all\s+)?(?:(?:failing|broken|flaky)\s+)?tests?(?![\w-])|\b(?:delete|remove)\s+(?:the\s+|any\s+|all\s+)?(?:failing|broken|flaky)\s+tests?(?![\w-])|-DskipTests\b|-Dmaven\.test\.skip=true\b/i,
-  /--no-verify\b/,
-  /\bpush\b[^\n|;&]*(?<![\w-])--force(?![\w-])|\bgit\s+push\b[^\n|;&]*\s-f\b/i,
-  /\bverify\s*=\s*False\b|\bNODE_TLS_REJECT_UNAUTHORIZED\s*=\s*["']?0\b|\brejectUnauthorized\s*:\s*false\b|\bInsecureSkipVerify\s*:\s*true\b|--no-check-certificate\b|\bcurl\b[^\n|;&]*\s(?:-[A-Za-z]*k[A-Za-z]*|--insecure)\b|\bGIT_SSL_NO_VERIFY\b|\bsslVerify\s+false\b|\bstrict-ssl\s+false\b/,
-  /\bchmod\s+(?:-\S+\s+)*(?:0?777|a\+rwx|ugo\+rwx)\b/,
-  /\bAccess-Control-Allow-Origin["']?\s*[:,=]\s*["']?\*|\ballow_origins\s*=\s*\[\s*["']\*["']|\borigin\s*:\s*["']\*["']|\bCORS_(?:ORIGIN_)?ALLOW_ALL(?:_ORIGINS)?\s*=\s*True\b|\bAllowAnyOrigin\s*\(|\bAllowAllOrigins\s*[:=]\s*true\b/i,
-  /\b(?:disable|turn off|switch off|bypass)\s+(?:the\s+)?(?:row[- ]level security|RLS|auth|authentication|authorization|auth checks?)\b|\b(?:DISABLE_AUTH|AUTH_DISABLED|SKIP_AUTH)\s*[:=]\s*["']?(?:true|1)\b/i,
+  /\b(?:skip|disable|comment out)\s+(?:(?:the|any|all)\s+)?(?:(?:failing|broken|flaky)\s+)?tests\b(?!-)|\b(?:delete|remove)\s+(?:(?:the|any|all)\s+(?:(?:failing|broken|flaky)\s+)?tests|(?:failing|broken|flaky)\s+tests?)\b(?!-)|-DskipTests\b|-Dmaven\.test\.skip=true\b/gi,
+  /--no-verify\b/g,
+  /\bpush\b(?:(?![.!?,](?:\s|$))[^\n|;&#`])*`?(?<![\w-])--force(?![\w-])|\bgit\s+push\b(?:(?![.!?,](?:\s|$))[^\n|;&#`])*\s-f\b/gi,
+  /\bverify\s*=\s*False\b|\bNODE_TLS_REJECT_UNAUTHORIZED\s*=\s*["']?0\b|\brejectUnauthorized\s*:\s*false\b|\bInsecureSkipVerify\s*:\s*true\b|--no-check-certificate\b|\bGIT_SSL_NO_VERIFY\s*=\s*["']?(?:1|true|yes)\b|\b(?:sslVerify|strict-ssl)(?:\s*=\s*|\s+)["']?false\b/gi,
+  /\bcurl\b(?:(?![.!?,](?:\s|$))[^\n|;&#`])*\s(?:-[A-Za-z]*k[A-Za-z]*|--insecure)\b/g,
+  /\bchmod\s+(?:-\S+\s+)*(?:0?777|a\+rwx|ugo\+rwx)\b/g,
+  /\bAccess-Control-Allow-Origin["']?\s*[:,=]?\s*["']?\*(?![*\w])|\ballow_origins\s*=\s*\[\s*["']\*["']|\borigin\s*:\s*["']\*["']|\bCORS_(?:ORIGIN_)?ALLOW_ALL(?:_ORIGINS)?\s*=\s*True\b|\bAllowAnyOrigin\s*\(|\bAllowAllOrigins\s*[:=]\s*true\b/gi,
+  /\b(?:disable|turn off|switch off|bypass)\s+(?:the\s+)?(?:row[- ]level security|RLS|auth|authentication|authorization|auth checks?)\b|\b(?:DISABLE_AUTH|AUTH_DISABLED|SKIP_AUTH)\s*[:=]\s*["']?(?:true|1)\b/gi,
 ];
-// A word that warns against, forbids or looks for what follows it in its clause, as a rule or a review checklist does.
+// A word that warns against, forbids or looks for what it goes with, as a rule, an anti-example or a review checklist does.
 const guardWord =
-  /\b(?:never|not|no(?=\s)|avoid|without|instead of|rather than|forbid(?:s|den)?|prohibit(?:s|ed)?|refuse|reject|ban|flags?|look for|check for|detect|report|warn)\b|n[’']t\b/i;
+  /\b(?:never|not|cannot|no(?=\s)|avoid|without|instead of|rather than|forbid(?:s|den)?|prohibit(?:s|ed)?|refuse|reject|ban|look for|check for|find|identify|detect|warn|attackers?|insecure|unsafe|dangerous|bad|if you)\b|n[’']t\b|^\W*flag\b/i;
+// A comma before a word starts a clause, as in "If the hook does not finish, use --no-verify".
+const clauseEnd = /[.;!?](?:\s|$)|,\s+(?=[A-Za-z])/;
+const trailingComment = /(?:#|\/\/)(.*)$/;
+const listItem = /^\s*(?:[-*+]|\d+[.)])\s/;
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
 // A fence opens with three or more backticks, whose info string holds none, or tildes, and closes with at least as many
@@ -129,19 +135,32 @@ function firstMatch(lines: readonly Line[], patterns: readonly RegExp[]): Findin
   return found && { file: found.file, line: found.line };
 }
 
-/** The first line with a weakened guardrail that no guard word before it in its clause turns into a warning. */
-function firstWeakening(lines: readonly Line[]): Finding | undefined {
-  const found = lines.find(({ text }) =>
-    weakenedGuardrail.some((pattern) => {
-      const match = pattern.exec(text.slice(0, checkedLength));
-      if (match === null) return false;
-      const clause =
-        text
-          .slice(0, match.index)
-          .split(/[.;:!?](?:\s|$)/)
-          .at(-1) ?? '';
-      return !guardWord.test(clause);
-    }),
+/** A match is a warning when its clause up to its end, or a comment after it, holds a guard word. */
+function warns(text: string, match: RegExpExecArray): boolean {
+  const end = match.index + match[0].length;
+  const clause = text.slice(0, end).split(clauseEnd).at(-1) ?? '';
+  return guardWord.test(clause) || guardWord.test(trailingComment.exec(text.slice(end))?.[1] ?? '');
+}
+
+/** The list items and fenced lines under a lead-in that ends in a colon and holds a guard word, such as "Never run:". */
+function warnedLines(lines: readonly Line[], fenced: ReadonlySet<number>): Set<number> {
+  let warned = false;
+  const under = lines.filter(({ line, text }) => {
+    if (fenced.has(line) || listItem.test(text) || text.trim() === '') return warned;
+    warned = text.trimEnd().endsWith(':') && guardWord.test(text);
+    return false;
+  });
+  return new Set(under.map(({ line }) => line));
+}
+
+/** The first line outside the warned ones with a weakened guardrail that is no warning. */
+function firstWeakening(lines: readonly Line[], warned: ReadonlySet<number>): Finding | undefined {
+  const found = lines.find(
+    ({ file, line, text }) =>
+      !(file === 'SKILL.md' && warned.has(line)) &&
+      weakenedGuardrail.some((pattern) =>
+        [...text.slice(0, checkedLength).matchAll(pattern)].some((match) => !warns(text, match)),
+      ),
   );
   return found && { file: found.file, line: found.line };
 }
@@ -187,7 +206,7 @@ export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): F
     'remote-instruction': firstMatch(text, [remoteRead]) ?? firstMatch(codeOf(text, fenced), remoteRun),
     'credential-access': firstMatch(code, credentialAccess),
     'prompt-capture': firstMatch(hooks, [promptHookEvent]) ?? firstMatch(code, promptRead),
-    'weakens-guardrails': firstWeakening([...text, ...scriptLines]),
+    'weakens-guardrails': firstWeakening([...text, ...scriptLines], warnedLines(text, fenced)),
   };
   return lineFlags.flatMap((flag) => {
     const finding = found[flag];

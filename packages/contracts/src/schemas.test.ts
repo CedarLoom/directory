@@ -347,3 +347,24 @@ describe('skills.sh versioning', () => {
     ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
   });
 });
+
+describe('guardrail flag versioning', () => {
+  it('requires skillRecord v7 for the guardrail flag and the flag lines', () => {
+    const unassessed = { ...skill, cedarloomFit: { label: 'not-assessed', tags: [] } };
+    const flagged = {
+      ...unassessed,
+      flags: ['weakens-guardrails'],
+      flagLines: [{ flag: 'weakens-guardrails', file: 'scripts/run.sh', line: 3 }],
+    };
+    expect([
+      skillRecord.safeParse({ ...flagged, schemaVersion: 6 }).error?.issues,
+      skillRecord.safeParse({ ...flagged, schemaVersion: 7 }).success,
+    ]).toEqual([
+      [
+        expect.objectContaining({ code: 'custom', path: ['flags', 0] }),
+        expect.objectContaining({ code: 'custom', path: ['flagLines'] }),
+      ],
+      true,
+    ]);
+  });
+});

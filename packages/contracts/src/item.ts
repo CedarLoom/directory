@@ -360,7 +360,7 @@ export const skillRecord = z
         'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
       ),
     flagLines: z
-      .array(z.strictObject({ flag, file: z.string().min(1).max(256), line: z.int().min(1) }))
+      .array(z.strictObject({ flag, file: z.string().min(1), line: z.int().min(1) }))
       .optional()
       .describe(
         'Per flag of a line check, the first match: the file in the skill folder and its line number, never its text.',
