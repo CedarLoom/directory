@@ -57,8 +57,8 @@ export interface ErrorAnswer {
 interface TextRequest {
   accept: string;
   maxBytes: number;
-  /** False for a caller that handles a body over `maxBytes`, so later requests still go out. */
-  oversizeStops?: boolean;
+  /** True for a failure the caller handles, such as by reading the request again in parts, so later requests still go out. */
+  handled?: (failure: RequestError) => boolean;
   /** Names the request in the log and in errors instead of its URL, such as for a URL that carries third-party text. */
   label?: string;
   /** True for an answer that is always JSON: a body that is not, such as an empty one, is retried like a server error. */
@@ -207,6 +207,9 @@ function requestError(error: unknown, call: Call): RequestError {
   return new RequestError(`${callLine(call)} failed: ${failureReason(error)}`, { cause: error });
 }
 
+/** A request refused after the run stopped: a plain RequestError, so no caller handles it as its own request's failure. */
+const refused = (stop: RequestError) => new RequestError(stop.message, { cause: stop });
+
 export function createHttpClient(options: HttpClientOptions): HttpClient {
   const { clock, cap, log } = options;
   const limiter = createRateLimiter(clock, options.intervalMs);
@@ -216,9 +219,9 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
   let stopped: RequestError | undefined;
 
   async function send(call: Call, accept: string): Promise<Response> {
-    if (stopped !== undefined) throw stopped;
+    if (stopped !== undefined) throw refused(stopped);
     await limiter.waitTurn();
-    if (stopped !== undefined) throw stopped;
+    if (stopped !== undefined) throw refused(stopped);
     if (requests >= cap) throw new RequestCapError(`request cap of ${cap} reached; refused ${callLine(call)}`);
     requests += 1;
     return options.fetch(call.url, requestInit(call, accept, options));
@@ -251,7 +254,7 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
       return await attempt(call, textRequest, 0);
     } catch (error) {
       const failure = requestError(error, call);
-      if (!(failure instanceof BodyCapError && textRequest.oversizeStops === false)) stopped ??= failure;
+      if (textRequest.handled?.(failure) !== true) stopped ??= failure;
       throw failure;
     }
   }

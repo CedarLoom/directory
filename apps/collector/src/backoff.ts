@@ -1,6 +1,7 @@
 // GitHub's guidance: https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#handle-rate-limit-errors-appropriately
 
-const serverErrorBaseMs = 1000;
+// Waits of 5, 10, 20 and 40 seconds let four retries ride out a burst of server errors of about a minute.
+const serverErrorBaseMs = 5000;
 const rateLimitBaseMs = 60_000;
 
 function retryAfterMs(headers: Headers): number | undefined {
