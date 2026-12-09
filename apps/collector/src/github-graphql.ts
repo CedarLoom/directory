@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { BodyCapError, type HttpClient, RequestError } from './http-client.ts';
+import { AnswerStatusError, BodyCapError, type ErrorAnswer, type HttpClient, RequestError } from './http-client.ts';
+import { jsonText } from './json-text.ts';
 
 /** An answer whose errors refuse the query; the request itself went through. */
 class AnswerError extends RequestError {
@@ -17,20 +18,37 @@ const answer = z.object({
     .optional(),
 });
 
+/** The error types of an error answer, such as a 502 of a query that ran out of time; never its messages. */
+export function graphQlErrorAnswer(body: string): ErrorAnswer {
+  const errors = jsonText.pipe(answer).safeParse(body).data?.errors ?? [];
+  return errors.length === 0 ? {} : { reason: errors.map(({ type }) => type ?? 'untyped error').join(', ') };
+}
+
+/** A server error after the retries, such as GitHub's answer to a query past its 10 seconds, may pass in a smaller batch. */
+const serverError = (failure: unknown): failure is AnswerStatusError =>
+  failure instanceof AnswerStatusError && failure.status >= 500;
+
 /**
- * Sends one query; a missing or blocked repository reads as null, any other error stops the run unless `apart` and the
- * caller handles an error answer or a body over the cap.
+ * Whether the caller reads a batch of `size` items again after `failure`: in halves after a server error, and when
+ * `apart`, after an error answer or a body over the cap, which an item read alone gives as its own error.
  */
+function handled(failure: unknown, size: number, apart: boolean): failure is RequestError {
+  return (
+    (size > 1 && serverError(failure)) || (apart && (failure instanceof AnswerError || failure instanceof BodyCapError))
+  );
+}
+
+/** Sends one query; a missing or blocked repository reads as null, any other error stops the run unless it is handled. */
 async function query(
   client: HttpClient,
   name: string,
   request: { query: string; variables: Record<string, unknown> },
-  apart: boolean,
+  handles: (failure: RequestError) => boolean,
 ) {
   const body = await client.postText(endpoint, JSON.stringify(request), {
     accept: 'application/json',
     maxBytes,
-    oversizeStops: !apart,
+    handled: handles,
     label: `${endpoint} (query ${name})`,
     json: true,
   });
@@ -88,7 +106,7 @@ async function queryBatch<T>(
     client,
     spec.name,
     { query: `query ${spec.name}(${declarations.join(', ')}) { ${fields.join(' ')} } ${spec.fragments}`, variables },
-    apart,
+    (failure) => handled(failure, batch.length, apart),
   );
   return batch.map((_, index) => data[`a${index}`] ?? null);
 }
@@ -96,20 +114,52 @@ async function queryBatch<T>(
 const batchesOf = <T>(items: readonly T[], size: number): T[][] =>
   Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size));
 
-/** Runs the query over `items` in batches and returns each item's field, null for a missing or blocked repository. */
-export async function queryEach<T>(client: HttpClient, items: readonly T[], spec: AliasedQuery<T>): Promise<unknown[]> {
-  const results = await Promise.all(
-    batchesOf(items, spec.batchSize).map((batch) => queryBatch(client, batch, spec, false)),
-  );
-  return results.flat();
-}
-
 /** An item's field, or the error of the answer to the item read alone. */
 export type ItemAnswer = { field: unknown } | { error: RequestError };
 
 /**
- * Runs the query as queryEach does, but reads a batch that GraphQL refuses or that answers over the cap again one item
- * at a time, so one item's answer cannot fail the others; an item that fails alone gives its error, unless every item of
+ * Reads a batch whose items start at index `first` of the query's items, and a batch that fails as `handled` says again
+ * in halves down to single items; a server error of an item read alone stops the run naming the item.
+ */
+async function readInHalves<T>(
+  { client, spec, apart }: { client: HttpClient; spec: AliasedQuery<T>; apart: boolean },
+  batch: readonly T[],
+  first: number,
+): Promise<ItemAnswer[]> {
+  try {
+    return (await queryBatch(client, batch, spec, apart)).map((field) => ({ field }));
+  } catch (error) {
+    if (!handled(error, batch.length, apart))
+      throw serverError(error)
+        ? new RequestError(`${error.message} for item ${first + 1} read alone`, { cause: error })
+        : error;
+    if (batch.length === 1) return [{ error }];
+    const middle = Math.ceil(batch.length / 2);
+    const halves = await Promise.all([
+      readInHalves({ client, spec, apart }, batch.slice(0, middle), first),
+      readInHalves({ client, spec, apart }, batch.slice(middle), first + middle),
+    ]);
+    return halves.flat();
+  }
+}
+
+/** Runs the query over `items` in batches and returns each item's field, null for a missing or blocked repository. */
+export async function queryEach<T>(client: HttpClient, items: readonly T[], spec: AliasedQuery<T>): Promise<unknown[]> {
+  const results = await Promise.all(
+    batchesOf(items, spec.batchSize).map((batch, index) =>
+      readInHalves({ client, spec, apart: false }, batch, index * spec.batchSize),
+    ),
+  );
+  // Read without `apart`, an item gives its field or stops the run.
+  return results.flat().map((read) => {
+    if ('error' in read) throw read.error;
+    return read.field;
+  });
+}
+
+/**
+ * Runs the query as queryEach does, but also reads a batch that GraphQL refuses or that answers over the cap again in
+ * halves, so one item's answer cannot fail the others; an item that fails alone gives its error, unless every item of
  * the batch fails alone with an error answer.
  */
 export async function queryEachApart<T>(
@@ -117,20 +167,14 @@ export async function queryEachApart<T>(
   items: readonly T[],
   spec: AliasedQuery<T>,
 ): Promise<ItemAnswer[]> {
-  const read = async (batch: readonly T[]): Promise<ItemAnswer[]> => {
-    try {
-      return (await queryBatch(client, batch, spec, true)).map((field) => ({ field }));
-    } catch (error) {
-      if (!(error instanceof AnswerError || error instanceof BodyCapError)) throw error;
-      if (batch.length === 1) return [{ error }];
-      const answers = (await Promise.all(batch.map((item) => read([item])))).flat();
-      const refused = answers.flatMap((single) =>
-        'error' in single && single.error instanceof AnswerError ? [single.error] : [],
-      );
-      // An error answer that every item gives alone comes from the query, not from one item, so it stops the run.
-      if (refused.length === answers.length) throw refused[0];
-      return answers;
-    }
+  const read = async (batch: readonly T[], index: number): Promise<ItemAnswer[]> => {
+    const answers = await readInHalves({ client, spec, apart: true }, batch, index * spec.batchSize);
+    const refused = answers.flatMap((single) =>
+      'error' in single && single.error instanceof AnswerError ? [single.error] : [],
+    );
+    // An error answer that every item gives alone comes from the query, not from one item, so it stops the run.
+    if (batch.length > 1 && refused.length === answers.length) throw refused[0];
+    return answers;
   };
   return (await Promise.all(batchesOf(items, spec.batchSize).map(read))).flat();
 }
