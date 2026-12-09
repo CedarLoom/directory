@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Kind, Row } from '../data-types.ts';
-import { relatedItems } from './related-items.ts';
+import { relatedByItem, relatedItems } from './related-items.ts';
 
 function row(kind: Kind, id: string, tags: string[], score?: number): Row {
   const facts = { licenseClass: 'none', fit: 'overlaps', listedOfficial: false, archived: false } as const;
@@ -37,6 +37,8 @@ it('lists up to 8 other items by shared tags, then score, then name', () => {
   ]);
 });
 
-it('lists none for an item that shares no tag', () => {
-  expect(relatedItems(rows, { kind: 'skill', id: 'lonely', tags: ['nothing'] })).toEqual([]);
+it('leaves out an item that shares no tag', () => {
+  const related = relatedByItem([...rows, row('skill', 'lonely', ['nothing'])]);
+  expect(related['skill/lonely']).toBeUndefined();
+  expect(related['skill/unrelated']?.map(({ id }) => id)).toEqual(['three']);
 });

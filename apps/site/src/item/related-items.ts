@@ -1,4 +1,4 @@
-import type { ItemRecord, Kind, Row } from '../data-types.ts';
+import type { Kind, Row } from '../data-types.ts';
 
 export interface RelatedItem {
   readonly kind: Kind;
@@ -9,7 +9,7 @@ export interface RelatedItem {
 const shownRelated = 8;
 
 /** Up to 8 other items that share the most tags with the item, then the higher score, then the name; none without a shared tag. */
-export function relatedItems(rows: readonly Row[], item: Pick<ItemRecord, 'kind' | 'id' | 'tags'>): RelatedItem[] {
+export function relatedItems(rows: readonly Row[], item: Pick<Row, 'kind' | 'id' | 'tags'>): RelatedItem[] {
   const tags = new Set(item.tags);
   return (
     rows
@@ -27,4 +27,14 @@ export function relatedItems(rows: readonly Row[], item: Pick<ItemRecord, 'kind'
       .slice(0, shownRelated)
       .map(({ row: { kind, id, name } }) => ({ kind, id, name }))
   );
+}
+
+/** The related items of each listed item with any, by `kind/id`, selected once per build. */
+export function relatedByItem(rows: readonly Row[]): Record<string, RelatedItem[]> {
+  const byItem: Record<string, RelatedItem[]> = {};
+  for (const row of rows) {
+    const related = relatedItems(rows, row);
+    if (related.length > 0) byItem[`${row.kind}/${row.id}`] = related;
+  }
+  return byItem;
 }

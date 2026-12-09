@@ -12,6 +12,7 @@ import { codeUses } from './src/code-use.ts';
 import type { IndexFile, ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
+import { relatedByItem } from './src/item/related-items.ts';
 import { isListedRow, kindPaths } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
@@ -22,7 +23,7 @@ function readJson(path: string): unknown {
 
 /**
  * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
- * and selects the front page tiles, grades the flags and reads whether each item runs code from them.
+ * and selects the front page tiles and each item's related items, grades the flags and reads whether each item runs code from them.
  */
 function validatedData() {
   const paths = readdirSync(dataFolder, { recursive: true, encoding: 'utf8' })
@@ -55,13 +56,14 @@ function validatedData() {
   return {
     items,
     tiles: frontTiles(tileItems, runAt),
+    related: relatedByItem(items),
     summaries,
     uses: codeUses(records),
     installs: skillInstalls(items),
   };
 }
 
-const { items, tiles, summaries, uses, installs } = validatedData();
+const { items, tiles, related, summaries, uses, installs } = validatedData();
 const pages = [
   '/',
   '/method/',
@@ -83,6 +85,7 @@ export default defineConfig({
     'import.meta.env.CODE_USES': JSON.stringify(uses),
     'import.meta.env.SKILL_INSTALLS': JSON.stringify(installs),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
+    'import.meta.env.RELATED_ITEMS': JSON.stringify(related),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },
