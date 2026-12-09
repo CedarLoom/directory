@@ -68,6 +68,7 @@ const pages = [
   '/',
   '/method/',
   '/for-agents/',
+  '/check/',
   ...Object.values(kindPaths).map((path) => `/${path}/`),
   ...items.map((item) => `/${kindPaths[item.kind]}/${item.id}/`),
 ].map((path) => ({ path, prerender: { enabled: true } }));

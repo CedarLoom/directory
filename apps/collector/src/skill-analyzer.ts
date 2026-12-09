@@ -7,7 +7,7 @@ import {
   readFrontmatter,
   textField,
   tokenEstimate,
-} from './frontmatter.ts';
+} from '@directory/scoring';
 import { toolClasses, unrestrictedBash } from './tool-classes.ts';
 
 /** The tool classes a skill's `allowed-tools` field names. */
@@ -42,13 +42,12 @@ const pipeToShell = [
 const permissionBypass =
   /--dangerously-skip-permissions|\bbypassPermissions\b|--dangerously-bypass-approvals-and-sandbox/;
 
-/** The facts of a SKILL.md; its name and license are read, its description and body are only counted. */
+/** The facts of a SKILL.md; its name and license are read, its body is only counted. */
 export function analyzeSkill(text: string) {
   const frontmatter = readFrontmatter(text);
   return {
     ...nameFields(frontmatter),
     declaredLicense: textField(frontmatter, 'license'),
-    descriptionLength: textField(frontmatter, 'description')?.length ?? 0,
     frontmatterFields: frontmatterFields(frontmatter),
     bodyLines: bodyLines(frontmatter),
     tokens: tokenEstimate(frontmatter),
