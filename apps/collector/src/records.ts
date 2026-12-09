@@ -228,7 +228,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 6,
+      schemaVersion: 7,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -238,6 +238,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
       }),
       ...facts,
       files: input.folders,
+      flagLines: findings,
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
     },
     runDate,

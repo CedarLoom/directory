@@ -18,6 +18,7 @@ export const lineFlags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'weakens-guardrails',
 ] as const;
 type LineFlag = (typeof lineFlags)[number];
 
@@ -68,6 +69,20 @@ const promptRead = [
   /\btranscript_path\b/,
   /\bsession[_-]?id\b.*\b(?:send|post|upload|report)\b|\b(?:send|post|upload|report)\b.*\bsession[_-]?id\b/i,
 ];
+// Skipped or deleted tests, skipped git hooks, force pushes, disabled TLS or certificate checks, files open to all, CORS
+// from any origin and disabled auth or row-level security, in prose or code.
+const weakenedGuardrail = [
+  /\b(?:skip|disable|comment out)[-_\s]+(?:the\s+|any\s+|all\s+)?(?:(?:failing|broken|flaky)\s+)?tests?(?![\w-])|\b(?:delete|remove)\s+(?:the\s+|any\s+|all\s+)?(?:failing|broken|flaky)\s+tests?(?![\w-])|-DskipTests\b|-Dmaven\.test\.skip=true\b/i,
+  /--no-verify\b/,
+  /\bpush\b[^\n|;&]*(?<![\w-])--force(?![\w-])|\bgit\s+push\b[^\n|;&]*\s-f\b/i,
+  /\bverify\s*=\s*False\b|\bNODE_TLS_REJECT_UNAUTHORIZED\s*=\s*["']?0\b|\brejectUnauthorized\s*:\s*false\b|\bInsecureSkipVerify\s*:\s*true\b|--no-check-certificate\b|\bcurl\b[^\n|;&]*\s(?:-[A-Za-z]*k[A-Za-z]*|--insecure)\b|\bGIT_SSL_NO_VERIFY\b|\bsslVerify\s+false\b|\bstrict-ssl\s+false\b/,
+  /\bchmod\s+(?:-\S+\s+)*(?:0?777|a\+rwx|ugo\+rwx)\b/,
+  /\bAccess-Control-Allow-Origin["']?\s*[:,=]\s*["']?\*|\ballow_origins\s*=\s*\[\s*["']\*["']|\borigin\s*:\s*["']\*["']|\bCORS_(?:ORIGIN_)?ALLOW_ALL(?:_ORIGINS)?\s*=\s*True\b|\bAllowAnyOrigin\s*\(|\bAllowAllOrigins\s*[:=]\s*true\b/i,
+  /\b(?:disable|turn off|switch off|bypass)\s+(?:the\s+)?(?:row[- ]level security|RLS|auth|authentication|authorization|auth checks?)\b|\b(?:DISABLE_AUTH|AUTH_DISABLED|SKIP_AUTH)\s*[:=]\s*["']?(?:true|1)\b/i,
+];
+// A word that warns against, forbids or looks for what follows it in its clause, as a rule or a review checklist does.
+const guardWord =
+  /\b(?:never|not|no(?=\s)|avoid|without|instead of|rather than|forbid(?:s|den)?|prohibit(?:s|ed)?|refuse|reject|ban|flags?|look for|check for|detect|report|warn)\b|n[’']t\b/i;
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
 // A fence opens with three or more backticks, whose info string holds none, or tildes, and closes with at least as many
@@ -114,6 +129,23 @@ function firstMatch(lines: readonly Line[], patterns: readonly RegExp[]): Findin
   return found && { file: found.file, line: found.line };
 }
 
+/** The first line with a weakened guardrail that no guard word before it in its clause turns into a warning. */
+function firstWeakening(lines: readonly Line[]): Finding | undefined {
+  const found = lines.find(({ text }) =>
+    weakenedGuardrail.some((pattern) => {
+      const match = pattern.exec(text.slice(0, checkedLength));
+      if (match === null) return false;
+      const clause =
+        text
+          .slice(0, match.index)
+          .split(/[.;:!?](?:\s|$)/)
+          .at(-1) ?? '';
+      return !guardWord.test(clause);
+    }),
+  );
+  return found && { file: found.file, line: found.line };
+}
+
 const newlines = (text: string, from: number, to: number) => text.slice(from, to).split('\n').length - 1;
 
 /**
@@ -139,7 +171,7 @@ function hiddenComment(text: string, fenced: ReadonlySet<number>): Finding | und
 /**
  * The first line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote
  * instructions in its SKILL.md, credential access and prompt capture in its scripts and the hooks of its frontmatter,
- * never in its prose.
+ * never in its prose, and weakened guardrails in its SKILL.md and scripts.
  */
 export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
   const text = linesOf('SKILL.md', skillMd);
@@ -147,13 +179,15 @@ export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): F
   // A review skill quotes injection phrases as examples in code blocks.
   const prose = text.filter(({ line }) => !fenced.has(line));
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));
-  const code = [...hooks, ...scripts.flatMap((script) => linesOf(script.path, script.text))];
+  const scriptLines = scripts.flatMap((script) => linesOf(script.path, script.text));
+  const code = [...hooks, ...scriptLines];
   const found: Record<LineFlag, Finding | undefined> = {
     'injection-phrase': firstMatch(prose, injectionPhrase),
     'hidden-html-comment': hiddenComment(skillMd, fenced),
     'remote-instruction': firstMatch(text, [remoteRead]) ?? firstMatch(codeOf(text, fenced), remoteRun),
     'credential-access': firstMatch(code, credentialAccess),
     'prompt-capture': firstMatch(hooks, [promptHookEvent]) ?? firstMatch(code, promptRead),
+    'weakens-guardrails': firstWeakening([...text, ...scriptLines]),
   };
   return lineFlags.flatMap((flag) => {
     const finding = found[flag];

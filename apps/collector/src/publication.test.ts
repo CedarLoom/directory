@@ -32,6 +32,7 @@ const report: RunReport = {
       'remote-instruction': 0,
       'credential-access': 0,
       'prompt-capture': 0,
+      'weakens-guardrails': 0,
     },
     flagged: [],
   },

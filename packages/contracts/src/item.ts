@@ -137,7 +137,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6;
+    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -154,7 +154,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -220,6 +220,11 @@ function manifestFactsRequireV3(
   for (const key of ['engineRange', 'optionalDependencies'] as const)
     if (record[key] !== undefined)
       context.addIssue({ code: 'custom', message: `\`${key}\` requires schemaVersion 3.`, path: [key] });
+}
+
+function flagLinesRequireV7(record: { schemaVersion: number; flagLines?: unknown }, context: z.RefinementCtx): void {
+  if (record.schemaVersion < 7 && record.flagLines !== undefined)
+    context.addIssue({ code: 'custom', message: '`flagLines` requires schemaVersion 7.', path: ['flagLines'] });
 }
 
 // Token figures are estimates: characters divided by 4.
@@ -326,9 +331,9 @@ export const skillRecord = z
   .strictObject({
     ...common,
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6])
+      .literal([1, 2, 3, 4, 5, 6, 7])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; the collector writes 6.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds the flag `weakens-guardrails` and `flagLines`; the collector writes 7.',
       ),
     provenance: z.array(sourceId),
     kind: z.literal('skill'),
@@ -354,6 +359,12 @@ export const skillRecord = z
       .describe(
         'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
       ),
+    flagLines: z
+      .array(z.strictObject({ flag, file: z.string().min(1).max(256), line: z.int().min(1) }))
+      .optional()
+      .describe(
+        'Per flag of a line check, the first match: the file in the skill folder and its line number, never its text.',
+      ),
   })
   .superRefine(closedGatesScoreNothing)
   .superRefine(skillsShSourceRequiresV3)
@@ -367,6 +378,8 @@ export const skillRecord = z
       'prompt-capture',
     ]),
   )
+  .superRefine(flagsFrom(7, ['weakens-guardrails']))
+  .superRefine(flagLinesRequireV7)
   .superRefine(fitReasonFrom(5));
 
 export const agentRecord = z

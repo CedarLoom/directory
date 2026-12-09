@@ -18,9 +18,24 @@ import {
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 
-/** Each flag with its severity under the rubric that scored the item, the most serious first. */
-function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {
+type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['flagLines']>[number];
+
+/** Where a line check matched: the file in the skill folder and the line. */
+function FlagLineAt({ file, line }: FlagLine) {
+  return (
+    <Text span size="sm" c="dimmed" display="block">
+      <Trans id="item.flagLine">
+        {file}, line {line}
+      </Trans>
+    </Text>
+  );
+}
+
+/** Each flag with its severity under the rubric that scored the item, the most serious first, and where it matched. */
+function Flags({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
+  const { flags } = record;
+  const flagLines = record.kind === 'skill' ? (record.flagLines ?? []) : [];
   const graded = flags
     .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
     .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
@@ -35,12 +50,18 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
         </Text>
       ) : (
         <ul className="flag-list" role="list">
-          {graded.map(({ flag, severity }) => (
-            <li key={flag}>
-              <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
-              <span>{i18n._(flagLabels[flag])}</span>
-            </li>
-          ))}
+          {graded.map(({ flag, severity }) => {
+            const at = flagLines.find((found) => found.flag === flag);
+            return (
+              <li key={flag}>
+                <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
+                <span>
+                  {i18n._(flagLabels[flag])}
+                  {at !== undefined && <FlagLineAt {...at} />}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
       <Text size="sm" c="dimmed">
@@ -259,7 +280,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
           <CodexSupport kind={record.kind} />
         )}
       </dl>
-      <Flags flags={record.flags} rubric={rubric} />
+      <Flags record={record} rubric={rubric} />
     </aside>
   );
 }

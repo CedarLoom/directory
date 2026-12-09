@@ -482,6 +482,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       'remote-instruction': 0,
       'credential-access': 0,
       'prompt-capture': 0,
+      'weakens-guardrails': 0,
     },
   });
 });
@@ -523,6 +524,7 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
       'remote-instruction': 1,
       'credential-access': 1,
       'prompt-capture': 1,
+      'weakens-guardrails': 0,
     },
     flagged: [
       ['capture', 'prompt-capture', 'SKILL.md', 5],
@@ -2002,6 +2004,7 @@ const expectedFacts = [
     allowedTools: ['read', 'bash'],
     codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
+    flagLines: [{ flag: 'injection-phrase', file: 'SKILL.md', line: 3 }],
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
   },
   {
@@ -2240,8 +2243,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '2.3.0', total: 54 },
-        { date: '2027-02-10', rubric: '2.3.0', total: 52 },
+        { date: '2026-11-16', rubric: '2.4.0', total: 54 },
+        { date: '2027-02-10', rubric: '2.4.0', total: 52 },
       ],
     },
   });
@@ -2271,11 +2274,11 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 4, skill: 6, 'mcp-server': 3 },
+    schemaVersions: { ...versions(2), plugin: 4, skill: 7, 'mcp-server': 3 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '2.0.0',
-      skill: '2.3.0',
+      skill: '2.4.0',
       agent: '1.1.0',
       hook: '1.1.0',
       'mcp-server': '2.0.0',

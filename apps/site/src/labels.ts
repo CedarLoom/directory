@@ -182,6 +182,11 @@ export const flagLabels = {
     id: 'flag.prompt-capture',
     message: 'Has a hook on each prompt, or scripts or hooks that read the transcript or send the session id.',
   }),
+  'weakens-guardrails': msg({
+    id: 'flag.weakens-guardrails',
+    message:
+      'Says to skip tests or git hooks, force a push, turn off TLS checks, open files or CORS to all, or turn off auth or row-level security.',
+  }),
   'agent-inherits-all-tools': msg({
     id: 'flag.agent-inherits-all-tools',
     message: 'Declares no tools, so it can use every tool of the session.',
