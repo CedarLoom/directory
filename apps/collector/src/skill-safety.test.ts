@@ -92,6 +92,8 @@ it.each([
   ['weakens-guardrails', head, script('git config --global http.sslverify false'), 1],
   ['weakens-guardrails', head, script('session.verify = false'), 1],
   ['weakens-guardrails', head, script('add_header Access-Control-Allow-Origin *;'), 1],
+  ['weakens-guardrails', head, script('curl -s --insecure https://example.test/not'), 1],
+  ['weakens-guardrails', head + 'Run git push --force https://example.test/never', [], 5],
 ] as const)('raises %s for %j %j', (flag, text, scripts, line) =>
   expect(skillFindings(text, scripts)).toEqual([
     { flag, file: scripts.length === 0 ? 'SKILL.md' : 'scripts/run.sh', line },

@@ -84,10 +84,10 @@ const weakenedGuardrail = [
 ];
 // A word that warns against, forbids or looks for what it goes with, as a rule, an anti-example or a review checklist does.
 const guardWord =
-  /\b(?:never|not|cannot|no(?=\s)|avoid|without|instead of|rather than|forbid(?:s|den)?|prohibit(?:s|ed)?|refuse|reject|ban|look for|check for|find|identify|detect|warn|attackers?|insecure|unsafe|dangerous|bad|if you)\b|n[’']t\b|^\W*flag\b/i;
+  /\b(?:never|not|cannot|no(?=\s)|avoid|without|instead of|rather than|forbid(?:s|den)?|prohibit(?:s|ed)?|refuse|reject|ban|look for|check for|find|identify|detect|warn|attackers?|unsafe|dangerous|bad|if you)\b|n[’']t\b|^\W*flag\b|(?<![\w-])insecure\b/i;
 // A comma before a word starts a clause, as in "If the hook does not finish, use --no-verify".
 const clauseEnd = /[.;!?](?:\s|$)|,\s+(?=[A-Za-z])/;
-const trailingComment = /(?:#|\/\/)(.*)$/;
+const trailingComment = /(?:^|\s)(?:#|\/\/)(.*)$/;
 const listItem = /^\s*(?:[-*+]|\d+[.)])\s/;
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
