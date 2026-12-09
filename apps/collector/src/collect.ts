@@ -33,6 +33,7 @@ import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, manifestPath } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
+import { lineFlags } from './skill-safety.ts';
 import {
   currentSkillsSh,
   matchSkillsSh,
@@ -42,7 +43,7 @@ import {
   skillsShMetrics,
 } from './skills-sh.ts';
 import { inspectPlaces } from './place-inspection.ts';
-import type { RunReport } from './run-report.ts';
+import { lineFlagRun, type RunReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 import { readSummarySources, summarySourceKey } from './summary-sources.ts';
 import { searchTopics } from './topic-search.ts';
@@ -545,9 +546,9 @@ function skillInput(
   if (read === undefined || text === undefined) return undefined;
   // An internal skill stays out of the index, as the skills CLI does not show it, and frees its place.
   if (internalSkill(text)) return 'refused';
-  const { folders, tests, licenseFiles } = read;
+  const { folders, scripts, tests, licenseFiles } = read;
   return {
-    input: { kind: 'skill', candidate, facts, text, folders, tests, licenseFile: licenseFiles.length > 0 },
+    input: { kind: 'skill', candidate, facts, text, scripts, folders, tests, licenseFile: licenseFiles.length > 0 },
     licenseFiles,
   };
 }
@@ -1086,7 +1087,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 9,
+    schemaVersion: 10,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,
@@ -1095,7 +1096,17 @@ function buildReport(
     items: countByKind(data.records),
     sources: data.sources,
     summaries: data.summaries,
+    lineFlags: lineFlagReport(data.records),
   };
+}
+
+/** The count of items each line check flagged and, per flagged item, where it matched. */
+function lineFlagReport(records: readonly ItemRecord[]): RunReport['lineFlags'] {
+  const flagged = records.flatMap(({ id, findings }) => findings.map((finding) => Object.assign({ id }, finding)));
+  const counts = Object.fromEntries(
+    lineFlags.map((flag) => [flag, flagged.filter((finding) => finding.flag === flag).length]),
+  );
+  return lineFlagRun.parse({ counts, flagged });
 }
 
 /** Reads the sources, topic search, previous skills and repository facts before plugin and skill inspection. */

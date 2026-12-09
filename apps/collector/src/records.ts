@@ -31,6 +31,7 @@ import { receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill } from './skill-analyzer.ts';
+import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
 export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
 
@@ -45,6 +46,8 @@ export interface ItemRecord {
   repository: string;
   owner: string;
   value: RecordValue & { score: Score };
+  /** Where each line check of a skill matched, for the run report. */
+  findings: Flagged[];
 }
 
 /**
@@ -67,7 +70,7 @@ export type RecordInput = {
       components: ComponentReads;
       source: { kind: SourceKind; pin: Pin };
     }
-  | { kind: 'skill'; text: string; folders: SkillFolders; tests: boolean; licenseFile: boolean }
+  | { kind: 'skill'; text: string; scripts: SkillFile[]; folders: SkillFolders; tests: boolean; licenseFile: boolean }
   | { kind: 'mcp-server'; mcpServer: McpServerFacts }
 );
 type InputOf<K extends ItemKind> = Extract<RecordInput, { kind: K }>;
@@ -204,7 +207,7 @@ function copyFrom({ owner, repo, path, ref }: GitHubLocation, headSha: string | 
   return commit === undefined ? {} : { copyFrom: { repository: `${owner}/${repo}`, path, commit } };
 }
 
-function skill(input: InputOf<'skill'>, runDate: string) {
+function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flagged[]) {
   const analysis = analyzeSkill(input.text);
   // The scoring-only facts stay out of the record.
   const {
@@ -217,7 +220,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     ...facts
   } = analysis;
   const assessment = skillAssessment(
-    { ...analysis, scripts: input.folders.scripts, tests: input.tests },
+    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
     skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
   );
@@ -225,7 +228,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 5,
+      schemaVersion: 6,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -251,21 +254,12 @@ function mcpServer(input: InputOf<'mcp-server'>, runDate: string) {
   );
 }
 
-function recordValue(input: RecordInput, runDate: string): ItemRecord['value'] {
-  if (input.kind === 'plugin') return plugin(input, runDate);
-  if (input.kind === 'skill') return skill(input, runDate);
-  return mcpServer(input, runDate);
-}
-
 /** Builds the record of one item and parses it with its contract; a refused record throws a ZodError. */
 export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   const { id, location } = input.candidate;
-  return {
-    kind: input.kind,
-    id,
-    location,
-    repository: repositoryId(location),
-    owner: location.owner,
-    value: recordValue(input, runDate),
-  };
+  const base = { kind: input.kind, id, location, repository: repositoryId(location), owner: location.owner };
+  if (input.kind === 'plugin') return { ...base, value: plugin(input, runDate), findings: [] };
+  if (input.kind === 'mcp-server') return { ...base, value: mcpServer(input, runDate), findings: [] };
+  const findings = skillFindings(input.text, input.scripts);
+  return { ...base, value: skill(input, runDate, findings), findings };
 }

@@ -337,4 +337,13 @@ describe('skills.sh versioning', () => {
       skillRecord.safeParse({ ...skill, schemaVersion: 3, flags: ['pipe-to-shell'] }).error?.issues,
       skillRecord.safeParse({ ...skill, schemaVersion: 4, flags: ['pipe-to-shell'] }).success,
     ]).toMatchObject([[{ code: 'custom', path: ['flags', 0] }], true]));
+
+  it('requires skillRecord v6 for the flags of hidden instructions and data access', () => {
+    const unassessed = { ...skill, cedarloomFit: { label: 'not-assessed', tags: [] } };
+    expect([
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 5, flags: ['scripts-present', 'prompt-capture'] }).error
+        ?.issues,
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 6, flags: ['prompt-capture'] }).success,
+    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
+  });
 });

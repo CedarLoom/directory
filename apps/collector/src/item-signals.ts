@@ -2,6 +2,7 @@ import { officialMarketplace, type Pin, type SourceKind } from '@directory/contr
 import type { pluginFileSignals, Scorable, skillFileSignals } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
+import { type Flagged, lineFlags } from './skill-safety.ts';
 
 type Flag = Scorable['flags'][number];
 
@@ -23,6 +24,7 @@ export function skillAssessment(
     hiddenUnicode: boolean;
     pipeToShell: boolean;
     permissionBypass: boolean;
+    findings: readonly Flagged[];
   },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
@@ -34,6 +36,7 @@ export function skillAssessment(
       ['hidden-unicode', facts.hiddenUnicode],
       ['pipe-to-shell', facts.pipeToShell],
       ['permission-bypass', facts.permissionBypass],
+      ...lineFlags.map((flag) => [flag, facts.findings.some((found) => found.flag === flag)] as const),
     ]),
   };
 }

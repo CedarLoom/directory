@@ -116,14 +116,25 @@ export function readFrontmatter(text: string): Frontmatter {
   return { fields: readFields(split.block), metadataLength: split.block.length, body: split.body };
 }
 
-/** The lines of the block map under the top-level key `map` without its indent, and without blank and comment lines. */
-function mapLines(block: string, map: string): string[] {
-  const lines = block.split(/\r?\n/);
+const blankOrComment = (line: string) => line.trim() === '' || commentLine.test(line);
+
+/** The lines of the block map under the top-level key `map` with their indent, each by its line number in the file. */
+export function mapBlock(text: string, map: string): { line: number; text: string }[] {
+  const lines = (splitFrontmatter(text)?.block ?? '').split(/\r?\n/);
   const start = lines.findIndex((line) => keyLine.exec(line)?.[1] === map);
   if (start === -1) return [];
-  const nested = lines.slice(start + 1).filter((line) => line.trim() !== '' && !commentLine.test(line));
-  const end = nested.findIndex((line) => !/^[ \t]/.test(line));
-  const own = end === -1 ? nested : nested.slice(0, end);
+  const end = lines.findIndex((line, index) => index > start && !blankOrComment(line) && !/^[ \t]/.test(line));
+  // The block starts on the line after the opening `---`, the file's line 2.
+  return lines
+    .slice(start + 1, end === -1 ? undefined : end)
+    .map((line, index) => ({ line: start + index + 3, text: line }));
+}
+
+/** The lines of the block map under the top-level key `map` without its indent, and without blank and comment lines. */
+function mapLines(text: string, map: string): string[] {
+  const own = mapBlock(text, map)
+    .map((line) => line.text)
+    .filter((line) => !blankOrComment(line));
   const indent = /^[ \t]*/.exec(own[0] ?? '')?.[0] ?? '';
   return own.filter((line) => line.startsWith(indent)).map((line) => line.slice(indent.length));
 }
@@ -134,7 +145,7 @@ function mapLines(block: string, map: string): string[] {
  */
 export function mapValue(text: string, map: string, key: string): string | undefined {
   // A line of a deeper map still starts with a blank, which no key line does.
-  const lines = mapLines(splitFrontmatter(text)?.block ?? '', map);
+  const lines = mapLines(text, map);
   return lines
     .map((line) => keyLine.exec(line))
     .find((found) => found?.[1] === key)?.[2]

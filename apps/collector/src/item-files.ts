@@ -4,6 +4,8 @@ import type { GitHubLocation } from './github-location.ts';
 import type { HttpClient } from './http-client.ts';
 import { detectedLicenseFileNames, licenseFileNames } from './license-class.ts';
 import { blob, expression, type FileRead, fileRead } from './repository-tree.ts';
+import type { SkillFile } from './skill-safety.ts';
+
 const subdirectory = z.object({
   entries: z
     .array(
@@ -15,7 +17,12 @@ const subdirectory = z.object({
     )
     .optional(),
 });
-const answer = z.object({ file: blob, directory: subdirectory.nullable().optional() }).nullable();
+const scriptFolder = z.object({
+  entries: z.array(z.object({ name: z.string(), type: z.string(), object: blob.nullable().optional() })).optional(),
+});
+const answer = z
+  .object({ file: blob, directory: subdirectory.nullable().optional(), scripts: scriptFolder.nullable().optional() })
+  .nullable();
 
 /** Files a skill bundles beside SKILL.md, by folder. */
 export interface SkillFolders {
@@ -27,6 +34,8 @@ export interface SkillFolders {
 export interface ItemFile {
   file: FileRead;
   folders: SkillFolders;
+  /** The texts of the files in the location's scripts folder; a binary file or one over the size cap is left out. */
+  scripts: SkillFile[];
   /** The location holds an evals, tests or test folder. */
   tests: boolean;
   /** The names of the location's license files. */
@@ -45,9 +54,19 @@ function folders(directory: z.infer<typeof subdirectory> | null | undefined): Sk
   return { scripts: count('scripts'), references: count('references'), assets: count('assets') };
 }
 
+function scriptTexts(folder: z.infer<typeof scriptFolder> | null | undefined): SkillFile[] {
+  return (folder?.entries ?? []).flatMap(({ name, type, object }) => {
+    if (type !== 'blob') return [];
+    // shortcut: a script over the size cap goes unchecked, so padding hides it; flag such a script if the live runs show them.
+    const read = fileRead(object ?? undefined);
+    return read === 'too-large' || read.text === undefined ? [] : [{ path: `scripts/${name}`, text: read.text }];
+  });
+}
+
 /**
  * Reads one file of each location, such as a skill's SKILL.md or a README, 25 to a query.
- * With `folders` it also counts the files in the location's scripts, references and assets folders and looks for tests.
+ * With `folders` it also counts the files in the location's scripts, references and assets folders, reads the scripts
+ * and looks for tests.
  */
 export async function readItemFiles(
   client: HttpClient,
@@ -56,18 +75,23 @@ export async function readItemFiles(
 ): Promise<ItemFile[]> {
   const folderField = (variable: (name: string) => string) =>
     withFolders
-      ? `directory: object(expression: ${variable('directory')}) { ... on Tree { entries { name type object { ... on Tree { entries { type } } } } } }`
+      ? `directory: object(expression: ${variable('directory')}) { ... on Tree { entries { name type object { ... on Tree { entries { type } } } } } } scripts: object(expression: ${variable('scripts')}) { ... on Tree { entries { name type object { ... on Blob { text isTruncated } } } } }`
       : '';
   const answers = await queryEach(client, targets, {
     name: withFolders ? 'SkillFiles' : 'ItemFiles',
-    variables: { owner: 'String!', name: 'String!', file: 'String!', ...(withFolders ? { directory: 'String!' } : {}) },
+    variables: {
+      owner: 'String!',
+      name: 'String!',
+      file: 'String!',
+      ...(withFolders ? { directory: 'String!', scripts: 'String!' } : {}),
+    },
     field: (variable) =>
       `repository(owner: ${variable('owner')}, name: ${variable('name')}) { file: object(expression: ${variable('file')}) { ... on Blob { text isTruncated } } ${folderField(variable)} }`,
     values: ({ location, file }) => ({
       owner: location.owner,
       name: location.repo,
       file: expression(location, file),
-      ...(withFolders ? { directory: expression(location, '') } : {}),
+      ...(withFolders ? { directory: expression(location, ''), scripts: expression(location, 'scripts') } : {}),
     }),
     fragments: '',
     batchSize: 25,
@@ -79,6 +103,7 @@ export async function readItemFiles(
     return {
       file: fileRead(read?.file),
       folders: folders(read?.directory),
+      scripts: scriptTexts(read?.scripts),
       tests,
       licenseFiles: licenseFileNames(entries),
       detectedLicenseFiles: detectedLicenseFileNames(entries),

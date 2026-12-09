@@ -74,6 +74,7 @@ const skillFacts = {
   hiddenUnicode: false,
   pipeToShell: false,
   permissionBypass: false,
+  findings: [],
 };
 
 const skillFile = {
