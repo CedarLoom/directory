@@ -12,11 +12,16 @@ const schemes = [
 const notFoundStatus = 'Failed to load resource: the server responded with a status of 404 (Not Found)';
 
 for (const path of sitePages) {
-  test(`${path} loads without a policy violation, an error or a data request`, async ({ page }) => {
+  test(`${path} loads without a policy violation, an error, a data request or storage access`, async ({ page }) => {
     const { problems } = await watch(page);
     await page.goto(path);
     await hydrated(page);
     expect(problems.filter((problem) => problem !== `console: ${notFoundStatus}`)).toEqual([]);
+  });
+
+  test(`${path} links the privacy page in its footer`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('footer').getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/');
   });
 
   for (const width of widths) {

@@ -1,11 +1,11 @@
 import '../styles.ts';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { Anchor, ColorSchemeScript, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';
+import { Anchor, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { SiteFrame } from '../layout/SiteFrame.tsx';
-import { colorSchemeKey, SiteProviders } from '../layout/SiteProviders.tsx';
+import { SiteProviders } from '../layout/SiteProviders.tsx';
 import { pageColors } from '../theme/theme.generated.ts';
 
 export const Route = createRootRoute({
@@ -37,6 +37,17 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 });
 
+const colorSchemeScript =
+  "document.documentElement.dataset.mantineColorScheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';";
+
+// The router keeps scroll positions in sessionStorage; an in-memory stand-in keeps them while the page is open.
+const memorySessionStorageScript = `var items = new Map();
+Object.defineProperty(window, 'sessionStorage', { value: {
+  getItem: function (key) { return items.has(key) ? items.get(key) : null; },
+  setItem: function (key, value) { items.set(key, String(value)); },
+  removeItem: function (key) { items.delete(key); }
+} });`;
+
 function Shell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" {...mantineHtmlProps}>
@@ -45,7 +56,9 @@ function Shell({ children }: { children: ReactNode }) {
         {/* The browser bar takes the page color, as on the other CedarLoom sites. Not in head(): HeadContent keeps one meta per name. */}
         <meta name="theme-color" content={pageColors.light} media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content={pageColors.dark} media="(prefers-color-scheme: dark)" />
-        <ColorSchemeScript defaultColorScheme="auto" localStorageKey={colorSchemeKey} />
+        {/* Mantine's ColorSchemeScript reads localStorage; this one sets the system scheme before the page paints. */}
+        <script>{colorSchemeScript}</script>
+        <script>{memorySessionStorageScript}</script>
       </head>
       <body>
         <SiteProviders>

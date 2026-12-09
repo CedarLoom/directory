@@ -13,6 +13,7 @@ export const sitePages = [
   '/method/',
   '/for-agents/',
   '/check/',
+  '/privacy/',
   '/no-such-page/',
 ];
 
@@ -31,12 +32,33 @@ export async function expectNoAxeViolations(page: Page): Promise<void> {
   expect(results.violations).toEqual([]);
 }
 
-/** Collects what a page must never do: break its Content-Security-Policy, log an error or request data at runtime. */
+/**
+ * Collects what a page must never do: break its Content-Security-Policy, log an error, request data at runtime or touch
+ * web storage or cookies.
+ */
 export async function watch(page: Page): Promise<{ readonly problems: string[] }> {
-  // Not every engine logs a policy violation; the listener turns each one into a console error.
+  // Not every engine logs a policy violation, and storage access logs nothing; each becomes a console error.
   await page.addInitScript(() => {
     document.addEventListener('securitypolicyviolation', (event) => {
       console.error(`policy violation: ${event.violatedDirective} ${event.blockedURI}`);
+    });
+    // Any access is a failure, so the stand-ins only report it.
+    for (const name of ['getItem', 'setItem', 'removeItem', 'clear', 'key'] as const) {
+      Object.defineProperty(Storage.prototype, name, {
+        value: () => {
+          console.error(`storage access: Storage.${name}`);
+          return null;
+        },
+      });
+    }
+    Object.defineProperty(Document.prototype, 'cookie', {
+      get: () => {
+        console.error('storage access: document.cookie read');
+        return '';
+      },
+      set: () => {
+        console.error('storage access: document.cookie write');
+      },
     });
   });
   const problems: string[] = [];

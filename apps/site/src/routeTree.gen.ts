@@ -14,6 +14,7 @@ import { Route as KindIndexRouteImport } from './routes/$kind/index.tsx'
 import { Route as CheckIndexRouteImport } from './routes/check/index.tsx'
 import { Route as ForAgentsIndexRouteImport } from './routes/for-agents/index.tsx'
 import { Route as MethodIndexRouteImport } from './routes/method/index.tsx'
+import { Route as PrivacyIndexRouteImport } from './routes/privacy/index.tsx'
 import { Route as KindIdIndexRouteImport } from './routes/$kind/$id/index.tsx'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const MethodIndexRoute = MethodIndexRouteImport.update({
   path: '/method/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyIndexRoute = PrivacyIndexRouteImport.update({
+  id: '/privacy/',
+  path: '/privacy/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KindIdIndexRoute = KindIdIndexRouteImport.update({
   id: '/$kind/$id/',
   path: '/$kind/$id/',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/check/': typeof CheckIndexRoute
   '/for-agents/': typeof ForAgentsIndexRoute
   '/method/': typeof MethodIndexRoute
+  '/privacy/': typeof PrivacyIndexRoute
   '/$kind/$id/': typeof KindIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/check': typeof CheckIndexRoute
   '/for-agents': typeof ForAgentsIndexRoute
   '/method': typeof MethodIndexRoute
+  '/privacy': typeof PrivacyIndexRoute
   '/$kind/$id': typeof KindIdIndexRoute
 }
 export interface FileRoutesById {
@@ -70,14 +78,28 @@ export interface FileRoutesById {
   '/check/': typeof CheckIndexRoute
   '/for-agents/': typeof ForAgentsIndexRoute
   '/method/': typeof MethodIndexRoute
+  '/privacy/': typeof PrivacyIndexRoute
   '/$kind/$id/': typeof KindIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/$kind/' | '/check/' | '/for-agents/' | '/method/' | '/$kind/$id/'
+    | '/'
+    | '/$kind/'
+    | '/check/'
+    | '/for-agents/'
+    | '/method/'
+    | '/privacy/'
+    | '/$kind/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$kind' | '/check' | '/for-agents' | '/method' | '/$kind/$id'
+  to:
+    | '/'
+    | '/$kind'
+    | '/check'
+    | '/for-agents'
+    | '/method'
+    | '/privacy'
+    | '/$kind/$id'
   id:
     | '__root__'
     | '/'
@@ -85,6 +107,7 @@ export interface FileRouteTypes {
     | '/check/'
     | '/for-agents/'
     | '/method/'
+    | '/privacy/'
     | '/$kind/$id/'
   fileRoutesById: FileRoutesById
 }
@@ -94,6 +117,7 @@ export interface RootRouteChildren {
   CheckIndexRoute: typeof CheckIndexRoute
   ForAgentsIndexRoute: typeof ForAgentsIndexRoute
   MethodIndexRoute: typeof MethodIndexRoute
+  PrivacyIndexRoute: typeof PrivacyIndexRoute
   KindIdIndexRoute: typeof KindIdIndexRoute
 }
 
@@ -134,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MethodIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy/': {
+      id: '/privacy/'
+      path: '/privacy'
+      fullPath: '/privacy/'
+      preLoaderRoute: typeof PrivacyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$kind/$id/': {
       id: '/$kind/$id/'
       path: '/$kind/$id'
@@ -150,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckIndexRoute: CheckIndexRoute,
   ForAgentsIndexRoute: ForAgentsIndexRoute,
   MethodIndexRoute: MethodIndexRoute,
+  PrivacyIndexRoute: PrivacyIndexRoute,
   KindIdIndexRoute: KindIdIndexRoute,
 }
 export const routeTree = rootRouteImport
