@@ -5,7 +5,7 @@ import { lingui } from '@lingui/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { flagSummary } from './scripts/flag-summaries.ts';
+import { flagSummary, itemLabels } from './scripts/flag-summaries.ts';
 import { skillInstalls } from './scripts/listed-records.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
 import { codeUses } from './src/code-use.ts';
@@ -24,7 +24,8 @@ function readJson(path: string): unknown {
 
 /**
  * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
- * and selects the front page tiles and each item's related items, grades the flags and reads whether each item runs code from them.
+ * and selects the front page tiles and each item's related items, grades the flags, picks the information labels and reads whether
+ * each item runs code from them.
  */
 function validatedData() {
   const paths = readdirSync(dataFolder, { recursive: true, encoding: 'utf8' })
@@ -61,11 +62,12 @@ function validatedData() {
     related: relatedByItem(items),
     summaries,
     uses: codeUses(records),
+    labels: itemLabels(records),
     installs: skillInstalls(items),
   };
 }
 
-const { items, records, tiles, related, summaries, uses, installs } = validatedData();
+const { items, records, tiles, related, summaries, uses, labels, installs } = validatedData();
 const pages = [
   '/',
   '/method/',
@@ -86,6 +88,7 @@ export default defineConfig({
     'import.meta.env.REPO_FACTS': JSON.stringify(facts),
     'import.meta.env.FLAG_SUMMARIES': JSON.stringify(summaries),
     'import.meta.env.CODE_USES': JSON.stringify(uses),
+    'import.meta.env.ITEM_LABELS': JSON.stringify(labels),
     'import.meta.env.SKILL_INSTALLS': JSON.stringify(installs),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
     'import.meta.env.RELATED_ITEMS': JSON.stringify(related),

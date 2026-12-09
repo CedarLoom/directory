@@ -3,7 +3,7 @@ import { Anchor } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
 import { GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
-import { fitLabels, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
+import { fitLabels, flagNames, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kindPaths } from '../vocabulary.ts';
 
@@ -40,6 +40,25 @@ function FitLine({ row }: { row: Row }) {
     <p className="card-fit">
       <strong>{i18n._(fitLabels[row.fit])}</strong> {row.fitReason}
     </p>
+  );
+}
+
+/** The safety flags, and the information labels in a few words each, which cost no points. */
+function FlagFacts({ row }: { row: Row }) {
+  const { i18n } = useLingui();
+  const key = `${row.kind}/${row.id}`;
+  const labels = import.meta.env.ITEM_LABELS[key];
+  return (
+    <>
+      <GlanceFact label={i18n._(sortLabels.flagCount)}>
+        <SafetyLine flagCount={row.flagCount} top={import.meta.env.FLAG_SUMMARIES[key]} />
+      </GlanceFact>
+      {labels !== undefined && (
+        <GlanceFact label={<Trans id="card.labels">Information</Trans>}>
+          {new Intl.ListFormat(i18n.locale, { type: 'unit' }).format(labels.map((flag) => i18n._(flagNames[flag])))}
+        </GlanceFact>
+      )}
+    </>
   );
 }
 
@@ -80,9 +99,7 @@ export function ItemCard({ row }: { row: Row }) {
           </GlanceFact>
         )}
         <GlanceFact label={i18n._(sortLabels.licenseClass)}>{i18n._(licenseClassLabels[row.licenseClass])}</GlanceFact>
-        <GlanceFact label={i18n._(sortLabels.flagCount)}>
-          <SafetyLine flagCount={row.flagCount} top={import.meta.env.FLAG_SUMMARIES[`${row.kind}/${row.id}`]} />
-        </GlanceFact>
+        <FlagFacts row={row} />
       </dl>
       {row.tags.length > 0 && (
         <ul className="card-tags" role="list">

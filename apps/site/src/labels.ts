@@ -117,7 +117,7 @@ export const pinLabels = {
   }),
 } satisfies Record<Pin, MessageDescriptor>;
 
-/** Each safety flag in plain words. */
+/** Each flag in plain words: a safety flag or an information label, as the rubric that scored the item decides. */
 export const flagLabels = {
   'hook-shell-command': msg({ id: 'flag.hook-shell-command', message: 'Runs shell commands from hooks.' }),
   'hook-session-start': msg({ id: 'flag.hook-session-start', message: 'Runs a hook when every session starts.' }),
@@ -200,20 +200,52 @@ export const flagLabels = {
   }),
 } satisfies Record<Flag, MessageDescriptor>;
 
-/** How serious a flag is, from its penalty in the rubric that scored the item. */
+/** Each flag in a few words, for the information labels of a list card. */
+export const flagNames = {
+  'hook-shell-command': msg({ id: 'flagName.hook-shell-command', message: 'Shell hooks' }),
+  'hook-session-start': msg({ id: 'flagName.hook-session-start', message: 'Session start hook' }),
+  'hook-match-all': msg({ id: 'flagName.hook-match-all', message: 'Hook on every tool call' }),
+  'hook-http': msg({ id: 'flagName.hook-http', message: 'HTTP hooks' }),
+  'monitor-background-command': msg({ id: 'flagName.monitor-background-command', message: 'Background monitor' }),
+  'lsp-server-command': msg({ id: 'flagName.lsp-server-command', message: 'Language server' }),
+  'mod-module': msg({ id: 'flagName.mod-module', message: 'Mod modules' }),
+  'workflow-code': msg({ id: 'flagName.workflow-code', message: 'Workflow code' }),
+  'bin-executables': msg({ id: 'flagName.bin-executables', message: 'Executables' }),
+  'scripts-present': msg({ id: 'flagName.scripts-present', message: 'Scripts' }),
+  'network-indicator': msg({ id: 'flagName.network-indicator', message: 'Network access in hooks' }),
+  'mcp-stdio-unpinned-package': msg({ id: 'flagName.mcp-stdio-unpinned-package', message: 'Unpinned MCP package' }),
+  'mcp-remote': msg({ id: 'flagName.mcp-remote', message: 'Remote MCP server' }),
+  'mcp-secrets-required': msg({ id: 'flagName.mcp-secrets-required', message: 'Needs secrets' }),
+  'mcp-headers-helper': msg({ id: 'flagName.mcp-headers-helper', message: 'MCP headers command' }),
+  'allowed-tools-unrestricted-bash': msg({
+    id: 'flagName.allowed-tools-unrestricted-bash',
+    message: 'Any shell command',
+  }),
+  'hidden-unicode': msg({ id: 'flagName.hidden-unicode', message: 'Hidden characters' }),
+  'pipe-to-shell': msg({ id: 'flagName.pipe-to-shell', message: 'Pipe to shell' }),
+  'permission-bypass': msg({ id: 'flagName.permission-bypass', message: 'Permission bypass' }),
+  'injection-phrase': msg({ id: 'flagName.injection-phrase', message: 'Injection phrase' }),
+  'hidden-html-comment': msg({ id: 'flagName.hidden-html-comment', message: 'Hidden HTML comment' }),
+  'remote-instruction': msg({ id: 'flagName.remote-instruction', message: 'Remote instructions' }),
+  'credential-access': msg({ id: 'flagName.credential-access', message: 'Credential access' }),
+  'prompt-capture': msg({ id: 'flagName.prompt-capture', message: 'Prompt capture' }),
+  'agent-inherits-all-tools': msg({ id: 'flagName.agent-inherits-all-tools', message: 'All tools' }),
+  'install-command-source': msg({ id: 'flagName.install-command-source', message: 'Install command' }),
+  'unpinned-source': msg({ id: 'flagName.unpinned-source', message: 'Unpinned source' }),
+  'listed-official-marketplace': msg({ id: 'flagName.listed-official-marketplace', message: 'Official catalog' }),
+} satisfies Record<Flag, MessageDescriptor>;
+
+/** How serious a safety flag is, from its penalty in the rubric that scored the item, or info for an information label. */
 export const severityLabels = {
   high: msg({ id: 'severity.high', message: 'Serious' }),
   medium: msg({ id: 'severity.medium', message: 'Moderate' }),
   info: msg({ id: 'severity.info', message: 'Info' }),
-  positive: msg({ id: 'severity.positive', message: 'Good sign' }),
-} satisfies Record<FlagSeverity, MessageDescriptor>;
+} satisfies Record<FlagSeverity | 'info', MessageDescriptor>;
 
-/** How many flags have the most serious severity of an item, with `count` the number. */
+/** How many safety flags have the most serious severity of an item, with `count` the number. */
 export const severityCountLabels = {
   high: msg({ id: 'severityCount.high', message: '{count} serious' }),
   medium: msg({ id: 'severityCount.medium', message: '{count} moderate' }),
-  info: msg({ id: 'severityCount.info', message: '{count} info' }),
-  positive: msg({ id: 'severityCount.positive', message: '{count, plural, one {# good sign} other {# good signs}}' }),
 } satisfies Record<FlagSeverity, MessageDescriptor>;
 
 /** The rubric signals by id; a signal of a newer rubric without a label shows its id. */
@@ -244,6 +276,10 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   hasEvals: msg({ id: 'signal.hasEvals', message: 'Ships evals' }),
   licenseField: msg({ id: 'signal.licenseField', message: 'Has a license field that is neither blank nor withheld' }),
   testsShipped: msg({ id: 'signal.testsShipped', message: 'Ships tests' }),
+  listedOfficialMarketplace: msg({
+    id: 'signal.listedOfficialMarketplace',
+    message: 'Listed in the official Anthropic catalog',
+  }),
 };
 
 /** The label of a signal, or its id when it has none. */
@@ -323,11 +359,11 @@ export const groupSentences = {
   safety: msg({
     id: 'groupSentence.safety',
     message:
-      'Starts at full points from {signals}; each flag below takes points off or gives some back, between 0 and full points.',
+      'Starts at full points from {signals}; each safety flag below takes points off, down to 0. Information labels take none.',
   }),
   evals: msg({ id: 'groupSentence.evals', message: 'Whether the item ships evals or tests, from {signals}.' }),
   provenance: msg({
     id: 'groupSentence.provenance',
-    message: "Whether the item's origin can be traced, from {signals}.",
+    message: 'Where the item comes from and who lists it, from {signals}.',
   }),
 } satisfies Record<Group, MessageDescriptor>;

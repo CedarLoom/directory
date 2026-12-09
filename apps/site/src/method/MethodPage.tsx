@@ -444,17 +444,40 @@ function LicenseNoticeFacts() {
   );
 }
 
-function FlagSeverities() {
+function FlagsAndLabels() {
   const { i18n } = useLingui();
   const points = i18n.number(highPenalty);
   return (
-    <Text>
-      <Trans id="method.flagSeverity">
-        Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it:
-        serious from {points} points, moderate below that, a good sign when the rubric gives points back, and info when
-        it takes none or the item has no score.
-      </Trans>
-    </Text>
+    <>
+      <Text>
+        <Trans id="method.safetyFlags">
+          Only safety flags cost points: patterns that hide or smuggle behavior, such as invisible characters, hidden
+          HTML comments, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions,
+          credential access, install commands, and sources or packages without a pinned version. Each safety flag shows
+          how serious it is, from the points the rubric that scored the item takes off for it: serious from {points}{' '}
+          points, moderate below that.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.informationLabels">
+          Information labels name what an item declares or ships, such as scripts, unrestricted shell access, hooks,
+          executables, language servers, mods, workflow code, remote MCP servers and the secrets they need. They are
+          normal ways to work, so they cost no points; the item page and the list show them. Any flag the rubric that
+          scored the item takes no points off for is an information label. An item that ships evals or tests shows a
+          note on its page, which earns no points either.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.rubricChange">
+          Skill rubric 3.0.0 and plugin rubric 3.0.0 made declared capabilities information labels, and each safety flag
+          costs what it cost before. The 5 points for shipped evals or tests moved to safety in the skill rubric, which
+          rose from 20 to 25 points, and in the plugin rubric to a listing in the official Anthropic catalog, a
+          provenance signal that replaces the flag that gave points back against flag penalties. An item's score history
+          marks the new rubric version beside the first total it gave, so a total that changed with it is a rubric
+          change, not a measurement error.
+        </Trans>
+      </Text>
+    </>
   );
 }
 
@@ -469,7 +492,7 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
           Each table below is the rubric of one kind: what is measured and the most points each measurement can give.
         </Trans>
       </Text>
-      <FlagSeverities />
+      <FlagsAndLabels />
       <Stack gap="md">
         {rubrics.map((rubric) => (
           <RubricTable key={rubric.kind} rubric={rubric} />
