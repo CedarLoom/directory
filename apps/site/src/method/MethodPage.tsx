@@ -451,31 +451,24 @@ function FlagsAndLabels() {
     <>
       <Text>
         <Trans id="method.safetyFlags">
-          A safety flag is a flag the rubric of the item's kind takes points off for; each rubric table below names
-          them. In the skill and plugin rubrics only patterns that hide or smuggle behavior cost points, such as
-          invisible characters, hidden HTML comments, piped installs, permission bypasses, injection phrases, prompt
-          capture, remote instructions, credential access, install commands, and sources or packages without a pinned
-          version. Each safety flag shows how serious it is, from the points the rubric that scored the item takes off
-          for it: serious from {points} points, moderate below that.
+          Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
+          points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior cost points,
+          such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote
+          instructions, credential access and unpinned sources.
         </Trans>
       </Text>
       <Text>
         <Trans id="method.informationLabels">
-          Any flag the rubric that scored the item takes no points off for is an information label. In the skill and
-          plugin rubrics these name what an item declares or ships, such as scripts, unrestricted shell access, hooks,
-          executables, language servers, mods, workflow code, remote MCP servers and the secrets they need. They are
-          normal ways to work, so they cost no points; the item page and the list show them. An item that ships evals or
-          tests shows a note on its page, which earns no points either.
+          Every other flag is an information label, shown on the item page and in the list at no cost: in skill and
+          plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they
+          need. Shipped evals or tests show as a note and earn no points.
         </Trans>
       </Text>
       <Text>
         <Trans id="method.rubricChange">
-          Skill rubric 3.0.0 and plugin rubric 3.0.0 made declared capabilities information labels, and each safety flag
-          costs what it cost before. The 5 points for shipped evals or tests moved to safety in the skill rubric, which
-          rose from 20 to 25 points, and in the plugin rubric to a listing in the official Anthropic catalog, a
-          provenance signal that replaces the flag that gave points back against flag penalties. An item's score history
-          marks the new rubric version beside the first total it gave, so a total that changed with it is a rubric
-          change, not a measurement error.
+          Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of
+          shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The
+          score history marks the new rubric beside its first total, so that change is no measurement error.
         </Trans>
       </Text>
     </>

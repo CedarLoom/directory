@@ -3,7 +3,7 @@ import { Anchor } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
 import { GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
-import { fitLabels, flagNames, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
+import { fitLabels, flagLabels, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kindPaths } from '../vocabulary.ts';
 
@@ -55,7 +55,7 @@ function FlagFacts({ row }: { row: Row }) {
       </GlanceFact>
       {labels !== undefined && (
         <GlanceFact label={<Trans id="card.labels">Information</Trans>}>
-          {new Intl.ListFormat(i18n.locale, { type: 'unit' }).format(labels.map((flag) => i18n._(flagNames[flag])))}
+          {labels.map((flag) => i18n._(flagLabels[flag])).join(' ')}
         </GlanceFact>
       )}
     </>

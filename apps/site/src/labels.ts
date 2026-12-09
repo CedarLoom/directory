@@ -200,41 +200,6 @@ export const flagLabels = {
   }),
 } satisfies Record<Flag, MessageDescriptor>;
 
-/** Each flag in a few words, for the information labels of a list card. */
-export const flagNames = {
-  'hook-shell-command': msg({ id: 'flagName.hook-shell-command', message: 'Shell hooks' }),
-  'hook-session-start': msg({ id: 'flagName.hook-session-start', message: 'Session start hook' }),
-  'hook-match-all': msg({ id: 'flagName.hook-match-all', message: 'Hook on every tool call' }),
-  'hook-http': msg({ id: 'flagName.hook-http', message: 'HTTP hooks' }),
-  'monitor-background-command': msg({ id: 'flagName.monitor-background-command', message: 'Background monitor' }),
-  'lsp-server-command': msg({ id: 'flagName.lsp-server-command', message: 'Language server' }),
-  'mod-module': msg({ id: 'flagName.mod-module', message: 'Mod modules' }),
-  'workflow-code': msg({ id: 'flagName.workflow-code', message: 'Workflow code' }),
-  'bin-executables': msg({ id: 'flagName.bin-executables', message: 'Executables' }),
-  'scripts-present': msg({ id: 'flagName.scripts-present', message: 'Scripts' }),
-  'network-indicator': msg({ id: 'flagName.network-indicator', message: 'Network access in hooks' }),
-  'mcp-stdio-unpinned-package': msg({ id: 'flagName.mcp-stdio-unpinned-package', message: 'Unpinned MCP package' }),
-  'mcp-remote': msg({ id: 'flagName.mcp-remote', message: 'Remote MCP server' }),
-  'mcp-secrets-required': msg({ id: 'flagName.mcp-secrets-required', message: 'Needs secrets' }),
-  'mcp-headers-helper': msg({ id: 'flagName.mcp-headers-helper', message: 'MCP headers command' }),
-  'allowed-tools-unrestricted-bash': msg({
-    id: 'flagName.allowed-tools-unrestricted-bash',
-    message: 'Any shell command',
-  }),
-  'hidden-unicode': msg({ id: 'flagName.hidden-unicode', message: 'Hidden characters' }),
-  'pipe-to-shell': msg({ id: 'flagName.pipe-to-shell', message: 'Pipe to shell' }),
-  'permission-bypass': msg({ id: 'flagName.permission-bypass', message: 'Permission bypass' }),
-  'injection-phrase': msg({ id: 'flagName.injection-phrase', message: 'Injection phrase' }),
-  'hidden-html-comment': msg({ id: 'flagName.hidden-html-comment', message: 'Hidden HTML comment' }),
-  'remote-instruction': msg({ id: 'flagName.remote-instruction', message: 'Remote instructions' }),
-  'credential-access': msg({ id: 'flagName.credential-access', message: 'Credential access' }),
-  'prompt-capture': msg({ id: 'flagName.prompt-capture', message: 'Prompt capture' }),
-  'agent-inherits-all-tools': msg({ id: 'flagName.agent-inherits-all-tools', message: 'All tools' }),
-  'install-command-source': msg({ id: 'flagName.install-command-source', message: 'Install command' }),
-  'unpinned-source': msg({ id: 'flagName.unpinned-source', message: 'Unpinned source' }),
-  'listed-official-marketplace': msg({ id: 'flagName.listed-official-marketplace', message: 'Official catalog' }),
-} satisfies Record<Flag, MessageDescriptor>;
-
 /** How serious a safety flag is, from its penalty in the rubric that scored the item, or info for an information label. */
 export const severityLabels = {
   high: msg({ id: 'severity.high', message: 'Serious' }),
