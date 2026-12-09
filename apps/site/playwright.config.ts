@@ -16,7 +16,7 @@ export default defineConfig({
     { name: 'webkit-phone', use: devices['iPhone 15'], grep: engines },
     { name: 'webkit', use: devices['Desktop Safari'], grep: engines },
     { name: 'firefox', use: devices['Desktop Firefox'], grep: engines },
-    // Screenshots differ between systems; CI takes them in the pinned Playwright image only.
+    // Screenshots differ between systems; CI and `run visual:update` take them in the pinned Playwright image only.
     { name: 'visual', use: devices['Desktop Chrome'], grep: /@visual/ },
   ],
 });

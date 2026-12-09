@@ -21,6 +21,7 @@ Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignor
 ## Before you push
 
 - Run `pnpm run check` after your last edit, right before every push. Never use `--no-verify`.
+- Before the first push of a change to the site's UI, run `pnpm --filter @directory/site run visual:update` and commit the screenshots it writes into `apps/site/e2e/__screenshots__`. It takes them through podman or docker in the Playwright image that the `visual` job of [ci.yml](.github/workflows/ci.yml) pins, read from that file, as screenshots of another system differ; without either engine it fails, and CI stays the check.
 - Don't poll CI: wait with `gh run watch <run-id> --interval 30 --compact --exit-status` or `gh pr checks --watch --interval 30`.
 - main stays releasable. A red main is fixed before anything else merges.
 
