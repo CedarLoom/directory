@@ -21,8 +21,8 @@ on:
 
 permissions: {}
 
-# Two refreshes never push the data branch at once; a running refresh is never cancelled. Pages, which this workflow
-# calls, holds the group of its deploys from main, which its own runs share.
+# Two refreshes never push the data branch at once; a running refresh is never cancelled. The Pages workflow runs after
+# each refresh and deploys the site from the data branch.
 concurrency:
   group: refresh
   cancel-in-progress: false
@@ -146,12 +146,3 @@ jobs:
           node apps/collector/src/index.ts publish --candidate "$RUNNER_TEMP/run/candidate"
           --report "$RUNNER_TEMP/run/report.json" --data "$RUNNER_TEMP/published"
       - run: git -C "$RUNNER_TEMP/published" push origin data
-
-  pages:
-    needs: publish
-    # The union of the permissions of the jobs in the called workflow.
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml

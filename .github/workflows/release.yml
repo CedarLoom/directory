@@ -2,7 +2,8 @@ name: Release
 
 # Nothing releases until a maintainer merges the release pull request. release-please keeps one release pull request
 # open from the Conventional Commits on main (release-please-config.json). Its merge creates the tag vX.Y.Z and the
-# GitHub Release. Nothing is published to a package registry: the site deploys from main and the data branch.
+# GitHub Release. Nothing is published to a package registry: the Pages workflow runs after each run and deploys the
+# newest release at the site's root and main under /next/, both with the data branch.
 #
 # The release pull request opens with a GitHub App token when one is configured, so that its required checks run without
 # approval (a pull request changed with GITHUB_TOKEN starts no runs until someone approves them). Without one the job

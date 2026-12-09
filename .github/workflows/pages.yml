@@ -1,18 +1,10 @@
 name: Pages
 
-# Builds the site in apps/site on pull requests and, from main, deploys it with GitHub Pages, which serves it at
-# /directory/. The site reads the rubrics and the workspace packages, so those are in the paths too.
+# Builds the site in apps/site on pull requests. After each Release run (every push to main) and each Refresh run (each
+# push of the data branch), and on a manual run on main, the shared workflow deploys the newest release at /directory/
+# and main at /directory/next/, both from the data branch. The site reads the rubrics and the workspace packages, so
+# those are in the paths too.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "apps/site/**"
-      - "packages/**"
-      - "rubrics/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - ".github/actions/**"
-      - ".github/workflows/pages.yml"
   pull_request:
     paths:
       - "apps/site/**"
@@ -20,58 +12,47 @@ on:
       - "rubrics/**"
       - "package.json"
       - "pnpm-lock.yaml"
-      - ".github/actions/**"
       - ".github/workflows/pages.yml"
+  # The called workflow builds main and a release tag it looks up itself, and reads nothing of the triggering run.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [Release, Refresh]
+    types: [completed]
   workflow_dispatch:
-  # The refresh deploys the site after each push of the data branch.
-  workflow_call:
 
 permissions: {}
 
-# A deploy on main is never cancelled by the next push; it waits. A literal name, as a called workflow reports its
-# caller's name: a push and a refresh never deploy at once.
+# A deploy is never cancelled: a newer run waits, and a newer waiting run replaces an older one.
 concurrency:
-  group: pages-${{ github.head_ref || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  pages:
     if: github.repository == 'CedarLoom/directory'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
     permissions:
       contents: read
-      # configure-pages reads the Pages settings.
-      pages: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # A refresh started before the last push to main would otherwise deploy the older commit it started from;
-          # push and pull request builds keep their event commit.
-          ref: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref || '' }}
-      # Fails before the build when Pages is not enabled for the repository.
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: ./.github/actions/site-build
-        with:
-          base-url: /directory/
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: apps/site/dist/client
-
-  deploy:
-    if: github.repository == 'CedarLoom/directory' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+    uses: LandinHaus/workflows/.github/workflows/pages.yml@86300b7902e7b1c58418832c4fa886993492c97f # v0.5.0
+    with:
+      tag-pattern: "^v[0-9]+[.][0-9]+[.][0-9]+$"
+      # Runs on the release tag and on main alike, with the runner's tools only: Node 26 comes from its tool cache.
+      # Pull requests build from the fixtures; a deploy builds from the data branch.
+      build-command: |
+        node_bin=$(ls -d "$RUNNER_TOOL_CACHE"/node/26.*/x64/bin | sort -V | tail -n 1)
+        export PATH="$node_bin:$PATH"
+        npm install --global "$(node -p 'require("./package.json").packageManager')"
+        pnpm install --frozen-lockfile --ignore-scripts
+        if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          cp -R apps/site/fixtures/data apps/site/data
+          export VITE_FIXTURE_DATA=true
+        else
+          git fetch --no-tags --depth=2 origin +refs/heads/data:refs/remotes/origin/data
+          mkdir -p apps/site/data/v1
+          git archive origin/data | tar -x -C apps/site/data/v1
+          # The feed compares with the previous published run.
+          git show origin/data~1:index.json > "$RUNNER_TEMP/previous-index.json"
+          export PREVIOUS_INDEX="$RUNNER_TEMP/previous-index.json" VITE_FIXTURE_DATA=false
+        fi
+        BASE_URL="/directory/${SITE_NEXT:+next/}" pnpm --filter @directory/site run build
+      output: apps/site/dist/client
