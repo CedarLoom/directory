@@ -69,13 +69,12 @@ export function SkillInstall({
   plugin: string | undefined;
 }) {
   const global = <Code>-g</Code>;
-  const short = copyFrom.commit.slice(0, 7);
   return (
     <InstallSection
       note={
         <Trans id="item.skillInstallNote">
-          Each command installs the skill at commit {short}, the one the score rates, for one agent in the current
-          project, with the skills CLI and Node.js. Add {global} to install it for every project.
+          Each command installs the skill for one agent in the current project, with the skills CLI and Node.js. Add{' '}
+          {global} to install it for every project.
         </Trans>
       }
     >

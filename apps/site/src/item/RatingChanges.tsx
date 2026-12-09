@@ -1,10 +1,9 @@
-import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { List, Table, Text, Title } from '@mantine/core';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { List, Text, Title } from '@mantine/core';
 import type { HistoryFile, ItemRecord } from '../data-types.ts';
 import { githubRepository } from '../github-repository.ts';
 import { flagLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
-import { ScrollTable } from '../layout/ScrollTable.tsx';
 
 type Rating = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['sinceLastRating']>;
 
@@ -17,42 +16,25 @@ function scoreDrop(history: HistoryFile | undefined) {
     : undefined;
 }
 
-/** Each changed instruction file with its line counts and the added lines that raise a flag. */
+/** Each changed instruction file with its line counts, then each added line that raises a flag with its flags. */
 function ChangedFiles({ files }: { files: NonNullable<Rating['files']> }) {
   const { i18n, t } = useLingui();
   return (
-    <ScrollTable
-      headers={[
-        <Trans key="item.changedFile" id="item.changedFile">
-          File
-        </Trans>,
-        <Trans key="item.linesAdded" id="item.linesAdded">
-          Lines added
-        </Trans>,
-        <Trans key="item.linesRemoved" id="item.linesRemoved">
-          Lines removed
-        </Trans>,
-        <Trans key="item.flaggedLines" id="item.flaggedLines">
-          Added lines with a flag
-        </Trans>,
-      ]}
-    >
+    <List mt="xs">
       {files.map(({ path, added, removed, flagged }) => (
-        <Table.Tr key={path}>
-          <Table.Th scope="row">{path}</Table.Th>
-          <Table.Td data-numeric>{i18n.number(added)}</Table.Td>
-          <Table.Td data-numeric>{i18n.number(removed)}</Table.Td>
-          <Table.Td>
-            {flagged
-              .map(({ line, flags }) => {
-                const names = flags.map((flag) => i18n._(flagLabels[flag])).join(', ');
-                return t({ id: 'item.flaggedLine', message: `line ${line}: ${names}` });
-              })
-              .join('; ')}
-          </Table.Td>
-        </Table.Tr>
+        <List.Item key={path}>
+          {t({ id: 'item.changedFile', message: `${path}: ${added} added, ${removed} removed` })}
+          {flagged.map(({ line, flags }) => {
+            const names = flags.map((flag) => i18n._(flagLabels[flag])).join(', ');
+            return (
+              <Text key={line} size="sm">
+                {t({ id: 'item.flaggedLine', message: `Line ${line}: ${names}` })}
+              </Text>
+            );
+          })}
+        </List.Item>
       ))}
-    </ScrollTable>
+    </List>
   );
 }
 
@@ -89,17 +71,12 @@ function Signals({
     <List mt="xs">
       {ownerChanged && (
         <List.Item>
-          <Trans id="item.ownerChanged">The repository moved to another owner.</Trans>
+          <Trans id="item.ownerChanged">The repository changed owner.</Trans>
         </List.Item>
       )}
       {newAuthors !== undefined && (
         <List.Item>
-          <Plural
-            id="item.newAuthors"
-            value={newAuthors}
-            one="# author with no earlier commit in the repository changed the instruction files."
-            other="# authors with no earlier commit in the repository changed the instruction files."
-          />
+          <Trans id="item.newAuthors">First-time authors who changed the instructions: {newAuthors}</Trans>
         </List.Item>
       )}
       {drop !== undefined && <ScoreDrop {...drop} />}
@@ -114,10 +91,10 @@ function Compared({ record, commit }: { record: ItemRecord; commit: string }) {
   const earlier = commit.slice(0, 7);
   return (
     <Text size="sm" c="dimmed">
-      <Trans id="item.ratingChangesNote">Compared with the rating of commit {earlier}.</Trans>{' '}
+      <Trans id="item.ratingChangesNote">Compared with commit {earlier}.</Trans>{' '}
       {repository !== undefined && rated !== undefined && rated !== commit && (
         <ExternalLink href={`https://github.com/${repository.owner}/${repository.repo}/compare/${commit}...${rated}`}>
-          <Trans id="item.ratingChangesCompare">The changed lines on GitHub</Trans>
+          <Trans id="item.ratingChangesCompare">Compare on GitHub</Trans>
         </ExternalLink>
       )}
     </Text>

@@ -35,11 +35,9 @@ test('a skill rated at a new commit shows its changes, the flagged added line an
 }) => {
   await page.goto('/skill/gh.example-org.skills.sql-review/');
   const changes = page.getByRole('region', { name: 'Since the last rating' });
-  await expect(changes).toContainText('Compared with the rating of commit fedcba9.');
-  await expect(changes).toContainText(
-    '1 author with no earlier commit in the repository changed the instruction files.',
-  );
-  await expect(changes.getByRole('row', { name: /SKILL\.md/ })).toContainText('line 14:');
+  await expect(changes).toContainText('Compared with commit fedcba9.');
+  await expect(changes).toContainText('First-time authors who changed the instructions: 1');
+  await expect(changes.getByRole('listitem').filter({ hasText: 'SKILL.md' })).toContainText('Line 14:');
   await expect(page.getByRole('complementary', { name: 'Facts' })).toContainText('Rated commit0123456');
   await expect(
     page.getByText(

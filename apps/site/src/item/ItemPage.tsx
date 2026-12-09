@@ -119,8 +119,7 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
       </Title>
       <Text size="sm" c="dimmed">
         <Trans id="item.badgeNote">
-          Paste this Markdown into a README to show the score, the rubric version and the rated commit with a link to
-          this page.
+          Paste this Markdown into a README to show the score and rubric version with a link to this page.
         </Trans>
       </Text>
       <CopyableCode

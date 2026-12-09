@@ -116,9 +116,9 @@ msgid "item.closedGate"
 msgstr "{name}: none, so the item counts as empty and gets no points for this signal."
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:97
-msgid "item.newAuthors"
-msgstr "{newAuthors, plural, one {# author with no earlier commit in the repository changed the instruction files.} other {# authors with no earlier commit in the repository changed the instruction files.}}"
+#: src/item/RatingChanges.tsx:26
+msgid "item.changedFile"
+msgstr "{path}: {added} added, {removed} removed"
 
 #. js-lingui-explicit-id
 #: src/item/PointsTable.tsx:46
@@ -239,11 +239,6 @@ msgstr "A summary is published only as plain text of at most two sentences and 3
 #: src/labels.ts:235
 msgid "signal.registryActive"
 msgstr "Active in the MCP Registry"
-
-#. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:35
-msgid "item.flaggedLines"
-msgstr "Added lines with a flag"
 
 #. js-lingui-explicit-id
 #: src/labels.ts:220
@@ -492,9 +487,14 @@ msgid "item.recentCommits"
 msgstr "Commits in the last 90 days"
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:117
+#: src/item/RatingChanges.tsx:93
+msgid "item.ratingChangesCompare"
+msgstr "Compare on GitHub"
+
+#. js-lingui-explicit-id
+#: src/item/RatingChanges.tsx:90
 msgid "item.ratingChangesNote"
-msgstr "Compared with the rating of commit {earlier}."
+msgstr "Compared with commit {earlier}."
 
 #. js-lingui-explicit-id
 #: src/labels.ts:43
@@ -547,7 +547,7 @@ msgid "license.copyleft"
 msgstr "Copyleft"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:162
+#: src/item/ItemPage.tsx:161
 msgid "item.dataAsOf"
 msgstr "Data as of {changedAt}; last collector run {runDate}."
 
@@ -597,9 +597,9 @@ msgid "signal.descriptionLength"
 msgstr "Description length"
 
 #. js-lingui-explicit-id
-#: src/item/SkillInstall.tsx:76
+#: src/item/SkillInstall.tsx:75
 msgid "item.skillInstallNote"
-msgstr "Each command installs the skill at commit {short}, the one the score rates, for one agent in the current project, with the skills CLI and Node.js. Add {global} to install it for every project."
+msgstr "Each command installs the skill for one agent in the current project, with the skills CLI and Node.js. Add {global} to install it for every project."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:152
@@ -652,11 +652,6 @@ msgid "agents.fieldsHeading"
 msgstr "Fields of a row"
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:26
-msgid "item.changedFile"
-msgstr "File"
-
-#. js-lingui-explicit-id
 #: src/check/CheckPage.tsx:118
 msgid "check.fileKind"
 msgstr "File"
@@ -685,6 +680,11 @@ msgstr "First listed in the 7 days to {dataDate}, by score."
 #: src/list/ListPage.tsx:37
 msgid "list.firstPage"
 msgstr "First page"
+
+#. js-lingui-explicit-id
+#: src/item/RatingChanges.tsx:75
+msgid "item.newAuthors"
+msgstr "First-time authors who changed the instructions: {newAuthors}"
 
 #. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:52
@@ -977,19 +977,9 @@ msgid "method.policiesHeading"
 msgstr "License, corrections and removal"
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:49
-msgid "item.flaggedLine"
-msgstr "line {line}: {names}"
-
-#. js-lingui-explicit-id
 #: src/item/RatingChanges.tsx:29
-msgid "item.linesAdded"
-msgstr "Lines added"
-
-#. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:32
-msgid "item.linesRemoved"
-msgstr "Lines removed"
+msgid "item.flaggedLine"
+msgstr "Line {line}: {names}"
 
 #. js-lingui-explicit-id
 #: src/home/HomePage.tsx:208
@@ -1043,7 +1033,7 @@ msgstr "Manifest fields"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: record.name
-#: src/item/ItemPage.tsx:128
+#: src/item/ItemPage.tsx:127
 msgid "item.badgeCode"
 msgstr "Markdown of the score badge of {0}"
 
@@ -1312,7 +1302,7 @@ msgstr "Paste a skill's SKILL.md or a plugin's plugin.json to see the points tha
 #. js-lingui-explicit-id
 #: src/item/ItemPage.tsx:121
 msgid "item.badgeNote"
-msgstr "Paste this Markdown into a README to show the score, the rubric version and the rated commit with a link to this page."
+msgstr "Paste this Markdown into a README to show the score and rubric version with a link to this page."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:180
@@ -1430,7 +1420,7 @@ msgid "home.releases.date"
 msgstr "released {released}"
 
 #. js-lingui-explicit-id
-#: src/item/ItemPage.tsx:166
+#: src/item/ItemPage.tsx:165
 msgid "item.report"
 msgstr "Report a problem with this entry"
 
@@ -1655,7 +1645,7 @@ msgid "item.signal"
 msgstr "Signal"
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:138
+#: src/item/RatingChanges.tsx:111
 msgid "item.ratingChangesHeading"
 msgstr "Since the last rating"
 
@@ -1840,11 +1830,6 @@ msgid "method.ownInterest.fit"
 msgstr "The CedarLoom fit is not part of the score. An item may conflict with CedarLoom when it has hooks that always run on SessionStart, UserPromptSubmit or PreToolUse, or skills or commands whose names take over planning, review, worktrees or merges. Otherwise the model that writes the summary also reads CedarLoom's capability list and labels the item as complementing or overlapping it. The list and the item pages show each label with its reason; an item without one is not assessed."
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:120
-msgid "item.ratingChangesCompare"
-msgstr "The changed lines on GitHub"
-
-#. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:39
 msgid "item.noFlags"
 msgstr "The collector raised no safety flag."
@@ -1985,9 +1970,9 @@ msgid "method.intro"
 msgstr "The program, called the collector, reads the public sources below every day, records published facts about each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is not affiliated with or endorsed by Anthropic."
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:92
+#: src/item/RatingChanges.tsx:70
 msgid "item.ownerChanged"
-msgstr "The repository moved to another owner."
+msgstr "The repository changed owner."
 
 #. js-lingui-explicit-id
 #: src/agents/AgentDataPage.tsx:47
@@ -2000,7 +1985,7 @@ msgid "agents.tags"
 msgstr "the rows with one tag, for each tag an item has in this run."
 
 #. js-lingui-explicit-id
-#: src/item/RatingChanges.tsx:70
+#: src/item/RatingChanges.tsx:48
 msgid "item.scoreDropped"
 msgstr "The score fell from {before} to {after} on {day}."
 
@@ -2015,7 +2000,7 @@ msgid "method.fontLicense"
 msgstr "The site's font, Albert Sans, is copyright 2021 The Albert Sans Project Authors and licensed under the <0>SIL Open Font License 1.1</0>."
 
 #. js-lingui-explicit-id
-#: src/item/SkillInstall.tsx:86
+#: src/item/SkillInstall.tsx:85
 msgid "item.skillPluginNote"
 msgstr "The skill is also part of <0>a plugin</0>, which installs it together with the rest of the plugin."
 
