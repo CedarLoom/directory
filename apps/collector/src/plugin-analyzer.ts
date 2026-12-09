@@ -13,6 +13,7 @@ import {
 } from './hook-analyzer.ts';
 import { componentLocations, isObject, pluginPath } from './component-locations.ts';
 import type { ComponentReads } from './component-reads.ts';
+import { ownedSteps } from './fit-signals.ts';
 import { joinPath } from './github-location.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
@@ -276,16 +277,27 @@ const nameList = (names: readonly string[]): string[] =>
 
 const skillFile = 'SKILL.md';
 
+const skillNames = (folders: readonly string[]) => folders.map((folder) => stem(folder, ''));
+
+// A key of a `commands` map is the command's name as it is.
+const commandNames = (plugin: PluginManifest, paths: readonly string[]) =>
+  isObject(plugin.commands) ? paths : paths.map((path) => stem(path, '.md'));
+
+/** The skill and command names whose words may take over a step; a root SKILL.md goes by the plugin's name. */
+function stepNames(plugin: PluginManifest, skills: readonly string[], commandPaths: readonly string[]): string[] {
+  const pluginName = skills.includes('') && typeof plugin.name === 'string' ? [plugin.name] : [];
+  return [...skillNames(skills), ...pluginName, ...commandNames(plugin, commandPaths)];
+}
+
 /** The names of the skill folders, agent files, commands and MCP servers by their keys, up to the cap of each kind. */
 function componentNames(
   plugin: PluginManifest,
   paths: { skills: string[]; agents: string[]; commands: string[]; servers: [string, Server][] },
 ) {
   return {
-    skills: nameList(paths.skills.map((folder) => stem(folder, ''))),
+    skills: nameList(skillNames(paths.skills)),
     agents: nameList(paths.agents.map((path) => stem(path, '.md'))),
-    // A key of a `commands` map is the command's name as it is.
-    commands: nameList(isObject(plugin.commands) ? paths.commands : paths.commands.map((path) => stem(path, '.md'))),
+    commands: nameList(commandNames(plugin, paths.commands)),
     // Only the transports that `mcpServersByTransport` counts, so the names never outnumber the count.
     mcpServers: nameList(paths.servers.flatMap(([key, { type = 'stdio' }]) => (isTransport(type) ? [key] : []))),
   };
@@ -428,6 +440,7 @@ export function analyzePlugin(
     manifestLicense: pluginLicense(plugin.license, entryLicense),
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
+    steps: ownedSteps(stepNames(plugin, skills, commandList)),
     ...mcpFacts(plugin, serverList),
   };
 }

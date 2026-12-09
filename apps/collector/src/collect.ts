@@ -6,6 +6,7 @@ import { type DataFiles, dataFiles } from './data-files.ts';
 import { applyExclusions, type Exclusions } from './exclusions.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationId, repositoryId } from './github-location.ts';
+import { readCapabilities } from './cedarloom-capabilities.ts';
 import type { HttpClient } from './http-client.ts';
 import { type InspectedPlace, inspectionCandidates, skillCandidates } from './inspection-candidates.ts';
 import {
@@ -936,6 +937,7 @@ function withSummaries(
     generatedAt: runAt,
     readSources: (items) => readSummarySources(client, items, skillTexts),
     describe: ({ location }) => facts.get(repositoryId(location))?.description,
+    readCapabilities: () => readCapabilities(client),
     log,
   });
 }

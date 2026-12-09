@@ -93,6 +93,9 @@ function indexRow(
     ...popularityFields(kind, popularity, skillsSh),
     licenseClass: value.license.withheld === true ? 'withheld' : value.license.class,
     fit: value.cedarloomFit.label,
+    ...('reason' in value.cedarloomFit && value.cedarloomFit.reason !== undefined
+      ? { fitReason: value.cedarloomFit.reason }
+      : {}),
     listedOfficial: value.listedIn.includes(officialMarketplace),
     ...(value.fromMakers === undefined ? {} : { fromMakers: value.fromMakers }),
     ...(value.maintenance === undefined ? {} : { pushedAt: value.maintenance.pushedAt }),
@@ -142,7 +145,7 @@ export function dataFiles(
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 2,
+    schemaVersion: 3,
     items: sorted.map((record) =>
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),

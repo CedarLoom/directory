@@ -137,6 +137,26 @@ describe.each(records)('%s score', (_kind, schema, fixture) => {
     ]));
 });
 
+const fitIssuePaths = (schemaVersion: number, cedarloomFit: object) =>
+  pluginRecord.safeParse({ ...plugin, schemaVersion, cedarloomFit }).error?.issues.map(({ path }) => path);
+
+it('refuses a fit reason before plugin schemaVersion 4 and, from it on, an assessed fit without a reason', () => {
+  const reason = 'A skill for review.';
+  expect([
+    fitIssuePaths(3, { label: 'may-conflict', tags: [], reason }),
+    fitIssuePaths(4, { label: 'may-conflict', tags: [] }),
+    fitIssuePaths(4, { label: 'not-assessed', tags: [], reason }),
+    fitIssuePaths(4, { label: 'may-conflict', tags: [], reason }),
+    fitIssuePaths(3, { label: 'may-conflict', tags: [] }),
+  ]).toEqual([
+    [['cedarloomFit', 'reason']],
+    [['cedarloomFit', 'reason']],
+    [['cedarloomFit', 'reason']],
+    undefined,
+    undefined,
+  ]);
+});
+
 type Path = readonly (string | number)[];
 const commonObjects: Path[] = [
   ['links'],

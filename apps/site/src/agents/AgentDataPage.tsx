@@ -92,7 +92,7 @@ function Fields() {
       </Title>
       <Text>
         <Trans id="agents.fieldsIntro">
-          The index and each slice hold schemaVersion, which is 2, and items, the rows ordered by kind and id. A field
+          The index and each slice hold schemaVersion, which is 3, and items, the rows ordered by kind and id. A field
           the list marks as optional is left out where it has no value. The{' '}
           <ExternalLink href={indexSchema}>JSON Schema</ExternalLink> states each field exactly.
         </Trans>
@@ -176,6 +176,12 @@ function StateFields() {
       </Field>
       <Field name="fit">
         <Trans id="agents.field.fit">complements, overlaps, may-conflict or not-assessed.</Trans>
+      </Field>
+      <Field name="fitReason">
+        <Trans id="agents.field.fitReason">
+          why the item has its fit, in the Directory's own words or by the signals that set it; optional, absent for
+          not-assessed.
+        </Trans>
       </Field>
       <Field name="listedOfficial">
         <Trans id="agents.field.listedOfficial">whether the official Claude Code plugin catalog lists the item.</Trans>

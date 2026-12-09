@@ -17,6 +17,7 @@ it('reads a .* matcher as match-all and handler types from the file', () => {
     events: ['Stop', 'PreToolUse'],
     handlerTypes: ['command', 'prompt'],
     matcherBreadth: 'match-all',
+    alwaysOnEvents: ['PreToolUse'],
     networkIndicator: false,
   });
 });
@@ -41,6 +42,7 @@ it('reads the other handlers of a file that holds a handler type it does not kno
     events: ['Stop'],
     handlerTypes: ['command'],
     matcherBreadth: 'none',
+    alwaysOnEvents: [],
     networkIndicator: true,
   });
 });
@@ -62,8 +64,29 @@ it('reads no facts from the handlers of an event key that is no keyword', () => 
     events: [],
     handlerTypes: [],
     matcherBreadth: 'none',
+    alwaysOnEvents: [],
     networkIndicator: false,
   });
+});
+
+it('reads SessionStart and UserPromptSubmit handlers and a PreToolUse handler for every tool as always on', () => {
+  const file = {
+    hooks: {
+      PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'prompt' }] }],
+      UserPromptSubmit: [{ hooks: [{ type: 'prompt' }] }],
+      SessionStart: [{ matcher: 'startup', hooks: [{ type: 'prompt' }] }],
+      PostToolUse: [{ hooks: [{ type: 'prompt' }] }],
+    },
+  };
+  const everyTool = {
+    hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'prompt' }] }, { hooks: [{ type: 'prompt' }] }] },
+  };
+  const emptyGroup = { hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'prompt' }] }, { hooks: [] }] } };
+  expect([file, everyTool, emptyGroup].map((one) => readHooks(one)?.alwaysOnEvents)).toEqual([
+    ['UserPromptSubmit', 'SessionStart'],
+    ['PreToolUse'],
+    [],
+  ]);
 });
 
 it('leaves an event key that is no keyword out of the events', () => {
