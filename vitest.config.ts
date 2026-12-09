@@ -8,7 +8,14 @@ export default defineConfig({
       provider: 'v8',
       // The site's .tsx components run in the story and browser tests, outside this run.
       include: ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts', 'apps/*/scripts/**/*.ts', 'scripts/**/*.ts'],
-      exclude: ['**/*.test.ts', '**/*.d.ts', '**/*.generated.ts', 'apps/site/src/routeTree.gen.ts'],
+      exclude: [
+        '**/*.test.ts',
+        '**/*.d.ts',
+        '**/*.generated.ts',
+        'apps/site/src/routeTree.gen.ts',
+        // Only fetches the brand files and writes them; CI checks its output against a fresh fetch.
+        'apps/site/scripts/tokens.ts',
+      ],
       // Coverage floors in percent, fixed by the handbook's Testing rules: 80, 70 for branches; a package below that has its measured value rounded down to a multiple of 5.
       thresholds: {
         'packages/contracts/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
