@@ -13,7 +13,11 @@ const capabilitiesFile = z.object({
 
 /** The capability texts of `brand/capabilities.json` in CedarLoom/cedarloom at the pinned commit. */
 export async function readCapabilities(client: HttpClient): Promise<string[]> {
-  const text = await client.getText(capabilitiesUrl, { accept: 'application/vnd.github.raw+json', maxBytes: 64_000 });
+  const text = await client.getText(capabilitiesUrl, {
+    accept: 'application/vnd.github.raw+json',
+    maxBytes: 64_000,
+    json: true,
+  });
   return jsonText
     .pipe(capabilitiesFile)
     .parse(text)

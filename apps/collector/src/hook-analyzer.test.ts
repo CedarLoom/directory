@@ -81,9 +81,11 @@ it('reads SessionStart and UserPromptSubmit handlers and a PreToolUse handler fo
   const everyTool = {
     hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'prompt' }] }, { hooks: [{ type: 'prompt' }] }] },
   };
-  expect([readHooks(file)?.alwaysOnEvents, readHooks(everyTool)?.alwaysOnEvents]).toEqual([
+  const emptyGroup = { hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'prompt' }] }, { hooks: [] }] } };
+  expect([file, everyTool, emptyGroup].map((one) => readHooks(one)?.alwaysOnEvents)).toEqual([
     ['UserPromptSubmit', 'SessionStart'],
     ['PreToolUse'],
+    [],
   ]);
 });
 

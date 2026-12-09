@@ -60,6 +60,7 @@ const everyTurnEvents: ReadonlySet<string> = new Set(['SessionStart', 'UserPromp
 /** The events of the groups that run every time: each SessionStart and UserPromptSubmit group, a PreToolUse one for every tool. */
 function alwaysOnEvents(groups: readonly (readonly [string, Group])[]): string[] {
   const running = groups.flatMap((entry) => {
+    if (entry[1].hooks.length === 0) return [];
     const [event] = entry;
     return everyTurnEvents.has(event) || (event === 'PreToolUse' && matchesAll(entry)) ? [event] : [];
   });

@@ -19,7 +19,7 @@ import {
 import type { z } from 'zod';
 import type { Located } from './candidate.ts';
 import type { ComponentReads } from './component-reads.ts';
-import { ownedSteps, signalFit } from './fit-signals.ts';
+import { type FitSignals, ownedSteps, signalFit } from './fit-signals.ts';
 import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { SkillFolders } from './item-files.ts';
 import { type Assessment, mcpServerAssessment, pluginAssessment, skillAssessment } from './item-signals.ts';
@@ -127,6 +127,11 @@ function baseFields(
   };
 }
 
+/** The fit the signals set; the makers' own items are not placed beside CedarLoom. */
+function fitOf({ location }: Located, signals: FitSignals) {
+  return isFromMakers(location) ? { label: 'not-assessed' as const, tags: [] } : signalFit(signals);
+}
+
 /** Parses the record with its score, which the scorer computes from the fields the contract then checks. */
 function scored<T extends z.ZodType<RecordValue>>(
   contract: T,
@@ -171,7 +176,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       ),
       schemaVersion: 4,
       kind: 'plugin',
-      cedarloomFit: signalFit({
+      cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
         steps,
         owner: 'plugin',
@@ -223,7 +228,7 @@ function skill(input: InputOf<'skill'>, runDate: string) {
       schemaVersion: 5,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
-      cedarloomFit: signalFit({
+      cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: [],
         steps: ownedSteps([name ?? input.candidate.name]),
         owner: 'skill',

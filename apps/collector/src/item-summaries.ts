@@ -104,7 +104,7 @@ interface Fit {
 }
 
 const modelFit = z.object({ label: z.enum(['complements', 'overlaps']), reason: fitReason });
-const fitLine = /^(complements|overlaps) ?: ?(.+)$/i;
+const fitLine = /^\**(complements|overlaps)\**\s*:\s*(.+)$/i;
 
 const sourceNames: Record<ItemKind, string> = {
   plugin: 'README',
@@ -149,25 +149,33 @@ const previousRecord = z.looseObject({
 interface Previous {
   summary: ItemSummary | undefined;
   fit: Fit | undefined;
+  /** The signals set `may-conflict`, so the record holds no fit of the model. */
+  conflicted: boolean;
   dropped: DroppedSummary | undefined;
 }
 
+const anyFit = z.object({ label: z.string() });
+
 function previousOutcome(previous: DataFiles, { kind, id }: ItemRecord): Previous {
   const text = previous.get(`records/${kind}/${id}.json`);
-  if (text === undefined) return { summary: undefined, fit: undefined, dropped: undefined };
+  if (text === undefined) return { summary: undefined, fit: undefined, conflicted: false, dropped: undefined };
   const fields = previousRecord.parse(JSON.parse(text));
   return {
     summary: itemSummary.safeParse(fields.summary).data,
     fit: modelFit.safeParse(fields.cedarloomFit).data,
+    conflicted: anyFit.safeParse(fields.cedarloomFit).data?.label === 'may-conflict',
     dropped: droppedSummary.safeParse(fields.droppedSummary).data,
   };
 }
 
-/** The record with the summary and the model's fit of the same answer; a signal's `may-conflict` stays. */
+/** The record with the summary and the model's fit of the same answer; a signal's `may-conflict` and the makers' own items stay. */
 function withSummary(record: ItemRecord, summary: ItemSummary | undefined, fit: Fit | undefined): ItemRecord {
   if (summary === undefined) return record;
-  const { cedarloomFit } = record.value;
-  const placed = fit === undefined || cedarloomFit.label === 'may-conflict' ? cedarloomFit : { ...fit, tags: [] };
+  const { cedarloomFit, fromMakers } = record.value;
+  const placed =
+    fit === undefined || cedarloomFit.label !== 'not-assessed' || fromMakers === true
+      ? cedarloomFit
+      : { ...fit, tags: [] };
   return { ...record, value: { ...record.value, summary, cedarloomFit: placed } };
 }
 
@@ -205,38 +213,43 @@ type DropOutcome = { dropped: string; rules?: readonly string[] };
 
 const ruleMessages = (error: z.ZodError) => [...new Set(error.issues.map(({ message }) => message))];
 
-/** The fit of the answer's second line, or why it has none. */
-function answerFit(line: string | undefined): Fit | string {
-  const match = fitLine.exec(line ?? '');
-  if (match === null) return 'no fit line';
-  const reason = fitReason.safeParse(withSafeCharacters(match[2] ?? ''));
+/** The fit of the answer's fit line, or why it has none. */
+function answerFit(match: RegExpExecArray | undefined, description: string | undefined): Fit | string {
+  if (match === undefined) return 'no fit line';
+  const reason = fitReason.safeParse(withSafeCharacters(match[2]?.trim() ?? ''));
   if (!reason.success) return `the reason fails the summary contract: ${ruleMessages(reason.error).join('; ')}`;
+  if (description !== undefined && wording(reason.data) === wording(description))
+    return 'the reason copies the repository description';
   return { label: match[1]?.toLowerCase() === 'overlaps' ? 'overlaps' : 'complements', reason: reason.data };
 }
 
-/** The summary text of an answer's first line with the fit of its second, or why it is dropped and which contract rules failed. */
+/** The summary of an answer's lines with the fit of its fit line, or why it is dropped and which contract rules failed. */
 function answerText(
   answer: SummaryAnswer,
   description: string | undefined,
 ): { text: string; fit: Fit | string } | DropOutcome {
   if ('dropped' in answer) return answer;
-  const [first = '', second] = answer.text
+  const lines = answer.text
     .split('\n')
     .map((line) => line.trim())
     .filter((line) => line !== '');
+  const fitAt = lines.findIndex((line, index) => index > 0 && fitLine.test(line));
+  const fit = fitAt === -1 ? undefined : (fitLine.exec(lines[fitAt] ?? '') ?? undefined);
+  const first = lines.filter((_line, index) => index !== fitAt).join(' ');
   if (first.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
   // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
   if (description !== undefined && wording(first) === wording(description))
     return { dropped: 'the answer copies the repository description' };
   const parsed = summaryText.safeParse(withSafeCharacters(first));
-  if (parsed.success) return { text: parsed.data, fit: answerFit(second) };
+  if (parsed.success) return { text: parsed.data, fit: answerFit(fit, description) };
   const rules = ruleMessages(parsed.error);
   return { dropped: `the answer fails the summary contract: ${rules.join('; ')}`, rules };
 }
 
 interface SummaryStep {
   settings: SummarySettings & { generate: SummaryModel };
-  system: string;
+  /** The system prompt, read with the capability list at the first request. */
+  system: () => Promise<string>;
   run: SummaryRun;
   droppedByRule: Map<string, number>;
   generatedAt: string;
@@ -263,7 +276,7 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
   try {
     return await settings.generate({
       model: settings.model,
-      system,
+      system: await system(),
       prompt: summaryPrompt(record, sources),
       maxTokens: maxOutputTokens,
     });
@@ -280,10 +293,12 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
 function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
-  { summary, fit, dropped }: Previous,
+  { summary, fit, conflicted, dropped }: Previous,
   sourceHash: string,
 ): ItemRecord | undefined {
-  if (summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion) {
+  // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
+  const fitLost = conflicted && record.value.cedarloomFit.label !== 'may-conflict';
+  if (summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion && !fitLost) {
     run.reused += 1;
     return withSummary(record, summary, fit);
   }
@@ -421,9 +436,10 @@ export async function summarize(
   const deadline = settings.now() + settings.maxMinutes * 60_000;
   const sources = await readSources(records);
   const droppedByRule = new Map<string, number>();
+  let system: Promise<string> | undefined;
   const step: SummaryStep = {
     settings: { ...settings, generate },
-    system: systemPrompt(await readCapabilities()),
+    system: () => (system ??= readCapabilities().then(systemPrompt)),
     run,
     droppedByRule,
     generatedAt,

@@ -563,19 +563,24 @@ it('leaves characters without an exact safe equal and claims dropped after safe 
 const overlapReason = 'Both review the edited files before a pull request.';
 
 /** A run of `lint` whose model answers `text`, with the last run's record fields and the signal fit of the record. */
-async function fitRun(text: string, previous: object | undefined, signalFit?: ItemRecord['value']['cedarloomFit']) {
+async function fitRun(
+  text: string,
+  previous: object | undefined,
+  overrides: Partial<Pick<ItemRecord['value'], 'cedarloomFit' | 'fromMakers'>> = {},
+  description?: string,
+) {
   const generate = model({ text });
   const lint = record('lint');
   const logs: string[] = [];
-  const result = await summarize(
-    [signalFit === undefined ? lint : { ...lint, value: { ...lint.value, cedarloomFit: signalFit } }],
-    {
-      ...lintAndFormat(generate, previous === undefined ? new Map() : previousRun([['lint', previous]])),
-      log: (line) => logs.push(line),
-    },
-  );
+  const result = await summarize([{ ...lint, value: { ...lint.value, ...overrides } }], {
+    ...lintAndFormat(generate, previous === undefined ? new Map() : previousRun([['lint', previous]])),
+    describe: () => description,
+    log: (line) => logs.push(line),
+  });
   return {
-    system: generate.requests[0]?.system.split('\n').slice(1, 4),
+    capabilities: ['- Reviews a branch diff in a fresh subagent.', '- Opens the pull request.'].map((line) =>
+      generate.requests[0]?.system.split('\n').includes(line),
+    ),
     fit: result.records[0]?.value.cedarloomFit,
     summary: result.records[0]?.value.summary?.text,
     logs,
@@ -584,11 +589,7 @@ async function fitRun(text: string, previous: object | undefined, signalFit?: It
 
 it('stores the fit of the second line of an answer and sends the capabilities in the instructions', async () => {
   expect(await fitRun(`Runs ESLint on each edited file.\n\nOverlaps: ${overlapReason}`, undefined)).toEqual({
-    system: [
-      'CedarLoom is a Claude Code plugin with these capabilities:',
-      '- Reviews a branch diff in a fresh subagent.',
-      '- Opens the pull request.',
-    ],
+    capabilities: [true, true],
     fit: { label: 'overlaps', tags: [], reason: overlapReason },
     summary: 'Runs ESLint on each edited file.',
     logs: [],
@@ -597,7 +598,6 @@ it('stores the fit of the second line of an answer and sends the capabilities in
 
 it.each([
   ['no fit line', 'Runs ESLint on each edited file.', 'no fit line'],
-  ['a fit line of another label', 'Runs ESLint on each edited file.\nconflicts: It reviews files.', 'no fit line'],
   [
     'a reason with a claim',
     'Runs ESLint on each edited file.\ncomplements: The best linter for edits.',
@@ -613,7 +613,9 @@ it.each([
 
 it('keeps a may-conflict fit of the signals over the fit of the answer', async () => {
   const signals = { label: 'may-conflict' as const, tags: [], reason: 'Hooks that always run on SessionStart.' };
-  const result = await fitRun(`Runs ESLint on each edited file.\ncomplements: ${overlapReason}`, undefined, signals);
+  const result = await fitRun(`Runs ESLint on each edited file.\ncomplements: ${overlapReason}`, undefined, {
+    cedarloomFit: signals,
+  });
   expect(result.fit).toEqual(signals);
 });
 
@@ -621,4 +623,52 @@ it('reuses the fit of the last run with its unchanged summary', async () => {
   const fit = { label: 'complements', tags: [], reason: overlapReason };
   const result = await fitRun('NONE', { summary: earlier, cedarloomFit: fit });
   expect([result.summary, result.fit]).toEqual([earlier.text, fit]);
+});
+
+it('reads a summary over two lines and a fit line in bold with extra spaces', async () => {
+  const result = await fitRun(
+    `Runs ESLint on each edited file.\nIt fixes what it can.\n**Overlaps**:  ${overlapReason}`,
+    undefined,
+  );
+  expect([result.summary, result.fit]).toEqual([
+    'Runs ESLint on each edited file. It fixes what it can.',
+    { label: 'overlaps', tags: [], reason: overlapReason },
+  ]);
+});
+
+it('drops a fit whose reason copies the repository description', async () => {
+  const result = await fitRun(
+    'Runs ESLint on each edited file.\ncomplements: ESLint for Claude edits.',
+    undefined,
+    {},
+    'ESLint for Claude edits',
+  );
+  expect([result.fit, result.logs]).toEqual([
+    { label: 'not-assessed', tags: [] },
+    ['gh.example-org.lint: fit dropped: the reason copies the repository description'],
+  ]);
+});
+
+it('places no item of the makers beside CedarLoom', async () => {
+  const result = await fitRun(`Runs ESLint on each edited file.\noverlaps: ${overlapReason}`, undefined, {
+    fromMakers: true,
+  });
+  expect(result.fit).toEqual({ label: 'not-assessed', tags: [] });
+});
+
+it('asks again for an unchanged summary once the may-conflict of the signals is gone', async () => {
+  const conflict = { label: 'may-conflict', tags: [], reason: 'Hooks that always run on SessionStart.' };
+  const result = await fitRun(`Runs ESLint on each edited file.\noverlaps: ${overlapReason}`, {
+    summary: earlier,
+    cedarloomFit: conflict,
+  });
+  expect([result.summary, result.fit]).toEqual([
+    'Runs ESLint on each edited file.',
+    { label: 'overlaps', tags: [], reason: overlapReason },
+  ]);
+});
+
+it('drops an answer whose second line is no fit line and no summary text', async () => {
+  const result = await fitRun('Runs ESLint on each edited file.\nconflicts: It reviews files.', undefined);
+  expect([result.summary, result.fit]).toEqual([undefined, { label: 'not-assessed', tags: [] }]);
 });
