@@ -21,7 +21,8 @@ const answer = z.object({
 /** The error types of an error answer, such as a 502 of a query that ran out of time; never its messages. */
 export function graphQlErrorAnswer(body: string): ErrorAnswer {
   const errors = jsonText.pipe(answer).safeParse(body).data?.errors ?? [];
-  return errors.length === 0 ? {} : { reason: errors.map(({ type }) => type ?? 'untyped error').join(', ') };
+  const types = new Set(errors.map(({ type }) => type ?? 'untyped error'));
+  return types.size === 0 ? {} : { reason: [...types].join(', ') };
 }
 
 /** A server error after the retries, such as GitHub's answer to a query past its 10 seconds, may pass in a smaller batch. */

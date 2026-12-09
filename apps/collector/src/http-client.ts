@@ -207,6 +207,9 @@ function requestError(error: unknown, call: Call): RequestError {
   return new RequestError(`${callLine(call)} failed: ${failureReason(error)}`, { cause: error });
 }
 
+/** A request refused after the run stopped: a plain RequestError, so no caller handles it as its own request's failure. */
+const refused = (stop: RequestError) => new RequestError(stop.message, { cause: stop });
+
 export function createHttpClient(options: HttpClientOptions): HttpClient {
   const { clock, cap, log } = options;
   const limiter = createRateLimiter(clock, options.intervalMs);
@@ -216,9 +219,9 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
   let stopped: RequestError | undefined;
 
   async function send(call: Call, accept: string): Promise<Response> {
-    if (stopped !== undefined) throw stopped;
+    if (stopped !== undefined) throw refused(stopped);
     await limiter.waitTurn();
-    if (stopped !== undefined) throw stopped;
+    if (stopped !== undefined) throw refused(stopped);
     if (requests >= cap) throw new RequestCapError(`request cap of ${cap} reached; refused ${callLine(call)}`);
     requests += 1;
     return options.fetch(call.url, requestInit(call, accept, options));

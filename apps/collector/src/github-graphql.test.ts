@@ -73,7 +73,7 @@ it('reads a batch again after an empty answer and stops with its status and quer
 
 /** A GraphQL server whose query of more than one item runs out of time, as does item c alone. */
 async function timingOut(input: string | URL | Request, init?: RequestInit): Promise<Response> {
-  const { variables } = await new Request(input, init).json();
+  const { variables } = JSON.parse(await new Request(input, init).text());
   const paths = Object.values(variables);
   if (paths.length > 1 || paths[0] === 'c')
     return new Response(JSON.stringify({ data: null, errors: [{ message: 'timeout' }] }), { status: 502 });
