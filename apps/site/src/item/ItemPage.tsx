@@ -100,7 +100,7 @@ function ScoreParts({ item: { record, rubric, history } }: { item: Item }) {
           <Trans id="item.notScored">No rubric has scored this item yet.</Trans>
         </Text>
       ) : (
-        <ScoreBreakdown record={record} score={record.score} />
+        <ScoreBreakdown record={record} score={record.score} rubric={rubric} />
       )}
       {history !== undefined && history.entries.length > 0 && <ScoreHistory history={history} />}
     </>

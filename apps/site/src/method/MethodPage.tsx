@@ -451,20 +451,21 @@ function FlagsAndLabels() {
     <>
       <Text>
         <Trans id="method.safetyFlags">
-          Only safety flags cost points: patterns that hide or smuggle behavior, such as invisible characters, hidden
-          HTML comments, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions,
-          credential access, install commands, and sources or packages without a pinned version. Each safety flag shows
-          how serious it is, from the points the rubric that scored the item takes off for it: serious from {points}{' '}
-          points, moderate below that.
+          A safety flag is a flag the rubric of the item's kind takes points off for; each rubric table below names
+          them. In the skill and plugin rubrics only patterns that hide or smuggle behavior cost points, such as
+          invisible characters, hidden HTML comments, piped installs, permission bypasses, injection phrases, prompt
+          capture, remote instructions, credential access, install commands, and sources or packages without a pinned
+          version. Each safety flag shows how serious it is, from the points the rubric that scored the item takes off
+          for it: serious from {points} points, moderate below that.
         </Trans>
       </Text>
       <Text>
         <Trans id="method.informationLabels">
-          Information labels name what an item declares or ships, such as scripts, unrestricted shell access, hooks,
+          Any flag the rubric that scored the item takes no points off for is an information label. In the skill and
+          plugin rubrics these name what an item declares or ships, such as scripts, unrestricted shell access, hooks,
           executables, language servers, mods, workflow code, remote MCP servers and the secrets they need. They are
-          normal ways to work, so they cost no points; the item page and the list show them. Any flag the rubric that
-          scored the item takes no points off for is an information label. An item that ships evals or tests shows a
-          note on its page, which earns no points either.
+          normal ways to work, so they cost no points; the item page and the list show them. An item that ships evals or
+          tests shows a note on its page, which earns no points either.
         </Trans>
       </Text>
       <Text>

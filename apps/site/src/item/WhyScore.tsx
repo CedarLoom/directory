@@ -6,7 +6,7 @@ import { type GroupScore, groupScores } from './group-scores.ts';
 
 type Score = NonNullable<ItemRecord['score']>;
 
-/** Each flag of the item that the rubric takes points off for, or gives points back for. */
+/** Each safety flag of the item with the points the rubric takes off for it. */
 function FlagPoints({ rubric, flags }: { rubric: Rubric; flags: ItemRecord['flags'] }) {
   const { i18n } = useLingui();
   const penalties = rubric.flagPenalties.filter(({ flag }) => flags.includes(flag));

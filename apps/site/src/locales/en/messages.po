@@ -211,6 +211,11 @@ msgid "method.containerLicenseFacts"
 msgstr "A repository found by topic search is the plugin of its skills when it is the one plugin listed at its root or, with none listed, has a plugin manifest; a skill in a folder several listed plugins share belongs to the one whose entry lists it in its skills, else to none, with the license of the folder's plugin manifest at the ref of the listed plugin first in code-unit order of id among those the run reads, else at the default branch as topic search reads it. An item whose plugin manifest is cut by GitHub, over the size cap or not a JSON object is not listed, as its license cannot be read. For a plugin in its marketplace's own repository, the license field of its marketplace entry is read as the manifest's when it has no plugin.json or one with an empty or no license field, also when another marketplace lists it, if no other plugin of its marketplace shares its folder. The entry of a plugin in another repository is not read, as a marketplace may hold no rights to grant that plugin's license."
 
 #. js-lingui-explicit-id
+#: src/method/MethodPage.tsx:453
+msgid "method.safetyFlags"
+msgstr "A safety flag is a flag the rubric of the item's kind takes points off for; each rubric table below names them. In the skill and plugin rubrics only patterns that hide or smuggle behavior cost points, such as invisible characters, hidden HTML comments, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions, credential access, install commands, and sources or packages without a pinned version. Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it: serious from {points} points, moderate below that."
+
+#. js-lingui-explicit-id
 #: src/agents/AgentDataPage.tsx:210
 msgid "agents.field.summary"
 msgstr "a short summary a language model wrote from the item's text; optional."
@@ -326,9 +331,14 @@ msgid "method.summaries.made"
 msgstr "An item page can open with a summary of what the item does: one or two sentences in the Directory's own words, written from the item's README or from the SKILL.md of a skill, and from the description of its repository on GitHub where the Directory reads one, which it does not publish. Claude Haiku wrote the initial summaries, and Gemini writes summaries in the daily refresh for items without one and for items whose text or instructions changed. Each item page names the model and the date it wrote the summary."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:502
+#: src/method/MethodPage.tsx:503
 msgid "method.licenseShort"
 msgstr "An item's license comes from a skill's own license field first, then from the license GitHub detects for the repository, then from the plugin's manifest, then from a license file at the repository root that GitHub cannot name, then from a license file in the item's folder. A plugin manifest that withholds the license overrides the license GitHub detects, and a license file in a skill's own folder, other than the plugin's, comes before the plugin's manifest. \"No license detected\" means none of these was found, not that the item has no license."
+
+#. js-lingui-explicit-id
+#: src/method/MethodPage.tsx:463
+msgid "method.informationLabels"
+msgstr "Any flag the rubric that scored the item takes no points off for is an information label. In the skill and plugin rubrics these name what an item declares or ships, such as scripts, unrestricted shell access, hooks, executables, language servers, mods, workflow code, remote MCP servers and the secrets they need. They are normal ways to work, so they cost no points; the item page and the list show them. An item that ships evals or tests shows a note on its page, which earns no points either."
 
 #. js-lingui-explicit-id
 #: src/labels.ts:220
@@ -612,7 +622,7 @@ msgid "method.short.itemPage"
 msgstr "Each item's page shows where every point of its score came from."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:491
+#: src/method/MethodPage.tsx:492
 msgid "method.rubricsIntro"
 msgstr "Each table below is the rubric of one kind: what is measured and the most points each measurement can give."
 
@@ -897,11 +907,6 @@ msgid "item.labelsHeading"
 msgstr "Information"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:462
-msgid "method.informationLabels"
-msgstr "Information labels name what an item declares or ships, such as scripts, unrestricted shell access, hooks, executables, language servers, mods, workflow code, remote MCP servers and the secrets they need. They are normal ways to work, so they cost no points; the item page and the list show them. Any flag the rubric that scored the item takes no points off for is an information label. An item that ships evals or tests shows a note on its page, which earns no points either."
-
-#. js-lingui-explicit-id
 #: src/labels.ts:227
 msgid "flagName.injection-phrase"
 msgstr "Injection phrase"
@@ -1118,7 +1123,7 @@ msgid "nav.menu"
 msgstr "Menu"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:536
+#: src/method/MethodPage.tsx:537
 msgid "method.heading"
 msgstr "Method"
 
@@ -1317,11 +1322,6 @@ msgstr "Only items listed in the official catalog"
 #: src/list/ListFilters.tsx:101
 msgid "filter.noFlags"
 msgstr "Only items without safety flags"
-
-#. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:453
-msgid "method.safetyFlags"
-msgstr "Only safety flags cost points: patterns that hide or smuggle behavior, such as invisible characters, hidden HTML comments, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions, credential access, install commands, and sources or packages without a pinned version. Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it: serious from {points} points, moderate below that."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:325
@@ -1535,7 +1535,7 @@ msgid "item.historyRubric"
 msgstr "Rubric"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:488
+#: src/method/MethodPage.tsx:489
 msgid "method.rubricsHeading"
 msgstr "Rubrics"
 
@@ -1625,7 +1625,7 @@ msgid "item.historyTotal"
 msgstr "Score"
 
 #. js-lingui-explicit-id
-#: src/item/ScoreBreakdown.tsx:56
+#: src/item/ScoreBreakdown.tsx:72
 msgid "item.scoreHeading"
 msgstr "Score {total} of 100, rubric {version}"
 
@@ -1750,7 +1750,7 @@ msgid "list.boards"
 msgstr "Skill lists"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:471
+#: src/method/MethodPage.tsx:472
 msgid "method.rubricChange"
 msgstr "Skill rubric 3.0.0 and plugin rubric 3.0.0 made declared capabilities information labels, and each safety flag costs what it cost before. The 5 points for shipped evals or tests moved to safety in the skill rubric, which rose from 20 to 25 points, and in the plugin rubric to a listing in the official Anthropic catalog, a provenance signal that replaces the flag that gave points back against flag penalties. An item's score history marks the new rubric version beside the first total it gave, so a total that changed with it is a rubric change, not a measurement error."
 
@@ -1950,7 +1950,7 @@ msgid "method.license"
 msgstr "The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items belong to their authors; the Directory shows their names, links to them and copies no description or README text."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:513
+#: src/method/MethodPage.tsx:514
 msgid "method.licenseRules"
 msgstr "The exact license rules"
 
@@ -2055,7 +2055,7 @@ msgid "pin.marketplace-commit"
 msgstr "The plugin sits in the catalog's repository and installs as the catalog's current commit holds it."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:540
+#: src/method/MethodPage.tsx:541
 msgid "method.intro"
 msgstr "The program, called the collector, reads the public sources below every day, records published facts about each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is not affiliated with or endorsed by Anthropic."
 
