@@ -30,22 +30,23 @@ const textFlags = [
   ['permission-bypass', 'permissionBypass'],
 ] as const;
 
-/** The line with the lines a backslash at a line end joins to it, as a shell reads them. */
-function logicalLine(lines: readonly string[], index: number): string {
-  let [first, last] = [index, index];
-  while (first > 0 && (lines[first - 1] ?? '').endsWith('\\')) first -= 1;
-  while (last < lines.length - 1 && (lines[last] ?? '').endsWith('\\')) last += 1;
-  return lines.slice(first, last + 1).join('\n');
-}
-
 /**
- * The flags of one SKILL.md line from the checks that read any part of the text, read with its continued lines; a
- * space before a line after the first keeps a byte order mark there from passing as the file's start.
+ * The flags of each SKILL.md line from the checks that read any part of the text, each read once with the lines a
+ * backslash at a line end joins to it, as a shell reads them; a space before a chain after the first line keeps a byte
+ * order mark there from passing as the file's start.
  */
-function lineTextFlags(lines: readonly string[], index: number): Flag[] {
-  const text = logicalLine(lines, index);
-  const checks = textChecks(index === 0 ? text : ` ${text}`);
-  return textFlags.flatMap(([flag, key]) => (checks[key] ? [flag] : []));
+function textFlagsByLine(lines: readonly string[]): Flag[][] {
+  const byLine: Flag[][] = [];
+  let start = 0;
+  for (const [index, line] of lines.entries()) {
+    if (line.endsWith('\\') && index < lines.length - 1) continue;
+    const text = lines.slice(start, index + 1).join('\n');
+    const checks = textChecks(start === 0 ? text : ` ${text}`);
+    const flags = textFlags.flatMap(([flag, key]) => (checks[key] ? [flag] : []));
+    for (let chained = start; chained <= index; chained += 1) byLine.push(flags);
+    start = index + 1;
+  }
+  return byLine;
 }
 
 /**
@@ -85,11 +86,9 @@ function lineFlagsOf(files: readonly SkillFile[]): Map<string, Set<Flag>> {
 
 /** The change of one file, with the flags of its added lines; undefined for an unchanged file. */
 function fileChange(path: string, before: string[], after: string[], flagsAt: ReadonlyMap<string, Set<Flag>>) {
-  const flagsOf = (line: number) => {
-    const flags = new Set(flagsAt.get(`${path}:${line}`));
-    if (path === 'SKILL.md') for (const flag of lineTextFlags(after, line - 1)) flags.add(flag);
-    return [...flags].toSorted(byCodeUnits);
-  };
+  const textFlagged = path === 'SKILL.md' ? textFlagsByLine(after) : [];
+  const flagsOf = (line: number) =>
+    [...new Set([...(flagsAt.get(`${path}:${line}`) ?? []), ...(textFlagged[line - 1] ?? [])])].toSorted(byCodeUnits);
   const { added, removed } = addedLines(before, after, (line) => flagsOf(line).length > 0);
   if (added.length === 0 && removed === 0) return undefined;
   const flagged = added.flatMap((line) => {
