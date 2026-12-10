@@ -5,7 +5,7 @@ import { type Score, signalParts } from '@directory/scoring/score';
 import { useState } from 'react';
 import type { Rubric } from '../data-types.ts';
 import { signalName } from '../labels.ts';
-import { ClosedGate, PointsCell, PointsTable } from '../item/PointsTable.tsx';
+import { ClosedGate, PointsCell, PointsTable } from '../points/PointsTable.tsx';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import './catalog.ts';
 

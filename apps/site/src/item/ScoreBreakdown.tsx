@@ -3,7 +3,7 @@ import { Table, Title } from '@mantine/core';
 import type { ItemRecord, Rubric } from '../data-types.ts';
 import { flagLabels, signalName } from '../labels.ts';
 import { type Measured, measuredValue } from './measured-value.ts';
-import { ClosedGate, PointsCell, PointsTable } from './PointsTable.tsx';
+import { ClosedGate, PointsCell, PointsTable } from '../points/PointsTable.tsx';
 import './catalog.ts';
 
 type Score = NonNullable<ItemRecord['score']>;
