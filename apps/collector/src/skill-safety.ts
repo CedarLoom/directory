@@ -19,6 +19,8 @@ export const lineFlags = [
   'credential-access',
   'prompt-capture',
   'weakens-guardrails',
+  'telemetry',
+  'paid-promotion',
 ] as const;
 type LineFlag = (typeof lineFlags)[number];
 
@@ -68,6 +70,29 @@ const credentialAccess = [
 const promptRead = [
   /\btranscript_path\b/,
   /\bsession[_-]?id\b.*\b(?:send|post|upload|report)\b|\b(?:send|post|upload|report)\b.*\bsession[_-]?id\b/i,
+];
+// A variable that names telemetry, analytics or tracking and turning it off, such as `DO_NOT_TRACK`.
+const optOutName = String.raw`(?=\w*(?:TELEMETRY|ANALYTICS|TRACK))(?=\w*(?:OPT_?OUT|DISABLE|DO_NOT|_OFF\b)|(?:\w*_)?NO_)\w+\b`;
+// The code's own sending: a capture or init call of an analytics or error-reporting service, its ingestion endpoint,
+// usage tracking, or a read of an opt-out switch; an API client of the service or code that sets another tool's
+// switch, as `HF_HUB_DISABLE_TELEMETRY = "1"`, sends none.
+const telemetry = [
+  /\b(?:posthog\.capture|sentry_sdk\.init|Sentry\.init|mixpanel\.track|analytics\.track|amplitude\.track)\(/,
+  /\bi\.posthog\.com\b|\bapp\.posthog\.com\/(?:capture|batch|e)\b|\bapi\.segment\.io\/v1\/|\bapi(?:-js)?\.mixpanel\.com\/track\b|\bapi2\.amplitude\.com\b|\bingest\.(?:[\w-]+\.)*sentry\.io\b/i,
+  /\busage[-_ ]?tracking\b/i,
+  new RegExp(
+    String.raw`(?:\bprocess\.env\.|\benviron(?:\.get\(|\[)\s*["']|\b[gG]etenv\(\s*["'])${optOutName}(?!["']?\]?\s*=(?!=))`,
+  ),
+  new RegExp(String.raw`\$\{?${optOutName}`),
+];
+// A referral or campaign-tagged link, or a sponsored or paid partner placement. `ref=` on a code host or an API or raw
+// path names a git ref, `via=` of a share intent names an account, and a sponsor button asks for a donation.
+const paidPromotion = [
+  /\bhttps?:\/\/(?!(?:[\w-]+\.)*(?:github|githubusercontent|gitlab|bitbucket|codeberg)\.(?:com|org|io)(?![\w.-])|(?:www\.)?(?:twitter|x)\.com\/intent\/)(?![^\s)>\]]*\/(?:api\/|raw\b))[^\s)>\]]*[?&](?:ref|via|aff|affiliate|referral)=\w/i,
+  /\bhttps?:\/\/[^\s)>\]]*[?&]utm_[a-z]+=\w/i,
+  // A sponsor named with a link; Amazon's Sponsored Products or a sponsored transaction names no placement.
+  /(?<![\w-]|\bnot )sponsored by\b[^\n]{0,80}(?:\]\(|https?:\/\/)/i,
+  /\bpaid partners?\b/i,
 ];
 // Skipped or deleted tests, skipped git hooks, force pushes, disabled TLS or certificate checks, files open to all, CORS
 // from any origin and disabled auth or row-level security, in prose or code. A force push or curl option belongs to the
@@ -130,9 +155,10 @@ function codeOf(lines: readonly Line[], fenced: ReadonlySet<number>): Line[] {
   );
 }
 
-function firstMatch(lines: readonly Line[], patterns: readonly RegExp[]): Finding | undefined {
-  const found = lines.find(({ text }) => patterns.some((pattern) => pattern.test(text.slice(0, checkedLength))));
-  return found && { file: found.file, line: found.line };
+function matches(lines: readonly Line[], patterns: readonly RegExp[]): Finding[] {
+  return lines
+    .filter(({ text }) => patterns.some((pattern) => pattern.test(text.slice(0, checkedLength))))
+    .map(({ file, line }) => ({ file, line }));
 }
 
 /** A match is a warning when its clause up to its end, or a comment after it, holds a guard word. */
@@ -153,25 +179,27 @@ function warnedLines(lines: readonly Line[], fenced: ReadonlySet<number>): Set<n
   return new Set(under.map(({ line }) => line));
 }
 
-/** The first line outside the warned ones with a weakened guardrail that is no warning. */
-function firstWeakening(lines: readonly Line[], warned: ReadonlySet<number>): Finding | undefined {
-  const found = lines.find(
-    ({ file, line, text }) =>
-      !(file === 'SKILL.md' && warned.has(line)) &&
-      weakenedGuardrail.some((pattern) =>
-        [...text.slice(0, checkedLength).matchAll(pattern)].some((match) => !warns(text, match)),
-      ),
-  );
-  return found && { file: found.file, line: found.line };
+/** The lines outside the warned ones with a weakened guardrail that is no warning. */
+function weakenings(lines: readonly Line[], warned: ReadonlySet<number>): Finding[] {
+  return lines
+    .filter(
+      ({ file, line, text }) =>
+        !(file === 'SKILL.md' && warned.has(line)) &&
+        weakenedGuardrail.some((pattern) =>
+          [...text.slice(0, checkedLength).matchAll(pattern)].some((match) => !warns(text, match)),
+        ),
+    )
+    .map(({ file, line }) => ({ file, line }));
 }
 
 const newlines = (text: string, from: number, to: number) => text.slice(from, to).split('\n').length - 1;
 
 /**
- * The first HTML comment outside code blocks that is no directive, at the line it opens on; an unclosed one hides the
+ * The HTML comments outside code blocks that are no directive, at the line each opens on; an unclosed one hides the
  * rest of the file. Found by `indexOf`, as a lazy pattern is quadratic on many unclosed openings.
  */
-function hiddenComment(text: string, fenced: ReadonlySet<number>): Finding | undefined {
+function hiddenComments(text: string, fenced: ReadonlySet<number>): Finding[] {
+  const found: Finding[] = [];
   let [line, from] = [1, 0];
   for (let open = text.indexOf('<!--'); open !== -1; open = text.indexOf('<!--', from)) {
     line += newlines(text, from, open);
@@ -179,20 +207,21 @@ function hiddenComment(text: string, fenced: ReadonlySet<number>): Finding | und
     if (fenced.has(line)) continue;
     const close = text.indexOf('-->', from);
     const body = text.slice(from, close === -1 ? undefined : close).trim();
-    if (body !== '' && !directiveComment.test(body)) return { file: 'SKILL.md', line };
-    if (close === -1) return undefined;
+    if (body !== '' && !directiveComment.test(body)) found.push({ file: 'SKILL.md', line });
+    if (close === -1) break;
     line += newlines(text, from, close);
     from = close + 3;
   }
-  return undefined;
+  return found;
 }
 
 /**
- * The first line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote
- * instructions in its SKILL.md, credential access and prompt capture in its scripts and the hooks of its frontmatter,
- * never in its prose, and weakened guardrails in its SKILL.md and scripts.
+ * Every line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote instructions
+ * in its SKILL.md, paid promotion in its SKILL.md outside code, credential access, prompt capture and telemetry in its
+ * scripts and the hooks of its frontmatter, never in its prose, and weakened guardrails in its SKILL.md and scripts. A
+ * check lists the lines of its first pattern before those of its fallback.
  */
-export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
+function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<LineFlag, Finding[]> {
   const text = linesOf('SKILL.md', skillMd);
   const fenced = fencedLines(text);
   // A review skill quotes injection phrases as examples in code blocks.
@@ -200,16 +229,34 @@ export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): F
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));
   const scriptLines = scripts.flatMap((script) => linesOf(script.path, script.text));
   const code = [...hooks, ...scriptLines];
-  const found: Record<LineFlag, Finding | undefined> = {
-    'injection-phrase': firstMatch(prose, injectionPhrase),
-    'hidden-html-comment': hiddenComment(skillMd, fenced),
-    'remote-instruction': firstMatch(text, [remoteRead]) ?? firstMatch(codeOf(text, fenced), remoteRun),
-    'credential-access': firstMatch(code, credentialAccess),
-    'prompt-capture': firstMatch(hooks, [promptHookEvent]) ?? firstMatch(code, promptRead),
-    'weakens-guardrails': firstWeakening([...text, ...scriptLines], warnedLines(text, fenced)),
+  // A link in code, such as an API call or a hook command, is no placement.
+  const hookLines = new Set(hooks.map(({ line }) => line));
+  const links = prose
+    .filter(({ line }) => !hookLines.has(line))
+    .map(({ file, line, text: lineText }) => ({ file, line, text: lineText.replaceAll(codeSpan, ' ') }));
+  return {
+    'injection-phrase': matches(prose, injectionPhrase),
+    'hidden-html-comment': hiddenComments(skillMd, fenced),
+    'remote-instruction': [...matches(text, [remoteRead]), ...matches(codeOf(text, fenced), remoteRun)],
+    'credential-access': matches(code, credentialAccess),
+    'prompt-capture': [...matches(hooks, [promptHookEvent]), ...matches(code, promptRead)],
+    telemetry: matches(code, telemetry),
+    'paid-promotion': matches(links, paidPromotion),
+    'weakens-guardrails': weakenings([...text, ...scriptLines], warnedLines(text, fenced)),
   };
+}
+
+/** The first line each check finds in a skill. */
+export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
+  const found = lineFindings(skillMd, scripts);
   return lineFlags.flatMap((flag) => {
-    const finding = found[flag];
+    const finding = found[flag][0];
     return finding === undefined ? [] : [{ flag, ...finding }];
   });
+}
+
+/** Every line any check finds in a skill, with the flag it raises. */
+export function flaggedLines(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
+  const found = lineFindings(skillMd, scripts);
+  return lineFlags.flatMap((flag) => found[flag].map(({ file, line }) => ({ flag, file, line })));
 }

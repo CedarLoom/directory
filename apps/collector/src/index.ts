@@ -9,6 +9,7 @@ import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
+import { graphQlErrorAnswer } from './github-graphql.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
 import type { SummarySettings } from './item-summaries.ts';
 import { registryHeaders } from './mcp-registry-adapter.ts';
@@ -175,7 +176,14 @@ program
       timeoutMs: requestTimeoutMs,
       log,
     };
-    const client = createHttpClient({ ...limits, headers: gitHubHeaders(token), cap: requestCap });
+    // Four retries of a 5xx wait 75 seconds in all, longer than the bursts of GraphQL server errors refresh runs met.
+    const client = createHttpClient({
+      ...limits,
+      maxRetries: 4,
+      headers: gitHubHeaders(token),
+      cap: requestCap,
+      errorAnswer: graphQlErrorAnswer,
+    });
     // The registry and skills.sh get their own clients, so the GitHub token never leaves for another host.
     const registryClient = createHttpClient({ ...limits, headers: registryHeaders, cap: registryRequestCap });
     const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });

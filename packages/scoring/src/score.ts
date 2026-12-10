@@ -80,6 +80,25 @@ function flagsShare({ record, rubric, signal }: Context): number {
   return clamp((signal.max - penalty) / signal.max);
 }
 
+type Penalties = Pick<Rubric, 'flagPenalties'> | undefined;
+
+function costsPoints(flag: Flag, rubric: Penalties): boolean {
+  return rubric?.flagPenalties.some((penalty) => penalty.flag === flag && penalty.points > 0) ?? false;
+}
+
+/** The flags the rubric that scored the item takes points off for: its safety flags. */
+export function safetyFlags<F extends Flag>(flags: readonly F[], rubric: Penalties): F[] {
+  return flags.filter((flag) => costsPoints(flag, rubric));
+}
+
+/**
+ * The flags the rubric that scored the item takes no points off for, such as declared capabilities: information
+ * labels, shown and never scored. Without a rubric every flag is one.
+ */
+export function informationLabels<F extends Flag>(flags: readonly F[], rubric: Penalties): F[] {
+  return flags.filter((flag) => !costsPoints(flag, rubric));
+}
+
 function licenseLevel({ license }: Scorable): keyof Extract<Scale, { type: 'license' }>['levels'] {
   // Class `none` with a source: the item states a license that no SPDX id names or whose class is not known.
   return license.class === 'none' && license.source !== undefined && license.withheld !== true

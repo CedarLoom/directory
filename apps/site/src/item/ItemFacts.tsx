@@ -1,3 +1,4 @@
+import { informationLabels, safetyFlags } from '@directory/scoring/score';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import { Fragment } from 'react';
@@ -18,9 +19,9 @@ import {
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 
-type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['flagLines']>[number];
+type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'plugin' | 'skill' }>['flagLines']>[number];
 
-/** Where a line check matched: the file in the skill folder and the line. */
+/** Where a line check matched: the file and the line. */
 function FlagLineAt({ file, line }: FlagLine) {
   return (
     <Text span size="sm" c="dimmed" display="block">
@@ -31,20 +32,23 @@ function FlagLineAt({ file, line }: FlagLine) {
   );
 }
 
-/** Each flag with its severity under the rubric that scored the item, the most serious first, and where it matched. */
+/** Each safety flag with its severity under the rubric that scored the item, the most serious first, and where it matched. */
 function Flags({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
-  const { flags } = record;
-  const flagLines = record.kind === 'skill' ? (record.flagLines ?? []) : [];
-  const graded = flags
-    .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
-    .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
+  const flagLines = 'flagLines' in record ? (record.flagLines ?? []) : [];
+  // An item without a score has no safety flags: every flag is an information label.
+  const graded =
+    rubric === undefined
+      ? []
+      : safetyFlags(record.flags, rubric)
+          .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
+          .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
   return (
     <section aria-labelledby="flags-heading">
       <Title order={3} id="flags-heading">
         <Trans id="item.flagsHeading">Safety flags</Trans>
       </Title>
-      {flags.length === 0 ? (
+      {graded.length === 0 ? (
         <Text>
           <Trans id="item.noFlags">The collector raised no safety flag.</Trans>
         </Text>
@@ -68,6 +72,41 @@ function Flags({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefi
         <Trans id="item.flagsNote">
           Flags point at patterns that need care. They are no audit: an item without flags is not proven safe.
         </Trans>
+      </Text>
+    </section>
+  );
+}
+
+/** The information labels under the rubric that scored the item, which cost no points, and whether it ships evals or tests. */
+function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
+  const { i18n } = useLingui();
+  const labels = informationLabels(record.flags, rubric);
+  const tests = record.signals['testsShipped'] === true || record.signals['hasEvals'] === true;
+  if (labels.length === 0 && !tests) return null;
+  const info = <SeverityBadge severity="info">{i18n._(severityLabels.info)}</SeverityBadge>;
+  return (
+    <section aria-labelledby="labels-heading">
+      <Title order={3} id="labels-heading">
+        <Trans id="item.labelsHeading">Information</Trans>
+      </Title>
+      <ul className="flag-list" role="list">
+        {labels.map((flag) => (
+          <li key={flag}>
+            {info}
+            <span>{i18n._(flagLabels[flag])}</span>
+          </li>
+        ))}
+        {tests && (
+          <li>
+            {info}
+            <span>
+              <Trans id="item.testsShipped">Ships evals or tests.</Trans>
+            </span>
+          </li>
+        )}
+      </ul>
+      <Text size="sm" c="dimmed">
+        <Trans id="item.labelsNote">What the item declares or ships. A label costs no points.</Trans>
       </Text>
     </section>
   );
@@ -142,6 +181,25 @@ function RepositoryFacts({ owner, repo }: { owner: string; repo: string }) {
   );
 }
 
+/** The commit the score rates, linked to the repository at that commit; nothing for a record without one. */
+function RatedCommit({
+  record,
+  repository,
+}: {
+  record: ItemRecord;
+  repository: { owner: string; repo: string } | undefined;
+}) {
+  const commit = 'ratedCommit' in record ? record.ratedCommit : undefined;
+  if (commit === undefined || repository === undefined) return null;
+  return (
+    <GlanceFact label={<Trans id="item.ratedCommit">Rated commit</Trans>}>
+      <ExternalLink href={`https://github.com/${repository.owner}/${repository.repo}/tree/${commit}`}>
+        {commit.slice(0, 7)}
+      </ExternalLink>
+    </GlanceFact>
+  );
+}
+
 /** Whether the item runs code, with what that is read from. */
 function CodeFact({ record }: { record: ItemRecord }) {
   const { i18n } = useLingui();
@@ -153,12 +211,12 @@ function CodeFact({ record }: { record: ItemRecord }) {
         {use === 'unknown' ? (
           <Trans id="item.codeUnknown">
             No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
-            and the shell lines of its commands are not read.
+            are not read, and its commands only for piped installs.
           </Trans>
         ) : (
           <Trans id="item.codeSource">
-            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in its
-            SKILL.md.
+            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in the
+            text of its skills, agents and commands.
           </Trans>
         )}
       </Text>
@@ -249,7 +307,7 @@ function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   );
 }
 
-/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, code, license, CedarLoom fit, score, flags. */
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, code, license, CedarLoom fit, score, flags, labels. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -264,6 +322,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         {stars !== undefined && <Stars snapshot={stars} />}
         <SkillInstallFacts stats={stats} />
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
+        <RatedCommit record={record} repository={repository} />
         <CodeFact record={record} />
         <LicenseFact license={record.license} />
         <FitFact fit={record.cedarloomFit} />
@@ -281,6 +340,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         )}
       </dl>
       <Flags record={record} rubric={rubric} />
+      <InformationLabels record={record} rubric={rubric} />
     </aside>
   );
 }

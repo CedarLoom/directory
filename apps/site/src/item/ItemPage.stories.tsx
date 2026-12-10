@@ -10,7 +10,7 @@ async function fixtureItem(kind: Kind, id: string): Promise<Item> {
   return item;
 }
 
-// A plugin with two flags and a rubric change in its score history.
+// A plugin with two information labels, an evals note and a rubric change in its score history.
 const plugin = await fixtureItem('plugin', 'gh.example-org.plugins.code-review');
 // An MCP server: a registry link and no stars.
 const mcpServer = await fixtureItem('mcp-server', 'io.github.example-org.weather');
@@ -19,11 +19,11 @@ const emptySkill = await fixtureItem('skill', 'gh.quiet-coder.brainstorm-skill.b
 // A skill not listed on skills.sh, showing the item page without skills.sh install facts.
 const plainSkill = await fixtureItem('skill', 'gh.example-org.skills.sql-review');
 
-/** The skill with a line check's flag and the file and line it matched. */
+/** The skill with the file and line its line check's flag matched. */
 function withFlagLine({ record, ...item }: Item): Item {
   if (record.kind !== 'skill') throw new Error(`${record.id} is no skill`);
-  const flagLines = [{ flag: 'weakens-guardrails' as const, file: 'SKILL.md', line: 12 }];
-  return { ...item, record: { ...record, schemaVersion: 7, flags: ['weakens-guardrails'], flagLines } };
+  const flagLines = [{ flag: 'remote-instruction' as const, file: 'SKILL.md', line: 12 }];
+  return { ...item, record: { ...record, schemaVersion: 9, flags: ['remote-instruction'], flagLines } };
 }
 
 const meta = {

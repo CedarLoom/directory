@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "kind": "skill",
-  "version": "2.4.0",
+  "kind": "plugin",
+  "version": "3.2.0",
   "signals": [
     {
       "id": "stars",
@@ -106,35 +106,17 @@
       }
     },
     {
+      "id": "manifestFields",
+      "group": "quality",
+      "max": 6,
+      "scale": {
+        "type": "linear",
+        "full": 5,
+        "zero": 0
+      }
+    },
+    {
       "id": "nameValid",
-      "group": "quality",
-      "max": 4,
-      "scale": {
-        "type": "present"
-      }
-    },
-    {
-      "id": "descriptionLength",
-      "group": "quality",
-      "max": 5,
-      "scale": {
-        "type": "within",
-        "min": 80,
-        "max": 1024
-      }
-    },
-    {
-      "id": "bodyLines",
-      "group": "quality",
-      "max": 4,
-      "scale": {
-        "type": "within",
-        "min": 1,
-        "max": 500
-      }
-    },
-    {
-      "id": "licenseField",
       "group": "quality",
       "max": 2,
       "scale": {
@@ -142,38 +124,35 @@
       }
     },
     {
-      "id": "metadataTokens",
-      "group": "token-cost",
-      "max": 3,
+      "id": "noRootClaudeMd",
+      "group": "quality",
+      "max": 2,
       "scale": {
-        "type": "linear",
-        "full": 100,
-        "zero": 400
-      },
-      "gate": "bodyLines"
+        "type": "present"
+      }
     },
     {
-      "id": "bodyTokens",
+      "id": "alwaysOnComponents",
       "group": "token-cost",
-      "max": 7,
+      "max": 10,
       "scale": {
         "type": "linear",
-        "full": 5000,
-        "zero": 20000
+        "full": 10,
+        "zero": 40
       },
-      "gate": "bodyLines"
+      "gate": "hasComponents"
     },
     {
       "id": "safety",
       "group": "safety",
-      "max": 20,
+      "max": 25,
       "scale": {
         "type": "flags"
       }
     },
     {
-      "id": "testsShipped",
-      "group": "evals",
+      "id": "listedOfficialMarketplace",
+      "group": "provenance",
       "max": 5,
       "scale": {
         "type": "present"
@@ -182,12 +161,16 @@
   ],
   "flagPenalties": [
     {
-      "flag": "allowed-tools-unrestricted-bash",
+      "flag": "mcp-stdio-unpinned-package",
       "points": 10
     },
     {
-      "flag": "scripts-present",
-      "points": 5
+      "flag": "install-command-source",
+      "points": 10
+    },
+    {
+      "flag": "unpinned-source",
+      "points": 10
     },
     {
       "flag": "hidden-unicode",

@@ -17,6 +17,10 @@ export const topics = [
   'claude-code-skill',
   'agent-skills',
   'claude-code-skills',
+  'claude-plugin',
+  'claude-plugins',
+  'claude-marketplace',
+  'claude-code-agents',
 ] as const;
 
 /** The most starred repositories of each topic, one search page each; a repository two topics share comes once. */

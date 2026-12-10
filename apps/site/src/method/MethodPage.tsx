@@ -227,7 +227,7 @@ function ContentFacts() {
             hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command
             or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code
             outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known,
-            as the scripts of its skills and the shell lines of its commands are not read.
+            as the scripts of its skills are not read, and its commands only for piped installs.
           </Trans>
         </List.Item>
         <List.Item>
@@ -444,17 +444,53 @@ function LicenseNoticeFacts() {
   );
 }
 
-function FlagSeverities() {
+function FlagsAndLabels() {
   const { i18n } = useLingui();
   const points = i18n.number(highPenalty);
   return (
-    <Text>
-      <Trans id="method.flagSeverity">
-        Each safety flag shows how serious it is, from the points the rubric that scored the item takes off for it:
-        serious from {points} points, moderate below that, a good sign when the rubric gives points back, and info when
-        it takes none or the item has no score.
-      </Trans>
-    </Text>
+    <>
+      <Text>
+        <Trans id="method.safetyFlags">
+          Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
+          points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior cost points,
+          such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote
+          instructions, credential access, weakened guardrails and unpinned sources. From plugin rubric 3.1.0 on, the SKILL.md of each skill
+          of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there
+          costs the plugin what it costs a skill, once however many of its files raise it.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.weakenedGuardrails">
+          From skill rubric 3.1.0 and plugin rubric 3.2.0 on, weakened guardrails cost 10 points: a line of a SKILL.md,
+          of a skill's script or of a plugin's skill, agent or command file that says to skip or delete tests, commit
+          with --no-verify, push with --force, turn off TLS or certificate checks, run chmod 777, allow CORS from any
+          origin or turn off auth or row-level security. A line that warns against it raises nothing: never, avoid,
+          instead of or look for in its clause or in a comment after it, or a list item or code block under a lead-in
+          such as "Never run:". Vaguer wording, such as relaxing the security settings, is not matched. The item page
+          names the file and line of the first match of each line check.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.informationLabels">
+          Every other flag is an information label, shown on the item page and in the list at no cost: in skill and
+          plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they
+          need. A skill also shows telemetry when its scripts or hooks call an init, capture or track function of
+          PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking
+          or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with
+          ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with
+          a link or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are
+          not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an
+          evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.rubricChange">
+          Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of
+          shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The
+          score history marks the new rubric beside its first total, so that change is no measurement error.
+        </Trans>
+      </Text>
+    </>
   );
 }
 
@@ -469,7 +505,7 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
           Each table below is the rubric of one kind: what is measured and the most points each measurement can give.
         </Trans>
       </Text>
-      <FlagSeverities />
+      <FlagsAndLabels />
       <Stack gap="md">
         {rubrics.map((rubric) => (
           <RubricTable key={rubric.kind} rubric={rubric} />

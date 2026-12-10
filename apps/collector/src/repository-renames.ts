@@ -19,13 +19,19 @@ export function currentId(id: string, renames: Renames): string {
   return current === undefined ? id : [repositoryId(current), ...path].join('.');
 }
 
-/** The exclusions matched under an id's current name and each earlier name of its repository the run saw. */
-export function withEarlierNames(excluded: Exclusions, renames: Renames): Exclusions {
+/** The ids of the earlier names of each renamed repository the run saw, by the id of its current name. */
+export function earlierNames(renames: Renames): Map<string, string[]> {
   const earlier = new Map<string, string[]>();
   for (const [old, current] of renames) {
     const id = repositoryId(current);
     earlier.set(id, [...(earlier.get(id) ?? []), old]);
   }
+  return earlier;
+}
+
+/** The exclusions matched under an id's current name and each earlier name of its repository the run saw. */
+export function withEarlierNames(excluded: Exclusions, renames: Renames): Exclusions {
+  const earlier = earlierNames(renames);
   return {
     has: (id) => {
       const [gh, owner, repo, ...path] = id.split('.');

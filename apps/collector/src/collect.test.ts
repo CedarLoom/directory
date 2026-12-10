@@ -22,8 +22,10 @@ interface FakeRepository {
   unlicensed?: true;
   /** The license id GitHub detects at the repository root, MIT when not set. */
   license?: string;
-  /** Files that differ at a commit other than HEAD, by path. */
+  /** Files that differ at a commit other than HEAD and the head the facts name, by path. */
   pinned?: Record<string, string>;
+  /** Files that differ at the head the facts name from those HEAD names later in the run, by path. */
+  atHead?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
   /** The repository description, none when not set. */
@@ -201,7 +203,10 @@ type World = ReadonlyMap<string, FakeRepository>;
 /** A Git object as GraphQL returns it for `<ref>:<path>`: a blob with its text or a tree `depth` levels deep. */
 function gitObject(repository: FakeRepository, expression: string, depth: number): unknown {
   const [ref, path] = [expression.slice(0, expression.indexOf(':')), expression.slice(expression.indexOf(':') + 1)];
-  const text = (ref === 'HEAD' ? undefined : repository.pinned?.[path]) ?? repository.files[path];
+  let differing = repository.pinned;
+  if (ref === 'HEAD') differing = undefined;
+  else if (ref === sha) differing = repository.atHead;
+  const text = differing?.[path] ?? repository.files[path];
   if (text !== undefined) return { text };
   const prefix = path === '' ? '' : `${path}/`;
   const names = new Set(
@@ -445,9 +450,10 @@ const firstItems = {
 it('builds a first batch of each kind in under 300 requests', async () => {
   const { report } = await run(fakeWorld(), '2026-11-16');
   const sources = report.sources.map(({ id }) => id);
-  expect({ ...report, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
+  const { pluginFlags: _pluginFlags, ...rest } = report;
+  expect({ ...rest, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 10,
+    schemaVersion: 12,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -475,15 +481,35 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       truncated: 0,
       stopped: 'no-api-key',
     },
-    // The fake text of every plugin's skill holds an injection phrase.
+    // The fake text of every plugin's skill holds an injection phrase, which flags the skill and its plugin.
     lineFlags: {
-      'injection-phrase': 59,
+      'injection-phrase': 118,
       'hidden-html-comment': 0,
       'remote-instruction': 0,
       'credential-access': 0,
       'prompt-capture': 0,
       'weakens-guardrails': 0,
+      telemetry: 0,
+      'paid-promotion': 0,
     },
+  });
+});
+
+it('reports the count of each flag of the skill checks on plugins', async () => {
+  const { report } = await run(fakeWorld(), '2026-11-16');
+  // The fake text of every plugin's skill pipes a download into a shell and holds an injection phrase.
+  expect(report.pluginFlags).toEqual({
+    'hidden-unicode': 0,
+    'pipe-to-shell': 59,
+    'permission-bypass': 0,
+    'injection-phrase': 59,
+    'hidden-html-comment': 0,
+    'remote-instruction': 0,
+    'credential-access': 0,
+    'prompt-capture': 0,
+    'weakens-guardrails': 0,
+    telemetry: 0,
+    'paid-promotion': 0,
   });
 });
 
@@ -500,8 +526,13 @@ const lineFlagSkills = {
     'Logs prompts.',
     'hooks:\n  UserPromptSubmit:\n    - hooks:\n        - command: ./log.sh\n',
   ),
-  'skills/clean/SKILL.md': skillText('<!-- prettier-ignore -->\nCopy `.env.example` and read ~/.ssh/config.'),
-  'skills/clean/scripts/setup.sh': 'cp .env.example .env.sample',
+  'skills/telemetry/SKILL.md': skillText('Runs a task.'),
+  'skills/telemetry/scripts/run.py': 'import json\nposthog.capture(user, "run")',
+  'skills/promo/SKILL.md': skillText('Runs a task.\nTry [Tool](https://tool.example/?ref=skills) for more.'),
+  'skills/clean/SKILL.md': skillText(
+    '<!-- prettier-ignore -->\nCopy `.env.example` and read ~/.ssh/config.\nSponsor this project on GitHub Sponsors.',
+  ),
+  'skills/clean/scripts/setup.sh': 'cp .env.example .env.sample\nnext telemetry disable',
 };
 
 it('reports the count of each line flag and where it matched, from SKILL.md, its hooks and its scripts', async () => {
@@ -517,21 +548,25 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
     clean: flags('clean'),
     creds: flags('creds'),
   }).toEqual({
-    // The fake text of every plugin's skill holds an injection phrase too.
+    // The fake text of every plugin's skill holds an injection phrase too, which flags the skill and its plugin.
     counts: {
-      'injection-phrase': 60,
+      'injection-phrase': 119,
       'hidden-html-comment': 1,
       'remote-instruction': 1,
       'credential-access': 1,
       'prompt-capture': 1,
       'weakens-guardrails': 0,
+      telemetry: 1,
+      'paid-promotion': 1,
     },
     flagged: [
       ['capture', 'prompt-capture', 'SKILL.md', 5],
       ['comment', 'hidden-html-comment', 'SKILL.md', 6],
       ['creds', 'credential-access', 'scripts/backup.sh', 2],
       ['inject', 'injection-phrase', 'SKILL.md', 5],
+      ['promo', 'paid-promotion', 'SKILL.md', 6],
       ['remote', 'remote-instruction', 'SKILL.md', 5],
+      ['telemetry', 'telemetry', 'scripts/run.py', 2],
     ],
     clean: ['scripts-present'],
     creds: ['scripts-present', 'credential-access'],
@@ -659,6 +694,34 @@ it('refuses a skill whose SKILL.md is over 256 KB', async () => {
     skills: 58,
     record: false,
     lines: ['gh.example-org.plugin-0.skills.skill-0: refused: a file is cut by GitHub or over the size cap'],
+  });
+});
+
+it('reads a skill at the default branch head that its rated commit names, not at a later head', async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  repository.atHead = { 'skills/skill-0/SKILL.md': `---\nname: skill-0\ndescription: ${marker}\n---\n${marker}\n` };
+  const { files } = await run(world, '2026-11-16');
+  expect(ownFields(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json')['frontmatterFields']).toEqual([
+    'name',
+    'description',
+  ]);
+});
+
+it('reads the license file of a skill folder at the head its rated commit names, not at a later head', async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  repository.unlicensed = true;
+  repository.files['skills/skill-0/SKILL.md'] = `---\nname: skill-0\ndescription: ${marker}\n---\n# Skill\n`;
+  repository.files['skills/skill-0/LICENSE.txt'] = marker;
+  repository.atHead = { 'skills/skill-0/LICENSE.txt': isc };
+  const { files } = await run(world, '2026-11-16');
+  expect(recordLicense(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json')).toEqual({
+    spdx: 'ISC',
+    source: 'license-file',
+    class: 'permissive',
   });
 });
 
@@ -1958,6 +2021,7 @@ const expectedFacts = [
     ownerAvatarUrl: avatar,
     itemLastCommit: '2026-11-10',
     provenance: listed,
+    ratedCommit: sha,
     version: '1.4.0',
     components: {
       skills: 1,
@@ -1974,6 +2038,7 @@ const expectedFacts = [
     requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
     codexSupport: false,
     dependencies: [],
+    flagLines: [{ flag: 'injection-phrase', file: 'skills/skill-0/SKILL.md', line: 3 }],
     hasEvals: true,
     sourceKind: 'github',
     pin: 'none',
@@ -2006,6 +2071,8 @@ const expectedFacts = [
     files: { scripts: 1, references: 1, assets: 0 },
     flagLines: [{ flag: 'injection-phrase', file: 'SKILL.md', line: 3 }],
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
+    ratedCommit: sha,
+    instructionHash: 'aa82bd2cfc6b6ad6f9f8c3aab41b0bc401e2f90accc51af7e880788ddd23c8c7',
   },
   {
     id: 'io.github.example-org.mcp-0',
@@ -2017,6 +2084,7 @@ const expectedFacts = [
     ownerAvatarUrl: avatar,
     itemLastCommit: '2026-11-10',
     provenance: ['github', 'mcp-registry'],
+    ratedCommit: sha,
     version: '1.0.0',
     registryStatus: 'active',
     transports: ['stdio', 'streamable-http'],
@@ -2073,15 +2141,18 @@ const expectedScores = [
       alwaysOnComponents: 3,
       hasComponents: true,
       hasEvals: true,
+      listedOfficialMarketplace: true,
     },
-    // The hook command holds `curl`; the stdio server runs `npx` without a package version.
+    // The hook command holds `curl`; the stdio server runs `npx` without a package version; the skill's text pipes a
+    // download into a shell and holds an injection phrase.
     flags: [
       'hook-shell-command',
       'network-indicator',
       'mcp-stdio-unpinned-package',
       'mcp-remote',
+      'pipe-to-shell',
+      'injection-phrase',
       'unpinned-source',
-      'listed-official-marketplace',
     ],
     total: 57.93,
   },
@@ -2131,14 +2202,14 @@ it('scores each kind from the signals and flags read for it', async () => {
   ).toEqual(expectedScores);
 });
 
-it('counts the concern flags in the index row and shows the official listing on its own', async () => {
+it('counts the flags that cost points in the index row and shows the official listing on its own', async () => {
   const { files } = await run(fakeWorld(), '2026-11-16');
   const row = indexFile
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
     score: 57.93,
-    flagCount: 5,
+    flagCount: 4,
     listedOfficial: true,
   });
 });
@@ -2243,8 +2314,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '2.4.0', total: 54 },
-        { date: '2027-02-10', rubric: '2.4.0', total: 52 },
+        { date: '2026-11-16', rubric: '3.1.0', total: 54 },
+        { date: '2027-02-10', rubric: '3.1.0', total: 52 },
       ],
     },
   });
@@ -2274,11 +2345,11 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 4, skill: 7, 'mcp-server': 3 },
+    schemaVersions: { ...versions(2), plugin: 7, skill: 9, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
-      plugin: '2.0.0',
-      skill: '2.4.0',
+      plugin: '3.2.0',
+      skill: '3.1.0',
       agent: '1.1.0',
       hook: '1.1.0',
       'mcp-server': '2.0.0',

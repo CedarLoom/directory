@@ -117,7 +117,7 @@ export const pinLabels = {
   }),
 } satisfies Record<Pin, MessageDescriptor>;
 
-/** Each safety flag in plain words. */
+/** Each flag in plain words: a safety flag or an information label, as the rubric that scored the item decides. */
 export const flagLabels = {
   'hook-shell-command': msg({ id: 'flag.hook-shell-command', message: 'Runs shell commands from hooks.' }),
   'hook-session-start': msg({ id: 'flag.hook-session-start', message: 'Runs a hook when every session starts.' }),
@@ -187,6 +187,15 @@ export const flagLabels = {
     message:
       'Says to skip tests or git hooks, force a push, turn off TLS checks, open files or CORS to all, or turn off auth or row-level security.',
   }),
+  telemetry: msg({
+    id: 'flag.telemetry',
+    message:
+      'Has scripts or hooks that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
+  }),
+  'paid-promotion': msg({
+    id: 'flag.paid-promotion',
+    message: 'Holds referral or campaign-tagged links, a sponsor named with a link, or paid partner placements.',
+  }),
   'agent-inherits-all-tools': msg({
     id: 'flag.agent-inherits-all-tools',
     message: 'Declares no tools, so it can use every tool of the session.',
@@ -205,20 +214,17 @@ export const flagLabels = {
   }),
 } satisfies Record<Flag, MessageDescriptor>;
 
-/** How serious a flag is, from its penalty in the rubric that scored the item. */
+/** How serious a safety flag is, from its penalty in the rubric that scored the item, or info for an information label. */
 export const severityLabels = {
   high: msg({ id: 'severity.high', message: 'Serious' }),
   medium: msg({ id: 'severity.medium', message: 'Moderate' }),
   info: msg({ id: 'severity.info', message: 'Info' }),
-  positive: msg({ id: 'severity.positive', message: 'Good sign' }),
-} satisfies Record<FlagSeverity, MessageDescriptor>;
+} satisfies Record<FlagSeverity | 'info', MessageDescriptor>;
 
-/** How many flags have the most serious severity of an item, with `count` the number. */
+/** How many safety flags have the most serious severity of an item, with `count` the number. */
 export const severityCountLabels = {
   high: msg({ id: 'severityCount.high', message: '{count} serious' }),
   medium: msg({ id: 'severityCount.medium', message: '{count} moderate' }),
-  info: msg({ id: 'severityCount.info', message: '{count} info' }),
-  positive: msg({ id: 'severityCount.positive', message: '{count, plural, one {# good sign} other {# good signs}}' }),
 } satisfies Record<FlagSeverity, MessageDescriptor>;
 
 /** The rubric signals by id; a signal of a newer rubric without a label shows its id. */
@@ -249,6 +255,10 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   hasEvals: msg({ id: 'signal.hasEvals', message: 'Ships evals' }),
   licenseField: msg({ id: 'signal.licenseField', message: 'Has a license field that is neither blank nor withheld' }),
   testsShipped: msg({ id: 'signal.testsShipped', message: 'Ships tests' }),
+  listedOfficialMarketplace: msg({
+    id: 'signal.listedOfficialMarketplace',
+    message: 'Listed in the official Anthropic catalog',
+  }),
 };
 
 /** The label of a signal, or its id when it has none. */
@@ -328,11 +338,11 @@ export const groupSentences = {
   safety: msg({
     id: 'groupSentence.safety',
     message:
-      'Starts at full points from {signals}; each flag below takes points off or gives some back, between 0 and full points.',
+      'Starts at full points from {signals}; each safety flag below takes points off, down to 0. Information labels take none.',
   }),
   evals: msg({ id: 'groupSentence.evals', message: 'Whether the item ships evals or tests, from {signals}.' }),
   provenance: msg({
     id: 'groupSentence.provenance',
-    message: "Whether the item's origin can be traced, from {signals}.",
+    message: 'Where the item comes from and who lists it, from {signals}.',
   }),
 } satisfies Record<Group, MessageDescriptor>;

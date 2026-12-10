@@ -65,7 +65,7 @@ test('leaves a tile empty when fewer than 3 items qualify', () => {
   const tiles = frontTiles(
     [
       item('a', { flagCount: 2, top: { severity: 'medium', count: 2 } }),
-      item('b', { flagCount: 1, top: { severity: 'info', count: 1 } }),
+      item('b', { flagCount: 1, top: { severity: 'medium', count: 1 } }),
       item('c', { score: 50 }),
     ],
     runAt,
@@ -80,7 +80,7 @@ test('orders Safety watch by severity, then its count, then all flags, and leave
       item('b', { flagCount: 3, top: { severity: 'high', count: 3 } }),
       item('c', { flagCount: 4, top: { severity: 'high', count: 1 } }),
       item('d', { flagCount: 2, top: { severity: 'high', count: 2 } }),
-      item('e', { flagCount: 5, top: { severity: 'info', count: 5 } }),
+      item('e', { flagCount: 5, top: { severity: 'medium', count: 1 } }),
       item('f', { flagCount: 2, top: { severity: 'high', count: 1 } }),
       item('g', { flagCount: 9, top: { severity: 'high', count: 9 }, archived: true }),
     ],
@@ -92,7 +92,7 @@ test('orders Safety watch by severity, then its count, then all flags, and leave
     ['c', 4, 'high', 1],
     ['f', 2, 'high', 1],
     ['a', 3, 'medium', 3],
-    ['e', 5, 'info', 5],
+    ['e', 5, 'medium', 1],
   ]);
 });
 
