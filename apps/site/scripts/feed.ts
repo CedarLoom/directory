@@ -73,7 +73,7 @@ if (import.meta.main) {
   const data = join(import.meta.dirname, '../data/v1');
   const read = (path: string): unknown => JSON.parse(readFileSync(join(data, path), 'utf8'));
   const rows = listedRows(readFileSync(join(data, 'index.json'), 'utf8'));
-  // The site build action sets PREVIOUS_INDEX to the previous published run's index.json, or empty when there is none.
+  // The build command of the Pages workflow sets PREVIOUS_INDEX to the previous published run's index.json on a deploy.
   const previousIndex = process.env['PREVIOUS_INDEX'] ?? '';
   const previous = previousIndex === '' ? [] : listedRows(readFileSync(previousIndex, 'utf8'));
   const histories = new Map<string, HistoryFile>();
