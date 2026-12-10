@@ -438,3 +438,22 @@ it('refuses a flag line whose file is no path, such as a command a plugin.json g
     }).error?.issues,
   ).toMatchObject([{ path: ['flagLines', 0, 'file'] }]);
 });
+
+it('requires skillRecord v11 and pluginRecord v8 for the front matter, manifest and missing file labels', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const labeledSkill = { ...skill, ...unassessed, flags: ['unknown-frontmatter-field', 'missing-file'] };
+  const labeledPlugin = { ...plugin, ...unassessed, flags: ['unknown-frontmatter-field', 'unknown-manifest-key'] };
+  expect([
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 10 }).error?.issues,
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 11 }).success,
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 7 }).error?.issues,
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 8 }).success,
+    agentRecord.safeParse({ ...agent, flags: ['unknown-frontmatter-field'] }).success,
+  ]).toMatchObject([
+    [{ path: ['flags', 0] }, { path: ['flags', 1] }],
+    true,
+    [{ path: ['flags', 0] }, { path: ['flags', 1] }],
+    true,
+    false,
+  ]);
+});

@@ -70,7 +70,7 @@ msgid "method.summaries.made"
 msgstr "An item page can open with a summary of what the item does: one or two sentences in the Directory's own words, written from the item's README or from the SKILL.md of a skill, and from the description of its repository on GitHub where the Directory reads one, which it does not publish. Claude Haiku wrote the initial summaries, and Gemini writes summaries in the daily refresh for items without one and for items whose text or instructions changed. Each item page names the model and the date it wrote the summary."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:527
+#: src/method/MethodPage.tsx:545
 msgid "method.licenseShort"
 msgstr "An item's license comes from a skill's own license field first, then from the license GitHub detects for the repository, then from the plugin's manifest, then from a license file at the repository root that GitHub cannot name, then from a license file in the item's folder. A plugin manifest that withholds the license overrides the license GitHub detects, and a license file in a skill's own folder, other than the plugin's, comes before the plugin's manifest. \"No license detected\" means none of these was found, not that the item has no license."
 
@@ -95,7 +95,7 @@ msgid "method.short.itemPage"
 msgstr "Each item's page shows where every point of its score came from."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:516
+#: src/method/MethodPage.tsx:534
 msgid "method.rubricsIntro"
 msgstr "Each table below is the rubric of one kind: what is measured and the most points each measurement can give."
 
@@ -110,7 +110,7 @@ msgid "method.ownInterest.sameRubric"
 msgstr "Every item of a kind is scored with the same published rubric. No entry, score or position is paid for."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:483
+#: src/method/MethodPage.tsx:500
 msgid "method.informationLabels"
 msgstr "Every other flag is an information label, shown on the item page and in the list at no cost: declared capabilities such as scripts, hooks, shell commands, executables, MCP servers, remote MCP servers and the secrets they need. A skill also shows telemetry when its scripts or hooks call an init, capture or track function of PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with a link or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points. The high-stakes label takes no points off either, but in the skill rubric it caps the total until the item ships tests or evals and allows no unrestricted Bash, as the rubric below says."
 
@@ -150,7 +150,7 @@ msgid "method.policiesHeading"
 msgstr "License, corrections and removal"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:561
+#: src/method/MethodPage.tsx:579
 msgid "method.heading"
 msgstr "Method"
 
@@ -191,12 +191,12 @@ msgid "method.short.stars"
 msgstr "Reception (stars, 30-day star gain or loss, forks and independent catalog listings, and issue reactions and resolution) is weighted alongside maintenance, quality and safety. skills.sh install counts are shown, but never counted in the score."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:513
+#: src/method/MethodPage.tsx:531
 msgid "method.rubricsHeading"
 msgstr "Rubrics"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:472
+#: src/method/MethodPage.tsx:489
 msgid "method.safetyFlags"
 msgstr "Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points} points, moderate below. Only patterns that hide or smuggle behavior or weaken guardrails cost points, such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions, credential access, weakened guardrails and unpinned sources or MCP server packages. From plugin rubric 3.1.0 on, the SKILL.md of each skill of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there costs the plugin what it costs a skill, once however many of its files raise it."
 
@@ -216,7 +216,7 @@ msgid "method.signal"
 msgstr "Signal"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:498
+#: src/method/MethodPage.tsx:516
 msgid "method.rubricChange"
 msgstr "Skill and plugin rubrics 3.0.0 made this change, followed by the MCP server rubric 3.0.0. Each safety flag costs what it did before; the 5 points of shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The MCP server rubric keeps the maximum of each category. The score history marks the new rubric beside its first total, so that change is no measurement error."
 
@@ -261,7 +261,7 @@ msgid "method.license"
 msgstr "The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items belong to their authors; the Directory shows their names, links to them and copies no description or README text."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:538
+#: src/method/MethodPage.tsx:556
 msgid "method.licenseRules"
 msgstr "The exact license rules"
 
@@ -296,7 +296,7 @@ msgid "source.official-marketplace"
 msgstr "The official Claude Code plugin catalog"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:565
+#: src/method/MethodPage.tsx:583
 msgid "method.intro"
 msgstr "The program, called the collector, reads the public sources below every day, records published facts about each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is not affiliated with or endorsed by Anthropic."
 
@@ -304,6 +304,11 @@ msgstr "The program, called the collector, reads the public sources below every 
 #: src/method/MethodPage.tsx:355
 msgid "method.fontLicense"
 msgstr "The site's font, Albert Sans, is copyright 2021 The Albert Sans Project Authors and licensed under the <0>SIL Open Font License 1.1</0>."
+
+#. js-lingui-explicit-id
+#: src/method/MethodPage.tsx:470
+msgid "method.fileLabels"
+msgstr "Three more information labels show what Claude Code ignores without a word. An unknown front matter field: a skill's SKILL.md, or a skill, agent or command file of a plugin, has a field that neither Claude Code nor the Agent Skills format reads, such as a misspelled allowed_tools. An unknown plugin.json key: plugin.json has a top-level key that Claude Code drops when it loads the plugin. A missing file: SKILL.md links a file, or names one through the CLAUDE_SKILL_DIR variable, that the skill folder does not hold, or names a path in code whose first folder ships with the skill but not that file. The folder is read two levels deep, so a deeper path counts as shipped."
 
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:364

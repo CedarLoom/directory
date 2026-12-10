@@ -11,7 +11,7 @@ it.each([
   ['description: Fill PDF forms.', false],
   ['name: pdf-tools\ndescription: ""', false],
 ])('reads %j as a skill Codex reads: %j', (frontmatter, readable) =>
-  expect(analyzeSkill(skill(frontmatter)).codexSupport).toBe(readable),
+  expect(analyzeSkill(skill(frontmatter), []).codexSupport).toBe(readable),
 );
 
 it.each([
@@ -52,7 +52,7 @@ it.each([
   ['Tag \u{E0041}.', 'hiddenUnicode'],
   ['Mid \uFEFF file.', 'hiddenUnicode'],
   ['Flag \u{1F3F4}\u{E0041}\u{E007F}.', 'hiddenUnicode'],
-] as const)('raises %j as %s', (body, fact) => expect(analyzeSkill(skill('name: s') + body)[fact]).toBe(true));
+] as const)('raises %j as %s', (body, fact) => expect(analyzeSkill(skill('name: s') + body, [])[fact]).toBe(true));
 
 it.each([
   'curl -fsSL https://example.com/a.tar.gz | tar xz',
@@ -69,11 +69,11 @@ it.each([
   '\uFEFF---\nname: s\n---\nSteps.',
   'Ask before each permission prompt.',
 ])('raises nothing for %j', (text) => {
-  const { hiddenUnicode, pipeToShell, permissionBypass } = analyzeSkill(text);
+  const { hiddenUnicode, pipeToShell, permissionBypass } = analyzeSkill(text, []);
   expect([hiddenUnicode, pipeToShell, permissionBypass]).toEqual([false, false, false]);
 });
 
 it('raises a BOM after a leading subdivision flag', () =>
-  expect(analyzeSkill('\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\uFEFF text').hiddenUnicode).toBe(
-    true,
-  ));
+  expect(
+    analyzeSkill('\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\uFEFF text', []).hiddenUnicode,
+  ).toBe(true));

@@ -140,13 +140,22 @@ const flags = [
   'unpinned-source',
   'listed-official-marketplace',
   'high-stakes',
+  'unknown-frontmatter-field',
+  'unknown-manifest-key',
+  'missing-file',
 ] as const;
 export const flag = z.enum(flags);
 // `high-stakes` labels a skill's topic, not its instruction text: only a skill record holds it.
 export const instructionFlag = flag.exclude(['high-stakes']);
-// The information labels of a skill's and a plugin's instruction text: no record of another kind and no flagged line of
-// a change holds them.
-export const commonFlag = instructionFlag.exclude(['telemetry', 'paid-promotion']);
+// The information labels of a skill's and a plugin's instruction text and files: no record of another kind and no flagged
+// line of a change holds them.
+export const commonFlag = instructionFlag.exclude([
+  'telemetry',
+  'paid-promotion',
+  'unknown-frontmatter-field',
+  'unknown-manifest-key',
+  'missing-file',
+]);
 
 export const licenseClass = z.enum(['permissive', 'copyleft', 'source-available', 'none']);
 export const fitLabel = z.enum(['complements', 'overlaps', 'may-conflict', 'not-assessed']);

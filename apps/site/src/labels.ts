@@ -218,6 +218,15 @@ export const flagLabels = {
     message:
       'High stakes: about authentication, databases, secrets, infrastructure or data access. Read every line before use.',
   }),
+  'unknown-frontmatter-field': msg({
+    id: 'flag.unknown-frontmatter-field',
+    message: 'Has a front matter field that Claude Code does not read, such as a misspelled one.',
+  }),
+  'unknown-manifest-key': msg({
+    id: 'flag.unknown-manifest-key',
+    message: 'Has a plugin.json key that Claude Code drops when it loads the plugin.',
+  }),
+  'missing-file': msg({ id: 'flag.missing-file', message: 'Names a file or script that its folder does not ship.' }),
 } satisfies Record<Flag, MessageDescriptor>;
 
 export const highStakesTopicLabels = {
