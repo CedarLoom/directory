@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.5.0](https://github.com/CedarLoom/directory/compare/v0.4.0...v0.5.0) (2026-12-10)
+
+
+### Features
+
+* **collector:** flag the skill, agent and command files of plugins like skills ([#261](https://github.com/CedarLoom/directory/issues/261)) ([69accd8](https://github.com/CedarLoom/directory/commit/69accd8f7ff675f9323aef2ea3eceb2b9de51c13))
+* **collector:** search four more GitHub topics for plugin marketplaces ([#257](https://github.com/CedarLoom/directory/issues/257)) ([caf0e0e](https://github.com/CedarLoom/directory/commit/caf0e0eb5e847c2f0675dbf75b343198a02eb69d))
+* **collector:** show telemetry and paid promotion of skills as information labels ([#260](https://github.com/CedarLoom/directory/issues/260)) ([e9ce80b](https://github.com/CedarLoom/directory/commit/e9ce80b234073d69d9138a05d12e10ea476f97f3))
+* pin each rating to its commit and show instruction changes since the last rating ([#252](https://github.com/CedarLoom/directory/issues/252)) ([9621649](https://github.com/CedarLoom/directory/commit/9621649e22ff3e180aefb8bb447fc1218437a0f1))
+* **scoring:** flag instructions that weaken guardrails ([#262](https://github.com/CedarLoom/directory/issues/262)) ([ca190e4](https://github.com/CedarLoom/directory/commit/ca190e49aa043ba80e6716f751375011cf8d10e7))
+* **scoring:** label high-stakes skills and keep them below the high band without tests ([#264](https://github.com/CedarLoom/directory/issues/264)) ([686b52c](https://github.com/CedarLoom/directory/commit/686b52ccfebc46adb5d888c2adbd6b8c79f13ae8))
+* **scoring:** score only risk flags for agents, hooks and MCP servers ([#265](https://github.com/CedarLoom/directory/issues/265)) ([33e2249](https://github.com/CedarLoom/directory/commit/33e2249ea824a97127f82c1a59af15360072aebd))
+
+
+### Bug Fixes
+
+* **collector:** count tests and test folders as shipped evals of a plugin ([#259](https://github.com/CedarLoom/directory/issues/259)) ([3322ab8](https://github.com/CedarLoom/directory/commit/3322ab876bb57d84aae112b8d4629a12c1c6320c))
+* **collector:** ride out GitHub GraphQL 5xx bursts with longer waits and smaller batches ([#253](https://github.com/CedarLoom/directory/issues/253)) ([d5f8690](https://github.com/CedarLoom/directory/commit/d5f869086204aa2dc6b75934b8002d6b7d683af5))
+
+
+### Performance Improvements
+
+* **site:** load the message catalog per route ([#263](https://github.com/CedarLoom/directory/issues/263)) ([e1fa152](https://github.com/CedarLoom/directory/commit/e1fa15229b101f2006befaa0f1b1ce98109122a4))
+
 ## [0.4.0](https://github.com/CedarLoom/directory/compare/v0.3.0...v0.4.0) (2026-12-09)
 
 
