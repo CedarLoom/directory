@@ -51,6 +51,15 @@ export async function watch(page: Page): Promise<{ readonly problems: string[] }
         },
       });
     }
+    // The page itself removes sessionStorage, so its getter stays.
+    for (const name of ['localStorage', 'indexedDB', 'caches', 'cookieStore']) {
+      Object.defineProperty(window, name, {
+        get: () => {
+          console.error(`storage access: ${name}`);
+          return undefined;
+        },
+      });
+    }
     Object.defineProperty(Document.prototype, 'cookie', {
       get: () => {
         console.error('storage access: document.cookie read');

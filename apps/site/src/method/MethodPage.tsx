@@ -6,8 +6,10 @@ import type { MetaFile, Rubric } from '../data-types.ts';
 import { highPenalty } from '../flag-severity.ts';
 import { scoreBandLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import { RepositoryLinks } from '../layout/RepositoryLinks.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { scoreBands } from '../score-band.ts';
+import { sourceRepositories } from '../source-repositories.ts';
 import { RubricTable } from './RubricTable.tsx';
 
 const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
@@ -25,35 +27,6 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time, Trending and Hot skill lists' }),
   seeds: msg({ id: 'source.seeds', message: 'A curated list of repositories' }),
 };
-
-// The repositories behind each source, by GitHub owner and name.
-const sourceRepositories: Readonly<Record<string, readonly string[]>> = {
-  'official-marketplace': ['anthropics/claude-plugins-official'],
-  'community-marketplace': ['anthropics/claude-plugins-community', 'anthropics/healthcare'],
-  'anthropic-marketplaces': [
-    'anthropics/skills',
-    'anthropics/knowledge-work-plugins',
-    'anthropics/life-sciences',
-    'anthropics/claude-for-legal',
-    'anthropics/financial-services',
-  ],
-  'mcp-registry': ['modelcontextprotocol/registry'],
-};
-
-function RepositoryLinks({ repositories }: { repositories: readonly string[] }) {
-  return (
-    <>
-      {' ('}
-      {repositories.map((repository, index) => (
-        <span key={repository}>
-          {index > 0 && ', '}
-          <ExternalLink href={`https://github.com/${repository}`}>{repository}</ExternalLink>
-        </span>
-      ))}
-      {')'}
-    </>
-  );
-}
 
 function Sources({ meta }: { meta: MetaFile }) {
   const { i18n } = useLingui();
@@ -73,7 +46,13 @@ function Sources({ meta }: { meta: MetaFile }) {
               <Trans id="method.sourceRead">
                 {name}, read {readAt}
               </Trans>
-              {repositories !== undefined && <RepositoryLinks repositories={repositories} />}
+              {repositories !== undefined && (
+                <>
+                  {' ('}
+                  <RepositoryLinks repositories={repositories} />
+                  {')'}
+                </>
+              )}
             </List.Item>
           );
         })}

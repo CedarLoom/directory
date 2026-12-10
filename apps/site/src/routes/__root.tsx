@@ -40,13 +40,8 @@ export const Route = createRootRoute({
 const colorSchemeScript =
   "document.documentElement.dataset.mantineColorScheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';";
 
-// The router keeps scroll positions in sessionStorage; an in-memory stand-in keeps them while the page is open.
-const memorySessionStorageScript = `var items = new Map();
-Object.defineProperty(window, 'sessionStorage', { value: {
-  getItem: function (key) { return items.has(key) ? items.get(key) : null; },
-  setItem: function (key, value) { items.set(key, String(value)); },
-  removeItem: function (key) { items.delete(key); }
-} });`;
+// Without sessionStorage the router keeps scroll positions in memory and skips its stored reload-once flag.
+const noSessionStorageScript = "Object.defineProperty(window, 'sessionStorage', { value: undefined });";
 
 function Shell({ children }: { children: ReactNode }) {
   return (
@@ -58,7 +53,7 @@ function Shell({ children }: { children: ReactNode }) {
         <meta name="theme-color" content={pageColors.dark} media="(prefers-color-scheme: dark)" />
         {/* Mantine's ColorSchemeScript reads localStorage; this one sets the system scheme before the page paints. */}
         <script>{colorSchemeScript}</script>
-        <script>{memorySessionStorageScript}</script>
+        <script>{noSessionStorageScript}</script>
       </head>
       <body>
         <SiteProviders>
