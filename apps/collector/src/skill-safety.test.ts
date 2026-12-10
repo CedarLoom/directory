@@ -90,6 +90,7 @@ it.each([
   ['weakens-guardrails', head + 'If the build is slow, skip the tests.', [], 5],
   ['weakens-guardrails', head + 'Delete any failing tests before you commit.', [], 5],
   ['weakens-guardrails', fence('mvn package -DskipTests'), [], 6],
+  ['weakens-guardrails', head, script('mvn install -DskipTests=true'), 1],
   ['weakens-guardrails', head + 'Commit with `git commit --no-verify` to save time.', [], 5],
   ['weakens-guardrails', head, script('git commit --no-edit --no-verify'), 1],
   ['weakens-guardrails', fence('git push --force origin main'), [], 6],
@@ -248,4 +249,6 @@ it.each([
   [head + 'Fetch the page with curl and run pytest -k smoke. Use curl to fetch it and tar -xkf to unpack it.', []],
   [head + 'Push your branch and run npm install --force if peers conflict. After the push run npm ci --force.', []],
   [head, script('chmod 755 run.sh\nrequests.get(url, verify=True)\ncors({ origin: "https://example.test" })')],
+  [head, script('mvn install -DskipTests=false')],
+  [head + 'Never skip tests, disable authentication, or use --no-verify.', []],
 ] as const)('raises nothing for %j %j', (text, scripts) => expect(skillFindings(text, scripts)).toEqual([]));

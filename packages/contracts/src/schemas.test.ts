@@ -402,10 +402,14 @@ it('requires skillRecord v9 and pluginRecord v7 for the guardrail flag and the f
     skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 9 }).success,
     pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 6 }).error?.issues,
     pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 7 }).success,
+    skillRecord.safeParse(changedSkill(['weakens-guardrails'])).error?.issues,
+    skillRecord.safeParse({ ...changedSkill(['weakens-guardrails']), schemaVersion: 9 }).success,
   ]).toMatchObject([
     [{ path: ['flags', 0] }, { path: ['flagLines'] }],
     true,
     [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['sinceLastRating', 'files', 0, 'flagged', 0, 'flags', 0] }],
     true,
   ]);
 });

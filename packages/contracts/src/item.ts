@@ -168,17 +168,39 @@ function skillsShSourceRequiresV3(
       });
 }
 
-/** From `version` on, a record may hold `flags`; a reader of an earlier contract of its kind never meets them. */
+/**
+ * From `version` on, a record may hold `flags`, also on the flagged lines of `sinceLastRating`; a reader of an earlier
+ * contract of its kind never meets them.
+ */
 function flagsFrom(version: number, flags: readonly string[]) {
-  return (record: { schemaVersion: number; flags: readonly string[] }, context: z.RefinementCtx): void => {
+  return (
+    record: {
+      schemaVersion: number;
+      flags: readonly string[];
+      sinceLastRating?:
+        | { files?: readonly { flagged: readonly { flags: readonly string[] }[] }[] | undefined }
+        | undefined;
+    },
+    context: z.RefinementCtx,
+  ): void => {
     if (record.schemaVersion >= version) return;
-    for (const [index, value] of record.flags.entries())
-      if (flags.includes(value))
-        context.addIssue({
-          code: 'custom',
-          message: `Flag \`${value}\` requires schemaVersion ${version}.`,
-          path: ['flags', index],
-        });
+    const lists = [
+      { path: ['flags'], values: record.flags },
+      ...(record.sinceLastRating?.files ?? []).flatMap((file, fileIndex) =>
+        file.flagged.map((line, lineIndex) => ({
+          path: ['sinceLastRating', 'files', fileIndex, 'flagged', lineIndex, 'flags'],
+          values: line.flags,
+        })),
+      ),
+    ];
+    for (const { path, values } of lists)
+      for (const [index, value] of values.entries())
+        if (flags.includes(value))
+          context.addIssue({
+            code: 'custom',
+            message: `Flag \`${value}\` requires schemaVersion ${version}.`,
+            path: [...path, index],
+          });
   };
 }
 

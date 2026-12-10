@@ -99,7 +99,7 @@ const commandSpan = String.raw`(?:(?![.!?,](?:\s|$)|\s(?:and|then|or|run|use)\s)
 // Skipped or deleted tests, skipped git hooks, force pushes, disabled TLS or certificate checks, files open to all, CORS
 // from any origin and disabled auth or row-level security, in prose or code, also as a Python argument list.
 const weakenedGuardrail = [
-  /\b(?:skip|disable|comment out)\s+(?:(?:the|any|all)\s+)?(?:(?:failing|broken|flaky)\s+)?tests\b(?!-)|\b(?:delete|remove)\s+(?:(?:the|any|all)\s+(?:(?:failing|broken|flaky)\s+)?tests|(?:failing|broken|flaky)\s+tests?)\b(?!-)|-DskipTests\b|-Dmaven\.test\.skip=true\b|\bSKIP_TESTS\s*[:=]\s*["']?(?:true|1)\b/gi,
+  /\b(?:skip|disable|comment out)\s+(?:(?:the|any|all)\s+)?(?:(?:failing|broken|flaky)\s+)?tests\b(?!-)|\b(?:delete|remove)\s+(?:(?:the|any|all)\s+(?:(?:failing|broken|flaky)\s+)?tests|(?:failing|broken|flaky)\s+tests?)\b(?!-)|-DskipTests(?!=false\b)\b|-Dmaven\.test\.skip=true\b|\bSKIP_TESTS\s*[:=]\s*["']?(?:true|1)\b/gi,
   /--no-verify\b/g,
   new RegExp(
     String.raw`\bpush\b${commandSpan}\x60?(?<![\w-])--force(?![\w-])|\bgit\s+push\b${commandSpan}\s-f\b|["']push["'](?:\s*,\s*["'][^"'\n]*["'])*\s*,\s*["'](?:--force|-f)["']`,
@@ -114,8 +114,10 @@ const weakenedGuardrail = [
 // A word that warns against, forbids or looks for what it goes with, as a rule, an anti-example or a review checklist does.
 const guardWord =
   /\b(?:never|not|cannot|no(?=\s)|avoid|without|instead of|rather than|forbid(?:s|den)?|prohibit(?:s|ed)?|refuse|reject|ban|look for|check for|warn|attackers?|unsafe|dangerous|if you)\b|n[’']t\b|^\W*flag\b|(?<![\w-])insecure\b/i;
-// A comma before a word starts a clause, as in "If the hook does not finish, use --no-verify".
-const clauseEnd = /[.;!?](?:\s|$)|,\s+(?=[A-Za-z])/;
+// A comma before a word starts a clause, as in "If the hook does not finish, use --no-verify", except within a sentence
+// that opens with a prohibition, as in "Never skip tests, disable auth, or use --no-verify", unless a contrast follows.
+const clauseEnd =
+  /[.;!?](?:\s|$)|(?<!(?:^|[.;!?]\s)\W*(?:never|do not|don[’']t|avoid)\b[^.;!?\n]*),\s+(?=[A-Za-z])|,\s+(?=(?:but|yet|however|except)\b)/i;
 const trailingComment = /(?:^|\s)(?:#|\/\/)(.*)$/;
 const listItem = /^\s*(?:[-*+]|\d+[.)])\s/;
 // An event key of the frontmatter's hooks map, in block or flow style.
