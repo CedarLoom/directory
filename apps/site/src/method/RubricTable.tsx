@@ -45,7 +45,7 @@ function HighStakes({ rubric }: { rubric: Rubric }) {
     <>
       <p>
         <Trans id="method.highStakes">
-          High stakes: an item whose name, description or Markdown headings outside code blocks name a topic below, or
+          High stakes: an item whose name, description or Markdown # headings outside code blocks name a topic below, or
           the tags of a repository that is the item, carries the high-stakes label, and its page asks to read every line
           before use. It scores at most {max} points, below the high band, unless it ships tests or evals and allows no
           unrestricted Bash. A confident but wrong item on these topics does more harm than none, so a high score needs

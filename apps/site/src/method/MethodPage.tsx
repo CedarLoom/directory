@@ -492,7 +492,7 @@ function FlagsAndLabels() {
           not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an
           evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points. The
           high-stakes label takes no points off either, but in the skill rubric it caps the total until the item ships
-          tests or evals, as the rubric below says.
+          tests or evals and allows no unrestricted Bash, as the rubric below says.
         </Trans>
       </Text>
       <Text>

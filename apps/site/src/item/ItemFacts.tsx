@@ -116,7 +116,7 @@ function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rub
       <Text size="sm" c="dimmed">
         <Trans id="item.labelsNote">
           What the item declares, ships or is about. A label takes no points off; a high-stakes item needs shipped tests
-          or evals to reach the high band.
+          or evals and no unrestricted Bash to reach the high band.
         </Trans>
       </Text>
     </section>
