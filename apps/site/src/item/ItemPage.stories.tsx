@@ -19,6 +19,13 @@ const emptySkill = await fixtureItem('skill', 'gh.quiet-coder.brainstorm-skill.b
 // A skill not listed on skills.sh, showing the item page without skills.sh install facts.
 const plainSkill = await fixtureItem('skill', 'gh.example-org.skills.sql-review');
 
+/** The skill with the file and line its line check's flag matched. */
+function withFlagLine({ record, ...item }: Item): Item {
+  if (record.kind !== 'skill') throw new Error(`${record.id} is no skill`);
+  const flagLines = [{ flag: 'remote-instruction' as const, file: 'SKILL.md', line: 12 }];
+  return { ...item, record: { ...record, schemaVersion: 9, flags: ['remote-instruction'], flagLines } };
+}
+
 const meta = {
   component: ItemPage,
   args: { item: plugin, runAt: runMeta.runAt },
@@ -35,3 +42,5 @@ export const McpServer: Story = { args: { item: mcpServer } };
 export const EmptySkillAndMeasurementError: Story = { args: { item: emptySkill } };
 
 export const SkillWithoutSkillsSh: Story = { args: { item: plainSkill } };
+
+export const SkillWithFlagLine: Story = { args: { item: withFlagLine(plainSkill) } };

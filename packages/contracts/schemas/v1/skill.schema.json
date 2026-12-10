@@ -12,9 +12,10 @@
         5,
         6,
         7,
-        8
+        8,
+        9
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; the collector writes 8."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; the collector writes 9."
     },
     "id": {
       "type": "string",
@@ -324,6 +325,7 @@
           "remote-instruction",
           "credential-access",
           "prompt-capture",
+          "weakens-guardrails",
           "telemetry",
           "paid-promotion",
           "agent-inherits-all-tools",
@@ -626,6 +628,7 @@
                           "remote-instruction",
                           "credential-access",
                           "prompt-capture",
+                          "weakens-guardrails",
                           "agent-inherits-all-tools",
                           "install-command-source",
                           "unpinned-source",
@@ -770,6 +773,68 @@
         "commit"
       ],
       "additionalProperties": false
+    },
+    "flagLines": {
+      "description": "Per flag of a line check, the first match: the file in the item folder and its line number, but not its text; a match in a file whose name is no path is left out.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flag": {
+            "type": "string",
+            "enum": [
+              "hook-shell-command",
+              "hook-session-start",
+              "hook-match-all",
+              "hook-http",
+              "monitor-background-command",
+              "lsp-server-command",
+              "mod-module",
+              "workflow-code",
+              "bin-executables",
+              "scripts-present",
+              "network-indicator",
+              "mcp-stdio-unpinned-package",
+              "mcp-remote",
+              "mcp-secrets-required",
+              "mcp-headers-helper",
+              "allowed-tools-unrestricted-bash",
+              "hidden-unicode",
+              "pipe-to-shell",
+              "permission-bypass",
+              "injection-phrase",
+              "hidden-html-comment",
+              "remote-instruction",
+              "credential-access",
+              "prompt-capture",
+              "weakens-guardrails",
+              "telemetry",
+              "paid-promotion",
+              "agent-inherits-all-tools",
+              "install-command-source",
+              "unpinned-source",
+              "listed-official-marketplace"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "flag",
+          "file",
+          "line"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
