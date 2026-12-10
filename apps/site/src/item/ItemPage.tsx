@@ -21,6 +21,7 @@ import { ScoreHistory } from './ScoreHistory.tsx';
 import { badgePath } from './score-badge.ts';
 import { SkillInstall } from './SkillInstall.tsx';
 import { WhyScore } from './WhyScore.tsx';
+import './catalog.ts';
 
 function Links({ links }: { links: ItemRecord['links'] }) {
   return (

@@ -6,6 +6,7 @@ import { kindLabels } from '../labels.ts';
 import type { SkillBoard } from '../list-search.ts';
 import { kindPaths } from '../vocabulary.ts';
 import type { TileRow } from './front-tiles.ts';
+import './catalog.ts';
 
 const AnchorLink = createLink(Anchor);
 

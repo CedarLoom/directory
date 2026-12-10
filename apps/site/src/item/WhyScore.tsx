@@ -3,6 +3,7 @@ import { List, Text, Title } from '@mantine/core';
 import type { Flag, ItemRecord, Rubric } from '../data-types.ts';
 import { flagLabels, groupLabels, groupSentences, signalName } from '../labels.ts';
 import { type GroupScore, groupScores } from './group-scores.ts';
+import './catalog.ts';
 
 type Score = NonNullable<ItemRecord['score']>;
 

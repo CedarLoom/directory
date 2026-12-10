@@ -18,6 +18,7 @@ import {
   severityLabels,
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import './catalog.ts';
 
 type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'plugin' | 'skill' }>['flagLines']>[number];
 
