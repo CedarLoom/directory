@@ -326,7 +326,7 @@ msgid "method.summaries.made"
 msgstr "An item page can open with a summary of what the item does: one or two sentences in the Directory's own words, written from the item's README or from the SKILL.md of a skill, and from the description of its repository on GitHub where the Directory reads one, which it does not publish. Claude Haiku wrote the initial summaries, and Gemini writes summaries in the daily refresh for items without one and for items whose text or instructions changed. Each item page names the model and the date it wrote the summary."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:503
+#: src/method/MethodPage.tsx:504
 msgid "method.licenseShort"
 msgstr "An item's license comes from a skill's own license field first, then from the license GitHub detects for the repository, then from the plugin's manifest, then from a license file at the repository root that GitHub cannot name, then from a license file in the item's folder. A plugin manifest that withholds the license overrides the license GitHub detects, and a license file in a skill's own folder, other than the plugin's, comes before the plugin's manifest. \"No license detected\" means none of these was found, not that the item has no license."
 
@@ -444,7 +444,7 @@ msgstr "Code"
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:225
 msgid "method.contentFacts.code"
-msgstr "Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known, as the scripts of its skills and the shell lines of its commands are not read."
+msgstr "Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known, as the scripts of its skills are not read, and its commands only for piped installs."
 
 #. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:98
@@ -607,7 +607,7 @@ msgid "method.short.itemPage"
 msgstr "Each item's page shows where every point of its score came from."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:492
+#: src/method/MethodPage.tsx:493
 msgid "method.rubricsIntro"
 msgstr "Each table below is the rubric of one kind: what is measured and the most points each measurement can give."
 
@@ -634,7 +634,7 @@ msgstr "Every item of a kind is scored with the same published rubric. No entry,
 #. js-lingui-explicit-id
 #: src/method/MethodPage.tsx:463
 msgid "method.informationLabels"
-msgstr "Every other flag is an information label, shown on the item page and in the list at no cost: in skill and plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they need. A skill also shows telemetry when its scripts or hooks call an init, capture or track function of PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with a link or paid partners. A plugin shows both when a skill, agent or command file of it does. Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points."
+msgstr "Every other flag is an information label, shown on the item page and in the list at no cost: in skill and plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they need. A skill also shows telemetry when its scripts or hooks call an init, capture or track function of PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with a link or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points."
 
 #. js-lingui-explicit-id
 #: src/labels.ts:242
@@ -1088,7 +1088,7 @@ msgid "nav.menu"
 msgstr "Menu"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:537
+#: src/method/MethodPage.tsx:538
 msgid "method.heading"
 msgstr "Method"
 
@@ -1161,7 +1161,7 @@ msgstr "No code found"
 #. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:192
 msgid "item.codeUnknown"
-msgstr "No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills and the shell lines of its commands are not read."
+msgstr "No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills are not read, and its commands only for piped installs."
 
 #. js-lingui-explicit-id
 #: src/list/ListPage.tsx:135
@@ -1407,7 +1407,7 @@ msgstr "Read files"
 #. js-lingui-explicit-id
 #: src/item/ItemFacts.tsx:197
 msgid "item.codeSource"
-msgstr "Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in its SKILL.md."
+msgstr "Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in the text of its skills, agents and commands."
 
 #. js-lingui-explicit-id
 #: src/labels.ts:303
@@ -1460,7 +1460,7 @@ msgid "item.historyRubric"
 msgstr "Rubric"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:489
+#: src/method/MethodPage.tsx:490
 msgid "method.rubricsHeading"
 msgstr "Rubrics"
 
@@ -1665,7 +1665,7 @@ msgid "kind.skill"
 msgstr "Skill"
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:475
+#: src/method/MethodPage.tsx:476
 msgid "method.rubricChange"
 msgstr "Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The score history marks the new rubric beside its first total, so that change is no measurement error."
 
@@ -1870,7 +1870,7 @@ msgid "method.license"
 msgstr "The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items belong to their authors; the Directory shows their names, links to them and copies no description or README text."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:514
+#: src/method/MethodPage.tsx:515
 msgid "method.licenseRules"
 msgstr "The exact license rules"
 
@@ -1975,7 +1975,7 @@ msgid "pin.marketplace-commit"
 msgstr "The plugin sits in the catalog's repository and installs as the catalog's current commit holds it."
 
 #. js-lingui-explicit-id
-#: src/method/MethodPage.tsx:541
+#: src/method/MethodPage.tsx:542
 msgid "method.intro"
 msgstr "The program, called the collector, reads the public sources below every day, records published facts about each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is not affiliated with or endorsed by Anthropic."
 

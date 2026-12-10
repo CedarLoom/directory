@@ -227,7 +227,7 @@ function ContentFacts() {
             hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command
             or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code
             outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known,
-            as the scripts of its skills and the shell lines of its commands are not read.
+            as the scripts of its skills are not read, and its commands only for piped installs.
           </Trans>
         </List.Item>
         <List.Item>
@@ -467,8 +467,9 @@ function FlagsAndLabels() {
           PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking
           or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with
           ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with
-          a link or paid partners. A plugin shows both when a skill, agent or command file of it does. Shipped evals or
-          tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points.
+          a link or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are
+          not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an
+          evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points.
         </Trans>
       </Text>
       <Text>

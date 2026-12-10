@@ -19,9 +19,9 @@ import { holdsTests } from './item-files.ts';
 import type { InstructionChecks } from './item-signals.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
-import { type Entry, type Inspection, filePaths } from './repository-tree.ts';
+import { type Entry, type Inspection, filePaths, manifestPath } from './repository-tree.ts';
 import { skillToolClasses, textChecks } from './skill-analyzer.ts';
-import { lineFlags, skillFindings } from './skill-safety.ts';
+import { lineFlags, type SkillFile, skillFindings } from './skill-safety.ts';
 import { classUnion } from './tool-classes.ts';
 
 const userConfig = z
@@ -215,8 +215,8 @@ const maxDocuments = 100;
 
 /**
  * The SKILL.md of each skill, each agent file and each command file of the plugin, by path relative to its folder, to
- * read into `reads`; none past `maxDocuments`, which leaves the plugin without requested tools and without the flags of
- * the checks of their text.
+ * read into `reads`, the first `maxDocuments` of them; a skill or agent file left out leaves the plugin without requested
+ * tools, and the text of a file left out goes unchecked.
  */
 export function componentDocuments(
   plugin: PluginManifest,
@@ -229,18 +229,14 @@ export function componentDocuments(
     ...agentFilesOf(items),
     ...commandFiles(plugin, reads, manifestLocations(plugin).folders.commands),
   ]);
-  return documents.length > maxDocuments ? [] : documents;
+  return documents.slice(0, maxDocuments);
 }
 
 /**
- * The checks of a standalone skill's SKILL.md over each of the files that `reads` holds; a line check finds the first
- * line of the first file that raises its flag, so a flag of several files counts once.
+ * The checks of a standalone skill's SKILL.md over each file; a line check finds the first line of the first file that
+ * raises its flag, so a flag of several files counts once.
  */
-function checkInstructions(reads: ComponentReads, paths: readonly string[]): InstructionChecks {
-  const files = paths.flatMap((path) => {
-    const text = reads.texts.get(path);
-    return text === undefined ? [] : [{ path, text }];
-  });
+function checkInstructions(files: readonly SkillFile[]): InstructionChecks {
   const checks = files.map(({ text }) => textChecks(text));
   // Without scripts, every finding is in the text given as the SKILL.md.
   const found = files.flatMap(({ path, text }) =>
@@ -252,6 +248,22 @@ function checkInstructions(reads: ComponentReads, paths: readonly string[]): Ins
     permissionBypass: checks.some((check) => check.permissionBypass),
     findings: lineFlags.flatMap((flag) => found.find((finding) => finding.flag === flag) ?? []),
   };
+}
+
+/**
+ * The text of each skill, agent and command file of the plugin that `reads` holds, and of each valid command an object
+ * map gives inline, by the manifest path and its key.
+ */
+function instructionTexts(plugin: PluginManifest, directories: Inspection['directories'], reads: ComponentReads) {
+  const files = componentDocuments(plugin, directories, reads).flatMap((path) => {
+    const text = reads.texts.get(path);
+    return text === undefined ? [] : [{ path, text }];
+  });
+  const given = Object.entries(isObject(plugin.commands) ? plugin.commands : {}).flatMap(([key, entry]) => {
+    const content = validCommand(entry) ? commandEntry.parse(entry).content : undefined;
+    return content === undefined ? [] : [{ path: `${manifestPath}#commands.${key}`, text: content }];
+  });
+  return [...files, ...given];
 }
 
 /** The source files of the valid commands of an object map, else the command files at the locations. */
@@ -479,7 +491,7 @@ export function analyzePlugin(
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),
-    instructionChecks: checkInstructions(reads, componentDocuments(plugin, directories, reads)),
+    instructionChecks: checkInstructions(instructionTexts(plugin, directories, reads)),
     ...mcpFacts(plugin, serverList),
   };
 }
