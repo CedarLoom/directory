@@ -138,7 +138,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -155,7 +155,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -275,6 +275,28 @@ const rating = {
 };
 const ratingKeys = Object.keys(rating);
 
+export const instructionType = z.enum(['command', 'url', 'file-write', 'tool-request']);
+// A hundred entries keep a record far below the size cap of a data file; the counts hold the full number.
+export const maxInstructionEntries = 100;
+
+const instructions = z
+  .strictObject({
+    counts: z.strictObject({ command: count, url: count, 'file-write': count, 'tool-request': count }),
+    lines: z
+      .array(
+        z.strictObject({
+          type: instructionType,
+          path: relativePath.describe('The file in the skill folder, such as `SKILL.md` or `scripts/run.sh`.'),
+          line: z.int().positive(),
+        }),
+      )
+      .max(maxInstructionEntries)
+      .describe(
+        "The first hundred, by file (SKILL.md, then the scripts in code unit order), line and type, as the line patterns the Method page describes find them; the lines' text stays in the repository.",
+      ),
+  })
+  .describe('The lines of the SKILL.md and scripts that run a command, name a URL, write a file or request a tool.');
+
 // Token figures are estimates: characters divided by 4.
 const tokens = z.strictObject({ metadata: count, body: count });
 const toolClass = z.enum(['read', 'write', 'bash', 'web', 'mcp', 'agent', 'other']);
@@ -384,9 +406,9 @@ export const skillRecord = z
     ...common,
     flags: z.array(flag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; the collector writes 8.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds `words`, `scriptLines` and `instructions`; the collector writes 9.',
       ),
     ...rating,
     instructionHash: z
@@ -401,6 +423,11 @@ export const skillRecord = z
     cedarloomFit: reasonedFit,
     frontmatterFields: authorKeys,
     bodyLines: count,
+    words: count.optional().describe('The words of the SKILL.md, frontmatter included: runs of non-blank characters.'),
+    scriptLines: count
+      .optional()
+      .describe('The non-blank lines of the scripts folder files the collector read, which leaves out binary files.'),
+    instructions: instructions.optional(),
     tokens,
     allowedTools: z.array(toolClass),
     codexSupport: z
@@ -435,7 +462,8 @@ export const skillRecord = z
   )
   .superRefine(fitReasonFrom(5))
   .superRefine(fieldsFrom(7, [...ratingKeys, 'instructionHash']))
-  .superRefine(flagsFrom(8, ['telemetry', 'paid-promotion']));
+  .superRefine(flagsFrom(8, ['telemetry', 'paid-promotion']))
+  .superRefine(fieldsFrom(9, ['words', 'scriptLines', 'instructions']));
 
 export const agentRecord = z
   .strictObject({

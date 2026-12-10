@@ -97,32 +97,45 @@ const paidPromotion = [
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
 // A fence opens with three or more backticks, whose info string holds none, or tildes, and closes with at least as many
 // of the same character.
-const fenceOpen = /^ {0,3}(?:(`{3,})[^`]*|(~{3,})[^\n]*)$/;
+const fenceOpen = /^ {0,3}(?:(`{3,})([^`]*)|(~{3,})([^\n]*))$/;
 const fenceClose = /^ {0,3}(`{3,}|~{3,})\s*$/;
 const codeSpan = /`([^`]+)`/g;
 
 // shortcut: a check reads the first 2,000 characters of a line, which bounds backtracking on crafted text; text past them
 // on one line goes unchecked.
-const checkedLength = 2000;
+export const checkedLength = 2000;
 
-function linesOf(file: string, text: string): Line[] {
+export function linesOf(file: string, text: string): Line[] {
   return text.split('\n').map((line, index) => ({ file, line: index + 1, text: line }));
 }
 
-/** The numbers of the lines inside fenced code blocks, fence lines included. */
-function fencedLines(lines: readonly Line[]): Set<number> {
-  let open: string | undefined;
-  const fenced = lines.filter(({ text }) => {
-    if (open === undefined) {
-      const opening = fenceOpen.exec(text);
-      open = opening?.[1] ?? opening?.[2];
-      return open !== undefined;
-    }
-    const close = fenceClose.exec(text)?.[1];
-    if (close !== undefined && close[0] === open[0] && close.length >= open.length) open = undefined;
-    return true;
-  });
-  return new Set(fenced.map(({ line }) => line));
+/** The lines inside fenced code blocks, fence lines included, by number, each with its block's info string. */
+export function fencedBlocks(lines: readonly Line[]): Map<number, string> {
+  const blocks = new Map<number, string>();
+  let open: Fence | undefined;
+  for (const { line, text } of lines) {
+    const block = open ?? fenceOf(text);
+    if (block === undefined) continue;
+    blocks.set(line, block.info);
+    open = open !== undefined && closes(text, open.fence) ? undefined : block;
+  }
+  return blocks;
+}
+
+interface Fence {
+  fence: string;
+  info: string;
+}
+
+function fenceOf(text: string): Fence | undefined {
+  const [, ticks, tickInfo, tildes, tildeInfo] = fenceOpen.exec(text) ?? [];
+  const fence = ticks ?? tildes;
+  return fence === undefined ? undefined : { fence, info: (tickInfo ?? tildeInfo ?? '').trim() };
+}
+
+function closes(text: string, fence: string): boolean {
+  const close = fenceClose.exec(text)?.[1];
+  return close !== undefined && close[0] === fence[0] && close.length >= fence.length;
 }
 
 /** The code of the text: its fenced lines whole, and of each other line its inline code spans. */
@@ -171,7 +184,7 @@ function hiddenComments(text: string, fenced: ReadonlySet<number>): Finding[] {
  */
 function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<LineFlag, Finding[]> {
   const text = linesOf('SKILL.md', skillMd);
-  const fenced = fencedLines(text);
+  const fenced = new Set(fencedBlocks(text).keys());
   // A review skill quotes injection phrases as examples in code blocks.
   const prose = text.filter(({ line }) => !fenced.has(line));
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));

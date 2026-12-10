@@ -1,5 +1,5 @@
 import { informationLabels, safetyFlags } from '@directory/scoring/score';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import { Fragment } from 'react';
 import { codeUse } from '../code-use.ts';
@@ -16,8 +16,10 @@ import {
   licenseWithoutId,
   recentCommitsLabels,
   severityLabels,
+  toolClassLabels,
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import { readMinutes } from './read-time.ts';
 
 /** Each safety flag with its severity under the rubric that scored the item, the most serious first. */
 function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {
@@ -204,6 +206,35 @@ function CodeFact({ record }: { record: ItemRecord }) {
   );
 }
 
+/** A skill's estimated reading time with what it counts; nothing for another kind or a record from before the collector counted words. */
+function ReadTime({ record }: { record: ItemRecord }) {
+  const { i18n } = useLingui();
+  if (record.kind !== 'skill' || record.words === undefined || record.scriptLines === undefined) return null;
+  const { words, scriptLines, files, allowedTools } = record;
+  const minutes = readMinutes({ words, scriptLines });
+  const [wordCount, fileCount, lineCount] = [
+    words,
+    1 + files.scripts + files.references + files.assets,
+    scriptLines,
+  ].map((value) => i18n.number(value));
+  const tools = allowedTools.map((toolClass) => i18n._(toolClassLabels[toolClass])).join(', ');
+  return (
+    <GlanceFact label={<Trans id="item.readTime">Read time</Trans>}>
+      <Plural id="item.readMinutes" value={minutes} one="About # minute" other="About # minutes" />
+      <Text size="sm" c="dimmed">
+        <Trans id="item.readSize">
+          Words: {wordCount}, files: {fileCount}, script lines: {lineCount}.
+        </Trans>{' '}
+        {tools === '' ? (
+          <Trans id="item.readNoTools">Tools requested: none.</Trans>
+        ) : (
+          <Trans id="item.readTools">Tools requested: {tools}.</Trans>
+        )}
+      </Text>
+    </GlanceFact>
+  );
+}
+
 /** The CedarLoom fit and why the item has it; a fit without a reason is not shown. */
 function FitFact({ fit }: { fit: ItemRecord['cedarloomFit'] }) {
   const { i18n } = useLingui();
@@ -287,7 +318,7 @@ function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   );
 }
 
-/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, code, license, CedarLoom fit, score, flags, labels. */
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, a skill's read time, code, license, CedarLoom fit, score, flags, labels. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -303,6 +334,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         <SkillInstallFacts stats={stats} />
         {record.maintenance !== undefined && <MaintenanceFacts maintenance={record.maintenance} />}
         <RatedCommit record={record} repository={repository} />
+        <ReadTime record={record} />
         <CodeFact record={record} />
         <LicenseFact license={record.license} />
         <FitFact fit={record.cedarloomFit} />

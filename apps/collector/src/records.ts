@@ -30,8 +30,9 @@ import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
 import { receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
-import { analyzeSkill } from './skill-analyzer.ts';
+import { analyzeSkill, readSize } from './skill-analyzer.ts';
 import { instructionFiles, instructionHash } from './instruction-changes.ts';
+import { instructionList } from './instruction-list.ts';
 import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
 export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
@@ -240,7 +241,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 8,
+      schemaVersion: 9,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -249,6 +250,8 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
         owner: 'skill',
       }),
       ...facts,
+      ...readSize(input.text, input.scripts),
+      instructions: instructionList(input.text, input.scripts),
       files: input.folders,
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
       instructionHash: instructionHash(instructions),

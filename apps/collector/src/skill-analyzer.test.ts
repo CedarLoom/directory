@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { analyzeSkill, internalSkill } from './skill-analyzer.ts';
+import { analyzeSkill, internalSkill, readSize } from './skill-analyzer.ts';
 
 const skill = (frontmatter: string) => `---\n${frontmatter}\n---\nSteps.\n`;
 
@@ -77,3 +77,8 @@ it('raises a BOM after a leading subdivision flag', () =>
   expect(analyzeSkill('\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}\uFEFF text').hiddenUnicode).toBe(
     true,
   ));
+
+it('counts the words of a SKILL.md and the non-blank lines of its scripts', () =>
+  expect(
+    readSize('---\nname: notes\n---\nWrite the  notes.\n', [{ text: '#!/bin/sh\n\necho one\n' }, { text: 'print(1)' }]),
+  ).toEqual({ words: 7, scriptLines: 3 }));

@@ -3,6 +3,7 @@ import { msg } from '@lingui/core/macro';
 import type {
   CodeUse,
   Flag,
+  InstructionType,
   ItemRecord,
   Kind,
   LicenseClass,
@@ -98,6 +99,13 @@ export const toolClassLabels = {
   agent: msg({ id: 'toolClass.agent', message: 'Start subagents' }),
   other: msg({ id: 'toolClass.other', message: 'Other tools' }),
 } satisfies Record<ToolClass, MessageDescriptor>;
+
+export const instructionTypeLabels = {
+  command: msg({ id: 'instruction.command', message: 'Command' }),
+  url: msg({ id: 'instruction.url', message: 'URL' }),
+  'file-write': msg({ id: 'instruction.file-write', message: 'File write' }),
+  'tool-request': msg({ id: 'instruction.tool-request', message: 'Tool request' }),
+} satisfies Record<InstructionType, MessageDescriptor>;
 
 /** What the catalog entry of a plugin pins, as it decides what an install gets. */
 export const pinLabels = {

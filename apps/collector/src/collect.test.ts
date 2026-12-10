@@ -2061,6 +2061,12 @@ const expectedFacts = [
     provenance: listed,
     frontmatterFields: ['name', 'description', 'license', 'allowed-tools'],
     bodyLines: 3,
+    words: 32,
+    scriptLines: 1,
+    instructions: {
+      counts: { command: 0, url: 0, 'file-write': 0, 'tool-request': 1 },
+      lines: [{ type: 'tool-request', path: 'SKILL.md', line: 5 }],
+    },
     tokens: { metadata: 38, body: 18 },
     allowedTools: ['read', 'bash'],
     codexSupport: true,
@@ -2340,7 +2346,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 6, skill: 8, 'mcp-server': 4 },
+    schemaVersions: { ...versions(2), plugin: 6, skill: 9, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '3.1.0',
