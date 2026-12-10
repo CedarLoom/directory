@@ -230,7 +230,7 @@ const changedFile = z.strictObject({
     .array(z.strictObject({ line: z.int().positive(), flags: z.array(flag).min(1) }))
     .max(maxChangeEntries)
     .describe(
-      'The first ten added lines that raise a flag of the line checks, by line number in the file at `ratedCommit`.',
+      'The first ten added lines that raise a safety flag of the line checks, one the rubric takes points off for, by line number in the file at `ratedCommit`.',
     ),
 });
 

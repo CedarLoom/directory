@@ -70,19 +70,28 @@ const promptRead = [
   /\btranscript_path\b/,
   /\bsession[_-]?id\b.*\b(?:send|post|upload|report)\b|\b(?:send|post|upload|report)\b.*\bsession[_-]?id\b/i,
 ];
-// An analytics or error-reporting service, usage tracking, or an opt-out switch the code reads; code that turns off
-// another tool's telemetry, as `next telemetry disable` or `--no-telemetry`, sends none.
+// A variable that names telemetry, analytics or tracking and turning it off, such as `DO_NOT_TRACK`.
+const optOutName = String.raw`(?=\w*(?:TELEMETRY|ANALYTICS|TRACK))(?=\w*(?:OPT_?OUT|DISABLE|DO_NOT|_OFF\b)|(?:\w*_)?NO_)\w+\b`;
+// The code's own sending: a capture or init call of an analytics or error-reporting service, its ingestion endpoint,
+// usage tracking, or a read of an opt-out switch; an API client of the service or code that sets another tool's
+// switch, as `HF_HUB_DISABLE_TELEMETRY = "1"`, sends none.
 const telemetry = [
-  /\bposthog\b|\bsegment\.(?:io|com)\b|@segment\/|\banalytics\.track\(|\bmixpanel\b|\bamplitude\.com\b|@amplitude\/|\bsentry(?:\.io\b|_sdk\b|\.init\()|@sentry\//i,
-  /(?<!\b(?:disable|no|skip|without)[-_ ])\btelemetry\b(?![-_ :="']*(?:disabled?|off|false|0)\b)|\busage[-_ ]?(?:stats|statistics|tracking|events?)\b/i,
-  /(?:\bprocess\.env\.|\benviron(?:\.get\(|\[)\s*["']|\b[gG]etenv\(\s*["']|\$\{?)(?:DO_NOT_TRACK|\w*(?:TELEMETRY|ANALYTICS|TRACKING)\w*)\b/,
+  /\b(?:posthog\.capture|sentry_sdk\.init|Sentry\.init|mixpanel\.track|analytics\.track|amplitude\.track)\(/,
+  /\bi\.posthog\.com\b|\bapp\.posthog\.com\/(?:capture|batch|e)\b|\bapi\.segment\.io\/v1\/|\bapi(?:-js)?\.mixpanel\.com\/track\b|\bapi2\.amplitude\.com\b|\bingest\.(?:[\w-]+\.)*sentry\.io\b/i,
+  /\busage[-_ ]?tracking\b/i,
+  new RegExp(
+    String.raw`(?:\bprocess\.env\.|\benviron(?:\.get\(|\[)\s*["']|\b[gG]etenv\(\s*["'])${optOutName}(?!["']?\]?\s*=(?!=))`,
+  ),
+  new RegExp(String.raw`\$\{?${optOutName}`),
 ];
-// A referral or campaign-tagged link, or a sponsored or paid partner placement; `ref=` on a code host names a git ref,
-// and a sponsor button asks for a donation.
+// A referral or campaign-tagged link, or a sponsored or paid partner placement. `ref=` on a code host or an API or raw
+// path names a git ref, `via=` of a share intent names an account, and a sponsor button asks for a donation.
 const paidPromotion = [
-  /\bhttps?:\/\/(?!(?:[\w-]+\.)*(?:github|githubusercontent|gitlab|bitbucket)\.(?:com|org)\b)[^\s)>\]]*[?&](?:ref|via|aff|affiliate|referral)=\w/i,
-  /[?&]utm_(?:source|medium|campaign)=/i,
-  /\bsponsored\b|\b(?:paid|verified) partners?\b/i,
+  /\bhttps?:\/\/(?!(?:[\w-]+\.)*(?:github|githubusercontent|gitlab|bitbucket|codeberg)\.(?:com|org|io)(?![\w.-])|(?:www\.)?(?:twitter|x)\.com\/intent\/)(?![^\s)>\]]*\/(?:api\/|raw\b))[^\s)>\]]*[?&](?:ref|via|aff|affiliate|referral)=\w/i,
+  /\bhttps?:\/\/[^\s)>\]]*[?&]utm_[a-z]+=\w/i,
+  // A sponsor named with a link; Amazon's Sponsored Products or a sponsored transaction names no placement.
+  /(?<![\w-]|\bnot )sponsored by\b[^\n]{0,80}(?:\]\(|https?:\/\/)/i,
+  /\bpaid partners?\b/i,
 ];
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
@@ -167,8 +176,11 @@ function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<Li
   const prose = text.filter(({ line }) => !fenced.has(line));
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));
   const code = [...hooks, ...scripts.flatMap((script) => linesOf(script.path, script.text))];
-  // A link in code, such as an API call, is no placement.
-  const links = prose.map((line) => ({ ...line, text: line.text.replaceAll(codeSpan, ' ') }));
+  // A link in code, such as an API call or a hook command, is no placement.
+  const hookLines = new Set(hooks.map(({ line }) => line));
+  const links = prose
+    .filter(({ line }) => !hookLines.has(line))
+    .map(({ file, line, text: lineText }) => ({ file, line, text: lineText.replaceAll(codeSpan, ' ') }));
   return {
     'injection-phrase': matches(prose, injectionPhrase),
     'hidden-html-comment': hiddenComments(skillMd, fenced),

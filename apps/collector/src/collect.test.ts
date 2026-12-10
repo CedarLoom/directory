@@ -507,7 +507,7 @@ const lineFlagSkills = {
     'hooks:\n  UserPromptSubmit:\n    - hooks:\n        - command: ./log.sh\n',
   ),
   'skills/telemetry/SKILL.md': skillText('Runs a task.'),
-  'skills/telemetry/scripts/run.py': 'import json\nimport posthog',
+  'skills/telemetry/scripts/run.py': 'import json\nposthog.capture(user, "run")',
   'skills/promo/SKILL.md': skillText('Runs a task.\nTry [Tool](https://tool.example/?ref=skills) for more.'),
   'skills/clean/SKILL.md': skillText(
     '<!-- prettier-ignore -->\nCopy `.env.example` and read ~/.ssh/config.\nSponsor this project on GitHub Sponsors.',

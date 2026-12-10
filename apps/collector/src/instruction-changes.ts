@@ -1,12 +1,13 @@
 import { contentHash, type flag, maxChangeEntries, relativePath } from '@directory/contracts';
+import { currentRubric, safetyFlags } from '@directory/scoring';
 import type { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { textChecks } from './skill-analyzer.ts';
-import { flaggedLines, type SkillFile } from './skill-safety.ts';
+import { flaggedLines, lineFlags, type SkillFile } from './skill-safety.ts';
 
 type Flag = z.infer<typeof flag>;
 
-/** A changed instruction file: lines added and removed, and the added lines that raise a flag, by line number. */
+/** A changed instruction file: lines added and removed, and the added lines that raise a safety flag, by line number. */
 export interface ChangedFile {
   path: string;
   added: number;
@@ -75,12 +76,16 @@ function addedLines(before: readonly string[], after: readonly string[], flagged
 // shortcut: scripts whose names are no record path share the entry `scripts/`, so their line numbers mix; name them apart if such names show up.
 const recordPath = (path: string) => (relativePath.safeParse(path).success ? path : 'scripts/');
 
-/** Where the line checks flag each line of the files, as `<file>:<line>`. */
+/**
+ * Where the line checks raise a safety flag on each line of the files, as `<file>:<line>`; information labels stay out,
+ * so their lines never push a safety flag past the cap.
+ */
 function lineFlagsOf(files: readonly SkillFile[]): Map<string, Set<Flag>> {
   const [skillMd, ...scripts] = files;
+  const safety = new Set<Flag>(safetyFlags(lineFlags, currentRubric('skill')));
   const flagsAt = new Map<string, Set<Flag>>();
   for (const { file, line, flag } of flaggedLines(skillMd?.text ?? '', scripts))
-    flagsAt.set(`${file}:${line}`, (flagsAt.get(`${file}:${line}`) ?? new Set()).add(flag));
+    if (safety.has(flag)) flagsAt.set(`${file}:${line}`, (flagsAt.get(`${file}:${line}`) ?? new Set()).add(flag));
   return flagsAt;
 }
 

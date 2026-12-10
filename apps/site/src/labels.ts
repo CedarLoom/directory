@@ -184,11 +184,12 @@ export const flagLabels = {
   }),
   telemetry: msg({
     id: 'flag.telemetry',
-    message: 'Has scripts or hooks that name an analytics service, usage tracking or a telemetry opt-out.',
+    message:
+      'Has scripts or hooks that send events to an analytics or error service, track usage or read a telemetry opt-out.',
   }),
   'paid-promotion': msg({
     id: 'flag.paid-promotion',
-    message: 'Holds referral or campaign-tagged links, or sponsored or paid partner placements.',
+    message: 'Holds referral or campaign-tagged links, a sponsor named with a link, or paid partner placements.',
   }),
   'agent-inherits-all-tools': msg({
     id: 'flag.agent-inherits-all-tools',
