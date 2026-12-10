@@ -268,11 +268,11 @@ function ReadTimeAndInstructions() {
             redirection to a file other than /dev/null, tee, touch, mkdir, cp, mv, rm, dd or sed -i in shell code, a
             PowerShell cmdlet that writes, moves or removes files, a file write of the Node or Python standard library
             in any code, or a sentence that has the agent write, save, create, append, overwrite or edit a file named in
-            code, unless never or not comes before the verb. A tool request is a line of the allowed-tools field with a
-            value or list item, or a sentence that names a Claude Code tool as a tool or an MCP tool by its full name.
-            Commands in the text outside code blocks and in the scripts are not listed: every line of a script runs. A
-            script whose file name is not a plain path of letters, digits, dots, dashes and underscores is listed as
-            scripts/, without a link.
+            code, unless never or not comes directly before the verb. A tool request is a line of the allowed-tools
+            field with a value or list item, or a sentence that names a Claude Code tool as a tool or an MCP tool by its
+            full name. Commands in the text outside code blocks and in the scripts are not listed: every line of a
+            script runs. A script whose file name is not a plain path of letters, digits, dots, dashes and underscores
+            is listed as scripts/, without a link.
           </Trans>
         </List.Item>
         <List.Item>
