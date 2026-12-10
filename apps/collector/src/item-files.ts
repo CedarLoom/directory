@@ -46,6 +46,10 @@ export interface ItemFile {
 
 const testFolders: ReadonlySet<string> = new Set(['evals', 'tests', 'test']);
 
+/** Whether a folder's entries hold an evals, tests or test folder. */
+export const holdsTests = (entries: readonly { name: string; type: string }[]) =>
+  entries.some(({ name, type }) => type === 'tree' && testFolders.has(name));
+
 function folders(directory: z.infer<typeof subdirectory> | null | undefined): SkillFolders {
   const count = (name: string) =>
     directory?.entries
@@ -108,7 +112,7 @@ export function itemFilesQuery(
 export function itemFile(raw: unknown): ItemFile {
   const read = answer.parse(raw);
   const entries = read?.directory?.entries;
-  const tests = entries?.some(({ name, type }) => type === 'tree' && testFolders.has(name)) ?? false;
+  const tests = holdsTests(entries ?? []);
   return {
     file: fileRead(read?.file),
     folders: folders(read?.directory),

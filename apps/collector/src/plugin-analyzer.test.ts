@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { ZodError } from 'zod';
 import type { ComponentReads } from './component-reads.ts';
 import { analyzePlugin, componentDocuments, componentTargets, readManifest } from './plugin-analyzer.ts';
-import type { Inspection } from './repository-tree.ts';
+import type { Entry, Inspection } from './repository-tree.ts';
 
 const none: ComponentReads = { files: new Map(), texts: new Map() };
 const holding = (files: Record<string, string[]>, texts: Record<string, string> = {}): ComponentReads => ({
@@ -98,6 +98,17 @@ it('reads the default monitors file when the manifest names it by path', () => {
 
 const analyzeManifest = (fields: object, reads = none, directories: Inspection['directories'] = {}) =>
   analyze({ directories, files: { manifest: JSON.stringify(fields) } }, reads);
+
+const evalsAt = (root: Entry[]) => analyzeManifest({}, none, { root }).hasEvals;
+
+it('reads shipped evals or tests from an evals, tests or test folder at the plugin root', () =>
+  expect([
+    evalsAt([{ name: 'tests', type: 'tree' }]),
+    evalsAt([{ name: 'test', type: 'tree' }]),
+    evalsAt([{ name: 'evals', type: 'tree' }]),
+    evalsAt([{ name: 'tests', type: 'blob' }]),
+    evalsAt([{ name: 'spec', type: 'tree' }]),
+  ]).toEqual([true, true, true, false, false]));
 
 it('reads the engine range as written and the optional dependency names without their marketplace', () => {
   const { engineRange, optionalDependencies } = analyzeManifest({

@@ -15,6 +15,7 @@ import { componentLocations, isObject, pluginPath } from './component-locations.
 import type { ComponentReads } from './component-reads.ts';
 import { ownedSteps } from './fit-signals.ts';
 import { joinPath } from './github-location.ts';
+import { holdsTests } from './item-files.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
 import { type Entry, type Inspection, filePaths } from './repository-tree.ts';
@@ -436,7 +437,7 @@ export function analyzePlugin(
     modules: hookModules([...parsed(configs.hooks), ...inlineHooks]),
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
     workflowCode,
-    hasEvals: directories.root?.some((entry) => entry.name === 'evals') ?? false,
+    hasEvals: holdsTests(directories.root ?? []),
     manifestLicense: pluginLicense(plugin.license, entryLicense),
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
