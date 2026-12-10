@@ -352,10 +352,14 @@ describe('skills.sh versioning', () => {
     expect([
       skillRecord.safeParse({ ...unassessed, schemaVersion: 9, flags: ['high-stakes'] }).error?.issues,
       skillRecord.safeParse({ ...unassessed, schemaVersion: 10, flags: ['high-stakes'] }).success,
-      pluginRecord.safeParse({ ...plugin, flags: ['high-stakes'] }).error?.issues.map(({ path }) => path),
-    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true, [['flags', 0]]]);
+    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true]);
   });
 });
+
+it('refuses the high-stakes flag in a plugin record', () =>
+  expect(pluginRecord.safeParse({ ...plugin, flags: ['high-stakes'] }).error?.issues.map(({ path }) => path)).toEqual([
+    ['flags', 0],
+  ]));
 
 it('requires skillRecord v8 for the telemetry and paid promotion labels', () => {
   const labeled = {
