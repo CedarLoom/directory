@@ -2108,7 +2108,7 @@ const expectedScores = [
       namespaceMatches: true,
     },
     flags: ['mcp-remote', 'mcp-secrets-required'],
-    total: 64.86,
+    total: 79.86,
   },
 ];
 
@@ -2270,9 +2270,9 @@ it('publishes meta.json with the run time, the versions, the sources read and th
       marketplace: '1.1.0',
       plugin: '3.0.0',
       skill: '3.0.0',
-      agent: '1.1.0',
-      hook: '1.1.0',
-      'mcp-server': '2.0.0',
+      agent: '2.0.0',
+      hook: '2.0.0',
+      'mcp-server': '3.0.0',
       'output-style': '1.1.0',
     },
     sources: [
