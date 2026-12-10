@@ -461,11 +461,12 @@ function FlagsAndLabels() {
         <Trans id="method.informationLabels">
           Every other flag is an information label, shown on the item page and in the list at no cost: in skill and
           plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they
-          need. A skill also shows telemetry when its scripts or hooks send events to PostHog, Segment, Sentry, Mixpanel
-          or Amplitude, track usage or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md
-          holds referral links with ref= or via=, utm_ campaign links, a sponsor named with a link or paid partners.
-          Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and
-          earn no points.
+          need. A skill also shows telemetry when its scripts or hooks call an init, capture or track function of
+          PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking
+          or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with
+          ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with
+          a link or paid partners. Shipped evals or tests, an evals, tests or test folder at the root of a skill or
+          plugin, show as a note and earn no points.
         </Trans>
       </Text>
       <Text>

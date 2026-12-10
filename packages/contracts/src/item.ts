@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   authorKeys,
+  commonFlag,
   count,
   countPerAuthorKey,
   date,
@@ -108,7 +109,7 @@ const common = {
     ]),
   ),
   signals: z.record(keyword, z.union([z.number(), z.boolean()])),
-  flags: z.array(flag),
+  flags: z.array(commonFlag),
   tags: z.array(tag),
   cedarloomFit: z.strictObject({ label: fitLabel, tags: z.array(tag) }),
   score: z
@@ -227,7 +228,7 @@ const changedFile = z.strictObject({
   added: count,
   removed: count,
   flagged: z
-    .array(z.strictObject({ line: z.int().positive(), flags: z.array(flag).min(1) }))
+    .array(z.strictObject({ line: z.int().positive(), flags: z.array(commonFlag).min(1) }))
     .max(maxChangeEntries)
     .describe(
       'The first ten added lines that raise a safety flag of the line checks, one the rubric takes points off for, by line number in the file at `ratedCommit`.',
@@ -379,6 +380,7 @@ export const pluginRecord = z
 export const skillRecord = z
   .strictObject({
     ...common,
+    flags: z.array(flag),
     schemaVersion: z
       .literal([1, 2, 3, 4, 5, 6, 7, 8])
       .describe(

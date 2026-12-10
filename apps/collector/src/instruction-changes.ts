@@ -1,11 +1,10 @@
-import { contentHash, type flag, maxChangeEntries, relativePath } from '@directory/contracts';
-import { currentRubric, safetyFlags } from '@directory/scoring';
+import { commonFlag, contentHash, maxChangeEntries, relativePath } from '@directory/contracts';
 import type { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { textChecks } from './skill-analyzer.ts';
-import { flaggedLines, lineFlags, type SkillFile } from './skill-safety.ts';
+import { flaggedLines, type SkillFile } from './skill-safety.ts';
 
-type Flag = z.infer<typeof flag>;
+type Flag = z.infer<typeof commonFlag>;
 
 /** A changed instruction file: lines added and removed, and the added lines that raise a safety flag, by line number. */
 export interface ChangedFile {
@@ -77,15 +76,16 @@ function addedLines(before: readonly string[], after: readonly string[], flagged
 const recordPath = (path: string) => (relativePath.safeParse(path).success ? path : 'scripts/');
 
 /**
- * Where the line checks raise a safety flag on each line of the files, as `<file>:<line>`; information labels stay out,
- * so their lines never push a safety flag past the cap.
+ * Where the line checks raise a safety flag on each line of the files, as `<file>:<line>`; a skill's own information
+ * labels, which no flagged line holds, stay out, so their lines never push a safety flag past the cap.
  */
 function lineFlagsOf(files: readonly SkillFile[]): Map<string, Set<Flag>> {
   const [skillMd, ...scripts] = files;
-  const safety = new Set<Flag>(safetyFlags(lineFlags, currentRubric('skill')));
   const flagsAt = new Map<string, Set<Flag>>();
-  for (const { file, line, flag } of flaggedLines(skillMd?.text ?? '', scripts))
-    if (safety.has(flag)) flagsAt.set(`${file}:${line}`, (flagsAt.get(`${file}:${line}`) ?? new Set()).add(flag));
+  for (const { file, line, flag } of flaggedLines(skillMd?.text ?? '', scripts)) {
+    const held = commonFlag.safeParse(flag);
+    if (held.success) flagsAt.set(`${file}:${line}`, (flagsAt.get(`${file}:${line}`) ?? new Set()).add(held.data));
+  }
   return flagsAt;
 }
 

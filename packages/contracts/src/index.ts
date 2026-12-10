@@ -5,6 +5,7 @@ export { departuresFile } from './departures.ts';
 export { exclusionsFile } from './exclusions.ts';
 export {
   authorKeys,
+  commonFlag,
   count,
   dateTime,
   flag,

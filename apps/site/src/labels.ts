@@ -185,7 +185,7 @@ export const flagLabels = {
   telemetry: msg({
     id: 'flag.telemetry',
     message:
-      'Has scripts or hooks that send events to an analytics or error service, track usage or read a telemetry opt-out.',
+      'Has scripts or hooks that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
   }),
   'paid-promotion': msg({
     id: 'flag.paid-promotion',
