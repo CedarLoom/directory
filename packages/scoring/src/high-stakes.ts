@@ -92,7 +92,7 @@ function wordsOf(text: string): string {
 }
 
 // The body counts by its headings only: a passing mention, such as a password-protected PDF, names no topic of the item.
-const heading = /^ {0,3}#{1,6}[ \t]+(.*)$/;
+const heading = /^ {0,3}#{1,6}[ \t](.*)$/;
 
 /** The Markdown headings of a body; a `#` comment in a fenced code block is none. */
 function headingsOf(body: string): string[] {
