@@ -39,6 +39,7 @@ function record(name: string): ItemRecord {
     // The collector's record before the summary step: the signals set no fit.
     value: { ...fields, id, name, score, cedarloomFit: { label: 'not-assessed', tags: [] } },
     findings: [],
+    instructions: [],
   };
 }
 

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { queryEach } from './github-graphql.ts';
+import { type AliasedQuery, queryEach } from './github-graphql.ts';
 import type { GitHubLocation } from './github-location.ts';
 import type { HttpClient } from './http-client.ts';
 import { detectedLicenseFileNames, licenseFileNames } from './license-class.ts';
@@ -64,15 +64,13 @@ function scriptTexts(folder: z.infer<typeof scriptFolder> | null | undefined): S
 }
 
 /**
- * Reads one file of each location, such as a skill's SKILL.md or a README, 25 to a query.
+ * The query that reads one file of each location, such as a skill's SKILL.md or a README, 25 to a query.
  * With `folders` it also counts the files in the location's scripts, references and assets folders and looks for tests;
  * with `skill` it also reads the files of the scripts folder.
  */
-export async function readItemFiles(
-  client: HttpClient,
-  targets: readonly { location: GitHubLocation; file: string }[],
+export function itemFilesQuery(
   reads: 'file' | 'folders' | 'skill',
-): Promise<ItemFile[]> {
+): AliasedQuery<{ location: GitHubLocation; file: string }> {
   const withFolders = reads !== 'file';
   const withScripts = reads === 'skill';
   const folderField = (variable: (name: string) => string) =>
@@ -83,7 +81,7 @@ export async function readItemFiles(
     withScripts
       ? `scripts: object(expression: ${variable('scripts')}) { ... on Tree { entries { name type object { ... on Blob { text isTruncated } } } } }`
       : '';
-  const answers = await queryEach(client, targets, {
+  return {
     name: withFolders ? 'SkillFiles' : 'ItemFiles',
     variables: {
       owner: 'String!',
@@ -103,18 +101,29 @@ export async function readItemFiles(
     }),
     fragments: '',
     batchSize: 25,
-  });
-  return answers.map((raw) => {
-    const read = answer.parse(raw);
-    const entries = read?.directory?.entries;
-    const tests = entries?.some(({ name, type }) => type === 'tree' && testFolders.has(name)) ?? false;
-    return {
-      file: fileRead(read?.file),
-      folders: folders(read?.directory),
-      scripts: scriptTexts(read?.scripts),
-      tests,
-      licenseFiles: licenseFileNames(entries),
-      detectedLicenseFiles: detectedLicenseFileNames(entries),
-    };
-  });
+  };
+}
+
+/** The files of one location from its answer to `itemFilesQuery`. */
+export function itemFile(raw: unknown): ItemFile {
+  const read = answer.parse(raw);
+  const entries = read?.directory?.entries;
+  const tests = entries?.some(({ name, type }) => type === 'tree' && testFolders.has(name)) ?? false;
+  return {
+    file: fileRead(read?.file),
+    folders: folders(read?.directory),
+    scripts: scriptTexts(read?.scripts),
+    tests,
+    licenseFiles: licenseFileNames(entries),
+    detectedLicenseFiles: detectedLicenseFileNames(entries),
+  };
+}
+
+/** Reads the files of each location as `itemFilesQuery` names them. */
+export async function readItemFiles(
+  client: HttpClient,
+  targets: readonly { location: GitHubLocation; file: string }[],
+  reads: 'file' | 'folders' | 'skill',
+): Promise<ItemFile[]> {
+  return (await queryEach(client, targets, itemFilesQuery(reads))).map(itemFile);
 }

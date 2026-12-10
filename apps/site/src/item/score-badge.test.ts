@@ -13,4 +13,14 @@ describe('scoreBadge', () => {
     expect(title).toContain('1.2.0');
     expect(svg).toMatch(/>[^<]*82\.5[^<]*1\.2\.0[^<]*<\/text>/);
   });
+
+  it('names the rated commit by its short form in the value and the title', () => {
+    const svg = scoreBadge({
+      name: 'pdf-forms',
+      score: { rubric: { kind: 'skill', version: '1.2.0' }, total: 82.46, parts: [] },
+      ratedCommit: '0123456789abcdef0123456789abcdef01234567',
+    });
+    expect(/<title>(.*)<\/title>/.exec(svg)?.[1]).toContain('rated at commit 0123456');
+    expect(svg).toMatch(/>[^<]*82\.5[^<]*0123456<\/text>/);
+  });
 });

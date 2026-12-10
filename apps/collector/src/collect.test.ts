@@ -22,8 +22,10 @@ interface FakeRepository {
   unlicensed?: true;
   /** The license id GitHub detects at the repository root, MIT when not set. */
   license?: string;
-  /** Files that differ at a commit other than HEAD, by path. */
+  /** Files that differ at a commit other than HEAD and the head the facts name, by path. */
   pinned?: Record<string, string>;
+  /** Files that differ at the head the facts name from those HEAD names later in the run, by path. */
+  atHead?: Record<string, string>;
   /** The name GitHub answers with for a repository renamed from the name it is asked by. */
   renamedTo?: string;
   /** The repository description, none when not set. */
@@ -201,7 +203,10 @@ type World = ReadonlyMap<string, FakeRepository>;
 /** A Git object as GraphQL returns it for `<ref>:<path>`: a blob with its text or a tree `depth` levels deep. */
 function gitObject(repository: FakeRepository, expression: string, depth: number): unknown {
   const [ref, path] = [expression.slice(0, expression.indexOf(':')), expression.slice(expression.indexOf(':') + 1)];
-  const text = (ref === 'HEAD' ? undefined : repository.pinned?.[path]) ?? repository.files[path];
+  let differing = repository.pinned;
+  if (ref === 'HEAD') differing = undefined;
+  else if (ref === sha) differing = repository.atHead;
+  const text = differing?.[path] ?? repository.files[path];
   if (text !== undefined) return { text };
   const prefix = path === '' ? '' : `${path}/`;
   const names = new Set(
@@ -657,6 +662,34 @@ it('refuses a skill whose SKILL.md is over 256 KB', async () => {
     skills: 58,
     record: false,
     lines: ['gh.example-org.plugin-0.skills.skill-0: refused: a file is cut by GitHub or over the size cap'],
+  });
+});
+
+it('reads a skill at the default branch head that its rated commit names, not at a later head', async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  repository.atHead = { 'skills/skill-0/SKILL.md': `---\nname: skill-0\ndescription: ${marker}\n---\n${marker}\n` };
+  const { files } = await run(world, '2026-11-16');
+  expect(ownFields(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json')['frontmatterFields']).toEqual([
+    'name',
+    'description',
+  ]);
+});
+
+it('reads the license file of a skill folder at the head its rated commit names, not at a later head', async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  repository.unlicensed = true;
+  repository.files['skills/skill-0/SKILL.md'] = `---\nname: skill-0\ndescription: ${marker}\n---\n# Skill\n`;
+  repository.files['skills/skill-0/LICENSE.txt'] = marker;
+  repository.atHead = { 'skills/skill-0/LICENSE.txt': isc };
+  const { files } = await run(world, '2026-11-16');
+  expect(recordLicense(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json')).toEqual({
+    spdx: 'ISC',
+    source: 'license-file',
+    class: 'permissive',
   });
 });
 
@@ -1956,6 +1989,7 @@ const expectedFacts = [
     ownerAvatarUrl: avatar,
     itemLastCommit: '2026-11-10',
     provenance: listed,
+    ratedCommit: sha,
     version: '1.4.0',
     components: {
       skills: 1,
@@ -2003,6 +2037,8 @@ const expectedFacts = [
     codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
+    ratedCommit: sha,
+    instructionHash: 'aa82bd2cfc6b6ad6f9f8c3aab41b0bc401e2f90accc51af7e880788ddd23c8c7',
   },
   {
     id: 'io.github.example-org.mcp-0',
@@ -2014,6 +2050,7 @@ const expectedFacts = [
     ownerAvatarUrl: avatar,
     itemLastCommit: '2026-11-10',
     provenance: ['github', 'mcp-registry'],
+    ratedCommit: sha,
     version: '1.0.0',
     registryStatus: 'active',
     transports: ['stdio', 'streamable-http'],
@@ -2265,7 +2302,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 4, skill: 6, 'mcp-server': 3 },
+    schemaVersions: { ...versions(2), plugin: 5, skill: 7, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '3.0.0',
