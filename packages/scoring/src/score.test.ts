@@ -147,6 +147,9 @@ it('takes points off for a risk flag only, not for a declared capability', () =>
     70.94,
   ));
 
+it('takes points off an agent for an instruction risk flag, not for inheriting every tool', () =>
+  expect(scored({ ...agent, flags: ['agent-inherits-all-tools', 'injection-phrase'] }).total).toBe(75));
+
 it('splits the flags into safety flags, which cost points, and information labels, which cost none', () => {
   const rubric: Parameters<typeof safetyFlags>[1] = {
     flagPenalties: [
