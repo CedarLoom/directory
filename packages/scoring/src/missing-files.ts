@@ -32,8 +32,11 @@ function segments(target: string): string[] {
     if (error instanceof URIError) return [];
     throw error;
   }
+  // Trailing punctuation ends a sentence; a scan from the end, as `/[.,;:]+$/` is quadratic on a run of it.
+  let end = decoded.length;
+  while (end > 0 && '.,;:'.includes(decoded[end - 1] ?? '')) end--;
   const parts = decoded
-    .replace(/[.,;:]+$/, '')
+    .slice(0, end)
     .split('/')
     .filter((part) => part !== '' && part !== '.');
   return parts.includes('..') || pattern.test(decoded) ? [] : parts;
