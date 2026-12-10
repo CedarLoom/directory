@@ -7,6 +7,7 @@ import { kindPluralLabels } from '../labels.ts';
 import { kindPaths, kinds } from '../vocabulary.ts';
 import type { FrontTiles } from './front-tiles.ts';
 import { Tile } from './Tile.tsx';
+import './catalog.ts';
 
 const AnchorLink = createLink(Anchor);
 

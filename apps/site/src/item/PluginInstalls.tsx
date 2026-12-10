@@ -5,6 +5,7 @@ import { pinLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { CopyableCode } from './CopyableCode.tsx';
 import { InstallSection } from './InstallSection.tsx';
+import './catalog.ts';
 
 type Installs = NonNullable<Extract<ItemRecord, { kind: 'plugin' }>['installs']>;
 

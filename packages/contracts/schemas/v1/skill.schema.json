@@ -10,9 +10,13 @@
         3,
         4,
         5,
-        6
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; the collector writes 6."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; the collector writes 10."
     },
     "id": {
       "type": "string",
@@ -322,10 +326,14 @@
           "remote-instruction",
           "credential-access",
           "prompt-capture",
+          "weakens-guardrails",
+          "telemetry",
+          "paid-promotion",
           "agent-inherits-all-tools",
           "install-command-source",
           "unpinned-source",
-          "listed-official-marketplace"
+          "listed-official-marketplace",
+          "high-stakes"
         ]
       }
     },
@@ -532,6 +540,134 @@
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
     },
+    "ratedCommit": {
+      "description": "The commit the collector read the item at, which the score rates: the commit the location names, or the head of the default branch; absent when the location names another branch or a tag.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sinceLastRating": {
+      "description": "What the last rating that found a change saw against the rating before it: changed instruction lines or a new owner; later ratings that find none keep it.",
+      "type": "object",
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "The rated commit of the earlier rating."
+        },
+        "ownerChanged": {
+          "description": "The repository moved to another owner since that rating.",
+          "type": "boolean",
+          "const": true
+        },
+        "newAuthors": {
+          "description": "The authors of the commits since that rating that touched the SKILL.md or the scripts folder, who have no earlier commit in the repository.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "files": {
+          "description": "Up to ten instruction files whose lines changed since that rating, those with flagged lines first, with counts and flags only: the lines' text stays in the repository.",
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$",
+                "description": "The file in the item folder, such as `SKILL.md` or `scripts/run.sh`; `scripts/` for the scripts whose names are no such path."
+              },
+              "added": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "removed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "flagged": {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "line": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "flags": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "hook-shell-command",
+                          "hook-session-start",
+                          "hook-match-all",
+                          "hook-http",
+                          "monitor-background-command",
+                          "lsp-server-command",
+                          "mod-module",
+                          "workflow-code",
+                          "bin-executables",
+                          "scripts-present",
+                          "network-indicator",
+                          "mcp-stdio-unpinned-package",
+                          "mcp-remote",
+                          "mcp-secrets-required",
+                          "mcp-headers-helper",
+                          "allowed-tools-unrestricted-bash",
+                          "hidden-unicode",
+                          "pipe-to-shell",
+                          "permission-bypass",
+                          "injection-phrase",
+                          "hidden-html-comment",
+                          "remote-instruction",
+                          "credential-access",
+                          "prompt-capture",
+                          "weakens-guardrails",
+                          "agent-inherits-all-tools",
+                          "install-command-source",
+                          "unpinned-source",
+                          "listed-official-marketplace"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "flags"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The first ten added lines that raise a safety flag of the line checks, one the rubric takes points off for, by line number in the file at `ratedCommit`."
+              }
+            },
+            "required": [
+              "path",
+              "added",
+              "removed",
+              "flagged"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "commit"
+      ],
+      "additionalProperties": false
+    },
+    "instructionHash": {
+      "description": "The content hash of the instruction files the collector read, the SKILL.md and the scripts by path, so a later run tells whether their text changed.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "kind": {
       "type": "string",
       "const": "skill"
@@ -639,6 +775,68 @@
         "commit"
       ],
       "additionalProperties": false
+    },
+    "flagLines": {
+      "description": "Per flag of a line check, the first match: the file in the item folder and its line number, but not its text; a match in a file whose name is no path is left out.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flag": {
+            "type": "string",
+            "enum": [
+              "hook-shell-command",
+              "hook-session-start",
+              "hook-match-all",
+              "hook-http",
+              "monitor-background-command",
+              "lsp-server-command",
+              "mod-module",
+              "workflow-code",
+              "bin-executables",
+              "scripts-present",
+              "network-indicator",
+              "mcp-stdio-unpinned-package",
+              "mcp-remote",
+              "mcp-secrets-required",
+              "mcp-headers-helper",
+              "allowed-tools-unrestricted-bash",
+              "hidden-unicode",
+              "pipe-to-shell",
+              "permission-bypass",
+              "injection-phrase",
+              "hidden-html-comment",
+              "remote-instruction",
+              "credential-access",
+              "prompt-capture",
+              "weakens-guardrails",
+              "telemetry",
+              "paid-promotion",
+              "agent-inherits-all-tools",
+              "install-command-source",
+              "unpinned-source",
+              "listed-official-marketplace"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "flag",
+          "file",
+          "line"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

@@ -71,7 +71,7 @@ const v2Group = z.enum([
   'provenance',
 ]);
 
-function rubricVariant<V extends 1 | 2, G extends z.ZodType, S extends z.ZodType>(
+function rubricVariant<V extends 1 | 2 | 3, G extends z.ZodType, S extends z.ZodType>(
   schemaVersion: V,
   group: G,
   scale: S,
@@ -97,9 +97,25 @@ function rubricVariant<V extends 1 | 2, G extends z.ZodType, S extends z.ZodType
   });
 }
 
+// Version 3 adds the high-stakes rule, so a reader of an earlier rubric never meets it.
+const highStakes = z
+  .strictObject({
+    flag,
+    maxTotal: z.number().min(0).max(100),
+    proof: keyword,
+    broadAccess: z.array(flag),
+  })
+  .describe(
+    'A record with `flag` scores at most `maxTotal`, unless its `proof` signal is true and it has none of the `broadAccess` flags.',
+  );
+
 /** `rubrics/<kind>/<version>.json`: the signals of one kind with their maximum points, scales and the flag penalties. */
 export const rubricFile = z
-  .discriminatedUnion('schemaVersion', [rubricVariant(1, v1Group, v1Scale), rubricVariant(2, v2Group, v2Scale)])
+  .discriminatedUnion('schemaVersion', [
+    rubricVariant(1, v1Group, v1Scale),
+    rubricVariant(2, v2Group, v2Scale),
+    rubricVariant(3, v2Group, v2Scale).extend({ highStakes }),
+  ])
   .refine(({ signals }) => new Set(signals.map(({ id }) => id)).size === signals.length, 'signal ids are unique')
   .refine(
     // Points are kept in hundredths, so the sum is compared in them.

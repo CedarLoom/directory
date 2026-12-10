@@ -346,4 +346,95 @@ describe('skills.sh versioning', () => {
       skillRecord.safeParse({ ...unassessed, schemaVersion: 6, flags: ['prompt-capture'] }).success,
     ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
   });
+
+  it('requires skillRecord v10 for the high-stakes flag', () => {
+    const unassessed = { ...skill, cedarloomFit: { label: 'not-assessed', tags: [] } };
+    expect([
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 9, flags: ['high-stakes'] }).error?.issues,
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 10, flags: ['high-stakes'] }).success,
+    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true]);
+  });
+});
+
+it('refuses the high-stakes flag in a plugin record', () =>
+  expect(pluginRecord.safeParse({ ...plugin, flags: ['high-stakes'] }).error?.issues.map(({ path }) => path)).toEqual([
+    ['flags', 0],
+  ]));
+
+it('requires skillRecord v8 for the telemetry and paid promotion labels', () => {
+  const labeled = {
+    ...skill,
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['telemetry', 'paid-promotion'],
+  };
+  expect([
+    skillRecord.safeParse({ ...labeled, schemaVersion: 7 }).error?.issues,
+    skillRecord.safeParse({ ...labeled, schemaVersion: 8 }).success,
+  ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
+});
+
+const changedSkill = (flags: string[]) => ({
+  ...skill,
+  schemaVersion: 8,
+  cedarloomFit: { label: 'not-assessed', tags: [] },
+  sinceLastRating: {
+    commit: 'a'.repeat(40),
+    files: [{ path: 'SKILL.md', added: 1, removed: 0, flagged: [{ line: 1, flags }] }],
+  },
+});
+
+it('requires pluginRecord v6 for the telemetry and paid promotion labels', () => {
+  const labeled = {
+    ...plugin,
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['telemetry', 'paid-promotion'],
+  };
+  expect([
+    pluginRecord.safeParse({ ...labeled, schemaVersion: 5 }).error?.issues,
+    pluginRecord.safeParse({ ...labeled, schemaVersion: 6 }).success,
+  ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
+});
+
+it('keeps the telemetry and paid promotion labels to the flags of a skill or plugin record', () => {
+  expect([
+    agentRecord.safeParse({ ...agent, flags: ['credential-access'] }).success,
+    agentRecord.safeParse({ ...agent, flags: ['telemetry'] }).success,
+    skillRecord.safeParse(changedSkill(['credential-access'])).success,
+    skillRecord.safeParse(changedSkill(['paid-promotion'])).success,
+  ]).toEqual([true, false, true, false]);
+});
+
+it('requires skillRecord v9 and pluginRecord v7 for the guardrail flag and the flag lines', () => {
+  const flagged = {
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['weakens-guardrails'],
+    flagLines: [{ flag: 'weakens-guardrails', file: 'scripts/run.sh', line: 3 }],
+  };
+  expect([
+    skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 8 }).error?.issues,
+    skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 9 }).success,
+    pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 6 }).error?.issues,
+    pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 7 }).success,
+    skillRecord.safeParse(changedSkill(['weakens-guardrails'])).error?.issues,
+    skillRecord.safeParse({ ...changedSkill(['weakens-guardrails']), schemaVersion: 9 }).success,
+  ]).toMatchObject([
+    [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['sinceLastRating', 'files', 0, 'flagged', 0, 'flags', 0] }],
+    true,
+  ]);
+});
+
+it('refuses a flag line whose file is no path, such as a command a plugin.json gives inline', () => {
+  const line = { flag: 'injection-phrase', file: '.claude-plugin/plugin.json#commands.x', line: 1 };
+  expect(
+    pluginRecord.safeParse({
+      ...plugin,
+      schemaVersion: 7,
+      cedarloomFit: { label: 'not-assessed', tags: [] },
+      flagLines: [line],
+    }).error?.issues,
+  ).toMatchObject([{ path: ['flagLines', 0, 'file'] }]);
 });

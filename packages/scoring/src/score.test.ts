@@ -163,6 +163,25 @@ it('splits the flags into safety flags, which cost points, and information label
   ]);
 });
 
+describe('a high-stakes skill reaches the high band only with shipped tests and no unrestricted Bash', () => {
+  const database: Scorable = { ...skill, flags: ['high-stakes'] };
+  const tested = { ...database.signals, testsShipped: true };
+  it.each([
+    ['without tests', database, 74],
+    ['with tests', { ...database, signals: tested }, 85.98],
+    [
+      'with tests and unrestricted Bash',
+      { ...database, signals: tested, flags: ['high-stakes', 'allowed-tools-unrestricted-bash'] },
+      74,
+    ],
+    [
+      'below the cap, archived',
+      { ...database, maintenance: { pushedAt: '2026-10-30T08:15:00Z', recentCommits: '5+', archived: true } },
+      70.98,
+    ],
+  ] satisfies [string, Scorable, number][])('%s', (_case, record, total) => expect(scored(record).total).toBe(total));
+});
+
 it('gives the official listing its points as a signal', () =>
   expect(scored({ ...plugin, signals: { ...plugin.signals, listedOfficialMarketplace: true } }).total).toBe(85.94));
 

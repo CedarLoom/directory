@@ -9,6 +9,7 @@ import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { scoreBands } from '../score-band.ts';
 import { RubricTable } from './RubricTable.tsx';
+import './catalog.ts';
 
 const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   'official-marketplace': msg({
@@ -227,7 +228,7 @@ function ContentFacts() {
             hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command
             or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code
             outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known,
-            as the scripts of its skills and the shell lines of its commands are not read.
+            as the scripts of its skills are not read, and its commands only for piped installs.
           </Trans>
         </List.Item>
         <List.Item>
@@ -444,6 +445,24 @@ function LicenseNoticeFacts() {
   );
 }
 
+/** What the guardrail flag matches and which lines count as warnings. */
+function WeakenedGuardrails() {
+  return (
+    <Text>
+      <Trans id="method.weakenedGuardrails">
+        From skill rubric 3.1.0 and plugin rubric 3.2.0 on, weakened guardrails cost 10 points: a line of a SKILL.md, of
+        a skill's script or of a plugin's skill, agent or command file that says to skip or delete tests, commit with
+        --no-verify, push with --force, turn off TLS or certificate checks, run chmod 777, allow CORS from any origin or
+        turn off auth or row-level security. A line that warns against it raises nothing: never, avoid, instead of or
+        look for in its clause or in a comment after it, or a list item or fenced code block under a lead-in such as
+        "Never run:". A script runs whatever its comments say, so in a script no word counts as a warning. Vaguer
+        wording, such as relaxing the security settings, is not matched. The item page names the file and line of the
+        first match of each line check.
+      </Trans>
+    </Text>
+  );
+}
+
 function FlagsAndLabels() {
   const { i18n } = useLingui();
   const points = i18n.number(highPenalty);
@@ -452,16 +471,27 @@ function FlagsAndLabels() {
       <Text>
         <Trans id="method.safetyFlags">
           Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
-          points, moderate below. Only patterns that hide or smuggle behavior cost points, such as hidden text, piped
-          installs, permission bypasses, injection phrases, prompt capture, remote instructions, credential access and
-          unpinned sources or MCP server packages.
+          points, moderate below. Only patterns that hide or smuggle behavior or weaken guardrails cost points, such as
+          hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions,
+          credential access, weakened guardrails and unpinned sources or MCP server packages. From plugin rubric 3.1.0
+          on, the SKILL.md of each skill of a plugin and each of its agent and command files are checked like a skill's
+          SKILL.md: a flag found there costs the plugin what it costs a skill, once however many of its files raise it.
         </Trans>
       </Text>
+      <WeakenedGuardrails />
       <Text>
         <Trans id="method.informationLabels">
           Every other flag is an information label, shown on the item page and in the list at no cost: declared
-          capabilities such as scripts, hooks, shell commands, executables, remote MCP servers and the secrets they
-          need. Shipped evals or tests show as a note and earn no points.
+          capabilities such as scripts, hooks, shell commands, executables, MCP servers, remote MCP servers and the
+          secrets they need. A skill also shows telemetry when its scripts or hooks call an init, capture or track
+          function of PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention
+          usage tracking or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds
+          referral links with ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a
+          sponsor named with a link or paid partners. A plugin shows both when a skill, agent or command file of it does;
+          its scripts are not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped
+          evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and earn no
+          points. The high-stakes label takes no points off either, but in the skill rubric it caps the total until the
+          item ships tests or evals and allows no unrestricted Bash, as the rubric below says.
         </Trans>
       </Text>
       <Text>

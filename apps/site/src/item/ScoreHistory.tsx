@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Table, Title } from '@mantine/core';
 import type { HistoryFile } from '../data-types.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
+import './catalog.ts';
 
 /** The score history, newest first, with each change of rubric version and each measurement error marked. */
 export function ScoreHistory({ history }: { history: HistoryFile }) {

@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {
   authorKeys,
+  commonFlag,
+  instructionFlag,
   count,
   countPerAuthorKey,
   date,
@@ -108,7 +110,7 @@ const common = {
     ]),
   ),
   signals: z.record(keyword, z.union([z.number(), z.boolean()])),
-  flags: z.array(flag),
+  flags: z.array(commonFlag),
   tags: z.array(tag),
   cedarloomFit: z.strictObject({ label: fitLabel, tags: z.array(tag) }),
   score: z
@@ -137,7 +139,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6;
+    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -154,7 +156,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -167,17 +169,39 @@ function skillsShSourceRequiresV3(
       });
 }
 
-/** From `version` on, a skill record may hold `flags`; a reader of an earlier skill contract never meets them. */
+/**
+ * From `version` on, a record may hold `flags`, also on the flagged lines of `sinceLastRating`; a reader of an earlier
+ * contract of its kind never meets them.
+ */
 function flagsFrom(version: number, flags: readonly string[]) {
-  return (record: { schemaVersion: number; flags: readonly string[] }, context: z.RefinementCtx): void => {
+  return (
+    record: {
+      schemaVersion: number;
+      flags: readonly string[];
+      sinceLastRating?:
+        | { files?: readonly { flagged: readonly { flags: readonly string[] }[] }[] | undefined }
+        | undefined;
+    },
+    context: z.RefinementCtx,
+  ): void => {
     if (record.schemaVersion >= version) return;
-    for (const [index, value] of record.flags.entries())
-      if (flags.includes(value))
-        context.addIssue({
-          code: 'custom',
-          message: `Flag \`${value}\` requires schemaVersion ${version}.`,
-          path: ['flags', index],
-        });
+    const lists = [
+      { path: ['flags'], values: record.flags },
+      ...(record.sinceLastRating?.files ?? []).flatMap((file, fileIndex) =>
+        file.flagged.map((line, lineIndex) => ({
+          path: ['sinceLastRating', 'files', fileIndex, 'flagged', lineIndex, 'flags'],
+          values: line.flags,
+        })),
+      ),
+    ];
+    for (const { path, values } of lists)
+      for (const [index, value] of values.entries())
+        if (flags.includes(value))
+          context.addIssue({
+            code: 'custom',
+            message: `Flag \`${value}\` requires schemaVersion ${version}.`,
+            path: [...path, index],
+          });
   };
 }
 
@@ -207,20 +231,80 @@ function fitReasonFrom(version: number) {
   };
 }
 
-// Version 3 adds the manifest's engine range and optional dependencies, so a reader of an earlier plugin contract never meets them.
-function manifestFactsRequireV3(
-  record: {
-    schemaVersion: 1 | 2 | 3 | 4;
-    engineRange?: string | undefined;
-    optionalDependencies?: readonly string[] | undefined;
-  },
-  context: z.RefinementCtx,
-): void {
-  if (record.schemaVersion >= 3) return;
-  for (const key of ['engineRange', 'optionalDependencies'] as const)
-    if (record[key] !== undefined)
-      context.addIssue({ code: 'custom', message: `\`${key}\` requires schemaVersion 3.`, path: [key] });
+/** From `version` on, a record may hold `keys`; a reader of an earlier contract of its kind never meets them. */
+function fieldsFrom(version: number, keys: readonly string[]) {
+  return (record: { schemaVersion: number } & Record<string, unknown>, context: z.RefinementCtx): void => {
+    if (record.schemaVersion >= version) return;
+    for (const key of keys)
+      if (record[key] !== undefined)
+        context.addIssue({ code: 'custom', message: `\`${key}\` requires schemaVersion ${version}.`, path: [key] });
+  };
 }
+
+// Ten files of ten flagged lines keep a record far below the size cap of a data file, whatever a repository adds.
+export const maxChangeEntries = 10;
+
+const changedFile = z.strictObject({
+  path: relativePath.describe(
+    'The file in the item folder, such as `SKILL.md` or `scripts/run.sh`; `scripts/` for the scripts whose names are no such path.',
+  ),
+  added: count,
+  removed: count,
+  flagged: z
+    .array(z.strictObject({ line: z.int().positive(), flags: z.array(commonFlag).min(1) }))
+    .max(maxChangeEntries)
+    .describe(
+      'The first ten added lines that raise a safety flag of the line checks, one the rubric takes points off for, by line number in the file at `ratedCommit`.',
+    ),
+});
+
+// The kinds the collector writes name the commit they rate; a reader of an earlier contract never meets it.
+const rating = {
+  ratedCommit: gitSha
+    .optional()
+    .describe(
+      'The commit the collector read the item at, which the score rates: the commit the location names, or the head of the default branch; absent when the location names another branch or a tag.',
+    ),
+  sinceLastRating: z
+    .strictObject({
+      commit: gitSha.describe('The rated commit of the earlier rating.'),
+      ownerChanged: z.literal(true).optional().describe('The repository moved to another owner since that rating.'),
+      newAuthors: z
+        .int()
+        .positive()
+        .optional()
+        .describe(
+          'The authors of the commits since that rating that touched the SKILL.md or the scripts folder, who have no earlier commit in the repository.',
+        ),
+      files: z
+        .array(changedFile)
+        .min(1)
+        .max(maxChangeEntries)
+        .optional()
+        .describe(
+          "Up to ten instruction files whose lines changed since that rating, those with flagged lines first, with counts and flags only: the lines' text stays in the repository.",
+        ),
+    })
+    .refine(
+      (change) => change.ownerChanged !== undefined || change.newAuthors !== undefined || change.files !== undefined,
+      {
+        message: 'A rating change names a new owner, new authors or changed files.',
+      },
+    )
+    .optional()
+    .describe(
+      'What the last rating that found a change saw against the rating before it: changed instruction lines or a new owner; later ratings that find none keep it.',
+    ),
+};
+const ratingKeys = Object.keys(rating);
+
+// The run report names the same matches with the item id; the line's text stays in the repository.
+const flagLines = z
+  .array(z.strictObject({ flag: instructionFlag, file: relativePath.min(1), line: z.int().min(1) }))
+  .optional()
+  .describe(
+    'Per flag of a line check, the first match: the file in the item folder and its line number, but not its text; a match in a file whose name is no path is left out.',
+  );
 
 // Token figures are estimates: characters divided by 4.
 const tokens = z.strictObject({ metadata: count, body: count });
@@ -242,11 +326,14 @@ export const marketplaceRecord = z
 export const pluginRecord = z
   .strictObject({
     ...common,
+    flags: z.array(instructionFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4])
+      .literal([1, 2, 3, 4, 5, 6, 7])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; the collector writes 4.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; the collector writes 7.',
       ),
+    ...rating,
+    flagLines,
     kind: z.literal('plugin'),
     cedarloomFit: reasonedFit,
     version: versionLabel.optional(),
@@ -319,16 +406,29 @@ export const pluginRecord = z
       .describe('The marketplaces on GitHub that list the plugin, by id, with what their install commands name.'),
   })
   .superRefine(closedGatesScoreNothing)
-  .superRefine(manifestFactsRequireV3)
-  .superRefine(fitReasonFrom(4));
+  .superRefine(fieldsFrom(3, ['engineRange', 'optionalDependencies']))
+  .superRefine(fieldsFrom(5, ratingKeys))
+  .superRefine(fitReasonFrom(4))
+  .superRefine(flagsFrom(6, ['telemetry', 'paid-promotion']))
+  .superRefine(flagsFrom(7, ['weakens-guardrails']))
+  .superRefine(fieldsFrom(7, ['flagLines']));
 
 export const skillRecord = z
   .strictObject({
     ...common,
+    flags: z.array(flag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; the collector writes 6.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; the collector writes 10.',
+      ),
+    ...rating,
+    instructionHash: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/)
+      .optional()
+      .describe(
+        'The content hash of the instruction files the collector read, the SKILL.md and the scripts by path, so a later run tells whether their text changed.',
       ),
     provenance: z.array(sourceId),
     kind: z.literal('skill'),
@@ -354,6 +454,7 @@ export const skillRecord = z
       .describe(
         'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
       ),
+    flagLines,
   })
   .superRefine(closedGatesScoreNothing)
   .superRefine(skillsShSourceRequiresV3)
@@ -367,7 +468,12 @@ export const skillRecord = z
       'prompt-capture',
     ]),
   )
-  .superRefine(fitReasonFrom(5));
+  .superRefine(fitReasonFrom(5))
+  .superRefine(fieldsFrom(7, [...ratingKeys, 'instructionHash']))
+  .superRefine(flagsFrom(8, ['telemetry', 'paid-promotion']))
+  .superRefine(flagsFrom(9, ['weakens-guardrails']))
+  .superRefine(fieldsFrom(9, ['flagLines']))
+  .superRefine(flagsFrom(10, ['high-stakes']));
 
 export const agentRecord = z
   .strictObject({
@@ -395,10 +501,11 @@ export const mcpServerRecord = z
   .strictObject({
     ...common,
     schemaVersion: z
-      .literal([1, 2, 3])
+      .literal([1, 2, 3, 4])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `cedarloomFit.reason`; the collector writes 3.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `cedarloomFit.reason`; 4 adds `ratedCommit` and `sinceLastRating`; the collector writes 4.',
       ),
+    ...rating,
     kind: z.literal('mcp-server'),
     cedarloomFit: reasonedFit,
     name: registryName.describe('The registry name of the MCP server, `<namespace>/<name>`.'),
@@ -414,7 +521,8 @@ export const mcpServerRecord = z
     remoteHosts: count,
   })
   .superRefine(closedGatesScoreNothing)
-  .superRefine(fitReasonFrom(3));
+  .superRefine(fitReasonFrom(3))
+  .superRefine(fieldsFrom(4, ratingKeys));
 
 export const outputStyleRecord = z
   .strictObject({

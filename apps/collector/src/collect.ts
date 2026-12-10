@@ -28,12 +28,14 @@ import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers
 import { mcpRegistryAdapter } from './mcp-registry-adapter.ts';
 import { starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
+import { withRatingChanges } from './rating-changes.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, manifestPath } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
 import { lineFlags } from './skill-safety.ts';
+import { instructionFlags } from './item-signals.ts';
 import {
   currentSkillsSh,
   matchSkillsSh,
@@ -43,7 +45,7 @@ import {
   skillsShMetrics,
 } from './skills-sh.ts';
 import { inspectPlaces } from './place-inspection.ts';
-import { lineFlagRun, type RunReport } from './run-report.ts';
+import { lineFlagRun, type RunReport, runReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 import { readSummarySources, summarySourceKey } from './summary-sources.ts';
 import { searchTopics } from './topic-search.ts';
@@ -352,9 +354,10 @@ function placeItems(
   return found;
 }
 
-/** What a record is built from, and the license files in the item's own folder. */
+/** What a record is built from, and the license files in the item's own folder at the ref its files were read at. */
 interface Unbuilt {
   input: RecordInput;
+  location: GitHubLocation;
   licenseFiles: readonly string[];
 }
 
@@ -370,7 +373,7 @@ async function buildRecords(
   const targets = items.flatMap((item, index) => {
     const record = records[index];
     if (typeof item !== 'object' || typeof record !== 'object') return [];
-    const { location } = item.input.candidate;
+    const { location } = item;
     const [file, ...others] = item.licenseFiles;
     const { license } = record.value;
     // Before its text is read, the folder's license file is the only license file source without an SPDX id.
@@ -412,8 +415,8 @@ function unshare(
 }
 
 /**
- * Reads the component locations of each plugin with a manifest and then the files of its skills and agents, which give
- * its requested tools, where the locations were read.
+ * Reads the component locations of each plugin with a manifest and then the files of its skills, agents and commands,
+ * which give its requested tools and the flags of their text, where the locations were read.
  */
 async function readPluginComponents(
   client: HttpClient,
@@ -529,13 +532,14 @@ function pluginInput(
   }
   return {
     input: { kind: 'plugin', candidate, facts, inspection, manifest: manifest.data, components: read, source },
+    location: candidate.location,
     licenseFiles: licenseFileNames(inspection.directories.root),
   };
 }
 
 function skillInput(
   { candidate, facts }: Ranked,
-  read: ItemFile | undefined,
+  { location, read }: { location: GitHubLocation; read: ItemFile | undefined },
   refuse: Refuse,
 ): Unbuilt | 'refused' | undefined {
   if (read?.file === 'too-large') {
@@ -549,6 +553,7 @@ function skillInput(
   const { folders, scripts, tests, licenseFiles } = read;
   return {
     input: { kind: 'skill', candidate, facts, text, scripts, folders, tests, licenseFile: licenseFiles.length > 0 },
+    location,
     licenseFiles,
   };
 }
@@ -579,13 +584,19 @@ async function readManifestLicenses({ client, containers }: Reading, batch: read
   }
 }
 
+/** The skill's folder, with `HEAD` read at the head the facts named, the one `ratedCommit` and the pinned install name. */
+function ratedLocation({ candidate: { location }, facts: { maintenance } }: Ranked): GitHubLocation {
+  return location.ref === 'HEAD' && maintenance !== undefined ? { ...location, ref: maintenance.headSha } : location;
+}
+
 /** Reads a batch of skills' SKILL.md, folders and license file, and builds their records. */
 function skillReader(reading: Reading) {
   return async (batch: readonly Ranked[]): Promise<Read[]> => {
+    const reads = batch.map((item) => ({ item, location: ratedLocation(item) }));
     const [files] = await Promise.all([
       readItemFiles(
         reading.client,
-        batch.map(({ candidate: { location } }) => ({ location, file: 'SKILL.md' })),
+        reads.map(({ location }) => ({ location, file: 'SKILL.md' })),
         'skill',
       ),
       readManifestLicenses(reading, batch),
@@ -597,7 +608,7 @@ function skillReader(reading: Reading) {
     }
     return buildRecords(
       reading,
-      batch.map((item, index) => skillInput(item, files[index], reading.refuse)),
+      reads.map(({ item, location }, index) => skillInput(item, { location, read: files[index] }, reading.refuse)),
     );
   };
 }
@@ -1087,7 +1098,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 10,
+    schemaVersion: 13,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,
@@ -1097,7 +1108,21 @@ function buildReport(
     sources: data.sources,
     summaries: data.summaries,
     lineFlags: lineFlagReport(data.records),
+    pluginFlags: pluginFlagCounts(data.records),
   };
+}
+
+/** The count of plugins each flag of the checks of instruction text was raised for. */
+function pluginFlagCounts(records: readonly ItemRecord[]): RunReport['pluginFlags'] {
+  const plugins = records.filter(({ kind }) => kind === 'plugin');
+  return runReport.shape.pluginFlags.parse(
+    Object.fromEntries(
+      instructionFlags.map((flag) => [
+        flag,
+        plugins.filter(({ value }) => value.flags.some((held) => held === flag)).length,
+      ]),
+    ),
+  );
 }
 
 /** The count of items each line check flagged and, per flagged item, where it matched. */
@@ -1227,7 +1252,7 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { results, board, facts, containers } = discovered;
+  const { results, board, facts, containers, renames } = discovered;
   const reading: Reading = {
     client,
     refuse,
@@ -1238,7 +1263,7 @@ export async function collect(
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
   const { records, run: summaries } = await withSummaries(
     reading,
-    await withLastCommits(client, built),
+    await withRatingChanges(client, await withLastCommits(client, built), { previous, renames }),
     facts,
     options,
   );

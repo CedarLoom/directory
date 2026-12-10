@@ -5,6 +5,7 @@ import type { ItemRecord } from '../data-types.ts';
 import { kindPaths } from '../vocabulary.ts';
 import { CopyableCode } from './CopyableCode.tsx';
 import { InstallSection } from './InstallSection.tsx';
+import './catalog.ts';
 
 type CopyFrom = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['copyFrom']>;
 
@@ -17,14 +18,14 @@ const agents = [
   { name: 'ChatGPT (Codex)', agent: 'codex' },
 ] as const;
 
-/** The skills CLI command that installs the skill for each agent. */
-function AgentCommands({ name, repository }: { name: string; repository: string }) {
+/** The skills CLI command that installs the skill at the rated commit for each agent. */
+function AgentCommands({ name, repository, commit }: { name: string; repository: string; commit: string }) {
   const { t } = useLingui();
   return agents.map(({ name: agentName, agent }) => (
     <Stack key={agent} gap={4}>
       <Text fw={600}>{agentName}</Text>
       <CopyableCode
-        code={`npx skills add ${repository} --skill ${name} -a ${agent}`}
+        code={`npx skills add ${repository}@${commit} --skill ${name} -a ${agent}`}
         label={t({ id: 'item.skillInstallCommand', message: `Command to install ${name} for ${agentName}` })}
       />
     </Stack>
@@ -79,7 +80,7 @@ export function SkillInstall({
       }
     >
       <Stack gap="md" mt="xs">
-        <AgentCommands name={name} repository={copyFrom.repository} />
+        <AgentCommands name={name} repository={copyFrom.repository} commit={copyFrom.commit} />
         {plugin !== undefined && (
           <Text size="sm" c="dimmed">
             <Trans id="item.skillPluginNote">

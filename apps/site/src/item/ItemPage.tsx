@@ -14,12 +14,14 @@ import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { PluginContents } from './PluginContents.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
+import { RatingChanges } from './RatingChanges.tsx';
 import type { RelatedItem } from './related-items.ts';
 import { ScoreBreakdown } from './ScoreBreakdown.tsx';
 import { ScoreHistory } from './ScoreHistory.tsx';
 import { badgePath } from './score-badge.ts';
 import { SkillInstall } from './SkillInstall.tsx';
 import { WhyScore } from './WhyScore.tsx';
+import './catalog.ts';
 
 function Links({ links }: { links: ItemRecord['links'] }) {
   return (
@@ -131,7 +133,7 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
 
 /**
  * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents or a skill's install commands, why it has its score, the score breakdown and history, the badge snippet and
+ * contents or a skill's install commands, what changed since its last rating, why it has its score, the score breakdown and history, the badge snippet and
  * its related items. On a narrow screen the sidebar follows the summary.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
@@ -152,6 +154,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         <Links links={record.links} />
         <Install item={item} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
+        <RatingChanges record={record} history={item.history} />
         <ScoreParts item={item} />
         <BadgeSnippet record={record} />
         <Related items={item.related} />

@@ -5,8 +5,10 @@ export { departuresFile } from './departures.ts';
 export { exclusionsFile } from './exclusions.ts';
 export {
   authorKeys,
+  commonFlag,
   count,
   dateTime,
+  flag,
   gitSha,
   githubAvatarUrl,
   githubRepository,
@@ -28,6 +30,7 @@ export {
   hookRecord,
   type ItemRecord,
   marketplaceRecord,
+  maxChangeEntries,
   maxComponentNames,
   mcpServerRecord,
   outputStyleRecord,

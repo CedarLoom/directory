@@ -12,7 +12,7 @@ test('an item page shows its score breakdown', async ({ page }) => {
 
 test('a signal that an empty item gets no points for names the gate signal it lacks', async ({ page }) => {
   await page.goto('/skill/gh.quiet-coder.brainstorm-skill.brainstorm/');
-  const breakdown = page.getByRole('region', { name: 'Score 58.6 of 100, rubric 3.0.0' });
+  const breakdown = page.getByRole('region', { name: 'Score 58.6 of 100, rubric 3.2.0' });
   const tokens = breakdown
     .getByRole('row')
     .filter({ has: page.getByRole('rowheader', { name: 'Body tokens (estimate)' }) });
@@ -28,6 +28,26 @@ test('a related item links to its page, and an item without a shared tag has no 
   await page.goto('/plugin/gh.nightly-build.ci-helper/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Related items' })).toHaveCount(0);
+});
+
+test('a skill rated at a new commit shows its changes, the flagged added line and the pinned install', async ({
+  page,
+}) => {
+  await page.goto('/skill/gh.example-org.skills.sql-review/');
+  const changes = page.getByRole('region', { name: 'Since the last rating' });
+  await expect(changes).toContainText('Compared with commit fedcba9.');
+  await expect(changes).toContainText('First-time authors who changed the instructions: 1');
+  await expect(changes.getByRole('listitem').filter({ hasText: 'SKILL.md' })).toContainText('Line 14:');
+  await expect(page.getByRole('complementary', { name: 'Facts' })).toContainText('Rated commit0123456');
+  await expect(
+    page.getByText(
+      'npx skills add example-org/skills@0123456789abcdef0123456789abcdef01234567 --skill sql-review -a claude-code',
+    ),
+  ).toBeVisible();
+
+  await page.goto('/skill/gh.example-org.skills.pdf-forms/');
+  await expect(page.getByRole('heading', { level: 1, name: 'pdf-forms' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Since the last rating' })).toHaveCount(0);
 });
 
 test('on an item page the link to its kind list is not marked as the current page', async ({ page }) => {
