@@ -13,6 +13,10 @@ it.each([
   ['its description', skill('sign-in', 'Configures OAuth2 sign-in with JWTs.')],
   ['a tag', skill('charts', 'Ships charts.', '', ['kubernetes'])],
   ['a heading', skill('backend', 'Builds a backend.', '# Backend\n\n## Row-level security\n')],
+  [
+    'a heading with CRLF line ends',
+    skill('backend', 'Builds a backend.', '# Backend\r\n\r\n## Row-level security\r\n'),
+  ],
   ['a phrase across separators', skill('rotate', 'Rotates an API_KEY.')],
 ])('labels a skill high stakes by %s', (_place, item) => expect(isHighStakes(item)).toBe(true));
 

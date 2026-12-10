@@ -96,7 +96,7 @@ const heading = /^ {0,3}#{1,6}[ \t]+(.*)$/;
 
 /** The Markdown headings of a body; a `#` comment in a fenced code block is none. */
 function headingsOf(body: string): string[] {
-  const lines = body.split('\n').map((text, line) => ({ line, text }));
+  const lines = body.split(/\r?\n/).map((text, line) => ({ line, text }));
   const fenced = fencedLines(lines);
   return lines.flatMap(({ line, text }) => (fenced.has(line) ? [] : (heading.exec(text)?.slice(1, 2) ?? [])));
 }

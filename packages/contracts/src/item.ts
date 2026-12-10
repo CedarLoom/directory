@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   authorKeys,
   commonFlag,
+  instructionFlag,
   count,
   countPerAuthorKey,
   date,
@@ -299,7 +300,7 @@ const ratingKeys = Object.keys(rating);
 
 // The run report names the same matches with the item id; the line's text stays in the repository.
 const flagLines = z
-  .array(z.strictObject({ flag, file: relativePath.min(1), line: z.int().min(1) }))
+  .array(z.strictObject({ flag: instructionFlag, file: relativePath.min(1), line: z.int().min(1) }))
   .optional()
   .describe(
     'Per flag of a line check, the first match: the file in the item folder and its line number, but not its text; a match in a file whose name is no path is left out.',
@@ -325,7 +326,7 @@ export const marketplaceRecord = z
 export const pluginRecord = z
   .strictObject({
     ...common,
-    flags: z.array(flag),
+    flags: z.array(instructionFlag),
     schemaVersion: z
       .literal([1, 2, 3, 4, 5, 6, 7])
       .describe(

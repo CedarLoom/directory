@@ -142,9 +142,11 @@ const flags = [
   'high-stakes',
 ] as const;
 export const flag = z.enum(flags);
+// `high-stakes` labels a skill's topic, not its instruction text: only a skill record holds it.
+export const instructionFlag = flag.exclude(['high-stakes']);
 // The information labels of a skill's and a plugin's instruction text: no record of another kind and no flagged line of
 // a change holds them.
-export const commonFlag = flag.exclude(['telemetry', 'paid-promotion']);
+export const commonFlag = instructionFlag.exclude(['telemetry', 'paid-promotion']);
 
 export const licenseClass = z.enum(['permissive', 'copyleft', 'source-available', 'none']);
 export const fitLabel = z.enum(['complements', 'overlaps', 'may-conflict', 'not-assessed']);

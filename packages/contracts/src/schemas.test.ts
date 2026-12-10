@@ -352,7 +352,8 @@ describe('skills.sh versioning', () => {
     expect([
       skillRecord.safeParse({ ...unassessed, schemaVersion: 9, flags: ['high-stakes'] }).error?.issues,
       skillRecord.safeParse({ ...unassessed, schemaVersion: 10, flags: ['high-stakes'] }).success,
-    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true]);
+      pluginRecord.safeParse({ ...plugin, flags: ['high-stakes'] }).error?.issues.map(({ path }) => path),
+    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true, [['flags', 0]]]);
   });
 });
 
