@@ -453,7 +453,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const { pluginFlags: _pluginFlags, ...rest } = report;
   expect({ ...rest, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 12,
+    schemaVersion: 13,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,

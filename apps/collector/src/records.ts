@@ -4,6 +4,7 @@ import {
   mcpServerRecord,
   pluginRecord,
   type Pin,
+  relativePath,
   type SourceId,
   type SourceKind,
   skillRecord,
@@ -207,11 +208,16 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       sourceKind: input.source.kind,
       pin: input.source.pin,
       ...(input.candidate.installs === undefined ? {} : { installs: input.candidate.installs }),
-      flagLines: instructionChecks.findings,
+      flagLines: flagLines(instructionChecks.findings),
     },
     runDate,
   );
   return { value, findings: instructionChecks.findings };
+}
+
+/** The findings whose file is a path: a command a plugin.json gives inline or a file name that is no path is third-party text. */
+function flagLines(findings: readonly Flagged[]): Flagged[] {
+  return findings.filter(({ file }) => relativePath.safeParse(file).success);
 }
 
 /** The skill folder at a known commit. */
@@ -251,7 +257,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
       }),
       ...facts,
       files: input.folders,
-      flagLines: findings,
+      flagLines: flagLines(findings),
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
       instructionHash: instructionHash(instructions),
     },

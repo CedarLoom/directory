@@ -444,6 +444,24 @@ function LicenseNoticeFacts() {
   );
 }
 
+/** What the guardrail flag matches and which lines count as warnings. */
+function WeakenedGuardrails() {
+  return (
+    <Text>
+      <Trans id="method.weakenedGuardrails">
+        From skill rubric 3.1.0 and plugin rubric 3.2.0 on, weakened guardrails cost 10 points: a line of a SKILL.md, of
+        a skill's script or of a plugin's skill, agent or command file that says to skip or delete tests, commit with
+        --no-verify, push with --force, turn off TLS or certificate checks, run chmod 777, allow CORS from any origin or
+        turn off auth or row-level security. A line that warns against it raises nothing: never, avoid, instead of or
+        look for in its clause or in a comment after it, or a list item or fenced code block under a lead-in such as
+        "Never run:". A script runs whatever its comments say, so in a script no word counts as a warning. Vaguer
+        wording, such as relaxing the security settings, is not matched. The item page names the file and line of the
+        first match of each line check.
+      </Trans>
+    </Text>
+  );
+}
+
 function FlagsAndLabels() {
   const { i18n } = useLingui();
   const points = i18n.number(highPenalty);
@@ -452,24 +470,15 @@ function FlagsAndLabels() {
       <Text>
         <Trans id="method.safetyFlags">
           Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
-          points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior cost points,
-          such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote
-          instructions, credential access, weakened guardrails and unpinned sources. From plugin rubric 3.1.0 on, the SKILL.md of each skill
-          of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there
-          costs the plugin what it costs a skill, once however many of its files raise it.
+          points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior or weaken
+          guardrails cost points, such as hidden text, piped installs, permission bypasses, injection phrases, prompt
+          capture, remote instructions, credential access, weakened guardrails and unpinned sources. From plugin rubric
+          3.1.0 on, the SKILL.md of each skill of a plugin and each of its agent and command files are checked like a
+          skill's SKILL.md: a flag found there costs the plugin what it costs a skill, once however many of its files
+          raise it.
         </Trans>
       </Text>
-      <Text>
-        <Trans id="method.weakenedGuardrails">
-          From skill rubric 3.1.0 and plugin rubric 3.2.0 on, weakened guardrails cost 10 points: a line of a SKILL.md,
-          of a skill's script or of a plugin's skill, agent or command file that says to skip or delete tests, commit
-          with --no-verify, push with --force, turn off TLS or certificate checks, run chmod 777, allow CORS from any
-          origin or turn off auth or row-level security. A line that warns against it raises nothing: never, avoid,
-          instead of or look for in its clause or in a comment after it, or a list item or code block under a lead-in
-          such as "Never run:". Vaguer wording, such as relaxing the security settings, is not matched. The item page
-          names the file and line of the first match of each line check.
-        </Trans>
-      </Text>
+      <WeakenedGuardrails />
       <Text>
         <Trans id="method.informationLabels">
           Every other flag is an information label, shown on the item page and in the list at no cost: in skill and

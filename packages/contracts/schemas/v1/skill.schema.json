@@ -775,7 +775,7 @@
       "additionalProperties": false
     },
     "flagLines": {
-      "description": "Per flag of a line check, the first match: the file in the item folder and its line number, but not its text.",
+      "description": "Per flag of a line check, the first match: the file in the item folder and its line number, but not its text; a match in a file whose name is no path is left out.",
       "type": "array",
       "items": {
         "type": "object",
@@ -818,7 +818,9 @@
           },
           "file": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$"
           },
           "line": {
             "type": "integer",

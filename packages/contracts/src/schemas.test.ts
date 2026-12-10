@@ -409,3 +409,15 @@ it('requires skillRecord v9 and pluginRecord v7 for the guardrail flag and the f
     true,
   ]);
 });
+
+it('refuses a flag line whose file is no path, such as a command a plugin.json gives inline', () => {
+  const line = { flag: 'injection-phrase', file: '.claude-plugin/plugin.json#commands.x', line: 1 };
+  expect(
+    pluginRecord.safeParse({
+      ...plugin,
+      schemaVersion: 7,
+      cedarloomFit: { label: 'not-assessed', tags: [] },
+      flagLines: [line],
+    }).error?.issues,
+  ).toMatchObject([{ path: ['flagLines', 0, 'file'] }]);
+});
