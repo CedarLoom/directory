@@ -4,6 +4,7 @@ import {
   mcpServerRecord,
   pluginRecord,
   type Pin,
+  relativePath,
   type SourceId,
   type SourceKind,
   skillRecord,
@@ -194,7 +195,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
           folderLicenseFile: licenseFileNames(input.inspection.directories.root).length > 0,
         },
       ),
-      schemaVersion: 6,
+      schemaVersion: 7,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -207,10 +208,16 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       sourceKind: input.source.kind,
       pin: input.source.pin,
       ...(input.candidate.installs === undefined ? {} : { installs: input.candidate.installs }),
+      flagLines: flagLines(instructionChecks.findings),
     },
     runDate,
   );
   return { value, findings: instructionChecks.findings };
+}
+
+/** The findings whose file is a path: a command a plugin.json gives inline or a file name that is no path is third-party text. */
+function flagLines(findings: readonly Flagged[]): Flagged[] {
+  return findings.filter(({ file }) => relativePath.safeParse(file).success);
 }
 
 /** The skill folder at a known commit. */
@@ -240,7 +247,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 8,
+      schemaVersion: 9,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -250,6 +257,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
       }),
       ...facts,
       files: input.folders,
+      flagLines: flagLines(findings),
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
       instructionHash: instructionHash(instructions),
     },

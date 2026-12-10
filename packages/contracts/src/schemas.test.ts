@@ -390,3 +390,38 @@ it('keeps the telemetry and paid promotion labels to the flags of a skill or plu
     skillRecord.safeParse(changedSkill(['paid-promotion'])).success,
   ]).toEqual([true, false, true, false]);
 });
+
+it('requires skillRecord v9 and pluginRecord v7 for the guardrail flag and the flag lines', () => {
+  const flagged = {
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['weakens-guardrails'],
+    flagLines: [{ flag: 'weakens-guardrails', file: 'scripts/run.sh', line: 3 }],
+  };
+  expect([
+    skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 8 }).error?.issues,
+    skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 9 }).success,
+    pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 6 }).error?.issues,
+    pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 7 }).success,
+    skillRecord.safeParse(changedSkill(['weakens-guardrails'])).error?.issues,
+    skillRecord.safeParse({ ...changedSkill(['weakens-guardrails']), schemaVersion: 9 }).success,
+  ]).toMatchObject([
+    [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['sinceLastRating', 'files', 0, 'flagged', 0, 'flags', 0] }],
+    true,
+  ]);
+});
+
+it('refuses a flag line whose file is no path, such as a command a plugin.json gives inline', () => {
+  const line = { flag: 'injection-phrase', file: '.claude-plugin/plugin.json#commands.x', line: 1 };
+  expect(
+    pluginRecord.safeParse({
+      ...plugin,
+      schemaVersion: 7,
+      cedarloomFit: { label: 'not-assessed', tags: [] },
+      flagLines: [line],
+    }).error?.issues,
+  ).toMatchObject([{ path: ['flagLines', 0, 'file'] }]);
+});

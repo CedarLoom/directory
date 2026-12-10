@@ -19,6 +19,7 @@ import plugin140 from '../../../rubrics/plugin/1.4.0.json' with { type: 'json' }
 import plugin200 from '../../../rubrics/plugin/2.0.0.json' with { type: 'json' };
 import plugin300 from '../../../rubrics/plugin/3.0.0.json' with { type: 'json' };
 import plugin310 from '../../../rubrics/plugin/3.1.0.json' with { type: 'json' };
+import plugin320 from '../../../rubrics/plugin/3.2.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
 import skill200 from '../../../rubrics/skill/2.0.0.json' with { type: 'json' };
@@ -26,6 +27,7 @@ import skill210 from '../../../rubrics/skill/2.1.0.json' with { type: 'json' };
 import skill220 from '../../../rubrics/skill/2.2.0.json' with { type: 'json' };
 import skill230 from '../../../rubrics/skill/2.3.0.json' with { type: 'json' };
 import skill300 from '../../../rubrics/skill/3.0.0.json' with { type: 'json' };
+import skill310 from '../../../rubrics/skill/3.1.0.json' with { type: 'json' };
 
 /** `rubrics/lock.json`: the content hash of each released rubric file by its path under `rubrics/`. */
 const lock = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
@@ -67,6 +69,7 @@ const released = lockedRubrics(
     'plugin/2.0.0.json': plugin200,
     'plugin/3.0.0.json': plugin300,
     'plugin/3.1.0.json': plugin310,
+    'plugin/3.2.0.json': plugin320,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
     'skill/2.0.0.json': skill200,
@@ -74,6 +77,7 @@ const released = lockedRubrics(
     'skill/2.2.0.json': skill220,
     'skill/2.3.0.json': skill230,
     'skill/3.0.0.json': skill300,
+    'skill/3.1.0.json': skill310,
   },
   lockFile,
 );
