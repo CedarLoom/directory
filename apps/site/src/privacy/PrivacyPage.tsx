@@ -2,8 +2,9 @@ import { Trans } from '@lingui/react/macro';
 import { Anchor, List, Stack, Text, Title } from '@mantine/core';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { RepositoryLinks } from '../layout/RepositoryLinks.tsx';
-import { issueFormUrl } from '../new-issue-url.ts';
-import { sourceRepositories } from '../source-repositories.ts';
+import { sourceRepositories } from '../method/MethodPage.tsx';
+
+const forms = 'https://github.com/CedarLoom/directory/issues/new?template=';
 
 const marketplaces = ['official-marketplace', 'community-marketplace', 'anthropic-marketplaces'].flatMap(
   (source) => sourceRepositories[source] ?? [],
@@ -78,8 +79,8 @@ function Objection() {
       <Text>
         <Trans id="privacy.objection">
           You can object to the listing of your item or repository at any time, and no reason is needed. Ask with the{' '}
-          <ExternalLink href={issueFormUrl('removal')}>removal form</ExternalLink>; to have a wrong value fixed, use the{' '}
-          <ExternalLink href={issueFormUrl('correction')}>correction form</ExternalLink>. Both open a public issue on
+          <ExternalLink href={`${forms}removal.yml`}>removal form</ExternalLink>; to have a wrong value fixed, use the{' '}
+          <ExternalLink href={`${forms}correction.yml`}>correction form</ExternalLink>. Both open a public issue on
           GitHub, and every request is answered within one month.
         </Trans>
       </Text>
