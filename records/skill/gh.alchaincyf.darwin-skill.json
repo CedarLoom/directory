@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 10,
   "id": "gh.alchaincyf.darwin-skill",
   "name": "darwin-skill",
   "links": {
@@ -52,7 +52,8 @@
   },
   "flags": [
     "scripts-present",
-    "remote-instruction"
+    "remote-instruction",
+    "weakens-guardrails"
   ],
   "tags": [
     "agent-skills",
@@ -78,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "2.3.0"
+      "version": "3.2.0"
     },
     "total": 73.33,
     "parts": [
@@ -155,19 +156,16 @@
       {
         "signal": "safety",
         "points": 5,
-        "max": 20
-      },
-      {
-        "signal": "testsShipped",
-        "points": 0,
-        "max": 5
+        "max": 25
       }
     ]
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-09",
+  "changedAt": "2026-12-10",
+  "ratedCommit": "58ec983f095378868c77b28df5f72aad3a74c8c8",
+  "instructionHash": "d59df71cfdbb8b0f78b1c0b4671d1cb11e2868c5792e419e3f35991521bc42ff",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -191,6 +189,18 @@
     "path": "",
     "commit": "58ec983f095378868c77b28df5f72aad3a74c8c8"
   },
+  "flagLines": [
+    {
+      "flag": "remote-instruction",
+      "file": "SKILL.md",
+      "line": 349
+    },
+    {
+      "flag": "weakens-guardrails",
+      "file": "scripts/darwin.py",
+      "line": 26
+    }
+  ],
   "itemLastCommit": "2026-12-08",
   "summary": {
     "text": "Darwin-skill performs autonomous optimization of agent instructions by evaluating them against a baseline through real task execution and test sets.",

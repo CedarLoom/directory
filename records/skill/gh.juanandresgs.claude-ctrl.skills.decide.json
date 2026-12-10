@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 10,
   "id": "gh.juanandresgs.claude-ctrl.skills.decide",
   "name": "decide",
   "links": {
@@ -46,7 +46,8 @@
   },
   "flags": [
     "scripts-present",
-    "allowed-tools-unrestricted-bash"
+    "allowed-tools-unrestricted-bash",
+    "weakens-guardrails"
   ],
   "tags": [
     "ai-coding",
@@ -68,9 +69,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "2.3.0"
+      "version": "3.2.0"
     },
-    "total": 39.11,
+    "total": 49.11,
     "parts": [
       {
         "signal": "stars",
@@ -144,20 +145,17 @@
       },
       {
         "signal": "safety",
-        "points": 5,
-        "max": 20
-      },
-      {
-        "signal": "testsShipped",
-        "points": 0,
-        "max": 5
+        "points": 15,
+        "max": 25
       }
     ]
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-09",
+  "changedAt": "2026-12-10",
+  "ratedCommit": "dfbdd82b35e329be918c731ea0a9c026b62800f7",
+  "instructionHash": "1ef0acf13683d8285b9b38ed0e9568685c64fe930b3cb73f595cfc12af4cfc2c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -189,6 +187,13 @@
     "path": "skills/decide",
     "commit": "dfbdd82b35e329be918c731ea0a9c026b62800f7"
   },
+  "flagLines": [
+    {
+      "flag": "weakens-guardrails",
+      "file": "scripts/build.py",
+      "line": 202
+    }
+  ],
   "itemLastCommit": "2026-04-06",
   "summary": {
     "text": "The decide skill creates interactive decision configurators that allow users to explore options, evaluate trade-offs and calculate costs via a browser interface.",

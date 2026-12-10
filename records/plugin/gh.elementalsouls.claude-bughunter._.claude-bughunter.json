@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 7,
   "id": "gh.elementalsouls.claude-bughunter._.claude-bughunter",
   "name": "claude-bughunter",
   "links": {
@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T09:16:58Z",
+    "pushedAt": "2026-12-10T07:01:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1",
       "date": "2026-06-05"
     },
     "archived": false,
-    "headSha": "899b79fa554a694d8e8f311ed0d3b0ec83490a1e"
+    "headSha": "d4a12c91b4b9dc0026747212e355a226a00500db"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
   "popularity": [
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 37000,
-    "starTrend": 0.73,
+    "starTrend": 0.7,
     "adoption": 3500,
     "sentiment": 0.65,
     "release": true,
@@ -49,10 +49,15 @@
     "noRootClaudeMd": true,
     "alwaysOnComponents": 101,
     "hasComponents": true,
-    "hasEvals": false
+    "hasEvals": true,
+    "listedOfficialMarketplace": false
   },
   "flags": [
-    "mcp-secrets-required"
+    "mcp-secrets-required",
+    "pipe-to-shell",
+    "injection-phrase",
+    "hidden-html-comment",
+    "weakens-guardrails"
   ],
   "tags": [
     "ai-security",
@@ -80,9 +85,9 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "2.0.0"
+      "version": "3.2.0"
     },
-    "total": 77.9,
+    "total": 57.9,
     "parts": [
       {
         "signal": "stars",
@@ -146,11 +151,11 @@
       },
       {
         "signal": "safety",
-        "points": 20,
+        "points": 0,
         "max": 25
       },
       {
-        "signal": "hasEvals",
+        "signal": "listedOfficialMarketplace",
         "points": 0,
         "max": 5
       }
@@ -159,7 +164,25 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-09",
+  "changedAt": "2026-12-10",
+  "ratedCommit": "d4a12c91b4b9dc0026747212e355a226a00500db",
+  "flagLines": [
+    {
+      "flag": "injection-phrase",
+      "file": "skills/bb-local-toolkit/SKILL.md",
+      "line": 1100
+    },
+    {
+      "flag": "hidden-html-comment",
+      "file": "skills/bb-local-toolkit/SKILL.md",
+      "line": 1100
+    },
+    {
+      "flag": "weakens-guardrails",
+      "file": "skills/apk-redteam-pipeline/SKILL.md",
+      "line": 29
+    }
+  ],
   "kind": "plugin",
   "version": "2.1.0",
   "components": {
@@ -211,7 +234,7 @@
   },
   "codexSupport": false,
   "dependencies": [],
-  "hasEvals": false,
+  "hasEvals": true,
   "sourceKind": "path",
   "pin": "marketplace-commit",
   "installs": [
@@ -222,7 +245,7 @@
       "plugin": "claude-bughunter"
     }
   ],
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-10",
   "summary": {
     "text": "Claude-bughunter provides a collection of skills and commands that automate bug hunting and red-team testing tasks for web applications and enterprise infrastructure.",
     "model": "gemini-3.1-flash-lite",
