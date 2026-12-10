@@ -10,6 +10,9 @@ export interface FolderEntry {
 
 // After `deadRefs` of plugins/cedarloom/skills/audit/token-budget.mts in CedarLoom/cedarloom.
 const inlineLink = /(?<![\\\w])\[(?:[^[\]\\\n]|\\.)*\]\(\s*<?([^\s<>()]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
+// A link reference definition, such as `[guide]: references/guide.md`; a footnote, `[^1]: ...`, is none.
+const linkDefinition =
+  /^ {0,3}\[(?!\^)(?:[^[\]\\\n]|\\.)+\]:[ \t]*<?([^\s<>]+)>?(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?[ \t]*$/gm;
 // A path ends at a character that is neither part of a path nor of a glob or placeholder, so `run-*.py` names none.
 const pathEnd = String.raw`(?![\w@./*?{}<>$\[\]-])`;
 // In code, only a path into the resource folders of the Agent Skills format: other paths may name files of the project.
@@ -32,6 +35,7 @@ function segments(target: string): string[] {
     if (error instanceof URIError) return [];
     throw error;
   }
+  if (external.test(decoded)) return [];
   // Trailing punctuation ends a sentence; a scan from the end, as `/[.,;:]+$/` is quadratic on a run of it.
   let end = decoded.length;
   while (end > 0 && '.,;:'.includes(decoded[end - 1] ?? '')) end--;
@@ -56,19 +60,32 @@ function missing(parts: readonly string[], listing: ReadonlyMap<string, string>)
   return false;
 }
 
-/** The file link targets of the prose lines, the `CLAUDE_SKILL_DIR` paths, and the paths in code spans and fenced code. */
+/** The matches of a path pattern, without one that a quote opens but does not close, such as part of a name with a blank. */
+function quotedWhole(text: string, path: RegExp): RegExpExecArray[] {
+  return [...text.matchAll(path)].filter((match) => {
+    const quote = text[match.index - 1];
+    return (quote !== '"' && quote !== "'") || text[match.index + match[0].length] === quote;
+  });
+}
+
+/** The file link targets of the prose, the `CLAUDE_SKILL_DIR` paths, and the paths in code spans and fenced code. */
 function namedPaths(body: string): { linked: string[]; inCode: string[] } {
   const lines = body.split(/\r?\n/).map((text, index) => ({ line: index + 1, text }));
   const fenced = fencedLines(lines);
-  const prose = lines.filter(({ line }) => !fenced.has(line)).map(({ text }) => text);
+  // A code span may hold a line break but no blank line, so prose is read by paragraph; a fenced line ends one too.
+  const prose = lines
+    .map(({ line, text }) => (fenced.has(line) || text.trim() === '' ? '' : text))
+    .join('\n')
+    .split('\n\n');
   const code = [...lines.filter(({ line }) => fenced.has(line)).map(({ text }) => text), ...prose.flatMap(codeSpans)];
   // A target without a dot or a slash, such as `URL` in a template, names no file.
   const linked = prose
-    .flatMap((text) => [...withoutCodeSpans(text).matchAll(inlineLink)].map((match) => match[1] ?? ''))
-    .filter((target) => !external.test(target) && /[./]/.test(target));
+    .map(withoutCodeSpans)
+    .flatMap((text) => [...text.matchAll(inlineLink), ...text.matchAll(linkDefinition)].map((match) => match[1] ?? ''))
+    .filter((target) => /[./]/.test(target));
   return {
-    linked: [...linked, ...[...body.matchAll(skillDirPath)].map((match) => match[1] ?? '')],
-    inCode: code.flatMap((text) => text.match(codePath) ?? []),
+    linked: [...linked, ...quotedWhole(body, skillDirPath).map((match) => match[1] ?? '')],
+    inCode: code.flatMap((text) => quotedWhole(text, codePath).map((match) => match[0])),
   };
 }
 

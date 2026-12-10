@@ -4,42 +4,60 @@ interface Span {
   code: string;
 }
 
-/** The code spans of a line as CommonMark reads them: a run of backticks up to the next run of the same length. */
-function spans(line: string): Span[] {
-  const runs = [...line.matchAll(/`+/g)].map((match) => ({ index: match.index, length: match[0].length }));
-  // The next run of the same length for each run, found in one pass from the end, so the scan stays linear.
-  const next: (number | undefined)[] = [];
-  const last = new Map<number, number>();
-  for (let index = runs.length - 1; index >= 0; index--) {
-    const length = runs[index]?.length ?? 0;
-    next[index] = last.get(length);
-    last.set(length, index);
+/** Whether a backslash escapes the character at the index: an odd number of backslashes precedes it. */
+function escaped(text: string, index: number): boolean {
+  let start = index;
+  while (text[start - 1] === '\\') start--;
+  return (index - start) % 2 === 1;
+}
+
+/**
+ * The code spans of a text as CommonMark reads them: a run of backticks up to the next run of the same length. Outside
+ * a code span, a backslash escapes the first backtick of a run; inside one, it is literal.
+ */
+function spans(text: string): Span[] {
+  const runs = [...text.matchAll(/`+/g)].map((match) => ({ index: match.index, length: match[0].length }));
+  // The runs of each length in order, read by a cursor that only moves forward, so the scan stays linear.
+  const ofLength = new Map<number, { at: number[]; cursor: number }>();
+  for (const [at, { length }] of runs.entries()) {
+    const list = ofLength.get(length) ?? { at: [], cursor: 0 };
+    list.at.push(at);
+    ofLength.set(length, list);
   }
+  const closing = (length: number, after: number): number | undefined => {
+    const list = ofLength.get(length);
+    if (list === undefined) return undefined;
+    while ((list.at[list.cursor] ?? Infinity) <= after) list.cursor++;
+    return list.at[list.cursor];
+  };
   const found: Span[] = [];
-  for (let index = 0; index < runs.length; index++) {
-    const [open, closeAt] = [runs[index], next[index]];
+  for (let at = 0; at < runs.length; at++) {
+    const run = runs[at];
+    if (run === undefined) continue;
+    const open = escaped(text, run.index) ? { index: run.index + 1, length: run.length - 1 } : run;
+    const closeAt = open.length === 0 ? undefined : closing(open.length, at);
     const close = closeAt === undefined ? undefined : runs[closeAt];
-    if (open === undefined || closeAt === undefined || close === undefined) continue;
+    if (closeAt === undefined || close === undefined) continue;
     found.push({
       start: open.index,
       end: close.index + close.length,
-      code: line.slice(open.index + open.length, close.index),
+      code: text.slice(open.index + open.length, close.index),
     });
-    index = closeAt;
+    at = closeAt;
   }
   return found;
 }
 
-/** The text of each code span of a line. */
-export const codeSpans = (line: string): string[] => spans(line).map(({ code }) => code);
+/** The text of each code span of a text. */
+export const codeSpans = (text: string): string[] => spans(text).map(({ code }) => code);
 
-/** The line with each code span replaced by a space. */
-export function withoutCodeSpans(line: string): string {
+/** The text with each code span replaced by a space. */
+export function withoutCodeSpans(text: string): string {
   let rest = '';
   let at = 0;
-  for (const { start, end } of spans(line)) {
-    rest += `${line.slice(at, start)} `;
+  for (const { start, end } of spans(text)) {
+    rest += `${text.slice(at, start)} `;
     at = end;
   }
-  return rest + line.slice(at);
+  return rest + text.slice(at);
 }

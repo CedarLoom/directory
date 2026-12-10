@@ -23,6 +23,8 @@ it.each([
   ['a skill folder path without braces', 'Run $CLAUDE_SKILL_DIR/references/notes.md.', ['references/notes.md']],
   ['a script in a code span', 'Run `python scripts/check.py` first.', ['scripts/check.py']],
   ['a script in fenced code', '```bash\npython scripts/check.py --all\n```', ['scripts/check.py']],
+  ['a script in a code span over two lines', 'Run `python\nscripts/check.py` first.', ['scripts/check.py']],
+  ['a reference link', 'See [the manual][ref].\n\n[ref]: references/guide.md "Guide"', ['references/guide.md']],
 ])('finds %s that the folder does not ship', (_case, body, missing) =>
   expect(missingFiles(skill(body), listing)).toEqual(missing),
 );
@@ -45,4 +47,7 @@ it.each([
   ],
   ['a path below a listed subfolder', 'See [deep](references/api/v2/users.md).'],
   ['a path through a listed file', 'See [linked](shared/notes.md).'],
+  ['escaped backticks', 'Print \\`scripts/check.py\\` as it is.'],
+  ['part of a quoted name with a blank', 'Run `python "scripts/generate report.py"`.'],
+  ['an escaped home path', 'See [guide](%7E%2Fguide.md).'],
 ])('finds no missing file for %s', (_case, body) => expect(missingFiles(skill(body), listing)).toEqual([]));

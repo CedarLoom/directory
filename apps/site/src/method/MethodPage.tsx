@@ -475,7 +475,8 @@ function FileLabels() {
         or names one through the CLAUDE_SKILL_DIR variable, that its folder does not hold, or names a path in code into
         a scripts, references or assets folder that ships with the skill but not that file. A link to a web address, an
         absolute or home path, a path outside the folder or a pattern such as *.md names no file. The folder is read two
-        levels deep, so a deeper path counts as shipped once its first two levels are there.
+        levels deep, so a deeper path counts as shipped once its first two levels are there, and a path through a listed
+        file, such as a symbolic link, once that file is there.
       </Trans>
     </Text>
   );
