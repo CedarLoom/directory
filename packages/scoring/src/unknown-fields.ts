@@ -1,10 +1,6 @@
 import type { Frontmatter } from './frontmatter.ts';
 
-// The key lists follow `SKILL_KEYS`, `AGENT_KEYS` and `PLUGIN_IGNORED` of plugins/cedarloom/lint.mts in CedarLoom/cedarloom,
-// which take them from https://code.claude.com/docs/en/skills#frontmatter-reference and
-// https://code.claude.com/docs/en/sub-agents#frontmatter-reference.
-
-// The keys Claude Code reads in a skill's front matter, with those of the Agent Skills format; a command file shares them.
+// `SKILL_KEYS` of plugins/cedarloom/lint.mts in CedarLoom/cedarloom: https://code.claude.com/docs/en/skills#frontmatter-reference
 const skillKeys: ReadonlySet<string> = new Set([
   'name',
   'description',
@@ -28,7 +24,7 @@ const skillKeys: ReadonlySet<string> = new Set([
   'compatibility',
 ]);
 
-// The keys Claude Code reads in an agent's front matter; a plugin's agent ignores some of them, but they are known keys.
+// `AGENT_KEYS` and `PLUGIN_IGNORED` of the same file: https://code.claude.com/docs/en/sub-agents#frontmatter-reference
 const agentKeys: ReadonlySet<string> = new Set([
   'name',
   'description',
@@ -51,17 +47,13 @@ const agentKeys: ReadonlySet<string> = new Set([
   'experimental',
 ]);
 
-/**
- * The front matter keys of a skill or command file, or of an agent file, that Claude Code and the Agent Skills format do
- * not read, which they ignore without a word.
- */
+/** The frontmatter keys of a skill or command file, or of an agent file, that neither Claude Code nor Agent Skills reads. */
 export function unknownFields({ fields }: Frontmatter, format: 'skill' | 'agent'): string[] {
   const known = format === 'agent' ? agentKeys : skillKeys;
   return [...fields.keys()].filter((key) => !known.has(key));
 }
 
-// The top-level keys of plugin.json from https://code.claude.com/docs/en/plugins-reference#fields, with the top-level
-// `themes` and `monitors` that still load, and `optionalDependencies`, which the Directory reads as a stated requirement.
+// https://code.claude.com/docs/en/plugins-reference#fields, with the top-level `themes` and `monitors` that still load.
 const manifestKeys: ReadonlySet<string> = new Set([
   '$schema',
   'name',
@@ -82,7 +74,6 @@ const manifestKeys: ReadonlySet<string> = new Set([
   'defaultEnabled',
   'engines',
   'dependencies',
-  'optionalDependencies',
   'network',
   'userConfig',
   'types',

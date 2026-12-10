@@ -220,7 +220,7 @@ export const flagLabels = {
   }),
   'unknown-frontmatter-field': msg({
     id: 'flag.unknown-frontmatter-field',
-    message: 'Has a front matter field that Claude Code does not read, such as a misspelled one.',
+    message: 'Has a frontmatter field that Claude Code does not read, such as a misspelled one.',
   }),
   'unknown-manifest-key': msg({
     id: 'flag.unknown-manifest-key',

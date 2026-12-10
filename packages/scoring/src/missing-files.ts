@@ -1,3 +1,4 @@
+import { codeSpans, withoutCodeSpans } from './code-span.ts';
 import { fencedLines } from './fenced-lines.ts';
 import { readFrontmatter } from './frontmatter.ts';
 
@@ -7,15 +8,20 @@ export interface FolderEntry {
   type: string;
 }
 
-// After the dead reference checks of plugins/cedarloom/skills/audit/token-budget.mts in CedarLoom/cedarloom: a link names
-// a file for sure, a path in code only when its first folder ships with the skill, as it may name a file of the project.
-const inlineLink = /\]\(\s*<?([^\s<>()]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
-const codeSpan = /`+([^`]+)`+/g;
-const codePath = /(?<![\w@./${}-])(?:\.\/)?[\w@-][\w@.-]*(?:\/[\w@.-]+)+\/?/g;
-const skillDirPath = /\$\{CLAUDE_SKILL_DIR\}\/([\w@./-]+)/g;
-const external = /^(?:[a-z][a-z0-9+.-]*:|\/|#|\$)/i;
+// After `deadRefs` of plugins/cedarloom/skills/audit/token-budget.mts in CedarLoom/cedarloom.
+const inlineLink = /(?<![\\\w])\[(?:[^[\]\\\n]|\\.)*\]\(\s*<?([^\s<>()]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
+// A path ends at a character that is neither part of a path nor of a glob or placeholder, so `run-*.py` names none.
+const pathEnd = String.raw`(?![\w@./*?{}<>$\[\]-])`;
+// In code, only a path into the resource folders of the Agent Skills format: other paths may name files of the project.
+const codePath = new RegExp(
+  String.raw`(?<![\w@./$}~-])(?:\./)?(?:scripts|references|assets)(?:/[\w@.-]+)+${pathEnd}`,
+  'g',
+);
+const skillDirPath = new RegExp(String.raw`\$\{?CLAUDE_SKILL_DIR\}?/([\w@.-]+(?:/[\w@.-]+)*)${pathEnd}`, 'g');
+const external = /^(?:[a-z][a-z0-9+.-]*:|\/|#|\$|~)/i;
+const pattern = /[*?{}<>$[\]]/;
 
-/** The segments of a path within the skill folder; none for one that leaves it or names no file. */
+/** The segments of a path within the skill folder; none for one that leaves it, holds a pattern or names no file. */
 function segments(target: string): string[] {
   const path = target.split(/[#?]/)[0] ?? '';
   let decoded: string;
@@ -30,12 +36,12 @@ function segments(target: string): string[] {
     .replace(/[.,;:]+$/, '')
     .split('/')
     .filter((part) => part !== '' && part !== '.');
-  return parts.includes('..') ? [] : parts;
+  return parts.includes('..') || pattern.test(decoded) ? [] : parts;
 }
 
 /**
  * Whether the listing shows that the path is missing: its first segment, or its second below a listed folder, is not
- * there. A path through a listed file, such as a symbolic link, or below the second level is taken as there.
+ * there. A path through a listed file, such as a symbolic link, or below a listed subfolder is taken as there.
  */
 function missing(parts: readonly string[], listing: ReadonlyMap<string, string>): boolean {
   for (const depth of [1, 2]) {
@@ -47,35 +53,30 @@ function missing(parts: readonly string[], listing: ReadonlyMap<string, string>)
   return false;
 }
 
-/** The link targets of the prose lines and the code of the text: its code spans and fenced code lines. */
+/** The file link targets of the prose lines, the `CLAUDE_SKILL_DIR` paths, and the paths in code spans and fenced code. */
 function namedPaths(body: string): { linked: string[]; inCode: string[] } {
   const lines = body.split(/\r?\n/).map((text, index) => ({ line: index + 1, text }));
   const fenced = fencedLines(lines);
   const prose = lines.filter(({ line }) => !fenced.has(line)).map(({ text }) => text);
-  const code = [
-    ...lines.filter(({ line }) => fenced.has(line)).map(({ text }) => text),
-    ...prose.flatMap((text) => [...text.matchAll(codeSpan)].map((match) => match[1] ?? '')),
-  ];
-  const linked = prose.flatMap((text) =>
-    [...text.replaceAll(codeSpan, '').matchAll(inlineLink)].map((match) => match[1] ?? ''),
-  );
+  const code = [...lines.filter(({ line }) => fenced.has(line)).map(({ text }) => text), ...prose.flatMap(codeSpans)];
+  // A target without a dot or a slash, such as `URL` in a template, names no file.
+  const linked = prose
+    .flatMap((text) => [...withoutCodeSpans(text).matchAll(inlineLink)].map((match) => match[1] ?? ''))
+    .filter((target) => !external.test(target) && /[./]/.test(target));
   return {
-    linked: [
-      ...linked.filter((target) => !external.test(target)),
-      ...[...body.matchAll(skillDirPath)].map((match) => match[1] ?? ''),
-    ],
+    linked: [...linked, ...[...body.matchAll(skillDirPath)].map((match) => match[1] ?? '')],
     inCode: code.flatMap((text) => text.match(codePath) ?? []),
   };
 }
 
 /**
  * The paths a SKILL.md names that its folder does not ship, by the folder's listing: relative link targets and
- * `${CLAUDE_SKILL_DIR}` paths, and paths in code whose first folder the skill ships.
+ * `CLAUDE_SKILL_DIR` paths, and paths in code into a scripts, references or assets folder the skill ships.
  */
 export function missingFiles(text: string, entries: readonly FolderEntry[]): string[] {
   const listing = new Map(entries.map(({ path, type }) => [path, type]));
   const { linked, inCode } = namedPaths(readFrontmatter(text).body);
-  const shipsFolder = (parts: readonly string[]) => parts.length > 1 && listing.get(parts[0] ?? '') === 'tree';
+  const shipsFolder = (parts: readonly string[]) => listing.get(parts[0] ?? '') === 'tree';
   const found = [...linked.map(segments), ...inCode.map(segments).filter(shipsFolder)];
   return [...new Set(found.filter((parts) => missing(parts, listing)).map((parts) => parts.join('/')))];
 }

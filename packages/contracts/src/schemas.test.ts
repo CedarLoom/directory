@@ -457,3 +457,16 @@ it('requires skillRecord v11 and pluginRecord v8 for the front matter, manifest 
     false,
   ]);
 });
+
+it('keeps missing-file to skill records, unknown-manifest-key to plugin records and the file labels off flagged lines', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const skillWith = (fields: object) => ({ ...skill, ...unassessed, schemaVersion: 11, ...fields });
+  const pluginWith = (fields: object) => ({ ...plugin, ...unassessed, schemaVersion: 8, ...fields });
+  expect([
+    skillRecord.safeParse(skillWith({ flags: ['unknown-manifest-key'] })).success,
+    pluginRecord.safeParse(pluginWith({ flags: ['missing-file'] })).success,
+    skillRecord.safeParse(skillWith({ flagLines: [{ flag: 'missing-file', file: 'SKILL.md', line: 1 }] })).success,
+    pluginRecord.safeParse(pluginWith({ flagLines: [{ flag: 'unknown-manifest-key', file: 'SKILL.md', line: 1 }] }))
+      .success,
+  ]).toEqual([false, false, false, false]);
+});

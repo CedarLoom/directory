@@ -35,7 +35,6 @@ function instructionChecks(checks: InstructionChecks) {
     ['pipe-to-shell', checks.pipeToShell],
     ['permission-bypass', checks.permissionBypass],
     ...lineFlags.map((flag) => [flag, checks.findings.some((found) => found.flag === flag)] as const),
-    ['unknown-frontmatter-field', checks.unknownFields],
   ] as const;
 }
 
@@ -56,6 +55,7 @@ export function skillAssessment(
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
       ...instructionChecks(facts),
       ['high-stakes', facts.highStakes],
+      ['unknown-frontmatter-field', facts.unknownFields],
       ['missing-file', facts.missingFiles],
     ]),
   };
@@ -149,6 +149,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ...instructionChecks(facts.instructionChecks),
       ['install-command-source', facts.source.kind === 'command'],
       ['unpinned-source', facts.source.pin === 'none'],
+      ['unknown-frontmatter-field', facts.instructionChecks.unknownFields],
       ['unknown-manifest-key', facts.unknownManifestKeys],
     ]),
   };

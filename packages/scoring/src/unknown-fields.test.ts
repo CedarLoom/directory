@@ -30,7 +30,7 @@ it.each<['skill' | 'agent', string]>([
 
 it('finds the plugin.json keys that Claude Code strips', () => {
   expect([
-    unknownManifestKeys({ name: 'pdf', $schema: 'x', displayName: 'PDF', experimental: {}, optionalDependencies: [] }),
-    unknownManifestKeys({ name: 'pdf', mcp_servers: {}, Version: '1.0.0' }),
-  ]).toEqual([[], ['mcp_servers', 'Version']]);
+    unknownManifestKeys({ name: 'pdf', $schema: 'x', displayName: 'PDF', experimental: {} }),
+    unknownManifestKeys({ name: 'pdf', mcp_servers: {}, Version: '1.0.0', optionalDependencies: [] }),
+  ]).toEqual([[], ['mcp_servers', 'Version', 'optionalDependencies']]);
 });

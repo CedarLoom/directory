@@ -468,13 +468,14 @@ function FileLabels() {
   return (
     <Text>
       <Trans id="method.fileLabels">
-        Three more information labels show what Claude Code ignores without a word. An unknown front matter field: a
+        Three more information labels show what Claude Code ignores without a word. An unknown frontmatter field: a
         skill's SKILL.md, or a skill, agent or command file of a plugin, has a field that neither Claude Code nor the
         Agent Skills format reads, such as a misspelled allowed_tools. An unknown plugin.json key: plugin.json has a
-        top-level key that Claude Code drops when it loads the plugin. A missing file: SKILL.md links a file, or names
-        one through the CLAUDE_SKILL_DIR variable, that the skill folder does not hold, or names a path in code whose
-        first folder ships with the skill but not that file. The folder is read two levels deep, so a deeper path counts
-        as shipped.
+        top-level key that Claude Code drops when it loads the plugin. A missing file: a skill's SKILL.md links a file,
+        or names one through the CLAUDE_SKILL_DIR variable, that its folder does not hold, or names a path in code into
+        a scripts, references or assets folder that ships with the skill but not that file. A link to a web address, an
+        absolute or home path, a path outside the folder or a pattern such as *.md names no file. The folder is read two
+        levels deep, so a deeper path counts as shipped once its first two levels are there.
       </Trans>
     </Text>
   );

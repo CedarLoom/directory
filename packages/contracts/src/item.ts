@@ -8,7 +8,6 @@ import {
   date,
   dateTime,
   fitLabel,
-  flag,
   gitSha,
   githubAvatarUrl,
   githubRepository,
@@ -18,9 +17,11 @@ import {
   keyword,
   kind,
   licenseClass,
+  pluginFlag,
   registryName,
   semver,
   share,
+  skillFlag,
   sourceId,
   tag,
   v1SourceId,
@@ -326,7 +327,7 @@ export const marketplaceRecord = z
 export const pluginRecord = z
   .strictObject({
     ...common,
-    flags: z.array(instructionFlag),
+    flags: z.array(pluginFlag),
     schemaVersion: z
       .literal([1, 2, 3, 4, 5, 6, 7, 8])
       .describe(
@@ -417,7 +418,7 @@ export const pluginRecord = z
 export const skillRecord = z
   .strictObject({
     ...common,
-    flags: z.array(flag),
+    flags: z.array(skillFlag),
     schemaVersion: z
       .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
       .describe(
