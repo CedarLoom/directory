@@ -24,6 +24,8 @@ export interface InstructionChecks {
   hiddenUnicode: boolean;
   pipeToShell: boolean;
   permissionBypass: boolean;
+  /** A front matter field that Claude Code does not read. */
+  unknownFields: boolean;
   findings: readonly Flagged[];
 }
 
@@ -37,7 +39,13 @@ function instructionChecks(checks: InstructionChecks) {
 }
 
 export function skillAssessment(
-  facts: InstructionChecks & { scripts: number; tests: boolean; unrestrictedBash: boolean; highStakes: boolean },
+  facts: InstructionChecks & {
+    scripts: number;
+    tests: boolean;
+    unrestrictedBash: boolean;
+    highStakes: boolean;
+    missingFiles: boolean;
+  },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
   return {
@@ -47,6 +55,8 @@ export function skillAssessment(
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
       ...instructionChecks(facts),
       ['high-stakes', facts.highStakes],
+      ['unknown-frontmatter-field', facts.unknownFields],
+      ['missing-file', facts.missingFiles],
     ]),
   };
 }
@@ -89,6 +99,8 @@ export interface PluginFacts {
   mcpHeadersHelper: boolean;
   /** The checks of the text of the plugin's skill, agent and command files. */
   instructionChecks: InstructionChecks;
+  /** plugin.json has a top-level key that Claude Code strips. */
+  unknownManifestKeys: boolean;
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
 }
@@ -137,6 +149,8 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ...instructionChecks(facts.instructionChecks),
       ['install-command-source', facts.source.kind === 'command'],
       ['unpinned-source', facts.source.pin === 'none'],
+      ['unknown-frontmatter-field', facts.instructionChecks.unknownFields],
+      ['unknown-manifest-key', facts.unknownManifestKeys],
     ]),
   };
 }

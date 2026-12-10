@@ -11,6 +11,7 @@ import {
 } from '@directory/contracts';
 import {
   currentRubric,
+  type FolderEntry,
   isHighStakes,
   pluginFileSignals,
   readFrontmatter,
@@ -77,7 +78,15 @@ export type RecordInput = {
       components: ComponentReads;
       source: { kind: SourceKind; pin: Pin };
     }
-  | { kind: 'skill'; text: string; scripts: SkillFile[]; folders: SkillFolders; tests: boolean; licenseFile: boolean }
+  | {
+      kind: 'skill';
+      text: string;
+      scripts: SkillFile[];
+      folders: SkillFolders;
+      entries: FolderEntry[];
+      tests: boolean;
+      licenseFile: boolean;
+    }
   | { kind: 'mcp-server'; mcpServer: McpServerFacts }
 );
 type InputOf<K extends ItemKind> = Extract<RecordInput, { kind: K }>;
@@ -180,8 +189,10 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     themesOrWorkflows: _themesOrWorkflows,
     workflowCode: _workflowCode,
     instructionChecks,
+    unknownManifestKeys: _unknownManifestKeys,
     ...facts
   } = analyzed;
+  const folderLicenseFile = licenseFileNames(input.inspection.directories.root).length > 0;
   const assessment = pluginAssessment(
     { ...analyzed, source: input.source, listedIn: input.candidate.listedIn },
     pluginFileSignals(input.manifest, input.candidate.name),
@@ -193,12 +204,9 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         input,
         runDate,
         { ...assessment, version: facts.version },
-        {
-          manifest: manifestLicense,
-          folderLicenseFile: licenseFileNames(input.inspection.directories.root).length > 0,
-        },
+        { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 7,
+      schemaVersion: 8,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -230,7 +238,7 @@ function copyFrom({ owner, repo, path, ref }: GitHubLocation, headSha: string | 
 }
 
 function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flagged[], instructions: SkillFile[]) {
-  const analysis = analyzeSkill(input.text);
+  const analysis = analyzeSkill(input.text, input.entries);
   // The scoring-only facts stay out of the record.
   const {
     name,
@@ -239,6 +247,8 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     hiddenUnicode: _hiddenUnicode,
     pipeToShell: _pipeToShell,
     permissionBypass: _permissionBypass,
+    unknownFields: _unknownFields,
+    missingFiles: _missingFiles,
     ...facts
   } = analysis;
   const frontmatter = readFrontmatter(input.text);
@@ -258,7 +268,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 10,
+      schemaVersion: 11,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {

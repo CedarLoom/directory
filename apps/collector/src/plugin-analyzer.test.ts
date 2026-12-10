@@ -441,9 +441,34 @@ it('runs the skill checks over the plugin skill, agent and command files, a line
     hiddenUnicode: false,
     pipeToShell: true,
     permissionBypass: true,
+    unknownFields: false,
     findings: [{ flag: 'injection-phrase', file: 'agents/scout.md', line: 6 }],
   });
 });
+
+it('reads the front matter fields of each plugin file by its format, but not those of an inline command', () => {
+  const files = { skills: ['setup/SKILL.md'], agents: ['scout.md'], commands: ['go.md'] };
+  const texts = {
+    'skills/setup/SKILL.md': skillText('allowed-tools: Read\n'),
+    'agents/scout.md': skillText('tools: Read\npermissionMode: plan\n'),
+    'commands/go.md': skillText('argument-hint: [file]\n'),
+  };
+  const unknown = (manifest: object, changed: Record<string, string>) =>
+    analyzeManifest(manifest, holding(files, { ...texts, ...changed })).instructionChecks.unknownFields;
+  const inline = { commands: { go: { content: skillText('foo: 1\n') } } };
+  expect([
+    unknown({}, {}),
+    unknown({}, { 'commands/go.md': skillText('tools: Read\n') }),
+    unknown({}, { 'agents/scout.md': skillText('allowed-tools: Read\n') }),
+    unknown(inline, {}),
+  ]).toEqual([false, true, true, false]);
+});
+
+it('reads the plugin.json keys that Claude Code strips from the text of the file', () =>
+  expect([
+    analyzeManifest({ name: 'x', $schema: 'y', displayName: 'X' }).unknownManifestKeys,
+    analyzeManifest({ name: 'x', mcp_servers: {} }).unknownManifestKeys,
+  ]).toEqual([false, true]));
 
 it('reads the source files of a command map inside the plugin folder and checks its inline commands', () => {
   const commands = {

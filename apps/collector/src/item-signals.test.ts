@@ -22,7 +22,14 @@ const emptyPlugin: PluginFacts = {
   mcpUnpinnedPackage: false,
   mcpSecretsRequired: false,
   mcpHeadersHelper: false,
-  instructionChecks: { hiddenUnicode: false, pipeToShell: false, permissionBypass: false, findings: [] },
+  instructionChecks: {
+    hiddenUnicode: false,
+    pipeToShell: false,
+    permissionBypass: false,
+    unknownFields: false,
+    findings: [],
+  },
+  unknownManifestKeys: false,
   source: { kind: 'github', pin: 'sha' },
   listedIn: [],
 };
@@ -77,6 +84,8 @@ const skillFacts = {
   permissionBypass: false,
   findings: [],
   highStakes: false,
+  unknownFields: false,
+  missingFiles: false,
 };
 
 const skillFile = {

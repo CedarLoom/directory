@@ -438,3 +438,35 @@ it('refuses a flag line whose file is no path, such as a command a plugin.json g
     }).error?.issues,
   ).toMatchObject([{ path: ['flagLines', 0, 'file'] }]);
 });
+
+it('requires skillRecord v11 and pluginRecord v8 for the front matter, manifest and missing file labels', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const labeledSkill = { ...skill, ...unassessed, flags: ['unknown-frontmatter-field', 'missing-file'] };
+  const labeledPlugin = { ...plugin, ...unassessed, flags: ['unknown-frontmatter-field', 'unknown-manifest-key'] };
+  expect([
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 10 }).error?.issues,
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 11 }).success,
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 7 }).error?.issues,
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 8 }).success,
+    agentRecord.safeParse({ ...agent, flags: ['unknown-frontmatter-field'] }).success,
+  ]).toMatchObject([
+    [{ path: ['flags', 0] }, { path: ['flags', 1] }],
+    true,
+    [{ path: ['flags', 0] }, { path: ['flags', 1] }],
+    true,
+    false,
+  ]);
+});
+
+it('keeps missing-file to skill records, unknown-manifest-key to plugin records and the file labels off flagged lines', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const skillWith = (fields: object) => ({ ...skill, ...unassessed, schemaVersion: 11, ...fields });
+  const pluginWith = (fields: object) => ({ ...plugin, ...unassessed, schemaVersion: 8, ...fields });
+  expect([
+    skillRecord.safeParse(skillWith({ flags: ['unknown-manifest-key'] })).success,
+    pluginRecord.safeParse(pluginWith({ flags: ['missing-file'] })).success,
+    skillRecord.safeParse(skillWith({ flagLines: [{ flag: 'missing-file', file: 'SKILL.md', line: 1 }] })).success,
+    pluginRecord.safeParse(pluginWith({ flagLines: [{ flag: 'unknown-manifest-key', file: 'SKILL.md', line: 1 }] }))
+      .success,
+  ]).toEqual([false, false, false, false]);
+});

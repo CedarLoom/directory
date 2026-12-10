@@ -573,6 +573,48 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
   });
 });
 
+it('labels the unknown front matter fields of a skill and the files it names but does not ship', async () => {
+  const named = 'Read [the guide](references/guide.md) and run `python scripts/fill.py`.';
+  const { files } = await runWithTop({
+    'skills/fields/SKILL.md': skillText('Fills forms.', 'allowed_tools: Read\n'),
+    'skills/missing/SKILL.md': skillText(named),
+    'skills/missing/scripts/check.py': 'print(1)',
+    'skills/shipped/SKILL.md': skillText(named, 'allowed-tools: Read\n'),
+    'skills/shipped/references/guide.md': 'Guide.',
+    'skills/shipped/scripts/fill.py': 'print(1)',
+  });
+  const record = z.object({ flags: z.array(z.string()) });
+  const flags = (name: string) =>
+    record.parse(JSON.parse(files.get(`records/skill/gh.example-org.top.skills.${name}.json`) ?? '')).flags;
+  expect([flags('fields'), flags('missing'), flags('shipped')]).toEqual([
+    ['unknown-frontmatter-field'],
+    ['scripts-present', 'missing-file'],
+    ['scripts-present'],
+  ]);
+});
+
+it('labels the unknown plugin.json keys of a plugin and the unknown front matter fields of its agents', async () => {
+  const world = fakeWorld();
+  repositoryOf(world, 'example-org/plugin-2').files['.claude-plugin/plugin.json'] = JSON.stringify({
+    name: 'plugin-2',
+    mcp_servers: {},
+  });
+  repositoryOf(world, 'example-org/plugin-3').files['agents/agent-3.md'] =
+    '---\nname: agent-3\ndescription: Reviews.\ntools: Read\nallowed-tools: Read\n---\nReviews.\n';
+  const { files } = await run(world, '2026-11-16', new Map());
+  const record = z.object({ flags: z.array(z.string()) });
+  const labels = (id: string) =>
+    record
+      .parse(JSON.parse(files.get(`records/plugin/gh.example-org.${id}.json`) ?? ''))
+      .flags.filter((flag) => flag.startsWith('unknown-'));
+  // plugin-4 keeps the known keys and fields of the fake plugins.
+  expect([labels('plugin-2'), labels('plugin-3'), labels('plugin-4')]).toEqual([
+    ['unknown-manifest-key'],
+    ['unknown-frontmatter-field'],
+    [],
+  ]);
+});
+
 it('finishes inside the GitHub request cap when the registry has more servers than the cap allows facts for', async () => {
   const world = fakeWorld();
   const registry = Array.from({ length: 30_000 }, (_, index) => {
@@ -2345,7 +2387,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 7, skill: 10, 'mcp-server': 4 },
+    schemaVersions: { ...versions(2), plugin: 8, skill: 11, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '3.2.0',

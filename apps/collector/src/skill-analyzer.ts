@@ -1,12 +1,15 @@
 import {
   bodyLines,
+  type FolderEntry,
   type Frontmatter,
   frontmatterFields,
   mapValue,
+  missingFiles,
   nameFields,
   readFrontmatter,
   textField,
   tokenEstimate,
+  unknownFields,
 } from '@directory/scoring';
 import { toolClasses, unrestrictedBash } from './tool-classes.ts';
 
@@ -51,8 +54,11 @@ export function textChecks(text: string) {
   };
 }
 
-/** The facts of a SKILL.md; its name and license are read, its body is only counted. */
-export function analyzeSkill(text: string) {
+/**
+ * The facts of a SKILL.md; its name and license are read, its body is only counted and checked for the files it names
+ * against the entries of the skill folder.
+ */
+export function analyzeSkill(text: string, entries: readonly FolderEntry[]) {
   const frontmatter = readFrontmatter(text);
   return {
     ...nameFields(frontmatter),
@@ -63,6 +69,8 @@ export function analyzeSkill(text: string) {
     allowedTools: skillToolClasses(frontmatter),
     unrestrictedBash: unrestrictedBash(frontmatter.fields.get('allowed-tools')),
     codexSupport: codexReadable(frontmatter),
+    unknownFields: unknownFields(frontmatter, 'skill').length > 0,
+    missingFiles: missingFiles(text, entries).length > 0,
     ...textChecks(text),
   };
 }

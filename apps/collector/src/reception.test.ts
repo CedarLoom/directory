@@ -62,6 +62,7 @@ it('does not count a self-hosted marketplace as an independent catalog listing i
       text: '---\nname: helper\ndescription: Helps run a focused workflow step clearly and reliably across projects.\n---\nBody line.\n',
       scripts: [],
       folders: { scripts: 0, references: 0, assets: 0 },
+      entries: [],
       tests: false,
       licenseFile: false,
     },
