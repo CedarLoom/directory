@@ -56,3 +56,48 @@ it('lists the first hundred instructions and counts them all', () => {
   expect(lines).toHaveLength(100);
   expect(lines.at(-1)).toEqual({ type: 'url', path: 'SKILL.md', line: 100 });
 });
+
+const typesAt = (text: string, line: number, files: { path: string; text: string }[] = []) =>
+  instructionList(text, files)
+    .lines.filter((entry) => entry.line === line)
+    .map(({ type }) => type);
+
+it.each([
+  ['make 2> err.log', ['command', 'file-write']],
+  ['make &> all.log', ['command', 'file-write']],
+  ['make >| out.txt', ['command', 'file-write']],
+  ['make 2>/dev/null', ['command']],
+  ['make 2>&1', ['command']],
+  ["sed -e 's/a/b/' -i notes.txt", ['command', 'file-write']],
+])('reads the bash line %j as %j', (line, types) => expect(typesAt(`\`\`\`bash\n${line}\n\`\`\``, 2)).toEqual(types));
+
+it.each([
+  ['open(path, "w")', ['file-write']],
+  ['open(path, "r+b")', ['file-write']],
+  ['open(path, "ascii")', []],
+  ['window.open(url, "about:blank")', []],
+  ['df = df.rename(columns=names)', []],
+  ['fs.rename(a, b)', ['file-write']],
+])('reads the script line %j as %j', (line, types) =>
+  expect(typesAt('', 1, [{ path: 'scripts/run.py', text: line }])).toEqual(types),
+);
+
+it.each([
+  ['Never edit `package-lock.json` by hand.', []],
+  ['Edit `package.json` to add the script.', ['file-write']],
+])('reads the sentence %j as %j', (line, types) => expect(typesAt(line, 1)).toEqual(types));
+
+it('reads an allowed-tools list at the first column and no empty list', () => {
+  expect(typesAt('---\nallowed-tools:\n- Read\n---\n', 3)).toEqual(['tool-request']);
+  expect(instructionList('---\nallowed-tools: []\n---\n', []).counts['tool-request']).toBe(0);
+});
+
+it('reads a fence line inside a longer fence as code, and a comment ending in a backslash continues nothing', () => {
+  const text = ['````bash', '```', '# see C:\\', 'touch out.txt', '````'].join('\n');
+  expect([typesAt(text, 2), typesAt(text, 4), typesAt(text, 5)]).toEqual([['command'], ['command', 'file-write'], []]);
+});
+
+it('lists a script whose name is no record path as the scripts folder', () =>
+  expect(instructionList('', [{ path: 'scripts/run tests.sh', text: 'curl https://example.com/a' }]).lines).toEqual([
+    { type: 'url', path: 'scripts/', line: 1 },
+  ]));

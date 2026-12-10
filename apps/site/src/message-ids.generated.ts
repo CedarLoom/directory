@@ -234,6 +234,7 @@ declare module '@lingui/core' {
       | 'item.instructionLine'
       | 'item.instructionsFirst'
       | 'item.instructionsHeading'
+      | 'item.instructionsLinks'
       | 'item.instructionsNote'
       | 'item.labelsHeading'
       | 'item.labelsNote'

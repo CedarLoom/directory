@@ -24,9 +24,11 @@ function InstructionLines({ lines, copyFrom }: { lines: readonly Line[]; copyFro
         const { path, line: number } = line;
         const type = i18n._(instructionTypeLabels[line.type]);
         const text = t({ id: 'item.instructionLine', message: `${path}, line ${number}: ${type}` });
+        // Scripts whose names are no record path share the entry `scripts/`, which names no file to link.
+        const linked = copyFrom !== undefined && !path.endsWith('/');
         return (
           <List.Item key={`${path}:${number}:${line.type}`}>
-            {copyFrom === undefined ? text : <ExternalLink href={lineUrl(copyFrom, line)}>{text}</ExternalLink>}
+            {linked ? <ExternalLink href={lineUrl(copyFrom, line)}>{text}</ExternalLink> : text}
           </List.Item>
         );
       })}
@@ -59,8 +61,11 @@ export function Instructions({ record }: { record: Skill }) {
       <Text size="sm" c="dimmed">
         <Trans id="item.instructionsNote">
           Lines of the SKILL.md and scripts that run a command, name a URL, write a file or request a tool, found by
-          fixed patterns. Each links to its line at the rated commit, where you read it.
-        </Trans>
+          fixed patterns.
+        </Trans>{' '}
+        {record.copyFrom !== undefined && (
+          <Trans id="item.instructionsLinks">Each links to its line at the rated commit, where you read it.</Trans>
+        )}
       </Text>
       <Text mt="xs">
         <Trans id="item.instructionCounts">

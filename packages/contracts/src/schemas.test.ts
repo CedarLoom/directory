@@ -360,6 +360,23 @@ it('requires skillRecord v8 for the telemetry and paid promotion labels', () => 
   ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
 });
 
+it('requires skillRecord v9 for the read size and the instruction list', () => {
+  const sized = {
+    ...skill,
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    words: 120,
+    scriptLines: 4,
+    instructions: {
+      counts: { command: 0, url: 1, 'file-write': 0, 'tool-request': 0 },
+      lines: [{ type: 'url', path: 'SKILL.md', line: 3 }],
+    },
+  };
+  expect([
+    skillRecord.safeParse({ ...sized, schemaVersion: 8 }).error?.issues,
+    skillRecord.safeParse({ ...sized, schemaVersion: 9 }).success,
+  ]).toMatchObject([[{ path: ['words'] }, { path: ['scriptLines'] }, { path: ['instructions'] }], true]);
+});
+
 const changedSkill = (flags: string[]) => ({
   ...skill,
   schemaVersion: 8,

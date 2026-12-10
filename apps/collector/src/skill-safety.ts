@@ -110,14 +110,15 @@ export function linesOf(file: string, text: string): Line[] {
 }
 
 /** The lines inside fenced code blocks, fence lines included, by number, each with its block's info string. */
-export function fencedBlocks(lines: readonly Line[]): Map<number, string> {
-  const blocks = new Map<number, string>();
+export function fencedBlocks(lines: readonly Line[]): Map<number, FencedLine> {
+  const blocks = new Map<number, FencedLine>();
   let open: Fence | undefined;
   for (const { line, text } of lines) {
     const block = open ?? fenceOf(text);
     if (block === undefined) continue;
-    blocks.set(line, block.info);
-    open = open !== undefined && closes(text, open.fence) ? undefined : block;
+    const closed = open !== undefined && closes(text, open.fence);
+    blocks.set(line, { info: block.info, delimiter: open === undefined || closed });
+    open = closed ? undefined : block;
   }
   return blocks;
 }
@@ -125,6 +126,12 @@ export function fencedBlocks(lines: readonly Line[]): Map<number, string> {
 interface Fence {
   fence: string;
   info: string;
+}
+
+/** A line of a fenced code block: the block's info string, and whether the line opens or closes the block. */
+interface FencedLine {
+  info: string;
+  delimiter: boolean;
 }
 
 function fenceOf(text: string): Fence | undefined {
