@@ -4,6 +4,7 @@ import {
   mcpServerRecord,
   pluginRecord,
   type Pin,
+  relativePath,
   type SourceId,
   type SourceKind,
   skillRecord,
@@ -34,6 +35,7 @@ import { receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill } from './skill-analyzer.ts';
+import { instructionFiles, instructionHash } from './instruction-changes.ts';
 import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
 export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
@@ -48,9 +50,11 @@ export interface ItemRecord {
   location: GitHubLocation;
   repository: string;
   owner: string;
-  value: RecordValue & { score: Score };
-  /** Where each line check of a skill matched, for the run report. */
-  findings: Flagged[];
+  value: z.output<typeof skillRecord | typeof pluginRecord | typeof mcpServerRecord> & { score: Score };
+  /** Where each line check of a skill or of a plugin's skill, agent and command files matched, for the run report. */
+  findings: readonly Flagged[];
+  /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
+  instructions: SkillFile[];
 }
 
 /**
@@ -88,6 +92,18 @@ const sourceOrder: readonly SourceId[] = [
   'seeds',
 ];
 
+/** The commit a location names, or the default branch head the run read for `HEAD`; a branch or tag names none. */
+function locationCommit(ref: string, headSha: string | undefined): string | undefined {
+  if (gitSha.safeParse(ref).success) return ref;
+  return ref === 'HEAD' ? headSha : undefined;
+}
+
+/** The commit the record rates, where the location names one. */
+function ratedCommit(ref: string, headSha: string | undefined) {
+  const commit = locationCommit(ref, headSha);
+  return commit === undefined ? {} : { ratedCommit: commit };
+}
+
 /** The fields every kind shares; a release or a version label counts as a release. */
 function baseFields(
   { candidate, facts, starTrend, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
@@ -99,7 +115,7 @@ function baseFields(
   const pointer = { ref: repository, scope: 'repository', source: 'github' } as const;
   const provenance = new Set<SourceId>([...candidate.provenance, 'github']);
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     id: candidate.id,
     name: candidate.name,
     links: candidate.links,
@@ -114,6 +130,7 @@ function baseFields(
       rootLicenseText: facts.rootLicenseText,
     }),
     ...(facts.maintenance === undefined ? {} : { maintenance: facts.maintenance }),
+    ...ratedCommit(candidate.location.ref, facts.maintenance?.headSha),
     ...(facts.ownerAvatarUrl === undefined ? {} : { ownerAvatarUrl: facts.ownerAvatarUrl }),
     popularity: [
       { signal: 'stars', ...pointer },
@@ -162,13 +179,14 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     modules: _modules,
     themesOrWorkflows: _themesOrWorkflows,
     workflowCode: _workflowCode,
+    instructionChecks,
     ...facts
   } = analyzed;
   const assessment = pluginAssessment(
     { ...analyzed, source: input.source, listedIn: input.candidate.listedIn },
     pluginFileSignals(input.manifest, input.candidate.name),
   );
-  return scored(
+  const value = scored(
     pluginRecord,
     {
       ...baseFields(
@@ -180,7 +198,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
           folderLicenseFile: licenseFileNames(input.inspection.directories.root).length > 0,
         },
       ),
-      schemaVersion: 4,
+      schemaVersion: 7,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -193,15 +211,16 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       sourceKind: input.source.kind,
       pin: input.source.pin,
       ...(input.candidate.installs === undefined ? {} : { installs: input.candidate.installs }),
+      flagLines: flagLines(instructionChecks.findings),
     },
     runDate,
   );
+  return { value, findings: instructionChecks.findings };
 }
 
-/** The commit a location names, or the default branch head the run read for `HEAD`; a branch or tag names none. */
-function locationCommit(ref: string, headSha: string | undefined): string | undefined {
-  if (gitSha.safeParse(ref).success) return ref;
-  return ref === 'HEAD' ? headSha : undefined;
+/** The findings whose file is a path: a command a plugin.json gives inline or a file name that is no path is third-party text. */
+function flagLines(findings: readonly Flagged[]): Flagged[] {
+  return findings.filter(({ file }) => relativePath.safeParse(file).success);
 }
 
 /** The skill folder at a known commit. */
@@ -210,7 +229,7 @@ function copyFrom({ owner, repo, path, ref }: GitHubLocation, headSha: string | 
   return commit === undefined ? {} : { copyFrom: { repository: `${owner}/${repo}`, path, commit } };
 }
 
-function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flagged[]) {
+function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flagged[], instructions: SkillFile[]) {
   const analysis = analyzeSkill(input.text);
   // The scoring-only facts stay out of the record.
   const {
@@ -239,7 +258,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 7,
+      schemaVersion: 10,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -249,7 +268,9 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
       }),
       ...facts,
       files: input.folders,
+      flagLines: flagLines(findings),
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
+      instructionHash: instructionHash(instructions),
     },
     runDate,
   );
@@ -269,8 +290,9 @@ function mcpServer(input: InputOf<'mcp-server'>, runDate: string) {
 export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   const { id, location } = input.candidate;
   const base = { kind: input.kind, id, location, repository: repositoryId(location), owner: location.owner };
-  if (input.kind === 'plugin') return { ...base, value: plugin(input, runDate), findings: [] };
-  if (input.kind === 'mcp-server') return { ...base, value: mcpServer(input, runDate), findings: [] };
+  if (input.kind === 'plugin') return { ...base, ...plugin(input, runDate), instructions: [] };
+  if (input.kind === 'mcp-server') return { ...base, value: mcpServer(input, runDate), findings: [], instructions: [] };
   const findings = skillFindings(input.text, input.scripts);
-  return { ...base, value: skill(input, runDate, findings), findings };
+  const instructions = instructionFiles(input.text, input.scripts);
+  return { ...base, value: skill(input, runDate, findings, instructions), findings, instructions };
 }

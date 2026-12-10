@@ -19,6 +19,7 @@ import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
 import { SearchInput } from './SearchInput.tsx';
+import './catalog.ts';
 
 const pageSize = 50;
 const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);

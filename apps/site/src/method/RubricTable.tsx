@@ -4,6 +4,7 @@ import { Table, Title } from '@mantine/core';
 import type { Rubric } from '../data-types.ts';
 import { flagLabels, groupLabels, highStakesTopicLabels, kindLabels, signalName } from '../labels.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
+import './catalog.ts';
 
 /** The signals that give points only when another signal of the record is true or above 0, by that signal. */
 function Gates({ rubric }: { rubric: Rubric }) {

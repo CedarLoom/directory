@@ -3,6 +3,7 @@ import { Table, Text, Title } from '@mantine/core';
 import type { ReactNode } from 'react';
 import type { ItemRecord } from '../data-types.ts';
 import { kindPluralLabels, toolClassLabels } from '../labels.ts';
+import './catalog.ts';
 
 type PluginRecord = Extract<ItemRecord, { kind: 'plugin' }>;
 

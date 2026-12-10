@@ -15,6 +15,10 @@ export default defineConfig({
         'apps/site/src/routeTree.gen.ts',
         // Only fetches the brand files and writes them; CI checks its output against a fresh fetch.
         'apps/site/scripts/tokens.ts',
+        // Only reads the catalogs and writes the ids; the typecheck fails on a message id it leaves out.
+        'apps/site/scripts/message-ids.ts',
+        // Only loads a catalog, which needs the Lingui Vite plugin; the build's prerender and the e2e tests run it.
+        'apps/site/src/*/catalog.ts',
       ],
       // Coverage floors in percent, fixed by the handbook's Testing rules: 80, 70 for branches; a package below that has its measured value rounded down to a multiple of 5.
       thresholds: {

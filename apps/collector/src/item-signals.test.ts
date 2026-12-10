@@ -22,6 +22,7 @@ const emptyPlugin: PluginFacts = {
   mcpUnpinnedPackage: false,
   mcpSecretsRequired: false,
   mcpHeadersHelper: false,
+  instructionChecks: { hiddenUnicode: false, pipeToShell: false, permissionBypass: false, findings: [] },
   source: { kind: 'github', pin: 'sha' },
   listedIn: [],
 };

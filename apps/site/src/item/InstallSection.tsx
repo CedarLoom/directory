@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import type { ReactNode } from 'react';
+import './catalog.ts';
 
 /** The Install section of an item page: its heading, a note on what installs the item, and that. */
 export function InstallSection({ note, children }: { note: ReactNode; children: ReactNode }) {

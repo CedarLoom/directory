@@ -132,6 +132,9 @@ const flags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'weakens-guardrails',
+  'telemetry',
+  'paid-promotion',
   'agent-inherits-all-tools',
   'install-command-source',
   'unpinned-source',
@@ -139,6 +142,9 @@ const flags = [
   'high-stakes',
 ] as const;
 export const flag = z.enum(flags);
+// The information labels of a skill's and a plugin's instruction text: no record of another kind and no flagged line of
+// a change holds them.
+export const commonFlag = flag.exclude(['telemetry', 'paid-promotion']);
 
 export const licenseClass = z.enum(['permissive', 'copyleft', 'source-available', 'none']);
 export const fitLabel = z.enum(['complements', 'overlaps', 'may-conflict', 'not-assessed']);

@@ -21,7 +21,7 @@ it.each([
     delay: 0,
   },
   { name: '429 without headers, second attempt', status: 429, headers: {}, attempt: 1, delay: 120_000 },
-  { name: '503, third attempt', status: 503, headers: {}, attempt: 2, delay: 4000 },
+  { name: '503, third attempt', status: 503, headers: {}, attempt: 2, delay: 20_000 },
   {
     name: '403 without rate limit headers',
     status: 403,

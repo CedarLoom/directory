@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createHttpClient, type HttpClientOptions, RequestCapError, RequestError } from './http-client.ts';
+import {
+  BodyCapError,
+  createHttpClient,
+  type HttpClientOptions,
+  RequestCapError,
+  RequestError,
+} from './http-client.ts';
 
 const request = { accept: 'text/plain', maxBytes: 100 };
 
@@ -92,6 +98,15 @@ it('retries a request that never answers once its timeout passes', async () => {
   expect(await http.getText('https://a.test/1', request)).toBe('catalog');
 });
 
+it('rides out four server errors with waits of more than a minute', async () => {
+  const errors = [502, 503, 504, 502].map((status) => new Response(null, { status }));
+  const { http, clock } = client([...errors, new Response('catalog')], { maxRetries: 4, maxDelayMs: 300_000 });
+  expect({ body: await http.getText('https://a.test/1', request), waited: clock.time }).toEqual({
+    body: 'catalog',
+    waited: 75_000,
+  });
+});
+
 it('stops after the last retry', async () => {
   const { http } = client([503, 503, 502, 500].map((status) => new Response(null, { status })));
   await expect(http.getText('https://a.test/1', request)).rejects.toThrow(/answered 500/);
@@ -129,7 +144,9 @@ it('refuses a body whose declared length passes the size cap without reading it'
 
 it('sends the next request after a body over the size cap only for a caller that handles it', async () => {
   const handled = client([new Response('x'.repeat(101)), new Response('b')]).http;
-  await expect(handled.getText('https://a.test/1', { ...request, oversizeStops: false })).rejects.toThrow(/the cap/);
+  await expect(
+    handled.getText('https://a.test/1', { ...request, handled: (failure) => failure instanceof BodyCapError }),
+  ).rejects.toThrow(/the cap/);
   const stopping = client([new Response('x'.repeat(101)), new Response('b')]).http;
   await expect(stopping.getText('https://a.test/1', request)).rejects.toThrow(/the cap/);
   expect({

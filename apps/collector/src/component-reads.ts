@@ -11,7 +11,7 @@ import { expression } from './repository-tree.ts';
 export interface ComponentReads {
   /** The files of each folder location, by path relative to it, three levels deep; a location that is a file holds the empty path. */
   files: ReadonlyMap<string, readonly string[]>;
-  /** The text of each configuration file the manifest names and, once read, of each skill's SKILL.md and agent file. */
+  /** The text of each configuration file the manifest names and, once read, of each skill's SKILL.md, agent file and command file. */
   texts: ReadonlyMap<string, string>;
 }
 

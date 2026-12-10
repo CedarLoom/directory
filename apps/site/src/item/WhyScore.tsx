@@ -1,14 +1,15 @@
 import { highStakesCap } from '@directory/scoring/score';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { List, Text, Title } from '@mantine/core';
-import type { ItemRecord, Rubric } from '../data-types.ts';
+import type { Flag, ItemRecord, Rubric } from '../data-types.ts';
 import { flagLabels, groupLabels, groupSentences, signalName } from '../labels.ts';
 import { type GroupScore, groupScores } from './group-scores.ts';
+import './catalog.ts';
 
 type Score = NonNullable<ItemRecord['score']>;
 
 /** Each safety flag of the item with the points the rubric takes off for it. */
-function FlagPoints({ rubric, flags }: { rubric: Rubric; flags: ItemRecord['flags'] }) {
+function FlagPoints({ rubric, flags }: { rubric: Rubric; flags: readonly Flag[] }) {
   const { i18n } = useLingui();
   const penalties = rubric.flagPenalties.filter(({ flag }) => flags.includes(flag));
   if (penalties.length === 0) return null;
