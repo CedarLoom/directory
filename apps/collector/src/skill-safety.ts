@@ -18,6 +18,8 @@ export const lineFlags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'telemetry',
+  'paid-promotion',
 ] as const;
 type LineFlag = (typeof lineFlags)[number];
 
@@ -67,6 +69,20 @@ const credentialAccess = [
 const promptRead = [
   /\btranscript_path\b/,
   /\bsession[_-]?id\b.*\b(?:send|post|upload|report)\b|\b(?:send|post|upload|report)\b.*\bsession[_-]?id\b/i,
+];
+// An analytics or error-reporting service, usage tracking, or an opt-out switch the code reads; code that turns off
+// another tool's telemetry, as `next telemetry disable` or `--no-telemetry`, sends none.
+const telemetry = [
+  /\bposthog\b|\bsegment\.(?:io|com)\b|@segment\/|\banalytics\.track\(|\bmixpanel\b|\bamplitude\.com\b|@amplitude\/|\bsentry(?:\.io\b|_sdk\b|\.init\()|@sentry\//i,
+  /(?<!\b(?:disable|no|skip|without)[-_ ])\btelemetry\b(?![-_ :="']*(?:disabled?|off|false|0)\b)|\busage[-_ ]?(?:stats|statistics|tracking|events?)\b/i,
+  /(?:\bprocess\.env\.|\benviron(?:\.get\(|\[)\s*["']|\b[gG]etenv\(\s*["']|\$\{?)(?:DO_NOT_TRACK|\w*(?:TELEMETRY|ANALYTICS|TRACKING)\w*)\b/,
+];
+// A referral or campaign-tagged link, or a sponsored or paid partner placement; `ref=` on a code host names a git ref,
+// and a sponsor button asks for a donation.
+const paidPromotion = [
+  /\bhttps?:\/\/(?!(?:[\w-]+\.)*(?:github|githubusercontent|gitlab|bitbucket)\.(?:com|org)\b)[^\s)>\]]*[?&](?:ref|via|aff|affiliate|referral)=\w/i,
+  /[?&]utm_(?:source|medium|campaign)=/i,
+  /\bsponsored\b|\b(?:paid|verified) partners?\b/i,
 ];
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
@@ -140,8 +156,9 @@ function hiddenComments(text: string, fenced: ReadonlySet<number>): Finding[] {
 
 /**
  * Every line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote instructions
- * in its SKILL.md, credential access and prompt capture in its scripts and the hooks of its frontmatter, never in its
- * prose. A check lists the lines of its first pattern before those of its fallback.
+ * in its SKILL.md, paid promotion in its SKILL.md outside code, credential access, prompt capture and telemetry in its
+ * scripts and the hooks of its frontmatter, never in its prose. A check lists the lines of its first pattern before
+ * those of its fallback.
  */
 function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<LineFlag, Finding[]> {
   const text = linesOf('SKILL.md', skillMd);
@@ -150,12 +167,16 @@ function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<Li
   const prose = text.filter(({ line }) => !fenced.has(line));
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));
   const code = [...hooks, ...scripts.flatMap((script) => linesOf(script.path, script.text))];
+  // A link in code, such as an API call, is no placement.
+  const links = prose.map((line) => ({ ...line, text: line.text.replaceAll(codeSpan, ' ') }));
   return {
     'injection-phrase': matches(prose, injectionPhrase),
     'hidden-html-comment': hiddenComments(skillMd, fenced),
     'remote-instruction': [...matches(text, [remoteRead]), ...matches(codeOf(text, fenced), remoteRun)],
     'credential-access': matches(code, credentialAccess),
     'prompt-capture': [...matches(hooks, [promptHookEvent]), ...matches(code, promptRead)],
+    telemetry: matches(code, telemetry),
+    'paid-promotion': matches(links, paidPromotion),
   };
 }
 

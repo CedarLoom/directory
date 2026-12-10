@@ -1097,7 +1097,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 10,
+    schemaVersion: 11,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,

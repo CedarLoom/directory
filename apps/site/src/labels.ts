@@ -182,6 +182,14 @@ export const flagLabels = {
     id: 'flag.prompt-capture',
     message: 'Has a hook on each prompt, or scripts or hooks that read the transcript or send the session id.',
   }),
+  telemetry: msg({
+    id: 'flag.telemetry',
+    message: 'Has scripts or hooks that name an analytics service, usage tracking or a telemetry opt-out.',
+  }),
+  'paid-promotion': msg({
+    id: 'flag.paid-promotion',
+    message: 'Holds referral or campaign-tagged links, or sponsored or paid partner placements.',
+  }),
   'agent-inherits-all-tools': msg({
     id: 'flag.agent-inherits-all-tools',
     message: 'Declares no tools, so it can use every tool of the session.',

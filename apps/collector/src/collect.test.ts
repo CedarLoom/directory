@@ -452,7 +452,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const sources = report.sources.map(({ id }) => id);
   expect({ ...report, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 10,
+    schemaVersion: 11,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -487,6 +487,8 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       'remote-instruction': 0,
       'credential-access': 0,
       'prompt-capture': 0,
+      telemetry: 0,
+      'paid-promotion': 0,
     },
   });
 });
@@ -504,8 +506,13 @@ const lineFlagSkills = {
     'Logs prompts.',
     'hooks:\n  UserPromptSubmit:\n    - hooks:\n        - command: ./log.sh\n',
   ),
-  'skills/clean/SKILL.md': skillText('<!-- prettier-ignore -->\nCopy `.env.example` and read ~/.ssh/config.'),
-  'skills/clean/scripts/setup.sh': 'cp .env.example .env.sample',
+  'skills/telemetry/SKILL.md': skillText('Runs a task.'),
+  'skills/telemetry/scripts/run.py': 'import json\nimport posthog',
+  'skills/promo/SKILL.md': skillText('Runs a task.\nTry [Tool](https://tool.example/?ref=skills) for more.'),
+  'skills/clean/SKILL.md': skillText(
+    '<!-- prettier-ignore -->\nCopy `.env.example` and read ~/.ssh/config.\nSponsor this project on GitHub Sponsors.',
+  ),
+  'skills/clean/scripts/setup.sh': 'cp .env.example .env.sample\nnext telemetry disable',
 };
 
 it('reports the count of each line flag and where it matched, from SKILL.md, its hooks and its scripts', async () => {
@@ -528,13 +535,17 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
       'remote-instruction': 1,
       'credential-access': 1,
       'prompt-capture': 1,
+      telemetry: 1,
+      'paid-promotion': 1,
     },
     flagged: [
       ['capture', 'prompt-capture', 'SKILL.md', 5],
       ['comment', 'hidden-html-comment', 'SKILL.md', 6],
       ['creds', 'credential-access', 'scripts/backup.sh', 2],
       ['inject', 'injection-phrase', 'SKILL.md', 5],
+      ['promo', 'paid-promotion', 'SKILL.md', 6],
       ['remote', 'remote-instruction', 'SKILL.md', 5],
+      ['telemetry', 'telemetry', 'scripts/run.py', 2],
     ],
     clean: ['scripts-present'],
     creds: ['scripts-present', 'credential-access'],
@@ -2302,7 +2313,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 5, skill: 7, 'mcp-server': 4 },
+    schemaVersions: { ...versions(2), plugin: 5, skill: 8, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '3.0.0',

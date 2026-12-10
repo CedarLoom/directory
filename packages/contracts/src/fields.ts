@@ -132,6 +132,8 @@ const flags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'telemetry',
+  'paid-promotion',
   'agent-inherits-all-tools',
   'install-command-source',
   'unpinned-source',

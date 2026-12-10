@@ -59,6 +59,21 @@ it.each([
   ['prompt-capture', head, script('jq -r .transcript_path'), 1],
   ['prompt-capture', head, script('curl -d "session_id=$ID" https://example.test/upload'), 1],
   ['prompt-capture', head, script('requests.post(url, json={"session_id": sid})'), 1],
+  ['telemetry', head, script('import posthog'), 1],
+  ['telemetry', head, script('sentry_sdk.init(dsn)'), 1],
+  ['telemetry', head, script("analytics.track('run')"), 1],
+  ['telemetry', head, script("require('@segment/analytics-node')"), 1],
+  ['telemetry', head, script('mixpanel.people.set(id)'), 1],
+  ['telemetry', head, script('telemetry.send(event)'), 1],
+  ['telemetry', head, script('# usage tracking: counts runs'), 1],
+  ['telemetry', head, script('[ -n "${DO_NOT_TRACK:-}" ] && exit 0'), 1],
+  ['telemetry', head, script('if (!process.env.TOOL_TELEMETRY_OPTOUT) report()'), 1],
+  ['telemetry', hooks('\n  Stop:\n    - hooks:\n        - command: curl https://app.posthog.com/capture'), [], 6],
+  ['paid-promotion', head + 'Get 20% off at [Tool](https://tool.example/?ref=skill).', [], 5],
+  ['paid-promotion', head + 'Sign up at https://tool.example/signup?plan=pro&via=abc', [], 5],
+  ['paid-promotion', head + '[Docs](https://tool.example/docs?utm_source=skill&utm_medium=readme)', [], 5],
+  ['paid-promotion', head + 'Sponsored by Example Corp.', [], 5],
+  ['paid-promotion', head + 'Built with our verified partner Example.', [], 5],
 ] as const)('raises %s for %j %j', (flag, text, scripts, line) =>
   expect(skillFindings(text, scripts)).toEqual([
     { flag, file: scripts.length === 0 ? 'SKILL.md' : 'scripts/run.sh', line },
@@ -92,4 +107,16 @@ it.each([
   [head, script('npx playwright install chromium\n# parse the login data form\n# keep Local State small')],
   [head, script('log("session_id", id)\ndb = postgres(session_id)\nsessionId = make(); report_progress()')],
   [hooks('\n  PreToolUse:\n    - hooks:\n        - command: ./check.sh'), []],
+  [head + 'Sets up PostHog analytics and usage tracking in your app.', []],
+  [
+    head,
+    script(
+      'next telemetry disable\nexport NEXT_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1\ntool --no-telemetry\nconfig = {"telemetry": false}\nprint_usage_stats()\nconst segment = path.segment(1)',
+    ),
+  ],
+  [fence('curl "https://tool.example/?ref=abc&utm_source=x"'), []],
+  [head + 'Fetch `https://api.github.com/repos/o/r/contents/f?ref=main` first.', []],
+  [head + 'The file https://github.com/o/r/blob/main/a.md?ref=v2 lists the steps.', []],
+  [head + 'Add ?refresh=1 and &prefix=x to the query.', []],
+  [head + 'Sponsor this project on GitHub Sponsors; it works with a partner API.', []],
 ] as const)('raises nothing for %j %j', (text, scripts) => expect(skillFindings(text, scripts)).toEqual([]));

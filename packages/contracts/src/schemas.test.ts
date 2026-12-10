@@ -347,3 +347,15 @@ describe('skills.sh versioning', () => {
     ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
   });
 });
+
+it('requires skillRecord v8 for the telemetry and paid promotion labels', () => {
+  const labeled = {
+    ...skill,
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['telemetry', 'paid-promotion'],
+  };
+  expect([
+    skillRecord.safeParse({ ...labeled, schemaVersion: 7 }).error?.issues,
+    skillRecord.safeParse({ ...labeled, schemaVersion: 8 }).success,
+  ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
+});
