@@ -114,7 +114,10 @@ function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rub
         )}
       </ul>
       <Text size="sm" c="dimmed">
-        <Trans id="item.labelsNote">What the item declares or ships. A label costs no points.</Trans>
+        <Trans id="item.labelsNote">
+          What the item declares, ships or is about. A label takes no points off; a high-stakes item needs shipped tests
+          or evals and no unrestricted Bash to reach the high band.
+        </Trans>
       </Text>
     </section>
   );

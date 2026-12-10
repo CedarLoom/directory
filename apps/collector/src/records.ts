@@ -11,11 +11,14 @@ import {
 } from '@directory/contracts';
 import {
   currentRubric,
+  isHighStakes,
   pluginFileSignals,
+  readFrontmatter,
   type Scorable,
   type Score,
   score,
   skillFileSignals,
+  textField,
 } from '@directory/scoring';
 import type { z } from 'zod';
 import type { Located } from './candidate.ts';
@@ -238,8 +241,16 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     permissionBypass: _permissionBypass,
     ...facts
   } = analysis;
+  const frontmatter = readFrontmatter(input.text);
+  const highStakes = isHighStakes({
+    name: name ?? input.candidate.name,
+    description: textField(frontmatter, 'description'),
+    // The tags are the repository's topics, so they speak for a skill only where the repository is the skill.
+    tags: input.candidate.location.path === '' ? input.facts.topics : [],
+    body: frontmatter.body,
+  });
   const assessment = skillAssessment(
-    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings },
+    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
     skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
   );
@@ -247,7 +258,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 9,
+      schemaVersion: 10,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {

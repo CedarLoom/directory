@@ -1,7 +1,8 @@
+import { highStakesTopics } from '@directory/scoring/high-stakes';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Table, Title } from '@mantine/core';
 import type { Rubric } from '../data-types.ts';
-import { flagLabels, groupLabels, kindLabels, signalName } from '../labels.ts';
+import { flagLabels, groupLabels, highStakesTopicLabels, kindLabels, signalName } from '../labels.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
 import './catalog.ts';
 
@@ -32,6 +33,33 @@ function Penalties({ rubric }: { rubric: Rubric }) {
       <Trans id="method.penalties">Safety points lost per flag:</Trans>{' '}
       {rubric.flagPenalties.map(({ flag, points }) => `${i18n._(flagLabels[flag])} ${i18n.number(points)}`).join('; ')}
     </p>
+  );
+}
+
+/** The rubric's high-stakes rule with the topics and the words that name them. */
+function HighStakes({ rubric }: { rubric: Rubric }) {
+  const { i18n } = useLingui();
+  if (rubric.schemaVersion !== 3) return null;
+  const max = i18n.number(rubric.highStakes.maxTotal);
+  return (
+    <>
+      <p>
+        <Trans id="method.highStakes">
+          High stakes: an item whose name, description or Markdown # headings outside code blocks name a topic below, or
+          the tags of a repository that is the item, carries the high-stakes label, and its page asks to read every line
+          before use. It scores at most {max} points, below the high band, unless it ships tests or evals and allows no
+          unrestricted Bash. A confident but wrong item on these topics does more harm than none, so a high score needs
+          this proof.
+        </Trans>
+      </p>
+      <ul>
+        {highStakesTopics.map(({ topic, words }) => (
+          <li key={topic}>
+            {i18n._(highStakesTopicLabels[topic])}: {words.join(', ')}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -72,6 +100,7 @@ export function RubricTable({ rubric }: { rubric: Rubric }) {
       </ScrollTable>
       <Gates rubric={rubric} />
       <Penalties rubric={rubric} />
+      <HighStakes rubric={rubric} />
     </section>
   );
 }

@@ -490,7 +490,9 @@ function FlagsAndLabels() {
           ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with
           a link or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are
           not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an
-          evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points.
+          evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points. The
+          high-stakes label takes no points off either, but in the skill rubric it caps the total until the item ships
+          tests or evals and allows no unrestricted Bash, as the rubric below says.
         </Trans>
       </Text>
       <Text>

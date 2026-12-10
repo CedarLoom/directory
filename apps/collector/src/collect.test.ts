@@ -2314,8 +2314,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '3.1.0', total: 54 },
-        { date: '2027-02-10', rubric: '3.1.0', total: 52 },
+        { date: '2026-11-16', rubric: '3.2.0', total: 54 },
+        { date: '2027-02-10', rubric: '3.2.0', total: 52 },
       ],
     },
   });
@@ -2345,11 +2345,11 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 7, skill: 9, 'mcp-server': 4 },
+    schemaVersions: { ...versions(2), plugin: 7, skill: 10, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
       plugin: '3.2.0',
-      skill: '3.1.0',
+      skill: '3.2.0',
       agent: '1.1.0',
       hook: '1.1.0',
       'mcp-server': '2.0.0',

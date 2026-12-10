@@ -37,7 +37,7 @@ function instructionChecks(checks: InstructionChecks) {
 }
 
 export function skillAssessment(
-  facts: InstructionChecks & { scripts: number; tests: boolean; unrestrictedBash: boolean },
+  facts: InstructionChecks & { scripts: number; tests: boolean; unrestrictedBash: boolean; highStakes: boolean },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
   return {
@@ -46,6 +46,7 @@ export function skillAssessment(
       ['scripts-present', facts.scripts > 0],
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
       ...instructionChecks(facts),
+      ['high-stakes', facts.highStakes],
     ]),
   };
 }
