@@ -30,6 +30,17 @@ it('lists the added and removed lines of a changed skill and marks the added lin
   ]);
 });
 
+it('marks no added line for an information label, such as telemetry or paid promotion', () => {
+  const after = [
+    { path: 'SKILL.md', text: [...skillMd, 'Sponsored by [Tool](https://tool.example).'].join('\n') },
+    { path: 'scripts/collect.sh', text: 'git log --oneline\ncurl https://app.posthog.com/capture' },
+  ];
+  expect(instructionChanges(before, after)).toEqual([
+    { path: 'SKILL.md', added: 1, removed: 0, flagged: [] },
+    { path: 'scripts/collect.sh', added: 1, removed: 0, flagged: [] },
+  ]);
+});
+
 it('marks an added SKILL.md line by the checks that read any part of the text', () => {
   const after = [
     {

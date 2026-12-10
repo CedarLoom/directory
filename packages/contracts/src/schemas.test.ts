@@ -347,3 +347,34 @@ describe('skills.sh versioning', () => {
     ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
   });
 });
+
+it('requires skillRecord v8 for the telemetry and paid promotion labels', () => {
+  const labeled = {
+    ...skill,
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['telemetry', 'paid-promotion'],
+  };
+  expect([
+    skillRecord.safeParse({ ...labeled, schemaVersion: 7 }).error?.issues,
+    skillRecord.safeParse({ ...labeled, schemaVersion: 8 }).success,
+  ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
+});
+
+const changedSkill = (flags: string[]) => ({
+  ...skill,
+  schemaVersion: 8,
+  cedarloomFit: { label: 'not-assessed', tags: [] },
+  sinceLastRating: {
+    commit: 'a'.repeat(40),
+    files: [{ path: 'SKILL.md', added: 1, removed: 0, flagged: [{ line: 1, flags }] }],
+  },
+});
+
+it('keeps the telemetry and paid promotion labels to the flags of a skill record', () => {
+  expect([
+    agentRecord.safeParse({ ...agent, flags: ['credential-access'] }).success,
+    agentRecord.safeParse({ ...agent, flags: ['telemetry'] }).success,
+    skillRecord.safeParse(changedSkill(['credential-access'])).success,
+    skillRecord.safeParse(changedSkill(['paid-promotion'])).success,
+  ]).toEqual([true, false, true, false]);
+});

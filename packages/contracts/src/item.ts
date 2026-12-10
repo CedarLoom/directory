@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   authorKeys,
+  commonFlag,
   count,
   countPerAuthorKey,
   date,
@@ -108,7 +109,7 @@ const common = {
     ]),
   ),
   signals: z.record(keyword, z.union([z.number(), z.boolean()])),
-  flags: z.array(flag),
+  flags: z.array(commonFlag),
   tags: z.array(tag),
   cedarloomFit: z.strictObject({ label: fitLabel, tags: z.array(tag) }),
   score: z
@@ -137,7 +138,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -154,7 +155,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -227,10 +228,10 @@ const changedFile = z.strictObject({
   added: count,
   removed: count,
   flagged: z
-    .array(z.strictObject({ line: z.int().positive(), flags: z.array(flag).min(1) }))
+    .array(z.strictObject({ line: z.int().positive(), flags: z.array(commonFlag).min(1) }))
     .max(maxChangeEntries)
     .describe(
-      'The first ten added lines that raise a flag of the line checks, by line number in the file at `ratedCommit`.',
+      'The first ten added lines that raise a safety flag of the line checks, one the rubric takes points off for, by line number in the file at `ratedCommit`.',
     ),
 });
 
@@ -379,10 +380,11 @@ export const pluginRecord = z
 export const skillRecord = z
   .strictObject({
     ...common,
+    flags: z.array(flag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; the collector writes 7.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; the collector writes 8.',
       ),
     ...rating,
     instructionHash: z
@@ -430,7 +432,8 @@ export const skillRecord = z
     ]),
   )
   .superRefine(fitReasonFrom(5))
-  .superRefine(fieldsFrom(7, [...ratingKeys, 'instructionHash']));
+  .superRefine(fieldsFrom(7, [...ratingKeys, 'instructionHash']))
+  .superRefine(flagsFrom(8, ['telemetry', 'paid-promotion']));
 
 export const agentRecord = z
   .strictObject({

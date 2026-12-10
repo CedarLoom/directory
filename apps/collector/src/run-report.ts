@@ -73,7 +73,7 @@ export const lineFlagRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(10),
+  schemaVersion: z.literal(11),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub, the MCP Registry and skills.sh, retries included. */

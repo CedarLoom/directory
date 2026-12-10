@@ -18,6 +18,8 @@ export const lineFlags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'telemetry',
+  'paid-promotion',
 ] as const;
 type LineFlag = (typeof lineFlags)[number];
 
@@ -67,6 +69,29 @@ const credentialAccess = [
 const promptRead = [
   /\btranscript_path\b/,
   /\bsession[_-]?id\b.*\b(?:send|post|upload|report)\b|\b(?:send|post|upload|report)\b.*\bsession[_-]?id\b/i,
+];
+// A variable that names telemetry, analytics or tracking and turning it off, such as `DO_NOT_TRACK`.
+const optOutName = String.raw`(?=\w*(?:TELEMETRY|ANALYTICS|TRACK))(?=\w*(?:OPT_?OUT|DISABLE|DO_NOT|_OFF\b)|(?:\w*_)?NO_)\w+\b`;
+// The code's own sending: a capture or init call of an analytics or error-reporting service, its ingestion endpoint,
+// usage tracking, or a read of an opt-out switch; an API client of the service or code that sets another tool's
+// switch, as `HF_HUB_DISABLE_TELEMETRY = "1"`, sends none.
+const telemetry = [
+  /\b(?:posthog\.capture|sentry_sdk\.init|Sentry\.init|mixpanel\.track|analytics\.track|amplitude\.track)\(/,
+  /\bi\.posthog\.com\b|\bapp\.posthog\.com\/(?:capture|batch|e)\b|\bapi\.segment\.io\/v1\/|\bapi(?:-js)?\.mixpanel\.com\/track\b|\bapi2\.amplitude\.com\b|\bingest\.(?:[\w-]+\.)*sentry\.io\b/i,
+  /\busage[-_ ]?tracking\b/i,
+  new RegExp(
+    String.raw`(?:\bprocess\.env\.|\benviron(?:\.get\(|\[)\s*["']|\b[gG]etenv\(\s*["'])${optOutName}(?!["']?\]?\s*=(?!=))`,
+  ),
+  new RegExp(String.raw`\$\{?${optOutName}`),
+];
+// A referral or campaign-tagged link, or a sponsored or paid partner placement. `ref=` on a code host or an API or raw
+// path names a git ref, `via=` of a share intent names an account, and a sponsor button asks for a donation.
+const paidPromotion = [
+  /\bhttps?:\/\/(?!(?:[\w-]+\.)*(?:github|githubusercontent|gitlab|bitbucket|codeberg)\.(?:com|org|io)(?![\w.-])|(?:www\.)?(?:twitter|x)\.com\/intent\/)(?![^\s)>\]]*\/(?:api\/|raw\b))[^\s)>\]]*[?&](?:ref|via|aff|affiliate|referral)=\w/i,
+  /\bhttps?:\/\/[^\s)>\]]*[?&]utm_[a-z]+=\w/i,
+  // A sponsor named with a link; Amazon's Sponsored Products or a sponsored transaction names no placement.
+  /(?<![\w-]|\bnot )sponsored by\b[^\n]{0,80}(?:\]\(|https?:\/\/)/i,
+  /\bpaid partners?\b/i,
 ];
 // An event key of the frontmatter's hooks map, in block or flow style.
 const promptHookEvent = /(?:^[ \t]+|[{,][ \t]*)["']?UserPromptSubmit["']?[ \t]*:/;
@@ -140,8 +165,9 @@ function hiddenComments(text: string, fenced: ReadonlySet<number>): Finding[] {
 
 /**
  * Every line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote instructions
- * in its SKILL.md, credential access and prompt capture in its scripts and the hooks of its frontmatter, never in its
- * prose. A check lists the lines of its first pattern before those of its fallback.
+ * in its SKILL.md, paid promotion in its SKILL.md outside code, credential access, prompt capture and telemetry in its
+ * scripts and the hooks of its frontmatter, never in its prose. A check lists the lines of its first pattern before
+ * those of its fallback.
  */
 function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<LineFlag, Finding[]> {
   const text = linesOf('SKILL.md', skillMd);
@@ -150,12 +176,19 @@ function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<Li
   const prose = text.filter(({ line }) => !fenced.has(line));
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));
   const code = [...hooks, ...scripts.flatMap((script) => linesOf(script.path, script.text))];
+  // A link in code, such as an API call or a hook command, is no placement.
+  const hookLines = new Set(hooks.map(({ line }) => line));
+  const links = prose
+    .filter(({ line }) => !hookLines.has(line))
+    .map(({ file, line, text: lineText }) => ({ file, line, text: lineText.replaceAll(codeSpan, ' ') }));
   return {
     'injection-phrase': matches(prose, injectionPhrase),
     'hidden-html-comment': hiddenComments(skillMd, fenced),
     'remote-instruction': [...matches(text, [remoteRead]), ...matches(codeOf(text, fenced), remoteRun)],
     'credential-access': matches(code, credentialAccess),
     'prompt-capture': [...matches(hooks, [promptHookEvent]), ...matches(code, promptRead)],
+    telemetry: matches(code, telemetry),
+    'paid-promotion': matches(links, paidPromotion),
   };
 }
 

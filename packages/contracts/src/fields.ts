@@ -132,12 +132,16 @@ const flags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'telemetry',
+  'paid-promotion',
   'agent-inherits-all-tools',
   'install-command-source',
   'unpinned-source',
   'listed-official-marketplace',
 ] as const;
 export const flag = z.enum(flags);
+// A skill's own information labels: no record of another kind and no flagged line of a change holds them.
+export const commonFlag = flag.exclude(['telemetry', 'paid-promotion']);
 
 export const licenseClass = z.enum(['permissive', 'copyleft', 'source-available', 'none']);
 export const fitLabel = z.enum(['complements', 'overlaps', 'may-conflict', 'not-assessed']);
