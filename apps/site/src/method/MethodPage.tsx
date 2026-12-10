@@ -464,7 +464,8 @@ function FlagsAndLabels() {
           need. A skill also shows telemetry when its scripts or hooks send events to PostHog, Segment, Sentry, Mixpanel
           or Amplitude, track usage or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md
           holds referral links with ref= or via=, utm_ campaign links, a sponsor named with a link or paid partners.
-          Shipped evals or tests show as a note and earn no points.
+          Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and
+          earn no points.
         </Trans>
       </Text>
       <Text>
