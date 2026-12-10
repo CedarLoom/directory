@@ -461,7 +461,8 @@ function FlagsAndLabels() {
         <Trans id="method.informationLabels">
           Every other flag is an information label, shown on the item page and in the list at no cost: in skill and
           plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they
-          need. Shipped evals or tests show as a note and earn no points.
+          need. Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note
+          and earn no points.
         </Trans>
       </Text>
       <Text>
