@@ -2,13 +2,16 @@ import { contentHash, type Rubric, rubricFile } from '@directory/contracts';
 import { z } from 'zod';
 import agent from '../../../rubrics/agent/1.0.0.json' with { type: 'json' };
 import agent110 from '../../../rubrics/agent/1.1.0.json' with { type: 'json' };
+import agent200 from '../../../rubrics/agent/2.0.0.json' with { type: 'json' };
 import hook from '../../../rubrics/hook/1.0.0.json' with { type: 'json' };
 import hook110 from '../../../rubrics/hook/1.1.0.json' with { type: 'json' };
+import hook200 from '../../../rubrics/hook/2.0.0.json' with { type: 'json' };
 import lockFile from '../../../rubrics/lock.json' with { type: 'json' };
 import marketplace from '../../../rubrics/marketplace/1.0.0.json' with { type: 'json' };
 import marketplace110 from '../../../rubrics/marketplace/1.1.0.json' with { type: 'json' };
 import mcpServer from '../../../rubrics/mcp-server/1.0.0.json' with { type: 'json' };
 import mcpServer200 from '../../../rubrics/mcp-server/2.0.0.json' with { type: 'json' };
+import mcpServer300 from '../../../rubrics/mcp-server/3.0.0.json' with { type: 'json' };
 import outputStyle from '../../../rubrics/output-style/1.0.0.json' with { type: 'json' };
 import outputStyle110 from '../../../rubrics/output-style/1.1.0.json' with { type: 'json' };
 import plugin from '../../../rubrics/plugin/1.0.0.json' with { type: 'json' };
@@ -54,12 +57,15 @@ const released = lockedRubrics(
   {
     'agent/1.0.0.json': agent,
     'agent/1.1.0.json': agent110,
+    'agent/2.0.0.json': agent200,
     'hook/1.0.0.json': hook,
     'hook/1.1.0.json': hook110,
+    'hook/2.0.0.json': hook200,
     'marketplace/1.0.0.json': marketplace,
     'marketplace/1.1.0.json': marketplace110,
     'mcp-server/1.0.0.json': mcpServer,
     'mcp-server/2.0.0.json': mcpServer200,
+    'mcp-server/3.0.0.json': mcpServer300,
     'output-style/1.0.0.json': outputStyle,
     'output-style/1.1.0.json': outputStyle110,
     'plugin/1.0.0.json': plugin,

@@ -43,11 +43,11 @@ function scored(record: Scorable, at = now) {
 describe('total at a fixed run date', () => {
   it.each([
     ['skill', skill, 85.98],
-    ['agent', agent, 80],
+    ['agent', agent, 90],
     ['plugin', plugin, 80.94],
     ['marketplace', marketplace, 75],
-    ['hook', hook, 85],
-    ['mcp-server', mcpServer, 51.14],
+    ['hook', hook, 100],
+    ['mcp-server', mcpServer, 56.14],
     ['output-style', outputStyle, 90],
   ])('%s', (_kind, record, total) => expect(scored(record).total).toBe(total));
 });
@@ -55,7 +55,7 @@ describe('total at a fixed run date', () => {
 describe('no token-cost points without content, so an empty item scores below the same item with content', () => {
   it.each([
     ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [73.14, 85.98]],
-    ['agent', { ...agent, signals: { ...agent.signals, bodyLines: 0, bodyTokens: 0 } }, agent, [60, 80]],
+    ['agent', { ...agent, signals: { ...agent.signals, bodyLines: 0, bodyTokens: 0 } }, agent, [70, 90]],
     [
       'output-style',
       { ...outputStyle, signals: { ...outputStyle.signals, bodyLines: 0, tokens: 20 } },
@@ -137,15 +137,18 @@ it('gives an archived item no maintenance points', () =>
   ).toBe(70.98));
 
 it('gives half the license points to a license no SPDX id names', () =>
-  expect(scored({ ...agent, license: { source: 'github-detected', class: 'none' } }).total).toBe(75));
+  expect(scored({ ...agent, license: { source: 'github-detected', class: 'none' } }).total).toBe(85));
 
 it('gives no license points to a license the item withholds', () =>
-  expect(scored({ ...agent, license: { source: 'frontmatter', class: 'none', withheld: true } }).total).toBe(70));
+  expect(scored({ ...agent, license: { source: 'frontmatter', class: 'none', withheld: true } }).total).toBe(80));
 
 it('takes points off for a risk flag only, not for a declared capability', () =>
   expect(scored({ ...plugin, flags: ['hook-shell-command', 'hook-session-start', 'unpinned-source'] }).total).toBe(
     70.94,
   ));
+
+it('takes points off an agent for an instruction risk flag, not for inheriting every tool', () =>
+  expect(scored({ ...agent, flags: ['agent-inherits-all-tools', 'injection-phrase'] }).total).toBe(75));
 
 it('splits the flags into safety flags, which cost points, and information labels, which cost none', () => {
   const rubric: Parameters<typeof safetyFlags>[1] = {
