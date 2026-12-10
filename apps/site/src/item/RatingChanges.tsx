@@ -93,7 +93,7 @@ function Compared({ record, commit }: { record: ItemRecord; commit: string }) {
     <Text size="sm" c="dimmed">
       <Trans id="item.ratingChangesNote">Compared with commit {earlier}.</Trans>{' '}
       {repository !== undefined && rated !== undefined && rated !== commit && (
-        <ExternalLink href={`https://github.com/${repository.owner}/${repository.repo}/compare/${commit}...${rated}`}>
+        <ExternalLink href={`https://github.com/${repository.owner}/${repository.repo}/compare/${commit}..${rated}`}>
           <Trans id="item.ratingChangesCompare">Compare on GitHub</Trans>
         </ExternalLink>
       )}

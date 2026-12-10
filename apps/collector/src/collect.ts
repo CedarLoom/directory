@@ -586,7 +586,12 @@ function skillReader(reading: Reading) {
     const [files] = await Promise.all([
       readItemFiles(
         reading.client,
-        batch.map(({ candidate: { location } }) => ({ location, file: 'SKILL.md' })),
+        // Read `HEAD` at the head the facts named, so the files are the ones `ratedCommit` and the pinned install name.
+        batch.map(({ candidate: { location }, facts: { maintenance } }) => ({
+          location:
+            location.ref === 'HEAD' && maintenance !== undefined ? { ...location, ref: maintenance.headSha } : location,
+          file: 'SKILL.md',
+        })),
         'skill',
       ),
       readManifestLicenses(reading, batch),

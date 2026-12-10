@@ -2,7 +2,7 @@ import { skillRecord } from '@directory/contracts';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
 import fixture from '../../../packages/contracts/fixtures/records/skill.json' with { type: 'json' };
-import type { HttpClient } from './http-client.ts';
+import { BodyCapError, type HttpClient } from './http-client.ts';
 import { withRatingChanges } from './rating-changes.ts';
 import type { ItemRecord } from './records.ts';
 
@@ -133,4 +133,20 @@ it('keeps the earlier rating once the record is published under the new owner, w
 
 it('adds nothing where the earlier rating named no commit', async () => {
   expect(await sinceLastRating({})).toBeUndefined();
+});
+
+it('keeps what the earlier rating found where its SKILL.md answers over the size cap, though authors are new', async () => {
+  const oversized: HttpClient = {
+    ...github,
+    postText: (url, body, request) =>
+      body.includes('query SkillFiles')
+        ? Promise.reject(new BodyCapError('the body is over the cap'))
+        : github.postText(url, body, request),
+  };
+  const kept = { commit: earlierCommit, ownerChanged: true };
+  const [record] = await withRatingChanges(oversized, [rated('example-org', { instructionHash: hashes.rated })], {
+    previous: published({ ratedCommit: earlierCommit, instructionHash: hashes.earlier, sinceLastRating: kept }),
+    renames: new Map(),
+  });
+  expect(record?.value.sinceLastRating).toEqual(kept);
 });

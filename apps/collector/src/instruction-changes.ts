@@ -39,7 +39,7 @@ function textFlagsByLine(lines: readonly string[]): Flag[][] {
   const byLine: Flag[][] = [];
   let start = 0;
   for (const [index, line] of lines.entries()) {
-    if (line.endsWith('\\') && index < lines.length - 1) continue;
+    if (/\\\r?$/.test(line) && index < lines.length - 1) continue;
     const text = lines.slice(start, index + 1).join('\n');
     const checks = textChecks(start === 0 ? text : ` ${text}`);
     const flags = textFlags.flatMap(([flag, key]) => (checks[key] ? [flag] : []));
@@ -98,8 +98,11 @@ function fileChange(path: string, before: string[], after: string[], flagsAt: Re
   return { added: added.length, removed, flagged };
 }
 
-const lines = (files: readonly SkillFile[], path: string) =>
-  files.find((file) => file.path === path)?.text.split('\n') ?? [];
+/** The lines of a file; the newline that ends the last line starts no line of its own. */
+function linesOf(files: readonly SkillFile[], path: string): string[] {
+  const text = files.find((file) => file.path === path)?.text ?? '';
+  return text === '' ? [] : text.replace(/\n$/, '').split('\n');
+}
 
 /** At most ten files, those with flagged lines first, each with its first ten flagged lines, in code unit order. */
 function capped(files: readonly ChangedFile[]): ChangedFile[] {
@@ -123,7 +126,7 @@ export function instructionChanges(before: readonly SkillFile[], after: readonly
   const flagsAt = lineFlagsOf(after);
   const changed = new Map<string, ChangedFile>();
   for (const path of new Set([...before, ...after].map((file) => file.path))) {
-    const change = fileChange(path, lines(before, path), lines(after, path), flagsAt);
+    const change = fileChange(path, linesOf(before, path), linesOf(after, path), flagsAt);
     if (change === undefined) continue;
     const key = recordPath(path);
     const earlier = changed.get(key) ?? { path: key, added: 0, removed: 0, flagged: [] };

@@ -4,7 +4,7 @@ import type { DataFiles } from './data-files.ts';
 import { type ItemAnswer, queryEachApart } from './github-graphql.ts';
 import type { HttpClient } from './http-client.ts';
 import { instructionChanges } from './instruction-changes.ts';
-import { readItemFiles } from './item-files.ts';
+import { itemFile, itemFilesQuery } from './item-files.ts';
 import type { ItemRecord } from './records.ts';
 import { earlierNames, type Renames } from './repository-renames.ts';
 
@@ -182,14 +182,19 @@ async function newAuthors(client: HttpClient, changed: readonly Earlier[]): Prom
   return counts;
 }
 
-/** The instruction files of each skill at its earlier rated commit; none where its SKILL.md there cannot be read. */
+/**
+ * The instruction files of each skill at its earlier rated commit; none where its SKILL.md there cannot be read, or
+ * where GitHub refuses the skill's read or answers it over the size cap.
+ */
 async function earlierInstructions(client: HttpClient, changed: readonly Earlier[]) {
-  const reads = await readItemFiles(
+  const answers = await queryEachApart(
     client,
     changed.map(({ record: { location }, commit }) => ({ location: { ...location, ref: commit }, file: 'SKILL.md' })),
-    'skill',
+    itemFilesQuery('skill'),
   );
-  return reads.map((read) => {
+  return answers.map((answer) => {
+    if ('error' in answer) return undefined;
+    const read = itemFile(answer.field);
     const text = read.file === 'too-large' ? undefined : read.file.text;
     return text === undefined ? undefined : [{ path: 'SKILL.md', text }].concat(read.scripts);
   });
@@ -212,6 +217,10 @@ export async function withRatingChanges(
   for (const earlier of ratings) {
     const index = changed.indexOf(earlier);
     const earlierFiles = before[index];
+    if (index !== -1 && earlierFiles === undefined) {
+      found.set(earlier.record, earlier.kept);
+      continue;
+    }
     const files = earlierFiles === undefined ? [] : instructionChanges(earlierFiles, earlier.record.instructions);
     const count = authors[index] ?? 0;
     const change = {
