@@ -7,6 +7,7 @@ import type { Rubric } from '../data-types.ts';
 import { signalName } from '../labels.ts';
 import { ClosedGate, PointsCell, PointsTable } from '../item/PointsTable.tsx';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
+import './catalog.ts';
 
 type FileKind = 'skill' | 'plugin';
 type Signals = Readonly<Record<string, number | boolean>>;

@@ -4,6 +4,7 @@ import type { ItemRecord, Rubric } from '../data-types.ts';
 import { flagLabels, signalName } from '../labels.ts';
 import { type Measured, measuredValue } from './measured-value.ts';
 import { ClosedGate, PointsCell, PointsTable } from './PointsTable.tsx';
+import './catalog.ts';
 
 type Score = NonNullable<ItemRecord['score']>;
 

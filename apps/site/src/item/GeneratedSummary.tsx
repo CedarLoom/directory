@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Stack, Text } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
+import './catalog.ts';
 
 type Summary = NonNullable<ItemRecord['summary']>;
 

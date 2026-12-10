@@ -18,6 +18,7 @@ import {
   severityLabels,
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import './catalog.ts';
 
 /** Each safety flag with its severity under the rubric that scored the item, the most serious first. */
 function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {

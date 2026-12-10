@@ -2,6 +2,7 @@ import { safetyFlags } from '@directory/scoring/score';
 import type { MessageDescriptor } from '@lingui/core';
 import type { Flag, ItemRecord, Rubric } from '../data-types.ts';
 import { licenseWithoutId, recentCommitsLabels } from '../labels.ts';
+import './catalog.ts';
 
 export type Measured =
   | { type: 'date'; value: string }

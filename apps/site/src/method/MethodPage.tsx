@@ -9,6 +9,7 @@ import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { scoreBands } from '../score-band.ts';
 import { RubricTable } from './RubricTable.tsx';
+import './catalog.ts';
 
 const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   'official-marketplace': msg({

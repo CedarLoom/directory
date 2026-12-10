@@ -6,6 +6,7 @@ import { GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/Glance
 import { fitLabels, flagLabels, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kindPaths } from '../vocabulary.ts';
+import './catalog.ts';
 
 const AnchorLink = createLink(Anchor);
 

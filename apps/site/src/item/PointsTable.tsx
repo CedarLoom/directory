@@ -3,6 +3,7 @@ import { Table, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
 import { signalName } from '../labels.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
+import './catalog.ts';
 
 /** A table of rubric signals: each row names a signal, the value measured and its points. */
 export function PointsTable({ children }: { children: ReactNode }) {
