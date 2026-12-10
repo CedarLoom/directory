@@ -47,8 +47,8 @@ export interface ItemRecord {
   repository: string;
   owner: string;
   value: z.output<typeof skillRecord | typeof pluginRecord | typeof mcpServerRecord> & { score: Score };
-  /** Where each line check of a skill matched, for the run report. */
-  findings: Flagged[];
+  /** Where each line check of a skill or of a plugin's skill, agent and command files matched, for the run report. */
+  findings: readonly Flagged[];
   /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
   instructions: SkillFile[];
 }
@@ -175,13 +175,14 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     modules: _modules,
     themesOrWorkflows: _themesOrWorkflows,
     workflowCode: _workflowCode,
+    instructionChecks,
     ...facts
   } = analyzed;
   const assessment = pluginAssessment(
     { ...analyzed, source: input.source, listedIn: input.candidate.listedIn },
     pluginFileSignals(input.manifest, input.candidate.name),
   );
-  return scored(
+  const value = scored(
     pluginRecord,
     {
       ...baseFields(
@@ -193,7 +194,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
           folderLicenseFile: licenseFileNames(input.inspection.directories.root).length > 0,
         },
       ),
-      schemaVersion: 5,
+      schemaVersion: 6,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -209,6 +210,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     },
     runDate,
   );
+  return { value, findings: instructionChecks.findings };
 }
 
 /** The skill folder at a known commit. */
@@ -269,7 +271,7 @@ function mcpServer(input: InputOf<'mcp-server'>, runDate: string) {
 export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   const { id, location } = input.candidate;
   const base = { kind: input.kind, id, location, repository: repositoryId(location), owner: location.owner };
-  if (input.kind === 'plugin') return { ...base, value: plugin(input, runDate), findings: [], instructions: [] };
+  if (input.kind === 'plugin') return { ...base, ...plugin(input, runDate), instructions: [] };
   if (input.kind === 'mcp-server') return { ...base, value: mcpServer(input, runDate), findings: [], instructions: [] };
   const findings = skillFindings(input.text, input.scripts);
   const instructions = instructionFiles(input.text, input.scripts);

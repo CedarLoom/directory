@@ -16,10 +16,12 @@ import type { ComponentReads } from './component-reads.ts';
 import { ownedSteps } from './fit-signals.ts';
 import { joinPath } from './github-location.ts';
 import { holdsTests } from './item-files.ts';
+import type { InstructionChecks } from './item-signals.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
 import { type Entry, type Inspection, filePaths } from './repository-tree.ts';
-import { skillToolClasses } from './skill-analyzer.ts';
+import { skillToolClasses, textChecks } from './skill-analyzer.ts';
+import { lineFlags, skillFindings } from './skill-safety.ts';
 import { classUnion } from './tool-classes.ts';
 
 const userConfig = z
@@ -212,8 +214,9 @@ const agentFilesOf = (items: ComponentItems) =>
 const maxDocuments = 100;
 
 /**
- * The SKILL.md of each skill and each agent file of the plugin, by path relative to its folder, to read into `reads`;
- * none past `maxDocuments`, which leaves the plugin without requested tools.
+ * The SKILL.md of each skill, each agent file and each command file of the plugin, by path relative to its folder, to
+ * read into `reads`; none past `maxDocuments`, which leaves the plugin without requested tools and without the flags of
+ * the checks of their text.
  */
 export function componentDocuments(
   plugin: PluginManifest,
@@ -221,11 +224,45 @@ export function componentDocuments(
   reads: ComponentReads,
 ): string[] {
   const items = componentItems(plugin, reads);
-  const documents = [
+  const documents = unique([
     ...skillFoldersOf(plugin, directories, items).map((folder) => joinPath(folder, skillFile)),
     ...agentFilesOf(items),
-  ];
+    ...commandFiles(plugin, reads, manifestLocations(plugin).folders.commands),
+  ]);
   return documents.length > maxDocuments ? [] : documents;
+}
+
+/**
+ * The checks of a standalone skill's SKILL.md over each of the files that `reads` holds; a line check finds the first
+ * line of the first file that raises its flag, so a flag of several files counts once.
+ */
+function checkInstructions(reads: ComponentReads, paths: readonly string[]): InstructionChecks {
+  const files = paths.flatMap((path) => {
+    const text = reads.texts.get(path);
+    return text === undefined ? [] : [{ path, text }];
+  });
+  const checks = files.map(({ text }) => textChecks(text));
+  // Without scripts, every finding is in the text given as the SKILL.md.
+  const found = files.flatMap(({ path, text }) =>
+    skillFindings(text, []).map((finding) => Object.assign(finding, { file: path })),
+  );
+  return {
+    hiddenUnicode: checks.some((check) => check.hiddenUnicode),
+    pipeToShell: checks.some((check) => check.pipeToShell),
+    permissionBypass: checks.some((check) => check.permissionBypass),
+    findings: lineFlags.flatMap((flag) => found.find((finding) => finding.flag === flag) ?? []),
+  };
+}
+
+/** The source files of the valid commands of an object map, else the command files at the locations. */
+function commandFiles(plugin: PluginManifest, reads: ComponentReads, locations: readonly string[]): string[] {
+  if (!isObject(plugin.commands)) return filesAt(reads, locations, '.md');
+  return Object.values(plugin.commands)
+    .filter(validCommand)
+    .flatMap((entry) => {
+      const source = commandEntry.parse(entry).source;
+      return source === undefined ? [] : (pluginPath(source) ?? []);
+    });
 }
 
 /** The keys of the valid commands of an object map, which replaces the `commands/` folder, or the command files. */
@@ -442,6 +479,7 @@ export function analyzePlugin(
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),
+    instructionChecks: checkInstructions(reads, componentDocuments(plugin, directories, reads)),
     ...mcpFacts(plugin, serverList),
   };
 }

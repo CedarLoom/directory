@@ -454,7 +454,9 @@ function FlagsAndLabels() {
           Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
           points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior cost points,
           such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote
-          instructions, credential access and unpinned sources.
+          instructions, credential access and unpinned sources. From plugin rubric 3.1.0 on, the SKILL.md of each skill
+          of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there
+          costs the plugin what it costs a skill, once however many of its files raise it.
         </Trans>
       </Text>
       <Text>
@@ -465,8 +467,8 @@ function FlagsAndLabels() {
           PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking
           or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with
           ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with
-          a link or paid partners. Shipped evals or tests, an evals, tests or test folder at the root of a skill or
-          plugin, show as a note and earn no points.
+          a link or paid partners. A plugin shows both when a skill, agent or command file of it does. Shipped evals or
+          tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points.
         </Trans>
       </Text>
       <Text>

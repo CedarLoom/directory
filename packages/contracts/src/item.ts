@@ -168,7 +168,7 @@ function skillsShSourceRequiresV3(
       });
 }
 
-/** From `version` on, a skill record may hold `flags`; a reader of an earlier skill contract never meets them. */
+/** From `version` on, a record may hold `flags`; a reader of an earlier contract of its kind never meets them. */
 function flagsFrom(version: number, flags: readonly string[]) {
   return (record: { schemaVersion: number; flags: readonly string[] }, context: z.RefinementCtx): void => {
     if (record.schemaVersion >= version) return;
@@ -295,10 +295,11 @@ export const marketplaceRecord = z
 export const pluginRecord = z
   .strictObject({
     ...common,
+    flags: z.array(flag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5])
+      .literal([1, 2, 3, 4, 5, 6])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; the collector writes 5.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; the collector writes 6.',
       ),
     ...rating,
     kind: z.literal('plugin'),
@@ -375,7 +376,8 @@ export const pluginRecord = z
   .superRefine(closedGatesScoreNothing)
   .superRefine(fieldsFrom(3, ['engineRange', 'optionalDependencies']))
   .superRefine(fieldsFrom(5, ratingKeys))
-  .superRefine(fitReasonFrom(4));
+  .superRefine(fitReasonFrom(4))
+  .superRefine(flagsFrom(6, ['telemetry', 'paid-promotion']));
 
 export const skillRecord = z
   .strictObject({

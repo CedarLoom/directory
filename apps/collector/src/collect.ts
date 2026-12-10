@@ -35,6 +35,7 @@ import { currentId, currentNames, currentRepository, type Renames, withEarlierNa
 import { type Inspection, manifestPath } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
 import { lineFlags } from './skill-safety.ts';
+import { instructionFlags } from './item-signals.ts';
 import {
   currentSkillsSh,
   matchSkillsSh,
@@ -44,7 +45,7 @@ import {
   skillsShMetrics,
 } from './skills-sh.ts';
 import { inspectPlaces } from './place-inspection.ts';
-import { lineFlagRun, type RunReport } from './run-report.ts';
+import { lineFlagRun, type RunReport, runReport } from './run-report.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 import { readSummarySources, summarySourceKey } from './summary-sources.ts';
 import { searchTopics } from './topic-search.ts';
@@ -414,8 +415,8 @@ function unshare(
 }
 
 /**
- * Reads the component locations of each plugin with a manifest and then the files of its skills and agents, which give
- * its requested tools, where the locations were read.
+ * Reads the component locations of each plugin with a manifest and then the files of its skills, agents and commands,
+ * which give its requested tools and the flags of their text, where the locations were read.
  */
 async function readPluginComponents(
   client: HttpClient,
@@ -1097,7 +1098,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 11,
+    schemaVersion: 12,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,
@@ -1107,7 +1108,21 @@ function buildReport(
     sources: data.sources,
     summaries: data.summaries,
     lineFlags: lineFlagReport(data.records),
+    pluginFlags: pluginFlagCounts(data.records),
   };
+}
+
+/** The count of plugins each flag of the checks of instruction text was raised for. */
+function pluginFlagCounts(records: readonly ItemRecord[]): RunReport['pluginFlags'] {
+  const plugins = records.filter(({ kind }) => kind === 'plugin');
+  return runReport.shape.pluginFlags.parse(
+    Object.fromEntries(
+      instructionFlags.map((flag) => [
+        flag,
+        plugins.filter(({ value }) => value.flags.some((held) => held === flag)).length,
+      ]),
+    ),
+  );
 }
 
 /** The count of items each line check flagged and, per flagged item, where it matched. */
