@@ -18,7 +18,8 @@ function InstructionLines({ lines, copyFrom }: { lines: readonly Line[]; copyFro
   const { i18n, t } = useLingui();
   if (lines.length === 0) return null;
   return (
-    <List mt="xs">
+    // The spacing keeps each link a 24 pixel touch target apart from the next.
+    <List mt="xs" spacing="xs">
       {lines.map((line) => {
         const { path, line: number } = line;
         const type = i18n._(instructionTypeLabels[line.type]);
