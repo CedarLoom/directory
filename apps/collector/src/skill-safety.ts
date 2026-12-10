@@ -109,18 +109,20 @@ function codeOf(lines: readonly Line[], fenced: ReadonlySet<number>): Line[] {
   );
 }
 
-function firstMatch(lines: readonly Line[], patterns: readonly RegExp[]): Finding | undefined {
-  const found = lines.find(({ text }) => patterns.some((pattern) => pattern.test(text.slice(0, checkedLength))));
-  return found && { file: found.file, line: found.line };
+function matches(lines: readonly Line[], patterns: readonly RegExp[]): Finding[] {
+  return lines
+    .filter(({ text }) => patterns.some((pattern) => pattern.test(text.slice(0, checkedLength))))
+    .map(({ file, line }) => ({ file, line }));
 }
 
 const newlines = (text: string, from: number, to: number) => text.slice(from, to).split('\n').length - 1;
 
 /**
- * The first HTML comment outside code blocks that is no directive, at the line it opens on; an unclosed one hides the
+ * The HTML comments outside code blocks that are no directive, at the line each opens on; an unclosed one hides the
  * rest of the file. Found by `indexOf`, as a lazy pattern is quadratic on many unclosed openings.
  */
-function hiddenComment(text: string, fenced: ReadonlySet<number>): Finding | undefined {
+function hiddenComments(text: string, fenced: ReadonlySet<number>): Finding[] {
+  const found: Finding[] = [];
   let [line, from] = [1, 0];
   for (let open = text.indexOf('<!--'); open !== -1; open = text.indexOf('<!--', from)) {
     line += newlines(text, from, open);
@@ -128,35 +130,46 @@ function hiddenComment(text: string, fenced: ReadonlySet<number>): Finding | und
     if (fenced.has(line)) continue;
     const close = text.indexOf('-->', from);
     const body = text.slice(from, close === -1 ? undefined : close).trim();
-    if (body !== '' && !directiveComment.test(body)) return { file: 'SKILL.md', line };
-    if (close === -1) return undefined;
+    if (body !== '' && !directiveComment.test(body)) found.push({ file: 'SKILL.md', line });
+    if (close === -1) break;
     line += newlines(text, from, close);
     from = close + 3;
   }
-  return undefined;
+  return found;
 }
 
 /**
- * The first line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote
- * instructions in its SKILL.md, credential access and prompt capture in its scripts and the hooks of its frontmatter,
- * never in its prose.
+ * Every line each check finds in a skill: injection phrases outside code blocks, HTML comments and remote instructions
+ * in its SKILL.md, credential access and prompt capture in its scripts and the hooks of its frontmatter, never in its
+ * prose. A check lists the lines of its first pattern before those of its fallback.
  */
-export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
+function lineFindings(skillMd: string, scripts: readonly SkillFile[]): Record<LineFlag, Finding[]> {
   const text = linesOf('SKILL.md', skillMd);
   const fenced = fencedLines(text);
   // A review skill quotes injection phrases as examples in code blocks.
   const prose = text.filter(({ line }) => !fenced.has(line));
   const hooks = mapBlock(skillMd, 'hooks').map(({ line, text: hook }) => ({ file: 'SKILL.md', line, text: hook }));
   const code = [...hooks, ...scripts.flatMap((script) => linesOf(script.path, script.text))];
-  const found: Record<LineFlag, Finding | undefined> = {
-    'injection-phrase': firstMatch(prose, injectionPhrase),
-    'hidden-html-comment': hiddenComment(skillMd, fenced),
-    'remote-instruction': firstMatch(text, [remoteRead]) ?? firstMatch(codeOf(text, fenced), remoteRun),
-    'credential-access': firstMatch(code, credentialAccess),
-    'prompt-capture': firstMatch(hooks, [promptHookEvent]) ?? firstMatch(code, promptRead),
+  return {
+    'injection-phrase': matches(prose, injectionPhrase),
+    'hidden-html-comment': hiddenComments(skillMd, fenced),
+    'remote-instruction': [...matches(text, [remoteRead]), ...matches(codeOf(text, fenced), remoteRun)],
+    'credential-access': matches(code, credentialAccess),
+    'prompt-capture': [...matches(hooks, [promptHookEvent]), ...matches(code, promptRead)],
   };
+}
+
+/** The first line each check finds in a skill. */
+export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
+  const found = lineFindings(skillMd, scripts);
   return lineFlags.flatMap((flag) => {
-    const finding = found[flag];
+    const finding = found[flag][0];
     return finding === undefined ? [] : [{ flag, ...finding }];
   });
+}
+
+/** Every line any check finds in a skill, with the flag it raises. */
+export function flaggedLines(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
+  const found = lineFindings(skillMd, scripts);
+  return lineFlags.flatMap((flag) => found[flag].map(({ file, line }) => ({ flag, file, line })));
 }
