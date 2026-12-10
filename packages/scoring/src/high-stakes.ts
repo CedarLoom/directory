@@ -93,10 +93,12 @@ function wordsOf(text: string): string {
 
 // The body counts by its headings only: a passing mention, such as a password-protected PDF, names no topic of the item.
 const heading = /^ {0,3}#{1,6}[ \t](.*)$/;
+// A block quote or list item holds headings and fences as the top level does, so its markers are read past.
+const containerMarkers = /^(?: {0,3}(?:>[ \t]?|(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)))*/;
 
-/** The Markdown headings of a body; a `#` comment in a fenced code block is none. */
+/** The Markdown headings of a body, also in block quotes and list items; a `#` comment in a fenced code block is none. */
 function headingsOf(body: string): string[] {
-  const lines = body.split(/\r?\n/).map((text, line) => ({ line, text }));
+  const lines = body.split(/\r?\n/).map((text, line) => ({ line, text: text.replace(containerMarkers, '') }));
   const fenced = fencedLines(lines);
   return lines.flatMap(({ line, text }) => (fenced.has(line) ? [] : (heading.exec(text)?.slice(1, 2) ?? [])));
 }

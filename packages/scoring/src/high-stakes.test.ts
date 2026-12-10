@@ -17,6 +17,7 @@ it.each([
     'a heading with CRLF line ends',
     skill('backend', 'Builds a backend.', '# Backend\r\n\r\n## Row-level security\r\n'),
   ],
+  ['a heading in a block quote', skill('backend', 'Builds a backend.', '> ## Database\n')],
   ['a phrase across separators', skill('rotate', 'Rotates an API_KEY.')],
 ])('labels a skill high stakes by %s', (_place, item) => expect(isHighStakes(item)).toBe(true));
 
@@ -27,6 +28,10 @@ it.each([
   ],
   ['a topic word inside a longer word', skill('authors', 'Writes an authority list.', '# Authors\n')],
   ['a comment in a fenced code block', skill('pdf-forms', 'Fills PDF forms.', '```bash\n# Set your API key\n```\n')],
+  [
+    'a comment in a fenced code block of a list item',
+    skill('pdf-forms', 'Fills PDF forms.', '- ```bash\n  # Set your API key\n  ```\n'),
+  ],
   ['a phrase split across two texts', skill('rest-api', 'Key helpers for REST clients.')],
   ['a vault of notes', skill('obsidian-notes', 'Organizes notes in your Obsidian vault.')],
 ])('leaves a skill unlabeled with %s', (_case, item) => expect(isHighStakes(item)).toBe(false));
