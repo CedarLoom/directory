@@ -460,17 +460,16 @@ function FlagsAndLabels() {
       <Text>
         <Trans id="method.informationLabels">
           Every other flag is an information label, shown on the item page and in the list at no cost: declared
-          capabilities such as scripts, hooks, shell commands, executables, remote MCP servers, the secrets they need
-          and the tools an agent can use. Shipped evals or tests show as a note and earn no points.
+          capabilities such as scripts, hooks, shell commands, executables, remote MCP servers and the secrets they
+          need. Shipped evals or tests show as a note and earn no points.
         </Trans>
       </Text>
       <Text>
         <Trans id="method.rubricChange">
-          Skill and plugin rubrics 3.0.0 made this change, followed by agent and hook rubrics 2.0.0 and the MCP server
-          rubric 3.0.0. Each safety flag costs what it did before; the 5 points of shipped evals went to skill safety,
-          now 25, and to a plugin's listing in the official Anthropic catalog. Agent, hook and MCP server rubrics keep
-          the maximum of each category; agent and hook rubrics have no safety flag, so their safety points are full. The
-          score history marks the new rubric beside its first total, so that change is no measurement error.
+          Skill and plugin rubrics 3.0.0 made this change, followed by the MCP server rubric 3.0.0. Each safety flag
+          costs what it did before; the 5 points of shipped evals went to skill safety, now 25, and to a plugin's
+          listing in the official Anthropic catalog. The MCP server rubric keeps the maximum of each category. The score
+          history marks the new rubric beside its first total, so that change is no measurement error.
         </Trans>
       </Text>
     </>
