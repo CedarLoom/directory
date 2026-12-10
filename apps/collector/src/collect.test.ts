@@ -677,6 +677,22 @@ it('reads a skill at the default branch head that its rated commit names, not at
   ]);
 });
 
+it('reads the license file of a skill folder at the head its rated commit names, not at a later head', async () => {
+  const world = fakeWorld();
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  repository.unlicensed = true;
+  repository.files['skills/skill-0/SKILL.md'] = `---\nname: skill-0\ndescription: ${marker}\n---\n# Skill\n`;
+  repository.files['skills/skill-0/LICENSE.txt'] = marker;
+  repository.atHead = { 'skills/skill-0/LICENSE.txt': isc };
+  const { files } = await run(world, '2026-11-16');
+  expect(recordLicense(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json')).toEqual({
+    spdx: 'ISC',
+    source: 'license-file',
+    class: 'permissive',
+  });
+});
+
 // One more than the 64 keys a record holds.
 const wideKeys = Array.from({ length: 65 }, (_, index) => `field${index}`);
 const wideFrontmatter = `---\nname: wide\n${wideKeys.map((key) => `${key}: ${marker}`).join('\n')}\n---\n${marker}\n`;

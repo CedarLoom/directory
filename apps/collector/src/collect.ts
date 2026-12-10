@@ -353,9 +353,10 @@ function placeItems(
   return found;
 }
 
-/** What a record is built from, and the license files in the item's own folder. */
+/** What a record is built from, and the license files in the item's own folder at the ref its files were read at. */
 interface Unbuilt {
   input: RecordInput;
+  location: GitHubLocation;
   licenseFiles: readonly string[];
 }
 
@@ -371,7 +372,7 @@ async function buildRecords(
   const targets = items.flatMap((item, index) => {
     const record = records[index];
     if (typeof item !== 'object' || typeof record !== 'object') return [];
-    const { location } = item.input.candidate;
+    const { location } = item;
     const [file, ...others] = item.licenseFiles;
     const { license } = record.value;
     // Before its text is read, the folder's license file is the only license file source without an SPDX id.
@@ -530,13 +531,14 @@ function pluginInput(
   }
   return {
     input: { kind: 'plugin', candidate, facts, inspection, manifest: manifest.data, components: read, source },
+    location: candidate.location,
     licenseFiles: licenseFileNames(inspection.directories.root),
   };
 }
 
 function skillInput(
   { candidate, facts }: Ranked,
-  read: ItemFile | undefined,
+  { location, read }: { location: GitHubLocation; read: ItemFile | undefined },
   refuse: Refuse,
 ): Unbuilt | 'refused' | undefined {
   if (read?.file === 'too-large') {
@@ -550,6 +552,7 @@ function skillInput(
   const { folders, scripts, tests, licenseFiles } = read;
   return {
     input: { kind: 'skill', candidate, facts, text, scripts, folders, tests, licenseFile: licenseFiles.length > 0 },
+    location,
     licenseFiles,
   };
 }
@@ -580,18 +583,19 @@ async function readManifestLicenses({ client, containers }: Reading, batch: read
   }
 }
 
+/** The skill's folder, with `HEAD` read at the head the facts named, the one `ratedCommit` and the pinned install name. */
+function ratedLocation({ candidate: { location }, facts: { maintenance } }: Ranked): GitHubLocation {
+  return location.ref === 'HEAD' && maintenance !== undefined ? { ...location, ref: maintenance.headSha } : location;
+}
+
 /** Reads a batch of skills' SKILL.md, folders and license file, and builds their records. */
 function skillReader(reading: Reading) {
   return async (batch: readonly Ranked[]): Promise<Read[]> => {
+    const reads = batch.map((item) => ({ item, location: ratedLocation(item) }));
     const [files] = await Promise.all([
       readItemFiles(
         reading.client,
-        // Read `HEAD` at the head the facts named, so the files are the ones `ratedCommit` and the pinned install name.
-        batch.map(({ candidate: { location }, facts: { maintenance } }) => ({
-          location:
-            location.ref === 'HEAD' && maintenance !== undefined ? { ...location, ref: maintenance.headSha } : location,
-          file: 'SKILL.md',
-        })),
+        reads.map(({ location }) => ({ location, file: 'SKILL.md' })),
         'skill',
       ),
       readManifestLicenses(reading, batch),
@@ -603,7 +607,7 @@ function skillReader(reading: Reading) {
     }
     return buildRecords(
       reading,
-      batch.map((item, index) => skillInput(item, files[index], reading.refuse)),
+      reads.map(({ item, location }, index) => skillInput(item, { location, read: files[index] }, reading.refuse)),
     );
   };
 }
