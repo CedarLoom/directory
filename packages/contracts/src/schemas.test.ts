@@ -370,7 +370,19 @@ const changedSkill = (flags: string[]) => ({
   },
 });
 
-it('keeps the telemetry and paid promotion labels to the flags of a skill record', () => {
+it('requires pluginRecord v6 for the telemetry and paid promotion labels', () => {
+  const labeled = {
+    ...plugin,
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['telemetry', 'paid-promotion'],
+  };
+  expect([
+    pluginRecord.safeParse({ ...labeled, schemaVersion: 5 }).error?.issues,
+    pluginRecord.safeParse({ ...labeled, schemaVersion: 6 }).success,
+  ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
+});
+
+it('keeps the telemetry and paid promotion labels to the flags of a skill or plugin record', () => {
   expect([
     agentRecord.safeParse({ ...agent, flags: ['credential-access'] }).success,
     agentRecord.safeParse({ ...agent, flags: ['telemetry'] }).success,

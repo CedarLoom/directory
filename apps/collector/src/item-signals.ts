@@ -16,16 +16,28 @@ function raised(checks: readonly (readonly [Flag, boolean])[]): Flag[] {
   return checks.filter(([, on]) => on).map(([flag]) => flag);
 }
 
+/** The flags the checks of a skill's instruction text raise, which a plugin's skill, agent and command files raise too. */
+export const instructionFlags = ['hidden-unicode', 'pipe-to-shell', 'permission-bypass', ...lineFlags] as const;
+
+/** What the checks of instruction text found: the text checks of the whole text and the first line of each line check. */
+export interface InstructionChecks {
+  hiddenUnicode: boolean;
+  pipeToShell: boolean;
+  permissionBypass: boolean;
+  findings: readonly Flagged[];
+}
+
+function instructionChecks(checks: InstructionChecks) {
+  return [
+    ['hidden-unicode', checks.hiddenUnicode],
+    ['pipe-to-shell', checks.pipeToShell],
+    ['permission-bypass', checks.permissionBypass],
+    ...lineFlags.map((flag) => [flag, checks.findings.some((found) => found.flag === flag)] as const),
+  ] as const;
+}
+
 export function skillAssessment(
-  facts: {
-    scripts: number;
-    tests: boolean;
-    unrestrictedBash: boolean;
-    hiddenUnicode: boolean;
-    pipeToShell: boolean;
-    permissionBypass: boolean;
-    findings: readonly Flagged[];
-  },
+  facts: InstructionChecks & { scripts: number; tests: boolean; unrestrictedBash: boolean },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
   return {
@@ -33,10 +45,7 @@ export function skillAssessment(
     flags: raised([
       ['scripts-present', facts.scripts > 0],
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
-      ['hidden-unicode', facts.hiddenUnicode],
-      ['pipe-to-shell', facts.pipeToShell],
-      ['permission-bypass', facts.permissionBypass],
-      ...lineFlags.map((flag) => [flag, facts.findings.some((found) => found.flag === flag)] as const),
+      ...instructionChecks(facts),
     ]),
   };
 }
@@ -77,6 +86,8 @@ export interface PluginFacts {
   mcpSecretsRequired: boolean;
   /** A remote MCP server runs a local command for its headers. */
   mcpHeadersHelper: boolean;
+  /** The checks of the text of the plugin's skill, agent and command files. */
+  instructionChecks: InstructionChecks;
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
 }
@@ -122,6 +133,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ['mcp-remote', http + sse > 0],
       ['mcp-secrets-required', facts.mcpSecretsRequired],
       ['mcp-headers-helper', facts.mcpHeadersHelper],
+      ...instructionChecks(facts.instructionChecks),
       ['install-command-source', facts.source.kind === 'command'],
       ['unpinned-source', facts.source.pin === 'none'],
     ]),

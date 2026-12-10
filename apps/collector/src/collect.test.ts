@@ -450,9 +450,10 @@ const firstItems = {
 it('builds a first batch of each kind in under 300 requests', async () => {
   const { report } = await run(fakeWorld(), '2026-11-16');
   const sources = report.sources.map(({ id }) => id);
-  expect({ ...report, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
+  const { pluginFlags: _pluginFlags, ...rest } = report;
+  expect({ ...rest, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 11,
+    schemaVersion: 12,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -480,9 +481,9 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       truncated: 0,
       stopped: 'no-api-key',
     },
-    // The fake text of every plugin's skill holds an injection phrase.
+    // The fake text of every plugin's skill holds an injection phrase, which flags the skill and its plugin.
     lineFlags: {
-      'injection-phrase': 59,
+      'injection-phrase': 118,
       'hidden-html-comment': 0,
       'remote-instruction': 0,
       'credential-access': 0,
@@ -490,6 +491,23 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       telemetry: 0,
       'paid-promotion': 0,
     },
+  });
+});
+
+it('reports the count of each flag of the skill checks on plugins', async () => {
+  const { report } = await run(fakeWorld(), '2026-11-16');
+  // The fake text of every plugin's skill pipes a download into a shell and holds an injection phrase.
+  expect(report.pluginFlags).toEqual({
+    'hidden-unicode': 0,
+    'pipe-to-shell': 59,
+    'permission-bypass': 0,
+    'injection-phrase': 59,
+    'hidden-html-comment': 0,
+    'remote-instruction': 0,
+    'credential-access': 0,
+    'prompt-capture': 0,
+    telemetry: 0,
+    'paid-promotion': 0,
   });
 });
 
@@ -528,9 +546,9 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
     clean: flags('clean'),
     creds: flags('creds'),
   }).toEqual({
-    // The fake text of every plugin's skill holds an injection phrase too.
+    // The fake text of every plugin's skill holds an injection phrase too, which flags the skill and its plugin.
     counts: {
-      'injection-phrase': 60,
+      'injection-phrase': 119,
       'hidden-html-comment': 1,
       'remote-instruction': 1,
       'credential-access': 1,
@@ -2120,9 +2138,18 @@ const expectedScores = [
       hasEvals: true,
       listedOfficialMarketplace: true,
     },
-    // The hook command holds `curl`; the stdio server runs `npx` without a package version.
-    flags: ['hook-shell-command', 'network-indicator', 'mcp-stdio-unpinned-package', 'mcp-remote', 'unpinned-source'],
-    total: 62.93,
+    // The hook command holds `curl`; the stdio server runs `npx` without a package version; the skill's text pipes a
+    // download into a shell and holds an injection phrase.
+    flags: [
+      'hook-shell-command',
+      'network-indicator',
+      'mcp-stdio-unpinned-package',
+      'mcp-remote',
+      'pipe-to-shell',
+      'injection-phrase',
+      'unpinned-source',
+    ],
+    total: 57.93,
   },
   {
     signals: {
@@ -2176,8 +2203,8 @@ it('counts the flags that cost points in the index row and shows the official li
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
-    score: 62.93,
-    flagCount: 2,
+    score: 57.93,
+    flagCount: 4,
     listedOfficial: true,
   });
 });
@@ -2313,10 +2340,10 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 5, skill: 8, 'mcp-server': 4 },
+    schemaVersions: { ...versions(2), plugin: 6, skill: 8, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
-      plugin: '3.0.0',
+      plugin: '3.1.0',
       skill: '3.0.0',
       agent: '1.1.0',
       hook: '1.1.0',

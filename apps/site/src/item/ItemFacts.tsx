@@ -191,12 +191,12 @@ function CodeFact({ record }: { record: ItemRecord }) {
         {use === 'unknown' ? (
           <Trans id="item.codeUnknown">
             No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
-            and the shell lines of its commands are not read.
+            are not read, and its commands only for piped installs.
           </Trans>
         ) : (
           <Trans id="item.codeSource">
-            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in its
-            SKILL.md.
+            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in the
+            text of its skills, agents and commands.
           </Trans>
         )}
       </Text>

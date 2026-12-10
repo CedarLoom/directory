@@ -18,8 +18,8 @@ const codeFlags: ReadonlySet<Flag> = new Set<Flag>([
 /**
  * Whether an item runs code, read from its flags and MCP servers.
  * `no-code-found` claims only that no signal was raised: a skill's code outside its scripts folder is not counted.
- * A plugin with skills or commands and no such signal is `unknown`, as the scripts of its skills and the shell lines of
- * its commands are not read.
+ * A plugin with skills or commands and no such signal is `unknown`, as the scripts of its skills are not read, and its
+ * commands only for piped installs.
  */
 export function codeUse(record: ItemRecord): CodeUse {
   if (record.kind === 'mcp-server' || record.flags.some((flag) => codeFlags.has(flag))) return 'runs-code';
