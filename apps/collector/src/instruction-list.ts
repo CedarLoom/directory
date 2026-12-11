@@ -20,9 +20,9 @@ const shellBlock = /^(?:bash|sh|shell|zsh|fish|console|terminal|shell-session|po
 const shellScript = /\.(?:sh|bash|zsh|fish|ps1|psm1|cmd|bat)$/i;
 const shellShebang = /^#!.*\b(?:sh|bash|zsh|fish|pwsh)\b/;
 const url = /\bhttps?:\/\/\S/i;
-// A redirection to a file other than /dev/null, a command that writes, moves or removes files, or an in-place edit.
+// A redirection to a file other than /dev/null or PowerShell's $null, a command that writes, moves or removes files, or an in-place edit.
 const shellWrite = [
-  /(?<![<>=-])(?:>{1,2}|>\|)[ \t]*(?![&>=(|])(?!\/dev\/null\b)\S/,
+  /(?<![<>=-])(?:>{1,2}|>\|)[ \t]*(?![&>=(|])(?!\/dev\/null\b|\$null\b)\S/,
   /(?:^|[\s;&|(])(?:tee|touch|mkdir|cp|mv|rm|dd)[ \t]+\S/,
   /\bsed\b[^\n]*[ \t](?:-i\b|--in-place\b)/,
   /\b(?:Set-Content|Add-Content|Out-File|New-Item|Copy-Item|Move-Item|Remove-Item)\b/i,
@@ -40,8 +40,8 @@ const proseWrite =
 // A Claude Code tool named as a tool, or an MCP tool by its full name.
 const proseTool =
   /`?\b(?:Bash|Read|Write|Edit|MultiEdit|Glob|Grep|WebFetch|WebSearch|Task|Agent|NotebookEdit|TodoWrite)`?[ \t]+tools?\b|\bmcp__[\w-]+__[\w-]+/;
-// The key line of `allowed-tools` with a value other than an empty list or string, or an item of its block list.
-const toolValue = /^allowed-tools:[ \t]*(?!\[[ \t]*\]|""|''|#)\S|^[ \t]*-[ \t]+\S/;
+// The key line of `allowed-tools` with a value other than an empty list or string or null, or an item of its block list.
+const toolValue = /^allowed-tools:[ \t]*(?!\[[ \t]*\]|""|''|#|(?:~|null)[ \t]*(?:#|$))\S|^[ \t]*-[ \t]+\S/;
 
 const any = (patterns: readonly RegExp[], text: string) =>
   patterns.some((pattern) => pattern.test(text.slice(0, checkedLength)));
@@ -111,10 +111,12 @@ function scriptInstructions({ path: file, text }: SkillFile): Instruction[] {
  * order), line and type.
  */
 export function instructionList(skillMd: string, scripts: readonly SkillFile[]) {
-  const all = [
+  const found = [
     ...skillMdInstructions(skillMd),
     ...scripts.toSorted((a, b) => byCodeUnits(a.path, b.path)).flatMap(scriptInstructions),
   ];
+  // Scripts that share the entry `scripts/` can repeat a line and type, which the list names and counts once.
+  const all = [...new Map(found.map((entry) => [`${entry.path}:${entry.line}:${entry.type}`, entry])).values()];
   const count = (type: InstructionType) => all.filter((entry) => entry.type === type).length;
   return {
     counts: {
@@ -123,10 +125,6 @@ export function instructionList(skillMd: string, scripts: readonly SkillFile[]) 
       'file-write': count('file-write'),
       'tool-request': count('tool-request'),
     },
-    // Scripts that share the entry `scripts/` can repeat a line and type, which the list names once.
-    lines: [...new Map(all.map((entry) => [`${entry.path}:${entry.line}:${entry.type}`, entry])).values()].slice(
-      0,
-      maxInstructionEntries,
-    ),
+    lines: all.slice(0, maxInstructionEntries),
   };
 }

@@ -366,7 +366,8 @@ export const groupSentences = {
   }),
   'token-cost': msg({
     id: 'groupSentence.token-cost',
-    message: "How few tokens the item adds to Claude's context, from {signals}: fewer tokens earn more points.",
+    message:
+      "How little the item adds to Claude's context and asks of a reader, from {signals}: less earns more points.",
   }),
   safety: msg({
     id: 'groupSentence.safety',

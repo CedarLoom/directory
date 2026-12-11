@@ -68,6 +68,7 @@ it.each([
   ['make >| out.txt', ['command', 'file-write']],
   ['make 2>/dev/null', ['command']],
   ['make 2>&1', ['command']],
+  ['make 2>$null', ['command']],
   ["sed -e 's/a/b/' -i notes.txt", ['command', 'file-write']],
 ])('reads the bash line %j as %j', (line, types) => expect(typesAt(`\`\`\`bash\n${line}\n\`\`\``, 2)).toEqual(types));
 
@@ -90,6 +91,7 @@ it.each([
 it('reads an allowed-tools list at the first column and no empty list', () => {
   expect(typesAt('---\nallowed-tools:\n- Read\n---\n', 3)).toEqual(['tool-request']);
   expect(instructionList('---\nallowed-tools: []\n---\n', []).counts['tool-request']).toBe(0);
+  expect(instructionList('---\nallowed-tools: ~\n---\n', []).counts['tool-request']).toBe(0);
 });
 
 it('reads a fence line inside a longer fence as code, and a comment ending in a backslash continues nothing', () => {
@@ -97,7 +99,10 @@ it('reads a fence line inside a longer fence as code, and a comment ending in a 
   expect([typesAt(text, 2), typesAt(text, 4), typesAt(text, 5)]).toEqual([['command'], ['command', 'file-write'], []]);
 });
 
-it('lists a script whose name is no record path as the scripts folder', () =>
-  expect(instructionList('', [{ path: 'scripts/run tests.sh', text: 'curl https://example.com/a' }]).lines).toEqual([
-    { type: 'url', path: 'scripts/', line: 1 },
-  ]));
+it('lists and counts once the same line of two scripts whose names are no record path', () => {
+  const script = (path: string) => ({ path, text: 'curl https://example.com/a' });
+  expect(instructionList('', [script('scripts/run tests.sh'), script('scripts/a b.sh')])).toMatchObject({
+    counts: { url: 1 },
+    lines: [{ type: 'url', path: 'scripts/', line: 1 }],
+  });
+});
