@@ -153,11 +153,14 @@ function delimited(tag: 'source' | 'description', text: string): string {
 }
 
 /** The user message: the item's kind and name, then its own text and its repository's description where it has them. */
-function summaryPrompt({ kind, value }: ItemRecord, { source, description }: Sources): string {
+function summaryPrompt({ kind, value }: ItemRecord, { source, truncated, description }: Sources): string {
   return [
     source === undefined
       ? `The ${kind} ${value.name}.`
       : `The ${kind} ${value.name} and its ${sourceNames[kind]}:\n${delimited('source', source)}`,
+    ...(truncated
+      ? [`The ${sourceNames[kind]} is cut after its first ${maxSourceBytes} bytes; the rest is not shown.`]
+      : []),
     ...(description === undefined
       ? []
       : [`The description of its repository:\n${delimited('description', description)}`]),
@@ -288,8 +291,22 @@ interface Answer {
   checks: Checks | string | undefined;
 }
 
+/** The answer's lines but its fit and check lines; a skill's check lines follow its fit line, so a check line the pattern misses stays out. */
+function summaryLines(lines: readonly string[], fitAt: number, kind: ItemKind): string {
+  const end = kind === 'skill' && fitAt !== -1 ? fitAt : lines.length;
+  return lines
+    .slice(0, end)
+    .filter((line, index) => index !== fitAt && !isCheckLine(line, index))
+    .join(' ');
+}
+
+/** A skill's checks, written only from its SKILL.md, never from the repository description alone. */
+function skillChecks(lines: readonly string[], kind: ItemKind, { source, description }: Sources): Answer['checks'] {
+  return kind === 'skill' && source !== undefined ? answerChecks(lines.filter(isCheckLine), description) : undefined;
+}
+
 /** The summary of an answer's lines with its fit and checks, or why it is dropped and which contract rules failed. */
-function answerText(answer: SummaryAnswer, kind: ItemKind, description: string | undefined): Answer | DropOutcome {
+function answerText(answer: SummaryAnswer, kind: ItemKind, sources: Sources): Answer | DropOutcome {
   if ('dropped' in answer) return answer;
   const lines = answer.text
     .split('\n')
@@ -297,8 +314,8 @@ function answerText(answer: SummaryAnswer, kind: ItemKind, description: string |
     .filter((line) => line !== '');
   const fitAt = lines.findIndex((line, index) => index > 0 && fitLine.test(line));
   const fit = fitAt === -1 ? undefined : (fitLine.exec(lines[fitAt] ?? '') ?? undefined);
-  const below = lines.filter(isCheckLine);
-  const first = lines.filter((line, index) => index !== fitAt && !isCheckLine(line, index)).join(' ');
+  const first = summaryLines(lines, fitAt, kind);
+  const { description } = sources;
   if (first.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
   // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
   if (description !== undefined && wording(first) === wording(description))
@@ -308,7 +325,7 @@ function answerText(answer: SummaryAnswer, kind: ItemKind, description: string |
     return {
       text: parsed.data,
       fit: answerFit(fit, description),
-      checks: kind === 'skill' ? answerChecks(below, description) : undefined,
+      checks: skillChecks(lines, kind, sources),
     };
   const rules = ruleMessages(parsed.error);
   return { dropped: `the answer fails the summary contract: ${rules.join('; ')}`, rules };
@@ -406,6 +423,7 @@ function unchanged(
 /** What the model reads of an item: its own text cut to the input cap and its repository's description. */
 interface Sources {
   source: string | undefined;
+  truncated: boolean;
   description: string | undefined;
 }
 
@@ -414,7 +432,7 @@ function readable(text: string | undefined, description: string | undefined) {
   const { source, truncated } = text === undefined ? { source: undefined, truncated: false } : cut(text);
   // The hash of a text without a description stays the hash of the text alone, as earlier prompt versions wrote it.
   const sourceHash = contentHash(description === undefined ? (source ?? '') : [source ?? null, description]);
-  return { sources: { source, description }, truncated, sourceHash };
+  return { sources: { source, truncated, description }, truncated, sourceHash };
 }
 
 /** The last run's summary while it still describes the item: written from the same texts, or the same own text alone. */
@@ -463,7 +481,7 @@ async function summarizeOne(
   if (truncated) run.truncated += 1;
   const generated = await ask(step, record, sources);
   if (generated === undefined) return kept(step, record, current);
-  const answer = answerText(generated, record.kind, description);
+  const answer = answerText(generated, record.kind, sources);
   if ('dropped' in answer) {
     run.dropped += 1;
     for (const rule of answer.rules ?? []) {

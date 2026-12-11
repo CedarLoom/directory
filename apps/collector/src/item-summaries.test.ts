@@ -239,7 +239,10 @@ it('cuts a source text over 8,000 UTF-8 bytes at a character boundary before it 
   const generate = model(written);
   // One byte, then two-byte characters: byte 8,000 falls inside a character, which the cut drops whole.
   const { run: counts } = await run([record('lint')], [`a${'é'.repeat(4500)}`], { generate });
-  const sent = /<source>\n(.*)\n<\/source>$/su.exec(generate.requests[0]?.prompt ?? '')?.[1];
+  const sent =
+    /<source>\n(.*)\n<\/source>\nThe README is cut after its first 8000 bytes; the rest is not shown\.$/su.exec(
+      generate.requests[0]?.prompt ?? '',
+    )?.[1];
   expect({ length: sent?.length, whole: /^aé+$/u.test(sent ?? ''), truncated: counts.truncated }).toEqual({
     length: 4000,
     whole: true,
@@ -701,6 +704,16 @@ async function reviewRun(
   runModel = 'claude-haiku-5-5',
   summaryLine = 'Runs ESLint on each edited file.',
 ) {
+  return reviewRunOf(lines, previous, runModel, { summaryLine, text: source });
+}
+
+/** A run of the skill `lint` with its SKILL.md `text` and repository `description`. */
+async function reviewRunOf(
+  lines: readonly string[],
+  previous: object | undefined,
+  runModel: string,
+  { summaryLine, text, description }: { summaryLine: string; text: string | undefined; description?: string },
+) {
   const lint = { ...record('lint'), kind: 'skill' as const };
   const generate = model({ text: [summaryLine, `complements: ${overlapReason}`, ...lines].join('\n') });
   const logs: string[] = [];
@@ -710,8 +723,8 @@ async function reviewRun(
       previous === undefined ? [] : [[`records/skill/${lint.id}.json`, JSON.stringify({ ...lint.value, ...previous })]],
     ),
     generatedAt: '2026-12-01T06:00:00Z',
-    readSources: async () => [source],
-    describe: () => undefined,
+    readSources: async () => [text],
+    describe: () => description,
     readCapabilities,
     log: (line) => logs.push(line),
   });
@@ -760,6 +773,11 @@ it.each([
     'no limits line',
   ],
   [
+    'a check line in another form',
+    checkLines.map((line) => (line.startsWith('Limits') ? 'Limit - no: It names no limit.' : line)),
+    'no limits line',
+  ],
+  [
     'a reason with a claim',
     checkLines.map((line) => (line.startsWith('- Steps') ? 'Steps: yes: The best steps for linting.' : line)),
     'the steps reason fails the summary contract: a claim about the item',
@@ -772,4 +790,14 @@ it.each([
     dropped: undefined,
     logs: [`gh.example-org.lint: review dropped: ${why}`],
   });
+});
+
+it('writes no review of a skill whose SKILL.md was not read', async () => {
+  expect(
+    await reviewRunOf(checkLines, undefined, 'claude-haiku-5-5', {
+      summaryLine: 'Runs ESLint on each edited file.',
+      text: undefined,
+      description: 'Lint tools for teams.',
+    }),
+  ).toMatchObject({ calls: 1, summary: 'Runs ESLint on each edited file.', review: undefined, logs: [] });
 });
