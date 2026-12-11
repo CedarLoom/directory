@@ -42,7 +42,7 @@ function scored(record: Scorable, at = now) {
 
 describe('total at a fixed run date', () => {
   it.each([
-    ['skill', skill, 85.98],
+    ['skill', skill, 85.73],
     ['agent', agent, 90],
     ['plugin', plugin, 80.94],
     ['marketplace', marketplace, 75],
@@ -54,7 +54,7 @@ describe('total at a fixed run date', () => {
 
 describe('no token-cost points without content, so an empty item scores below the same item with content', () => {
   it.each([
-    ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [73.14, 85.98]],
+    ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [73.14, 85.73]],
     ['agent', { ...agent, signals: { ...agent.signals, bodyLines: 0, bodyTokens: 0 } }, agent, [70, 90]],
     [
       'output-style',
@@ -95,7 +95,9 @@ it('gives each signal its points', () =>
     { signal: 'bodyLines', points: 4, max: 4 },
     { signal: 'licenseField', points: 2, max: 2 },
     { signal: 'metadataTokens', points: 2.4, max: 3 },
-    { signal: 'bodyTokens', points: 6.44, max: 7 },
+    { signal: 'bodyTokens', points: 3.68, max: 4 },
+    { signal: 'readMinutes', points: 1.84, max: 2 },
+    { signal: 'toolClasses', points: 0.67, max: 1 },
     { signal: 'safety', points: 25, max: 25 },
   ]));
 
@@ -134,7 +136,7 @@ it('lowers the push-age points once the age crosses the 90-day step', () =>
 it('gives an archived item no maintenance points', () =>
   expect(
     scored({ ...skill, maintenance: { pushedAt: '2026-10-30T08:15:00Z', recentCommits: '5+', archived: true } }).total,
-  ).toBe(70.98));
+  ).toBe(70.73));
 
 it('gives half the license points to a license no SPDX id names', () =>
   expect(scored({ ...agent, license: { source: 'github-detected', class: 'none' } }).total).toBe(85));
@@ -171,7 +173,7 @@ describe('a high-stakes skill reaches the high band only with shipped tests and 
   const tested = { ...database.signals, testsShipped: true };
   it.each([
     ['without tests', database, 74],
-    ['with tests', { ...database, signals: tested }, 85.98],
+    ['with tests', { ...database, signals: tested }, 85.73],
     [
       'with tests and unrestricted Bash',
       { ...database, signals: tested, flags: ['high-stakes', 'allowed-tools-unrestricted-bash'] },
@@ -180,7 +182,7 @@ describe('a high-stakes skill reaches the high band only with shipped tests and 
     [
       'below the cap, archived',
       { ...database, maintenance: { pushedAt: '2026-10-30T08:15:00Z', recentCommits: '5+', archived: true } },
-      70.98,
+      70.73,
     ],
   ] satisfies [string, Scorable, number][])('%s', (_case, record, total) => expect(scored(record).total).toBe(total));
 });

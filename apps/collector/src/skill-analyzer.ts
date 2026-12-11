@@ -74,3 +74,14 @@ export function analyzeSkill(text: string, entries: readonly FolderEntry[]) {
     ...textChecks(text),
   };
 }
+
+/** The size a reader takes in: the words of the SKILL.md and the non-blank lines of its scripts. */
+export function readSize(skillMd: string, scripts: readonly { text: string }[]) {
+  return {
+    words: skillMd.split(/\s+/).filter((word) => word !== '').length,
+    scriptLines: scripts.reduce(
+      (sum, { text }) => sum + text.split('\n').filter((line) => line.trim() !== '').length,
+      0,
+    ),
+  };
+}

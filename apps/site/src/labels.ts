@@ -4,6 +4,7 @@ import { msg } from '@lingui/core/macro';
 import type {
   CodeUse,
   Flag,
+  InstructionType,
   ItemRecord,
   Kind,
   LicenseClass,
@@ -99,6 +100,13 @@ export const toolClassLabels = {
   agent: msg({ id: 'toolClass.agent', message: 'Start subagents' }),
   other: msg({ id: 'toolClass.other', message: 'Other tools' }),
 } satisfies Record<ToolClass, MessageDescriptor>;
+
+export const instructionTypeLabels = {
+  command: msg({ id: 'instruction.command', message: 'Command' }),
+  url: msg({ id: 'instruction.url', message: 'URL' }),
+  'file-write': msg({ id: 'instruction.file-write', message: 'File write' }),
+  'tool-request': msg({ id: 'instruction.tool-request', message: 'Tool request' }),
+} satisfies Record<InstructionType, MessageDescriptor>;
 
 /** What the catalog entry of a plugin pins, as it decides what an install gets. */
 export const pinLabels = {
@@ -265,6 +273,8 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   bodyLines: msg({ id: 'signal.bodyLines', message: 'Body lines' }),
   metadataTokens: msg({ id: 'signal.metadataTokens', message: 'Always-loaded tokens (estimate)' }),
   bodyTokens: msg({ id: 'signal.bodyTokens', message: 'Body tokens (estimate)' }),
+  readMinutes: msg({ id: 'signal.readMinutes', message: 'Read time (minutes)' }),
+  toolClasses: msg({ id: 'signal.toolClasses', message: 'Tool classes requested' }),
   safety: msg({ id: 'signal.safety', message: 'Safety flags' }),
   transportDeclared: msg({ id: 'signal.transportDeclared', message: 'Declares its transport' }),
   versionPinned: msg({ id: 'signal.versionPinned', message: 'Exact package versions' }),
@@ -356,7 +366,8 @@ export const groupSentences = {
   }),
   'token-cost': msg({
     id: 'groupSentence.token-cost',
-    message: "How few tokens the item adds to Claude's context, from {signals}: fewer tokens earn more points.",
+    message:
+      "How little the item adds to Claude's context and asks of a reader, from {signals}: less earns more points.",
   }),
   safety: msg({
     id: 'groupSentence.safety',

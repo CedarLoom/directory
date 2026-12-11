@@ -243,6 +243,53 @@ function ContentFacts() {
   );
 }
 
+function ReadTimeAndInstructions() {
+  return (
+    <section aria-labelledby="read-time-heading">
+      <Title order={2} id="read-time-heading">
+        <Trans id="method.readTimeHeading">Read time and instructions of a skill</Trans>
+      </Title>
+      <List>
+        <List.Item>
+          <Trans id="method.readTime.minutes">
+            Read time: the words of the SKILL.md at 200 a minute plus the non-blank lines of its scripts at 20 a minute,
+            rounded up to whole minutes. A word is a run of characters between blanks, frontmatter included, so text
+            without blanks, such as Chinese, counts low. Scripts are the readable files of the scripts folder; the files
+            count adds the SKILL.md and the files of its scripts, references and assets folders, whose references are
+            not read. The tools are the tool classes its allowed-tools field names. The skill rubric from 3.3.0 on
+            scores both: full points for the read time at 5 minutes or less, none at 30, and full points for the tools
+            at one class or none, none at four.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.readTime.instructions">
+            Instructions: fixed line patterns, no model, find the lines of the SKILL.md and its scripts that do one of
+            four things. A command is a line of a code block marked as a shell or terminal session, other than a fence,
+            a comment, a blank line or a line a backslash continues; the output lines of a terminal session and the
+            lines of a here document count too. A URL is any line with an http or https address. A file write is a
+            redirection to a file other than /dev/null, tee, touch, mkdir, cp, mv, rm, dd or sed -i in shell code, a
+            PowerShell cmdlet that writes, moves or removes files, a file write of the Node or Python standard library
+            in any code, or a sentence that has the agent write, save, create, append, overwrite or edit a file named in
+            code, unless never or not comes directly before the verb. A tool request is a line of the allowed-tools
+            field with a value or list item, or a sentence that names a Claude Code tool as a tool or an MCP tool by its
+            full name. Commands in the text outside code blocks and in the scripts are not listed: every line of a
+            script runs. A script whose file name is not a plain path of letters, digits, dots, dashes and underscores
+            is listed as scripts/, without a link. Each pattern reads the first 2,000 characters of a line, which bounds
+            the time a crafted line can take; text past them on the same line is not read.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.readTime.lines">
+            The item page lists the first 100 by file, line and type, with the count of each type, and links each to its
+            line on GitHub at the rated commit. The Directory publishes no line's text, as the repository's license
+            governs it.
+          </Trans>
+        </List.Item>
+      </List>
+    </section>
+  );
+}
+
 function OwnInterest() {
   return (
     <section aria-labelledby="own-interest-heading">
@@ -591,6 +638,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <Sources meta={meta} />
       <Rubrics rubrics={rubrics} />
       <ContentFacts />
+      <ReadTimeAndInstructions />
       <NotMeasured />
       <OwnInterest />
       <Summaries />

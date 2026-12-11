@@ -86,6 +86,9 @@ const skillFacts = {
   highStakes: false,
   unknownFields: false,
   missingFiles: false,
+  words: 500,
+  scriptLines: 50,
+  allowedTools: [],
 };
 
 const skillFile = {
@@ -101,6 +104,12 @@ it('flags hidden Unicode, a pipe to a shell and a permission bypass in a skill',
   expect(
     skillAssessment({ ...skillFacts, hiddenUnicode: true, pipeToShell: true, permissionBypass: true }, skillFile).flags,
   ).toEqual(['hidden-unicode', 'pipe-to-shell', 'permission-bypass']));
+
+it('measures the read time of a skill in minutes and the tool classes it requests', () =>
+  expect(skillAssessment({ ...skillFacts, allowedTools: ['read', 'bash'] }, skillFile).signals).toMatchObject({
+    readMinutes: 5,
+    toolClasses: 2,
+  }));
 
 it('labels a high-stakes skill', () =>
   expect(skillAssessment({ ...skillFacts, highStakes: true }, skillFile).flags).toEqual(['high-stakes']));
