@@ -274,7 +274,8 @@ function ReadTimeAndInstructions() {
             field with a value or list item, or a sentence that names a Claude Code tool as a tool or an MCP tool by its
             full name. Commands in the text outside code blocks and in the scripts are not listed: every line of a
             script runs. A script whose file name is not a plain path of letters, digits, dots, dashes and underscores
-            is listed as scripts/, without a link.
+            is listed as scripts/, without a link. Each pattern reads the first 2,000 characters of a line, which bounds
+            the time a crafted line can take; text past them on the same line is not read.
           </Trans>
         </List.Item>
         <List.Item>

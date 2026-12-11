@@ -118,17 +118,12 @@ export function readFrontmatter(text: string): Frontmatter {
 
 const blankOrComment = (line: string) => line.trim() === '' || commentLine.test(line);
 
-/**
- * The line of the top-level key `map`, which may hold a flow map, then its block's lines with their indent, by line
- * number: its indented lines and the items of a block list at the first column.
- */
+/** The line of the top-level key `map`, which may hold a flow map, then its block map's lines with their indent, by line number. */
 export function mapBlock(text: string, map: string): { line: number; text: string }[] {
   const lines = (splitFrontmatter(text)?.block ?? '').split(/\r?\n/);
   const start = lines.findIndex((line) => keyLine.exec(line)?.[1] === map);
   if (start === -1) return [];
-  const end = lines.findIndex(
-    (line, index) => index > start && !blankOrComment(line) && !/^(?:[ \t]|-(?:[ \t]|$))/.test(line),
-  );
+  const end = lines.findIndex((line, index) => index > start && !blankOrComment(line) && !/^[ \t]/.test(line));
   // The block starts on the line after the opening `---`, the file's line 2.
   return lines
     .slice(start, end === -1 ? undefined : end)

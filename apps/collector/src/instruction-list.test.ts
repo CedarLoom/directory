@@ -67,6 +67,7 @@ it.each([
   ['make &> all.log', ['command', 'file-write']],
   ['make >| out.txt', ['command', 'file-write']],
   ['make 2>/dev/null', ['command']],
+  ['echo done >> /dev/null.txt', ['command', 'file-write']],
   ['make 2>&1', ['command']],
   ['make 2>$null', ['command']],
   ["sed -e 's/a/b/' -i notes.txt", ['command', 'file-write']],
@@ -98,6 +99,14 @@ it('reads a fence line inside a longer fence as code, and a comment ending in a 
   const text = ['````bash', '```', '# see C:\\', 'touch out.txt', '````'].join('\n');
   expect([typesAt(text, 2), typesAt(text, 4), typesAt(text, 5)]).toEqual([['command'], ['command', 'file-write'], []]);
 });
+
+it.each([
+  ['echo x # see \\', ['command']],
+  ['echo x\\\\', ['command']],
+  ['echo x \\', []],
+])('after the bash line %j reads the next line as %j', (line, types) =>
+  expect(typesAt(`\`\`\`bash\n${line}\necho y\n\`\`\``, 3)).toEqual(types),
+);
 
 const urlScript = (path: string) => ({ path, text: 'curl https://example.com/a' });
 

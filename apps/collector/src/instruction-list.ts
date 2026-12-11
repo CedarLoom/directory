@@ -22,7 +22,7 @@ const shellShebang = /^#!.*\b(?:sh|bash|zsh|fish|pwsh)\b/;
 const url = /\bhttps?:\/\/\S/i;
 // A redirection to a file other than /dev/null or PowerShell's $null, a command that writes, moves or removes files, or an in-place edit.
 const shellWrite = [
-  /(?<![<>=-])(?:>{1,2}|>\|)[ \t]*(?![&>=(|])(?!\/dev\/null\b|\$null\b)\S/,
+  /(?<![<>=-])(?:>{1,2}|>\|)[ \t]*(?![&>=(|])(?!(?:\/dev\/null|\$null)(?:$|[\s;&|)]))\S/,
   /(?:^|[\s;&|(])(?:tee|touch|mkdir|cp|mv|rm|dd)[ \t]+\S/,
   /\bsed\b[^\n]*[ \t](?:-i\b|--in-place\b)/,
   /\b(?:Set-Content|Add-Content|Out-File|New-Item|Copy-Item|Move-Item|Remove-Item)\b/i,
@@ -60,8 +60,12 @@ const isShellBlock = (block: { info: string } | undefined) =>
 function skillMdInstructions(text: string): Instruction[] {
   const lines = linesOf('SKILL.md', text);
   const blocks = fencedBlocks(lines);
+  const field = mapBlock(text, 'allowed-tools');
+  // YAML allows the items of a block list at the key's column, where the block of `mapBlock` ends.
+  const after = lines.slice(field.at(-1)?.line ?? lines.length);
+  const end = after.findIndex((entry) => !/^(?:-(?:[ \t]|$)|[ \t]*(?:#|$))/.test(entry.text));
   const tools = new Set(
-    mapBlock(text, 'allowed-tools')
+    [...field, ...after.slice(0, end === -1 ? undefined : end)]
       .filter((entry) => toolValue.test(entry.text))
       .map((entry) => entry.line),
   );
@@ -77,8 +81,8 @@ function skillMdInstructions(text: string): Instruction[] {
     const code = block !== undefined;
     const shell = isShellBlock(block);
     const command = shell && isStatement(lineText) && !continued;
-    // A comment ends at its line, so a backslash at its end continues nothing.
-    continued = shell && (command || continued) && /\\\s*$/.test(lineText);
+    // A comment ends at its line, so a backslash in it continues nothing, nor does an escaped backslash.
+    continued = shell && (command || continued) && /(?<!\\)(?:\\\\)*\\\s*$/.test(lineText.replace(/(?:^|\s)#.*/, ''));
     return found('SKILL.md', line, [
       ['command', command],
       ['url', url.test(lineText)],
