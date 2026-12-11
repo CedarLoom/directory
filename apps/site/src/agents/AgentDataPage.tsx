@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { Row } from '../data-types.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kinds } from '../vocabulary.ts';
+import './catalog.ts';
 
 const dataPath = `${import.meta.env.BASE_URL}data/v1/`;
 const indexSchema = 'https://github.com/CedarLoom/directory/blob/main/packages/contracts/schemas/v1/index.schema.json';

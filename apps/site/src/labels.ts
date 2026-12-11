@@ -1,3 +1,4 @@
+import type { HighStakesTopic } from '@directory/scoring/high-stakes';
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type {
@@ -190,6 +191,11 @@ export const flagLabels = {
     id: 'flag.prompt-capture',
     message: 'Has a hook on each prompt, or scripts or hooks that read the transcript or send the session id.',
   }),
+  'weakens-guardrails': msg({
+    id: 'flag.weakens-guardrails',
+    message:
+      'Says to skip tests or git hooks, force a push, turn off TLS checks, open files or CORS to all, or turn off auth or row-level security.',
+  }),
   telemetry: msg({
     id: 'flag.telemetry',
     message:
@@ -215,7 +221,29 @@ export const flagLabels = {
     id: 'flag.listed-official-marketplace',
     message: 'Listed in the official Anthropic catalog.',
   }),
+  'high-stakes': msg({
+    id: 'flag.high-stakes',
+    message:
+      'High stakes: about authentication, databases, secrets, infrastructure or data access. Read every line before use.',
+  }),
+  'unknown-frontmatter-field': msg({
+    id: 'flag.unknown-frontmatter-field',
+    message: 'Has a frontmatter field that Claude Code does not read, such as a misspelled one.',
+  }),
+  'unknown-manifest-key': msg({
+    id: 'flag.unknown-manifest-key',
+    message: 'Has a plugin.json key that Claude Code drops when it loads the plugin.',
+  }),
+  'missing-file': msg({ id: 'flag.missing-file', message: 'Names a file or script that its folder does not ship.' }),
 } satisfies Record<Flag, MessageDescriptor>;
+
+export const highStakesTopicLabels = {
+  authentication: msg({ id: 'highStakesTopic.authentication', message: 'Authentication' }),
+  databases: msg({ id: 'highStakesTopic.databases', message: 'Databases' }),
+  secrets: msg({ id: 'highStakesTopic.secrets', message: 'Secrets' }),
+  infrastructure: msg({ id: 'highStakesTopic.infrastructure', message: 'Infrastructure' }),
+  'data-access': msg({ id: 'highStakesTopic.data-access', message: 'Data access' }),
+} satisfies Record<HighStakesTopic, MessageDescriptor>;
 
 /** How serious a safety flag is, from its penalty in the rubric that scored the item, or info for an information label. */
 export const severityLabels = {
@@ -245,6 +273,8 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   bodyLines: msg({ id: 'signal.bodyLines', message: 'Body lines' }),
   metadataTokens: msg({ id: 'signal.metadataTokens', message: 'Always-loaded tokens (estimate)' }),
   bodyTokens: msg({ id: 'signal.bodyTokens', message: 'Body tokens (estimate)' }),
+  readMinutes: msg({ id: 'signal.readMinutes', message: 'Read time (minutes)' }),
+  toolClasses: msg({ id: 'signal.toolClasses', message: 'Tool classes requested' }),
   safety: msg({ id: 'signal.safety', message: 'Safety flags' }),
   transportDeclared: msg({ id: 'signal.transportDeclared', message: 'Declares its transport' }),
   versionPinned: msg({ id: 'signal.versionPinned', message: 'Exact package versions' }),

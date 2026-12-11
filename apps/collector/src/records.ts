@@ -4,17 +4,22 @@ import {
   mcpServerRecord,
   pluginRecord,
   type Pin,
+  relativePath,
   type SourceId,
   type SourceKind,
   skillRecord,
 } from '@directory/contracts';
 import {
   currentRubric,
+  type FolderEntry,
+  isHighStakes,
   pluginFileSignals,
+  readFrontmatter,
   type Scorable,
   type Score,
   score,
   skillFileSignals,
+  textField,
 } from '@directory/scoring';
 import type { z } from 'zod';
 import type { Located } from './candidate.ts';
@@ -74,7 +79,15 @@ export type RecordInput = {
       components: ComponentReads;
       source: { kind: SourceKind; pin: Pin };
     }
-  | { kind: 'skill'; text: string; scripts: SkillFile[]; folders: SkillFolders; tests: boolean; licenseFile: boolean }
+  | {
+      kind: 'skill';
+      text: string;
+      scripts: SkillFile[];
+      folders: SkillFolders;
+      entries: FolderEntry[];
+      tests: boolean;
+      licenseFile: boolean;
+    }
   | { kind: 'mcp-server'; mcpServer: McpServerFacts }
 );
 type InputOf<K extends ItemKind> = Extract<RecordInput, { kind: K }>;
@@ -177,8 +190,10 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     themesOrWorkflows: _themesOrWorkflows,
     workflowCode: _workflowCode,
     instructionChecks,
+    unknownManifestKeys: _unknownManifestKeys,
     ...facts
   } = analyzed;
+  const folderLicenseFile = licenseFileNames(input.inspection.directories.root).length > 0;
   const assessment = pluginAssessment(
     { ...analyzed, source: input.source, listedIn: input.candidate.listedIn },
     pluginFileSignals(input.manifest, input.candidate.name),
@@ -190,12 +205,9 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         input,
         runDate,
         { ...assessment, version: facts.version },
-        {
-          manifest: manifestLicense,
-          folderLicenseFile: licenseFileNames(input.inspection.directories.root).length > 0,
-        },
+        { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 6,
+      schemaVersion: 8,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -208,10 +220,16 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
       sourceKind: input.source.kind,
       pin: input.source.pin,
       ...(input.candidate.installs === undefined ? {} : { installs: input.candidate.installs }),
+      flagLines: flagLines(instructionChecks.findings),
     },
     runDate,
   );
   return { value, findings: instructionChecks.findings };
+}
+
+/** The findings whose file is a path: a command a plugin.json gives inline or a file name that is no path is third-party text. */
+function flagLines(findings: readonly Flagged[]): Flagged[] {
+  return findings.filter(({ file }) => relativePath.safeParse(file).success);
 }
 
 /** The skill folder at a known commit. */
@@ -221,7 +239,7 @@ function copyFrom({ owner, repo, path, ref }: GitHubLocation, headSha: string | 
 }
 
 function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flagged[], instructions: SkillFile[]) {
-  const analysis = analyzeSkill(input.text);
+  const analysis = analyzeSkill(input.text, input.entries);
   // The scoring-only facts stay out of the record.
   const {
     name,
@@ -230,10 +248,21 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     hiddenUnicode: _hiddenUnicode,
     pipeToShell: _pipeToShell,
     permissionBypass: _permissionBypass,
+    unknownFields: _unknownFields,
+    missingFiles: _missingFiles,
     ...facts
   } = analysis;
+  const frontmatter = readFrontmatter(input.text);
+  const highStakes = isHighStakes({
+    name: name ?? input.candidate.name,
+    description: textField(frontmatter, 'description'),
+    // The tags are the repository's topics, so they speak for a skill only where the repository is the skill.
+    tags: input.candidate.location.path === '' ? input.facts.topics : [],
+    body: frontmatter.body,
+  });
+  const size = readSize(input.text, input.scripts);
   const assessment = skillAssessment(
-    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings },
+    { ...analysis, ...size, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
     skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
   );
@@ -241,7 +270,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 9,
+      schemaVersion: 12,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -250,9 +279,10 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
         owner: 'skill',
       }),
       ...facts,
-      ...readSize(input.text, input.scripts),
+      ...size,
       instructions: instructionList(input.text, input.scripts),
       files: input.folders,
+      flagLines: flagLines(findings),
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),
       instructionHash: instructionHash(instructions),
     },

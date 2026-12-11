@@ -346,7 +346,20 @@ describe('skills.sh versioning', () => {
       skillRecord.safeParse({ ...unassessed, schemaVersion: 6, flags: ['prompt-capture'] }).success,
     ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 1] })], true]);
   });
+
+  it('requires skillRecord v10 for the high-stakes flag', () => {
+    const unassessed = { ...skill, cedarloomFit: { label: 'not-assessed', tags: [] } };
+    expect([
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 9, flags: ['high-stakes'] }).error?.issues,
+      skillRecord.safeParse({ ...unassessed, schemaVersion: 10, flags: ['high-stakes'] }).success,
+    ]).toEqual([[expect.objectContaining({ code: 'custom', path: ['flags', 0] })], true]);
+  });
 });
+
+it('refuses the high-stakes flag in a plugin record', () =>
+  expect(pluginRecord.safeParse({ ...plugin, flags: ['high-stakes'] }).error?.issues.map(({ path }) => path)).toEqual([
+    ['flags', 0],
+  ]));
 
 it('requires skillRecord v8 for the telemetry and paid promotion labels', () => {
   const labeled = {
@@ -360,7 +373,7 @@ it('requires skillRecord v8 for the telemetry and paid promotion labels', () => 
   ]).toMatchObject([[{ path: ['flags', 0] }, { path: ['flags', 1] }], true]);
 });
 
-it('requires skillRecord v9 for the read size and the instruction list', () => {
+it('requires skillRecord v12 for the read size and the instruction list', () => {
   const sized = {
     ...skill,
     cedarloomFit: { label: 'not-assessed', tags: [] },
@@ -372,8 +385,8 @@ it('requires skillRecord v9 for the read size and the instruction list', () => {
     },
   };
   expect([
-    skillRecord.safeParse({ ...sized, schemaVersion: 8 }).error?.issues,
-    skillRecord.safeParse({ ...sized, schemaVersion: 9 }).success,
+    skillRecord.safeParse({ ...sized, schemaVersion: 11 }).error?.issues,
+    skillRecord.safeParse({ ...sized, schemaVersion: 12 }).success,
   ]).toMatchObject([[{ path: ['words'] }, { path: ['scriptLines'] }, { path: ['instructions'] }], true]);
 });
 
@@ -406,4 +419,71 @@ it('keeps the telemetry and paid promotion labels to the flags of a skill or plu
     skillRecord.safeParse(changedSkill(['credential-access'])).success,
     skillRecord.safeParse(changedSkill(['paid-promotion'])).success,
   ]).toEqual([true, false, true, false]);
+});
+
+it('requires skillRecord v9 and pluginRecord v7 for the guardrail flag and the flag lines', () => {
+  const flagged = {
+    cedarloomFit: { label: 'not-assessed', tags: [] },
+    flags: ['weakens-guardrails'],
+    flagLines: [{ flag: 'weakens-guardrails', file: 'scripts/run.sh', line: 3 }],
+  };
+  expect([
+    skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 8 }).error?.issues,
+    skillRecord.safeParse({ ...skill, ...flagged, schemaVersion: 9 }).success,
+    pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 6 }).error?.issues,
+    pluginRecord.safeParse({ ...plugin, ...flagged, schemaVersion: 7 }).success,
+    skillRecord.safeParse(changedSkill(['weakens-guardrails'])).error?.issues,
+    skillRecord.safeParse({ ...changedSkill(['weakens-guardrails']), schemaVersion: 9 }).success,
+  ]).toMatchObject([
+    [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['flags', 0] }, { path: ['flagLines'] }],
+    true,
+    [{ path: ['sinceLastRating', 'files', 0, 'flagged', 0, 'flags', 0] }],
+    true,
+  ]);
+});
+
+it('refuses a flag line whose file is no path, such as a command a plugin.json gives inline', () => {
+  const line = { flag: 'injection-phrase', file: '.claude-plugin/plugin.json#commands.x', line: 1 };
+  expect(
+    pluginRecord.safeParse({
+      ...plugin,
+      schemaVersion: 7,
+      cedarloomFit: { label: 'not-assessed', tags: [] },
+      flagLines: [line],
+    }).error?.issues,
+  ).toMatchObject([{ path: ['flagLines', 0, 'file'] }]);
+});
+
+it('requires skillRecord v11 and pluginRecord v8 for the front matter, manifest and missing file labels', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const labeledSkill = { ...skill, ...unassessed, flags: ['unknown-frontmatter-field', 'missing-file'] };
+  const labeledPlugin = { ...plugin, ...unassessed, flags: ['unknown-frontmatter-field', 'unknown-manifest-key'] };
+  expect([
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 10 }).error?.issues,
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 11 }).success,
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 7 }).error?.issues,
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 8 }).success,
+    agentRecord.safeParse({ ...agent, flags: ['unknown-frontmatter-field'] }).success,
+  ]).toMatchObject([
+    [{ path: ['flags', 0] }, { path: ['flags', 1] }],
+    true,
+    [{ path: ['flags', 0] }, { path: ['flags', 1] }],
+    true,
+    false,
+  ]);
+});
+
+it('keeps missing-file to skill records, unknown-manifest-key to plugin records and the file labels off flagged lines', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const skillWith = (fields: object) => ({ ...skill, ...unassessed, schemaVersion: 11, ...fields });
+  const pluginWith = (fields: object) => ({ ...plugin, ...unassessed, schemaVersion: 8, ...fields });
+  expect([
+    skillRecord.safeParse(skillWith({ flags: ['unknown-manifest-key'] })).success,
+    pluginRecord.safeParse(pluginWith({ flags: ['missing-file'] })).success,
+    skillRecord.safeParse(skillWith({ flagLines: [{ flag: 'missing-file', file: 'SKILL.md', line: 1 }] })).success,
+    pluginRecord.safeParse(pluginWith({ flagLines: [{ flag: 'unknown-manifest-key', file: 'SKILL.md', line: 1 }] }))
+      .success,
+  ]).toEqual([false, false, false, false]);
 });

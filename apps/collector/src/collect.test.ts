@@ -453,7 +453,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const { pluginFlags: _pluginFlags, ...rest } = report;
   expect({ ...rest, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 12,
+    schemaVersion: 13,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -488,6 +488,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       'remote-instruction': 0,
       'credential-access': 0,
       'prompt-capture': 0,
+      'weakens-guardrails': 0,
       telemetry: 0,
       'paid-promotion': 0,
     },
@@ -506,6 +507,7 @@ it('reports the count of each flag of the skill checks on plugins', async () => 
     'remote-instruction': 0,
     'credential-access': 0,
     'prompt-capture': 0,
+    'weakens-guardrails': 0,
     telemetry: 0,
     'paid-promotion': 0,
   });
@@ -553,6 +555,7 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
       'remote-instruction': 1,
       'credential-access': 1,
       'prompt-capture': 1,
+      'weakens-guardrails': 0,
       telemetry: 1,
       'paid-promotion': 1,
     },
@@ -568,6 +571,48 @@ it('reports the count of each line flag and where it matched, from SKILL.md, its
     clean: ['scripts-present'],
     creds: ['scripts-present', 'credential-access'],
   });
+});
+
+it('labels the unknown front matter fields of a skill and the files it names but does not ship', async () => {
+  const named = 'Read [the guide](references/guide.md) and run `python scripts/fill.py`.';
+  const { files } = await runWithTop({
+    'skills/fields/SKILL.md': skillText('Fills forms.', 'allowed_tools: Read\n'),
+    'skills/missing/SKILL.md': skillText(named),
+    'skills/missing/scripts/check.py': 'print(1)',
+    'skills/shipped/SKILL.md': skillText(named, 'allowed-tools: Read\n'),
+    'skills/shipped/references/guide.md': 'Guide.',
+    'skills/shipped/scripts/fill.py': 'print(1)',
+  });
+  const record = z.object({ flags: z.array(z.string()) });
+  const flags = (name: string) =>
+    record.parse(JSON.parse(files.get(`records/skill/gh.example-org.top.skills.${name}.json`) ?? '')).flags;
+  expect([flags('fields'), flags('missing'), flags('shipped')]).toEqual([
+    ['unknown-frontmatter-field'],
+    ['scripts-present', 'missing-file'],
+    ['scripts-present'],
+  ]);
+});
+
+it('labels the unknown plugin.json keys of a plugin and the unknown front matter fields of its agents', async () => {
+  const world = fakeWorld();
+  repositoryOf(world, 'example-org/plugin-2').files['.claude-plugin/plugin.json'] = JSON.stringify({
+    name: 'plugin-2',
+    mcp_servers: {},
+  });
+  repositoryOf(world, 'example-org/plugin-3').files['agents/agent-3.md'] =
+    '---\nname: agent-3\ndescription: Reviews.\ntools: Read\nallowed-tools: Read\n---\nReviews.\n';
+  const { files } = await run(world, '2026-11-16', new Map());
+  const record = z.object({ flags: z.array(z.string()) });
+  const labels = (id: string) =>
+    record
+      .parse(JSON.parse(files.get(`records/plugin/gh.example-org.${id}.json`) ?? ''))
+      .flags.filter((flag) => flag.startsWith('unknown-'));
+  // plugin-4 keeps the known keys and fields of the fake plugins.
+  expect([labels('plugin-2'), labels('plugin-3'), labels('plugin-4')]).toEqual([
+    ['unknown-manifest-key'],
+    ['unknown-frontmatter-field'],
+    [],
+  ]);
 });
 
 it('finishes inside the GitHub request cap when the registry has more servers than the cap allows facts for', async () => {
@@ -2035,6 +2080,7 @@ const expectedFacts = [
     requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
     codexSupport: false,
     dependencies: [],
+    flagLines: [{ flag: 'injection-phrase', file: 'skills/skill-0/SKILL.md', line: 3 }],
     hasEvals: true,
     sourceKind: 'github',
     pin: 'none',
@@ -2071,6 +2117,7 @@ const expectedFacts = [
     allowedTools: ['read', 'bash'],
     codexSupport: true,
     files: { scripts: 1, references: 1, assets: 0 },
+    flagLines: [{ flag: 'injection-phrase', file: 'SKILL.md', line: 3 }],
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
     ratedCommit: sha,
     instructionHash: 'aa82bd2cfc6b6ad6f9f8c3aab41b0bc401e2f90accc51af7e880788ddd23c8c7',
@@ -2171,9 +2218,11 @@ const expectedScores = [
       metadataTokens: 38,
       bodyTokens: 18,
       testsShipped: false,
+      readMinutes: 1,
+      toolClasses: 2,
     },
     flags: ['scripts-present', 'pipe-to-shell', 'injection-phrase'],
-    total: 53.98,
+    total: 53.65,
   },
   {
     signals: {
@@ -2189,7 +2238,7 @@ const expectedScores = [
       namespaceMatches: true,
     },
     flags: ['mcp-remote', 'mcp-secrets-required'],
-    total: 64.86,
+    total: 79.86,
   },
 ];
 
@@ -2315,8 +2364,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '3.0.0', total: 54 },
-        { date: '2027-02-10', rubric: '3.0.0', total: 52 },
+        { date: '2026-11-16', rubric: '3.3.0', total: 54 },
+        { date: '2027-02-10', rubric: '3.3.0', total: 52 },
       ],
     },
   });
@@ -2346,14 +2395,14 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 2,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 6, skill: 9, 'mcp-server': 4 },
+    schemaVersions: { ...versions(2), plugin: 8, skill: 12, 'mcp-server': 4 },
     rubricVersions: {
       marketplace: '1.1.0',
-      plugin: '3.1.0',
-      skill: '3.0.0',
-      agent: '1.1.0',
-      hook: '1.1.0',
-      'mcp-server': '2.0.0',
+      plugin: '3.2.0',
+      skill: '3.3.0',
+      agent: '2.0.0',
+      hook: '2.0.0',
+      'mcp-server': '3.0.0',
       'output-style': '1.1.0',
     },
     sources: [

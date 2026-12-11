@@ -5,6 +5,7 @@ import type { ItemRecord } from '../data-types.ts';
 import { kindPaths } from '../vocabulary.ts';
 import { CopyableCode } from './CopyableCode.tsx';
 import { InstallSection } from './InstallSection.tsx';
+import './catalog.ts';
 
 type CopyFrom = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['copyFrom']>;
 

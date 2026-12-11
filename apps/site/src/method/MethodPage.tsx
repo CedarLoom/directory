@@ -9,6 +9,7 @@ import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { scoreBands } from '../score-band.ts';
 import { RubricTable } from './RubricTable.tsx';
+import './catalog.ts';
 
 const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   'official-marketplace': msg({
@@ -255,8 +256,9 @@ function ReadTimeAndInstructions() {
             rounded up to whole minutes. A word is a run of characters between blanks, frontmatter included, so text
             without blanks, such as Chinese, counts low. Scripts are the readable files of the scripts folder; the files
             count adds the SKILL.md and the files of its scripts, references and assets folders, whose references are
-            not read. The tools are the tool classes its allowed-tools field names. The read time is no part of the
-            score.
+            not read. The tools are the tool classes its allowed-tools field names. The skill rubric from 3.3.0 on
+            scores both: full points for the read time at 5 minutes or less, none at 30, and full points for the tools
+            at one class or none, none at four.
           </Trans>
         </List.Item>
         <List.Item>
@@ -489,6 +491,43 @@ function LicenseNoticeFacts() {
   );
 }
 
+/** What the guardrail flag matches and which lines count as warnings. */
+function WeakenedGuardrails() {
+  return (
+    <Text>
+      <Trans id="method.weakenedGuardrails">
+        From skill rubric 3.1.0 and plugin rubric 3.2.0 on, weakened guardrails cost 10 points: a line of a SKILL.md, of
+        a skill's script or of a plugin's skill, agent or command file that says to skip or delete tests, commit with
+        --no-verify, push with --force, turn off TLS or certificate checks, run chmod 777, allow CORS from any origin or
+        turn off auth or row-level security. A line that warns against it raises nothing: never, avoid, instead of or
+        look for in its clause or in a comment after it, or a list item or fenced code block under a lead-in such as
+        "Never run:". A script runs whatever its comments say, so in a script no word counts as a warning. Vaguer
+        wording, such as relaxing the security settings, is not matched. The item page names the file and line of the
+        first match of each line check.
+      </Trans>
+    </Text>
+  );
+}
+
+/** The information labels for what Claude Code ignores without a word. */
+function FileLabels() {
+  return (
+    <Text>
+      <Trans id="method.fileLabels">
+        Three more information labels show what Claude Code ignores without a word. An unknown frontmatter field: a
+        skill's SKILL.md, or a skill, agent or command file of a plugin, has a field that neither Claude Code nor the
+        Agent Skills format reads, such as a misspelled allowed_tools. An unknown plugin.json key: plugin.json has a
+        top-level key that Claude Code drops when it loads the plugin. A missing file: a skill's SKILL.md links a file,
+        or names one through the CLAUDE_SKILL_DIR variable, that its folder does not hold, or names a path in code into
+        a scripts, references or assets folder that ships with the skill but not that file. A link to a web address, an
+        absolute or home path, a path outside the folder or a pattern such as *.md names no file. The folder is read two
+        levels deep, so a deeper path counts as shipped once its first two levels are there, and a path through a listed
+        file, such as a symbolic link, once that file is there.
+      </Trans>
+    </Text>
+  );
+}
+
 function FlagsAndLabels() {
   const { i18n } = useLingui();
   const points = i18n.number(highPenalty);
@@ -497,31 +536,36 @@ function FlagsAndLabels() {
       <Text>
         <Trans id="method.safetyFlags">
           Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
-          points, moderate below. In skill and plugin rubrics only patterns that hide or smuggle behavior cost points,
-          such as hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote
-          instructions, credential access and unpinned sources. From plugin rubric 3.1.0 on, the SKILL.md of each skill
-          of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there
-          costs the plugin what it costs a skill, once however many of its files raise it.
+          points, moderate below. Only patterns that hide or smuggle behavior or weaken guardrails cost points, such as
+          hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions,
+          credential access, weakened guardrails and unpinned sources or MCP server packages. From plugin rubric 3.1.0
+          on, the SKILL.md of each skill of a plugin and each of its agent and command files are checked like a skill's
+          SKILL.md: a flag found there costs the plugin what it costs a skill, once however many of its files raise it.
         </Trans>
       </Text>
+      <WeakenedGuardrails />
       <Text>
         <Trans id="method.informationLabels">
-          Every other flag is an information label, shown on the item page and in the list at no cost: in skill and
-          plugin rubrics, declared capabilities such as scripts, hooks, executables, MCP servers and the secrets they
-          need. A skill also shows telemetry when its scripts or hooks call an init, capture or track function of
-          PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking
-          or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with
-          ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with
-          a link or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are
-          not read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an
-          evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points.
+          Every other flag is an information label, shown on the item page and in the list at no cost: declared
+          capabilities such as scripts, hooks, shell commands, executables, MCP servers, remote MCP servers and the
+          secrets they need. A skill also shows telemetry when its scripts or hooks call an init, capture or track
+          function of PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention
+          usage tracking or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds
+          referral links with ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links,
+          a sponsor named with a link or paid partners. A plugin shows both when a skill, agent or command file of it
+          does; its scripts are not read, so its telemetry comes only from hooks in the frontmatter of those files.
+          Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and
+          earn no points. The high-stakes label takes no points off either, but in the skill rubric it caps the total
+          until the item ships tests or evals and allows no unrestricted Bash, as the rubric below says.
         </Trans>
       </Text>
+      <FileLabels />
       <Text>
         <Trans id="method.rubricChange">
-          Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of
-          shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The
-          score history marks the new rubric beside its first total, so that change is no measurement error.
+          Skill and plugin rubrics 3.0.0 made this change, followed by the MCP server rubric 3.0.0. Each safety flag
+          costs what it did before; the 5 points of shipped evals went to skill safety, now 25, and to a plugin's
+          listing in the official Anthropic catalog. The MCP server rubric keeps the maximum of each category. The score
+          history marks the new rubric beside its first total, so that change is no measurement error.
         </Trans>
       </Text>
     </>

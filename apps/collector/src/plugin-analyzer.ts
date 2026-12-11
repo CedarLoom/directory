@@ -1,5 +1,5 @@
 import { itemName, maxComponentNames, pluginRecord, versionLabel } from '@directory/contracts';
-import { readFrontmatter } from '@directory/scoring';
+import { readFrontmatter, unknownFields, unknownManifestKeys } from '@directory/scoring';
 import { z } from 'zod';
 import { agentTools } from './agent-analyzer.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -236,7 +236,7 @@ export function componentDocuments(
  * The checks of a standalone skill's SKILL.md over each file; a line check finds the first line of the first file that
  * raises its flag, so a flag of several files counts once.
  */
-function checkInstructions(files: readonly SkillFile[]): InstructionChecks {
+function checkInstructions(files: readonly InstructionFile[]): InstructionChecks {
   const checks = files.map(({ text }) => textChecks(text));
   // Without scripts, every finding is in the text given as the SKILL.md.
   const found = files.flatMap(({ path, text }) =>
@@ -246,18 +246,31 @@ function checkInstructions(files: readonly SkillFile[]): InstructionChecks {
     hiddenUnicode: checks.some((check) => check.hiddenUnicode),
     pipeToShell: checks.some((check) => check.pipeToShell),
     permissionBypass: checks.some((check) => check.permissionBypass),
+    unknownFields: files.some(
+      ({ text, format }) => format !== undefined && unknownFields(readFrontmatter(text), format).length > 0,
+    ),
     findings: lineFlags.flatMap((flag) => found.find((finding) => finding.flag === flag) ?? []),
   };
 }
+
+/** An instruction file with the front matter format of a skill or command file or of an agent file; a command given inline has none. */
+type InstructionFile = SkillFile & { format?: 'skill' | 'agent' };
 
 /**
  * The text of each skill, agent and command file of the plugin that `reads` holds, and of each valid command an object
  * map gives inline, by the manifest path and its key.
  */
-function instructionTexts(plugin: PluginManifest, directories: Inspection['directories'], reads: ComponentReads) {
+function instructionTexts(
+  plugin: PluginManifest,
+  directories: Inspection['directories'],
+  reads: ComponentReads,
+): InstructionFile[] {
+  const agents = new Set(agentFilesOf(componentItems(plugin, reads)));
   const files = componentDocuments(plugin, directories, reads).flatMap((path) => {
     const text = reads.texts.get(path);
-    return text === undefined ? [] : [{ path, text }];
+    return text === undefined
+      ? []
+      : [{ path, text, format: agents.has(path) ? ('agent' as const) : ('skill' as const) }];
   });
   const given = Object.entries(isObject(plugin.commands) ? plugin.commands : {}).flatMap(([key, entry]) => {
     const content = validCommand(entry) ? commandEntry.parse(entry).content : undefined;
@@ -265,6 +278,12 @@ function instructionTexts(plugin: PluginManifest, directories: Inspection['direc
   });
   return [...files, ...given];
 }
+
+const rawManifest = jsonText.pipe(z.record(z.string(), z.unknown()));
+
+/** Whether plugin.json has a top-level key that Claude Code strips, read from its text as the manifest schema strips it too. */
+const strippedKeys = (file: string | undefined): boolean =>
+  file !== undefined && unknownManifestKeys(rawManifest.parse(file)).length > 0;
 
 /** The source files of the valid commands of an object map, else the command files at the locations. */
 function commandFiles(plugin: PluginManifest, reads: ComponentReads, locations: readonly string[]): string[] {
@@ -453,10 +472,9 @@ export function analyzePlugin(
   const version = versionLabel.safeParse(plugin.version);
   const { experimentalValues, folders, configs } = manifestLocations(plugin);
   const texts = (paths: readonly string[]) => configTexts(files, reads, paths);
-  const hookFiles = texts(configs.hooks);
   const inlineHooks = inline(plugin.hooks);
   // Hooks in plugin.json run like those in hook files; a malformed one throws, so the plugin gets no record.
-  const hookConfigs = [...hookFiles.map(hookEvents), ...inlineHooks.map(inlineHookEvents)].filter(
+  const hookConfigs = [...texts(configs.hooks).map(hookEvents), ...inlineHooks.map(inlineHookEvents)].filter(
     (config) => config !== undefined,
   );
   const parsed = (paths: readonly string[]) => texts(paths).map((file) => jsonText.parse(file));
@@ -492,6 +510,7 @@ export function analyzePlugin(
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),
     instructionChecks: checkInstructions(instructionTexts(plugin, directories, reads)),
+    unknownManifestKeys: strippedKeys(files.manifest),
     ...mcpFacts(plugin, serverList),
   };
 }

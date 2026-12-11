@@ -6,6 +6,7 @@ import { codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.
 import type { ListFilters as Filters } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
+import './catalog.ts';
 
 interface Props {
   filters: Filters;

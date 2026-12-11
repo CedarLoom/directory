@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
+import './catalog.ts';
 import { CopyableCode } from './CopyableCode.tsx';
 
 type Skill = Extract<ItemRecord, { kind: 'skill' }>;

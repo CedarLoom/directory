@@ -3,6 +3,7 @@ import { List, Text, Title } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
 import { instructionTypeLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import './catalog.ts';
 
 type Skill = Extract<ItemRecord, { kind: 'skill' }>;
 type Line = NonNullable<Skill['instructions']>['lines'][number];

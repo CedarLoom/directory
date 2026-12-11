@@ -550,9 +550,19 @@ function skillInput(
   if (read === undefined || text === undefined) return undefined;
   // An internal skill stays out of the index, as the skills CLI does not show it, and frees its place.
   if (internalSkill(text)) return 'refused';
-  const { folders, scripts, tests, licenseFiles } = read;
+  const { folders, entries, scripts, tests, licenseFiles } = read;
   return {
-    input: { kind: 'skill', candidate, facts, text, scripts, folders, tests, licenseFile: licenseFiles.length > 0 },
+    input: {
+      kind: 'skill',
+      candidate,
+      facts,
+      text,
+      scripts,
+      folders,
+      entries,
+      tests,
+      licenseFile: licenseFiles.length > 0,
+    },
     location,
     licenseFiles,
   };
@@ -1098,7 +1108,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 12,
+    schemaVersion: 13,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,

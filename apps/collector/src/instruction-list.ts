@@ -1,9 +1,9 @@
 import { type instructionType, maxInstructionEntries } from '@directory/contracts';
-import { mapBlock } from '@directory/scoring';
+import { fencedBlocks, mapBlock } from '@directory/scoring';
 import type { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { recordPath } from './instruction-changes.ts';
-import { checkedLength, fencedBlocks, linesOf, type SkillFile } from './skill-safety.ts';
+import { checkedLength, linesOf, type SkillFile } from './skill-safety.ts';
 
 type InstructionType = z.infer<typeof instructionType>;
 

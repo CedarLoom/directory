@@ -2,13 +2,16 @@ import { contentHash, type Rubric, rubricFile } from '@directory/contracts';
 import { z } from 'zod';
 import agent from '../../../rubrics/agent/1.0.0.json' with { type: 'json' };
 import agent110 from '../../../rubrics/agent/1.1.0.json' with { type: 'json' };
+import agent200 from '../../../rubrics/agent/2.0.0.json' with { type: 'json' };
 import hook from '../../../rubrics/hook/1.0.0.json' with { type: 'json' };
 import hook110 from '../../../rubrics/hook/1.1.0.json' with { type: 'json' };
+import hook200 from '../../../rubrics/hook/2.0.0.json' with { type: 'json' };
 import lockFile from '../../../rubrics/lock.json' with { type: 'json' };
 import marketplace from '../../../rubrics/marketplace/1.0.0.json' with { type: 'json' };
 import marketplace110 from '../../../rubrics/marketplace/1.1.0.json' with { type: 'json' };
 import mcpServer from '../../../rubrics/mcp-server/1.0.0.json' with { type: 'json' };
 import mcpServer200 from '../../../rubrics/mcp-server/2.0.0.json' with { type: 'json' };
+import mcpServer300 from '../../../rubrics/mcp-server/3.0.0.json' with { type: 'json' };
 import outputStyle from '../../../rubrics/output-style/1.0.0.json' with { type: 'json' };
 import outputStyle110 from '../../../rubrics/output-style/1.1.0.json' with { type: 'json' };
 import plugin from '../../../rubrics/plugin/1.0.0.json' with { type: 'json' };
@@ -19,6 +22,7 @@ import plugin140 from '../../../rubrics/plugin/1.4.0.json' with { type: 'json' }
 import plugin200 from '../../../rubrics/plugin/2.0.0.json' with { type: 'json' };
 import plugin300 from '../../../rubrics/plugin/3.0.0.json' with { type: 'json' };
 import plugin310 from '../../../rubrics/plugin/3.1.0.json' with { type: 'json' };
+import plugin320 from '../../../rubrics/plugin/3.2.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
 import skill200 from '../../../rubrics/skill/2.0.0.json' with { type: 'json' };
@@ -26,6 +30,9 @@ import skill210 from '../../../rubrics/skill/2.1.0.json' with { type: 'json' };
 import skill220 from '../../../rubrics/skill/2.2.0.json' with { type: 'json' };
 import skill230 from '../../../rubrics/skill/2.3.0.json' with { type: 'json' };
 import skill300 from '../../../rubrics/skill/3.0.0.json' with { type: 'json' };
+import skill310 from '../../../rubrics/skill/3.1.0.json' with { type: 'json' };
+import skill320 from '../../../rubrics/skill/3.2.0.json' with { type: 'json' };
+import skill330 from '../../../rubrics/skill/3.3.0.json' with { type: 'json' };
 
 /** `rubrics/lock.json`: the content hash of each released rubric file by its path under `rubrics/`. */
 const lock = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
@@ -51,12 +58,15 @@ const released = lockedRubrics(
   {
     'agent/1.0.0.json': agent,
     'agent/1.1.0.json': agent110,
+    'agent/2.0.0.json': agent200,
     'hook/1.0.0.json': hook,
     'hook/1.1.0.json': hook110,
+    'hook/2.0.0.json': hook200,
     'marketplace/1.0.0.json': marketplace,
     'marketplace/1.1.0.json': marketplace110,
     'mcp-server/1.0.0.json': mcpServer,
     'mcp-server/2.0.0.json': mcpServer200,
+    'mcp-server/3.0.0.json': mcpServer300,
     'output-style/1.0.0.json': outputStyle,
     'output-style/1.1.0.json': outputStyle110,
     'plugin/1.0.0.json': plugin,
@@ -67,6 +77,7 @@ const released = lockedRubrics(
     'plugin/2.0.0.json': plugin200,
     'plugin/3.0.0.json': plugin300,
     'plugin/3.1.0.json': plugin310,
+    'plugin/3.2.0.json': plugin320,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
     'skill/2.0.0.json': skill200,
@@ -74,6 +85,9 @@ const released = lockedRubrics(
     'skill/2.2.0.json': skill220,
     'skill/2.3.0.json': skill230,
     'skill/3.0.0.json': skill300,
+    'skill/3.1.0.json': skill310,
+    'skill/3.2.0.json': skill320,
+    'skill/3.3.0.json': skill330,
   },
   lockFile,
 );

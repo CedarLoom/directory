@@ -1,3 +1,4 @@
+import type { FolderEntry } from '@directory/scoring';
 import { z } from 'zod';
 import { type AliasedQuery, queryEach } from './github-graphql.ts';
 import type { GitHubLocation } from './github-location.ts';
@@ -12,7 +13,7 @@ const subdirectory = z.object({
       z.object({
         name: z.string(),
         type: z.string(),
-        object: z.object({ entries: z.array(z.object({ type: z.string() })).optional() }).nullable(),
+        object: z.object({ entries: z.array(z.object({ name: z.string(), type: z.string() })).optional() }).nullable(),
       }),
     )
     .optional(),
@@ -34,6 +35,8 @@ export interface SkillFolders {
 export interface ItemFile {
   file: FileRead;
   folders: SkillFolders;
+  /** The location's files and folders and those of each folder in it. */
+  entries: FolderEntry[];
   /** The texts of the files in the location's scripts folder; a binary file or one over the size cap is left out. */
   scripts: SkillFile[];
   /** The location holds an evals, tests or test folder. */
@@ -58,6 +61,14 @@ function folders(directory: z.infer<typeof subdirectory> | null | undefined): Sk
   return { scripts: count('scripts'), references: count('references'), assets: count('assets') };
 }
 
+function folderEntries(directory: z.infer<typeof subdirectory> | null | undefined): FolderEntry[] {
+  return (directory?.entries ?? []).flatMap(({ name, type, object }) =>
+    [{ path: name, type }].concat(
+      (object?.entries ?? []).map((entry) => ({ path: `${name}/${entry.name}`, type: entry.type })),
+    ),
+  );
+}
+
 function scriptTexts(folder: z.infer<typeof scriptFolder> | null | undefined): SkillFile[] {
   return (folder?.entries ?? []).flatMap(({ name, type, object }) => {
     if (type !== 'blob') return [];
@@ -69,7 +80,8 @@ function scriptTexts(folder: z.infer<typeof scriptFolder> | null | undefined): S
 
 /**
  * The query that reads one file of each location, such as a skill's SKILL.md or a README, 25 to a query.
- * With `folders` it also counts the files in the location's scripts, references and assets folders and looks for tests;
+ * With `folders` it also lists the location's files and folders two levels deep, counts the files in its scripts,
+ * references and assets folders and looks for tests;
  * with `skill` it also reads the files of the scripts folder.
  */
 export function itemFilesQuery(
@@ -79,7 +91,7 @@ export function itemFilesQuery(
   const withScripts = reads === 'skill';
   const folderField = (variable: (name: string) => string) =>
     withFolders
-      ? `directory: object(expression: ${variable('directory')}) { ... on Tree { entries { name type object { ... on Tree { entries { type } } } } } }`
+      ? `directory: object(expression: ${variable('directory')}) { ... on Tree { entries { name type object { ... on Tree { entries { name type } } } } } }`
       : '';
   const scriptsField = (variable: (name: string) => string) =>
     withScripts
@@ -116,6 +128,7 @@ export function itemFile(raw: unknown): ItemFile {
   return {
     file: fileRead(read?.file),
     folders: folders(read?.directory),
+    entries: folderEntries(read?.directory),
     scripts: scriptTexts(read?.scripts),
     tests,
     licenseFiles: licenseFileNames(entries),

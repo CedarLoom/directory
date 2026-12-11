@@ -1,5 +1,5 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
-import type { pluginFileSignals, Scorable, skillFileSignals } from '@directory/scoring';
+import { type pluginFileSignals, readMinutes, type Scorable, type skillFileSignals } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 import { type Flagged, lineFlags } from './skill-safety.ts';
@@ -24,6 +24,8 @@ export interface InstructionChecks {
   hiddenUnicode: boolean;
   pipeToShell: boolean;
   permissionBypass: boolean;
+  /** A front matter field that Claude Code does not read. */
+  unknownFields: boolean;
   findings: readonly Flagged[];
 }
 
@@ -37,15 +39,32 @@ function instructionChecks(checks: InstructionChecks) {
 }
 
 export function skillAssessment(
-  facts: InstructionChecks & { scripts: number; tests: boolean; unrestrictedBash: boolean },
+  facts: InstructionChecks & {
+    scripts: number;
+    tests: boolean;
+    unrestrictedBash: boolean;
+    highStakes: boolean;
+    missingFiles: boolean;
+    words: number;
+    scriptLines: number;
+    allowedTools: readonly string[];
+  },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
   return {
-    signals: { ...fileSignals, testsShipped: facts.tests },
+    signals: {
+      ...fileSignals,
+      testsShipped: facts.tests,
+      readMinutes: readMinutes(facts),
+      toolClasses: facts.allowedTools.length,
+    },
     flags: raised([
       ['scripts-present', facts.scripts > 0],
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],
       ...instructionChecks(facts),
+      ['high-stakes', facts.highStakes],
+      ['unknown-frontmatter-field', facts.unknownFields],
+      ['missing-file', facts.missingFiles],
     ]),
   };
 }
@@ -88,6 +107,8 @@ export interface PluginFacts {
   mcpHeadersHelper: boolean;
   /** The checks of the text of the plugin's skill, agent and command files. */
   instructionChecks: InstructionChecks;
+  /** plugin.json has a top-level key that Claude Code strips. */
+  unknownManifestKeys: boolean;
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
 }
@@ -136,6 +157,8 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ...instructionChecks(facts.instructionChecks),
       ['install-command-source', facts.source.kind === 'command'],
       ['unpinned-source', facts.source.pin === 'none'],
+      ['unknown-frontmatter-field', facts.instructionChecks.unknownFields],
+      ['unknown-manifest-key', facts.unknownManifestKeys],
     ]),
   };
 }

@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { Button, CopyButton, Group } from '@mantine/core';
+import './catalog.ts';
 
 /** Code to paste elsewhere, with a button that copies it; `label` names the code for assistive technology. */
 export function CopyableCode({ code, label }: { code: string; label: string }) {

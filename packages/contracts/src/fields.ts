@@ -132,17 +132,28 @@ const flags = [
   'remote-instruction',
   'credential-access',
   'prompt-capture',
+  'weakens-guardrails',
   'telemetry',
   'paid-promotion',
   'agent-inherits-all-tools',
   'install-command-source',
   'unpinned-source',
   'listed-official-marketplace',
+  'high-stakes',
+  'unknown-frontmatter-field',
+  'unknown-manifest-key',
+  'missing-file',
 ] as const;
 export const flag = z.enum(flags);
+// `high-stakes` labels a skill's topic and `missing-file` its folder: only a skill record holds them.
+export const pluginFlag = flag.exclude(['high-stakes', 'missing-file']);
+// `unknown-manifest-key` labels a plugin.json: only a plugin record holds it.
+export const skillFlag = flag.exclude(['unknown-manifest-key']);
+// The flags of instruction text, which a flagged line may hold; the file labels mark no line.
+export const instructionFlag = pluginFlag.exclude(['unknown-frontmatter-field', 'unknown-manifest-key']);
 // The information labels of a skill's and a plugin's instruction text: no record of another kind and no flagged line of
 // a change holds them.
-export const commonFlag = flag.exclude(['telemetry', 'paid-promotion']);
+export const commonFlag = instructionFlag.exclude(['telemetry', 'paid-promotion']);
 
 export const licenseClass = z.enum(['permissive', 'copyleft', 'source-available', 'none']);
 export const fitLabel = z.enum(['complements', 'overlaps', 'may-conflict', 'not-assessed']);

@@ -1,3 +1,4 @@
+import { readMinutes } from '@directory/scoring/read-time';
 import { informationLabels, safetyFlags } from '@directory/scoring/score';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
@@ -19,16 +20,31 @@ import {
   toolClassLabels,
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
-import { readMinutes } from './read-time.ts';
+import './catalog.ts';
 
-/** Each safety flag with its severity under the rubric that scored the item, the most serious first. */
-function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric | undefined }) {
+type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'plugin' | 'skill' }>['flagLines']>[number];
+
+const flagLines = (record: ItemRecord) => ('flagLines' in record ? (record.flagLines ?? []) : []);
+
+/** Where a line check matched: the file and the line. */
+function FlagLineAt({ file, line }: FlagLine) {
+  return (
+    <Text span size="sm" c="dimmed" display="block">
+      <Trans id="item.flagLine">
+        {file}, line {line}
+      </Trans>
+    </Text>
+  );
+}
+
+/** Each safety flag with its severity under the rubric that scored the item, the most serious first, and where it matched. */
+function Flags({ record, rubric }: { record: ItemRecord; rubric: Rubric | undefined }) {
   const { i18n } = useLingui();
   // An item without a score has no safety flags: every flag is an information label.
   const graded =
     rubric === undefined
       ? []
-      : safetyFlags(flags, rubric)
+      : safetyFlags(record.flags, rubric)
           .map((flag) => ({ flag, severity: flagSeverity(flag, rubric) }))
           .toSorted((a, b) => severityOrder.indexOf(a.severity) - severityOrder.indexOf(b.severity));
   return (
@@ -42,12 +58,18 @@ function Flags({ flags, rubric }: { flags: ItemRecord['flags']; rubric: Rubric |
         </Text>
       ) : (
         <ul className="flag-list" role="list">
-          {graded.map(({ flag, severity }) => (
-            <li key={flag}>
-              <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
-              <span>{i18n._(flagLabels[flag])}</span>
-            </li>
-          ))}
+          {graded.map(({ flag, severity }) => {
+            const at = flagLines(record).find((found) => found.flag === flag);
+            return (
+              <li key={flag}>
+                <SeverityBadge severity={severity}>{i18n._(severityLabels[severity])}</SeverityBadge>
+                <span>
+                  {i18n._(flagLabels[flag])}
+                  {at !== undefined && <FlagLineAt {...at} />}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
       <Text size="sm" c="dimmed">
@@ -72,12 +94,18 @@ function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rub
         <Trans id="item.labelsHeading">Information</Trans>
       </Title>
       <ul className="flag-list" role="list">
-        {labels.map((flag) => (
-          <li key={flag}>
-            {info}
-            <span>{i18n._(flagLabels[flag])}</span>
-          </li>
-        ))}
+        {labels.map((flag) => {
+          const at = flagLines(record).find((found) => found.flag === flag);
+          return (
+            <li key={flag}>
+              {info}
+              <span>
+                {i18n._(flagLabels[flag])}
+                {at !== undefined && <FlagLineAt {...at} />}
+              </span>
+            </li>
+          );
+        })}
         {tests && (
           <li>
             {info}
@@ -88,7 +116,10 @@ function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rub
         )}
       </ul>
       <Text size="sm" c="dimmed">
-        <Trans id="item.labelsNote">What the item declares or ships. A label costs no points.</Trans>
+        <Trans id="item.labelsNote">
+          What the item declares, ships or is about. A label takes no points off; a high-stakes item needs shipped tests
+          or evals and no unrestricted Bash to reach the high band.
+        </Trans>
       </Text>
     </section>
   );
@@ -351,7 +382,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
           <CodexSupport kind={record.kind} />
         )}
       </dl>
-      <Flags flags={record.flags} rubric={rubric} />
+      <Flags record={record} rubric={rubric} />
       <InformationLabels record={record} rubric={rubric} />
     </aside>
   );

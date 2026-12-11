@@ -4,6 +4,7 @@ import type { HistoryFile, ItemRecord } from '../data-types.ts';
 import { githubRepository } from '../github-repository.ts';
 import { flagLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import './catalog.ts';
 
 type Rating = NonNullable<Extract<ItemRecord, { kind: 'skill' }>['sinceLastRating']>;
 
