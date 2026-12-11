@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/CedarLoom/directory/compare/v0.6.0...v0.7.0) (2026-12-11)
+
+
+### Features
+
+* review each skill's SKILL.md by the summary model and show it on the item page ([#269](https://github.com/CedarLoom/directory/issues/269)) ([b558e78](https://github.com/CedarLoom/directory/commit/b558e785696fbfb591e05e213c48d56451f2c14a))
+* show a skill's read time, instruction list and an Adapt it prompt, and score short, narrow skills higher ([#268](https://github.com/CedarLoom/directory/issues/268)) ([102cbb9](https://github.com/CedarLoom/directory/commit/102cbb97a36ef48a4e31da2af6556f67cd02cd8d))
+
 ## [0.6.0](https://github.com/CedarLoom/directory/compare/v0.5.0...v0.6.0) (2026-12-10)
 
 
