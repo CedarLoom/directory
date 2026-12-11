@@ -63,9 +63,9 @@ function skillMdInstructions(text: string): Instruction[] {
   const lines = linesOf('SKILL.md', text);
   const blocks = fencedBlocks(lines);
   const field = mapBlock(text, 'allowed-tools');
-  // YAML allows the items of a block list at the key's column, where the block of `mapBlock` ends.
+  // YAML allows block list items at the key's column, where `mapBlock` ends; read on over them and their indented lines.
   const after = lines.slice(field.at(-1)?.line ?? lines.length);
-  const end = after.findIndex((entry) => !/^(?:-(?:[ \t]|$)|[ \t]*(?:#|$))/.test(entry.text));
+  const end = after.findIndex((entry) => !/^(?:-(?:[ \t]|$)|[ \t#]|$)/.test(entry.text));
   const tools = new Set(
     [...field, ...after.slice(0, end === -1 ? undefined : end)]
       .filter((entry) => toolValue.test(entry.text))

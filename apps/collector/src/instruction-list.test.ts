@@ -91,6 +91,7 @@ it.each([
 
 it('reads an allowed-tools list at the first column and no empty list', () => {
   expect(typesAt('---\nallowed-tools:\n- Read\n---\n', 3)).toEqual(['tool-request']);
+  expect(typesAt('---\nallowed-tools:\n- Bash\n  (git log:*)\n- Read\n---\n', 5)).toEqual(['tool-request']);
   expect(instructionList('---\nallowed-tools: []\n---\n', []).counts['tool-request']).toBe(0);
   expect(instructionList('---\nallowed-tools: ~\n---\n', []).counts['tool-request']).toBe(0);
 });
