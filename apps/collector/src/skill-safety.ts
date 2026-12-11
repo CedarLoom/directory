@@ -126,9 +126,9 @@ const codeSpan = /`([^`]+)`/g;
 
 // shortcut: a check reads the first 2,000 characters of a line, which bounds backtracking on crafted text; text past them
 // on one line goes unchecked.
-const checkedLength = 2000;
+export const checkedLength = 2000;
 
-function linesOf(file: string, text: string): Line[] {
+export function linesOf(file: string, text: string): Line[] {
   return text.split('\n').map((line, index) => ({ file, line: index + 1, text: line }));
 }
 

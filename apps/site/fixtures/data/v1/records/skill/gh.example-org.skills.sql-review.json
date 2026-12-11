@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 10,
+  "schemaVersion": 12,
   "id": "gh.example-org.skills.sql-review",
   "kind": "skill",
   "name": "sql-review",
@@ -67,7 +67,9 @@
     "licenseField": true,
     "metadataTokens": 160,
     "bodyTokens": 6200,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 28,
+    "toolClasses": 2
   },
   "flags": ["remote-instruction", "high-stakes"],
   "tags": ["review", "data"],
@@ -79,9 +81,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 74,
+    "total": 72.15,
     "parts": [
       {
         "signal": "stars",
@@ -150,8 +152,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 6.44,
-        "max": 7
+        "points": 3.68,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0.16,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 0.67,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -164,6 +176,58 @@
   "changedAt": "2026-11-16",
   "frontmatterFields": ["name", "description", "license", "allowed-tools"],
   "bodyLines": 210,
+  "words": 4300,
+  "scriptLines": 120,
+  "instructions": {
+    "counts": {
+      "command": 3,
+      "url": 2,
+      "file-write": 1,
+      "tool-request": 2
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 5
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 6
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 14
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 32
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 40
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 40
+      },
+      {
+        "type": "url",
+        "path": "scripts/lint.sh",
+        "line": 12
+      }
+    ]
+  },
   "tokens": {
     "metadata": 160,
     "body": 6200

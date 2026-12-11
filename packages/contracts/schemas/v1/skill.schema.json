@@ -16,9 +16,10 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `review`; the collector writes 12."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; the collector writes 13."
     },
     "id": {
       "type": "string",
@@ -688,6 +689,97 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
+    },
+    "words": {
+      "description": "The words of the SKILL.md, frontmatter included: runs of non-blank characters.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "scriptLines": {
+      "description": "The non-blank lines of the scripts folder files the collector read, which leaves out binary files.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "url": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "file-write": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "tool-request": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "command",
+            "url",
+            "file-write",
+            "tool-request"
+          ],
+          "additionalProperties": false
+        },
+        "lines": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "command",
+                  "url",
+                  "file-write",
+                  "tool-request"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^(?:\\.\\/)?(?:(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+(?:\\/(?!\\.\\.?(?:\\/|$))[A-Za-z0-9._-]+)*\\/?)?$",
+                "description": "The file in the skill folder, such as `SKILL.md` or `scripts/run.sh`."
+              },
+              "line": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "type",
+              "path",
+              "line"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The first hundred, by file (SKILL.md, then the scripts in code unit order), line and type, as the line patterns the Method page describes find them; the lines' text stays in the repository."
+        }
+      },
+      "required": [
+        "counts",
+        "lines"
+      ],
+      "additionalProperties": false,
+      "description": "The lines of the SKILL.md and scripts that run a command, name a URL, write a file or request a tool."
     },
     "tokens": {
       "type": "object",

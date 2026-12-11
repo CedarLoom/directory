@@ -35,8 +35,9 @@ import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
 import { receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
-import { analyzeSkill } from './skill-analyzer.ts';
+import { analyzeSkill, readSize } from './skill-analyzer.ts';
 import { instructionFiles, instructionHash } from './instruction-changes.ts';
+import { instructionList } from './instruction-list.ts';
 import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
 export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
@@ -259,8 +260,9 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     tags: input.candidate.location.path === '' ? input.facts.topics : [],
     body: frontmatter.body,
   });
+  const size = readSize(input.text, input.scripts);
   const assessment = skillAssessment(
-    { ...analysis, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
+    { ...analysis, ...size, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
     // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
     skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
   );
@@ -268,7 +270,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 12,
+      schemaVersion: 13,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -277,6 +279,8 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
         owner: 'skill',
       }),
       ...facts,
+      ...size,
+      instructions: instructionList(input.text, input.scripts),
       files: input.folders,
       flagLines: flagLines(findings),
       ...copyFrom(input.candidate.location, input.facts.maintenance?.headSha),

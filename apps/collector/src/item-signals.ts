@@ -1,5 +1,5 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
-import type { pluginFileSignals, Scorable, skillFileSignals } from '@directory/scoring';
+import { type pluginFileSignals, readMinutes, type Scorable, type skillFileSignals } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
 import type { McpServerFacts } from './mcp-server-analyzer.ts';
 import { type Flagged, lineFlags } from './skill-safety.ts';
@@ -45,11 +45,19 @@ export function skillAssessment(
     unrestrictedBash: boolean;
     highStakes: boolean;
     missingFiles: boolean;
+    words: number;
+    scriptLines: number;
+    allowedTools: readonly string[];
   },
   fileSignals: ReturnType<typeof skillFileSignals>,
 ): Assessment {
   return {
-    signals: { ...fileSignals, testsShipped: facts.tests },
+    signals: {
+      ...fileSignals,
+      testsShipped: facts.tests,
+      readMinutes: readMinutes(facts),
+      toolClasses: facts.allowedTools.length,
+    },
     flags: raised([
       ['scripts-present', facts.scripts > 0],
       ['allowed-tools-unrestricted-bash', facts.unrestrictedBash],

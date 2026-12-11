@@ -9,9 +9,11 @@ import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { ownSite } from '../layout/SiteLinks.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { kindPaths } from '../vocabulary.ts';
+import { AdaptIt } from './AdaptIt.tsx';
 import { AiReview } from './AiReview.tsx';
 import { CopyableCode } from './CopyableCode.tsx';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
+import { Instructions } from './Instructions.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
 import { PluginContents } from './PluginContents.tsx';
 import { PluginInstalls } from './PluginInstalls.tsx';
@@ -134,8 +136,8 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
 
 /**
  * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents or a skill's install commands, what changed since its last rating, a skill's AI review, why it has its score, the score breakdown and history, the badge snippet and
- * its related items. On a narrow screen the sidebar follows the summary.
+ * contents or a skill's install commands and instructions, what changed since its last rating, a skill's AI review, why it has its score, the score
+ * breakdown and history, a skill's Adapt it prompt, the badge snippet and its related items. On a narrow screen the sidebar follows the summary.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -155,9 +157,11 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         <Links links={record.links} />
         <Install item={item} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
+        {record.kind === 'skill' && <Instructions record={record} />}
         <RatingChanges record={record} history={item.history} />
         {record.kind === 'skill' && record.review !== undefined && <AiReview review={record.review} />}
         <ScoreParts item={item} />
+        {record.kind === 'skill' && <AdaptIt record={record} />}
         <BadgeSnippet record={record} />
         <Related items={item.related} />
         <Text size="sm" c="dimmed">

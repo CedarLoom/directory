@@ -28,10 +28,12 @@ export { type HistoryFile, historyFile } from './history.ts';
 export {
   agentRecord,
   hookRecord,
+  instructionType,
   type ItemRecord,
   marketplaceRecord,
   maxChangeEntries,
   maxComponentNames,
+  maxInstructionEntries,
   mcpServerRecord,
   outputStyleRecord,
   pluginRecord,

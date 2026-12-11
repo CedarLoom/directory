@@ -73,7 +73,7 @@ function addedLines(before: readonly string[], after: readonly string[], flagged
 }
 
 // shortcut: scripts whose names are no record path share the entry `scripts/`, so their line numbers mix; name them apart if such names show up.
-const recordPath = (path: string) => (relativePath.safeParse(path).success ? path : 'scripts/');
+export const recordPath = (path: string) => (relativePath.safeParse(path).success ? path : 'scripts/');
 
 /**
  * Where the line checks raise a safety flag on each line of the files, as `<file>:<line>`; a skill's own information

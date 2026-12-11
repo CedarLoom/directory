@@ -40,7 +40,7 @@ function withReview({ record, ...item }: Item): Item {
       toolAccess: { answer: 'yes' as const, reason: 'It asks for no tools.' },
     },
   };
-  return { ...item, record: { ...record, schemaVersion: 12, review } };
+  return { ...item, record: { ...record, schemaVersion: 13, review } };
 }
 
 const meta = {
