@@ -104,6 +104,7 @@ it.each([
   ['echo x # see \\', ['command']],
   ['echo x\\\\', ['command']],
   ['echo x \\', []],
+  ['printf \'%s\\n\' "literal # text" \\', []],
 ])('after the bash line %j reads the next line as %j', (line, types) =>
   expect(typesAt(`\`\`\`bash\n${line}\necho y\n\`\`\``, 3)).toEqual(types),
 );

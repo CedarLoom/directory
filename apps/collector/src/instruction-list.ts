@@ -40,6 +40,8 @@ const proseWrite =
 // A Claude Code tool named as a tool, or an MCP tool by its full name.
 const proseTool =
   /`?\b(?:Bash|Read|Write|Edit|MultiEdit|Glob|Grep|WebFetch|WebSearch|Task|Agent|NotebookEdit|TodoWrite)`?[ \t]+tools?\b|\bmcp__[\w-]+__[\w-]+/;
+// A shell comment; an escaped character or a quoted string, matched first and kept, holds a `#` as text.
+const shellComment = /(\\.|"(?:[^"\\]|\\.)*"|'[^']*')|(?:^|\s)#.*/g;
 // The key line of `allowed-tools` with a value other than an empty list or string or null, or an item of its block list.
 const toolValue = /^allowed-tools:[ \t]*(?!\[[ \t]*\]|""|''|#|(?:~|null)[ \t]*(?:#|$))\S|^[ \t]*-[ \t]+\S/;
 
@@ -82,7 +84,10 @@ function skillMdInstructions(text: string): Instruction[] {
     const shell = isShellBlock(block);
     const command = shell && isStatement(lineText) && !continued;
     // A comment ends at its line, so a backslash in it continues nothing, nor does an escaped backslash.
-    continued = shell && (command || continued) && /(?<!\\)(?:\\\\)*\\\s*$/.test(lineText.replace(/(?:^|\s)#.*/, ''));
+    continued =
+      shell &&
+      (command || continued) &&
+      /(?<!\\)(?:\\\\)*\\\s*$/.test(lineText.replace(shellComment, (_, kept?: string) => kept ?? ''));
     return found('SKILL.md', line, [
       ['command', command],
       ['url', url.test(lineText)],
