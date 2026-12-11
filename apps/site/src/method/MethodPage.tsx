@@ -316,7 +316,7 @@ function Summaries() {
         </List.Item>
         <List.Item>
           <Trans id="method.summaries.wrong">
-            A summary can be wrong. It is no review, and it is not part of the score.
+            A summary can be wrong. It describes the item and judges nothing, and it is not part of the score.
           </Trans>
         </List.Item>
         <List.Item>
@@ -341,18 +341,19 @@ function Reviews() {
       <List>
         <List.Item>
           <Trans id="method.reviews.made">
-            The model that writes a skill's summary also reviews its SKILL.md in the same answer, by five checks, each
-            answered yes, partly or no with one short reason: it states clearly when to use the skill, gives steps or a
-            procedure, includes examples, names its limits or risks, and asks for no more tool access than its task
-            needs. Every skill with a summary can have a review.
+            The model that writes a skill's summary also reviews the first 8,000 bytes of its SKILL.md in the same
+            answer, by five checks, each answered yes, partly or no with one short reason: it states clearly when to use
+            the skill, gives steps or a procedure, includes examples, names its limits or risks, and asks for no more
+            tool access than its task needs. Every skill with a summary can have a review.
           </Trans>
         </List.Item>
         <List.Item>
           <Trans id="method.reviews.checked">
             Each reason follows the rules of a summary; a review with a missing check or a reason that fails them is
-            left out. The item page labels the review as an AI review that can be wrong, with the model and the date. A
-            review is written again when the skill's texts, the model's instructions or the model change, so reviews of
-            different models are never compared or combined.
+            left out, and the skill then has no review until its texts, the model's instructions or the model change.
+            The item page labels the review as an AI review that can be wrong, with the model and the date. A review is
+            written again when the skill's texts, the model's instructions or the model change, so reviews of different
+            models are never compared or combined.
           </Trans>
         </List.Item>
         <List.Item>

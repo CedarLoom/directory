@@ -124,9 +124,12 @@ const checkNames: Record<keyof Checks, string> = {
   limits: 'limits',
   toolAccess: 'tool access',
 };
-const checkLine = /^\**(when to use|steps|examples|limits|tool access)\**\s*:\s*\**(yes|partly|no)\**\s*:\s*(.+)$/i;
+const checkNamePattern = '(?:[-*]\\s+|\\d+[.)]\\s+)?\\**(when to use|steps|examples|limits|tool access)';
+const checkLine = new RegExp(`^${checkNamePattern}\\**\\s*:\\s*\\**\\s*(yes|partly|no)\\**\\s*[:.-]\\s*(.+)$`, 'i');
+// A check name and a colon, which no summary text holds, keep a line out of the summary though the rest is unreadable.
+const checkStart = new RegExp(`^${checkNamePattern}\\**\\s*:`, 'i');
 // The first line is the summary, whatever it holds.
-const isCheckLine = (line: string, index: number) => index > 0 && checkLine.test(line);
+const isCheckLine = (line: string, index: number) => index > 0 && checkStart.test(line);
 
 const sourceNames: Record<ItemKind, string> = {
   plugin: 'README',
@@ -354,7 +357,6 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
   }
 }
 
-/** The record with the last run's summary when its texts and prompt are unchanged, or its dropped answer for the same model. */
 /** The last run's summary while it holds: the same texts and prompt, its fit kept and a skill's reviewer the model. */
 function reusable(
   record: ItemRecord,
@@ -369,6 +371,14 @@ function reusable(
   return record.kind !== 'skill' || summary.model === model ? summary : undefined;
 }
 
+/** The last run's summary, fit and review from the same texts and prompt, which a dropped answer of another model leaves. */
+function sameTexts({ summary, fit, review }: Previous, sourceHash: string): Written {
+  return summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion
+    ? { summary, fit, review }
+    : { summary: undefined, fit: undefined, review: undefined };
+}
+
+/** The record with the last run's summary when its texts and prompt are unchanged, or its dropped answer for the same model. */
 function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
@@ -388,7 +398,7 @@ function unchanged(
     dropped.promptVersion === promptVersion
   ) {
     run.dropped += 1;
-    return withDropped(record, dropped);
+    return withDropped(withSummary(record, sameTexts(previous, sourceHash)), dropped);
   }
   return undefined;
 }
@@ -461,7 +471,11 @@ async function summarizeOne(
     }
     // The answer is never logged: it may echo the third-party text.
     step.log(`${record.id}: summary dropped: ${answer.dropped}`);
-    return withDropped(record, { model: settings.model, promptVersion, sourceHash });
+    return withDropped(withSummary(record, sameTexts(before, sourceHash)), {
+      model: settings.model,
+      promptVersion,
+      sourceHash,
+    });
   }
   run.generated += 1;
   if (before.summary === undefined) run.gained += 1;
@@ -490,10 +504,11 @@ export interface SummaryOptions {
 }
 
 /**
- * Adds a summary and the model's CedarLoom fit to each record from its own text and its repository's description,
+ * Adds a summary, the model's CedarLoom fit and a skill's review to each record from its own text and its repository's description,
  * with CedarLoom's capabilities in the instructions: the last run's when these texts
- * and the prompt are unchanged, whatever model wrote it, else a new one from the model, one request at a time up to
- * the call cap and the time budget, unless the model's answer for the same texts was dropped before.
+ * and the prompt are unchanged, whatever model wrote it (a skill's only when the chosen model wrote it, with its review),
+ * else a new one from the model, one request at a time up to the call cap and the time budget, unless the model's
+ * answer for the same texts was dropped before.
  * Past the cap or the budget and after a refused or failed request, the last run's summary and fit stay for a source
  * text that did not change; without an API key, whose run reads no source text, every one stays.
  */
