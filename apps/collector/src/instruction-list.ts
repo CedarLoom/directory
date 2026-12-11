@@ -111,12 +111,12 @@ function scriptInstructions({ path: file, text }: SkillFile): Instruction[] {
  * order), line and type.
  */
 export function instructionList(skillMd: string, scripts: readonly SkillFile[]) {
-  const found = [
+  const entries = [
     ...skillMdInstructions(skillMd),
     ...scripts.toSorted((a, b) => byCodeUnits(a.path, b.path)).flatMap(scriptInstructions),
   ];
   // Scripts that share the entry `scripts/` can repeat a line and type, which the list names and counts once.
-  const all = [...new Map(found.map((entry) => [`${entry.path}:${entry.line}:${entry.type}`, entry])).values()];
+  const all = [...new Map(entries.map((entry) => [`${entry.path}:${entry.line}:${entry.type}`, entry])).values()];
   const count = (type: InstructionType) => all.filter((entry) => entry.type === type).length;
   return {
     counts: {

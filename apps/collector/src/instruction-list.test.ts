@@ -99,9 +99,10 @@ it('reads a fence line inside a longer fence as code, and a comment ending in a 
   expect([typesAt(text, 2), typesAt(text, 4), typesAt(text, 5)]).toEqual([['command'], ['command', 'file-write'], []]);
 });
 
+const urlScript = (path: string) => ({ path, text: 'curl https://example.com/a' });
+
 it('lists and counts once the same line of two scripts whose names are no record path', () => {
-  const script = (path: string) => ({ path, text: 'curl https://example.com/a' });
-  expect(instructionList('', [script('scripts/run tests.sh'), script('scripts/a b.sh')])).toMatchObject({
+  expect(instructionList('', [urlScript('scripts/run tests.sh'), urlScript('scripts/a b.sh')])).toMatchObject({
     counts: { url: 1 },
     lines: [{ type: 'url', path: 'scripts/', line: 1 }],
   });
