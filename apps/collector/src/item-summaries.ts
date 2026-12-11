@@ -3,6 +3,8 @@ import {
   type DroppedSummary,
   droppedSummary,
   fitReason,
+  type ItemReview,
+  itemReview,
   type ItemSummary,
   itemSummary,
   summaryText,
@@ -54,11 +56,11 @@ export type SummaryRun = RunReport['summaries'];
 
 // A token covers at least one UTF-8 byte, so the source text adds at most this many input tokens to a request.
 const maxSourceBytes = 8000;
-// Two sentences of at most 300 characters and a fit line take about 130 tokens; the cap leaves room without paying for a long answer.
-const maxOutputTokens = 300;
+// Two sentences of at most 300 characters, a fit line and five check lines take about 330 tokens; the cap leaves room without paying for a long answer.
+const maxOutputTokens = 500;
 const noSummary = 'NONE';
 // Raise it with each change to the system prompt or the pinned capability list, so the answers to the earlier one are redone.
-const promptVersion = 4;
+const promptVersion = 5;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.
 const firstWithDescription = 3;
 
@@ -94,6 +96,13 @@ function systemPrompt(capabilities: readonly string[]): string {
       'one of these capabilities does, else complements, then a colon, a space and one sentence of at most 200',
       'characters, under the same rules as the summary, that names what it shares with them or what it adds beside them.',
     ].join(' '),
+    [
+      'When the item is a skill, review its text on five more lines, one per check in this order: when to use (it states',
+      'clearly when to use the skill), steps (it gives steps or a procedure), examples (it includes examples), limits (it',
+      'names its limits or risks) and tool access (it asks for no more tool access than its task needs). Write each line',
+      'as the check name, a colon, a space, yes, partly or no, a colon, a space and one sentence of at most 150',
+      'characters, under the same rules as the summary, that gives the reason.',
+    ].join(' '),
   ].join('\n');
 }
 
@@ -105,6 +114,22 @@ interface Fit {
 
 const modelFit = z.object({ label: z.enum(['complements', 'overlaps']), reason: fitReason });
 const fitLine = /^\**(complements|overlaps)\**\s*:\s*(.+)$/i;
+
+type Checks = ItemReview['checks'];
+
+const checkNames: Record<keyof Checks, string> = {
+  whenToUse: 'when to use',
+  steps: 'steps',
+  examples: 'examples',
+  limits: 'limits',
+  toolAccess: 'tool access',
+};
+const checkNamePattern = '(?:[-*]\\s+|\\d+[.)]\\s+)?\\**(when to use|steps|examples|limits|tool access)';
+const checkLine = new RegExp(`^${checkNamePattern}\\**\\s*:\\s*\\**\\s*(yes|partly|no)\\**\\s*[:.-]\\s*(.+)$`, 'i');
+// A check name and a colon, which no summary text holds, keep a line out of the summary though the rest is unreadable.
+const checkStart = new RegExp(`^${checkNamePattern}\\**\\s*:`, 'i');
+// The first line is the summary, whatever it holds.
+const isCheckLine = (line: string, index: number) => index > 0 && checkStart.test(line);
 
 const sourceNames: Record<ItemKind, string> = {
   plugin: 'README',
@@ -128,11 +153,14 @@ function delimited(tag: 'source' | 'description', text: string): string {
 }
 
 /** The user message: the item's kind and name, then its own text and its repository's description where it has them. */
-function summaryPrompt({ kind, value }: ItemRecord, { source, description }: Sources): string {
+function summaryPrompt({ kind, value }: ItemRecord, { source, truncated, description }: Sources): string {
   return [
     source === undefined
       ? `The ${kind} ${value.name}.`
       : `The ${kind} ${value.name} and its ${sourceNames[kind]}:\n${delimited('source', source)}`,
+    ...(truncated
+      ? [`The ${sourceNames[kind]} is cut after its first ${maxSourceBytes} bytes; the rest is not shown.`]
+      : []),
     ...(description === undefined
       ? []
       : [`The description of its repository:\n${delimited('description', description)}`]),
@@ -143,6 +171,7 @@ const previousRecord = z.looseObject({
   summary: z.unknown().optional(),
   droppedSummary: z.unknown().optional(),
   cedarloomFit: z.unknown().optional(),
+  review: z.unknown().optional(),
 });
 
 /** What the last run left on the item's record: its summary with the model's fit, or its dropped answer, where each holds its contract. */
@@ -152,31 +181,43 @@ interface Previous {
   /** The signals set `may-conflict`, so the record holds no fit of the model. */
   conflicted: boolean;
   dropped: DroppedSummary | undefined;
+  /** The review of a skill from the same answer as its summary. */
+  review: ItemReview | undefined;
 }
 
 const anyFit = z.object({ label: z.string() });
 
 function previousOutcome(previous: DataFiles, { kind, id }: ItemRecord): Previous {
   const text = previous.get(`records/${kind}/${id}.json`);
-  if (text === undefined) return { summary: undefined, fit: undefined, conflicted: false, dropped: undefined };
+  if (text === undefined)
+    return { summary: undefined, fit: undefined, conflicted: false, dropped: undefined, review: undefined };
   const fields = previousRecord.parse(JSON.parse(text));
   return {
     summary: itemSummary.safeParse(fields.summary).data,
     fit: modelFit.safeParse(fields.cedarloomFit).data,
     conflicted: anyFit.safeParse(fields.cedarloomFit).data?.label === 'may-conflict',
     dropped: droppedSummary.safeParse(fields.droppedSummary).data,
+    review: itemReview.safeParse(fields.review).data,
   };
 }
 
-/** The record with the summary and the model's fit of the same answer; a signal's `may-conflict` and the makers' own items stay. */
-function withSummary(record: ItemRecord, summary: ItemSummary | undefined, fit: Fit | undefined): ItemRecord {
+/** The summary and what the same answer gave beside it: the model's fit and a skill's review. */
+interface Written {
+  summary: ItemSummary | undefined;
+  fit: Fit | undefined;
+  review: ItemReview | undefined;
+}
+
+/** The record with the summary, fit and review of one answer; a signal's `may-conflict` and the makers' own items stay. */
+function withSummary(record: ItemRecord, { summary, fit, review }: Written): ItemRecord {
   if (summary === undefined) return record;
   const { cedarloomFit, fromMakers } = record.value;
   const placed =
     fit === undefined || cedarloomFit.label !== 'not-assessed' || fromMakers === true
       ? cedarloomFit
       : { ...fit, tags: [] };
-  return { ...record, value: { ...record.value, summary, cedarloomFit: placed } };
+  const reviewed = review === undefined || record.kind !== 'skill' ? {} : { review };
+  return { ...record, value: { ...record.value, summary, cedarloomFit: placed, ...reviewed } };
 }
 
 function withDropped(record: ItemRecord, dropped: DroppedSummary | undefined): ItemRecord {
@@ -213,21 +254,59 @@ type DropOutcome = { dropped: string; rules?: readonly string[] };
 
 const ruleMessages = (error: z.ZodError) => [...new Set(error.issues.map(({ message }) => message))];
 
+/** The reason of an answer line under the summary contract, or why it fails; a reason that copies the description fails. */
+function lineReason(text: string | undefined, description: string | undefined): { reason: string } | { fails: string } {
+  const reason = fitReason.safeParse(withSafeCharacters(text?.trim() ?? ''));
+  if (!reason.success) return { fails: `fails the summary contract: ${ruleMessages(reason.error).join('; ')}` };
+  if (description !== undefined && wording(reason.data) === wording(description))
+    return { fails: 'copies the repository description' };
+  return { reason: reason.data };
+}
+
 /** The fit of the answer's fit line, or why it has none. */
 function answerFit(match: RegExpExecArray | undefined, description: string | undefined): Fit | string {
   if (match === undefined) return 'no fit line';
-  const reason = fitReason.safeParse(withSafeCharacters(match[2]?.trim() ?? ''));
-  if (!reason.success) return `the reason fails the summary contract: ${ruleMessages(reason.error).join('; ')}`;
-  if (description !== undefined && wording(reason.data) === wording(description))
-    return 'the reason copies the repository description';
-  return { label: match[1]?.toLowerCase() === 'overlaps' ? 'overlaps' : 'complements', reason: reason.data };
+  const reason = lineReason(match[2], description);
+  if ('fails' in reason) return `the reason ${reason.fails}`;
+  return { label: match[1]?.toLowerCase() === 'overlaps' ? 'overlaps' : 'complements', reason: reason.reason };
 }
 
-/** The summary of an answer's lines with the fit of its fit line, or why it is dropped and which contract rules failed. */
-function answerText(
-  answer: SummaryAnswer,
-  description: string | undefined,
-): { text: string; fit: Fit | string } | DropOutcome {
+/** The checks of the answer's check lines, the first line of each check, or why the review fails. */
+function answerChecks(lines: readonly string[], description: string | undefined): Checks | string {
+  const checks: Record<string, { answer: string | undefined; reason: string }> = {};
+  for (const [key, name] of Object.entries(checkNames)) {
+    const match = lines.map((line) => checkLine.exec(line)).find((found) => found?.[1]?.toLowerCase() === name);
+    if (!match) return `no ${name} line`;
+    const reason = lineReason(match[3], description);
+    if ('fails' in reason) return `the ${name} reason ${reason.fails}`;
+    checks[key] = { answer: match[2]?.toLowerCase(), reason: reason.reason };
+  }
+  return itemReview.shape.checks.parse(checks);
+}
+
+/** An accepted answer: its summary text, the fit of its fit line and a skill's checks, or why each of these has none. */
+interface Answer {
+  text: string;
+  fit: Fit | string;
+  checks: Checks | string | undefined;
+}
+
+/** The answer's lines but its fit and check lines; a skill's check lines follow its fit line, so a check line the pattern misses stays out. */
+function summaryLines(lines: readonly string[], fitAt: number, kind: ItemKind): string {
+  const end = kind === 'skill' && fitAt !== -1 ? fitAt : lines.length;
+  return lines
+    .slice(0, end)
+    .filter((line, index) => index !== fitAt && !isCheckLine(line, index))
+    .join(' ');
+}
+
+/** A skill's checks, written only from its SKILL.md, never from the repository description alone. */
+function skillChecks(lines: readonly string[], kind: ItemKind, { source, description }: Sources): Answer['checks'] {
+  return kind === 'skill' && source !== undefined ? answerChecks(lines.filter(isCheckLine), description) : undefined;
+}
+
+/** The summary of an answer's lines with its fit and checks, or why it is dropped and which contract rules failed. */
+function answerText(answer: SummaryAnswer, kind: ItemKind, sources: Sources): Answer | DropOutcome {
   if ('dropped' in answer) return answer;
   const lines = answer.text
     .split('\n')
@@ -235,13 +314,19 @@ function answerText(
     .filter((line) => line !== '');
   const fitAt = lines.findIndex((line, index) => index > 0 && fitLine.test(line));
   const fit = fitAt === -1 ? undefined : (fitLine.exec(lines[fitAt] ?? '') ?? undefined);
-  const first = lines.filter((_line, index) => index !== fitAt).join(' ');
+  const first = summaryLines(lines, fitAt, kind);
+  const { description } = sources;
   if (first.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
   // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
   if (description !== undefined && wording(first) === wording(description))
     return { dropped: 'the answer copies the repository description' };
   const parsed = summaryText.safeParse(withSafeCharacters(first));
-  if (parsed.success) return { text: parsed.data, fit: answerFit(fit, description) };
+  if (parsed.success)
+    return {
+      text: parsed.data,
+      fit: answerFit(fit, description),
+      checks: skillChecks(lines, kind, sources),
+    };
   const rules = ruleMessages(parsed.error);
   return { dropped: `the answer fails the summary contract: ${rules.join('; ')}`, rules };
 }
@@ -265,10 +350,10 @@ function stopReason({ settings, run, deadline }: SummaryStep): SummaryRun['stopp
   return settings.now() >= deadline ? 'time-budget' : undefined;
 }
 
-/** The record with the last run's summary and fit, unchecked, once the step sends no further request. */
-function kept({ run }: SummaryStep, record: ItemRecord, before: ItemSummary | undefined, fit: Fit | undefined) {
-  if (before !== undefined) run.kept += 1;
-  return withSummary(record, before, fit);
+/** The record with the last run's summary, fit and review, unchecked, once the step sends no further request. */
+function kept({ run }: SummaryStep, record: ItemRecord, written: Written) {
+  if (written.summary !== undefined) run.kept += 1;
+  return withSummary(record, written);
 }
 
 /** The model's answer for the record, or undefined once a refused or failed request stops the step. */
@@ -289,18 +374,39 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
   }
 }
 
+/** The last run's summary while it holds: the same texts and prompt, its fit kept and a skill's reviewer the model. */
+function reusable(
+  record: ItemRecord,
+  { summary, conflicted }: Previous,
+  sourceHash: string,
+  model: string,
+): ItemSummary | undefined {
+  if (summary?.sourceHash !== sourceHash || summary.promptVersion !== promptVersion) return undefined;
+  // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
+  if (conflicted && record.value.cedarloomFit.label !== 'may-conflict') return undefined;
+  // A skill's review is redone by a new model, so reviews of different models never stand as one.
+  return record.kind !== 'skill' || summary.model === model ? summary : undefined;
+}
+
+/** The last run's summary, fit and review from the same texts and prompt, which a dropped answer of another model leaves. */
+function sameTexts({ summary, fit, review }: Previous, sourceHash: string): Written {
+  return summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion
+    ? { summary, fit, review }
+    : { summary: undefined, fit: undefined, review: undefined };
+}
+
 /** The record with the last run's summary when its texts and prompt are unchanged, or its dropped answer for the same model. */
 function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
-  { summary, fit, conflicted, dropped }: Previous,
+  previous: Previous,
   sourceHash: string,
 ): ItemRecord | undefined {
-  // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
-  const fitLost = conflicted && record.value.cedarloomFit.label !== 'may-conflict';
-  if (summary?.sourceHash === sourceHash && summary.promptVersion === promptVersion && !fitLost) {
+  const { fit, dropped, review } = previous;
+  const summary = reusable(record, previous, sourceHash, settings.model);
+  if (summary !== undefined) {
     run.reused += 1;
-    return withSummary(record, summary, fit);
+    return withSummary(record, { summary, fit, review });
   }
   // The same text goes to the same model and prompt only once, so an answer that keeps being dropped uses no call.
   if (
@@ -309,7 +415,7 @@ function unchanged(
     dropped.promptVersion === promptVersion
   ) {
     run.dropped += 1;
-    return withDropped(record, dropped);
+    return withDropped(withSummary(record, sameTexts(previous, sourceHash)), dropped);
   }
   return undefined;
 }
@@ -317,6 +423,7 @@ function unchanged(
 /** What the model reads of an item: its own text cut to the input cap and its repository's description. */
 interface Sources {
   source: string | undefined;
+  truncated: boolean;
   description: string | undefined;
 }
 
@@ -325,7 +432,7 @@ function readable(text: string | undefined, description: string | undefined) {
   const { source, truncated } = text === undefined ? { source: undefined, truncated: false } : cut(text);
   // The hash of a text without a description stays the hash of the text alone, as earlier prompt versions wrote it.
   const sourceHash = contentHash(description === undefined ? (source ?? '') : [source ?? null, description]);
-  return { sources: { source, description }, truncated, sourceHash };
+  return { sources: { source, truncated, description }, truncated, sourceHash };
 }
 
 /** The last run's summary while it still describes the item: written from the same texts, or the same own text alone. */
@@ -336,16 +443,21 @@ function stillCurrent(summary: ItemSummary | undefined, { source }: Sources, sou
   return source !== undefined && summary.sourceHash === contentHash(source) ? summary : undefined;
 }
 
-/** The record with the summary and the fit of an accepted answer; a fit that fails is logged by why, never by its text. */
+/** The record with the summary, fit and review of an accepted answer; a failed fit or review is logged by why, never by its text. */
 function withAnswer(
   { settings, generatedAt, log }: SummaryStep,
   record: ItemRecord,
-  { text, fit }: { text: string; fit: Fit | string },
+  { text, fit, checks }: Answer,
   sourceHash: string,
 ): ItemRecord {
   if (typeof fit === 'string') log(`${record.id}: fit dropped: ${fit}`);
-  const summary = { text, model: settings.model, promptVersion, sourceHash, generatedAt };
-  return withSummary(record, summary, typeof fit === 'string' ? undefined : fit);
+  if (typeof checks === 'string') log(`${record.id}: review dropped: ${checks}`);
+  const { model } = settings;
+  return withSummary(record, {
+    summary: { text, model, promptVersion, sourceHash, generatedAt },
+    fit: typeof fit === 'string' ? undefined : fit,
+    review: checks === undefined || typeof checks === 'string' ? undefined : { model, generatedAt, checks },
+  });
 }
 
 /** The record with a summary reused, generated or kept, or without one when its answer is dropped. */
@@ -359,17 +471,17 @@ async function summarizeOne(
   const { sources, truncated, sourceHash } = readable(text, description);
   const last = unchanged(step, record, before, sourceHash);
   if (last !== undefined) return last;
-  const current = stillCurrent(before.summary, sources, sourceHash);
+  const current = { ...before, summary: stillCurrent(before.summary, sources, sourceHash) };
   const stopped = stopReason(step);
   if (stopped !== undefined) {
     run.stopped = stopped;
-    return kept(step, record, current, before.fit);
+    return kept(step, record, current);
   }
   run.calls += 1;
   if (truncated) run.truncated += 1;
   const generated = await ask(step, record, sources);
-  if (generated === undefined) return kept(step, record, current, before.fit);
-  const answer = answerText(generated, description);
+  if (generated === undefined) return kept(step, record, current);
+  const answer = answerText(generated, record.kind, sources);
   if ('dropped' in answer) {
     run.dropped += 1;
     for (const rule of answer.rules ?? []) {
@@ -377,17 +489,21 @@ async function summarizeOne(
     }
     // The answer is never logged: it may echo the third-party text.
     step.log(`${record.id}: summary dropped: ${answer.dropped}`);
-    return withDropped(record, { model: settings.model, promptVersion, sourceHash });
+    return withDropped(withSummary(record, sameTexts(before, sourceHash)), {
+      model: settings.model,
+      promptVersion,
+      sourceHash,
+    });
   }
   run.generated += 1;
   if (before.summary === undefined) run.gained += 1;
   return withAnswer(step, record, answer, sourceHash);
 }
 
-/** The record with the last run's summary, fit and dropped answer, as a run without an API key keeps them. */
-function lastRun(record: ItemRecord, { summary, fit, dropped }: Previous, run: SummaryRun): ItemRecord {
-  if (summary !== undefined) run.kept += 1;
-  return withDropped(withSummary(record, summary, fit), dropped);
+/** The record with the last run's summary, fit, review and dropped answer, as a run without an API key keeps them. */
+function lastRun(record: ItemRecord, previous: Previous, run: SummaryRun): ItemRecord {
+  if (previous.summary !== undefined) run.kept += 1;
+  return withDropped(withSummary(record, previous), previous.dropped);
 }
 
 export interface SummaryOptions {
@@ -406,10 +522,11 @@ export interface SummaryOptions {
 }
 
 /**
- * Adds a summary and the model's CedarLoom fit to each record from its own text and its repository's description,
+ * Adds a summary, the model's CedarLoom fit and a skill's review to each record from its own text and its repository's description,
  * with CedarLoom's capabilities in the instructions: the last run's when these texts
- * and the prompt are unchanged, whatever model wrote it, else a new one from the model, one request at a time up to
- * the call cap and the time budget, unless the model's answer for the same texts was dropped before.
+ * and the prompt are unchanged, whatever model wrote it (a skill's only when the chosen model wrote it, with its review),
+ * else a new one from the model, one request at a time up to the call cap and the time budget, unless the model's
+ * answer for the same texts was dropped before.
  * Past the cap or the budget and after a refused or failed request, the last run's summary and fit stay for a source
  * text that did not change; without an API key, whose run reads no source text, every one stays.
  */

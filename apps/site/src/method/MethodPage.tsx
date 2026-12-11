@@ -357,12 +357,13 @@ function Summaries() {
           <Trans id="method.summaries.checked">
             A summary is published only as plain text of at most two sentences and 300 characters, with no link,
             Markdown, HTML or word that claims the item is safe, official or endorsed; one that fails these checks is
-            left out. A summary is written again only when these texts or the model's instructions change.
+            left out. A summary is written again only when these texts or the model's instructions change, and a skill's
+            summary also when the model changes, as its review comes with it.
           </Trans>
         </List.Item>
         <List.Item>
           <Trans id="method.summaries.wrong">
-            A summary can be wrong. It is no review, and it is not part of the score.
+            A summary can be wrong. It describes the item and judges nothing, and it is not part of the score.
           </Trans>
         </List.Item>
         <List.Item>
@@ -372,6 +373,38 @@ function Summaries() {
           <ExternalLink href={newIssueUrl}>
             <Trans id="method.openIssue">Open an issue</Trans>
           </ExternalLink>
+        </List.Item>
+      </List>
+    </section>
+  );
+}
+
+function Reviews() {
+  return (
+    <section aria-labelledby="reviews-heading">
+      <Title order={2} id="reviews-heading">
+        <Trans id="method.reviewsHeading">AI reviews of skills</Trans>
+      </Title>
+      <List>
+        <List.Item>
+          <Trans id="method.reviews.made">
+            The model that writes a skill's summary also reviews the first 8,000 bytes of its SKILL.md in the same
+            answer, by five checks, each answered yes, partly or no with one short reason: it states clearly when to use
+            the skill, gives steps or a procedure, includes examples, names its limits or risks, and asks for no more
+            tool access than its task needs. Every skill with a summary can have a review.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.reviews.checked">
+            Each reason follows the rules of a summary; a review with a missing check or a reason that fails them is
+            left out, and the skill then has no review until its texts, the model's instructions or the model change.
+            The item page labels the review as an AI review that can be wrong, with the model and the date. A review is
+            written again when the skill's texts, the model's instructions or the model change, so reviews of different
+            models are never compared or combined.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.reviews.apart">A review is not part of the score and changes no flag or label.</Trans>
         </List.Item>
       </List>
     </section>
@@ -642,6 +675,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <NotMeasured />
       <OwnInterest />
       <Summaries />
+      <Reviews />
       <Policies />
     </Stack>
   );

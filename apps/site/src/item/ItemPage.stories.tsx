@@ -26,6 +26,23 @@ function withFlagLine({ record, ...item }: Item): Item {
   return { ...item, record: { ...record, schemaVersion: 9, flags: ['remote-instruction'], flagLines } };
 }
 
+/** The skill with a review by the summary model. */
+function withReview({ record, ...item }: Item): Item {
+  if (record.kind !== 'skill') throw new Error(`${record.id} is no skill`);
+  const review = {
+    model: 'gemini-3.1-flash-lite',
+    generatedAt: '2026-12-01T06:00:00Z',
+    checks: {
+      whenToUse: { answer: 'yes' as const, reason: 'It names the queries it reviews.' },
+      steps: { answer: 'partly' as const, reason: 'It lists the checks in no order.' },
+      examples: { answer: 'no' as const, reason: 'It shows no example query.' },
+      limits: { answer: 'no' as const, reason: 'It names no limit.' },
+      toolAccess: { answer: 'yes' as const, reason: 'It asks for no tools.' },
+    },
+  };
+  return { ...item, record: { ...record, schemaVersion: 13, review } };
+}
+
 const meta = {
   component: ItemPage,
   args: { item: plugin, runAt: runMeta.runAt },
@@ -44,3 +61,5 @@ export const EmptySkillAndMeasurementError: Story = { args: { item: emptySkill }
 export const SkillWithoutSkillsSh: Story = { args: { item: plainSkill } };
 
 export const SkillWithFlagLine: Story = { args: { item: withFlagLine(plainSkill) } };
+
+export const SkillWithReview: Story = { args: { item: withReview(plainSkill) } };

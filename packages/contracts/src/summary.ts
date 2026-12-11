@@ -77,3 +77,26 @@ export type DroppedSummary = z.infer<typeof droppedSummary>;
 export const fitReason = summaryText.describe(
   "Why the item has its CedarLoom fit label, in the Directory's own words or by the signals that set it, with the rules of a summary text.",
 );
+
+const reviewCheck = z.strictObject({
+  answer: z.enum(['yes', 'partly', 'no']),
+  reason: summaryText.describe('Why the model gave its answer, with the rules of a summary text.'),
+});
+
+export const itemReview = z
+  .strictObject({
+    model: summaryModel.describe('The model that wrote the review with the summary, as its API names it.'),
+    generatedAt: dateTime,
+    checks: z.strictObject({
+      whenToUse: reviewCheck.describe('The text states clearly when to use the item.'),
+      steps: reviewCheck.describe('The text gives steps or a procedure.'),
+      examples: reviewCheck.describe('The text includes examples.'),
+      limits: reviewCheck.describe('The text names its limits or risks.'),
+      toolAccess: reviewCheck.describe('The item asks for no more tool access than its task needs.'),
+    }),
+  })
+  .describe(
+    "A checklist review of the item's text by the model of its summary, from the same answer; it changes no flag and no score, and reviews of different models are never compared.",
+  );
+
+export type ItemReview = z.infer<typeof itemReview>;

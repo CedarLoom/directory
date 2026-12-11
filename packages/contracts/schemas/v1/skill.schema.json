@@ -16,9 +16,10 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; the collector writes 12."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; the collector writes 13."
     },
     "id": {
       "type": "string",
@@ -932,6 +933,166 @@
         ],
         "additionalProperties": false
       }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+          "description": "The model that wrote the review with the summary, as its API names it."
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "whenToUse": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "partly",
+                    "no"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+                  "description": "Why the model gave its answer, with the rules of a summary text."
+                }
+              },
+              "required": [
+                "answer",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "description": "The text states clearly when to use the item."
+            },
+            "steps": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "partly",
+                    "no"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+                  "description": "Why the model gave its answer, with the rules of a summary text."
+                }
+              },
+              "required": [
+                "answer",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "description": "The text gives steps or a procedure."
+            },
+            "examples": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "partly",
+                    "no"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+                  "description": "Why the model gave its answer, with the rules of a summary text."
+                }
+              },
+              "required": [
+                "answer",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "description": "The text includes examples."
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "partly",
+                    "no"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+                  "description": "Why the model gave its answer, with the rules of a summary text."
+                }
+              },
+              "required": [
+                "answer",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "description": "The text names its limits or risks."
+            },
+            "toolAccess": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "partly",
+                    "no"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$",
+                  "description": "Why the model gave its answer, with the rules of a summary text."
+                }
+              },
+              "required": [
+                "answer",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "description": "The item asks for no more tool access than its task needs."
+            }
+          },
+          "required": [
+            "whenToUse",
+            "steps",
+            "examples",
+            "limits",
+            "toolAccess"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "model",
+        "generatedAt",
+        "checks"
+      ],
+      "additionalProperties": false,
+      "description": "A checklist review of the item's text by the model of its summary, from the same answer; it changes no flag and no score, and reviews of different models are never compared."
     }
   },
   "required": [

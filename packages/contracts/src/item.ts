@@ -31,7 +31,7 @@ import {
 import { relativePath } from './marketplace-file.ts';
 import { pin, sourceKind } from './plugin-source.ts';
 import { spdxExpression } from './spdx-expression.ts';
-import { droppedSummary, fitReason, itemSummary } from './summary.ts';
+import { droppedSummary, fitReason, itemReview, itemSummary } from './summary.ts';
 
 // Strict objects throughout: a key outside the contract, such as a copied description, is refused.
 
@@ -140,7 +140,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -157,7 +157,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -442,9 +442,9 @@ export const skillRecord = z
     ...common,
     flags: z.array(skillFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; the collector writes 12.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; the collector writes 13.',
       ),
     ...rating,
     instructionHash: z
@@ -484,6 +484,7 @@ export const skillRecord = z
         'The skill folder at the commit the collector read, to copy into a skills folder; absent when the location names a branch or tag rather than a commit or the default branch.',
       ),
     flagLines,
+    review: itemReview.optional(),
   })
   .superRefine(closedGatesScoreNothing)
   .superRefine(skillsShSourceRequiresV3)
@@ -504,7 +505,8 @@ export const skillRecord = z
   .superRefine(fieldsFrom(9, ['flagLines']))
   .superRefine(flagsFrom(10, ['high-stakes']))
   .superRefine(flagsFrom(11, ['unknown-frontmatter-field', 'missing-file']))
-  .superRefine(fieldsFrom(12, ['words', 'scriptLines', 'instructions']));
+  .superRefine(fieldsFrom(12, ['words', 'scriptLines', 'instructions']))
+  .superRefine(fieldsFrom(13, ['review']));
 
 export const agentRecord = z
   .strictObject({
