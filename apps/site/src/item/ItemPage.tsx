@@ -9,6 +9,7 @@ import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { ownSite } from '../layout/SiteLinks.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { kindPaths } from '../vocabulary.ts';
+import { AiReview } from './AiReview.tsx';
 import { CopyableCode } from './CopyableCode.tsx';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
@@ -133,7 +134,7 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
 
 /**
  * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents or a skill's install commands, what changed since its last rating, why it has its score, the score breakdown and history, the badge snippet and
+ * contents or a skill's install commands, what changed since its last rating, a skill's AI review, why it has its score, the score breakdown and history, the badge snippet and
  * its related items. On a narrow screen the sidebar follows the summary.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
@@ -155,6 +156,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         <Install item={item} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
         <RatingChanges record={record} history={item.history} />
+        {record.kind === 'skill' && record.review !== undefined && <AiReview review={record.review} />}
         <ScoreParts item={item} />
         <BadgeSnippet record={record} />
         <Related items={item.related} />

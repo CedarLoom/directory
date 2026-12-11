@@ -48,7 +48,7 @@ const sourceHash = '3af691fd03a0adf5af78c7e7398ea5b953cebed466c2d0de47b758d2569e
 const earlier = {
   text: 'Runs ESLint on each file Claude edits.',
   model: 'claude-haiku-5-5',
-  promptVersion: 4,
+  promptVersion: 5,
   sourceHash,
   generatedAt: '2026-11-20T06:00:00Z',
 };
@@ -342,7 +342,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 4, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -360,9 +360,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'claude-haiku-5-5', promptVersion: 4, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 5, sourceHash }],
     second: [
-      [undefined, { model: 'claude-haiku-5-5', promptVersion: 4, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -374,7 +374,7 @@ it('asks again for a dropped answer of another model though the source text and 
   const result = await run([record('lint')], [source], {
     generate: model(written),
     model: 'gemini-3.1-flash-lite',
-    previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 4, sourceHash } }]]),
+    previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } }]]),
   });
   expect({ summaries: result.summaries, calls: result.run.calls, gained: result.run.gained }).toEqual({
     summaries: ['Runs ESLint on each edited file.'],
@@ -673,4 +673,84 @@ it('asks again for an unchanged summary once the may-conflict of the signals is 
 it('drops an answer whose second line is no fit line and no summary text', async () => {
   const result = await fitRun('Runs ESLint on each edited file.\nconflicts: It reviews files.', undefined);
   expect([result.summary, result.fit]).toEqual([undefined, { label: 'not-assessed', tags: [] }]);
+});
+
+const checkLines = [
+  'When to use: yes: It names the edits it lints.',
+  'Steps: partly: It lists the commands in no order.',
+  '**Examples**: no: It shows no example.',
+  'Limits: no: It names no limit.',
+  'Tool access: yes: It asks for the shell alone.',
+];
+const review = {
+  model: 'claude-haiku-5-5',
+  generatedAt: '2026-12-01T06:00:00Z',
+  checks: {
+    whenToUse: { answer: 'yes', reason: 'It names the edits it lints.' },
+    steps: { answer: 'partly', reason: 'It lists the commands in no order.' },
+    examples: { answer: 'no', reason: 'It shows no example.' },
+    limits: { answer: 'no', reason: 'It names no limit.' },
+    toolAccess: { answer: 'yes', reason: 'It asks for the shell alone.' },
+  },
+};
+
+/** A run of the skill `lint` whose model answers `lines` and whose last run's record holds `previous`. */
+async function reviewRun(lines: readonly string[], previous?: object, runModel = 'claude-haiku-5-5') {
+  const lint = { ...record('lint'), kind: 'skill' as const };
+  const generate = model({
+    text: ['Runs ESLint on each edited file.', `complements: ${overlapReason}`, ...lines].join('\n'),
+  });
+  const logs: string[] = [];
+  const result = await summarize([lint], {
+    settings: { generate, model: runModel, maxCalls: 50, maxMinutes: 60, now: () => 0 },
+    previous: new Map(
+      previous === undefined ? [] : [[`records/skill/${lint.id}.json`, JSON.stringify({ ...lint.value, ...previous })]],
+    ),
+    generatedAt: '2026-12-01T06:00:00Z',
+    readSources: async () => [source],
+    describe: () => undefined,
+    readCapabilities,
+    log: (line) => logs.push(line),
+  });
+  const value = result.records[0]?.value;
+  return {
+    calls: generate.requests.length,
+    summary: value?.summary?.text,
+    review: value !== undefined && 'review' in value ? value.review : undefined,
+    logs,
+  };
+}
+
+it('stores the review of a skill from its check lines with the model and date, apart from the summary', async () => {
+  expect(await reviewRun(checkLines)).toEqual({
+    calls: 1,
+    summary: 'Runs ESLint on each edited file.',
+    review,
+    logs: [],
+  });
+});
+
+it('reuses the review of the same model with its summary and asks again once the model changes', async () => {
+  const previous = { summary: earlier, review };
+  expect(await reviewRun([], previous)).toMatchObject({ calls: 0, summary: earlier.text, review });
+  expect(await reviewRun(checkLines, previous, 'gemini-3.1-flash-lite')).toMatchObject({
+    calls: 1,
+    review: { ...review, model: 'gemini-3.1-flash-lite' },
+  });
+});
+
+it.each([
+  ['a missing check line', checkLines.filter((line) => !line.startsWith('Limits')), 'no limits line'],
+  [
+    'a reason with a claim',
+    checkLines.map((line) => (line.startsWith('Steps') ? 'Steps: yes: The best steps for linting.' : line)),
+    'the steps reason fails the summary contract: a claim about the item',
+  ],
+])('keeps the summary of a skill without a review on %s and logs why', async (_name, lines, why) => {
+  expect(await reviewRun(lines)).toEqual({
+    calls: 1,
+    summary: 'Runs ESLint on each edited file.',
+    review: undefined,
+    logs: [`gh.example-org.lint: review dropped: ${why}`],
+  });
 });

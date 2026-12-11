@@ -55,6 +55,8 @@ export {
   type DroppedSummary,
   droppedSummary,
   fitReason,
+  type ItemReview,
+  itemReview,
   type ItemSummary,
   itemSummary,
   summaryModel,
