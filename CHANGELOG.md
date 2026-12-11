@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/CedarLoom/directory/compare/v0.5.0...v0.6.0) (2026-12-10)
+
+
+### Features
+
+* **collector:** label unknown frontmatter fields, plugin.json keys and missing skill files ([#266](https://github.com/CedarLoom/directory/issues/266)) ([a46d9de](https://github.com/CedarLoom/directory/commit/a46d9defd04cd4f73bf435da78a90b87119803ba))
+
 ## [0.5.0](https://github.com/CedarLoom/directory/compare/v0.4.0...v0.5.0) (2026-12-10)
 
 
