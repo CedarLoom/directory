@@ -18,6 +18,12 @@ on:
         description: The kinds whose removals allow-removals accepts, a comma list such as skill
         type: string
         required: false
+      summaries-from-run:
+        description: >-
+          The id of an earlier Refresh run whose collect succeeded; its run artifact's summaries stand where the
+          published data has none for the same texts and prompt
+        type: string
+        required: false
 
 permissions: {}
 
@@ -39,6 +45,8 @@ jobs:
     environment: refresh
     permissions:
       contents: read
+      # Downloads the run artifact of the run that summaries-from-run names.
+      actions: read
     outputs:
       # The data commit this run read and validated against, or "none" before the first refresh.
       data-commit: ${{ steps.published.outputs.commit }}
@@ -63,7 +71,16 @@ jobs:
           else
             echo "commit=none" >> "$GITHUB_OUTPUT"
           fi
-      - name: Collect
+      - name: The run artifact of summaries-from-run
+        if: github.event_name == 'workflow_dispatch' && inputs.summaries-from-run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: run
+          path: ${{ runner.temp }}/summaries
+          run-id: ${{ inputs.summaries-from-run }}
+          github-token: ${{ github.token }}
+      - id: collect
+        name: Collect
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EXCLUSIONS_KEY: ${{ secrets.EXCLUSIONS_KEY }}
@@ -76,9 +93,11 @@ jobs:
           # Optional; an unset variable reaches the collector as an empty value, which keeps its default.
           SUMMARY_MAX_CALLS: ${{ vars.SUMMARY_MAX_CALLS }}
           SUMMARY_MAX_MINUTES: ${{ vars.SUMMARY_MAX_MINUTES }}
-        run: >-
-          node apps/collector/src/index.ts collect --out "$RUNNER_TEMP/run/candidate" --previous "$RUNNER_TEMP/published"
-          > "$RUNNER_TEMP/run/report.json"
+        run: |
+          set --
+          if [ -d "$RUNNER_TEMP/summaries/candidate" ]; then set -- --summaries-from "$RUNNER_TEMP/summaries/candidate"; fi
+          node apps/collector/src/index.ts collect --out "$RUNNER_TEMP/run/candidate" \
+            --previous "$RUNNER_TEMP/published" "$@" > "$RUNNER_TEMP/run/report.json"
       - name: Validate
         env:
           # Only a manual run sets it; a scheduled run has no inputs.
@@ -90,7 +109,9 @@ jobs:
           if [ "$ALLOW_REMOVALS" = true ]; then set -- --allow-removals "$REMOVAL_KINDS"; fi
           node apps/collector/src/index.ts validate --candidate "$RUNNER_TEMP/run/candidate" \
             --report "$RUNNER_TEMP/run/report.json" --published "$RUNNER_TEMP/published" "$@"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      # Also after a refused validate, so a later manual run can reuse the paid summaries through summaries-from-run.
+      - if: ${{ !cancelled() && steps.collect.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: run
           path: ${{ runner.temp }}/run

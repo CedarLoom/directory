@@ -75,3 +75,9 @@ it('refuses a SUMMARY_MODEL whose prefix names no supported provider', () => {
   expect(stdout).toBe('');
   expect(stderr).toMatch(/gemini- or claude-/);
 });
+
+it('names --summaries-from in the help of collect', () => {
+  const { status, stdout } = spawnSync(process.execPath, [index, 'collect', '--help'], { encoding: 'utf8' });
+  expect(status).toBe(0);
+  expect(stdout).toMatch(/--summaries-from <folder>/);
+});
