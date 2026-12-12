@@ -58,7 +58,8 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds lint rules for code patterns beside the repository setup and check configuration that the owner selects, so it covers a narrower area than the directory's setup capability.",
     "tags": []
   },
   "score": {
@@ -156,8 +157,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "63dbb09f73438e550a6991dc6d778f979ffbf183",
@@ -217,5 +217,38 @@
     "commit": "63dbb09f73438e550a6991dc6d778f979ffbf183"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-20"
+  "itemLastCommit": "2026-11-20",
+  "summary": {
+    "text": "Installs, configures, updates and migrates a vendored set of anti-slop Oxlint plugins in a TypeScript or JavaScript repository, adding rules that reject low-evidence patterns. It also tells the user about another Oxlint config first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "2d1adbcd4b18b25ff3d8d42ab0bb02cb266c0027a8b9661707b1741d9e242622",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the opening section state that it applies when adding anti-slop, picking up upstream changes, or migrating an installation."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered fresh-install procedure with a routing step for existing installations and a verification step."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes configuration snippets for the generic and Effect plugins but no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as unanalyzed named callbacks, indirect helpers, package-alias imports and the need to avoid claiming full coverage."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a bundled script, installs development packages and edits lint configuration, which fits its install task but gives it broad write access to the repository."
+      }
+    }
+  }
 }

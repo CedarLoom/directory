@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill manages remote environment configuration and simulator attachment for legacy Bazel Apple builds.",
+    "reason": "Adds a remote Bazel iOS build and simulator install path that none of the listed capabilities cover, and it is the older route beside limrun-bazel.",
     "tags": []
   },
   "score": {
@@ -238,10 +238,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "Builds Bazel iOS projects using remote Mac workers through the Limrun service.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Legacy skill that builds a Bazel iOS app on remote Limrun Mac workers with lim xcode rbe and installs it on an attached remote iOS simulator.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "8bda3ae555a72f8d6c8890fbf46b9ded24cbc8ebeab1b81f94d76c53f336f6eb",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says it applies only to workspaces already on lim xcode rbe or on explicit request, and names the newer skill for other cases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The Build and Run on a simulator sections give numbered steps from workspace root through build and attach."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes exact shell commands for building, attaching a simulator, uploading builds and tearing down."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The Gotchas section names the SHA256 digest requirement, the workspace root rule, cache-hit caveats and transient eviction errors."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs the lim CLI and bazelisk and may install a global npm package and read an API key from the environment, which goes beyond the build task itself."
+      }
+    }
   }
 }

@@ -52,7 +52,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized knowledge for Svelte syntax and troubleshooting to the agent toolkit.",
+    "reason": "It adds Svelte documentation lookup and code analysis that the plugin does not provide, though its validation step fits within the review flow.",
     "tags": []
   },
   "score": {
@@ -242,10 +242,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-14",
   "summary": {
-    "text": "This tool provides commands to lookup documentation and perform code analysis for Svelte components.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Gives Claude Code a CLI route to Svelte 5 and SvelteKit documentation lookup, plus an analyzer that flags common problems in Svelte components and modules.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "41ddf588de3f1828f1cff444e592d257194328ab561101e8dda977928b9817c6",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it must be used whenever a Svelte component or Svelte module is created, edited or analyzed."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow covering lookup, debugging with the analyzer and validation before finalizing."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes bash examples for listing sections, fetching documentation and running the analyzer on inline code and files."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes the escaping of dollar signs and the version options, but it does not name any limits on the accuracy or coverage of its output."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only to run the Svelte CLI through npx, which matches its task of documentation lookup and code analysis."
+      }
+    }
   }
 }

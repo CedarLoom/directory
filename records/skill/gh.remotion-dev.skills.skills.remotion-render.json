@@ -52,7 +52,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool adds media processing and video production capabilities that are not part of the standard agent instruction or repository management suite.",
+    "reason": "It adds a Remotion rendering procedure that none of the plugin capabilities cover, and it runs beside the plugin's build and release work.",
     "tags": []
   },
   "score": {
@@ -224,10 +224,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill executes rendering commands to export videos, still images, or editable timelines from Remotion projects.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Exports a Remotion video, still image or editable OpenTimelineIO timeline by running the Remotion render command with composition IDs, input props and license key options. It also covers multi-frame image output and transparent video.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "049b35870dd4f485e096a2fee5807850c745d03177dc88094d7a2c880f0129ff",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to use it, such as ordinary video and still renders versus requested OpenTimelineIO timeline exports."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered commands for listing compositions, rendering videos, passing props, rendering stills and writing frame sequences."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command lines for props, license keys, test renders, frame lists and image formats."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes a few constraints, such as passing a license key only when one exists and avoiding alternate browsers, but it does not set out a clear limits section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Its task needs only Remotion CLI commands and reading the output folder, and it asks for no browser changes or other extra access."
+      }
+    }
   }
 }

@@ -55,8 +55,8 @@
     "codex-plugin"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds the ability to clear personal skill tracking and learner profile data without altering the source code or existing project files.",
+    "label": "overlaps",
+    "reason": "The item resets its own learning state after confirmation, which touches the session and project-state handling that CedarLoom also covers at session start and through its mishap log, but it does not change code or repositories.",
     "tags": []
   },
   "score": {
@@ -217,10 +217,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-09",
   "summary": {
-    "text": "This tool backs up current learning progress and restarts the onboarding process for a project.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Backs up a project's learning notes and restarts onboarding after explicit confirmation, leaving application code, dependencies and Git history untouched. It runs a preview first and only resets when the owner picks Reset learning.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "10f07592a326d28fda76d07e8a32ac2b8d0829f023c64415aa31211fc61dcabf",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening lines say it runs only when explicitly invoked to back up notes and restart onboarding."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps covering preview, confirmation, reset and resuming Learn."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command templates with placeholders but no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that code, dependencies, Git history and other projects stay intact and that silence does not confirm a reset."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access to run the helper and the picker, which fits the task, though it also reads a plugin file."
+      }
+    }
   }
 }

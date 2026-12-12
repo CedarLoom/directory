@@ -65,8 +65,8 @@
     "superpowers"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a mandatory validation step to the agent work flow to ensure all changes and results are objectively confirmed rather than assumed.",
+    "label": "overlaps",
+    "reason": "It shares CedarLoom's build, review and fix flow by requiring checks to pass before any success claim, a step CedarLoom runs through its own gates.",
     "tags": []
   },
   "score": {
@@ -208,10 +208,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-24",
   "summary": {
-    "text": "This skill enforces a rigorous verification process where empirical evidence must be gathered and analyzed before any claims of task completion or success are made.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill requires running the relevant verification commands and reading their full output before claiming that work is complete, fixed or passing. It also lists common failures, red flags and excuses to reject.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "dff6cc5edaf5bd0d7cc1c8b71d0bf9e28657d01356a41d70a1df211f54db2e31",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies before completion claims, commits, pull requests and delegation to agents."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered gate function that identifies, runs, reads, verifies and only then claims."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a table of claims with required evidence and key patterns showing good and bad wording."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names failure modes and rationalizations to resist but does not state the scope or limits of its own rule."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the ability to run verification commands and read their output, and names no extra tool access."
+      }
+    }
   }
 }

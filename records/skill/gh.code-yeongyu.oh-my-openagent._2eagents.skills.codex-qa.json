@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:07:00Z",
+    "pushedAt": "2026-12-12T16:24:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v5.1.107",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "720268a551170384c3bf55f1914de52fcf0edb93"
+    "headSha": "1b2d2da687bca6e46c0769e19f65e331be7f1612"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "popularity": [
@@ -75,7 +75,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a framework for automated testing, component probing, and TUI smoke tests that run in sandboxed environments to keep user configurations clean.",
+    "reason": "It adds a Codex plugin test harness with hook, install and TUI checks, which the audit and maintenance capability does not cover.",
     "tags": []
   },
   "score": {
@@ -176,7 +176,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "720268a551170384c3bf55f1914de52fcf0edb93",
+  "ratedCommit": "1b2d2da687bca6e46c0769e19f65e331be7f1612",
   "instructionHash": "fb4dd9c1f8456c90f20f5f466925628ef574352636560e453935430b4125757c",
   "kind": "skill",
   "frontmatterFields": [
@@ -710,7 +710,7 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/codex-qa",
-    "commit": "720268a551170384c3bf55f1914de52fcf0edb93"
+    "commit": "1b2d2da687bca6e46c0769e19f65e331be7f1612"
   },
   "flagLines": [
     {
@@ -721,35 +721,35 @@
   ],
   "itemLastCommit": "2026-11-22",
   "summary": {
-    "text": "This skill provides a suite of isolated test scripts to verify the functionality of the Codex plugin and its components.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill runs isolated QA against the omo Codex Light plugin, using a local mock model and a separate Codex home to prove hooks fire.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "3c4533a74473846a9804dd9baad619f7b19848daeeefc55f7cb65e5681303669",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using this skill whenever a change is made to the plugin or when debugging, testing, or verifying the Codex TUI."
+        "reason": "It names its triggers and says to use it whenever the Codex plugin, its hooks, installer or TUI changes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for running various bash scripts and performing setup steps in isolated environments."
+        "reason": "It gives a setup command, a router table that maps each need to a script, and a sequence for matching QA to the change scope."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code blocks demonstrating how to execute scripts, capture evidence, and run visual QA tests."
+        "reason": "It includes shell commands for running the scripts and capturing evidence files."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly warns to never test against real user configuration files and describes requirements for dependencies like tmux and bun."
+        "reason": "It states golden rules that keep the real Codex home untouched, notes the version it was checked against and names a fallback for systems without Docker."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It focuses on local script execution and file system isolation without requesting broad or unnecessary system access."
+        "answer": "partly",
+        "reason": "It needs shell, Codex, tmux and a browser-based terminal helper, which is broader than a plain test run but matches the QA it performs."
       }
     }
   }

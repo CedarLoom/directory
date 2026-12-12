@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specific interfaces for calendar events, attendee management, and meeting room availability that extend the base functionality of the agent environment.",
+    "reason": "It adds Lark calendar and meeting room scheduling, which none of the Directory's session, repository or GitHub capabilities cover.",
     "tags": []
   },
   "score": {
@@ -331,35 +331,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-17",
   "summary": {
-    "text": "Lark-calendar manages schedules, meetings, and room bookings through the Lark platform.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Manages Lark calendar events and meeting rooms through the lark-cli tool, covering viewing and searching events, creating and updating them, managing attendees, checking free and busy times, suggesting time slots and booking rooms.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "be7de52caa1790dab04b4624c6177adce89f4143e78da03e297ee38183d61e2a",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly defines usage scenarios for viewing schedules, creating or modifying meetings, and querying or booking rooms."
+        "reason": "The text says to use it when the user needs to view schedules, create or change meetings, or query and book meeting rooms."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed command structure and specific procedures for managing calendar events and meeting resources."
+        "reason": "It sets an order to follow, reading the shared guide and then a required reference file before running the shortcut commands."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The documentation includes multiple clear examples for command usage, including flags and parameter formats."
+        "reason": "It includes bash command examples for viewing agendas, searching events, checking free and busy times and deleting events."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It clearly states that this skill does not handle past video meeting records or task management."
+        "reason": "It names what it does not cover, such as past meeting records and tasks, and notes that transfers are irreversible and recurring events need a scope flag."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires access to the lark-cli binary, which aligns with its core functionality of managing calendar operations."
+        "answer": "partly",
+        "reason": "It needs the lark-cli binary and can act as the user or the bot, which is broader than read-only calendar lookups would need."
       }
     }
   }

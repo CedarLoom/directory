@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T07:53:01Z",
+    "pushedAt": "2026-12-12T11:16:34Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.1",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "e8c9fd336f85c892714818a180f191b2e4f6d444"
+    "headSha": "695788dcfbdb1fefc7060e66b47790cad859880f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/66570915?v=4",
   "popularity": [
@@ -39,8 +39,8 @@
   "signals": {
     "stars": 1600,
     "starTrend": 0,
-    "adoption": 38,
-    "sentiment": 0.6,
+    "adoption": 41,
+    "sentiment": 0.5,
     "release": true,
     "nameValid": true,
     "descriptionLength": 662,
@@ -55,7 +55,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a bug-finding testing tool for generated inputs and concurrent action sequences, which none of the plugin's own capabilities cover, and it leaves the review and release flow alone.",
     "tags": []
   },
   "score": {
@@ -63,7 +64,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 84.68,
+    "total": 84.16,
     "parts": [
       {
         "signal": "stars",
@@ -77,12 +78,12 @@
       },
       {
         "signal": "adoption",
-        "points": 3.23,
+        "points": 3.31,
         "max": 6
       },
       {
         "signal": "sentiment",
-        "points": 3.6,
+        "points": 3,
         "max": 6
       },
       {
@@ -156,7 +157,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "e8c9fd336f85c892714818a180f191b2e4f6d444",
+  "ratedCommit": "695788dcfbdb1fefc7060e66b47790cad859880f",
   "instructionHash": "c629fb0af2f216a5e71b9b12d656590424194c1302273586207dba7bcfac3329",
   "kind": "skill",
   "frontmatterFields": [
@@ -335,7 +336,7 @@
   "copyFrom": {
     "repository": "anomalyco/tear",
     "path": "skills/tear",
-    "commit": "e8c9fd336f85c892714818a180f191b2e4f6d444"
+    "commit": "695788dcfbdb1fefc7060e66b47790cad859880f"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-12",
@@ -350,5 +351,38 @@
         "flagged": []
       }
     ]
+  },
+  "summary": {
+    "text": "Adds property and model tests that generate inputs or action sequences against real code, then shrinks failures to minimal cases that replay exactly from a token.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "60590a02bc125783d0c092b321519738b17984b5a3b3878f6b4fc336b05dc7c0",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states clearly that it applies when asked to write a property or model test, test parsers or concurrent code, hunt races, or reproduce a replay token."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered per-pass loop covering reading the project, choosing a target, installing, writing, running, planting a bug and wiring the test into commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes a TypeScript property test example with a generator, a property and a runner adapter."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it names setup requirements such as Bun on PATH and advises keeping inputs small, but it does not spell out its risks in full."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only to install the package, write test files and run the test commands, which matches its task."
+      }
+    }
   }
 }

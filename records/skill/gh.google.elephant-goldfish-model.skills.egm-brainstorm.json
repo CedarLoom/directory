@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 27000,
-    "starTrend": 0.22,
+    "starTrend": 0.23,
     "adoption": 2000,
     "sentiment": 0.75,
     "release": true,
@@ -73,8 +73,8 @@
     "spec-driven-development"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "This tool provides a collaborative framework for refining software concepts and analyzing project risks before technical implementation begins.",
+    "label": "overlaps",
+    "reason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written.",
     "tags": []
   },
   "score": {
@@ -238,10 +238,36 @@
     ]
   },
   "summary": {
-    "text": "This skill facilitates structured ideation and hypothesis generation by using interactive questioning and multi-lens critiques. It refines concepts into documented summaries to prepare them for design and development phases.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "2b5ce0c1ebebeb984eb43e19a5d6d171ddacd7b13235fe15711578c470600b9f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description says it turns half-baked concepts into hypotheses and feeds a design step, but it never states explicit trigger conditions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill sets out a numbered workflow that starts with clarification and problem drilling and then runs the review phases."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives sample clarifying questions and a table of review lenses with key questions, but no worked end-to-end example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets behavior rules such as no subagents before readiness is confirmed and no flattery, but it does not name the skill's own limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs file writing for the brief and a subagent tool for reviews, both matching the task, and it stops if no subagent tool exists."
+      }
+    }
   }
 }

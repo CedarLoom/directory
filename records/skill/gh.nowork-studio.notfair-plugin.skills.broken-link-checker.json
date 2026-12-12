@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds link integrity monitoring and website audit capabilities to the agent toolkit.",
+    "reason": "Adds SEO link checking of public web pages, which none of the CedarLoom capabilities cover, while the repository audit flow is different.",
     "tags": []
   },
   "score": {
@@ -203,10 +203,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-10",
   "summary": {
-    "text": "This tool examines web links and crawl reports to identify invalid addresses and redirection errors.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Checks public page links or a supplied crawl report for confirmed broken links and redirect problems. It reports source URLs, evidence and coverage limits, and bundles no crawler.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "50c6a48d2f8f817a8ab054b5982ac703095cbb471c60ec0c9f4fb6f59623969e",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names broken-link checks, 404 diagnosis, link audits and website health reviews."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The steps sit in a referenced workflow file, and this text only tells the agent to read and follow it."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no usage examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that no crawler is bundled and that it reports coverage limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no specific tool access beyond inspecting public links."
+      }
+    }
   }
 }

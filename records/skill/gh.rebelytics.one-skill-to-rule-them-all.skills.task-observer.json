@@ -77,8 +77,7 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "This item adds a mechanism for continuous learning and skill refinement based on session history that works alongside automated maintenance and agent instructions.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -176,8 +175,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "407f62489d7553c67e7579c4f16ecd20f05371c2",
@@ -721,10 +719,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-04",
   "summary": {
-    "text": "This item logs corrections, repeated workflows and decision making from active sessions to propose updates to skill definitions. It stages these findings for user approval and identifies recurring tasks that could become new skills.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Turns corrections, repeated workflows and judgement calls from work sessions into logged observations and staged skill updates or new skill candidates. Nothing changes a skill until the owner approves it.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "7ebad97ac934d233f23cdc6bd518c7f202ee246fdd5cff31c1eb0ee8ac940878",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says to invoke it during any multi-step task, work session or feedback discussion, and before the first tool call."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The shown text gives the checkpoint and logging rules, while the full procedure is deferred to reference files not included here."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The shown text contains no worked examples of observations or skill updates."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states it needs no network, lists its opt-in exceptions, keeps the log writable only by the owner, and says subagents do not run it."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs write access to a workspace folder and runs bash snippets, which goes beyond note-taking but fits its logging task."
+      }
+    }
   }
 }

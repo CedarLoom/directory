@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:54:12Z",
+    "pushedAt": "2026-12-12T17:06:41Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "headSha": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 6300,
+    "stars": 6400,
     "starTrend": 0,
     "adoption": 500,
     "sentiment": 0.6,
@@ -77,7 +77,8 @@
     "windsurf"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a time-boxed overnight batch mode with child workers and a morning ranking, beside the session, watcher and parallel worker capabilities it shares.",
     "tags": []
   },
   "score": {
@@ -85,11 +86,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 91.33,
+    "total": 91.35,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -175,11 +176,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "15bfc953e806b2921c4501417fe6191ce69e2067",
+  "ratedCommit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c",
   "instructionHash": "c2d0f3f867ff591289904428c527871afb9fff7e3af81cbf3df589928b9698eb",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,8 +226,41 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-overnight",
-    "commit": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "commit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Runs several coding briefs overnight, either in this thread or one child per brief, under a wake-time clock and watchdog. It ends with a ranked report of the finished prototypes and needs the 100x command line tool installed.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "7f85575d98259ac7aa8c4c63f84c1b1fcb2f4e056f425641e1cc61a474ed5ad3",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies when the owner is leaving and wants prototypes waiting by morning."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure covering briefs, model choice, the run loop and the final report."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows concrete commands such as setting a clock for ten hours with fill, but gives no full worked run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, including that children never run solo and that a real multi-child night is not yet proven."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs a shell, a subagent tool and watchdog control, which is broad but tied to running unattended batches."
+      }
+    }
+  }
 }

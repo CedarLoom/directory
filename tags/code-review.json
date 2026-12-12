@@ -8,7 +8,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 89.2,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -33,11 +33,11 @@
       "owner": "garrytan",
       "repo": "gstack",
       "score": 90.3,
-      "stars": 143696,
+      "stars": 143725,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T09:41:41Z",
+      "pushedAt": "2026-12-12T17:08:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -96,11 +96,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 82.62,
-      "stars": 5510,
+      "stars": 5521,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:21:59Z",
+      "pushedAt": "2026-12-12T12:51:44Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -135,7 +135,7 @@
       "owner": "morganlinton",
       "repo": "BeautifulRust",
       "score": 84.5,
-      "stars": 2299,
+      "stars": 2301,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -207,7 +207,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -242,7 +242,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -257,7 +257,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "Open code review performs automated code analysis to identify potential issues and explains the impact of workspace changes or pull requests. It produces detailed line-level feedback and behavior insights using independent model providers and built-in rulesets.",
+      "summary": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
       "fitReason": "A skill for review."
     },
     {
@@ -267,7 +267,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -282,7 +282,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool enables the host agent to perform code reviews by delegating rule resolution to a local command line utility.",
+      "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
       "fitReason": "A skill for review."
     },
     {
@@ -321,8 +321,8 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This item provides technical documentation on the internal structures, configuration files, and development standards for building Claude Code plugins.",
-      "fitReason": "It details the mechanics of skills, agents, commands, and hooks used by other CedarLoom items."
+      "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
+      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -360,8 +360,8 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This skill provides a reference for developers to consult regarding architecture decisions, design invariants, and system constraints when modifying plugins. It documents technical rules for hooks, plugin compatibility, and versioning to ensure changes remain consistent with project requirements.",
-      "fitReason": "It provides the architectural context and design constraints that an agent must respect when performing maintenance, integration, or development tasks."
+      "summary": "The skill records the load-bearing design decisions, invariants and known weak points of the claude-night-market repository, so a design change can be judged against them. Read it before changes that cross plugin boundaries, touch hooks, add skills or bump versions.",
+      "fitReason": "It supplies the architecture record that the change-control gate, the audit passes and the maintenance passes lack, and it defers gating to change control."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -399,8 +399,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This item identifies and resolves bugs by addressing the underlying cause across the entire codebase rather than just the specific instance found.",
-      "fitReason": "It performs maintenance passes and applies findings to improve code quality by preventing recurring bug patterns."
+      "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -411,7 +411,7 @@
       "score": 73.28,
       "stars": 108,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-10-17T22:25:59Z",
       "archived": false,
@@ -438,8 +438,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This skill identifies common phrases in a user's coding prompts that negatively impact agent performance and maps them to specific automated checks. It provides insights into prompt effectiveness and updates configuration files to trigger relevant procedural rules automatically.",
-      "fitReason": "It extends agent reliability by translating subjective user instructions into structured operational checks that align with established maintenance and review workflows."
+      "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -450,7 +450,7 @@
       "score": 88.25,
       "stars": 556,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T06:36:46Z",
       "archived": false,
@@ -468,8 +468,8 @@
         "sdlc",
         "software-engineering"
       ],
-      "summary": "This tool performs a comprehensive audit of web projects to ensure compliance with web content accessibility guidelines. It provides a prioritized list of findings and suggested fixes for issues related to perceivable, operable, understandable, and robust design.",
-      "fitReason": "It expands the capabilities of the agent by adding a specialized deep-dive auditing feature that tracks accessibility trends over time."
+      "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -480,7 +480,7 @@
       "score": 86.56,
       "stars": 556,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T06:36:46Z",
       "archived": false,
@@ -497,9 +497,7 @@
         "multi-agent",
         "sdlc",
         "software-engineering"
-      ],
-      "summary": "The agdr skill enables searching, browsing, and viewing architectural decision records across multiple projects within a portfolio.",
-      "fitReason": "It provides a search and retrieval tool for project documentation to help maintain consistency across architectural decisions."
+      ]
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -508,11 +506,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 95.62,
-      "stars": 5510,
+      "stars": 5521,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:21:59Z",
+      "pushedAt": "2026-12-12T12:51:44Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -537,8 +535,8 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This skill helps users define system structures and interface shapes before beginning code implementation.",
-      "fitReason": "It provides a design phase that precedes the automated coding and auditing tasks performed by the other plugins."
+      "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
+      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -547,11 +545,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 95.62,
-      "stars": 5510,
+      "stars": 5521,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:21:59Z",
+      "pushedAt": "2026-12-12T12:51:44Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -576,8 +574,8 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This skill generates multiple concurrent candidates for a task and synthesizes a final result by selecting a base version and grafting in high-quality components from the other attempts.",
-      "fitReason": "It adds a multi-agent orchestration strategy for refining complex artifacts beyond the existing task-based workflows."
+      "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
+      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
     },
     {
       "id": "gh.millionco.react-doctor.skills.react-doctor",
@@ -586,9 +584,9 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 77,
-      "stars": 15308,
+      "stars": 15309,
       "licenseClass": "none",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T23:55:56Z",
       "archived": false,
@@ -600,8 +598,8 @@
         "react",
         "skill"
       ],
-      "hotChange24h": 3,
-      "hotRank": 130
+      "summary": "Scans React code for lint, accessibility, bundle size and architecture issues and gives a 0 to 100 health score. It checks changed code for regressions, and it can run a focused UI design audit or a runtime performance trace.",
+      "fitReason": "It shares the code audit and fix loop with the audit and maintenance capability, but adds React specific lint, accessibility, bundle and runtime performance scans."
     },
     {
       "id": "gh.modem-dev.hunk._2eagents.skills.hunk-review",
@@ -610,11 +608,11 @@
       "owner": "modem-dev",
       "repo": "hunk",
       "score": 87.44,
-      "stars": 9992,
+      "stars": 9996,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T23:44:02Z",
+      "pushedAt": "2026-12-12T14:30:41Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -629,7 +627,9 @@
         "terminal",
         "tui"
       ],
-      "summary": "This skill manages interactive diff reviews by inspecting focus areas, navigating code hunks, and applying inline comments.",
+      "summary": "Drives a live Hunk terminal diff review session through its CLI, covering focus, file and line navigation, reloads, inline comments and attention marks on character ranges. Its full instructions are loaded from the installed Hunk CLI.",
+      "hotChange24h": 2,
+      "hotRank": 328,
       "fitReason": "A skill for review."
     },
     {
@@ -643,7 +643,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -668,8 +668,8 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This item provides a design contract and architectural map that documents canonical sources, design decisions, and verification gates for the repository.",
-      "fitReason": "It offers structural documentation and integrity rules to guide development and maintenance tasks for the agent toolkit."
+      "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -680,9 +680,9 @@
       "score": 57.23,
       "stars": 51,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -707,8 +707,8 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This item provides commands and scripts to initialize a development environment including Python, Node, and git hooks. It verifies the configuration of system tools and dependencies to ensure a repository is ready for use.",
-      "fitReason": "This item adds environment bootstrap and validation routines that support the setup of local development workspaces for multi-agent workflows."
+      "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -719,7 +719,7 @@
       "score": 85.94,
       "stars": 726,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T08:46:30Z",
       "archived": false,
@@ -741,8 +741,8 @@
         "productivity",
         "subagents"
       ],
-      "summary": "This tool provides a set of technical guidelines, checklists, and anti-pattern detections to support code reviews and development tasks. It helps developers enforce design criteria, trace error causes, and maintain consistent quality standards across projects.",
-      "fitReason": "It adds decision frameworks and logic for auditing instructions and code quality to improve how a developer evaluates implementations during a session."
+      "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -753,7 +753,7 @@
       "score": 74,
       "stars": 726,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T08:46:30Z",
       "archived": false,
@@ -775,8 +775,8 @@
         "productivity",
         "subagents"
       ],
-      "summary": "This skill provides a set of language agnostic coding principles to guide development, refactoring, and code review processes.",
-      "fitReason": "It adds structured guidelines for internal code quality and design logic that supplement the repository management and maintenance automation features of the main agent."
+      "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
+      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
     }
   ]
 }

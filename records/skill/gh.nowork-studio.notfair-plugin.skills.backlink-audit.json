@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized capabilities for search engine optimization and website authority analysis that are not covered by the existing repository maintenance or code audit features.",
+    "reason": "It adds an SEO link profile audit that the Directory capabilities do not cover, sharing only the general review approach of the maintenance passes.",
     "tags": []
   },
   "score": {
@@ -203,10 +203,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-10",
   "summary": {
-    "text": "This tool performs off-page search engine optimization audits by analyzing link profiles from search consoles or exported data. It identifies toxic links and anchor text patterns to help prioritize link building strategies.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Audits a site's backlinks and off-page SEO without a paid tool by default, using Search Console link data and any backlink export the user supplies. It covers referring domains, anchor text, toxic link signals and link-building priorities, and defers to a separate workflow file.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "3e93dd8998e39ddc2006464d81406f9048febf80e9ec232f8c73147549b266e1",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear trigger phrases and states when the skill applies to backlink questions."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "This file only points to another workflow file for its procedure, so the steps themselves are not in this text."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text lists trigger phrases but gives no sample inputs, outputs or worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that rich third-party metrics need a paid data source and that it is explicit about what it cannot see without one."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool grants of its own and relies only on data the user provides or the Search Console report."
+      }
+    }
   }
 }

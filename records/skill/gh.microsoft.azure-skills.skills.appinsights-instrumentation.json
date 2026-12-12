@@ -60,8 +60,7 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "This skill provides informational support for Azure telemetry setup that assists the agent when it is tasked with modifying project configurations.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -203,10 +202,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-06",
   "summary": {
-    "text": "This skill provides guidance and technical references for instrumenting web applications with Azure Application Insights. It includes telemetry patterns and instructions for configuring software development kits.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Gives guidance and reference material for instrumenting web apps with Azure Application Insights, covering telemetry patterns, SDK setup and configuration. It sends users who want to make the actual changes to another skill.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "0c6e84f4680f95aca25b82089096e02a7757b151723d65cfea14b0edfd47d310",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers such as asking how to instrument an app and separately says when to use azure-prepare instead."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a context-gathering procedure and choices for resource creation, but the code changes are delegated to linked reference files."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It links to example files and reference guides but includes no examples in its own text."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists prerequisite app kinds and states that adding components belongs to azure-prepare, not this skill."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no tool access beyond reading the user's source code and giving guidance."
+      }
+    }
   }
 }

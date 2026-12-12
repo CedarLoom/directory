@@ -52,8 +52,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It provides specialized diagnostic data gathering that supplements the broader maintenance and audit tasks performed by the agent.",
+    "label": "overlaps",
+    "reason": "It diagnoses failing runs and reads logs, similar to the Directory's mishap log and maintenance passes, but targets Base44 apps rather than CedarLoom's own repository work.",
     "tags": []
   },
   "score": {
@@ -263,10 +263,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-31",
   "summary": {
-    "text": "This skill provides commands to fetch function logs and list workflow execution history for Base44 applications. It helps diagnose production issues by reviewing error logs and automation failure details.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "base44-troubleshooter is a skill for diagnosing production problems in Base44 apps. It reads backend function logs with live follow or one-shot fetches, and checks workflow run history to find failed scheduled jobs and automations.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "e03a3e43fa9401296395adddbeb13b6c5b7c861a61ba1b30d4704e04b3a239b7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states clearly when to use the skill, naming app errors, function calls, failed scheduled jobs and automations."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered troubleshooting flow from live follow through workflow runs to error filtering and time ranges."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it shows command lines for each step but gives no worked diagnosis from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names limits such as log ingestion lag, the rejected flag combinations with follow, and empty results being ambiguous."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it runs only the Base44 CLI for logs and workflows, though it asks for login and app-id resolution that go beyond reading logs."
+      }
+    }
   }
 }

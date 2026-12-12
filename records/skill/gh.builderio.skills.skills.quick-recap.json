@@ -55,7 +55,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a communication standard for tracking task states which is not covered by the existing automated management capabilities.",
+    "reason": "Adds a response status convention beside the session rules, risk classes and worker flows without repeating them.",
     "tags": []
   },
   "score": {
@@ -194,10 +194,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-06-12",
   "summary": {
-    "text": "This tool mandates a specific status indicator at the end of agent responses to clarify whether work is complete or requires further action.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Adds a final status block to agent responses, marking each reply green when the work is finished, yellow when non-routine follow-up remains, or red when it is blocked on user input.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "ff78dd378804ca4c89808f2ba7c7a2fe89dcfd913ca3f80dc681d59f46777626",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill clearly states that it applies when adding or following the status block convention."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives the status format and choice rules, but the installation steps are described only in general terms."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes three examples, one for each status colour."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It states the status line length cap and notes that the convention applies only when it is present in instructions."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It declares no tools and only needs to write an instruction block when it is installed."
+      }
+    }
   }
 }

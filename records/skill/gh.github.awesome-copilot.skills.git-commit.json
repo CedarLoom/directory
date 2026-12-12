@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the workflow by handling technical tasks like staging files and formatting commit messages according to project standards.",
+    "reason": "It adds a commit-writing procedure that none of the listed capabilities covers, though a worker that commits its changes could use it.",
     "tags": []
   },
   "score": {
@@ -311,35 +311,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-05",
   "summary": {
-    "text": "This skill automates the creation of git commits by analyzing diffs to generate messages following the Conventional Commits specification.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Makes Git commits that follow the Conventional Commits format. It examines the diff, stages related files, writes the message and runs git commit without pushing or changing history.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "3e0cbc8cd40da774d4a31446df38d530d7aae0fac5975bfd2a985da414c2fbe3",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill clearly defines conditions for use such as when the user requests a commit or a conventional commit format."
+        "reason": "The skill states when to use it and when not to, including that it should not be used for a message alone or for pushing."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedure including repository rule checks, diff analysis, file staging, and commit execution."
+        "reason": "It gives a numbered workflow covering rules, diff review, staging, message writing, committing and a final check."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The document includes code examples for message formatting, commit commands, and temporary file usage."
+        "reason": "It includes commit message examples for a feature, a fix and a breaking change."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly lists operations to avoid, such as pushing, rebasing, or committing sensitive information like keys."
+        "reason": "It names what it must not do, such as pushing, rebasing, opening pull requests or committing secrets, and it forbids interactive staging."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It restricts its usage to git shell commands, which is appropriate for the defined task of managing commits."
+        "reason": "It asks only for shell access limited to git commands, which matches its task."
       }
     }
   }

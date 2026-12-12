@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 120000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
@@ -66,7 +66,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It defines steps for automated quality gates, deployment strategies, and continuous integration workflows.",
+    "reason": "Shares CedarLoom's repository setup of checks and its fix-on-failure flow for pull request checks, but adds deployment strategy guidance such as feature flags and rollback plans.",
     "tags": []
   },
   "score": {
@@ -83,7 +83,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 5.6,
+        "points": 6,
         "max": 8
       },
       {
@@ -206,35 +206,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-22",
   "summary": {
-    "text": "This skill manages the creation and configuration of automated build, test, and deployment pipelines for software projects.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides the setup and change of CI and deployment pipelines, covering quality gates for lint, types, tests, build and audit, plus feature flags, staged rollouts and rollback plans. It also explains how to feed CI failures back to an agent for fixing.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "d88788927ddb82f0b54f6cd62222a2906820068335c81a662cea6b041e7563e5",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly specifies when to set up pipelines, configure automated checks, or debug build failures."
+        "reason": "The text states it applies when setting up or modifying build and deployment pipelines, and lists concrete triggers such as debugging CI failures."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides detailed procedures and configuration templates for integration, testing, and deployment."
+        "reason": "It gives an ordered gate pipeline and a numbered feedback loop from CI failure to agent fix and push."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes YAML snippets for GitHub Actions and TypeScript patterns for feature flags."
+        "reason": "It includes complete GitHub Actions workflows for CI, integration tests, end-to-end tests and rollback."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly warns about security practices like secret handling and the risks of shell injection."
+        "answer": "partly",
+        "reason": "It sets rules such as never skipping a gate and keeping production secrets out of CI, but it does not name limits of its own approach."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It describes standard CI processes that require only basic repository and environment access."
+        "answer": "partly",
+        "reason": "The skill declares no tool grant, but its examples use deployment tokens and CLI commands that go beyond reading the repository."
       }
     }
   }

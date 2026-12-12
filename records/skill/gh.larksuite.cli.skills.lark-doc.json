@@ -55,7 +55,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Feishu document handling that the Directory capabilities do not cover, alongside the session, review and repository tools.",
     "tags": []
   },
   "score": {
@@ -195,9 +196,37 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Skill for reading, creating and editing Feishu cloud documents, including inserting or downloading images and attachments and working with mind notes. It routes requests by document link or token and leaves Drive, comment and table tasks to other skills.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
-    "sourceHash": "035e640e7c32f7c2c0afa0e207607371d92aa22e7224e7febbfd94d4d9e006b0"
+    "sourceHash": "035e640e7c32f7c2c0afa0e207607371d92aa22e7224e7febbfd94d4d9e006b0",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when the user provides a Feishu document link or token and names the routing rules for each URL pattern."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It sets out scenario routing and reads a reference file per stage, but it gives no step-by-step procedure for a full task."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text contains no worked examples or sample commands."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names excluded areas such as Drive file operations, standalone comments and table or Base data, and it says which skill handles each."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only the lark-cli binary and the shared Lark skill, and it uses user identity only for document operations."
+      }
+    }
   }
 }

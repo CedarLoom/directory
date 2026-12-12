@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for querying and analyzing log and telemetry data within the Azure cloud environment.",
+    "reason": "It adds Azure Data Explorer query, schema and cluster tools that CedarLoom does not provide, and it works beside the plugin's own development workflow.",
     "tags": []
   },
   "score": {
@@ -224,10 +224,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-09",
   "summary": {
-    "text": "This extension allows users to execute Kusto Query Language queries against Azure Data Explorer clusters and manage database resources.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Queries and analyzes Azure Data Explorer data with KQL for log, telemetry and time series work, and lists its clusters and databases through Azure tools. The skill also falls back to Azure CLI commands when those tools fail.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "e59947e471cf065c23958fabeb3023d5e523a70b727c5b43e8510b164da917e5",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states clear WHEN triggers such as KQL queries, ADX clusters, log analytics and anomaly detection."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The Core Workflow gives four ordered steps from discovering resources through analyzing results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Each query pattern includes a concrete KQL example with a stated use case."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "Common Issues lists access, timeout and syntax problems with remedies, but it does not state clear limits on what the skill should not do."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The listed tools are mainly read-only listings, schema lookups and queries, which fits the task of analyzing data."
+      }
+    }
   }
 }

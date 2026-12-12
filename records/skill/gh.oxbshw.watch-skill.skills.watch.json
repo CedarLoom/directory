@@ -81,7 +81,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool adds media analysis and indexing capabilities that are distinct from the repository maintenance and project management functions listed in the plugin capabilities.",
+    "reason": "It adds video and audio acquisition, frame extraction, OCR and local transcription beside the repository setup, review and release capabilities, and shares only the idea of a persistent index.",
     "tags": []
   },
   "score": {
@@ -295,10 +295,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-08",
   "summary": {
-    "text": "The watch skill extracts text, audio transcripts, and visual frames from local or online video sources to provide searchable, timestamped information for an agent. It enables persistent indexing of video content to answer follow up questions without reprocessing.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Lets an agent watch a video from a URL, stream or local file by downloading it, extracting deduplicated frames, running OCR and transcription, and indexing the result for timestamped follow-up questions. It also includes a loop that critiques and re-captures visual output.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "57af587cb5d6488c125ed2b3fd8b4e55d1f129ec21722d9352b111cae6bc2c1e",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states when to use it, namely when a video input is needed and for follow-up questions on an indexed video."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a numbered flow of preflight, watch, reading frames, answering and follow-ups."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command lines for watch, ask, search, lessons and loop."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as refusing answers the video does not show, public data only, and cloud upload limited to extracted audio."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requests Bash, which is broad, plus Read and AskUserQuestion, and Bash is needed to run the CLI."
+      }
+    }
   }
 }

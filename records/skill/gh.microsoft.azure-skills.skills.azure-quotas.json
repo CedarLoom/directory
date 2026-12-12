@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specific commands and scripts for capacity planning and quota increase requests within the Azure ecosystem.",
+    "reason": "It adds Azure quota lookups, regional capacity comparison and quota increase requests, a domain none of the plugin capabilities cover.",
     "tags": []
   },
   "score": {
@@ -424,10 +424,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-14",
   "summary": {
-    "text": "This item enables users to query, monitor and manage Azure service limits and current resource usage across different regions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Checks Azure quotas and usage for a subscription and region through the az quota CLI, and supports deployment planning, regional capacity comparison and quota increase requests. Bundled scripts report limit, usage and available capacity in one call.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "cdadb7d5a5e262a0952e86ed7c967b36749415fb306c19a7c4393651740e709f",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill has a section listing the situations that call for it, such as planning deployments and troubleshooting quota exceeded errors."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the core workflows give ordered commands and a script call for checking quotas, comparing regions and requesting increases."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes runnable command examples and a sample output table for the quota check."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it warns that the REST API and portal can show misleading No Limit values and gives a fallback to the service limits docs, but it does not state other boundaries."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it relies on the az quota commands and its own scripts for the task and tells the agent never to use the MCP server."
+      }
+    }
   }
 }

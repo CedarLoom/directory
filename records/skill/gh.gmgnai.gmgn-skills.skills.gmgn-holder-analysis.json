@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds on-chain token holder analysis from GMGN data, which none of the plugin's session, review, pull request, or repository maintenance capabilities cover.",
     "tags": []
   },
   "score": {
@@ -158,8 +159,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -211,5 +211,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Analyzes a token's holder structure on Solana and EVM chains through gmgn-cli and a Python script. It reports chip distribution, entry cost, whale and risk wallet behavior, and gives a rating based only on token structure.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "0d95e38ebcc9148e9ba963f50bf127da9d0584d0a0d2c8f2439e8f6a5cbd6917",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and trigger phrases state clearly when to run the analysis, such as holder, chip, or holding questions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered procedure covering config check, chain and address extraction, script run, and verbatim output."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it shows a placeholder command and the chain and language options but no worked example of the output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it documents float floors, no-data banners, unindexed buy counts, and the handling of the token's own contract address."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it confines itself to gmgn-cli and one local script and forbids curl, web fetching, and passing API keys as arguments."
+      }
+    }
+  }
 }

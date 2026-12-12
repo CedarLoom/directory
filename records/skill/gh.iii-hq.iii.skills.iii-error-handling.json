@@ -10,7 +10,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T04:49:17Z",
+    "pushedAt": "2026-12-12T16:08:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It defines specific error codes and standard recovery strategies for Node, Python, Rust and browser worker environments.",
+    "reason": "Adds an iii-specific error reference beside the plugin's workflow and mishap log, sharing only the idea of retry and failure handling.",
     "tags": []
   },
   "score": {
@@ -165,8 +165,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e",
@@ -213,10 +212,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-25",
   "summary": {
-    "text": "This skill provides guidelines and code patterns for managing errors within the iii engine and its associated software development kits.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to interpret iii engine and SDK error codes, retry rules, RBAC denials, timeouts and handler failures across Node, Python, Rust and browser workers. It guides agents to branch on exact error codes rather than message text.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "2d9a0fe1987e6ff6bff07237f8c68e814a179315cbd638fdd60332c66f97a249",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states clearly to use it when interpreting error codes, retryability, RBAC denial, timeouts or handler failures."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "it gives branching guidance and per-code handling steps but no numbered procedure to follow."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes Node and Python snippets showing how to catch and branch on a specific error code."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it names retry risks and size limits such as idempotency and payload caps but does not state the scope of the skill itself."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it asks for no tool access at all because it is reference text that only informs how to handle errors."
+      }
+    }
   }
 }

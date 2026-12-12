@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized automation for Azure infrastructure migrations and Java code modernization that falls outside the core maintenance functions of CedarLoom.",
+    "reason": "Adds Azure plan, SKU and SDK migration workflows that the Directory's capabilities do not cover, while sharing its rule of confirming changes with the owner first.",
     "tags": []
   },
   "score": {
@@ -210,10 +210,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-20",
   "summary": {
-    "text": "This item assesses and performs upgrades for Azure cloud workloads including service plans, hosting tiers, and SDK versions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Assesses and upgrades Azure workloads to new plans, tiers or SKUs, including Functions Consumption to Flex Consumption and Redis to Azure Managed Redis. It also modernizes legacy Azure Java SDK source code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "d0b346d566803ff59a95be6173e0a600931bddec550eb8dd8bed89046ea5691c",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The triggers table lists the user intents and example prompts that call for it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered Steps section runs identify, assess, pre-migrate, upgrade, validate and hand off."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The triggers table gives example prompts for each upgrade scenario."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states it is not for cross-cloud migration and requires approval before destructive or source-changing actions."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It calls MCP tools and Azure CLI commands, though source-changing steps are gated by approval, so the breadth of access is wider than a read-only task would need."
+      }
+    }
   }
 }

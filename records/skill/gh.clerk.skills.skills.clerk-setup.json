@@ -55,7 +55,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Sets up a repository with agent instructions and checks, and it also installs plugins and connects an MCP server, which overlaps with the setup capability and adds Clerk-specific authentication setup.",
     "tags": []
   },
   "score": {
@@ -416,5 +417,38 @@
       "line": 18
     }
   ],
-  "itemLastCommit": "2026-12-10"
+  "itemLastCommit": "2026-12-10",
+  "summary": {
+    "text": "Sets up Clerk authentication in a project using the Clerk CLI, the Clerk plugin and framework quickstarts, handling new apps, existing apps and migrations from other auth systems. It asks for approval before installing tools or changing existing auth.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "eb475a70890db59d9c34e784da6acb396149fb0ccc0f627a0b1e9d8721f19793",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says it applies when adding Clerk, initializing Clerk, scaffolding an app with Clerk, or migrating to Clerk."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives a numbered checklist, install steps, CLI commands and branches for new, existing and migrating projects."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command examples and a checklist, but no full worked example of a finished setup."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It requires approval before migration, avoids replacing existing keys or applications, and warns about Node version and global installs."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It lists only WebFetch, but the body runs npx commands and uses MCP tools, which the allowed list does not cover."
+      }
+    }
+  }
 }

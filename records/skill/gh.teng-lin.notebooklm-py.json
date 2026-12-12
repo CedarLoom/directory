@@ -75,7 +75,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for programmatically managing notebooks and performing research or content generation tasks that are not natively supported by the CedarLoom core.",
+    "reason": "Adds Gemini Notebook command rules and credential handling that CedarLoom does not cover, sharing only its approval gates for destructive actions.",
     "tags": []
   },
   "score": {
@@ -686,35 +686,35 @@
   ],
   "itemLastCommit": "2026-12-08",
   "summary": {
-    "text": "This skill enables interaction with Gemini Notebook through a command line interface and a Python API for tasks such as research, source management, and content generation.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Operates Gemini Notebook through the notebooklm-py CLI or Python API, covering setup, authentication, notebook and source management, grounded chat, research, and artifact generation or download. It requires confirmation before destructive, costly or account-wide actions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "ba95373d360650c8935ecba26c28a5e6680a857770e777f70cf2d6876d54866b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use this skill when the user mentions Gemini Notebook, notebooklm-py, or related components."
+        "reason": "It names the triggers, such as mentions of Gemini Notebook, notebooklm-py or its CLI, and excludes the generic Gemini API."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides detailed commands and workflows for setup, authentication, and performing operations like source management or generation."
+        "reason": "It gives ordered setup, authentication checks, recovery paths and operating invariants for each workflow."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes code blocks for installation, authentication checks, and examples of CLI commands for common goals."
+        "answer": "partly",
+        "reason": "It includes a table of goals with matching commands and inline command samples, but few complete worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies risks such as credential exposure, rate limits, and the requirement for explicit user authorization for destructive actions."
+        "reason": "It sets authorization boundaries, warns about bearer credentials and states the conditions for background runs and downloads."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires access to environment configuration and local storage for credentials, which is necessary for the provided functions."
+        "answer": "partly",
+        "reason": "Shell access is needed to run the CLI, but the skill also directs package installs and handling of credential files beyond inspection tasks."
       }
     }
   }

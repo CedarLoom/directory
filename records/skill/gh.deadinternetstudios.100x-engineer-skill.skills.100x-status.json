@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:54:12Z",
+    "pushedAt": "2026-12-12T17:06:41Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "headSha": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 6300,
+    "stars": 6400,
     "starTrend": 0,
     "adoption": 500,
     "sentiment": 0.6,
@@ -77,7 +77,8 @@
     "windsurf"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It reports the stage of a 100x run in a short fixed format, which none of the listed CedarLoom capabilities provides.",
     "tags": []
   },
   "score": {
@@ -85,11 +86,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 91.44,
+    "total": 91.46,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -175,11 +176,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "15bfc953e806b2921c4501417fe6191ce69e2067",
+  "ratedCommit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c",
   "instructionHash": "6b44d2be2f33fec5aec1e915335f2dcb3ea4e2c20373b9556a0e3c767746e84c",
   "kind": "skill",
   "frontmatterFields": [
@@ -221,8 +221,41 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-status",
-    "commit": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "commit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Answers an owner's question about where a 100x project run stands, in at most six lines covering stage, done, next, risks and any decision waiting on the owner. Builds nothing and does not cover git, build or other tool status.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "339e1356cedb5088fb364bfd8d23c47acb86cfad5ecfe70392515e92bdb897a7",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the trigger, the phrases that call it and the cases it does not cover, such as git status."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps that run the status command, read the state files and log, and answer in a fixed set of lines."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no sample answer or sample input to follow."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that nothing builds, that it asks back only for one owner decision, and that it does not cover other tools."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It runs the status command and reads state files and the git log, which keeps its access read-only and narrow."
+      }
+    }
+  }
 }

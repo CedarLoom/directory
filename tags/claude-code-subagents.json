@@ -133,8 +133,8 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "This tool identifies and resolves configuration, database and environment issues for the Catalyst runtime.",
-      "fitReason": "It adds a specific diagnostic and repair routine for a local development stack beyond general repository maintenance."
+      "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -145,7 +145,7 @@
       "score": 52.35,
       "stars": 20,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:24:16Z",
       "archived": true,
@@ -161,9 +161,7 @@
         "claude-code-subagents",
         "context-engineering",
         "token-optimization"
-      ],
-      "summary": "This skill checks and repairs frontmatter metadata in agent and plugin definition files to ensure they conform to repository standards.",
-      "fitReason": "It extends repository maintenance by auditing documentation and configuration fields for consistency and correctness."
+      ]
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -172,35 +170,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 77.44,
-      "stars": 3960,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-11-16T11:51:13Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agents",
-        "claude-code",
-        "claude-code-cli",
-        "claude-code-hooks",
-        "claude-code-mcp",
-        "claude-code-skills",
-        "claude-code-subagents",
-        "claude-skills",
-        "mcp"
-      ],
-      "summary": "This extension prevents subagent transcripts from filling the main session memory by enforcing file based communication.",
-      "fitReason": "It provides specific rules and patterns to manage subagent data exchange using files rather than direct transcript injection."
-    },
-    {
-      "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
-      "kind": "skill",
-      "name": "agent-orchestration",
-      "owner": "parcadei",
-      "repo": "Continuous-Claude-v3",
-      "score": 77.44,
-      "stars": 3960,
+      "stars": 3959,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -218,8 +188,36 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "This tool provides guidelines and patterns for delegating complex tasks to specialized agents to maintain clean context windows.",
-      "fitReason": "It coordinates task execution by spawning subagents to perform implementation work independently of the main session."
+      "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
+    },
+    {
+      "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
+      "kind": "skill",
+      "name": "agent-orchestration",
+      "owner": "parcadei",
+      "repo": "Continuous-Claude-v3",
+      "score": 77.44,
+      "stars": 3959,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-11-16T11:51:13Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agents",
+        "claude-code",
+        "claude-code-cli",
+        "claude-code-hooks",
+        "claude-code-mcp",
+        "claude-code-skills",
+        "claude-code-subagents",
+        "claude-skills",
+        "mcp"
+      ],
+      "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.brainstorming",
@@ -248,8 +246,8 @@
         "science-research",
         "scientific-papers"
       ],
-      "summary": "This tool facilitates a structured design and decision process by requiring explicit problem analysis, requirement gathering and the comparison of multiple approaches before starting implementation.",
-      "fitReason": "It adds a requirement for deliberative planning and documentation before creative tasks which is not explicitly covered by the existing automated agent workflows."
+      "summary": "Guides Claude through an intent, requirements and design exploration step before creative work such as experiments, hypotheses, features or architecture decisions. It asks clarifying questions and compares at least two approaches before implementation begins.",
+      "fitReason": "It adds a design exploration step before implementation, which the listed capabilities do not cover, while the risk classification and build flow stay separate."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.claim-extraction",
@@ -278,8 +276,8 @@
         "science-research",
         "scientific-papers"
       ],
-      "summary": "This tool assists in identifying and recording specific findings from academic papers by tracking evidence and source details.",
-      "fitReason": "It provides a structured method for literature review and evidence synthesis to support the research capabilities of the agent."
+      "summary": "Guides evidence extraction from research papers, with exact quotes, DOIs, page locations and justified confidence scores for each claim. Use it when reviewing literature so that every claim keeps its provenance.",
+      "fitReason": "Adds literature evidence extraction for scientific review, which the coding workflow capabilities do not cover, while sharing a focus on checked and justified outputs."
     },
     {
       "id": "gh.tonone-ai.tonone.skills.apex",
@@ -290,7 +288,7 @@
       "score": 83.76,
       "stars": 87,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-07T13:53:48Z",
       "archived": false,
@@ -309,8 +307,7 @@
         "multi-agent",
         "solo-founder"
       ],
-      "summary": "Apex acts as an engineering lead by scoping tasks, managing project workflows and dispatching specialist agents to complete work.",
-      "fitReason": "It focuses on high level coordination and task routing rather than the individual execution of git operations or repository maintenance."
+      "summary": "Apex is an engineering lead skill that takes any task, routes it to one of five specialist skills for planning, orientation, review, project status or codebase takeover, and runs the chosen one. Its default is the status check."
     },
     {
       "id": "gh.tonone-ai.tonone.skills.apex-decisions",
@@ -340,8 +337,8 @@
         "multi-agent",
         "solo-founder"
       ],
-      "summary": "Apex decisions maintains an append-only log of project choices and technical lessons that injects context into new sessions.",
-      "fitReason": "It provides a structured mechanism for recording and managing project constraints and learnings to support architectural consistency."
+      "summary": "Keeps an append-only log of settled project decisions and learnings in a committed JSONL file, shown at session start. Adds, supersedes, redacts and looks up entries through a Node CLI.",
+      "fitReason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules."
     }
   ]
 }

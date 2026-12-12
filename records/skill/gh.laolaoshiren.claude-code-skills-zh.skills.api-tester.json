@@ -77,7 +77,8 @@
     "zh-cn"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate.",
     "tags": []
   },
   "score": {
@@ -214,5 +215,38 @@
     "commit": "5c041ca6aad5534cbe479947748b78e5e44008c0"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-25"
+  "itemLastCommit": "2026-11-25",
+  "summary": {
+    "text": "API tester skill for designing and running HTTP, REST, GraphQL and gRPC interface tests and contract checks from OpenAPI specs, route code and existing tests. It separates test generation from running against local or remote environments, and leaves pure logic tests to another skill.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "46cddfa31a5f567609c8dc55a1338698be5793ba6193ea045f8f336cec616350",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists clear triggers for API tests, contract checks, regression cases and compatibility work, and names the cases where another skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a seven step procedure from reading evidence and building a contract matrix through running and rechecking the tests."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It uses tables and lists to show the expected structure, but it has almost no concrete worked examples beyond one note about PowerShell curl."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names out of scope cases, forbids guessing status codes, and requires explicit authorization before writes or remote environment access."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Running tests and reaching remote services are gated by owner authorization, which fits a task that must execute test commands."
+      }
+    }
+  }
 }

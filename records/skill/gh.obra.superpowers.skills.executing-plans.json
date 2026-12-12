@@ -226,10 +226,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-03",
   "summary": {
-    "text": "Executing plans performs the steps of a development plan directly within the current session instead of delegating them to subagents.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Executing-plans is a skill for carrying out an implementation plan inline in the current session, with the agent doing each task itself. It keeps a progress ledger, uses test-first checks per step, and runs one fresh-context review of the whole branch at the end.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "da122ff5728e2486b9e7cd0d2f8308293c1333827da2557ab0e90f79ae82569f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text states it applies when a plan is executed inline by the agent's choice or when no subagent tool is available."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered per-task process with setup, a ledger, TDD gates and a final review."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a process diagram and ledger format lines but no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names stop conditions, such as irreversible operations, security-sensitive actions and broken plans."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It relies on worktree and workspace scripts and a subagent for review, which go beyond a narrow task but match its purpose."
+      }
+    }
   }
 }

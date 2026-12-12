@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:04:51Z",
+    "pushedAt": "2026-12-12T14:15:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "headSha": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -78,7 +78,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill offers a structured methodology for identifying and resolving bottlenecks in data processing tasks without expanding agent permissions.",
+    "reason": "Adds a performance workflow for analysis providers that CedarLoom does not cover, beside its audit and maintenance passes.",
     "tags": []
   },
   "score": {
@@ -179,7 +179,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
+  "ratedCommit": "4acbc17e9058441e635265adefe10b968f2d8fe8",
   "instructionHash": "c1a2f761992b225ed1fca4a17c43fe6b7ef73d503365ec1ca5f3953a90e930ad",
   "kind": "skill",
   "frontmatterFields": [
@@ -212,15 +212,41 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-analysis-optimization",
-    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "commit": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-23",
   "summary": {
-    "text": "This tool improves the performance of analysis providers and workflows by reducing resource usage while ensuring result consistency.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides measured optimization of reverse engineering analysis providers and shared workflows for agent context, latency, CPU and memory while keeping results correct. Each change needs a concrete cost source and a before and after comparison of the real task.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f7862df24f99a2d39b81f2eaf1cd012016c9130218a3eed89e7c598fa8be795b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section state when to apply it, for analysis bottlenecks and cache or query design, and name the CI case that belongs elsewhere."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Numbered sections give a procedure from pinning the question and oracle through locating the earliest waste to comparing completed tasks."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Worked examples are left to a referenced case study, and the main text has only a tradeoff table and general guidance."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns that measurements are not universal speedups, that a fake engine is not enough, and that it grants no permission to execute, publish or merge."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests no tool grants of its own and states that it confers no permission beyond the current user authorization."
+      }
+    }
   }
 }

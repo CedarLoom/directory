@@ -47,7 +47,7 @@
       "owner": "wonderwhy-er",
       "repo": "DesktopCommanderMCP",
       "score": 94.4,
-      "stars": 10592,
+      "stars": 10597,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -75,7 +75,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 89.2,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -192,8 +192,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 88.56,
-      "stars": 703,
+      "score": 88.58,
+      "stars": 705,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -222,8 +222,8 @@
         "pi-coding-agent",
         "terminal"
       ],
-      "summary": "This tool enables communication between separate AI agents by allowing them to message, observe, and manage each other across different terminal sessions.",
-      "fitReason": "It expands agent capabilities by facilitating inter-process coordination and lifecycle management that is independent of specific tasks."
+      "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review",
@@ -232,7 +232,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -247,7 +247,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "Open code review performs automated code analysis to identify potential issues and explains the impact of workspace changes or pull requests. It produces detailed line-level feedback and behavior insights using independent model providers and built-in rulesets.",
+      "summary": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
       "fitReason": "A skill for review."
     },
     {
@@ -257,7 +257,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -272,7 +272,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool enables the host agent to perform code reviews by delegating rule resolution to a local command line utility.",
+      "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
       "fitReason": "A skill for review."
     },
     {
@@ -303,8 +303,8 @@
         "python",
         "skiils"
       ],
-      "summary": "This tool performs deep, concurrent analysis of codebases to create structured architecture and documentation files.",
-      "fitReason": "It provides automated, machine-readable codebase documentation that serves as input for other maintenance and generation tasks."
+      "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -334,8 +334,30 @@
         "python",
         "skiils"
       ],
-      "summary": "This item creates and updates configuration files that provide project instructions for AI coding assistants.",
-      "fitReason": "It performs the same function as the capability to set up a repository with agent instructions."
+      "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
+    },
+    {
+      "id": "gh.intellectronica.agent-skills.skills.notion-api",
+      "kind": "skill",
+      "name": "notion-api",
+      "owner": "intellectronica",
+      "repo": "agent-skills",
+      "score": 72.19,
+      "stars": 306,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-04-25T15:31:50Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent",
+        "skills"
+      ],
+      "installs": 122344,
+      "hotChange24h": 5,
+      "hotRank": 72
     },
     {
       "id": "gh.kar2phi.video-lens.skills.video-lens",
@@ -343,8 +365,64 @@
       "name": "video-lens",
       "owner": "kar2phi",
       "repo": "video-lens",
-      "score": 68.65,
-      "stars": 156,
+      "score": 68.69,
+      "stars": 157,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-11-27T18:05:32Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent",
+        "agent-skills",
+        "claude-code",
+        "skills",
+        "transcription",
+        "video-summary",
+        "youtube",
+        "youtube-transcript"
+      ],
+      "summary": "video-lens fetches a YouTube transcript and writes an executive summary, key points and a timestamped outline as an HTML report. It can fall back to local Whisper transcription and create an unlisted share link on request.",
+      "hotChange24h": 4,
+      "hotRank": 106,
+      "fitReason": "Shares the report and summary handling of the Directory's capabilities, and adds YouTube transcript fetching and local Whisper transcription that the listed capabilities do not cover."
+    },
+    {
+      "id": "gh.kar2phi.video-lens.skills.video-lens-gallery",
+      "kind": "skill",
+      "name": "video-lens-gallery",
+      "owner": "kar2phi",
+      "repo": "video-lens",
+      "score": 81.89,
+      "stars": 157,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-11-27T18:05:32Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent",
+        "agent-skills",
+        "claude-code",
+        "skills",
+        "transcription",
+        "video-summary",
+        "youtube",
+        "youtube-transcript"
+      ],
+      "hotChange24h": 5,
+      "hotRank": 83
+    },
+    {
+      "id": "gh.kar2phi.video-lens.skills.video-lens-recs",
+      "kind": "skill",
+      "name": "video-lens-recs",
+      "owner": "kar2phi",
+      "repo": "video-lens",
+      "score": 69.98,
+      "stars": 157,
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
@@ -361,8 +439,8 @@
         "youtube",
         "youtube-transcript"
       ],
-      "hotChange24h": 2,
-      "hotRank": 182
+      "hotChange24h": 5,
+      "hotRank": 81
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.minimax-h3",
@@ -371,9 +449,9 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 88,
-      "stars": 87107,
+      "stars": 87173,
       "licenseClass": "copyleft",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T17:44:34Z",
       "archived": false,
@@ -399,8 +477,8 @@
         "video-generation",
         "video-production"
       ],
-      "hotChange24h": 3,
-      "hotRank": 89
+      "summary": "Generates MiniMax H3 (Hailuo 3) video clips of 4 to 15 seconds through hosted providers or local open weights in ComfyUI. Covers first and last frame animation and video generation conditioned on image, video or audio references.",
+      "fitReason": "Adds a provider-specific video generation skill beside the pipeline and orchestration capabilities, with no overlap in its generation routes."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.motion-graphics",
@@ -409,9 +487,9 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 86.01,
-      "stars": 87107,
+      "stars": 87173,
       "licenseClass": "copyleft",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T17:44:34Z",
       "archived": false,
@@ -437,8 +515,8 @@
         "video-generation",
         "video-production"
       ],
-      "hotChange24h": 2,
-      "hotRank": 189
+      "summary": "Makes short, design-led motion graphics with no narration, such as kinetic type, stat count-ups, charts, logo stings and lower-thirds, rendered to MP4 or a transparent overlay. Longer, narrated or product pieces are routed to other skills.",
+      "fitReason": "Adds a separate video production pipeline that CedarLoom's repository and session workflow does not cover, with a similar plan, build and verify flow run by subagents."
     },
     {
       "id": "gh.penglonghuang.chinese-novelist-skill",
@@ -447,9 +525,9 @@
       "owner": "penglonghuang",
       "repo": "chinese-novelist-skill",
       "score": 85.62,
-      "stars": 6265,
+      "stars": 6276,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-04T15:22:22Z",
       "archived": false,
@@ -472,8 +550,8 @@
         "workbuddy",
         "writing-assistant"
       ],
-      "hotChange24h": 2,
-      "hotRank": 188
+      "summary": "Writes complete Chinese novels of 10 to 50 chapters from scratch, using staged questions, chapter outlines, optional parallel writing and automatic length and quality checks.",
+      "fitReason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools."
     }
   ]
 }

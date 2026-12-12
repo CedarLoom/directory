@@ -33,7 +33,7 @@
     }
   ],
   "signals": {
-    "stars": 860,
+    "stars": 870,
     "starTrend": 0,
     "adoption": 120,
     "sentiment": 0.5,
@@ -65,7 +65,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specialized tool for mechanical visualization and physics modeling that functions independently of the automated maintenance and management capabilities of the core plugin.",
+    "reason": "Adds a skill for building 3D machine simulations and films, which the directory's workflow, review, watcher and maintenance capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -73,11 +73,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 80.09,
+    "total": 80.11,
     "parts": [
       {
         "signal": "stars",
-        "points": 6.4,
+        "points": 6.42,
         "max": 10
       },
       {
@@ -295,10 +295,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-13",
   "summary": {
-    "text": "The machine skill generates an interactive 3D simulation of a piece of hardware from a text description and produces a corresponding video file.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Turns one line naming a machine into a physics based, interactive 3D simulation in a single HTML file, plus a short film to post it. The on-screen numbers come from a solver, and modes let you explode, cut open, x-ray or break the model.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "cf684715cf9cdb8a8ff97ae57384d98ac236766de48c180711e1aaea2e3aac85",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section state clearly that it applies to building, simulating or showing how any machine works."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from research through building the page to rendering the film, with commands to run."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It points to an examples folder and names a reference example to read before writing anything."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets a triangle and mesh budget and a list of quality rules, but it does not name risks or failure limits of the approach."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs Node scripts, writes files and records video with downloaded music, which goes beyond building a page, though this fits its task."
+      }
+    }
   }
 }

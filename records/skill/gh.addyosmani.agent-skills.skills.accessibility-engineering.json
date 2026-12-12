@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 120000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
@@ -65,8 +65,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It extends the agent's capability by providing a structured procedure for identifying and fixing accessibility barriers in web applications.",
+    "label": "overlaps",
+    "reason": "It shares the audit then apply fixes pattern of the maintenance audit capability, but it focuses on accessibility of user interfaces.",
     "tags": []
   },
   "score": {
@@ -74,7 +74,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 93.44,
+    "total": 93.84,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +83,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 5.6,
+        "points": 6,
         "max": 8
       },
       {
@@ -286,10 +286,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-24",
   "summary": {
-    "text": "This skill performs accessibility audits on existing user interfaces and guides the remediation of violations to meet international standards.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "accessibility-engineering audits existing user interfaces against web accessibility guidelines at AA level and remediates the violations it verifies. It combines automated scanners with guided manual keyboard, screen reader and visual checks before release.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "7a4c2eb34b39fcd2f5e8224d0e1a088ce62272958fbbc42f00c39e4bd7b7d735",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states the situations for use, such as auditing a page, triaging axe-core or pa11y findings, and checking before shipping, and names the cases to avoid."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow with phases for routing, automated audit, manual testing and fixing, plus a verification checklist."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives exact commands and a rationalizations table, but no worked example of an audit input and its resulting report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what it does not cover, such as backend-only changes, CLIs and library code, and it states that automated checks cannot prove conformance."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs npx, bash and a browser with screen readers, which the audit requires, but it declares no explicit tool scope and fetches packages at run time."
+      }
+    }
   }
 }

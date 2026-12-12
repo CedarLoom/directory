@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:54:12Z",
+    "pushedAt": "2026-12-12T17:06:41Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "headSha": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 6300,
+    "stars": 6400,
     "starTrend": 0,
     "adoption": 500,
     "sentiment": 0.6,
@@ -77,7 +77,8 @@
     "windsurf"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds a resume path for the separate 100x run workflow, which the plugin's session rules, change classes and watcher do not cover.",
     "tags": []
   },
   "score": {
@@ -85,11 +86,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 91.62,
+    "total": 91.64,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -175,11 +176,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "15bfc953e806b2921c4501417fe6191ce69e2067",
+  "ratedCommit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c",
   "instructionHash": "e4e6091742b4151c88bf752295e1d45ad598ba7bd3784ca4c6b95dbd55ffbb7a",
   "kind": "skill",
   "frontmatterFields": [
@@ -221,8 +221,41 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-continue",
-    "commit": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "commit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Resumes an unfinished 100x run in the current folder from its last recorded state, logging the resume and continuing at the next step. Replies with a single line and starts no work when no run is open or the run has already finished.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "819c338b039ad5fe71942831cd38d80d62ba6d53a0d5f8fe5ba88d21d4004191",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Says plainly when to run it, on an owner request to continue or after a watchdog message."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Gives numbered steps covering status checks, logging the resume, mode handling and a short reply."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no worked example of input or output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, such as never starting a second run, stopping at finished runs and never resetting or deleting changes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs git and the 100x tool, and it forbids resets and deletions, allowing only a stash that keeps every change."
+      }
+    }
+  }
 }

@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:02:27Z",
+    "pushedAt": "2026-12-12T17:06:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "22d611eae9201406e7b8e561a4478ac49dfb4098"
+    "headSha": "3ee8591af9864b0e8f11809a22eb54d508650b3c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "popularity": [
@@ -69,8 +69,8 @@
     "rag"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "This tool adds specialized workflows for interactive UI verification, performance analysis, and runtime debugging of Electron processes.",
+    "label": "overlaps",
+    "reason": "Shares the PR review and testing, GitHub pull request handling and per-task worktree workflow of CedarLoom, and adds Electron runtime control, DevTools profiling and UI capture beside them.",
     "tags": []
   },
   "score": {
@@ -171,7 +171,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "22d611eae9201406e7b8e561a4478ac49dfb4098",
+  "ratedCommit": "3ee8591af9864b0e8f11809a22eb54d508650b3c",
   "instructionHash": "9ee4c506a069c0965b167d21615812c8d2c96e266fadc5c99bd1a78301708db3",
   "kind": "skill",
   "frontmatterFields": [
@@ -204,15 +204,41 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/cherry-electron-dev",
-    "commit": "22d611eae9201406e7b8e561a4478ac49dfb4098"
+    "commit": "3ee8591af9864b0e8f11809a22eb54d508650b3c"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This skill manages the development, debugging, and testing of Cherry Studio Electron applications within specific runtime instances.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "cherry-electron-dev guides development, fixing, profiling and PR testing inside a tracked Cherry Studio Electron instance, with a test report and managed instance lifetime.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "d1de112775af9a66a38f7d6c606d136362a5fbac589dedc2c11995dc9bdc63ab",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly which workflow applies to implementation, PR tests, other bounded tasks and code review."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered development loop and points to referenced procedures for PR testing and runtime setup."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples of commands or outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as not reproducing instance procedures, preserving borrowed instances and stopping only when asked or unhealthy."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It drives Electron, CDP and DevTools, which is broad, but it is scoped to the Electron instance and its task."
+      }
+    }
   }
 }

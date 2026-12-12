@@ -62,7 +62,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill identifies and addresses layout stability issues by recording visual evidence and modifying code to reserve space for late-loading elements.",
+    "reason": "Adds a browser-based hunt for layout shift with video proof, which the plugin's audit and maintenance passes do not cover.",
     "tags": []
   },
   "score": {
@@ -219,10 +219,36 @@
   ],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "Fixes unexpected content movement by auditing pages under simulated slow network conditions and providing corrective architectural changes.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Finds and fixes layout shift in a web app by loading each page on a slow connection at phone and desktop widths, recording every shift and fixing its cause. Records a before and after video of each fix to show the result.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "96a5baad859c0934ce9cac9b2dbdc514429b7fc1465d8e021deb0ad7b5e5a759",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and body list the triggers, such as auditing CLS, jumping content, and a button moving before a click."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the workflow gives numbered phases for mapping routes, recording shifts, and fixing and proving each cause."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it includes a concrete observer code sample and named shift cases, but no full worked run from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names its hard rules, such as no hiding content, no credential handling, and treating page content as data only."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs a browser, a Playwright install, and file writes for the task, but the dev dependency install and the login step widen what it touches."
+      }
+    }
   }
 }

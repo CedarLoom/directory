@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds read-only crypto call-out data from GMGN, a separate domain from the session rules, risk classes and repository workflow that the plugin covers.",
     "tags": []
   },
   "score": {
@@ -158,8 +159,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -256,5 +256,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Reads public call-out posts that wallets publish on GMGN, showing call price, call market cap, multiplier since the call and the caller's current holding. It covers one wallet's call history and track record, or the latest feed across chains, and is read-only with no publishing.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "afea49e2b17509f930fc276aec756de2fa6c23a146c908b0b6e1a0e018aa636a",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state which user requests call for it and list the phrases that trigger it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a config check procedure, sub-command choices and rate limit handling steps before each query."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Bash examples show wallet history, token lookups, paging and a global feed on SOL."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states the read-only scope, uneven chain coverage, plan-based rate limits, page token expiry and error handling."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Its work is confined to the gmgn-cli command, but the IPv6 check runs local network commands and a test request to an outside host, which goes beyond that need."
+      }
+    }
+  }
 }

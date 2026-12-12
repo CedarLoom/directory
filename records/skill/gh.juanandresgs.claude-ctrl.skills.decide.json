@@ -65,7 +65,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool assists in managing complex selection processes by generating dynamic web interfaces that integrate with project planning and research findings.",
+    "reason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -355,10 +355,36 @@
   ],
   "itemLastCommit": "2026-04-06",
   "summary": {
-    "text": "The decide skill creates interactive decision configurators that allow users to explore options, evaluate trade-offs and calculate costs via a browser interface.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "2c7dcfa30a2956b1eb46d77126aeae76ff223415eec106f53881ccd6e5b39b2f",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to use the skill, such as three or more options with trade-offs, and when not to, such as yes or no choices."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered flow from identifying the source through decomposing decisions, writing the config, building and serving, and reading the confirmed decisions."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It gives command examples and points to fixture files for a purchase pattern and a technical pattern."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It lists cases where the skill should not be used but does not name risks, such as the local server or the data it writes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for Bash, Write, Read, Glob, Grep and AskUserQuestion, and Bash is broader than the task of running one build script."
+      }
+    }
   }
 }

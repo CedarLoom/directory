@@ -68,7 +68,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds current Docker product documentation lookup, a function that none of the plugin's workflow, review, or watcher capabilities cover.",
     "tags": []
   },
   "score": {
@@ -288,5 +289,38 @@
     "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-07"
+  "itemLastCommit": "2026-12-07",
+  "summary": {
+    "text": "Answers questions about Docker products by searching current Docker documentation instead of relying on memory, and cites the pages it reads. When no search tool is available, it falls back to the documentation index and per-page text pages.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "4b7b80f34dab814c73247927fef5bf74c78d223e97ebbc788ebde80dbcde39e8",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists specific triggers, such as product questions, changing CLI flags, unfamiliar product names, and requests for a citation."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered source sequence covering search, the fallback index, and page fetching with citation rules."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a shell example that downloads the index, searches it, and fetches a page in two equivalent ways."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names when not to use it, says to state when docs do not settle a question, and notes that pricing and experimental status may change."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only a documentation search tool or HTTPS fetches of documentation pages, although the optional fallback uses shell with curl."
+      }
+    }
+  }
 }

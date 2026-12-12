@@ -71,7 +71,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It automates the delegation of coding work to a separate agent instance and reviews the resulting changes, similar to the worker and review capabilities of the main plugin.",
+    "reason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent.",
     "tags": []
   },
   "score": {
@@ -309,10 +309,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-02",
   "summary": {
-    "text": "Aider-delegate allows an orchestrator to assign specific coding tasks to the Aider CLI as an isolated implementer. It wraps the Aider process to produce reviewable code changes while preventing the tool from committing its own edits.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "da86e4b23087d83e88f29f3eed580cd0e967fa0a56fd114bceed8c5013295f9d",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the phrasings and cases that call for it and lists cases where it should not be used."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a five-step loop from writing the brief through dispatch, waiting, reviewing and committing."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell command examples for dispatch with a brief, a model choice and a local endpoint."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, including Aider's commit defaults it turns off, the offline boundaries and the brief can still trigger installs."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs a shell to run the Aider CLI and git and file reading to review the diff, which its task requires."
+      }
+    }
   }
 }

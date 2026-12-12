@@ -72,7 +72,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds structured guidance for service wiring, dependency management, and health checks that a coding agent can apply when configuring containerized development environments.",
+    "reason": "Adds Docker Compose domain rules that none of the plugin's own capabilities provide, while the plugin's session rules and repository setup stay separate.",
     "tags": []
   },
   "score": {
@@ -239,10 +239,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill provides rules for creating, modifying, and debugging Docker Compose configuration files.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides creating, reviewing and debugging Docker Compose files, covering service definitions, health checks, dependency ordering, volumes, networks, environment variables and development overrides. It also requires confirmation before commands that delete volumes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "4a757f3bcfc2fd94d199962a821a93b644dfa691fa6689e3b4d6c8cda79036bb",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly when to activate, including creating, modifying and debugging Compose files and adding services."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives rules and a few ordered practices for health checks and watch actions, but not a full step-by-step procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a complete YAML sidecar example and snippets for dependency conditions."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It has a section listing when not to use it and a warning list of destructive commands that need explicit confirmation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The frontmatter requests no tool grants, and its only command guidance is gated by user confirmation for destructive actions."
+      }
+    }
   }
 }

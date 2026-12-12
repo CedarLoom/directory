@@ -76,7 +76,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides technical breakdown and recreation workflows for video content to assist in identifying production techniques and assets.",
+    "reason": "Adds a video breakdown and remake workflow that none of the listed capabilities cover, though it can pass AI shots to a separate generation tool.",
     "tags": []
   },
   "score": {
@@ -174,7 +174,8 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "79840bd201216ffa040a9ac93d4eaf1a0cda0266",
@@ -261,10 +262,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "Video composition analyzer.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reverse-engineers a video shot by shot, judging whether each shot is filmed, AI-generated, 3D, animated or coded, and maps its overlays, sound, rhythm and lighting. It then gives a plan for remaking the video.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f1e45a308f0917dff5cf655cd329bfd99b9067358ebefbf00c63ee5850587aa1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear trigger questions, such as asking how a video was made, whether it is AI, or how to remake it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It sets out a numbered run order covering setup, survey, decomposition, review and reading the output in layers."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes runnable shell command lines with flags for each stage, though no worked sample output appears in the shown part."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It requires a visual check before calling a shot real or AI, marks uncertain results as pending, and says what to do when no vision model is available."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs shell commands, installs ffmpeg and Python, and reads an env file holding model settings, which goes beyond analysis alone."
+      }
+    }
   }
 }

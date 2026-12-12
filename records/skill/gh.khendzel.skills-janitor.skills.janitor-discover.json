@@ -74,7 +74,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the environment by enabling users to discover and inspect new tools before integration, alongside existing maintenance and security audit capabilities.",
+    "reason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them.",
     "tags": []
   },
   "score": {
@@ -254,10 +254,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-02",
   "summary": {
-    "text": "This tool finds and evaluates potential Claude Code skills by searching GitHub or performing pre-install security and overlap checks on specific targets.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "80555bc886ec112fba28bc070c75c7ec5ca9487b2c69c8727ddbdcaf866a88b7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names its trigger and states the situations for searching or checking a skill before install."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a dispatch step, a mode table and per-mode instructions for presenting the results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes three worked examples covering topic search, a pre-install check and a candidate that fails the scan."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that remote scans cover only the fetched text, not bundled scripts, and it lists rate limit and cache errors."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests only Read and bash execution for its own script, which fits a lookup task."
+      }
+    }
   }
 }

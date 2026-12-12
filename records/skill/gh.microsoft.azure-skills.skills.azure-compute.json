@@ -59,7 +59,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds support for infrastructure provisioning and lifecycle management tasks specific to the Azure cloud environment.",
+    "reason": "Adds Azure virtual machine and scale set workflows for sizing, pricing, creation and capacity reservation, which the plugin's own capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -207,10 +207,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-28",
   "summary": {
-    "text": "This skill helps users select, deploy, and manage Azure virtual machines and scale sets.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Routes Azure virtual machine and scale set requests to the matching workflow for sizing, pricing, creation, capacity reservation and machine enrollment.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "810d3bed7872fff31ea12dc3ac0841f8637450571de216ab537cbd8dae9fb1fd",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text lists clear trigger phrases and states when to use the skill and when another skill applies instead."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The skill gives a mandatory routing order and a workflow table, but the detailed procedure sits in the linked workflow files."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no worked examples or sample requests."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says vm-creator covers bare infrastructure only and defers application deployments to another skill, but it names no other risks or limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It names only compute tools for listing sizes, images and quota, which fit a VM routing task."
+      }
+    }
   }
 }

@@ -73,8 +73,8 @@
     "state-management"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds the ability for agents to manage persistent memory directly from the terminal without using the programming SDKs.",
+    "label": "overlaps",
+    "reason": "It sits beside the Directory's memory-related capabilities by giving terminal and agent access to a memory platform, adding a separate CLI interface to memory operations.",
     "tags": []
   },
   "score": {
@@ -299,35 +299,35 @@
   ],
   "itemLastCommit": "2026-04-23",
   "summary": {
-    "text": "The Mem0 CLI provides a terminal interface to interact with the Mem0 memory platform for adding, searching, listing, updating, and deleting persistent user memories.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Mem0 CLI is a skill for running Mem0 memory operations from a terminal, covering adding, searching, listing, updating and deleting memories through the mem0 command.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "00e8012408c57e036e43a3813b469897310ef0489e407cd6017230e7e3b82ab8",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific triggers based on command line usage and user intent to interact with the Mem0 CLI."
+        "reason": "The description lists explicit trigger phrases and says when not to use it, naming the SDK and Vercel AI SDK skills instead."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It outlines the installation, setup, and various command procedures including examples for each action."
+        "answer": "partly",
+        "reason": "The Quick Reference gives one command per operation and setup steps, but it is not a sequenced procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes clear code blocks demonstrating how to perform memory operations from a shell environment."
+        "reason": "It includes bash command examples and a JSON output envelope for both success and error cases."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes the asynchronous processing delay and the mutually exclusive behavior of delete modes."
+        "answer": "partly",
+        "reason": "It notes async processing delay and the mutually exclusive delete modes, but does not state broader limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires only standard terminal access and an environment variable for authentication as required for its task."
+        "reason": "The skill only runs the mem0 command line tool and reads an API key from the environment, which fits its task."
       }
     }
   }

@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It performs the setup of a repository with agent instructions and checks by applying only the parts the owner picks.",
+    "reason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
     "tags": []
   },
   "score": {
@@ -223,10 +223,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-29",
   "summary": {
-    "text": "This tool audits a repository to generate lean configuration files and set project specific permissions and rules.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "b1c4eb78a75964b16ab7a3513c9a71aecde69372966c6c0afb8c1cb0b2eef868",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description says what it audits and scaffolds, but no line states when a user should invoke it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill sets out four ordered phases, from read-only discovery to post-setup validation."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text gives no sample input, output or worked example of a run."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets an approval gate, a line cap and a merge rule for existing files, but it does not list its risks or what it cannot detect."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs shell commands for discovery and writes files on approval, which fits the task, but it declares no explicit tool list to limit that access."
+      }
+    }
   }
 }

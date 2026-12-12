@@ -81,7 +81,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for media analysis and data extraction which are not currently covered by the existing management and workflow tasks.",
+    "reason": "Adds deterministic extraction of chapters, bug reports and hook scores from watched videos, which none of the listed capabilities cover.",
     "tags": []
   },
   "score": {
@@ -253,10 +253,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-08",
   "summary": {
-    "text": "This plugin creates structured data from previously recorded video files such as chapter lists, bug reports with timestamps, or performance scores.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Pulls chapters with timestamps, bug reports with the exact error frame, and scored hook analyses from an already watched video. It answers from the stored index with no extra model calls, so the video must be watched first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "e543ee3b9aa8dd00adbdc25720192e1ff9e1d6c797456de1c47bdffa569d82db",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill names the requests that trigger it, such as making chapters, locating an error in a recording, or scoring an intro."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "each extractor has a run command and a note on how to present the output, but there is no numbered procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it gives example user requests and the exact command for each extractor."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it notes the video must be watched first and that a missing error signal returns found false, but it names no other risks."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash is needed to run the extractor commands, while Read has no clear use in the described tasks."
+      }
+    }
   }
 }

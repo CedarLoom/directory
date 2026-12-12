@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-08T08:00:12Z",
+    "pushedAt": "2026-12-12T11:03:44Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.9.8",
       "date": "2026-11-15"
     },
     "archived": false,
-    "headSha": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+    "headSha": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
   "popularity": [
@@ -75,7 +75,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a query interface for exploring codebase relationships that the agent otherwise discovers through direct file analysis.",
+    "reason": "Answers code questions from a prebuilt knowledge graph, a function none of the listed capabilities provides, though it checks graph freshness against Git changes.",
     "tags": []
   },
   "score": {
@@ -176,7 +176,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+  "ratedCommit": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
   "instructionHash": "e7b2e414368fb9e2039797d3b70c72705bde7767b2eca4ce64096f9a5c3a2d33",
   "kind": "skill",
   "frontmatterFields": [
@@ -210,40 +210,40 @@
   "copyFrom": {
     "repository": "Egonex-AI/Understand-Anything",
     "path": "understand-anything-plugin/skills/understand-chat",
-    "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+    "commit": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "flagLines": [],
   "itemLastCommit": "2026-07-17",
   "summary": {
-    "text": "This skill allows agents to search and interpret a project knowledge graph to answer questions about code structure and dependencies.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Answers questions about a codebase by searching a previously built knowledge graph and reading only the matching nodes and their connections. It also warns when the graph may be out of date compared with recent project changes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "0c76d9d3ac063202d44500f73be25d5ec75ca54caa76dbb10e3ea671e97234b8",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description explicitly states it should be used when the user needs to ask questions about a codebase."
+        "reason": "The description states clearly that it applies when asking questions about a codebase or understanding code with a knowledge graph."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text provides a clear sequence of operations for checking freshness and querying the graph file."
+        "reason": "Numbered instructions cover resolving the data directory, checking freshness, reading metadata, searching nodes, following edges, reading layers and answering."
       },
       "examples": {
         "answer": "no",
-        "reason": "The documentation describes the data structure and search process but lacks concrete user question examples."
+        "reason": "The text gives no example queries or sample answers."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explains the potential for stale data if the graph is not updated after code changes."
+        "answer": "partly",
+        "reason": "It covers stale graphs and missing graph files with warnings and fallback advice, but it never states what the skill cannot answer."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The procedure specifies efficient read operations that avoid loading the entire data file into context."
+        "reason": "It relies on file search, limited reads and read-only Git commands, which fit the task of querying a graph."
       }
     }
   }

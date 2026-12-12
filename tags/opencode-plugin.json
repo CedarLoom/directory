@@ -58,8 +58,8 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Agy-native executes tasks in a headless Antigravity or Gemini environment when explicitly requested by a caller. It manages the runtime session, enforces strict timeouts, and returns execution evidence while reporting on the permission posture used during the run.",
-      "fitReason": "This tool provides an interface to run tasks in external language models while maintaining strict separation between the task author and the validator."
+      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
+      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -88,8 +88,8 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "This tool identifies structural friction in a codebase and suggests interface or module boundary changes to simplify development.",
-      "fitReason": "It provides design analysis and architectural proposals as a judgment layer for development tasks."
+      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -118,8 +118,8 @@
         "opencode-plugin",
         "opencode-skills"
       ],
-      "summary": "This tool extracts coding instructions from project files to build a structured rubric for automated validation.",
-      "fitReason": "It adds a framework to define and calibrate precise compliance rules that agents can enforce during the development process."
+      "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
     }
   ]
 }

@@ -62,7 +62,8 @@
     "workflows"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds domain guidance for Stripe payments, billing, tax and key handling, where the session rules cover general working practice rather than payment APIs.",
     "tags": []
   },
   "score": {
@@ -241,5 +242,38 @@
     "commit": "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Guides Stripe integration choices across test environment setup, payment and billing APIs, Connect platforms, sales tax, treasury accounts and API key security. Use it when planning, building, testing or reviewing any Stripe integration.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "2ad9148772bab3704519a09c88c63be41a1c3c05afa62246e2809eefc167c1aa",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening text state clearly when to apply the skill, such as planning, building, testing or reviewing a Stripe integration."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "A routing table and a rule to read the matching reference first give a procedure, but there is no full ordered workflow for a task."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a few concrete items such as the stripe sandbox create command and a parameter example, but most guidance is stated as rules."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names clear limits, such as the shared test mode exception, the rule against MCP after sandbox creation and the warning that tax stays off without a registration."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It refers to Stripe CLI commands and reference fetches but does not state which tools are needed, so the access it implies is not bounded."
+      }
+    }
+  }
 }

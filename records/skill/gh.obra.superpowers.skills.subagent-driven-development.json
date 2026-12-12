@@ -67,8 +67,8 @@
     "superpowers"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It extends agent capabilities by formalizing a workflow where separate subagents handle implementation and verification tasks to maintain isolated context and quality.",
+    "label": "overlaps",
+    "reason": "Shares the plan-execution, per-task subagent and review flow with the Directory's worker and review capabilities, while adding its own ledger, workspace and ruling procedure.",
     "tags": []
   },
   "score": {
@@ -246,35 +246,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-03",
   "summary": {
-    "text": "This skill provides a development methodology that executes independent tasks by dispatching fresh subagents for each piece of work and its subsequent review.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Executes implementation plans by dispatching a fresh subagent per task, reviewing each task for spec and quality, and running a final whole-branch review. Ends with the finish-branch step.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "33d83f5dfd0eb4da843c8994ae4d0b3bda555871551c15d33717c9dfe6aca066",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly defines the criteria for when to apply this methodology versus manual execution or inline planning."
+        "reason": "The description and a dedicated section state when to use it, versus executing plans inline or manual work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedural process for setup, task delegation, review cycles, and final cleanup."
+        "reason": "It gives a numbered process with a diagram covering setup, per-task dispatch, review, fix loop and final review."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text relies on diagrams and process definitions rather than concrete code or interaction examples to illustrate the flow."
+        "answer": "partly",
+        "reason": "It includes a dot diagram and comparison notes but no worked example of an actual run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies specific scenarios like irreversible operations or security actions where the agent must stop and consult the user."
+        "reason": "It names its limits, such as tightly coupled tasks, the four stop conditions and the cost of fresh contexts."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The skill focuses on workflow management and does not request broad or unnecessary access to system tools."
+        "answer": "partly",
+        "reason": "It relies on subagents, worktrees and a bundled script, which fit the task, but the broad subagent dispatch is wide access."
       }
     }
   }

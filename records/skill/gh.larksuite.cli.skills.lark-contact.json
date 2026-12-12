@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the system by adding a directory lookup capability for communication and scheduling tasks.",
+    "reason": "It adds Lark directory lookups for people and bots, which none of the CedarLoom capabilities cover.",
     "tags": []
   },
   "score": {
@@ -231,35 +231,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-30",
   "summary": {
-    "text": "This skill searches for Lark users by name or email to retrieve their identifiers and provides details about employees or bots.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Looks up people in the Lark or Feishu directory by name or email to get their open IDs, or by open ID to get profile, status and signature details. It also searches visible bots and agents by keyword.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "6ab6f43f69bae836cc142cbb4ed1c521ebacfdd3c45366cbc23d4aee969a1cf1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly states to use this skill when needing contact details or identifiers for messaging and scheduling."
+        "reason": "The skill states when to use it, such as when a user names a person to message or schedule with, or already holds an open ID."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a structured table and command examples to guide the user through different identity and search scenarios."
+        "reason": "It gives an ordered procedure of searching for the person, confirming the open ID and then sending the message."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The text includes specific command line examples for searching users and querying profiles."
+        "reason": "It includes runnable lark-cli command examples for user search, profile batch queries and bot search."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists potential permission errors and visibility constraints for cross tenant users."
+        "reason": "It names limits, including permission denied errors, empty fields for cross-tenant users and out-of-scope department tree queries."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses standard CLI commands for directory lookup without requesting unnecessary permissions."
+        "reason": "It needs only the lark-cli binary and uses contact commands for its lookup task, though it names a choice of user or bot identity."
       }
     }
   }

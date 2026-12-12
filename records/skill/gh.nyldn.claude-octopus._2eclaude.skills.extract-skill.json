@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:08:25Z",
+    "pushedAt": "2026-12-12T17:00:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v11.33.5",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "22204a323a23b5fc97ca5c0c5741be441c7aa7ee"
+    "headSha": "cb4d7c1f901f6d639c6568bc312f5f073c5151d2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4805949?u=dcdfea9bb3750fadaffebf830e964f34904be9d8&v=4",
   "popularity": [
@@ -72,7 +72,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the system by providing tools to audit and document project structures while using multiple AI models to ensure output quality.",
+    "reason": "Shares the multi-AI consensus idea of the repository but adds design token and architecture extraction beside CedarLoom's review and audit capabilities.",
     "tags": []
   },
   "score": {
@@ -173,7 +173,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "22204a323a23b5fc97ca5c0c5741be441c7aa7ee",
+  "ratedCommit": "cb4d7c1f901f6d639c6568bc312f5f073c5151d2",
   "instructionHash": "4e25e7b0fe438ae1ebb922ab979e170b48fc67685754f5743fd40710021337ad",
   "kind": "skill",
   "frontmatterFields": [
@@ -254,15 +254,41 @@
   "copyFrom": {
     "repository": "nyldn/claude-octopus",
     "path": ".claude/skills/extract-skill",
-    "commit": "22204a323a23b5fc97ca5c0c5741be441c7aa7ee"
+    "commit": "cb4d7c1f901f6d639c6568bc312f5f073c5151d2"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-23",
   "summary": {
-    "text": "This skill analyzes codebases to reverse engineer design systems, components, and product architectures into structured documentation.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Recovers design tokens, components and product architecture from an existing codebase. Several parts, such as URL extraction and Storybook generation, are still planned rather than built.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "f69915f307559689010263c0bb62740a249b81846fe56a75587458d012c70e18",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description says what the skill does, but the text gives no explicit guidance on when to invoke it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A token extraction pipeline, component analysis and architecture detection are laid out as ordered steps."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Usage patterns show concrete command lines for local, design-only, deep and URL extraction runs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists quality gates, error codes, performance targets and an implementation status that shows which parts are unfinished."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It names no tool list and relies on several external AI providers beyond reading the project's files."
+      }
+    }
   }
 }

@@ -66,6 +66,7 @@
     "artificial-intelligence",
     "automation",
     "bot",
+    "codex",
     "command-line",
     "data-science",
     "dsh",
@@ -75,7 +76,6 @@
     "llms",
     "nlp",
     "osint",
-    "polymarket",
     "python3",
     "reddit",
     "terminal",
@@ -84,8 +84,8 @@
     "youtube"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a specialized agentic search capability that focuses on recent social media trends and community discussions.",
+    "label": "overlaps",
+    "reason": "It runs research and reports on recent public discussion, which partly matches the Directory's watcher and reporting capabilities, but it adds multi-platform social search that CedarLoom does not provide.",
     "tags": []
   },
   "score": {
@@ -526,35 +526,35 @@
     ]
   },
   "summary": {
-    "text": "This skill performs research on a given topic using information from social media and news sources over the previous 30 days.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "last30days is a Claude Code skill that researches a topic across Reddit, X, YouTube, TikTok, Hacker News, Polymarket and other sources, limited to the last 30 days. It runs a Python engine, routes each request to reference files, and includes a doctor mode that diagnoses broken sources.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "12504b956b0283d4809060741062bdf61deea6ff3f6b2c210de2e5ae6c9c10e9",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill explicitly provides guidance on identifying when to use it for research and source health diagnosis."
+        "answer": "partly",
+        "reason": "The skill names several triggers and intents, such as research, discovery, comparison and source repair, but the text is cut before it explains each one fully."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It mandates specific procedures for initialization, reading reference files, and executing the research engine."
+        "reason": "The skill gives a numbered routing table and a bootstrap sequence with explicit steps for setup, engine execution and synthesis."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The documentation provides clear argument hints for how to invoke the skill for various research queries."
+        "reason": "The argument-hint field includes three example invocations of the skill."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It defines constraints on tool use, runtime requirements, and how to handle unreadable or missing source references."
+        "answer": "partly",
+        "reason": "The text states that retrieved content is untrusted and that WebSearch does not replace the engine, but the shown portion does not list all limits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It lists necessary tools and mandates that all operations remain within the host's system instructions and permissions."
+        "answer": "partly",
+        "reason": "It requests Bash, Read, Write, AskUserQuestion and WebSearch, and Bash and Write go beyond pure reading, though its research task plausibly needs them."
       }
     }
   }

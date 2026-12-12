@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T06:03:24Z",
+    "pushedAt": "2026-12-12T17:01:03Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.0",
@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured procedure to synchronize documentation and requirements within a project following a spec-driven development approach.",
+    "reason": "It covers spec syncing for OpenSpec projects, which CedarLoom does not handle, and it does not run reviews, merges or releases.",
     "tags": []
   },
   "score": {
@@ -165,8 +165,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "051247716d725b5752d00274990cdafc6e5d6322",
@@ -245,10 +244,36 @@
     ]
   },
   "summary": {
-    "text": "This skill updates primary project specifications by integrating changes defined in delta specifications created during a development cycle.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Syncs delta specs from an OpenSpec change into the main specs, with the agent merging each change directly, and leaves the change unarchived. It is also triggered by the phrases openspec sync or opsx sync.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "05b2681a43165f658a748ff935e2b26da3b7c8f4f0138597689f1d8f85b72833",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when the user wants main specs updated from a delta spec without archiving, and lists trigger phrases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure covering change selection, context resolution, delta discovery and the per-spec merge."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows several command lines and a sample change name, but it gives few worked examples of a full sync."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names stop conditions, such as a missing project root, missing delta specs and invalid instruction output, and it limits syncing to a caller's narrowed list."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It declares only openspec Bash commands, yet its steps edit main spec files directly, a write capability the declared access does not state."
+      }
+    }
   }
 }

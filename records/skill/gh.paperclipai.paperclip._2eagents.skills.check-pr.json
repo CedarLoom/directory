@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:07:06Z",
+    "pushedAt": "2026-12-12T17:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.1207.0",
       "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2"
+    "headSha": "3f29f871694381317e5806ca8d0ce3834f91014d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
   "popularity": [
@@ -76,8 +76,8 @@
     "workflow-automation"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It identifies and helps address issues blocking a pull request, augmenting the automated flow of other workflow management plugins.",
+    "label": "overlaps",
+    "reason": "Shares the work of waiting on checks and fixing failures on a pull request, and adds GitLab and Perforce support plus a Greptile freshness gate.",
     "tags": []
   },
   "score": {
@@ -178,7 +178,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
+  "ratedCommit": "3f29f871694381317e5806ca8d0ce3834f91014d",
   "instructionHash": "ccbff958fb373ca27d6fa6c9f47fb1e7e077abd8f29fed0bad8d94b017c1fff5",
   "kind": "skill",
   "frontmatterFields": [
@@ -718,40 +718,40 @@
   "copyFrom": {
     "repository": "paperclipai/paperclip",
     "path": ".agents/skills/check-pr",
-    "commit": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2"
+    "commit": "3f29f871694381317e5806ca8d0ce3834f91014d"
   },
   "flagLines": [],
   "itemLastCommit": "2026-07-10",
   "summary": {
-    "text": "This tool inspects pull requests, merge requests, and shelved changelists for unresolved comments, failed status checks, and incomplete descriptions.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Checks a GitHub, GitLab or Perforce change for review comments, failing checks and gaps in its description, then helps fix the issues found. It also requires a completed Greptile review tied to the current head commit before the check counts as done.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "ddfdaf98451cbdb1c1cb2b40f2c7cf0a75cbe48a3557e84cd3a2943d4a27d92d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description explicitly states to use this when asked to inspect, fix, or prepare a change for submission."
+        "reason": "The description says to use it when asked to inspect, fix or prepare a change for submission."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The documentation provides a detailed procedure for detecting the platform, fetching details, waiting for checks, and verifying status."
+        "reason": "It gives numbered steps from platform detection through fetching details, waiting on checks and gating on a fresh review."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text provides code blocks for CLI commands to interact with GitHub, GitLab, and Perforce platforms."
+        "answer": "partly",
+        "reason": "It shows command snippets for each platform but no complete worked run with sample output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It outlines dependencies on CLI tools and specific rules for verifying the freshness of review data against the current head commit."
+        "answer": "partly",
+        "reason": "It states blocking conditions and stop points, but it does not clearly name its own risks or limits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It restricts its Bash access to specific command line tools for interacting with version control systems."
+        "answer": "partly",
+        "reason": "It is limited to four CLI tools, but each is granted through a wildcard covering all subcommands, which is broader than the read and status checks it needs."
       }
     }
   }

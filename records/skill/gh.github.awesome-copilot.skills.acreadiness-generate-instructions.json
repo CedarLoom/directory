@@ -60,8 +60,8 @@
     "prompt-engineering"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It extends instruction management to include environment-specific configuration and modular workspace scoping for various AI coding assistants.",
+    "label": "overlaps",
+    "reason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files.",
     "tags": []
   },
   "score": {
@@ -217,10 +217,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-05-04",
   "summary": {
-    "text": "This skill creates and updates tailored AI agent instruction files to manage repository-specific coding rules and context.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Generates tailored AI agent instruction files for a repository through the AgentRC instructions command, with flat or nested layouts and optional per-area rules for monorepos. It is meant to run after an assessment to close gaps in AI tooling setup.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "faf113d5e594e611f3aa4b29309b0f71304c9872a871776bd9382c59f2ee3f0c",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text states it applies when the user wants to create, regenerate or refresh agent instructions after an assessment."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives a numbered procedure covering target choice, strategy, dry run, confirmation, post-processing and verification."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample frontmatter block for area files and a dry-run command with its options."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It explains trade-offs between strategies and default choices, but it does not clearly name risks such as overwriting existing files."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Reading the config, running the AgentRC command and writing instruction files fits the task without requesting broader access."
+      }
+    }
   }
 }

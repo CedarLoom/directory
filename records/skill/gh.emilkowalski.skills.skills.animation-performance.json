@@ -60,7 +60,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill provides diagnostic methods for identifying rendering bottlenecks and suggests specific property changes to improve motion performance on the browser.",
+    "reason": "Adds a single diagnostic skill for animation frame performance, which none of the listed session, review or repository capabilities cover.",
     "tags": []
   },
   "score": {
@@ -211,10 +211,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "This skill analyzes web animations to identify performance bottlenecks and suggests methods to ensure smooth frame rendering.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Diagnoses why web animations drop frames and guides choosing composite-only properties and off-main-thread drivers to keep motion inside the frame budget. It covers a symptom table, the layout, paint and composite tiers, and when to reach for will-change or GPU layers.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "3887dcd855c0fd83ae4f592bacdcadedf17fa01acbe8d05a9761500057dc3661",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section name the triggers, such as janky or stuttering animations, choosing a property, and choosing CSS or JS on performance grounds."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The symptom table and the tier swap tables give a clear diagnostic path, but there is no numbered procedure to follow from start to finish."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete cases, a Sonner animation at 30fps and a Vercel dashboard tab indicator that dropped frames during page loads."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states it does not choose easing or duration, does not judge whether motion should exist, and that findings from a fast machine need a recording on a real device."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill is written guidance and asks for no tool access beyond what its diagnostic task needs."
+      }
+    }
   }
 }

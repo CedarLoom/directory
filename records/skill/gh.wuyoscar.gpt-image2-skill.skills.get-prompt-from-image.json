@@ -76,7 +76,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool adds specialized image analysis for prompt engineering which is not covered by the current CedarLoom capabilities.",
+    "reason": "Adds a standalone image prompt skill that does not overlap with the session rules, review, GitHub or maintenance capabilities.",
     "tags": []
   },
   "score": {
@@ -221,10 +221,36 @@
   ],
   "itemLastCommit": "2026-09-04",
   "summary": {
-    "text": "This skill analyzes user images to generate high fidelity prompts for artificial intelligence image generation tools.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reverse-engineers a user-provided reference image into a detailed Chinese and English prompt plus a negative prompt for AI image generation. It covers subject, camera, lighting, color, materials and medium boundaries while avoiding brand names and invented details.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "77bb5bdb1251b109a0cbcf90cb68d26b27de4f420fd80896da0f10fec0f6c4c2",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states when to use it, such as recreating or extracting prompts from visual references, and when not to, such as plain OCR or ordinary description."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The workflow gives nine numbered steps, from inspecting the image through reading the reference files to outputting the two prompt sections."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill includes no worked example of an input image and its resulting prompts."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets medium boundaries, forbids clear brand logos and invented facts, and limits output to two sections with word counts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the target image and its own reference files, and it declares no tools or access beyond reading them."
+      }
+    }
   }
 }

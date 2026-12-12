@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.07,
+    "starTrend": 0.08,
     "adoption": 12000,
     "sentiment": 0.85,
     "release": true,
@@ -67,8 +67,7 @@
     "yagni"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a comprehensive manual review process that documents findings for a developer rather than automatically applying fixes to the repository.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -76,7 +75,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 95.9,
+    "total": 96.3,
     "parts": [
       {
         "signal": "stars",
@@ -85,7 +84,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6.8,
+        "points": 7.2,
         "max": 8
       },
       {
@@ -209,35 +208,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-08",
   "summary": {
-    "text": "This skill performs a quality audit of a repository to identify bugs, security issues, performance bottlenecks, and opportunities to remove or consolidate code. It provides a structured report ranked by impact without making changes to the codebase.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Audits a whole repository for bugs, security holes, scale problems, missing tests, slow paths and code that could be deleted, merged or split. Produces a ranked one-shot report and changes no code.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "114d893d16c0d5f7f6285a1f11743aaf76e0306c5a762a6b7ee3d492973c6009",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be used for auditing a codebase, reviewing the whole repository, finding bloat, or identifying deletable items."
+        "reason": "The skill names the phrases and requests that trigger it, such as audit this codebase or find bloat."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed four phase procedure covering mapping, inspection criteria, validation steps, and output formatting."
+        "reason": "It gives an ordered procedure covering mapping the repo, looking for issues, checking findings and formatting the output."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a clear example of a bug finding, its impact, a fix, and the consequences of ignoring it."
+        "reason": "It includes trigger phrases and a sample finding showing the four-part layout."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that it is a one-shot report that makes no changes and requires the user to designate specific parts for review."
+        "reason": "It states that it is a one-shot report, changes no code, and must list the parts it did not read or could not run."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires only read access to the repository to generate the audit report."
+        "answer": "partly",
+        "reason": "It needs to read files and search the tree, and it mentions running code without saying whether execution is required."
       }
     }
   }

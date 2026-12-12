@@ -7,12 +7,12 @@
       "name": "planning-with-files",
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
-      "score": 73.57,
-      "stars": 28517,
+      "score": 73.27,
+      "stars": 28525,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T09:56:30Z",
+      "pushedAt": "2026-12-12T10:24:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -37,7 +37,7 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "Planning with Files maintains project context across agent sessions by storing tasks, reasoning, and test results in designated Markdown files.",
+      "summary": "Planning with Files is a skill that keeps a project plan in three project files, recording the next step, the reasoning and the last check, so an agent can resume work after a context reset. It works across many coding agents, including Claude Code and Codex.",
       "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning."
     },
     {
@@ -51,7 +51,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -90,7 +90,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T10:00:08Z",
+      "pushedAt": "2026-12-12T17:04:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -115,8 +115,8 @@
         "plugin-builder",
         "tmux"
       ],
-      "summary": "This tool provides a command line interface for AI agents to automate web browser interactions and desktop applications.",
-      "fitReason": "It extends agent capabilities to include direct web navigation, form filling, and graphical interface automation that the base plugin does not handle."
+      "summary": "Browser automation skill that points agents to a command line tool for navigating pages, filling forms, clicking, taking screenshots, extracting data and testing web apps. Specialized guides cover Electron apps, Slack and cloud browsers.",
+      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover."
     },
     {
       "id": "gh.othmanadi.planning-with-files._2eagents.skills.planning-with-files",
@@ -124,12 +124,12 @@
       "name": "planning-with-files",
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
-      "score": 72.23,
-      "stars": 28517,
+      "score": 71.93,
+      "stars": 28525,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T09:56:30Z",
+      "pushedAt": "2026-12-12T10:24:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -154,7 +154,9 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "This skill provides persistent, file-based project planning for AI agents by maintaining status, findings, and task progress on disk.",
+      "summary": "planning-with-files keeps task goals, findings and progress in Markdown files on disk so multi-step agent work can resume after a context reset or handoff. It also runs lifecycle hooks that inject selected planning context and offers explicit session-catchup reads.",
+      "hotChange24h": 5,
+      "hotRank": 78,
       "fitReason": "A skill for planning."
     },
     {
@@ -168,7 +170,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -193,8 +195,8 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This item provides a design contract and architectural map that documents canonical sources, design decisions, and verification gates for the repository.",
-      "fitReason": "It offers structural documentation and integrity rules to guide development and maintenance tasks for the agent toolkit."
+      "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -205,9 +207,9 @@
       "score": 57.23,
       "stars": 51,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -232,8 +234,8 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This item provides commands and scripts to initialize a development environment including Python, Node, and git hooks. It verifies the configuration of system tools and dependencies to ensure a repository is ready for use.",
-      "fitReason": "This item adds environment bootstrap and validation routines that support the setup of local development workspaces for multi-agent workflows."
+      "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     }
   ]
 }

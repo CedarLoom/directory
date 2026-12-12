@@ -62,7 +62,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a pre-buy flow that resolves token names, runs the gates and sizes the order, while signing and submitting stay with a separate swap skill and the plugin does not trade.",
     "tags": []
   },
   "score": {
@@ -160,8 +161,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -258,5 +258,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Turns a token name or symbol into one exact contract on a supported chain, then runs liquidity, depth and risk gates and drafts a buy order card for the owner to confirm before handing off to a separate swap skill.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "c27bee55b4db5da8ddaf532644166acb7cc3a409c44f367cf733674ec6c1fab0",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear trigger phrases, such as naming a token with an amount, and tells apart the neighbouring asks that belong to other skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives a four-step serial flow with a gate and an exit condition for each step."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The description includes example user requests in Chinese and English that trigger or exclude the skill."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The text names the nine supported chains, the fixed request count, the rate-limit wait and the rule that it never places an order or touches a private key."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It runs only read commands through the gmgn-cli binary and needs no private key, though it does run shell commands to do so."
+      }
+    }
+  }
 }

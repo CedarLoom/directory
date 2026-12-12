@@ -77,8 +77,7 @@
     "token-optimization"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It focuses on providing a ranked report of potential cleanup suggestions without applying changes or performing automated maintenance passes.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -217,10 +216,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-11",
   "summary": {
-    "text": "This tool performs a read only audit of code and documentation to identify and report opportunities for reducing bloat and over engineering.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Read-only one-shot audit of a file, diff or repo that ranks over-engineered code and bloated comments or docs by how much each cut would save.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "5175c5a2ca8f5a372a4edaf71b0a982ae59507f4e8c87a95b85a75d66ab6b4a6",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names the trigger phrases and the kinds of request that call for it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It sets out scope rules, what to flag on each axis, what to skip and the output format."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows an output line template and a summary template but no worked example of a finding."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It is read-only, lists what not to flag and asks for uncertain findings to be marked."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Reading the diff, files and tree is all the task needs, and the skill forbids edits and writes."
+      }
+    }
   }
 }

@@ -63,7 +63,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specific logic for managing software versioning that is not explicitly handled by the core maintenance or release capabilities of the plugin.",
+    "reason": "Adds a narrow version bump step for plugin manifest files, which none of the release, watcher or setup capabilities cover, and leaves commits to the owner.",
     "tags": []
   },
   "score": {
@@ -268,10 +268,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-22",
   "summary": {
-    "text": "This skill automates the process of incrementing version numbers for individual or multiple plugins within a repository.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Bumps the version numbers of individual plugins in the Claude Code Handbook monorepo, by major, minor or patch, after listing current versions. Git commits and changelog edits stay with the user.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "eb66e1a3593e75f372201d0a296ef77d875988d9dd32383ece6029465aa060f5",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists the phrases that trigger it, such as bump version, increment version and major, minor or patch changes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives four ordered steps covering listing versions, asking which plugins and bump type, running the bump script and reporting results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes three worked examples covering a single plugin, several plugins and all plugins."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that the script creates no git commits and that changelog updates are manual."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only to run its own bump and validation scripts, which matches the task."
+      }
+    }
   }
 }

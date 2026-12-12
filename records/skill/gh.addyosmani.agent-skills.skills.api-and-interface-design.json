@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 120000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
@@ -63,8 +63,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It offers design strategies that help developers build reliable interfaces while minimizing the risk of breaking changes for consumers.",
+    "label": "overlaps",
+    "reason": "Shares no capability with the plugin's listed features, but adds design guidance for APIs and module boundaries that the plugin's review and audit steps could apply.",
     "tags": []
   },
   "score": {
@@ -72,7 +72,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 93.92,
+    "total": 94.32,
     "parts": [
       {
         "signal": "stars",
@@ -81,7 +81,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 5.6,
+        "points": 6,
         "max": 8
       },
       {
@@ -204,10 +204,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-19",
   "summary": {
-    "text": "This skill provides guidelines and principles for designing stable and maintainable application programming interfaces and module boundaries.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides stable API and interface design, covering contract-first definitions, consistent error handling, validation at boundaries, backward-compatible changes, naming conventions and idempotency key handling. It is a reference skill with no tool access of its own.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "93baffda29801789b09031c6080d7564c0c4de2b108865d2371b7c24a0af0ec3",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the When to Use section name the situations, such as designing endpoints, module boundaries and public interfaces."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives principles and rules in numbered sections but no stepwise procedure to follow."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes TypeScript and Express-style code examples for contracts, errors, validation and idempotency."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes trade-offs such as Hyrum's Law and the validation boundaries but does not state explicit limits of the skill itself."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no tools or permissions, since it is guidance only."
+      }
+    }
   }
 }

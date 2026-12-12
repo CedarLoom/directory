@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T07:01:29Z",
+    "pushedAt": "2026-12-12T17:06:51Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v16.5.1",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "2b11162c804dbff92b5b9e8314ff9de3a3994258"
+    "headSha": "3bf54d6e65d149426e2b65dc6ead5ed678d7f4e3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "popularity": [
@@ -72,7 +72,8 @@
     "vercel"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a guided migration workflow for one framework feature, which sits beside the general build, review and fix flow.",
     "tags": []
   },
   "score": {
@@ -170,11 +171,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "2b11162c804dbff92b5b9e8314ff9de3a3994258",
+  "ratedCommit": "3bf54d6e65d149426e2b65dc6ead5ed678d7f4e3",
   "instructionHash": "42778498884ff65e9bb7408dec8065f50b2a8383b4ffa9c29eb395032cf7ff5a",
   "kind": "skill",
   "frontmatterFields": [
@@ -308,7 +308,7 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-cache-components-adoption",
-    "commit": "2b11162c804dbff92b5b9e8314ff9de3a3994258"
+    "commit": "3bf54d6e65d149426e2b65dc6ead5ed678d7f4e3"
   },
   "flagLines": [
     {
@@ -318,9 +318,37 @@
     }
   ],
   "itemLastCommit": "2026-12-09",
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Guides adoption of Cache Components in a Next app, sequencing the work and clearing the routes that block the build. It covers the codemod, the choice to opt routes out or fix them in place, and a dev loop checked in a browser.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
-    "sourceHash": "398083ddc0f6ace5d8437714a1f9c792341beace46df635dddd2315d419a371d"
+    "sourceHash": "398083ddc0f6ace5d8437714a1f9c792341beace46df635dddd2315d419a371d",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the requires section state the situations where the skill applies and when to stop."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered loop with an incremental and a direct path, each with numbered checks and a clear success bar."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names commands, error types and code keys, but it gives no complete worked example of a fix."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The requires section lists prerequisites, version floors, pages-only apps, dual directory conflicts and config keys that must be removed first."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Running the codemod, the dev server and the build with browser checks needs shell and file access, which matches the migration task."
+      }
+    }
   }
 }

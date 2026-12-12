@@ -74,7 +74,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides automated access to cloud laboratory services for protein research including sequence submission and assay data management.",
+    "reason": "It adds wet-lab experiment ordering and result retrieval for protein assays, which none of the listed workflow capabilities cover.",
     "tags": []
   },
   "score": {
@@ -287,10 +287,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-01",
   "summary": {
-    "text": "This skill allows agents to interface with the Adaptyv Bio Foundry platform for designing protein characterization experiments and retrieving laboratory results.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides Claude through the Adaptyv Bio Foundry API and Python SDK to design protein assays, estimate costs, submit sequences, track lab progress and retrieve results.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "e9a0ccd4f738ba431b8ec2326611b505685861d5bc14bef929fec83e57d971b1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states it applies to Adaptyv Foundry, its assay types, and code that uses adaptyv or FoundryClient."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps for connecting, browsing targets, estimating cost, submitting, confirming the quote and retrieving results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes Python and curl examples for listing targets, creating experiments, reading quotes and fetching results."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns about incomplete estimates, asynchronous quotes, missing kinetic values, unsupported SDK helpers and that examples were checked only with mocked responses."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs network access and a bearer token with write scope to create experiments and confirm quotes, which goes beyond the read-only access that result retrieval alone requires."
+      }
+    }
   }
 }

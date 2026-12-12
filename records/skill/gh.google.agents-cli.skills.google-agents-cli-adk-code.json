@@ -66,7 +66,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specialized coding support for the ADK framework to build, connect, and manage AI agent tools and workflows.",
+    "reason": "Adds ADK-specific coding guidance and a recipe catalog that CedarLoom does not cover, and routes work to other stage skills beside its own review and maintenance flow.",
     "tags": []
   },
   "score": {
@@ -218,35 +218,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill writes and updates agent code for Python, Go, Java, Kotlin, and TypeScript projects using the Google ADK.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Writes and fixes agent code for Google's Agent Development Kit in Python, Go, Java, Kotlin and TypeScript, including tools, state, sub-agents, workflows and MCP. Hands off to sibling skills for design, scaffolding, evaluation, deployment and publishing.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "af47ad8b22e3fc03a973d2621839ebf13877cbbb0d89ec3831ade0673967b877",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly instructs to use the skill when a project uses the ADK, when a user names it, or when adding tools and workflows."
+        "reason": "The description states the triggers, such as a project that uses ADK or a request to add a tool, connect MCP or restructure into sub-agents."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedural flow for verifying project state, checking language versions, and following specific agent coding rules."
+        "reason": "It gives a numbered sequence of steps, from finding the language to checking the installed version, reading references and smoke-testing changes."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text includes examples of CLI commands to check agent status and versioning for different programming languages."
+        "answer": "partly",
+        "reason": "It includes command snippets for inspecting versions and running agents, but no worked end-to-end examples of agent code."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies boundaries by suggesting when to hand off to other skills or fetch external reference documentation for design trade-offs."
+        "reason": "It names version checks, the experimental status of Java, Kotlin and TypeScript templates, and says to ask the user when a tool's API or auth is ambiguous."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It limits tool interaction to specific diagnostic and evaluation commands provided by the framework."
+        "answer": "partly",
+        "reason": "It needs shell commands and the Skill tool for its task, but it also fetches external pages, which goes beyond writing and running code."
       }
     }
   }

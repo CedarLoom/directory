@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds wallet style tagging from GMGN trade data, which none of the plugin's own capabilities provide.",
     "tags": []
   },
   "score": {
@@ -221,5 +222,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Tags a wallet's trading style from GMGN stats and recent trades, naming the number that triggered each tag. It can also render the tag as an interactive preview or on a screenshot when asked.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "808f9c5b16c0d293c41f45587b10fb84bde1f0b95f575a5e1a4cbea90718c6c7",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly when to use it, with trigger phrases in Chinese and English and a handoff rule for review requests."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure from address validation through two data pulls to computing the tag."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives sample trigger phrases and command templates, but the visible text has no worked example of a finished tag."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as the wallet-only rule, the 50-row page cap, the unreliable period field and the ban on scraping the web page."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts tool use to gmgn-cli commands, forbids fetching web pages, and bars running the config apply step on the user's behalf."
+      }
+    }
+  }
 }

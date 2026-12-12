@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for employee attendance management not covered by the listed CedarLoom functions.",
+    "reason": "Adds a Lark attendance lookup skill beside the GitHub, session and repository tooling that CedarLoom provides.",
     "tags": []
   },
   "score": {
@@ -221,35 +221,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-11",
   "summary": {
-    "text": "This tool enables users to query their personal attendance records through the Lark platform.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Queries a user's own Lark attendance check-in records through the lark-cli tool.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "b5daa24f694d31b5466bdeac4f0ae72c195c8618189679726bcc92ec7867482e",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill clearly defines its purpose as querying personal attendance records."
+        "answer": "partly",
+        "reason": "The skill says it queries the user's own check-in records but gives no explicit trigger situations for using it."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides the command structure and specific parameter requirements for API calls."
+        "answer": "partly",
+        "reason": "It lists the schema and call commands and says to run schema before calling the API, but gives no full procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It illustrates how to automatically inject required fields when building command parameters."
+        "reason": "It includes filling examples showing how the employee type and user ids fields are added to the params and data."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It warns users to verify parameter structures using schema commands instead of guessing fields."
+        "answer": "partly",
+        "reason": "It requires reading the shared auth file first and warns against guessing fields, but it names no explicit risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It specifies the exact read only permission required to perform attendance queries."
+        "reason": "It needs only the lark-cli binary and the read-only attendance scope for a single query, which fits its task."
       }
     }
   }

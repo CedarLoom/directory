@@ -66,7 +66,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It coordinates task delegation by launching separate subagents to work on different problem domains in parallel.",
+    "reason": "Shares the parallel delegation and subagent dispatch behavior of the watcher and per-issue workers, but is a standalone guide for one batch of independent tasks.",
     "tags": []
   },
   "score": {
@@ -208,35 +208,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-24",
   "summary": {
-    "text": "This skill enables the concurrent execution of multiple independent agents to resolve distinct issues.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "dispatching-parallel-agents is a skill that guides Claude Code to split two or more independent failures or tasks across separate subagents, each given a focused scope and its own isolated context, and then to review and integrate their results.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "48ac6f439a22e20ba4cb257bc7d832c5aec64ef44cbac4df7d6b1c2ca8b0a3ff",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides a clear decision structure for when to use parallel dispatch versus sequential investigation."
+        "reason": "The skill states plainly that it applies when facing two or more independent tasks without shared state or sequential dependencies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines a logical procedure including identification, prompt creation, dispatch and integration."
+        "reason": "It gives a numbered pattern covering identifying domains, creating focused tasks, dispatching in parallel, and reviewing and integrating."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It provides a detailed walkthrough of handling multiple test failures after a refactor."
+        "reason": "It includes an agent prompt template and a real session example with dispatch and results."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly warns against use cases involving shared state or interdependent failures."
+        "reason": "It lists when not to use the skill, such as related failures, needed full context, exploratory debugging, and shared state."
       },
       "toolAccess": {
-        "answer": "no",
-        "reason": "It describes a management pattern and does not require or specify any particular tool access."
+        "answer": "partly",
+        "reason": "It relies on subagent dispatch, which needs tool access, but the text does not state which tools are required or limit them."
       }
     }
   }

@@ -199,36 +199,10 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This skill performs a two axis code review by comparing a diff against a specified point in history for both coding standards and spec adherence.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reviews the diff between HEAD and a fixed point such as a commit, branch or tag. It runs two parallel sub-agents, one checking repo coding standards with a Fowler smell baseline and one checking the originating spec, then reports both side by side.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "8320801c098385727990bc88c701e901161139536b7a575f37e331df09150093",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
-  },
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It states to use this when the user requests a review of a branch, a pull request, or work in progress."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It defines a clear five step procedure involving pinning a fixed point, identifying spec and standard sources, and spawning subagents."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It provides a detailed list of code smells that act as a baseline for the standards review process."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It specifies that it should skip anything already enforced by other tooling and defines clear boundaries for each review axis."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It only requires access to the git repository and relevant documentation to function as intended."
-      }
-    }
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   }
 }

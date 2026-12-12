@@ -65,7 +65,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the capabilities of the agent by providing automated design language generation and system specification.",
+    "reason": "Generates design system skills from a brand's web presence, screenshots or code, a task CedarLoom does not cover beside its workflow, review and repository rules.",
     "tags": []
   },
   "score": {
@@ -251,10 +251,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-10",
   "summary": {
-    "text": "This tool analyzes brand styles from websites or documentation to generate a consistent design system for coding assistants. It extracts visual properties like colors, typography and spacing to help produce uniform user interface components.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "This skill generates new design language skills for Claude Code and Codex. It learns a brand from its website, screenshots or codebase and writes a design system skill so that generated interfaces match the brand.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "7e072dd9cb2962a10edd8fcd618c1ca8ef695f6fc6db7372a47a5c95e0dcb48b",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Lists explicit trigger phrases and also covers remixing an existing design skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Gives numbered input handling steps for brand names and URLs, plus a fallback chain for login-protected sources."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The trigger phrases work as sample requests, but no worked example appears in the visible part of the text."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Includes a prompt injection warning and flags reduced confidence when only text fetching is available."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for web search, fetching, browser DevTools, shell and file writes, which is broad for a style extraction task."
+      }
+    }
   }
 }

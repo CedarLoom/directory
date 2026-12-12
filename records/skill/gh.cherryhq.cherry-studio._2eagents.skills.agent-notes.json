@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:02:27Z",
+    "pushedAt": "2026-12-12T17:06:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "22d611eae9201406e7b8e561a4478ac49dfb4098"
+    "headSha": "3ee8591af9864b0e8f11809a22eb54d508650b3c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "popularity": [
@@ -70,7 +70,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the repository maintenance capabilities by providing a structured workflow for documenting and verifying architectural changes and bug fixes.",
+    "reason": "Adds a repository-specific decision record and Spec workflow that sits beside CedarLoom's change classification and pull request handling.",
     "tags": []
   },
   "score": {
@@ -171,7 +171,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "22d611eae9201406e7b8e561a4478ac49dfb4098",
+  "ratedCommit": "3ee8591af9864b0e8f11809a22eb54d508650b3c",
   "instructionHash": "0783e8c557dc6389a49a6ebf4763b388f680a24d7c50dce151c4f91424485d1f",
   "kind": "skill",
   "frontmatterFields": [
@@ -204,15 +204,41 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/agent-notes",
-    "commit": "22d611eae9201406e7b8e561a4478ac49dfb4098"
+    "commit": "3ee8591af9864b0e8f11809a22eb54d508650b3c"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-17",
   "summary": {
-    "text": "This skill helps manage Agent Notes by guiding the creation, review, and lifecycle transitions of technical decisions within a repository.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides agents on when a Cherry Studio change needs an Agent Note, how to write and stack Specs, and how to move notes between proposed, implemented and rejected states.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "3a016debcec1b1ee25ef99b391ffee0d995da63f3d7f727b2c241f27c1ca5773",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states clearly when to use it, covering Agent Note decisions, Specs, bug-fix records and supersession checks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps for the Spec-first stack and a list of validation commands to run after a lifecycle move."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples of a note, a Spec or a stack."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as no archive lifecycle, rejection only by explicit human decision, and no deletion of notes without approval."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests no tool access of its own and names only the repository commands and GitHub steps that its task uses."
+      }
+    }
   }
 }

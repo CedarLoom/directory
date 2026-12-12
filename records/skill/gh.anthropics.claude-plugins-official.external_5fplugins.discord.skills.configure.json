@@ -57,7 +57,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specific interface for managing external service credentials and communication policies within the agent environment.",
+    "reason": "Adds Discord chat channel setup, which the listed capabilities do not cover, since they focus on repository setup, session rules and GitHub workflows.",
     "tags": []
   },
   "score": {
@@ -224,35 +224,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-20",
   "summary": {
-    "text": "This skill manages Discord bot authentication and access control by saving tokens and guiding users through channel configuration.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Sets up the Discord channel by saving a bot token and reviewing who may reach the assistant. It also reports token and access status.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "d031d54e3fd94f7eba8da82d06a9ac0c9bb5bfb510d264b0b536006e834795f3",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly defines triggers such as receiving a bot token or requests for Discord setup or status checks."
+        "reason": "The description names the triggers, such as pasting a bot token, asking how to set up Discord or checking who can reach the bot."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for reading and writing configuration files and managing access policies."
+        "reason": "The skill gives numbered steps for saving the token, setting file permissions, reading access state and choosing the next action."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes specific commands and guidance prompts to help users move toward a secure access policy."
+        "answer": "partly",
+        "reason": "It shows sample commands and suggested replies inline, but it does not include full worked examples of a complete setup session."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It emphasizes that pairing mode is temporary and provides instructions to achieve a restricted allowlist."
+        "answer": "partly",
+        "reason": "It notes that the server reads the token only at boot and that policy changes apply immediately, but it names no broader risks or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits its operations to the file system tools needed to store credentials and read access settings."
+        "reason": "It asks only for Read, Write, and narrow ls and mkdir shell commands, which fit the task of writing a small configuration file."
       }
     }
   }

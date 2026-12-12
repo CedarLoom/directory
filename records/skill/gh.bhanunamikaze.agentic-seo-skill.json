@@ -72,7 +72,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds website and GitHub repository SEO audits with their own sub-skills and scripts, which the plugin's build, review and repository setup capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -723,10 +724,36 @@
   ],
   "itemLastCommit": "2026-10-14",
   "summary": {
-    "text": "This skill performs search engine optimization audits and generates improvement plans for websites, blog posts and software repositories.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Runs LLM-first SEO audits of websites, blog posts and GitHub repositories, using bundled scripts to collect evidence. For a single URL it writes a full audit report and a prioritized action plan.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "dd05fc26716caf7b225e3f8f55961d16f1a4623fefec89594ed7c883b7aa2085",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the trigger phrases and maps generic SEO requests with a URL to a single-page full audit."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered routing, evidence collection, analysis and verification procedure with clear stages."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It lists a command for each sub-skill and shows bash invocations of the bundled scripts."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It warns against third-party mirrors and keeps secrets out of prompts, but does not state limits on scope or accuracy."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell execution, network fetches and GitHub tokens, which goes beyond what reading a single page requires."
+      }
+    }
   }
 }

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-08T08:00:12Z",
+    "pushedAt": "2026-12-12T11:03:44Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.9.8",
       "date": "2026-11-15"
     },
     "archived": false,
-    "headSha": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+    "headSha": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
   "popularity": [
@@ -74,8 +74,8 @@
     "vibe-coding"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a semantic dependency analysis that leverages project wide knowledge graphs to evaluate the impact of code diffs.",
+    "label": "overlaps",
+    "reason": "Shares the change review and risk classification idea with the diff review and risk tiers in CedarLoom, but works from a generated code graph rather than running a build, review and fix flow.",
     "tags": []
   },
   "score": {
@@ -176,7 +176,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+  "ratedCommit": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
   "instructionHash": "ff2930fb8fcefa23738b08bc3c164d965020a6cb8e4a91b6922359a8bdaef740",
   "kind": "skill",
   "frontmatterFields": [
@@ -215,15 +215,41 @@
   "copyFrom": {
     "repository": "Egonex-AI/Understand-Anything",
     "path": "understand-anything-plugin/skills/understand-diff",
-    "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+    "commit": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "flagLines": [],
   "itemLastCommit": "2026-07-17",
   "summary": {
-    "text": "This skill analyzes code changes against a project knowledge graph to identify affected components and assess risk.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Analyzes git diffs or pull requests against a project's knowledge graph to show changed and affected components, layers and risks, then writes a diff overlay file for the dashboard.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "889d7dc4a55503ece6556d6f18789a234dd2595c5089bdd742328749377ee36b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states it is for analyzing git diffs or pull requests to understand changes, components and risks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered instructions covering graph lookup, changed file discovery, edge tracing, layer mapping and structured output."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no worked examples of input or output."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It warns when the graph may be stale and falls back when metadata is missing, but it does not state its limits as a whole."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs Git and file reads and writes, and Grep on the graph, which fit the task, though writing the overlay file and reading full commit history go beyond pure analysis."
+      }
+    }
   }
 }

@@ -66,7 +66,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It automates branch integration and workspace cleanup by following a defined selection of options presented to the user.",
+    "reason": "Shares with the directory's pull request and worktree capabilities the steps for opening a pull request and cleaning up worktrees, and adds a menu for choosing how to integrate finished work.",
     "tags": []
   },
   "score": {
@@ -294,10 +294,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-12",
   "summary": {
-    "text": "This skill provides a structured workflow for finalizing development branches by running tests, verifying the environment, and executing a local merge or pull request.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent through finishing a development branch once its tests pass. It runs the suite, detects the git worktree state, offers merge, pull request or keep options, and removes only worktrees it created itself.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "64884f3c933126845e16b4333241c166abf9b975c5fb1a472bb73f9892373116",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It opens with a clear trigger, saying to use it once implementation is complete, all tests pass and the work needs an integration decision."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives six numbered steps, from running the test suite through detecting the environment, presenting options, executing the choice and cleaning up."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes shell commands and menu text for each case, but no complete worked run from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, such as stopping on failing tests, never force removing worktrees on its own and deleting branches only after an explicit typed confirmation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs git, the test runner and forge tooling for its task, and it gates destructive actions behind the owner's explicit request."
+      }
+    }
   }
 }

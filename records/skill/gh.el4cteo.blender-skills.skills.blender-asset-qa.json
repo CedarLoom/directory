@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 5700,
+    "stars": 5800,
     "starTrend": 0,
     "adoption": 550,
     "sentiment": 0.55,
@@ -76,7 +76,8 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Blender-specific mesh inspection and render-based visual review that the audit capability does not cover, and points to a separate interchange QA skill for exported files.",
     "tags": []
   },
   "score": {
@@ -84,11 +85,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 90.47,
+    "total": 90.5,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.17,
+        "points": 9.2,
         "max": 10
       },
       {
@@ -174,8 +175,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
@@ -242,5 +242,38 @@
     "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Reviews a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures. It also produces multi-angle visual checks before delivery.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "177775c1ff832237c31cc73e7c051c466528569120c650b4808b132d6f178a55",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it is for reviewing geometry or producing multi-angle visual checks before delivery."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives ordered commands, measurement reading, defect triage and reporting guidance."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The skill includes concrete command-line examples with object names, profiles and output options."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The skill names coverage gaps, the triangle threshold that skips checks, and the limits of workbench previews."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The skill runs Blender scripts and may edit the asset when repair is requested, which goes beyond pure inspection."
+      }
+    }
+  }
 }

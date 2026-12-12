@@ -320,35 +320,35 @@
     ]
   },
   "summary": {
-    "text": "Open code review performs automated code analysis to identify potential issues and explains the impact of workspace changes or pull requests. It produces detailed line-level feedback and behavior insights using independent model providers and built-in rulesets.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "af220e57d1405a87cafbad6000ab7b4e4d0fb74436a4679c3fcc6c3306cab4d7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use this skill when reviewing workspace changes, commits, or branch comparisons."
+        "reason": "It says to use it for native mode or a configured OCR provider, and names the delegate skill for host model use."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed workflow for gathering context, running reviews, and verifying results."
+        "reason": "It gives a numbered workflow covering context gathering, running the review command and verifying and reporting findings."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a table with specific command patterns for different review scenarios."
+        "reason": "A table maps user requests to exact command lines for workspace, branch, commit and preview runs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It defines specific conditions for failures and notes that some claims may remain uncertain."
+        "reason": "It names requirements, policy stops, the no blind retry rule and the snapshot cleanup consent rule."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires only standard CLI interaction and does not seek excessive permissions."
+        "answer": "partly",
+        "reason": "It needs shell, GitHub CLI and Python for PR mode, and code edits when fixes are requested, which exceeds read-only review."
       }
     }
   }

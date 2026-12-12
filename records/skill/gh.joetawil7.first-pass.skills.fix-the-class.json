@@ -74,7 +74,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It performs maintenance passes and applies findings to improve code quality by preventing recurring bug patterns.",
+    "reason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
     "tags": []
   },
   "score": {
@@ -213,10 +213,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-01",
   "summary": {
-    "text": "This item identifies and resolves bugs by addressing the underlying cause across the entire codebase rather than just the specific instance found.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "f5149b01532e5b71d00d1340226f7056f7532adf474c303d7759a3889a4f5ae2",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states that it applies to bug reports, monitoring alerts, audit and review findings that cause real harm, and repeated bug kinds."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives seven numbered steps from reproduction through the closing ship-check run."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it lists searchable patterns and example search targets for each bug class."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it sets scope rules, requires a pre-mortem of the fix, and sends out-of-scope hits to a recorded line rather than editing them."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only searching, editing, running tests and the ship-check skill, which match its task."
+      }
+    }
   }
 }

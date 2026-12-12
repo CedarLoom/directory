@@ -62,7 +62,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It coordinates task execution by spawning subagents to perform implementation work independently of the main session.",
+    "reason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small.",
     "tags": []
   },
   "score": {
@@ -202,10 +202,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-01-10",
   "summary": {
-    "text": "This tool provides guidelines and patterns for delegating complex tasks to specialized agents to maintain clean context windows.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "e97bd567459d1fbd59202c3c5561fc1198b347010625a1a5ef84f3931272cdac",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states that it applies when the user asks to implement something and lists trigger words and task types."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It describes a spawn-and-summary pattern and an example prompt but gives no numbered procedure for running the work."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a full example prompt showing how to direct an agent to implement a plan phase."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "A table names tasks where agents are not worth the overhead, but it states no risks or failure handling."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text requests no tool permissions and only directs the use of implementation agents for implementation tasks."
+      }
+    }
   }
 }

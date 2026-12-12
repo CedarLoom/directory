@@ -219,35 +219,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-10",
   "summary": {
-    "text": "This skill dispatches a subagent to evaluate code changes by comparing two commits.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Requests a fresh reviewer subagent with crafted context to check a change against its requirements before merge, and sets when to ask for review and how to act on its findings.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "395d7f3a11d1c09d884ba1aa07b22cf3aeca0754e28613a46012315a14818e93",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists specific scenarios like task completion or major features."
+        "reason": "It states mandatory review points, such as after each task and before merge, plus optional cases like being stuck."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear three step procedure involving git hashes, template use and feedback management."
+        "reason": "It gives numbered steps for getting commit SHAs, dispatching the reviewer and acting on the feedback by severity."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a concrete scenario showing inputs and outcomes."
+        "reason": "It includes a worked example showing the SHAs, the dispatch and the returned findings."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly forbids skipping reviews or ignoring critical issues."
+        "answer": "partly",
+        "reason": "It lists rules such as never skipping review and how to push back on a wrong reviewer, but it does not name limits or risks of the skill itself."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It only requires access to git commands and the capability to dispatch subagents."
+        "answer": "partly",
+        "reason": "It dispatches a general-purpose subagent, which grants more tools than a read-only review needs, and it does not state any tool restriction."
       }
     }
   }

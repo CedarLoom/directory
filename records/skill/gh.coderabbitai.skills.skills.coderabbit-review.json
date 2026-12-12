@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0.14,
+    "starTrend": 0.15,
     "adoption": 32,
     "sentiment": 0.45,
     "release": true,
@@ -197,10 +197,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "This tool performs code reviews on local changes or existing pull requests using an external service and applies requested fixes to the codebase.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Reviews local code changes or existing CodeRabbit PR feedback through the CodeRabbit CLI and applies validated fixes when requested. Review-only requests report findings without making any edits.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "66ea528be4bed4b86907ce51916a653d592beef8391f9890eda9f4af4b8bc144",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states it applies to local code reviews, CodeRabbit PR comments and review-and-fix workflows."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "it sets out a source selection and a fix procedure, but the detailed steps sit in linked reference files."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "the skill includes no worked examples of inputs or outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names limits such as review-only scope, no clean result from a skipped review and MCP runs not authenticating the CLI."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs the installed CodeRabbit CLI and may edit local files and publish changes, which go beyond reviewing and need authorization."
+      }
+    }
   }
 }

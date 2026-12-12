@@ -58,7 +58,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds focused retrieval of specific paper evidence to assist in verifying or correcting reproduction instructions within a project.",
+    "reason": "Adds paper-source lookup for reproduction gaps, which the Directory's repository setup, audit and maintenance capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -198,10 +198,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-05-18",
   "summary": {
-    "text": "This tool provides targeted research paper details to resolve technical gaps during repository reproduction tasks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Resolves one narrow reproduction-critical paper detail, such as dataset split or evaluation protocol, from primary paper sources and records any conflict with the README. It does not summarize whole papers or scan repositories.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "a332ca8c8027555e86dca7ddccee1a0485199d26f140b836f0b38a8065f040d2",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text lists the gaps that call for it and the cases where it should not be applied."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It names inputs and outputs and points to a reference file, but gives no step-by-step procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no worked example or sample input and output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The text states it is optional, helper-tier, and not a replacement for README guidance or the main orchestration flow."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The text names no tools, so it cannot be confirmed that access is limited to what the task needs."
+      }
+    }
   }
 }

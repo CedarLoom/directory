@@ -78,7 +78,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a mechanism to format data into notes which supports the creation of repository documentation.",
+    "reason": "It adds Markdown template rendering and batch note generation from JSON or CSV data, which none of the listed workflow capabilities cover.",
     "tags": []
   },
   "score": {
@@ -288,35 +288,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-06",
   "summary": {
-    "text": "This tool generates Markdown documents by populating templates with structured data provided in JSON or CSV formats.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Renders Markdown notes from templates and structured data such as JSON or CSV using the Knap command line tool. It also batch generates one file per data item and turns Defuddle web page output into notes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "df97e4391c7b14348e47edddbdb3054c2252f8778b2daf4e898340755e48ac7d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific criteria such as applying templates or transforming data into notes."
+        "reason": "The description and body name clear triggers, such as applying a Knap template, turning JSON or CSV into notes, or formatting Defuddle output."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It describes clear command usage for rendering, batching and validating template structures."
+        "reason": "It gives a numbered flow of checking the CLI, validating a template, rendering with data and running batch output with dry run first."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes functional command line examples for various data sources and template scenarios."
+        "reason": "It includes bash commands for rendering, inline templates, piped data, validation, the Defuddle pipeline and batch rendering."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies requirements like Node versioning and notes that validation does not check runtime variable existence."
+        "reason": "It states the Node 20 requirement, that validation skips runtime data checks, that Web Clipper variables are unsupported and that existing files need overwrite."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It performs file and data operations limited to the rendering tasks requested by the user."
+        "answer": "partly",
+        "reason": "Running the CLI needs shell access, but the text also suggests a global npm install and running Defuddle, which reach beyond rendering alone."
       }
     }
   }

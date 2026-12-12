@@ -73,7 +73,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds functionality to read and parse email data which is not covered by the defined CedarLoom capabilities.",
+    "reason": "Adds a single-message Gmail read command for Google Workspace mail, which none of the plugin's capabilities cover.",
     "tags": []
   },
   "score": {
@@ -234,35 +234,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This tool retrieves the text content or headers of a specific email message from a user account.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reads one Gmail message by its ID and returns its body as plain text or JSON, optionally with the From, To, Subject and Date headers.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "6fc1b061a7fd3ef3aed1d406f95227d935d5948b8e13976193a5ad1dca3b404b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The documentation explicitly states to use this command for reading messages and extracting headers or bodies."
+        "answer": "partly",
+        "reason": "The text names what the skill does but gives no guidance on when to choose it over other Gmail commands."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear command line syntax with required arguments and optional flags."
+        "answer": "partly",
+        "reason": "It shows one usage command and a flag table, but no ordered procedure for reading a message."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It lists multiple usage scenarios including header retrieval and json formatting."
+        "reason": "It lists three runnable command examples, including one that pipes JSON output through jq."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not discuss potential risks or constraints regarding rate limits or sensitive information access."
+        "reason": "It names no limits or risks, such as auth failures, missing message IDs or message size."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires access to email content which is directly necessary to perform the requested operation."
+        "reason": "It needs only the gws binary and reads one message, which fits a read-only task."
       }
     }
   }

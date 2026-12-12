@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the agent capabilities to include infrastructure visualization and documentation by parsing and diagramming cloud environment topologies.",
+    "reason": "Adds Mermaid architecture diagrams of Azure resource groups, which CedarLoom does not cover, and works read-only like its audit passes.",
     "tags": []
   },
   "score": {
@@ -209,10 +209,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-02",
   "summary": {
-    "text": "This tool analyzes Azure resource groups to map internal relationships and generate detailed architecture diagrams in Mermaid format.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Analyzes an Azure resource group and writes a Mermaid architecture diagram in a markdown file that describes each resource and how they connect. It reads resources through Azure tools or the az command line and is meant to leave them unchanged.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "a5e56e2a0bcca86a2fda530781333a73a82a3e353a1d592064a99113bb50ef02",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists explicit trigger phrases such as create architecture diagram and map Azure infrastructure."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a numbered workflow from resource group selection through discovery, diagram construction and file creation."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It points to an example diagram asset and shows sample az commands, but the shown text has no worked end-to-end example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says analysis is read-only, secret values must be replaced with placeholders, and large groups should be split, though the text is cut before any dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It relies on read-only Azure queries and creating one markdown file, which fits the task and it is told not to modify resources."
+      }
+    }
   }
 }

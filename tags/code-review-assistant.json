@@ -8,7 +8,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 89.2,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -72,7 +72,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -87,7 +87,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "Open code review performs automated code analysis to identify potential issues and explains the impact of workspace changes or pull requests. It produces detailed line-level feedback and behavior insights using independent model providers and built-in rulesets.",
+      "summary": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
       "fitReason": "A skill for review."
     },
     {
@@ -97,7 +97,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -112,7 +112,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool enables the host agent to perform code reviews by delegating rule resolution to a local command line utility.",
+      "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
       "fitReason": "A skill for review."
     },
     {
@@ -151,8 +151,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This item identifies and resolves bugs by addressing the underlying cause across the entire codebase rather than just the specific instance found.",
-      "fitReason": "It performs maintenance passes and applies findings to improve code quality by preventing recurring bug patterns."
+      "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -163,7 +163,7 @@
       "score": 73.28,
       "stars": 108,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-10-17T22:25:59Z",
       "archived": false,
@@ -190,8 +190,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This skill identifies common phrases in a user's coding prompts that negatively impact agent performance and maps them to specific automated checks. It provides insights into prompt effectiveness and updates configuration files to trigger relevant procedural rules automatically.",
-      "fitReason": "It extends agent reliability by translating subjective user instructions into structured operational checks that align with established maintenance and review workflows."
+      "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     }
   ]
 }

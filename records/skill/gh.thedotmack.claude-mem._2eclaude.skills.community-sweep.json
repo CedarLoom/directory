@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T03:43:10Z",
+    "pushedAt": "2026-12-12T16:25:49Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v17.3.7",
@@ -77,8 +77,8 @@
     "supermemory"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It automates the intake and processing of community pull requests and issue reports while preserving contributor authorship and tracking project momentum.",
+    "label": "overlaps",
+    "reason": "Shares pull request merging and issue triage with the watcher and GitHub flow, but adds contributor credit rules, a private ledger and a cloud service boundary.",
     "tags": []
   },
   "score": {
@@ -528,10 +528,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-08",
   "summary": {
-    "text": "This skill processes and merges community contributions and manages issues by applying defined triage and maintenance protocols.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Lands community pull requests and answers community issues for the claude-mem repository, merging contributor work under their own authorship and keeping a private ledger of outcomes. It triages each open item against set merge rules and reports what it decided.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f330ec64e87c8015f013a8057f657d7d4379e436e2eb95ec89f9aae8629ca5a9",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists explicit trigger phrases and states the situations where the skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Sections walk through taking stock, bucketing items, running a test baseline and landing changes in order."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes shell commands and a ledger row format, but no worked example of a triage decision."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names boundaries such as the hosted-service silo, blocking security issues and leaving the owner's experimental PRs alone."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs GitHub merge, close and release rights and reads a private roster, which is broader than triage alone requires."
+      }
+    }
   }
 }

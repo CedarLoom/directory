@@ -43,7 +43,7 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 66.49,
-      "stars": 762,
+      "stars": 763,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -159,7 +159,7 @@
       "score": 75.99,
       "stars": 1894,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-10T15:16:18Z",
       "archived": false,
@@ -181,7 +181,9 @@
         "postgres",
         "postgresql",
         "skills"
-      ]
+      ],
+      "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
+      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.claude-code-plugin-reference",
@@ -219,8 +221,8 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This item provides technical documentation on the internal structures, configuration files, and development standards for building Claude Code plugins.",
-      "fitReason": "It details the mechanics of skills, agents, commands, and hooks used by other CedarLoom items."
+      "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
+      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -258,8 +260,8 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This skill provides a reference for developers to consult regarding architecture decisions, design invariants, and system constraints when modifying plugins. It documents technical rules for hooks, plugin compatibility, and versioning to ensure changes remain consistent with project requirements.",
-      "fitReason": "It provides the architectural context and design constraints that an agent must respect when performing maintenance, integration, or development tasks."
+      "summary": "The skill records the load-bearing design decisions, invariants and known weak points of the claude-night-market repository, so a design change can be judged against them. Read it before changes that cross plugin boundaries, touch hooks, add skills or bump versions.",
+      "fitReason": "It supplies the architecture record that the change-control gate, the audit passes and the maintenance passes lack, and it defers gating to change control."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills.skills.about",
@@ -268,7 +270,7 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 91.49,
-      "stars": 762,
+      "stars": 763,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -297,8 +299,8 @@
         "suno-ai",
         "sunoai"
       ],
-      "summary": "This tool displays details about the bitwize music plugin such as its version and creator.",
-      "fitReason": "It provides project metadata and background information rather than automating development tasks or repository management."
+      "summary": "Shows the version of the bitwize-music plugin along with a short note about its creator and links to its website and online community.",
+      "fitReason": "It adds a simple information display that none of the listed capabilities cover."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills.skills.album-art-director",
@@ -307,7 +309,7 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 88.82,
-      "stars": 762,
+      "stars": 763,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -336,8 +338,8 @@
         "suno-ai",
         "sunoai"
       ],
-      "summary": "This skill develops visual concepts for music album covers and generates platform-specific AI art prompts to guide image creation.",
-      "fitReason": "It expands the music production workflow by providing creative direction and automated image generation prompts that integrate with specific AI art tools."
+      "summary": "Creates visual concepts and AI art prompts for album covers and, when set to Codex or Suno in config, has the user's image tool generate the artwork.",
+      "fitReason": "Adds album cover art direction for music releases, which none of the plugin's listed session, review, repository and release capabilities cover."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-foundry-setup-catalyst",
@@ -365,8 +367,8 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "This tool identifies and resolves configuration, database and environment issues for the Catalyst runtime.",
-      "fitReason": "It adds a specific diagnostic and repair routine for a local development stack beyond general repository maintenance."
+      "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -377,7 +379,7 @@
       "score": 52.35,
       "stars": 20,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:24:16Z",
       "archived": true,
@@ -393,9 +395,7 @@
         "claude-code-subagents",
         "context-engineering",
         "token-optimization"
-      ],
-      "summary": "This skill checks and repairs frontmatter metadata in agent and plugin definition files to ensure they conform to repository standards.",
-      "fitReason": "It extends repository maintenance by auditing documentation and configuration fields for consistency and correctness."
+      ]
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -433,8 +433,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This item identifies and resolves bugs by addressing the underlying cause across the entire codebase rather than just the specific instance found.",
-      "fitReason": "It performs maintenance passes and applies findings to improve code quality by preventing recurring bug patterns."
+      "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -445,7 +445,7 @@
       "score": 73.28,
       "stars": 108,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-10-17T22:25:59Z",
       "archived": false,
@@ -472,8 +472,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This skill identifies common phrases in a user's coding prompts that negatively impact agent performance and maps them to specific automated checks. It provides insights into prompt effectiveness and updates configuration files to trigger relevant procedural rules automatically.",
-      "fitReason": "It extends agent reliability by translating subjective user instructions into structured operational checks that align with established maintenance and review workflows."
+      "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.nikiforovall.claude-code-rules._2eclaude.skills.update-component-reference",
@@ -499,8 +499,8 @@
         "handbook",
         "plugin"
       ],
-      "summary": "This skill automates the creation and update of component documentation files within the website reference section.",
-      "fitReason": "This skill automates documentation tasks for Claude Code components that are not covered by the automated repository maintenance and audit capabilities."
+      "summary": "Adds guidance for documenting Claude Code commands, agents, skills, hooks and MCP servers as pages in a website's Component Reference section. It covers target folders, sidebar ordering, page templates and import paths.",
+      "fitReason": "Writes website documentation pages for Claude Code components, a task none of the listed capabilities cover."
     },
     {
       "id": "gh.nikiforovall.claude-code-rules._2eclaude.skills.version-bump",
@@ -526,8 +526,8 @@
         "handbook",
         "plugin"
       ],
-      "summary": "This skill automates the process of incrementing version numbers for individual or multiple plugins within a repository.",
-      "fitReason": "It adds specific logic for managing software versioning that is not explicitly handled by the core maintenance or release capabilities of the plugin."
+      "summary": "Bumps the version numbers of individual plugins in the Claude Code Handbook monorepo, by major, minor or patch, after listing current versions. Git commits and changelog edits stay with the user.",
+      "fitReason": "Adds a narrow version bump step for plugin manifest files, which none of the release, watcher or setup capabilities cover, and leaves commits to the owner."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -538,7 +538,7 @@
       "score": 88.84,
       "stars": 1894,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-10T15:16:18Z",
       "archived": false,
@@ -561,7 +561,8 @@
         "postgresql",
         "skills"
       ],
-      "summary": "This item provides a reference for designing spatial tables in PostgreSQL using the PostGIS extension."
+      "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -572,7 +573,7 @@
       "score": 74,
       "stars": 1894,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-10T15:16:18Z",
       "archived": false,
@@ -594,7 +595,9 @@
         "postgres",
         "postgresql",
         "skills"
-      ]
+      ],
+      "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
     }
   ]
 }

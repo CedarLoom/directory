@@ -58,7 +58,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on refining existing agent logic and workflows based on performance history rather than building or designing new agent structures.",
+    "reason": "It adds feedback-driven tuning of existing agent and skill files with a change history, beside the audit and maintenance passes CedarLoom already runs.",
     "tags": []
   },
   "score": {
@@ -198,10 +198,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-26",
   "summary": {
-    "text": "This skill captures feedback from previous agent task runs to generalize improvements and update the internal configuration of existing agent teams.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Evolves an existing agent harness by collecting feedback and run traces, generalizing them into changes for its agents, skills and orchestrator, and recording each change in a history log.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "1876c64d2772b0f19b67189ebcaa3472206d9f259e636ca98223ebb6144b3be6",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases and states it applies to improving an existing harness from past run experience."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives five numbered phases covering feedback collection, mapping, generalizing, logging, verifying and reporting."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a table mapping feedback types to edit targets and a sample change history row."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states its scope limits, sends new agent or redesign work to the harness skill, and requires checking for regressions against earlier changes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It names no explicit tool grants, though its steps only read files, run git log and edit harness files, which fits the task."
+      }
+    }
   }
 }

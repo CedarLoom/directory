@@ -78,7 +78,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It tracks usage data and visualizes environmental impact information for the owner.",
+    "reason": "It adds carbon footprint report cards that none of the listed capabilities cover, running beside the rules, workflow and watcher features.",
     "tags": []
   },
   "score": {
@@ -439,10 +439,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-16",
   "summary": {
-    "text": "This item generates image reports showing the carbon footprint of Claude Code activity.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Generates shareable PNG report cards of the carbon footprint of your Claude Code sessions. It saves the cards to a folder and opens that folder, falling back to an HTML page when no browser can draw the PNGs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "be87694a675f759e9d0955a0a0f8a01f7c2714bfddcdb3a1a8adecd4d728a24d",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The text says what the cards show but gives no explicit trigger for when to run the skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It runs one bash script and then relays the printed lines in a defined order."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked example of the output beyond the script itself."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, such as no PNG when no browser can draw the cards and the note on cache-read token counts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs bash and reads the settings and plugin folders for the report, but it also opens the file manager, which goes beyond reporting."
+      }
+    }
   }
 }

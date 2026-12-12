@@ -55,7 +55,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured process for modifying application network clients to communicate with an embedded inference engine instead of a cloud service.",
+    "reason": "It adds guidance for converting apps to local AI, which none of the listed workspace capabilities cover, and it does not manage sessions, reviews or repository watching.",
     "tags": []
   },
   "score": {
@@ -336,10 +336,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This skill embeds local artificial intelligence capabilities into an existing application by integrating a private server binary.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Integrates local AI features such as chat, embeddings, image generation, speech-to-text and text-to-speech into an existing app by bundling the Embeddable Lemonade engine and re-pointing the app's cloud AI client at it. Use it only to convert user apps, not to run AI tasks in the current workspace.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "e9df702f57c2961a16f7048e377c8f603e8bba7f9ae63abecccadbee2b99b1d7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and the opening section state when to use the skill and when not to use it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a seven-step checklist with a numbered procedure for surveying, choosing a profile, placing the engine, wiring the client and shutting down."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it includes PowerShell and bash snippets and a model table, but no complete worked example of an integration."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names the supported platforms of Windows x64 and Linux x64, notes macOS is in beta, and says a system-wide server is out of scope."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "the shown text declares no tool grant, and its steps download a binary and edit the repository, which the task needs but which broadens what it touches."
+      }
+    }
   }
 }

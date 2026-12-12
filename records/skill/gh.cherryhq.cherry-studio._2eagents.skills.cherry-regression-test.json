@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:02:27Z",
+    "pushedAt": "2026-12-12T17:06:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "22d611eae9201406e7b8e561a4478ac49dfb4098"
+    "headSha": "3ee8591af9864b0e8f11809a22eb54d508650b3c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "popularity": [
@@ -70,7 +70,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specialized testing capability for a specific application that operates outside the general repository maintenance tasks.",
+    "reason": "It runs deterministic system tests for one product in CI, which the plugin's classification, build and review flow does not provide, and it does not add any agent loop.",
     "tags": []
   },
   "score": {
@@ -171,7 +171,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "22d611eae9201406e7b8e561a4478ac49dfb4098",
+  "ratedCommit": "3ee8591af9864b0e8f11809a22eb54d508650b3c",
   "instructionHash": "5bdc85d6e3f6334ebf75477beff351412e3ba8a7aef8df852b16ab99414241d2",
   "kind": "skill",
   "frontmatterFields": [
@@ -235,40 +235,40 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/cherry-regression-test",
-    "commit": "22d611eae9201406e7b8e561a4478ac49dfb4098"
+    "commit": "3ee8591af9864b0e8f11809a22eb54d508650b3c"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-16",
   "summary": {
-    "text": "This skill executes system regression tests for the Cherry Studio application using the Playwright framework. It verifies core features like agents, tools and chat by running automated end to end scenarios.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Runs Cherry Studio end-to-end regression tests through a repository-owned Playwright workflow on GitHub-hosted macOS and Windows runners. It covers critical product paths such as chat, agents, MCP, knowledge bases and code tools, using one driver-owned Electron process per platform.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "daf0c40e5b4a48514a9fbcca33fffbefbb00e64f7355c42ed7b93c8bbcb6c2f5",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It specifies usage for full regression, release acceptance, development branch validation and named test tasks."
+        "reason": "The skill names when to use it, including full regression, release acceptance, development-branch validation and a named task on the runners."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed workflow procedure including initialization, execution via CLI and specific validation steps."
+        "reason": "It gives an ordered CI contract and the commands for running a single phase against an initialized run directory."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets for case definitions, command line execution and listing tests."
+        "reason": "It includes a Playwright test registration snippet and shell commands for focused runs and case enumeration."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly warns against using specific tools and processes to avoid secret exposure or system conflicts."
+        "reason": "It states limits such as no LLM tool loop, no trace for credential-bearing tests, and no cleanup of an Electron instance owned by another driver."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It adheres to the task by only interacting with the necessary test processes and directories."
+        "answer": "partly",
+        "reason": "It needs a shell to run pnpm, Electron and cleanup commands, which fits its test task but is broader than reading files alone."
       }
     }
   }

@@ -8,7 +8,7 @@
       "owner": "0xMassi",
       "repo": "webclaw",
       "score": 92.52,
-      "stars": 2481,
+      "stars": 2482,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -51,7 +51,7 @@
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T10:09:36Z",
+      "pushedAt": "2026-12-12T13:53:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -86,7 +86,7 @@
       "owner": "artokun",
       "repo": "comfyui-mcp",
       "score": 89.59,
-      "stars": 1004,
+      "stars": 1005,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -164,7 +164,7 @@
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-03T01:49:46Z",
+      "pushedAt": "2026-12-12T17:10:14Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -189,7 +189,7 @@
       "owner": "artokun",
       "repo": "comfyui-mcp",
       "score": 48.39,
-      "stars": 1004,
+      "stars": 1005,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -286,8 +286,8 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "Cix provides semantic code search and navigation tools using local indexing.",
-      "fitReason": "It adds capabilities for codebase exploration, symbol lookups and cross-repository search that help an agent understand a project."
+      "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -325,8 +325,8 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "This skill provides a research workflow for conducting searches across multiple repositories within a defined workspace. It helps identify relevant projects, locate entry points and plan cross-repository changes for complex tasks.",
-      "fitReason": "This skill extends the semantic code search platform by adding tools for cross-project scoping and navigation."
+      "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     },
     {
       "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-anydoc",
@@ -354,8 +354,8 @@
         "opencode",
         "self-hosted"
       ],
-      "summary": "This skill integrates the Firecrawl AnyDoc command line tool into local NanoClaw agent containers to convert documents into Markdown. It supports formats including Word, Excel, PowerPoint, and text based PDF files without using external hosted parsers.",
-      "fitReason": "It provides a localized document processing capability that works alongside existing agent container infrastructure."
+      "summary": "Adds local conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV and text-based PDF files to Markdown inside NanoClaw agent containers, using a pinned Firecrawl AnyDoc CLI. It installs one container skill, updates the container image and checks the install with a test conversion.",
+      "fitReason": "It adds document conversion inside agent containers, which none of the listed capabilities cover, though it works alongside the repository setup and maintenance features."
     },
     {
       "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-atomic-chat-tool",
@@ -383,8 +383,8 @@
         "opencode",
         "self-hosted"
       ],
-      "summary": "This skill integrates the Atomic Chat desktop application into the environment as an MCP server to allow containerized agents to use locally hosted models.",
-      "fitReason": "It extends the agent's capabilities by enabling access to third-party local model providers via an OpenAI-compatible API."
+      "summary": "Adds a stdio MCP server that lets the container agent call models served by the Atomic Chat desktop app through its local OpenAI-compatible API. It also wires up registration, env forwarding and log lines in the agent-runner and host code.",
+      "fitReason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.fill-translations",
@@ -393,7 +393,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 93.27,
-      "stars": 46565,
+      "stars": 46577,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -412,8 +412,8 @@
         "self-hosted",
         "typescript"
       ],
-      "summary": "This skill fills missing translation entries across web and mobile locales using parallel subagents and verifies catalog completeness.",
-      "fitReason": "it adds specialized workflow automation for managing project translation files alongside general agentic repository management tasks."
+      "summary": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
+      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
@@ -422,9 +422,9 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 93.7,
-      "stars": 46565,
+      "stars": 46577,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-07T21:09:41Z",
       "archived": false,
@@ -441,8 +441,8 @@
         "self-hosted",
         "typescript"
       ],
-      "summary": "This skill automates the software release process by managing version increments, changelog generation, pull request creation, and GitHub tag publishing.",
-      "fitReason": "It adds a specific procedure for releasing and documenting updates to a repository while following defined project standards."
+      "summary": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
+      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
     }
   ]
 }

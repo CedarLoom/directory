@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds on-chain wallet analysis through the GMGN API, which none of the CedarLoom capabilities covers.",
     "tags": []
   },
   "score": {
@@ -158,8 +159,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -371,5 +371,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Analyzes one or many crypto wallets on Solana, BSC, Base or Ethereum for holdings, profit and loss, win rate, trading stats and tokens launched by a developer wallet. Uses the GMGN CLI for structured data.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "20fc658943fa77b55525f9115a87c79b3426a17714cbeebcc5294fb6ac3acddb",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and argument hint list the specific wallet questions that trigger it."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "the sub-command table and setup checks give an order, but the full analysis procedure sits in a linked document not shown here."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "the skill includes a bash block with several gmgn-cli invocations."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it sets out rate limit tiers, retry rules, plan restrictions and an IPv6 troubleshooting note."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs shell access to run gmgn-cli, but the IPv6 check also runs network interface listings and an outbound test request beyond portfolio queries."
+      }
+    }
+  }
 }

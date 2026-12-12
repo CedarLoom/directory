@@ -8,7 +8,7 @@
       "owner": "galleonlabs",
       "repo": "hypergrok-trading-desk",
       "score": 77.1,
-      "stars": 696,
+      "stars": 697,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -46,12 +46,12 @@
       "name": "context-mode",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.5,
-      "stars": 37264,
+      "score": 89.2,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -76,7 +76,7 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Context Mode is a plugin that offloads tool output to a local SQLite database to reduce the data sent to a coding agent's context window. It uses a sandbox and search index to provide agents only with the specific information they request.",
+      "summary": "Context Mode is a local plugin that runs tool output in a sandbox and stores it in a searchable SQLite index, so only the part an agent asks for enters its context window. It supports 11 coding agents.",
       "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
@@ -85,12 +85,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 94.9,
-      "stars": 37264,
+      "score": 94.6,
+      "stars": 37617,
       "licenseClass": "source-available",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -115,8 +115,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This skill automates the release process for a specific software branch by running diagnostic checks, test suites, and deployment workflows.",
-      "fitReason": "It provides a structured release procedure that coordinates testing and workflow monitoring outside of standard agent operations."
+      "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -124,12 +124,12 @@
       "name": "ctx-doctor",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.9,
-      "stars": 37264,
+      "score": 89.6,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -154,8 +154,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This skill verifies that the context mode plugin is installed and operational by displaying its status table.",
-      "fitReason": "It adds a diagnostic tool to ensure the efficiency of context window management."
+      "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -163,12 +163,12 @@
       "name": "ctx-stats",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.9,
-      "stars": 37264,
+      "score": 89.6,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -193,8 +193,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This tool generates a report detailing the amount of context window space saved by filtering tool output.",
-      "fitReason": "It provides usage metrics for context management tools that reduce the data sent to language models."
+      "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
     }
   ]
 }

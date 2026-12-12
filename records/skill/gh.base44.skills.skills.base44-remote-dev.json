@@ -56,7 +56,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends coding agents with tools to interact with external remote sandboxes for file editing and build management.",
+    "reason": "It adds Base44 sandbox tooling that none of the listed capabilities cover, though it shares the idea of driving a remote workspace from an agent session.",
     "tags": []
   },
   "score": {
@@ -267,10 +267,36 @@
   ],
   "itemLastCommit": "2026-11-05",
   "summary": {
-    "text": "This item connects coding agents to remote development environments by enabling file operations and command execution via the Model Context Protocol.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Explains how to develop a Base44 app remotely by connecting a local or cloud coding agent to its sandbox over MCP or the base44 sandbox CLI. It covers authentication, token scopes, the sandbox file and command tools, and the edit, preview and verify loop.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "955642f84b4f153e4d707918d32cf54cabe1b3a85bd9380d096c3185c453fb8c",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states its triggers and says it applies when connecting Claude Code or another MCP client to a Base44 app."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for connecting the MCP server, authenticating, orienting on the app and making changes."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes sample prompts that pin an app id and show dry run edits and the orientation sequence."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names token scope requirements, the cold start delay, command timeout and output caps, and the framework rule for keeping the app's layout."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It starts with read only tools and asks for the sandbox write scope only for the mutating tools that editing needs."
+      }
+    }
   }
 }

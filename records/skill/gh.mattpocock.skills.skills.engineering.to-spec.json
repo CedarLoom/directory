@@ -57,7 +57,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It expands the agent capabilities by formalizing project requirements and planning tasks in an issue tracker before implementation begins.",
+    "reason": "Adds a spec drafting step that turns a discussion into a published issue, which none of the listed capabilities covers, though its output can feed the per-issue workers.",
     "tags": []
   },
   "score": {
@@ -200,35 +200,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-19",
   "summary": {
-    "text": "This tool generates technical specifications based on existing conversation context and posts them to the project issue tracker.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Turns the current conversation and what is known about the codebase into a spec, without interviewing the user, then publishes it to the project issue tracker with a ready label. Use it once a feature has been discussed.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "572bf70eeadf76d193ed2e9c8f6c0bfe38fded46241f5c650b91292d3d77f113",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It states that users should run a setup command if the issue tracker configuration is missing."
+        "answer": "partly",
+        "reason": "The description says it runs after a discussion without an interview, but it does not list explicit triggers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a structured process and a template to guide the creation of the specification document."
+        "reason": "A numbered process covers exploring the repo, sketching test seams, checking them with the user and publishing the spec."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a clear example of the expected format for user stories within the provided template."
+        "answer": "partly",
+        "reason": "The template includes one user story example, but the skill has no worked examples of a complete spec."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that users should avoid including file paths or code snippets that might become outdated."
+        "reason": "It names constraints such as no interview, no file paths or code snippets in the spec, and a preference for existing test seams."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It describes the task of synthesizing information without requiring excessive or unnecessary permissions."
+        "reason": "It needs to read the repository and publish the spec to the issue tracker, which is what its task requires."
       }
     }
   }

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 280,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "adoption": 14,
     "sentiment": 0.7,
     "release": true,
@@ -76,7 +76,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a marketing and outreach routine that manages repository visibility and project promotion.",
+    "reason": "It adds a marketing routine for metrics, outreach and posts that none of the listed capabilities cover, though it delivers its work through a pull request as the change flow does.",
     "tags": []
   },
   "score": {
@@ -84,7 +84,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 85.15,
+    "total": 85.55,
     "parts": [
       {
         "signal": "stars",
@@ -93,7 +93,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6,
+        "points": 6.4,
         "max": 8
       },
       {
@@ -225,10 +225,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-05",
   "summary": {
-    "text": "This tool automates a weekly marketing workflow by collecting project metrics, monitoring community submissions, searching for new directories and drafting promotional content.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Weekly growth routine that takes a metrics snapshot, checks each submission in a registry, finds new lists and directories, and drafts the week's promotional posts in one pull request. Use it to promote the project, draft posts, submit to lists or report stars and traffic.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "d0b57ce85ce9d7ce6cea91610bf3ab1eacb0ee458d73c67bfb7860147eb71c19",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body name clear triggers such as promoting the project, drafting posts, submitting to lists and reporting stars."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives six ordered sections, from snapshot through checks, drafting, pull request and post-merge actions."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes shell commands for the metrics, search and posting tools, but no worked example of inputs and results."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A Never section and explicit thresholds, such as skipping places with a merge rate under 10 percent, set clear boundaries."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs GitHub search and script runs for its task, but it also opens pull requests on other repositories and queues posts, which goes beyond reading metrics."
+      }
+    }
   }
 }

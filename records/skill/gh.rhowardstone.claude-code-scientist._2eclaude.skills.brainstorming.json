@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a requirement for deliberative planning and documentation before creative tasks which is not explicitly covered by the existing automated agent workflows.",
+    "reason": "It adds a design exploration step before implementation, which the listed capabilities do not cover, while the risk classification and build flow stay separate.",
     "tags": []
   },
   "score": {
@@ -204,10 +204,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-01-08",
   "summary": {
-    "text": "This tool facilitates a structured design and decision process by requiring explicit problem analysis, requirement gathering and the comparison of multiple approaches before starting implementation.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides Claude through an intent, requirements and design exploration step before creative work such as experiments, hypotheses, features or architecture decisions. It asks clarifying questions and compares at least two approaches before implementation begins.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "7afcbb53b98fc824676d6ea469ee8d1ed64fca7520019b9670071afdf142f430",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states that it must be used before creative work and lists the situations that call for it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a four-part process covering intent, requirements, design options and the decision with its rationale."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It offers option and output templates plus checklists, but no worked example of a finished brainstorm."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It covers risks of chosen designs and lists anti-patterns, but it does not state the limits of the skill itself."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill requests no tools and only asks the agent to pause and question the owner when requirements are unclear."
+      }
+    }
   }
 }

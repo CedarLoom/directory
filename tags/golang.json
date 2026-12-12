@@ -7,12 +7,12 @@
       "name": "io.github.21stware/bowel",
       "owner": "21stware",
       "repo": "bowel",
-      "score": 72.36,
-      "stars": 1435,
+      "score": 72.39,
+      "stars": 1437,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T09:21:22Z",
+      "pushedAt": "2026-12-12T17:09:39Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -46,8 +46,8 @@
       "name": "io.github.ozgurcd/gograph",
       "owner": "ozgurcd",
       "repo": "gograph",
-      "score": 85.09,
-      "stars": 234,
+      "score": 85.15,
+      "stars": 235,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -78,7 +78,7 @@
       "owner": "mvanhorn",
       "repo": "last30days-skill",
       "score": 87.1,
-      "stars": 83668,
+      "stars": 83754,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -90,6 +90,7 @@
         "artificial-intelligence",
         "automation",
         "bot",
+        "codex",
         "command-line",
         "data-science",
         "dsh",
@@ -99,7 +100,6 @@
         "llms",
         "nlp",
         "osint",
-        "polymarket",
         "python3",
         "reddit",
         "terminal",
@@ -146,8 +146,8 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "Cix provides semantic code search and navigation tools using local indexing.",
-      "fitReason": "It adds capabilities for codebase exploration, symbol lookups and cross-repository search that help an agent understand a project."
+      "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -185,8 +185,8 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "This skill provides a research workflow for conducting searches across multiple repositories within a defined workspace. It helps identify relevant projects, locate entry points and plan cross-repository changes for complex tasks.",
-      "fitReason": "This skill extends the semantic code search platform by adding tools for cross-project scoping and navigation."
+      "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     },
     {
       "id": "gh.mvanhorn.last30days-skill.skills.last30days",
@@ -195,9 +195,9 @@
       "owner": "mvanhorn",
       "repo": "last30days-skill",
       "score": 62.42,
-      "stars": 83668,
+      "stars": 83754,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T06:32:51Z",
       "archived": false,
@@ -207,6 +207,7 @@
         "artificial-intelligence",
         "automation",
         "bot",
+        "codex",
         "command-line",
         "data-science",
         "dsh",
@@ -216,7 +217,6 @@
         "llms",
         "nlp",
         "osint",
-        "polymarket",
         "python3",
         "reddit",
         "terminal",
@@ -224,9 +224,9 @@
         "twitter",
         "youtube"
       ],
-      "summary": "This skill performs research on a given topic using information from social media and news sources over the previous 30 days.",
-      "installs24h": 535,
-      "fitReason": "It adds a specialized agentic search capability that focuses on recent social media trends and community discussions."
+      "summary": "last30days is a Claude Code skill that researches a topic across Reddit, X, YouTube, TikTok, Hacker News, Polymarket and other sources, limited to the last 30 days. It runs a Python engine, routes each request to reference files, and includes a doctor mode that diagnoses broken sources.",
+      "installs24h": 515,
+      "fitReason": "It runs research and reports on recent public discussion, which partly matches the Directory's watcher and reporting capabilities, but it adds multi-platform social search that CedarLoom does not provide."
     }
   ]
 }

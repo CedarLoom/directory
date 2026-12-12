@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T02:28:53Z",
+    "pushedAt": "2026-12-12T16:23:30Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.6.0",
       "date": "2026-07-30"
     },
     "archived": false,
-    "headSha": "f3bfc57d57e9a2031cd28e595e51be4d4073171a"
+    "headSha": "bf608a7ba594b146dce6fc43621be2ffab976c6a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6811113?u=0bd25b59ed2c71d0e7c28aab2cc60740640e4d02&v=4",
   "popularity": [
@@ -82,7 +82,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It offers structural documentation and integrity rules to guide development and maintenance tasks for the agent toolkit.",
+    "reason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them.",
     "tags": []
   },
   "score": {
@@ -183,7 +183,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "f3bfc57d57e9a2031cd28e595e51be4d4073171a",
+  "ratedCommit": "bf608a7ba594b146dce6fc43621be2ffab976c6a",
   "instructionHash": "b8112f1ed52eea530a5f4a8f7294aa1b5bfeb97920cf5791408068a9447fdad9",
   "kind": "skill",
   "frontmatterFields": [
@@ -235,7 +235,7 @@
   "copyFrom": {
     "repository": "rjmurillo/ai-agents",
     "path": ".claude/skills/ai-agents-architecture-contract",
-    "commit": "f3bfc57d57e9a2031cd28e595e51be4d4073171a"
+    "commit": "bf608a7ba594b146dce6fc43621be2ffab976c6a"
   },
   "flagLines": [
     {
@@ -246,10 +246,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This item provides a design contract and architectural map that documents canonical sources, design decisions, and verification gates for the repository.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "a99dbb7f11c6ec12892bb3aa5feb3364b1c298c3b835286da3214beedef31d4e",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states clearly when to use the skill and which neighbouring skills to use instead for generation or CI."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a phased procedure with named instruments to run for each step."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it cites a past incident and named checks, but it includes few worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names what it does not cover, such as build paths, and warns that a status field does not show whether a mechanism is enforced."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it directs the reader to run several repository scripts and read decision records, and it does not state what access that requires."
+      }
+    }
   }
 }

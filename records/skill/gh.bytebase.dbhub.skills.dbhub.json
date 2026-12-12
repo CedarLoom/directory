@@ -79,7 +79,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This adds guidance for database exploration and interaction that is not covered by the current core agent capabilities.",
+    "reason": "Adds database querying guidance for an MCP server, a capability outside the plugin's session rules, change classification and GitHub workflow tools.",
     "tags": []
   },
   "score": {
@@ -218,10 +218,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-18",
   "summary": {
-    "text": "This skill provides instructions for querying databases using the DBHub MCP server while following an explore-then-query workflow. It helps users discover schemas and tables before executing SQL to ensure accuracy and reduce token usage.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guide for querying databases through the DBHub MCP server. It sets an explore first routine that inspects schemas, tables and columns before running SQL through its object search and SQL execution tools.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "6db382b2546c515b2df35a2dae162b1452882d589b41a292d8d349ae6d43c62f",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies to any database query, schema exploration or SQL task through MCP, and lists trigger phrases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a four step explore then query procedure with the calls to make at each stage."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete tool calls for listing schemas, tables and columns, plus sample SELECT statements and multi database naming."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes opt in tools, read only errors and health check availability, but does not spell out the risks of running write statements."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It relies on the object search and SQL execution tools a query task needs, and it treats the opt in tools as present only when the configuration enables them."
+      }
+    }
   }
 }

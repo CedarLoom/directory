@@ -55,8 +55,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It enables the discovery and integration of third party workflows that add specialized functions to the agent environment.",
+    "label": "overlaps",
+    "reason": "Shares the skill discovery and install flow with the Directory's extension lookup, but CedarLoom's own capabilities do not cover searching third-party skill registries.",
     "tags": []
   },
   "score": {
@@ -232,35 +232,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-10",
   "summary": {
-    "text": "This tool searches for and installs modular packages that extend the capabilities of the agent.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "find-skills helps users discover and install agent skills from the open skills ecosystem using the npx skills CLI.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f67600fc809050c19222fa5cb24512411f6cbae958ae9f0686550ac500d4b797",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists user queries and scenarios that trigger the need for this skill."
+        "reason": "The text states clearly that it applies when a user asks how to do a task or wants a skill for a domain."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedure covering identification, searching, quality verification, and installation."
+        "reason": "It gives six numbered steps from understanding the need to offering the install."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes multiple clear examples of search queries and expected conversational responses."
+        "reason": "It includes sample queries, a sample response and a sample no-results reply."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It advises caution with low installation counts and unknown sources to manage security and quality risks."
+        "answer": "partly",
+        "reason": "It advises verifying install counts and sources, but does not state its own limits or risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The instructions focus on search and installation and do not request excessive permissions for the task."
+        "answer": "partly",
+        "reason": "It runs npx skills commands that install global packages with confirmation skipped, which goes beyond pure lookup."
       }
     }
   }

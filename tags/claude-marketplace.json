@@ -242,7 +242,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T01:33:05Z",
+      "pushedAt": "2026-12-12T16:04:57Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -369,7 +369,7 @@
       "score": 75.99,
       "stars": 1894,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-10T15:16:18Z",
       "archived": false,
@@ -391,7 +391,9 @@
         "postgres",
         "postgresql",
         "skills"
-      ]
+      ],
+      "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
+      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
     },
     {
       "id": "gh.yannelli.be-concise.plugins.concise",
@@ -447,8 +449,8 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Agy-native executes tasks in a headless Antigravity or Gemini environment when explicitly requested by a caller. It manages the runtime session, enforces strict timeouts, and returns execution evidence while reporting on the permission posture used during the run.",
-      "fitReason": "This tool provides an interface to run tasks in external language models while maintaining strict separation between the task author and the validator."
+      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
+      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -477,8 +479,8 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "This tool identifies structural friction in a codebase and suggests interface or module boundary changes to simplify development.",
-      "fitReason": "It provides design analysis and architectural proposals as a judgment layer for development tasks."
+      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -489,7 +491,7 @@
       "score": 88.84,
       "stars": 1894,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-10T15:16:18Z",
       "archived": false,
@@ -512,7 +514,8 @@
         "postgresql",
         "skills"
       ],
-      "summary": "This item provides a reference for designing spatial tables in PostgreSQL using the PostGIS extension."
+      "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -523,7 +526,7 @@
       "score": 74,
       "stars": 1894,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-10T15:16:18Z",
       "archived": false,
@@ -545,7 +548,9 @@
         "postgres",
         "postgresql",
         "skills"
-      ]
+      ],
+      "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
     }
   ]
 }

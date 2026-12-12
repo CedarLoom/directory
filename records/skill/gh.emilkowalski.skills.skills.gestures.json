@@ -60,7 +60,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides architectural rules and implementation patterns for building gesture-driven user interfaces that maintain a physical feel.",
+    "reason": "It adds UI interaction design guidance, which none of the plugin's workflow, review, repository or maintenance capabilities provide.",
     "tags": []
   },
   "score": {
@@ -206,10 +206,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-29",
   "summary": {
-    "text": "This skill provides guidance on implementing touch interactions such as dragging, swiping, and sheet manipulation to ensure they track movement accurately and feel responsive.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides building drag, swipe and sheet gestures that track the finger one to one and stay interruptible. Covers choosing a drawer library, spring release physics, dismiss thresholds and CSS sheet timing.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "65cb0ac530f3ca928da41d4046d691ddc0e95414aeb433f9cfe5d09b243d8005",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names building or fixing drags, swipes, sheets, pull-to-refresh and hold gestures, and lists triggers such as laggy or jumpy gestures."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It splits each gesture into track and release phases and gives ordered rules and a decision flow for choosing a library or building by hand."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a Motion drag example with onDragEnd logic, a linked overlay transform and CSS transition overrides for drawers."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says to build by hand only when no library covers the interaction, but it does not state outright what the guidance cannot cover."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill requests no tool access at all, and its only file reference is a pointer to another skill for when the choice of library is unclear."
+      }
+    }
   }
 }

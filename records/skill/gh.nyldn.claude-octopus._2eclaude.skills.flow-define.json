@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:08:25Z",
+    "pushedAt": "2026-12-12T17:00:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v11.33.5",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "22204a323a23b5fc97ca5c0c5741be441c7aa7ee"
+    "headSha": "cb4d7c1f901f6d639c6568bc312f5f073c5151d2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4805949?u=dcdfea9bb3750fadaffebf830e964f34904be9d8&v=4",
   "popularity": [
@@ -74,7 +74,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on the early definition phase of a project to prepare tasks before implementation begins.",
+    "reason": "It adds a requirements scoping phase run across several external providers, while CedarLoom covers risk-classed building, subagent review and the pull request flow beside it.",
     "tags": []
   },
   "score": {
@@ -175,7 +175,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "22204a323a23b5fc97ca5c0c5741be441c7aa7ee",
+  "ratedCommit": "cb4d7c1f901f6d639c6568bc312f5f073c5151d2",
   "instructionHash": "cca657b9d227234520197f93e88a3ee79ee2488ddc651ecb47db200d6dc82708",
   "kind": "skill",
   "frontmatterFields": [
@@ -718,7 +718,7 @@
   "copyFrom": {
     "repository": "nyldn/claude-octopus",
     "path": ".claude/skills/flow-define",
-    "commit": "22204a323a23b5fc97ca5c0c5741be441c7aa7ee"
+    "commit": "cb4d7c1f901f6d639c6568bc312f5f073c5151d2"
   },
   "flagLines": [
     {
@@ -729,10 +729,36 @@
   ],
   "itemLastCommit": "2026-12-02",
   "summary": {
-    "text": "This tool helps users clarify requirements and scope features by organizing research into agreed definitions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Scopes requirements for a task by running several external AI providers during the Define phase and synthesizing their answers into agreed requirements. It asks the owner clarifying questions first and records the resulting decisions in the project state.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "f6da5585d90c8aa8e99cae2d5d5442df25e697a7692d2de4b6e2181233e46720",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The trigger section lists concrete phrases for scoping requests and names the tasks it should not handle."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives an ordered execution contract with numbered steps for provider checks, state reads and the question phase."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists sample trigger phrases and sample clarifying questions, but shows no complete worked run from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names excluded task types, shows a cost and time estimate, and states that providers filtered by the allowlist must not be invoked."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It uses Bash to run provider checks and state scripts and asks the owner questions, which is broader than a requirements discussion strictly needs."
+      }
+    }
   }
 }

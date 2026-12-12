@@ -74,7 +74,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured mechanism for recording and managing project constraints and learnings to support architectural consistency.",
+    "reason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules.",
     "tags": []
   },
   "score": {
@@ -284,10 +284,36 @@
   ],
   "itemLastCommit": "2026-11-10",
   "summary": {
-    "text": "Apex decisions maintains an append-only log of project choices and technical lessons that injects context into new sessions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Keeps an append-only log of settled project decisions and learnings in a committed JSONL file, shown at session start. Adds, supersedes, redacts and looks up entries through a Node CLI.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "8acf5866e55340cefd8fbe5704761f91c5e6360c17a7961ba8fa109fab0f5b5f",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description lists the phrases that trigger the skill, such as log this decision or show learnings."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the skill gives a numbered procedure from parsing intent through running the CLI to reporting the result."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it shows CLI invocations for each operation and a sample report layout."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states that redact hides text without deleting it, and that a redacted decision cannot be superseded."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Read fits the lookups, but Bash is unscoped and the skill only needs to run one CLI script."
+      }
+    }
   }
 }

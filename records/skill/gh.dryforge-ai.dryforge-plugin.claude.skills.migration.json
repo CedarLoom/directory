@@ -77,8 +77,8 @@
     "spec-driven-development"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a setup utility that captures project intent and constraints into a standardized format for subsequent agent use.",
+    "label": "overlaps",
+    "reason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first.",
     "tags": []
   },
   "score": {
@@ -242,10 +242,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-29",
   "summary": {
-    "text": "This skill converts an existing codebase into a structured documentation layer designed to guide future agent interactions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "407d6cb8408b866daf5aadc48a2c17cf62a264f42a4357c9c36bef4a00bb794c",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states it applies to an existing project on invocation, and that it requires git."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lays out ordered phases for scanning, eliciting answers from the owner, generating files and an independent review."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The shown portion of the text includes no worked examples of inputs or outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, being one-time, writing documentation only, making no commits and not fitting greenfield projects."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It grants only read, search and find tools, yet its work also writes files and runs git setup, so the grant does not match the task."
+      }
+    }
   }
 }

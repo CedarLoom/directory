@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0.14,
+    "starTrend": 0.15,
     "adoption": 32,
     "sentiment": 0.45,
     "release": true,
@@ -58,8 +58,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It shares the ability to monitor security alerts and maintain a backlog of issues for a project.",
+    "label": "complements",
+    "reason": "Adds CodeRabbit Deep Scan finding triage and scan management through hosted tools, which the plugin's own capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -199,10 +199,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-08",
   "summary": {
-    "text": "This tool manages security findings by prioritizing vulnerabilities and secrets through automated triage and investigation. It helps organize scan results, draft tickets and track security reports within a repository.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Ranks CodeRabbit Deep Scan findings and secrets by exposure, drafts tickets, and manages scans, schedules, exports and learnings through hosted tools.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "d8158eb864af5cf3494116dea6de5e49b5bcf2e4e3d686f2e1101e3c806fc1bd",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it handles backlog triage, single-finding questions, tickets, fixes, exports and scan operations, and it routes capability questions to a guide."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered triage procedure from scan resolution through ranking and reporting, plus a section on acting on results."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives one ranking example about a cross-tenant read versus an undeployed example, but no full worked walkthroughs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as read-only triage, partial reads, missing scopes, no invented endpoints, and keeping secret values out of responses."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts itself to advertised tools, reads by default, and applies changes only to identified targets when the user requests them."
+      }
+    }
   }
 }

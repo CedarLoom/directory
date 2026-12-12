@@ -33,7 +33,7 @@
     }
   ],
   "signals": {
-    "stars": 290,
+    "stars": 300,
     "starTrend": 0,
     "adoption": 63,
     "sentiment": 0.4,
@@ -68,7 +68,8 @@
     "youtube-shorts"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds a video workflow for cutting clips and writing scripts, which none of the listed capabilities cover, though it saves a plan before work starts much as the working rules do.",
     "tags": []
   },
   "score": {
@@ -76,11 +77,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 78.62,
+    "total": 78.67,
     "parts": [
       {
         "signal": "stars",
-        "points": 4.81,
+        "points": 4.86,
         "max": 10
       },
       {
@@ -166,8 +167,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136",
@@ -306,5 +306,38 @@
     "commit": "ac7a3025ac407be3c00ce777e5e08bf7eca1f136"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-18"
+  "itemLastCommit": "2026-10-18",
+  "summary": {
+    "text": "Turns one long video, such as a YouTube link or a local file, into finished vertical shorts. It picks standalone clips, scores them, cuts them and edits each one with the short-editing skill.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "5956bcc85b4a9c0acb291362584894a85dc2ea0ca3c1569bce5d8ca92ed93988",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body name trigger phrases such as long to short and give a YouTube link as an example input."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives numbered steps from transcript through plan, cutting and editing, with commands for each."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It shows a sample plan table, a clip row with timestamps and a sample line of transcript output."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets a score threshold, a 20 to 60 second clip length and a rule to download only videos the creator has rights to, but it has no dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The allowed tools are limited to node, yt-dlp, ffmpeg and ffprobe, which match the commands the task runs."
+      }
+    }
+  }
 }

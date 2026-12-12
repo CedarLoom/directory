@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a workflow to aggregate and analyze personal calendar events and task lists into a concise report.",
+    "reason": "it adds a Lark calendar and task digest that none of the listed capabilities provide.",
     "tags": []
   },
   "score": {
@@ -231,10 +231,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-05-26",
   "summary": {
-    "text": "This skill generates a daily summary of scheduled meetings and pending tasks for Lark users.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Builds a dated summary of calendar events and open tasks by combining the Lark CLI agenda and task listing commands, with time conversion, RSVP labels, conflict detection and sorting. It is limited to user identity and needs Lark calendar and task read permissions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "9296432739ace1a8f402129a0f1bfd2b605efbf90961e33d501e4e5443983e96",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists clear trigger phrases such as today's agenda, tomorrow's meetings and morning report."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives three numbered steps covering fetching events, fetching open tasks and assembling the summary with stated data rules."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command lines and a markdown output template showing the expected summary layout."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that only user identity is supported, dates must use ISO 8601, the default task list is capped at 20 items and older tasks are folded."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only read scopes for calendar and tasks and a read of the shared guide, which matches a read-only summary task."
+      }
+    }
   }
 }

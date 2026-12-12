@@ -10,7 +10,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T04:49:17Z",
+    "pushedAt": "2026-12-12T16:08:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
@@ -69,7 +69,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a mechanism for event-based automation and function chaining that integrates with various external triggers.",
+    "reason": "It adds a reference for wiring functions to events across workers, which none of the plugin's workflow, review, session or repository setup capabilities cover.",
     "tags": []
   },
   "score": {
@@ -167,8 +167,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e",
@@ -230,35 +229,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-17",
   "summary": {
-    "text": "This skill links two functions so that the execution of a source function automatically triggers a target function with specified event data. It supports event-driven workflows across multiple languages.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to make one function run whenever another runs, including binding functions to HTTP routes, cron schedules, queues, state and database changes, filters and custom event sources across several SDK languages.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "0ae558d268e9703e3f91bb35a49cc4011e6a812600f76f1a8fdfb19b6f6354f0",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly defines its purpose for binding functions to events, schedules, queues, and state changes."
+        "reason": "The description names the triggers, such as wiring functions to routes, schedules, queues or state changes, and writing filters or event sources."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear API structure with parameters for source, target, and optional filtering or payload capture."
+        "answer": "partly",
+        "reason": "It walks through registering a target and then observing it, but gives no numbered procedure for the wider work."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The text includes detailed code snippets for TypeScript, Python, Rust, and Go."
+        "reason": "It gives code in TypeScript, browser, Python, Rust and Go for observing functions and events."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explains how filters, payload capturing, and worker registrations define and constrain the observer behavior."
+        "answer": "partly",
+        "reason": "It notes that a target stays pending until registered, that some options are deprecated and that a capture must name a valid part."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires access only to function registration and observation interfaces provided by the SDK."
+        "reason": "It requests no tool grants and shows only SDK calls and one command to add a worker."
       }
     }
   }

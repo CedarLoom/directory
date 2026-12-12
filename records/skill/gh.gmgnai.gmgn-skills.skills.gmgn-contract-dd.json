@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a read-only GMGN token due-diligence score, which none of the plugin's session, repository, or GitHub capabilities provide, alongside its wider tooling.",
     "tags": []
   },
   "score": {
@@ -158,8 +159,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -200,5 +200,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Scores one token contract address from 0 to 100 by combining contract security, holder structure and price action, capped by GMGN's rug label. Each deduction names the field it read, and missing fields count as unavailable rather than passing.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "7897cc548b343a70b1fcf66f382f2391a99f9049a9e19efc9704cffb4be088b8",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists trigger phrases and says when to prefer this over raw field lookups and when a buy request belongs to another skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives ordered steps, including a wallet check in Step 0 and a listing cross-check in Step 5B."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives trigger phrases and measured field values as examples, but no worked end-to-end score output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names unsupported chains, the IPv6 restriction, fields that never count as passing when absent, and that it does not trade."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only read-only gmgn-cli queries with an API key, with no private key and no swap or order commands."
+      }
+    }
+  }
 }

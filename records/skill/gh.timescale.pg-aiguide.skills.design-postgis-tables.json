@@ -73,7 +73,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide.",
     "tags": []
   },
   "score": {
@@ -215,10 +216,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-07",
   "summary": {
-    "text": "This item provides a reference for designing spatial tables in PostgreSQL using the PostGIS extension.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "f649d2d8f54d51280f3f30917c295edd9908311a2323c89f78133457c5d2c6c1",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill opens with scoping questions and its sections state when to choose geometry or geography."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives design questions and rules but no full step-by-step procedure for building a table."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes several SQL examples for geometry and geography tables, distance queries and SRID transforms."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes SQL injection risks, a BRIN caveat and a comparison of geometry and geography trade-offs, but does not cover every case."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no tools and gives only reference guidance and SQL examples for the owner to apply."
+      }
+    }
   }
 }

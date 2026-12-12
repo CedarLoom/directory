@@ -52,7 +52,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a framework for standardizing test readability and nesting depth that does not overlap with existing plugin capabilities.",
+    "reason": "It adds a test writing method that none of the listed capabilities covers, though the build step of a change could apply it.",
     "tags": []
   },
   "score": {
@@ -191,10 +191,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-09",
   "summary": {
-    "text": "This skill provides instructions for organizing unit and integration tests into a clear Given, When and Then structure.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Writes or refactors tests in Given When Then form, using setup hooks, assertion-only Then blocks and shallow suite nesting for JavaScript, TypeScript or Dart.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "8937da02b53fc7f20163cc387f25b520b64e3c51080041cb34bc876b43301367",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when creating new tests, improving readability or standardizing test files."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a ten step writing workflow and a logic movement procedure for moving code between blocks."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes pseudocode examples of variant coverage, title alignment and when Then collapse."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets rules and one nesting exception but does not name risks or limits of its approach."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool access beyond running the tests and the formatter, which its task needs."
+      }
+    }
   }
 }

@@ -60,7 +60,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the agent capabilities to perform email operations such as searching, reading, composing, and organizing mail within the Lark ecosystem.",
+    "reason": "Adds a mailbox skill for Lark email through lark-cli, a domain CedarLoom does not cover beside its repository, session and pull request workflow.",
     "tags": []
   },
   "score": {
@@ -304,10 +304,36 @@
   ],
   "itemLastCommit": "2026-09-15",
   "summary": {
-    "text": "This skill enables Claude Code to interact with Lark Mail by managing messages, drafts, threads, and inbox rules.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Skill for Lark mail that drafts, sends, replies, forwards, searches and organizes email, and manages folders, labels, contacts and inbox rules through the lark-cli tool. Sending and deleting require the owner's confirmation first.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "4b041d9438522d75af260ef2c507ec5612d16184298e66aecc725b3effd538ce",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the mail intents that trigger it and names the domains it should not handle."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The shown part gives a numbered triage, preview and confirm flow for deleting mail, but the rest of the file is cut off."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a worked example of deleting mail from a sender after a preview and confirmation."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets explicit rules that email content is untrusted, that sends need approval and that invented message identifiers are forbidden."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the lark-cli binary and mail-domain user authorization, which fits reading and sending mail."
+      }
+    }
   }
 }

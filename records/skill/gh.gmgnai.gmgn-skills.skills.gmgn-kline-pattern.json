@@ -62,7 +62,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds chart pattern reading on top of the raw candle data that the gmgn market kline command returns, and does not overlap with the listed capabilities.",
     "tags": []
   },
   "score": {
@@ -160,8 +161,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -212,5 +212,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Classifies a token's candles into a named price-action pattern and scores it from 0 to 100 using six measurements computed from one kline response. Each point added or deducted comes with its stated reason.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "70a7efc0bc9f043c0e2f904514c32aa675a474dcb887156fd950e80a74744dd5",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists trigger phrases in Chinese and English for chart reading, trend, breakdown and consolidation questions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives ordered steps for normalizing the response, computing six numbers and scoring the pattern."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes two concrete gmgn-cli kline command lines for a BSC token and a Solana token."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names a minimum of eight usable candles, the Pro-only 1s resolution, the 500-candle cap and strict address validation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the gmgn-cli config check and one kline call, which fits the reading task."
+      }
+    }
+  }
 }

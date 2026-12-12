@@ -73,7 +73,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides email management capabilities which are not among the listed core plugins.",
+    "reason": "Adds Gmail forwarding to the Google Workspace CLI, a area CedarLoom does not cover, since CedarLoom handles GitHub repositories, pull requests and agent workflows.",
     "tags": []
   },
   "score": {
@@ -264,35 +264,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This tool forwards a specific email message to new recipients using the Gmail service.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Forwards a Gmail message to new recipients through the gws command line tool, with options for CC, BCC, a note, extra attachments and saving as a draft.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "e74c4bae87a3c405b8f568337792251a3f5ab442825fe667eb1cc3f1aa69e2ea",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explains that this skill is for forwarding messages to new recipients."
+        "reason": "The description and usage section state that the skill forwards a message to new recipients, with the required flags shown."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear command line syntax with required flags for message identification and target emails."
+        "answer": "partly",
+        "reason": "Usage and a flag table are given, but there is no step-by-step procedure beyond running the command."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Multiple examples show common use cases like adding bodies, cc fields, and attachments."
+        "reason": "Seven command examples cover plain forwards, notes, HTML bodies, CC, attachments, dropped original attachments and drafts."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that there is a total file attachment size limit of 25 megabytes."
+        "reason": "The tips state the 25MB combined attachment limit and that inline images are dropped in plain-text mode."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It uses the existing Gmail integration to perform the requested email forwarding action."
+        "answer": "partly",
+        "reason": "It needs only the gws binary, but sending mail from the owner's account is a broad permission that the text does not scope further."
       }
     }
   }

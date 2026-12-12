@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill extends repository functionality by providing specialized command sequences for structural management and member administration of knowledge bases.",
+    "reason": "Adds Lark wiki and document-library management beside the repository, pull request and issue workflows the plugin covers, with no shared function.",
     "tags": []
   },
   "score": {
@@ -226,10 +226,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "The lark-wiki skill enables management of Lark knowledge bases, including space structures, node hierarchies, and member permissions. It provides automated workflows for organizing documents and interacting with wiki resources via the command line.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Manages Lark knowledge bases through the Lark CLI, covering spaces, space members and wiki nodes. It creates and looks up spaces, lists and changes members, organizes documents and shortcuts, and moves or copies nodes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "5aa711d7df9425a2610f9b6a6b11cbf62e589c854c3c56fdb73ac0365c379eca",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists the requests that call for it, such as finding or creating documents in a knowledge base or managing space members."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered procedures, such as resolving a space ID from a URL before deleting a space or choosing the member type before adding a member."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete lark-cli command lines and a counterexample showing an incorrect space ID argument."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names hard limits, such as bot identity being unable to add department members, and requires confirmation before deletions and moves."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only the lark-cli binary and defaults to user identity, though deletion and moves are write operations."
+      }
+    }
   }
 }

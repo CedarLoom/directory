@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It performs the same context management and session compaction maintenance as the standard CedarLoom capability.",
+    "reason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs.",
     "tags": []
   },
   "score": {
@@ -200,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-06",
   "summary": {
-    "text": "This plugin generates structured summaries of ongoing tasks and session context to maintain continuity when memory is cleared or compacted.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "22d5fd62a4c8b10e11247715c0c7f7b33a1740f6b5069d64d65146bd5083f424",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states it runs when compaction is imminent or requested."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives four ordered output sections with extraction rules for each."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes WRONG and RIGHT examples for goal, paths, changes and next step."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it sets validation checks and avoidance rules but does not name its own limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The skill's text describes reading and summarizing session files, and it does not ask for extra tools, but its repository calls it unmaintained."
+      }
+    }
   }
 }

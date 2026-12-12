@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 8000,
-    "starTrend": 0.21,
+    "starTrend": 0.22,
     "adoption": 740,
     "sentiment": 0.5,
     "release": true,
@@ -75,7 +75,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill provides high-level architectural documentation and visualization that aids in project planning and system understanding.",
+    "reason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them.",
     "tags": []
   },
   "score": {
@@ -440,10 +440,36 @@
   ],
   "itemLastCommit": "2026-11-16",
   "summary": {
-    "text": "The floorplan skill generates an interactive visual map of a codebase that documents its architecture, subsystems, modules, and routes in plain English. It also supports creating architectural blueprints for proposed systems from requirement documents when no code exists yet.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "14aba87f72382415879c1d41781c24bed9e95e55cc33442694f27040acdcc602",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body name many clear triggers, such as mapping a repo, onboarding onto unfamiliar code, or planning from a PRD."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives a numbered workflow for first runs, refreshes and blueprints, with the scripts to run at each stage."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The shown text has no worked examples, though the first 8000 bytes are cut and more may follow."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that blueprints have no code to check and that some parts are decided by assumptions, but it does not clearly list its limits in the shown text."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Its allowed tools are limited to running its own bundled scripts, which fits a task that mainly writes map files."
+      }
+    }
   }
 }

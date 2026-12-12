@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the trending feed with gmgn-market trending and risk checks with gmgn-contract-dd, but adds a gated and scored shortlist.",
     "tags": []
   },
   "score": {
@@ -158,8 +159,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -531,5 +531,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Screens GMGN trending data across seven chains and returns a short list of tokens that pass liquidity, volume, concentration and rug-risk gates, each with a 0-100 score.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "cfe6c03e8cdf3dbac404c7167fdd32aa4fb41808836a1ef98fbda38878c5d59c",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists trigger phrases in several languages and names the raw-ranking, new-launch and single-token requests that belong to other skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives four numbered steps with runnable code blocks and a clear two-pass flow for fetching creation times."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows trigger phrases and a sample command, but it gives no sample output of a finished list."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states the ten-name cap, the score floor, the IPv6 restriction, the unsupported chain names and the rule against padding the list."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It only needs the gmgn-cli binary, but it also creates temporary directories, writes and runs a Python script and may prompt the owner to run a config command."
+      }
+    }
+  }
 }

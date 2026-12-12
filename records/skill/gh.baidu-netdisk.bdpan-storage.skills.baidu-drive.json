@@ -75,7 +75,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill adds external cloud storage integration for file operations and agent memory persistence.",
+    "reason": "It adds Baidu Netdisk file storage and memory backup that none of the listed capabilities cover, so it sits beside the workflow and repository tools.",
     "tags": []
   },
   "score": {
@@ -719,10 +719,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-26",
   "summary": {
-    "text": "This skill provides file management capabilities for Baidu Drive including uploading, downloading, searching, and organizing files. It also enables the backup and restoration of agent memory logs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Manages files in Baidu Netdisk for an agent, covering upload, download, transfer, sharing, file and text search, full-text reading, moving, copying, renaming and folder creation. It also checks storage quota and can back up or restore agent memory files on supported Claw hosts.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "5cc71b1b434f3c5f4f0bb0afc1c19b6581e3d03f4bd15830a5419a7015571aa0",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states explicit trigger conditions, a list of phrases that activate it and a DO NOT TRIGGER list for other cloud services and local memory tasks."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a command pattern and a login script procedure, but the rest of the file is cut off, so the full step sequence cannot be confirmed."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample search command and a table of user phrases mapped to backup, list and restore operations."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets security constraints, restricts file operations to one app directory, forbids reading stored credentials and bans silent updates."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requests Bash, Read, Glob and Grep, and Bash is needed to run the CLI, but Bash is a broad grant for a file-management task."
+      }
+    }
   }
 }

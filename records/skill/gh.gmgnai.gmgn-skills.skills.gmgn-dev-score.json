@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a token-launch decision tool for crypto trading that CedarLoom does not cover, and shares none of its review, release or repository-maintenance capabilities.",
     "tags": []
   },
   "score": {
@@ -216,5 +217,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Scores a token creator's past launches on conduct and power, then gives a buy or don't-buy call with a timing window. A local script computes the score from gmgn-cli data, and the report is written from its JSON output.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "5bf080827b652e872d1408ac0128cae152304149f743dbaeb38eaf273ba7cf27",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists trigger questions, routes token and wallet addresses, and names the questions that belong to other skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives a run command, a pre-run checklist and an ordered flow for resolving the creator and handling failed scores."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The description gives sample user phrasings, but the shown text includes no worked example of a finished report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The text names limits such as IPv6 being unsupported, empty indexes, truncated trade history and bundled buys that are not scored."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs gmgn-cli and a local script, but it also calls ifconfig and an external IP lookup that go beyond the scoring task."
+      }
+    }
+  }
 }

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 280,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "adoption": 14,
     "sentiment": 0.7,
     "release": true,
@@ -76,7 +76,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the validation of project documentation and metrics beyond standard repository maintenance.",
+    "reason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover.",
     "tags": []
   },
   "score": {
@@ -84,7 +84,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 85.15,
+    "total": 85.55,
     "parts": [
       {
         "signal": "stars",
@@ -93,7 +93,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6,
+        "points": 6.4,
         "max": 8
       },
       {
@@ -230,10 +230,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-05",
   "summary": {
-    "text": "This tool ensures consistent benchmark data and claims across all documentation, website pages, and marketing materials.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "This skill tells maintainers to update every page that shows a benchmark result whenever a public number changes or a release is about to merge. A CI test checks that the pages match the committed rows.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "a09621fcc532f906ef4c0d0b56dd93632875265cd457cc585797c8401bd238d7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it runs after a benchmark run changes a public number, before a release PR merges, and for edits to the benchmark sections."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps covering the source of truth, every surface, honesty rules, and the check and live verification commands."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a surface table and shell commands, but no worked example of a published result from start to finish."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It states honesty rules and a CI check, but it does not say what the skill cannot cover or where its checks stop."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs file edits, Node tests, grep, git, npm and curl for the live check, which fits the task of publishing results across the repository and site."
+      }
+    }
   }
 }

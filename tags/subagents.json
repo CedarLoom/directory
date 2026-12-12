@@ -2,33 +2,6 @@
   "schemaVersion": 3,
   "items": [
     {
-      "id": "io.github.atastech.pitroom",
-      "kind": "mcp-server",
-      "name": "io.github.ATASTECH/pitroom",
-      "owner": "ATASTECH",
-      "repo": "pitroom",
-      "score": 80.56,
-      "stars": 54,
-      "licenseClass": "permissive",
-      "fit": "overlaps",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-11T21:12:17Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "claude-code",
-        "codex",
-        "developer-tools",
-        "llm",
-        "opencode",
-        "subagents"
-      ],
-      "summary": "Pitroom provides a collection of parallel workers that perform file reading, analysis, and coding tasks for a primary agent. It manages these processes to reduce cost and latency while protecting the repository with a gate that limits the operations workers can perform.",
-      "fitReason": "It assigns coding tasks to secondary workers and provides an interface to manage their progress and apply their changes to the codebase."
-    },
-    {
       "id": "gh.rjmurillo.ai-agents.src.claude",
       "kind": "plugin",
       "name": "project-toolkit",
@@ -39,7 +12,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -147,7 +120,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -172,8 +145,8 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This item provides a design contract and architectural map that documents canonical sources, design decisions, and verification gates for the repository.",
-      "fitReason": "It offers structural documentation and integrity rules to guide development and maintenance tasks for the agent toolkit."
+      "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -184,9 +157,9 @@
       "score": 57.23,
       "stars": 51,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T02:28:53Z",
+      "pushedAt": "2026-12-12T16:23:30Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -211,8 +184,8 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This item provides commands and scripts to initialize a development environment including Python, Node, and git hooks. It verifies the configuration of system tools and dependencies to ensure a repository is ready for use.",
-      "fitReason": "This item adds environment bootstrap and validation routines that support the setup of local development workspaces for multi-agent workflows."
+      "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -223,7 +196,7 @@
       "score": 85.94,
       "stars": 726,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T08:46:30Z",
       "archived": false,
@@ -245,8 +218,8 @@
         "productivity",
         "subagents"
       ],
-      "summary": "This tool provides a set of technical guidelines, checklists, and anti-pattern detections to support code reviews and development tasks. It helps developers enforce design criteria, trace error causes, and maintain consistent quality standards across projects.",
-      "fitReason": "It adds decision frameworks and logic for auditing instructions and code quality to improve how a developer evaluates implementations during a session."
+      "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -257,7 +230,7 @@
       "score": 74,
       "stars": 726,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T08:46:30Z",
       "archived": false,
@@ -279,8 +252,8 @@
         "productivity",
         "subagents"
       ],
-      "summary": "This skill provides a set of language agnostic coding principles to guide development, refactoring, and code review processes.",
-      "fitReason": "It adds structured guidelines for internal code quality and design logic that supplement the repository management and maintenance automation features of the main agent."
+      "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
+      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
     }
   ]
 }

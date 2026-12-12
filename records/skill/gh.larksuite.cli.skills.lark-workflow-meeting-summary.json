@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a workflow for synthesizing meeting records into summaries and reports using Lark CLI tools.",
+    "reason": "Adds a Lark meeting digest flow that none of the listed workflow, review, repository or session capabilities cover.",
     "tags": []
   },
   "score": {
@@ -271,35 +271,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-21",
   "summary": {
-    "text": "Lark-workflow-meeting-summary aggregates meeting notes within a specified time range and compiles them into a structured report.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Summarizes Lark meetings and their notes from a chosen date range into a structured weekly or daily report, and can optionally write it to a Lark document. It runs under user identity through the Lark CLI.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "39f32a79b03bed050ad293f94641b69dccd147030dc641e3729e6caf81381309",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be used when the user needs to summarize meeting notes, generate reports, or review past meeting content."
+        "reason": "the skill lists trigger phrases such as summarizing this week's meetings or generating a meeting weekly report."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear five-step workflow covering date ranges, search, metadata retrieval, organization, and optional report generation."
+        "reason": "it sets out five numbered steps from choosing the date range through querying, fetching notes, building the report and optionally creating a document."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes examples of command line requests, time range definitions, and output formats."
+        "reason": "it gives sample user requests and concrete command lines with date and page-size parameters."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies constraints such as one-month search limits, batch processing sizes, and permission-related error handling."
+        "reason": "it names limits such as user identity only, one-month search windows, batch caps of 50 meetings and 10 documents, and permission approval by the owner."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It only requires access to specified Lark CLI domains for meeting, document, and note management."
+        "answer": "partly",
+        "reason": "it asks for several Lark domains including drive and minutes, and document creation writes content, which goes beyond a read-only summary even though the write step is optional."
       }
     }
   }

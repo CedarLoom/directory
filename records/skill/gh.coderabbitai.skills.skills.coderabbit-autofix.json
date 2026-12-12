@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0.14,
+    "starTrend": 0.15,
     "adoption": 32,
     "sentiment": 0.45,
     "release": true,
@@ -56,8 +56,7 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It shares the ability to run a fix flow on code and apply changes to a repository.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -197,10 +196,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "This skill applies code changes based on existing feedback from external review tools to a local repository.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Applies fixes from existing CodeRabbit pull request feedback or saved review findings in the local checkout, without starting a new review. Each finding is checked against the current code before editing, and the skill reports applied, skipped and remaining items.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "ac573f4ee13dab31d4cede96d8386655b0745d24f28bc818c3ca80ca8a5a97ef",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states that it applies when the user asks to autofix CodeRabbit findings and points to coderabbit-review for new reviews."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered flow of selecting findings by source, validating them, applying fixes, running checks and reporting results."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "the text contains no worked examples or sample requests."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it says it starts no new review, enables no hosted watcher and does not show that the original review completed."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it reaches GitHub comments, MCP review retrieval and git actions, though commits, pushes and comments are limited to the requested scope."
+      }
+    }
   }
 }

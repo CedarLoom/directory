@@ -55,8 +55,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "This item adds capabilities for artistic creation and design theory to the agent, distinct from the repository maintenance and project management tasks of the core plugin.",
+    "label": "overlaps",
+    "reason": "Shares the design-and-create focus of the skill set, but adds no review, git, or repository workflow beside them.",
     "tags": []
   },
   "score": {
@@ -198,10 +198,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-20",
   "summary": {
-    "text": "This skill generates visual design philosophies and creates corresponding aesthetic art pieces in PDF or PNG formats.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Creates visual art posters, designs and static pieces as PNG or PDF files, starting from a written design philosophy. It asks for an original aesthetic and avoids copying existing artists' work.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "7b61d74dafa5f3f3c4b399de8b32d14827e36cfe39b76ce749ce8cadab5d76d6",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states clearly that it applies when the user asks for a poster, piece of art, design or other static piece."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lays out a two-step procedure, writing a design philosophy file and then expressing it on a PNG or PDF canvas."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes several named example philosophies with their visual expression notes."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets output limits to MD, PDF and PNG files and bans copying existing artists, but names no other boundaries."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs file writing for the outputs, and the visible text does not show which tools it requests beyond that."
+      }
+    }
   }
 }

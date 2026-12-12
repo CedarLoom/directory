@@ -63,7 +63,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds the ability to query and document technical version dependencies across specific software frameworks.",
+    "reason": "It adds a single-purpose version compatibility report, which none of the CedarLoom capabilities cover, beside its workflow tools.",
     "tags": []
   },
   "score": {
@@ -269,10 +269,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-26",
   "summary": {
-    "text": "This skill creates a compatibility matrix for Apache Camel and Spring Boot versions in a Markdown file.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Generates a Markdown compatibility matrix for Apache Camel Spring Boot, Spring Boot and Apache CXF versions by running a bundled script. It can be limited to a version range.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "db6460826302615c14d2efa7016b7b745a5423d8511ad9c456a76d059a8ad6dc",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the body both state when to run it, such as generating or updating the Camel matrix."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps, a bash command to run and a list of items to report afterwards."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows one bash invocation with default and range arguments but no worked output example."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits or risks, such as network access needed to fetch versions or the cost of a full run."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only running one bundled script and reading its output, which fits the task."
+      }
+    }
   }
 }

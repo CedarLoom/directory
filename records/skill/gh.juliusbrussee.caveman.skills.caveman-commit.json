@@ -67,8 +67,8 @@
     "tokens"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It provides a specialized method for creating brief commit messages that does not overlap with the automated workflows or repository management tasks.",
+    "label": "overlaps",
+    "reason": "Writes commit messages, which the Directory's CedarLoom plugin also handles only as part of its branch and pull request flow, so it is a narrower standalone helper beside that flow.",
     "tags": []
   },
   "score": {
@@ -209,36 +209,10 @@
   "flagLines": [],
   "itemLastCommit": "2026-06-01",
   "summary": {
-    "text": "This skill generates concise commit messages following the Conventional Commits format with a focus on reasoning over description.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "caveman-commit is a skill that writes terse Conventional Commits messages, with a subject line of 50 characters where possible and a body only when the reason is not obvious. It only outputs the message as a code block and does not run git commit, stage files or amend.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "adc30faf8ed01cbd87dcc54a477e9011e79140fa174a7493536179f0bb7215d2",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
-  },
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It lists specific user commands and triggers that signal when the skill should generate a commit message."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It defines rules for formatting subjects and bodies while excluding unnecessary filler text."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It provides specific scenarios for standard features and breaking changes to show expected output."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It explicitly states it does not perform git operations or stage files and only generates text."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It performs no actions outside of text generation and does not require elevated system permissions."
-      }
-    }
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   }
 }

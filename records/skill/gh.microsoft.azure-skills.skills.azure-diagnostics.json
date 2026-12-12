@@ -62,7 +62,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds domain specific knowledge for investigating cloud resource errors and performance issues that fall outside the general project management and repository maintenance scope of the plugin.",
+    "reason": "Adds Azure troubleshooting guides and diagnostic procedures beside the plugin's own working rules, risk classes and GitHub workflow capabilities.",
     "tags": []
   },
   "score": {
@@ -345,10 +345,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-20",
   "summary": {
-    "text": "This skill provides diagnostic workflows and troubleshooting guides for resolving production issues across various Azure services.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides debugging of Azure production issues across App Service, Container Apps, Functions, AKS, virtual machines and messaging, using AppLens, Azure Monitor and resource health checks. It can also diagnose from supplied evidence alone, without live Azure access.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "d67c37cf96eb1e488aab8a9688f16a9d67691dd18392a026b705b897fd59a5c1",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists specific trigger phrases and service scenarios that tell the reader when to activate it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A quick diagnosis flow sets out ordered steps from identifying symptoms through checking recent changes."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes Azure CLI commands and sample MCP tool calls for health checks, logs and KQL queries."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that evidence-only requests forbid live Azure access and routes AKS, VM and messaging incidents to dedicated guides."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for MCP tools, Azure CLI and bundled scripts that can query live resources, which is broader than read-only diagnosis needs."
+      }
+    }
   }
 }

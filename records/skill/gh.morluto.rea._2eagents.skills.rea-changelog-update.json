@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:04:51Z",
+    "pushedAt": "2026-12-12T14:15:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "headSha": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -78,7 +78,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on editorial content and contributor attribution for releases rather than the automated management of pull requests or repository configuration.",
+    "reason": "It adds a release notes workflow with contributor credit rules that the listed capabilities do not cover, while they cover reading upstream changelogs and setting up release files.",
     "tags": []
   },
   "score": {
@@ -179,7 +179,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
+  "ratedCommit": "4acbc17e9058441e635265adefe10b968f2d8fe8",
   "instructionHash": "e2de5bf98175ea05e75dd0097220b7b8651b83aaa570076ef25816a85dacd7ed",
   "kind": "skill",
   "frontmatterFields": [
@@ -233,40 +233,40 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-changelog-update",
-    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "commit": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill generates release changelogs and contributor credits by processing Git history and local inventory files.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Prepares REA release changelogs and GitHub release notes from Git history, crediting contributors and syncing the notes with a Release Please pull request.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "247ce43723f6b277beb9cfbdbb5c4eb13ef28c358f9230f44b6420963f2de68d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly states it is for release note preparation and contributor attribution."
+        "reason": "It opens by stating it is for release-note preparation and contributor attribution."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedure covering inventory creation, prose drafting, validation, and integration with release pull requests."
+        "reason": "It gives a numbered procedure for inventory, rewriting the newest section, and finalizing the Release Please PR."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code blocks for running the node scripts and examples of markdown section structures."
+        "reason": "It includes command examples for the inventory, record, check and render subcommands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that it does not merge or publish and notes that network errors or unresolved identities require manual inspection."
+        "reason": "It states it does not authorize merging, tagging or publishing and lists guards such as never retagging or republishing a package."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It only requires read access to local git history, inventory files, and authenticated access to the github command line tool."
+        "answer": "partly",
+        "reason": "It needs an authenticated GitHub CLI and edits to live PR bodies and labels, which the release task requires but are write actions on GitHub."
       }
     }
   }

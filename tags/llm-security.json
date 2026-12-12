@@ -49,7 +49,7 @@
       "score": 80.65,
       "stars": 1014,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T19:45:05Z",
       "archived": false,
@@ -76,7 +76,8 @@
         "tamper-evident",
         "transparency-log"
       ],
-      "summary": "Agent-flow-bootstrap scans a repository to interactively generate context files and configuration for AI agents. It proposes settings for protected files, risk boundaries, and gate commands that the user must approve before any files are written."
+      "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -87,7 +88,7 @@
       "score": 86.75,
       "stars": 1014,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T19:45:05Z",
       "archived": false,
@@ -114,8 +115,8 @@
         "tamper-evident",
         "transparency-log"
       ],
-      "summary": "Agent flow gardener maintains documentation and context files by verifying them against code and flagging stale claims. It tracks technical debt and suggests risk boundaries to help ensure agent instructions remain accurate.",
-      "fitReason": "This tool focuses on auditing and updating documentation and context consistency rather than managing code changes or branch life cycles."
+      "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
     }
   ]
 }

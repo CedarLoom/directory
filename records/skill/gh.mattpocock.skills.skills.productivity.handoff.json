@@ -57,7 +57,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a method to transfer context between agent sessions by generating a summary file for future use.",
+    "reason": "Shares the session-handoff idea with the context-rules capability but adds a standalone document for another agent rather than rules loaded at session start.",
     "tags": []
   },
   "score": {
@@ -201,35 +201,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-06",
   "summary": {
-    "text": "This skill creates a summary document of the current session to assist another agent in resuming the task.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Compacts the current conversation into a handoff document saved to the OS temporary directory, for a fresh agent to continue the work. It lists suggested skills, references existing artifacts instead of repeating them, and redacts sensitive data.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "70c8242322bfea4bbe540cba50be712c2b1c07a53086e4ca8a59e8b08c3595b0",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It instructs the user to create a handoff document when transitioning work to a new agent session."
+        "reason": "The description says it compacts the conversation for another agent to pick up, and the argument hint asks what the next session is for."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides instructions on how to structure the document and where to save the resulting file."
+        "answer": "partly",
+        "reason": "It lists what the document must contain and where to save it, but gives no numbered procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It does not provide specific text examples of what a final handoff document should look like."
+        "reason": "The text includes no example handoff document or sample output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It specifies that sensitive information must be redacted and warns against duplicating existing documentation."
+        "answer": "partly",
+        "reason": "It bans duplicating existing artifacts and requires redaction, but it names no clear limits on scope or length."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tool access as it simply creates and saves a text file based on the conversation."
+        "reason": "It asks only for writing a file and naming skills, with no extra tool access requested."
       }
     }
   }

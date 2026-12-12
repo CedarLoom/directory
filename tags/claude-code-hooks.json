@@ -90,7 +90,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T16:41:42Z",
+      "pushedAt": "2026-12-12T12:46:19Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -119,12 +119,12 @@
       "name": "context-mode",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.5,
-      "stars": 37264,
+      "score": 89.2,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -149,7 +149,7 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Context Mode is a plugin that offloads tool output to a local SQLite database to reduce the data sent to a coding agent's context window. It uses a sandbox and search index to provide agents only with the specific information they request.",
+      "summary": "Context Mode is a local plugin that runs tool output in a sandbox and stores it in a searchable SQLite index, so only the part an agent asks for enters its context window. It supports 11 coding agents.",
       "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
@@ -235,8 +235,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 88.56,
-      "stars": 703,
+      "score": 88.58,
+      "stars": 705,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -265,8 +265,8 @@
         "pi-coding-agent",
         "terminal"
       ],
-      "summary": "This tool enables communication between separate AI agents by allowing them to message, observe, and manage each other across different terminal sessions.",
-      "fitReason": "It expands agent capabilities by facilitating inter-process coordination and lifecycle management that is independent of specific tasks."
+      "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -295,8 +295,8 @@
         "opencode-plugin",
         "opencode-skills"
       ],
-      "summary": "This tool extracts coding instructions from project files to build a structured rubric for automated validation.",
-      "fitReason": "It adds a framework to define and calibrate precise compliance rules that agents can enforce during the development process."
+      "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
@@ -307,7 +307,7 @@
       "score": 80.65,
       "stars": 1014,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T19:45:05Z",
       "archived": false,
@@ -334,7 +334,8 @@
         "tamper-evident",
         "transparency-log"
       ],
-      "summary": "Agent-flow-bootstrap scans a repository to interactively generate context files and configuration for AI agents. It proposes settings for protected files, risk boundaries, and gate commands that the user must approve before any files are written."
+      "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -345,7 +346,7 @@
       "score": 86.75,
       "stars": 1014,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T19:45:05Z",
       "archived": false,
@@ -372,8 +373,8 @@
         "tamper-evident",
         "transparency-log"
       ],
-      "summary": "Agent flow gardener maintains documentation and context files by verifying them against code and flagging stale claims. It tracks technical debt and suggests risk boundaries to help ensure agent instructions remain accurate.",
-      "fitReason": "This tool focuses on auditing and updating documentation and context consistency rather than managing code changes or branch life cycles."
+      "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-academic-writing",
@@ -386,7 +387,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T12:55:59Z",
+      "pushedAt": "2026-12-12T13:03:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -406,8 +407,8 @@
         "opencode",
         "slash-commands"
       ],
-      "summary": "This item drafts, edits, and audits academic prose to ensure adherence to rubrics, evidence, and formal writing standards.",
-      "fitReason": "It adds specialized natural language processing for academic documents and evidence tracking that functions alongside the coding maintenance and audit workflows of the directory."
+      "summary": "Drafts, revises and audits academic English prose against a rubric, evidence and citation requirements. It covers essays, reports, literature reviews and academic style audits.",
+      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-architecture",
@@ -418,9 +419,9 @@
       "score": 80.13,
       "stars": 1506,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T12:55:59Z",
+      "pushedAt": "2026-12-12T13:03:25Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -439,9 +440,7 @@
         "multi-agent",
         "opencode",
         "slash-commands"
-      ],
-      "summary": "This tool evaluates software architecture decisions, performs design reviews, and generates architectural documentation.",
-      "fitReason": "It adds specialist expertise in software design, trade-off analysis, and decision recording that extends beyond the core task management capabilities of the agent."
+      ]
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -479,8 +478,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This item identifies and resolves bugs by addressing the underlying cause across the entire codebase rather than just the specific instance found.",
-      "fitReason": "It performs maintenance passes and applies findings to improve code quality by preventing recurring bug patterns."
+      "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -491,7 +490,7 @@
       "score": 73.28,
       "stars": 108,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-10-17T22:25:59Z",
       "archived": false,
@@ -518,8 +517,8 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This skill identifies common phrases in a user's coding prompts that negatively impact agent performance and maps them to specific automated checks. It provides insights into prompt effectiveness and updates configuration files to trigger relevant procedural rules automatically.",
-      "fitReason": "It extends agent reliability by translating subjective user instructions into structured operational checks that align with established maintenance and review workflows."
+      "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.context-preservation",
@@ -547,8 +546,8 @@
         "software-engineering",
         "unmaintained"
       ],
-      "summary": "This plugin generates structured summaries of ongoing tasks and session context to maintain continuity when memory is cleared or compacted.",
-      "fitReason": "It performs the same context management and session compaction maintenance as the standard CedarLoom capability."
+      "summary": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
+      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.decide",
@@ -576,8 +575,8 @@
         "software-engineering",
         "unmaintained"
       ],
-      "summary": "The decide skill creates interactive decision configurators that allow users to explore options, evaluate trade-offs and calculate costs via a browser interface.",
-      "fitReason": "This tool assists in managing complex selection processes by generating dynamic web interfaces that integrate with project planning and research findings."
+      "summary": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
+      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -588,7 +587,7 @@
       "score": 88.25,
       "stars": 556,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T06:36:46Z",
       "archived": false,
@@ -606,8 +605,8 @@
         "sdlc",
         "software-engineering"
       ],
-      "summary": "This tool performs a comprehensive audit of web projects to ensure compliance with web content accessibility guidelines. It provides a prioritized list of findings and suggested fixes for issues related to perceivable, operable, understandable, and robust design.",
-      "fitReason": "It expands the capabilities of the agent by adding a specialized deep-dive auditing feature that tracks accessibility trends over time."
+      "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -618,7 +617,7 @@
       "score": 86.56,
       "stars": 556,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T06:36:46Z",
       "archived": false,
@@ -635,9 +634,7 @@
         "multi-agent",
         "sdlc",
         "software-engineering"
-      ],
-      "summary": "The agdr skill enables searching, browsing, and viewing architectural decision records across multiple projects within a portfolio.",
-      "fitReason": "It provides a search and retrieval tool for project documentation to help maintain consistency across architectural decisions."
+      ]
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -645,12 +642,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 94.9,
-      "stars": 37264,
+      "score": 94.6,
+      "stars": 37617,
       "licenseClass": "source-available",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -675,8 +672,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This skill automates the release process for a specific software branch by running diagnostic checks, test suites, and deployment workflows.",
-      "fitReason": "It provides a structured release procedure that coordinates testing and workflow monitoring outside of standard agent operations."
+      "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -684,12 +681,12 @@
       "name": "ctx-doctor",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.9,
-      "stars": 37264,
+      "score": 89.6,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -714,8 +711,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This skill verifies that the context mode plugin is installed and operational by displaying its status table.",
-      "fitReason": "It adds a diagnostic tool to ensure the efficiency of context window management."
+      "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -723,12 +720,12 @@
       "name": "ctx-stats",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.9,
-      "stars": 37264,
+      "score": 89.6,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -753,8 +750,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This tool generates a report detailing the amount of context window space saved by filtering tool output.",
-      "fitReason": "It provides usage metrics for context management tools that reduce the data sent to language models."
+      "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -763,35 +760,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 77.44,
-      "stars": 3960,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-11-16T11:51:13Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agents",
-        "claude-code",
-        "claude-code-cli",
-        "claude-code-hooks",
-        "claude-code-mcp",
-        "claude-code-skills",
-        "claude-code-subagents",
-        "claude-skills",
-        "mcp"
-      ],
-      "summary": "This extension prevents subagent transcripts from filling the main session memory by enforcing file based communication.",
-      "fitReason": "It provides specific rules and patterns to manage subagent data exchange using files rather than direct transcript injection."
-    },
-    {
-      "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
-      "kind": "skill",
-      "name": "agent-orchestration",
-      "owner": "parcadei",
-      "repo": "Continuous-Claude-v3",
-      "score": 77.44,
-      "stars": 3960,
+      "stars": 3959,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -809,8 +778,36 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "This tool provides guidelines and patterns for delegating complex tasks to specialized agents to maintain clean context windows.",
-      "fitReason": "It coordinates task execution by spawning subagents to perform implementation work independently of the main session."
+      "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
+    },
+    {
+      "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
+      "kind": "skill",
+      "name": "agent-orchestration",
+      "owner": "parcadei",
+      "repo": "Continuous-Claude-v3",
+      "score": 77.44,
+      "stars": 3959,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-11-16T11:51:13Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agents",
+        "claude-code",
+        "claude-code-cli",
+        "claude-code-hooks",
+        "claude-code-mcp",
+        "claude-code-skills",
+        "claude-code-subagents",
+        "claude-skills",
+        "mcp"
+      ],
+      "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
     }
   ]
 }

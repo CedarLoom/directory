@@ -81,7 +81,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the capabilities of the agent by converting session findings into a portable format for external review.",
+    "reason": "It adds video analysis export as a single offline HTML page, which the repository workflow capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -243,10 +243,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-08",
   "summary": {
-    "text": "This tool creates a standalone web page containing video frames, transcripts, and analysis evidence for offline viewing and sharing.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Builds a self-contained offline HTML viewer for an analyzed video, with key frames, transcript, on-screen text and every cached answer with its timestamped evidence, so results can be shared or handed off.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "9c3ac301f6f77907d453bb0fa2d6f123e8ac25c71f3b2523cded8a26279cccac",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists trigger phrases and states plainly when to render a shareable page."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives the generating command and the order of asking questions before rendering the page."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes sample user requests and two hand-off patterns for bug tickets and review requests."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that the page needs cached answers and gives an approximate file size, but names no other limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash is needed to run the command, while Read is not clearly required by the described task."
+      }
+    }
   }
 }

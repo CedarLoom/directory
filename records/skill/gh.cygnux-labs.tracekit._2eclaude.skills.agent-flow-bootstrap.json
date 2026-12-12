@@ -79,7 +79,8 @@
     "transparency-log"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
     "tags": []
   },
   "score": {
@@ -237,10 +238,36 @@
   ],
   "itemLastCommit": "2026-10-08",
   "summary": {
-    "text": "Agent-flow-bootstrap scans a repository to interactively generate context files and configuration for AI agents. It proposes settings for protected files, risk boundaries, and gate commands that the user must approve before any files are written.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "a77eddecedfe21e8b8e4561372d21d65a184374b80db69812e6ec053549d62c9",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the situations to invoke it, such as setting up agent-flow, missing context files, or onboarding a repo for AI agents."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It defines numbered phases for reconnaissance, proposal, risk calibration and the writes that follow approval."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes one sample repository map with confidence markers and a short list of commands, but no full worked session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets a secrets gate, forbids replacing existing rules, caps file length and requires human answers for risk boundaries."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The scan is read-only and file writes happen only after the user approves each one, though it does run the agent-flow command line tool."
+      }
+    }
   }
 }

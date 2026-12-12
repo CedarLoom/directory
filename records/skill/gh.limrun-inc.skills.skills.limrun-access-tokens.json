@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a mechanism to create and revoke scoped credentials for external service access that is not managed by the core agent flow.",
+    "reason": "It adds Limrun token minting and revocation, which none of the listed capabilities cover, beside the repository and GitHub flows.",
     "tags": []
   },
   "score": {
@@ -226,10 +226,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "This tool manages Limrun access tokens for temporary service and device delegation via the command line or a TypeScript interface.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Creates and revokes temporary Limrun access tokens through the CLI or TypeScript SDK, so another client can control, stream or install to an instance without the organization API key. Each token gets chosen permissions and a lifetime of up to four hours.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "b5d1cc4f04b2d29e946b1b30e205e302196f739eeadb39bbcfc22bb898484cc1",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when delegating temporary instance control, streaming, asset access, device installation or service access."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear sequence of authenticating, choosing permissions and lifetime, creating the token, passing it to the client and revoking it."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes CLI commands for creating and revoking tokens and a TypeScript SDK example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the permission ceiling, the one-hour default and four-hour maximum, and that revocation does not close connections or stop the instance."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the full access-token wildcard permission and adds a feedback channel that sends reports to Limrun beyond the task itself."
+      }
+    }
   }
 }

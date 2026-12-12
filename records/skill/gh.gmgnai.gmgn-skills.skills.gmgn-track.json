@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds on-chain wallet and token tracking beside the CedarLoom development workflow tools, with no overlap in session rules, reviews or repository management.",
     "tags": []
   },
   "score": {
@@ -286,5 +287,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Pulls recent trades from Smart Money, KOL and personally followed wallets on GMGN across several chains, and lists the tokens a wallet has bookmarked. Useful for spotting copy-trade ideas and whale activity.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "07c5e82a301a69409cc2f172977e5ecaf97ffd40f0042fb497c40cfd1b310bca",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the sub-command guidance say when to pick each command, such as asking what smart money or KOLs are buying."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a config check procedure, sub-command choices and rate limit handling in ordered steps."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the argument pattern and sample user questions for each sub-command but no full worked example of a result."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names prerequisites, rate limits, the IPv6 restriction, the three data sources it must not confuse, and that portfolio queries belong to another skill."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the gmgn-cli tool, an API key and a private key for one command, but it also asks for global npm installs and network probing that go beyond querying data."
+      }
+    }
+  }
 }

@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized knowledge of Supabase security, API configuration, and database management to support the automated workflows of the agent.",
+    "reason": "Adds Supabase specific domain guidance on auth, RLS, migrations and logs, which sits beside the general working rules, review flow and session handling.",
     "tags": []
   },
   "score": {
@@ -307,10 +307,36 @@
   ],
   "itemLastCommit": "2026-10-02",
   "summary": {
-    "text": "This skill provides instructions for Claude Code to perform tasks involving Supabase databases, authentication, and platform integration.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides AI agents through any Supabase task, covering products, client libraries, auth and row level security, CLI and MCP use, migrations and troubleshooting. It adds checklists of Supabase specific pitfalls and a rule to verify each fix.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "93d60a935149dc265513f029c4dbe4b8ed0a4faedb66815ccfa5335649f9344e",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description names clear triggers covering Supabase products, client libraries, auth issues, CLI use and debugging."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "the core principles give ordered rules for checking the changelog, verifying fixes and retrying, but no full step by step procedure is shown."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes SQL examples of correct and deprecated policy patterns."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names pitfalls such as views bypassing RLS and tells the agent to stop after two or three failed attempts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "the frontmatter declares no tool list, and it advises scoped tokens for CLI and MCP use."
+      }
+    }
   }
 }

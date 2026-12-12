@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specific diagnostic and repair routine for a local development stack beyond general repository maintenance.",
+    "reason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -232,10 +232,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-13",
   "summary": {
-    "text": "This tool identifies and resolves configuration, database and environment issues for the Catalyst runtime.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "4635b8ba0125148eef4ba5f18bd211952a3d96af15c8d05aee4cc17d94cc1e6e",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states it is for new installs, upgrades and when something is not working."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives three numbered phases of diagnose, fix and verify with commands."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows one sample status line but no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says secrets are never written, names items needing user input and states the thoughts repair exception."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It declares no tool list and runs shell scripts and changes local files and the database, which the diagnose and fix task requires."
+      }
+    }
   }
 }

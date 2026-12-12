@@ -80,7 +80,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool adds educational content creation and automated research capabilities to the existing agent workflow.",
+    "reason": "Adds a research and audio course-building workflow that the session rules, review, GitHub and repository maintenance capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -370,10 +370,36 @@
     ]
   },
   "summary": {
-    "text": "Claudemy researches a given topic online and generates a curriculum of short audio lessons with supporting study cards and practical exercises.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Turns any topic into a short audio course of two-minute, two-voice lessons, each with a one-screen card and one small thing to try. It researches the web, maps where sources agree and split, and can build the course from one named author's writing.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "53130ca6e06e824b6f97d36f324255aea842d6013d458ca03983e16b6ffcbfa2",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text lists trigger phrases such as teach me X, make me a course on X and audio lessons on X."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives five numbered stages from mapping the topic through to writing the lesson plan, with reader and map agents in between."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It gives example requests such as teach me negotiation from a named author's writing, plus a sample JSON reading list and author entry."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as skipping paywalled or thin pages, capping pages per site, refusing blocked addresses and not reading the user's project files."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs web search, file writes and shell scripts for rendering, and it can take an optional API key, which goes beyond what a reading-only course would need."
+      }
+    }
   }
 }

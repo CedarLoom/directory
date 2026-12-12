@@ -59,7 +59,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill extends the Lark CLI toolset to specifically support automated presentation design and manipulation.",
+    "reason": "It adds Lark slide creation and editing, which none of the Directory capabilities cover, beside the plugin's session rules and review flow.",
     "tags": []
   },
   "score": {
@@ -702,10 +702,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-14",
   "summary": {
-    "text": "This item provides a command line interface to create, read, and modify presentation slides on the Lark platform. It enables agents to manage slide content and layout through structured XML commands.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill lets an agent create and edit Lark slide decks through the lark-cli tool, covering new presentations, reading slide content, and adding, deleting, reading or partly replacing individual pages. It also sets detailed design and layout rules for the generated slides.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "006be6d1bb6a8572e20e1f0564472c71740508d6422f197f63528a70e707dfc7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly that it applies when the user asks to create or edit slides or to read or change a single page."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The shown text gives a planning order and a quick reference table, but the full step-by-step procedure is cut off after 8000 bytes."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The shown part of the text includes no worked examples of commands or slide output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what it does not cover, such as cloud document editing, standalone whiteboards and ordinary file transfer, and points to other skills for those."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requires only the lark-cli binary, but its rules call for image generation and image search tools as well."
+      }
+    }
   }
 }

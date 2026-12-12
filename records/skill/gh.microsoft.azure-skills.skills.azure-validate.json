@@ -60,8 +60,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds specific pre-deployment checks for cloud environments to the existing agent workflow.",
+    "label": "overlaps",
+    "reason": "Shares the staged check-and-fix flow of pre-deployment review, while adding Azure-specific checks on infrastructure templates, role assignments and managed identities.",
     "tags": []
   },
   "score": {
@@ -209,10 +209,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-09",
   "summary": {
-    "text": "This skill verifies configuration, infrastructure and permissions for Azure deployments to ensure readiness before execution.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Runs pre-deployment checks on an Azure app's configuration, Bicep or Terraform infrastructure, role assignments and managed identity permissions, guided one step at a time by a script that records progress.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "1e4244896e016a5bb3398d7757dca04d9cb04fa6a8a71ea93efe27bc61404ae1",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists explicit trigger phrases and states that it runs after preparation and before deployment."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered workflow driven by a script, with commands to start and to resume each step."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows invocation commands for Windows and macOS or Linux but no worked example of the output or a full run."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It states its prerequisite, its rule against deploying with failures and its requirement to ask before destructive actions, but it does not name other boundaries."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Running the validation script, reading the recipe and role references and writing progress records fits the validation task, and deployment is left to a separate skill."
+      }
+    }
   }
 }

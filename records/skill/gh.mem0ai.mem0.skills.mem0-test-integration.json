@@ -73,8 +73,8 @@
     "state-management"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It validates that integrations follow defined configuration and compatibility standards after initial setup.",
+    "label": "overlaps",
+    "reason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output.",
     "tags": []
   },
   "score": {
@@ -262,10 +262,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-05-05",
   "summary": {
-    "text": "The mem0-test-integration skill verifies the installation of Mem0 memory infrastructure by running static checks and end-to-end smoke tests.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "mem0-test-integration is a skill that verifies a Mem0 integration made by a companion integrate skill. It installs dependencies, runs static checks and the repo's test suite in two passes, then runs a real smoke test against an API key and produces a scorecard.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "0bfe4dba93ecc7c7021ded8b82ea90a147e9fdacf89fb5978d6f64fca9619f2b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clear trigger and do-not-trigger conditions, including when a prior integration run exists on the branch."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered pipeline with install, static, test and smoke stages."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes command tables and code-level import examples, but the smoke test section is cut off before full examples appear."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states it catches only compile and runtime bugs and leaves logical errors to human reviewers."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell, git and web fetch for canonical sources and an API key, which fits its task, though the broad access is not fully justified in the visible text."
+      }
+    }
   }
 }

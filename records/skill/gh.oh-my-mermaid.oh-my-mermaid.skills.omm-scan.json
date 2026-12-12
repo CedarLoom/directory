@@ -68,7 +68,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds architectural visualization capabilities by creating and updating structured technical documentation for project components.",
+    "reason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features.",
     "tags": []
   },
   "score": {
@@ -313,10 +313,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-25",
   "summary": {
-    "text": "This tool scans a codebase to map its architecture and generate recursive documentation using mermaid diagrams.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Scans a codebase and writes architecture diagrams and element notes into an omm documentation folder, recursing into subcomponents that have their own structure.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "6debd03f6d7a066ba9a82be8f705244ce9bff068a9c68a8661319aefee2c7ddd",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists its trigger phrases, so it is clear when to invoke it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps from checking the language through exploring the code, writing diagrams and summarizing."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample diagram and a worked recursion example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It warns against forcing unused perspectives and against circular references but does not state its scope or failure limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a global npm install through Bash alongside reads and writes, which goes beyond pure codebase analysis."
+      }
+    }
   }
 }

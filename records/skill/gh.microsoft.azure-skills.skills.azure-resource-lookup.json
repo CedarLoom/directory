@@ -59,7 +59,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a read-only discovery interface for cloud assets that bridges gaps where dedicated management tools are missing.",
+    "reason": "Adds Azure resource listing and query skills that CedarLoom does not provide, beside its own change workflow and repository tools.",
     "tags": []
   },
   "score": {
@@ -212,10 +212,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-02",
   "summary": {
-    "text": "This skill searches and lists Azure resources by running queries across subscriptions and resource groups.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Lists, finds and shows Azure resources across subscriptions and resource groups, using Azure Resource Graph queries when no dedicated tool covers the resource type. It also covers orphaned resource discovery, tag audits and resource inventories.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "f20221876b1998878458a9dbcbc5996f35ef31efa0b1b003d54c12aca4bf1339",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Names clear trigger phrases such as list web apps and a USE FOR list of query types."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Gives three steps, from checking for a dedicated MCP tool through generating and running the query."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Includes sample user prompts and a concrete az graph query command with JMESPath output shaping."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Has DO NOT USE FOR scope lines, a constraints list and a note that the query data has a slight delay."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The task is read-only, but it asks for shell execution of the az CLI along with several MCP tools."
+      }
+    }
   }
 }

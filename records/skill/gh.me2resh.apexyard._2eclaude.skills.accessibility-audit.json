@@ -67,8 +67,8 @@
     "software-engineering"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It expands the capabilities of the agent by adding a specialized deep-dive auditing feature that tracks accessibility trends over time.",
+    "label": "overlaps",
+    "reason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
     "tags": []
   },
   "score": {
@@ -341,10 +341,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This tool performs a comprehensive audit of web projects to ensure compliance with web content accessibility guidelines. It provides a prioritized list of findings and suggested fixes for issues related to perceivable, operable, understandable, and robust design.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "190fe841730bd1df9292f4b6c2cc1993d9f2f81670ad7b230676155fc4af7155",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states it is invoked when the launch check's accessibility row shows WARN or FAIL, or proactively for any user-facing app."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives three numbered steps covering the code scan, the ARIA check and the findings output."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a usage block with two commands and a sample findings table with fix text."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It skips non-UI projects, but it does not say that grep-based scans miss problems that need a browser or assistive technology test."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs search, file reads and the audit history script, which fit its task, but it declares no tool list to confirm that scope."
+      }
+    }
   }
 }

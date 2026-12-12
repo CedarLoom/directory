@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0.14,
+    "starTrend": 0.15,
     "adoption": 32,
     "sentiment": 0.45,
     "release": true,
@@ -58,8 +58,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It focuses on external tool integration and specific configuration file management rather than the agent's internal task lifecycle.",
+    "label": "overlaps",
+    "reason": "Shares repository setup with agent instructions and checks that the owner chooses, but adds CodeRabbit account connection and review card configuration.",
     "tags": []
   },
   "score": {
@@ -205,10 +205,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "This tool manages CodeRabbit accounts, verifies local CLI readiness, and configures repository review settings or inline cards.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides CodeRabbit setup, reconnection and readiness checks, and creates, updates or validates repository review settings and inline review cards for local use.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "4cb47736042b11e56265052a84084616a3385879aa7b847647a1e146295d33ce",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names its entry points, such as onboarding, authentication diagnosis, path instructions and custom checks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered routing procedure, verifies each operation's result and then reports readiness."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no worked examples of requests or outputs."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It states that validation never saves, saving does not publish and credentials are never read, but gives no complete list of limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It relies on the CLI, a local checkout and host configuration without touching credentials, though the tool scope is not spelled out."
+      }
+    }
   }
 }

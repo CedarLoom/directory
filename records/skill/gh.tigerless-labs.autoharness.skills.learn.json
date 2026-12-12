@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a process for distilling past interactions into permanent rules while avoiding the creation of duplicate content.",
+    "reason": "Adds a lesson-capture flow that proposes skill updates from session work, which sits beside the session rules and mishap log rather than duplicating them.",
     "tags": []
   },
   "score": {
@@ -201,35 +201,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-08",
   "summary": {
-    "text": "This skill extracts reusable insights from a session to update the library of instructions.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Distills lessons from the current session into the skill library by staging proposed changes through the standard proposal chain instead of writing files. It favors patching existing skills over creating near-duplicates and retires rules that newer lessons supersede.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "691bd22d647fee4828bbacb94002f71bc387457bb2e9d5ffc85668aa367dc310",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly instructs to use the tool when the user requests to save or distill lessons."
+        "reason": "The description says to use it when users invoke learn, save, remember, or distill lessons."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure to identify, compare, reconcile and stage lessons."
+        "reason": "The body gives four numbered steps covering identification, comparison, reconciliation and staging."
       },
       "examples": {
         "answer": "no",
-        "reason": "It does not include concrete examples of how to format or write a specific skill."
+        "reason": "The text includes no worked examples of a lesson being identified or staged."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It lists criteria to exclude one off narratives and specifies that only the staging tool should be used for updates."
+        "answer": "partly",
+        "reason": "It says to skip one-off narratives and environment-specific failures and that rejects are reported later, but it does not state other risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It restricts all modifications to the use of the staging tool for a single intent per lesson."
+        "reason": "It relies on the staging tool and reading the injected skill index, which fits a task that only proposes changes."
       }
     }
   }

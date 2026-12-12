@@ -77,7 +77,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for codebase exploration, symbol lookups and cross-repository search that help an agent understand a project.",
+    "reason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide.",
     "tags": []
   },
   "score": {
@@ -563,10 +563,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-13",
   "summary": {
-    "text": "Cix provides semantic code search and navigation tools using local indexing.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "fec11ffa24eef57f6e55df300152ae1819221382b50ee83949f79f405a1b2c21",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text names clear cases for reaching for cix first and for skipping it in favour of Read, Grep or Glob."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It lists commands and a rule of thumb for choosing between them, but gives no step-by-step procedure for a task."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes many bash examples for search, definitions, references, symbols, files, indexing and workspaces."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what cix should not be used for, such as dependencies, non-code files and exact literals, and says to fall back to grep after one failed query."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Running cix needs a shell, but the skill also documents setting server keys and workspace admin, which go beyond what search requires."
+      }
+    }
   }
 }

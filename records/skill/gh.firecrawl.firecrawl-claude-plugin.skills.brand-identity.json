@@ -38,7 +38,7 @@
   "signals": {
     "stars": 280,
     "starTrend": 0.05,
-    "adoption": 43,
+    "adoption": 44,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -63,7 +63,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for retrieving external corporate branding assets which fall outside the standard software development and repository management tasks.",
+    "reason": "It adds website-based gathering of brand assets, which none of the listed capabilities provide.",
     "tags": []
   },
   "score": {
@@ -71,7 +71,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 82.23,
+    "total": 82.25,
     "parts": [
       {
         "signal": "stars",
@@ -85,7 +85,7 @@
       },
       {
         "signal": "adoption",
-        "points": 3.36,
+        "points": 3.38,
         "max": 6
       },
       {
@@ -204,10 +204,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-03",
   "summary": {
-    "text": "This plugin collects a specific organization's logo, color palette, typography and messaging from its website to assist in document creation.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Collects an organization's existing logo, color palette, fonts and homepage messaging from its website for use in a document. It reports sourced asset links and observed styling without inventing a brand.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "98573e29365a7e43b50fe437fd4e736d896ccacfc4eded4d068dd720b3da7c01",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as matching a company website or finding brand hex codes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure from scraping the homepage to assembling a compact asset reference."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists sample requests but gives no worked example of input and output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It excludes invented brands, positioning advice and no-browse cases, and it marks unknown fields."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses only the scrape and search tools that its task requires."
+      }
+    }
   }
 }

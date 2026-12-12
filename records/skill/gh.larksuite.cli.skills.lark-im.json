@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool adds messaging capabilities to the agent by integrating with the Lark communication platform.",
+    "reason": "It adds Lark or Feishu messaging actions that CedarLoom does not provide itself, with no overlap with its session, review or repository capabilities.",
     "tags": []
   },
   "score": {
@@ -226,35 +226,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-22",
   "summary": {
-    "text": "Lark-im provides commands for managing Lark instant messaging including sending messages and managing chat groups.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Skill for Lark or Feishu instant messaging through the lark-cli tool. It sends and replies to messages, searches chat history, manages group chats and members, moves images and files, and handles interactive card messages and their button callbacks.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "c0e140d1758db7bc8c59541964334e386c9151500c21e75bdc9a775bae0d3ed7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists scenarios for when to use the skill such as sending messages or managing group chats."
+        "reason": "The description names the requests that call for it, such as sending messages, searching chats and handling card callbacks."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "The text provides detailed procedures for common tasks and links to specific workflows for interactive cards and resources."
+        "answer": "partly",
+        "reason": "The visible part gives ordered rules, such as reading the shared auth guide first and fetching docs before sending, but the procedure is cut off."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text includes specific command patterns, flag types, and usage notes for different message types."
+        "answer": "partly",
+        "reason": "Some command flags appear inline, but the visible text has few full worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The text outlines constraints regarding file formats, identity-based permissions, and specific data requirements for interactive cards."
+        "reason": "It names limits such as Opus-only voice messages, non-downloadable stickers and cards that are not compacted in event subscriptions."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill relies on the lark-cli binary and requires defined scopes for user or bot identity access."
+        "reason": "It needs only the lark-cli binary and messaging scopes tied to its listed tasks, with the identity choice left to each call."
       }
     }
   }

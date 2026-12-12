@@ -8,7 +8,7 @@
       "owner": "alexgreensh",
       "repo": "anidoodle",
       "score": 85.35,
-      "stars": 3079,
+      "stars": 3087,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -77,7 +77,7 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 90.5,
-      "stars": 26866,
+      "stars": 26912,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -112,7 +112,7 @@
       "owner": "haydenschmitty",
       "repo": "floorplan",
       "score": 76.67,
-      "stars": 8032,
+      "stars": 8045,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -143,11 +143,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 82.62,
-      "stars": 5510,
+      "stars": 5521,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:21:59Z",
+      "pushedAt": "2026-12-12T12:51:44Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -182,7 +182,7 @@
       "owner": "nykooi1",
       "repo": "vibe-wise",
       "score": 87.52,
-      "stars": 4537,
+      "stars": 4539,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -277,8 +277,8 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Agy-native executes tasks in a headless Antigravity or Gemini environment when explicitly requested by a caller. It manages the runtime session, enforces strict timeouts, and returns execution evidence while reporting on the permission posture used during the run.",
-      "fitReason": "This tool provides an interface to run tasks in external language models while maintaining strict separation between the task author and the validator."
+      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
+      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -307,8 +307,8 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "This tool identifies structural friction in a codebase and suggests interface or module boundary changes to simplify development.",
-      "fitReason": "It provides design analysis and architectural proposals as a judgment layer for development tasks."
+      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -337,8 +337,8 @@
         "opencode-plugin",
         "opencode-skills"
       ],
-      "summary": "This tool extracts coding instructions from project files to build a structured rubric for automated validation.",
-      "fitReason": "It adds a framework to define and calibrate precise compliance rules that agents can enforce during the development process."
+      "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-bootstrap",
@@ -347,7 +347,7 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 93.1,
-      "stars": 26866,
+      "stars": 26912,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -382,9 +382,9 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 98.05,
-      "stars": 26866,
+      "stars": 26912,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T22:31:13Z",
       "archived": false,
@@ -407,8 +407,8 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "This skill facilitates structured ideation and hypothesis generation by using interactive questioning and multi-lens critiques. It refines concepts into documented summaries to prepare them for design and development phases.",
-      "fitReason": "This tool provides a collaborative framework for refining software concepts and analyzing project risks before technical implementation begins."
+      "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
+      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written."
     },
     {
       "id": "gh.haydenschmitty.floorplan.skills.floorplan",
@@ -417,7 +417,7 @@
       "owner": "haydenschmitty",
       "repo": "floorplan",
       "score": 64.6,
-      "stars": 8032,
+      "stars": 8045,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -438,8 +438,8 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "The floorplan skill generates an interactive visual map of a codebase that documents its architecture, subsystems, modules, and routes in plain English. It also supports creating architectural blueprints for proposed systems from requirement documents when no code exists yet.",
-      "fitReason": "This skill provides high-level architectural documentation and visualization that aids in project planning and system understanding."
+      "summary": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
+      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -448,11 +448,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 95.62,
-      "stars": 5510,
+      "stars": 5521,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:21:59Z",
+      "pushedAt": "2026-12-12T12:51:44Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -477,8 +477,8 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This skill helps users define system structures and interface shapes before beginning code implementation.",
-      "fitReason": "It provides a design phase that precedes the automated coding and auditing tasks performed by the other plugins."
+      "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
+      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -487,11 +487,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 95.62,
-      "stars": 5510,
+      "stars": 5521,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:21:59Z",
+      "pushedAt": "2026-12-12T12:51:44Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -516,8 +516,8 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This skill generates multiple concurrent candidates for a task and synthesizes a final result by selecting a base version and grafting in high-quality components from the other attempts.",
-      "fitReason": "It adds a multi-agent orchestration strategy for refining complex artifacts beyond the existing task-based workflows."
+      "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
+      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
     },
     {
       "id": "gh.nykooi1.vibe-wise.skills.learn",
@@ -526,9 +526,9 @@
       "owner": "nykooi1",
       "repo": "vibe-wise",
       "score": 87.52,
-      "stars": 4537,
+      "stars": 4539,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-10-09T09:37:21Z",
       "archived": false,
@@ -536,9 +536,7 @@
       "tags": [
         "claude-code-plugin",
         "codex-plugin"
-      ],
-      "summary": "This skill shifts the coding session into a learning mode where the user directs the design and reasoning while the agent provides feedback and writes code.",
-      "fitReason": "It adds a collaborative pedagogical framework that prioritizes user education and design control over automated build speed."
+      ]
     },
     {
       "id": "gh.nykooi1.vibe-wise.skills.reset",
@@ -547,9 +545,9 @@
       "owner": "nykooi1",
       "repo": "vibe-wise",
       "score": 87.52,
-      "stars": 4537,
+      "stars": 4539,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-10-09T09:37:21Z",
       "archived": false,
@@ -558,8 +556,8 @@
         "claude-code-plugin",
         "codex-plugin"
       ],
-      "summary": "This tool backs up current learning progress and restarts the onboarding process for a project.",
-      "fitReason": "It adds the ability to clear personal skill tracking and learner profile data without altering the source code or existing project files."
+      "summary": "Backs up a project's learning notes and restarts onboarding after explicit confirmation, leaving application code, dependencies and Git history untouched. It runs a preview first and only resets when the owner picks Reset learning.",
+      "fitReason": "The item resets its own learning state after confirmation, which touches the session and project-state handling that CedarLoom also covers at session start and through its mishap log, but it does not change code or repositories."
     }
   ]
 }

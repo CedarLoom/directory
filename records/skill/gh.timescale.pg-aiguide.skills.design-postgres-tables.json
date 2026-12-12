@@ -75,7 +75,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository.",
     "tags": []
   },
   "score": {
@@ -214,5 +215,38 @@
     "commit": "973ba41773a676669857252c3d84e650e66fcf4b"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-04-07"
+  "itemLastCommit": "2026-04-07",
+  "summary": {
+    "text": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "8ca7fd871cd8b7a386fba1777bdf2f7b3e527c9530df30b1c3b774279e583bd5",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists explicit trigger cases for designing tables, choosing types and constraints, and building indexes."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The text gives rules and a reference list rather than an ordered procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes inline examples such as a numeric overflow case, a row-level policy and a domain definition."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It has some caveats, such as avoiding arrays for relations and avoiding premature denormalization, but no dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The visible text and metadata request no tool access, which fits a reference skill."
+      }
+    }
+  }
 }

@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a framework to define and calibrate precise compliance rules that agents can enforce during the development process.",
+    "reason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input.",
     "tags": []
   },
   "score": {
@@ -209,10 +209,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-18",
   "summary": {
-    "text": "This tool extracts coding instructions from project files to build a structured rubric for automated validation.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "27a03a7fba20c264cc45a892ae13226d118f49b7cd9cc8f7a224a42b67e19693",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names its trigger, a hook that lists instruction files and a rubric location, and says what it does with them."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives five numbered steps covering reading sources, extracting rules, classifying them, writing questions and setting when each runs."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes short inline examples of lint mappings, question types and a criteria block, but no complete worked run from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states limits such as never adding unlisted rules, deferring rules that need the wider repository and noting that the judge cannot count lines."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The frontmatter names no tools, so the access it needs to read files and write the rubric cannot be confirmed from the shown text."
+      }
+    }
   }
 }

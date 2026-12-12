@@ -59,7 +59,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the agent capabilities to perform specialized deployment tasks on managed Kubernetes environments.",
+    "reason": "Adds a step by step AI Runway onboarding guide for AKS model serving, which none of the plugin's session, review, repository or security capabilities cover.",
     "tags": []
   },
   "score": {
@@ -202,10 +202,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill guides users through setting up model serving infrastructure on Azure Kubernetes Service. It covers verifying the cluster, installing controllers and inference providers, and deploying models.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides a user through setting up AI Runway on an existing AKS cluster, covering cluster checks, controller install, GPU assessment, provider choice and a first model deployment.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "58836f11cde7a045629008e306bee4662e0b7053709a2df6c875b402023a428a",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill has a WHEN trigger list and a section stating the situations in which to use it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives six ordered steps in a table, each linked to its own reference file."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists trigger phrases and a skip-to-step argument, but it gives no worked command examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes GPU cost, requires an existing cluster, and sends Day-2 incidents to a separate reference."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses only kubectl, make and curl for cluster work and states that it uses no MCP tools."
+      }
+    }
   }
 }

@@ -66,8 +66,8 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a specific procedure for releasing and documenting updates to a repository while following defined project standards.",
+    "label": "overlaps",
+    "reason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline.",
     "tags": []
   },
   "score": {
@@ -242,10 +242,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-04",
   "summary": {
-    "text": "This skill automates the software release process by managing version increments, changelog generation, pull request creation, and GitHub tag publishing.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f5f37e5382ea00e464ea7c918a2cb795d7b51c2e761753b587084eff15d50f51",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names the triggers clearly, such as cutting a release, releasing a version or bumping the version for a changelog entry."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps from scoping the release through checks, pull request, tag, GitHub release and Cloudron update."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a changelog entry template and git and gh commands but no fully worked sample release."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A Common Mistakes table names the risks, and the skill requires the owner's explicit yes before merging, tagging or publishing."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The git, gh, pnpm and Cloudron commands match the release task, but the skill also pushes tags and creates public releases, which needs the owner's gate."
+      }
+    }
   }
 }

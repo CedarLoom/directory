@@ -59,7 +59,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the agent capabilities to support mobile end-to-end testing workflows on external simulator infrastructure.",
+    "reason": "It adds Detox test setup for Limrun iOS simulators, which the plugin does not cover, though its feedback reporting resembles the mishap log.",
     "tags": []
   },
   "score": {
@@ -275,10 +275,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill helps you configure and execute Detox tests on Limrun iOS simulators. It manages the mediator and tester components and coordinates network tunnels for mobile application testing.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides Detox end-to-end testing on Limrun iOS simulators, covering the mediator, tester and tunnel setup, launching the app with the Detox runtime, and debugging connection problems. It also tells agents to report Limrun CLI failures.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "24d42b3f307261157482835b9ad9c04c1feb40227b3f7ac753f8026df5edd8e0",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names attaching the runtime, wiring mediator connectivity and validating app and tester connections."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered terminal flow for the mediator, tunnel, tester and app launch, plus validation signals."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell commands for each step and a complete Detox configuration file."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The gotchas section names version matching, expected mediator noise, the idle tunnel rule and the fact that Detox does not own the iOS lifecycle."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs lim, npx and tunnel commands for testing, but it also suggests stopping tunnels and deleting instances, which goes beyond the core task."
+      }
+    }
   }
 }

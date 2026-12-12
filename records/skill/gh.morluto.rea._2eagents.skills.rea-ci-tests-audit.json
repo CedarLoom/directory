@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:04:51Z",
+    "pushedAt": "2026-12-12T14:15:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "headSha": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -77,8 +77,8 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It provides a structured methodology to verify test suite integrity and optimize efficiency without reducing coverage.",
+    "label": "overlaps",
+    "reason": "It shares CedarLoom's audit of code and tests and its build and fix flow, but adds a CI-focused method for proving failures and measuring speed.",
     "tags": []
   },
   "score": {
@@ -179,7 +179,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
+  "ratedCommit": "4acbc17e9058441e635265adefe10b968f2d8fe8",
   "instructionHash": "a2f68d6141eedbf659723c1b563fca627d09193a6bcaee7b2744d98c9e844890",
   "kind": "skill",
   "frontmatterFields": [
@@ -212,40 +212,40 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-ci-tests-audit",
-    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "commit": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This skill audits integration and test pipelines to detect ineffective checks, fixture drift, and performance bottlenecks.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Audits CI workflows and test suites for missed regressions, stale fixtures, false passes and runtime cost, then proposes or applies scoped fixes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "ec0c09054f42a5d04f91fb52ca6472dde42fe07bfde1414fcedea7931cb9139e",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly defines use cases for suite investigations and efficiency changes versus routine testing."
+        "reason": "It states it applies to suite or workflow investigations and efficiency changes, and not to ordinary feature testing or a single test failure."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedure for baseline establishment, failure reproduction, efficiency assessment, and verification."
+        "reason": "It gives an ordered procedure covering baseline, failure proof, efficiency assessment, fix and handoff."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text describes processes and criteria but lacks concrete code examples or scenarios."
+        "reason": "It contains no worked examples, only brief illustrations of bad test patterns."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It clearly states that investigation does not grant edit authority and sets boundaries for optimization versus correctness."
+        "reason": "It states that investigation alone does not authorize edits and that it grants no permission to push, publish or merge."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It restricts itself to audit and investigative tasks and enforces that it does not push or merge unless authorized."
+        "answer": "partly",
+        "reason": "It needs git worktrees, test runs and possibly pushes and merges, though it says those require existing authorization."
       }
     }
   }

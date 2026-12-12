@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specific file and directory manipulation capabilities for the Lark suite that are not part of the core CedarLoom agent workflow.",
+    "reason": "Adds Lark Drive file, folder and permission operations that CedarLoom does not cover, and defers document content, wiki and Base edits to sibling skills.",
     "tags": []
   },
   "score": {
@@ -261,10 +261,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-18",
   "summary": {
-    "text": "This skill manages files and folders within the Lark cloud storage system, enabling operations such as uploading, downloading, searching, and metadata management.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Skill for managing Lark Drive cloud files and folders, including uploads, downloads, copies, moves, deletes, permissions, comments, secure labels and local file import. It routes Drive URLs and tokens to lark-cli commands and hands document, wiki and Base work to other skills.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "36aea7f992eb18d14834e00b2eaaa88c341fa382d3c955d3e2e5321f01437852",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the routing rules state which user requests and file types call for this skill."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The routing rules give ordered decision steps for each task, but the text is cut off after its first 8000 bytes."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It maps sample natural-language requests to command flags, but the rest of the file is not shown."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the neighbouring skills that own other work and requires explicit owner confirmation for high-risk writes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only the lark-cli binary, and it blocks destructive or permission-changing writes until the owner confirms the exact target."
+      }
+    }
   }
 }

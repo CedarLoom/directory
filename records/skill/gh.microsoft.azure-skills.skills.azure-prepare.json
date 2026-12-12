@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides automated setup and project structuring that precedes the deployment and maintenance tasks managed by the core agent.",
+    "reason": "Adds azd deployment preparation with a plan-first workflow and routes specialized Azure scenarios to other skills, which the session rules alone do not cover.",
     "tags": []
   },
   "score": {
@@ -229,10 +229,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-08",
   "summary": {
-    "text": "This item generates configuration files and infrastructure code to prepare projects for deployment with the Azure Developer CLI.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Prepares Azure projects for deployment with the Azure Developer CLI by generating deployment configuration, infrastructure code in Bicep or Terraform, and Dockerfiles. It applies only when the user wants azd or the project already has an azd configuration file.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "0158f2e43e0535766e5d8abef707a95a2c5c19b1e5dab458ce485f957d3e2aba",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly that it applies only when the user explicitly wants azd or the project already has an azd configuration file."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered plan-first workflow with phases, rules for approval, validation and deployment handoff."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible part of the text contains no worked examples of inputs and outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists what it must not do, including non-azd deployments, cross-cloud migration and deleting user directories."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs file writes and calls to other skills, which fit preparation work, but the visible text declares no explicit tool list to check against."
+      }
+    }
   }
 }

@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It automates the creation of architectural and technical reference manuals to assist developers in onboarding.",
+    "reason": "Adds a repository mapping pass that writes evidence-backed docs, sitting beside the audit and setup capabilities rather than repeating them.",
     "tags": []
   },
   "score": {
@@ -234,35 +234,35 @@
   ],
   "itemLastCommit": "2026-09-16",
   "summary": {
-    "text": "This skill generates a comprehensive set of documentation for a codebase by scanning files and analyzing project structure.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Maps an existing codebase by running a scan and writing seven documents on stack, structure, architecture, conventions, integrations, testing and concerns. Every claim must trace to files or command output, and unknowns are marked for the owner to answer.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "3f62e90fe85dfb3d8e3055c39e0f74221131690f232b837776be1327aac480ab",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific triggers such as requests to map, document or onboard into an existing codebase."
+        "reason": "It names explicit trigger phrases and excludes routine feature work, bug fixes and narrow edits."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It follows a four phase procedure that includes scanning, investigation, documentation population and final validation."
+        "reason": "It gives a four-phase workflow with a checklist covering scan, investigation, template population and validation."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It provides tables of anti patterns and specific instructions on how to handle monorepos and configuration files."
+        "answer": "partly",
+        "reason": "It lists sample trigger prompts and an anti-pattern table but includes no worked example of a finished document."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly warns against making assumptions and requires marking unknown or intent dependent items as tasks for the user."
+        "reason": "It states evidence rules, marks unknowns as TODO and gives gotchas for monorepos, generated output and test TODOs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires access to the file system and execution of a scan script which is necessary for its task of analyzing the code."
+        "reason": "It needs only the scan script, file reads and writing the seven documents, with no extra access requested."
       }
     }
   }

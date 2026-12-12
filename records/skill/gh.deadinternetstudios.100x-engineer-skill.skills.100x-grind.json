@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:54:12Z",
+    "pushedAt": "2026-12-12T17:06:41Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "headSha": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 6300,
+    "stars": 6400,
     "starTrend": 0,
     "adoption": 500,
     "sentiment": 0.6,
@@ -77,7 +77,8 @@
     "windsurf"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the build, review and fix flow and the fresh-subagent review of a branch, and adds a loop that keeps judging past the usual round count until a green light.",
     "tags": []
   },
   "score": {
@@ -85,11 +86,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 90.75,
+    "total": 90.77,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -175,11 +176,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "15bfc953e806b2921c4501417fe6191ce69e2067",
+  "ratedCommit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c",
   "instructionHash": "f4549b76b68c9c852418bd61bba2accfee5e4032ab14ebc5cd58e5c434dc3e6b",
   "kind": "skill",
   "frontmatterFields": [
@@ -221,8 +221,41 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-grind",
-    "commit": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "commit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Keeps a judge review loop running past the usual round count until a fresh judge says the work is ready to ship, and stops early on a stall, at 15 rounds or when the clock runs out. Only for 100x projects that use judge rounds.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "c11d93320e3878250b1b1f8be0ff834204e23c627181799a6198a20109c0634c",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names its trigger phrases and states that it applies only to 100x projects with judge rounds, not ordinary test-driven tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure covering setup, the pre-flight message, the judge rounds, fixes between rounds, the green light and the stop conditions."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists sample owner phrases and a sample round-count setting, but it has no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its stop rules, refuses to run in solo mode, forbids editing findings and bars asking a judge for a yes without evidence."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the 100x command line tool, git, shell commands, file writes and machine config edits, which is broader than a review loop alone requires."
+      }
+    }
+  }
 }

@@ -57,7 +57,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured workflow for resolving dependencies and clarifying project objectives before technical execution begins.",
+    "reason": "Adds a planning method that charts decision tickets as child issues of a map, which the worker, pull request and watcher capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -200,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "Wayfinder facilitates the planning of complex projects by breaking down large tasks into a series of decision-based tickets mapped on an issue tracker.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Plans a large body of work as a shared map of decision tickets on the repo issue tracker, resolving them one at a time until the route to the destination is clear.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "3badf8e5bbfa3446009a960b52714b100c96e1f852397824c5091f24d2be29d0",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It opens by describing a loose idea too big for one agent session, which signals when the skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear procedure for charting the map, claiming tickets, resolving them by type and clearing the fog of war."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It mentions a few possible destinations and ticket types but gives no worked example of a map or ticket."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that wayfinding plans rather than does, that agents never stand in for the human in live tickets, and that out of scope work stays closed."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It relies on the issue tracker, the Skill tool and subagents, but its header declares no tool access list to compare against those needs."
+      }
+    }
   }
 }

@@ -40,7 +40,7 @@
   "signals": {
     "stars": 21000,
     "starTrend": 0.06,
-    "adoption": 1700,
+    "adoption": 1600,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -80,7 +80,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specialized tool for quick literature lookup to the available agent capabilities.",
+    "reason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits.",
     "tags": []
   },
   "score": {
@@ -396,10 +396,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-29",
   "summary": {
-    "text": "This skill provides automated summaries of academic papers by fetching content from the AlphaXiv platform with tiered fallback to LaTeX source files.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Quick single-paper reader that fetches an AlphaXiv LLM-optimized summary of an arXiv paper, falling back to full markdown and then LaTeX source. Not meant for broad literature search.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "07863d6e69c8649bfed8f190708efb18e3af4b376813b11a7b2ff88e3eeb1a2d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names trigger phrases and input forms, and says when not to use it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from parsing the ID through fetching each tier to presenting results."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists override invocations such as a bare arXiv ID, but shows no sample output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says it is not for topic discovery or surveys, reads no raw PDFs, and reads only selected source files."
+      },
+      "toolAccess": {
+        "answer": "no",
+        "reason": "It allows unrestricted Bash along with Write, although the task needs only curl, tar and a few file reads."
+      }
+    }
   }
 }

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 120000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
@@ -66,7 +66,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the agent's capability to perform runtime diagnostics and visual verification on web applications.",
+    "reason": "Adds live browser verification that the Directory's build, review and fix flow does not provide on its own, while sharing the goal of checking changes against real runtime results.",
     "tags": []
   },
   "score": {
@@ -74,7 +74,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 78.92,
+    "total": 79.32,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +83,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 5.6,
+        "points": 6,
         "max": 8
       },
       {
@@ -218,10 +218,36 @@
   ],
   "itemLastCommit": "2026-11-28",
   "summary": {
-    "text": "This skill allows an agent to inspect and test web pages in a browser by using a bridge to Chrome DevTools.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Teaches an agent to test and debug web pages in a real browser through the Chrome DevTools MCP server, covering DOM, console, network, performance and screenshots. It also sets rules for treating browser content as data and for limiting JavaScript execution and browser profile access.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "1d28c058a1df6b84b5838248c16fbe2ce67ac6f1ce6f386c34fdd56ce9c7a305",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists when to use it and when not to, such as backend-only changes and CLI tools."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a setup procedure and a step-by-step debugging workflow for UI bugs."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a configuration example and a diagram, but few worked examples of actual test runs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A dedicated section covers security boundaries, profile isolation and constraints on JavaScript execution."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The testing task needs browser access, but the optional attach mode exposes all windows of the user's profile, which goes beyond what most tests need."
+      }
+    }
   }
 }

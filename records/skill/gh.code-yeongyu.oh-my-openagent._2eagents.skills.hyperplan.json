@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:07:00Z",
+    "pushedAt": "2026-12-12T16:24:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v5.1.107",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "720268a551170384c3bf55f1914de52fcf0edb93"
+    "headSha": "1b2d2da687bca6e46c0769e19f65e331be7f1612"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "popularity": [
@@ -46,7 +46,7 @@
     "bodyLines": 446,
     "licenseField": false,
     "metadataTokens": 155,
-    "bodyTokens": 6289,
+    "bodyTokens": 6283,
     "testsShipped": false,
     "readMinutes": 19,
     "toolClasses": 0
@@ -71,7 +71,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specialized planning framework that uses debate to filter out weak assumptions and improve the quality of development tasks.",
+    "reason": "Adds a multi-agent debate stage for planning that CedarLoom does not offer, and it passes its output to a separate plan agent.",
     "tags": []
   },
   "score": {
@@ -172,8 +172,8 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "720268a551170384c3bf55f1914de52fcf0edb93",
-  "instructionHash": "355d80cde0c9ba53e231a78d1d9fc257ef1766df163ee857233beb7b53d02567",
+  "ratedCommit": "1b2d2da687bca6e46c0769e19f65e331be7f1612",
+  "instructionHash": "44369c3ab33ecc7b6fd528e7604c534fad460a7e11ecc86498acccf522a65fb6",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -193,7 +193,7 @@
   },
   "tokens": {
     "metadata": 155,
-    "body": 6289
+    "body": 6283
   },
   "allowedTools": [],
   "codexSupport": true,
@@ -205,15 +205,52 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/hyperplan",
-    "commit": "720268a551170384c3bf55f1914de52fcf0edb93"
+    "commit": "1b2d2da687bca6e46c0769e19f65e331be7f1612"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-23",
+  "itemLastCommit": "2026-12-12",
+  "sinceLastRating": {
+    "commit": "720268a551170384c3bf55f1914de52fcf0edb93",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 5,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
   "summary": {
-    "text": "Hyperplan is an adversarial multi-agent planning plugin that generates project plans by orchestrating five agents to ruthlessly critique and refine proposed strategies.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Adversarial planning skill that has five hostile team members critique each other's findings, keeps only the insights that survive, and hands them to a plan agent to produce an executable plan.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
-    "sourceHash": "21e096d5fc86bde23ec58e2212d936cdc09907e97837887240cafaba89a26106",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "sourceHash": "20bb1577facf5a9f366eb67faa9dfa96f70a55f7a0bb771c3dc6328f4de6b2cf",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers and states that it suits planning that needs maximum rigor and surfacing of weak assumptions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a procedure with a mandatory opening action, named team members with roles, and a final handoff to the plan agent."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows sample attack phrases and a member table, but gives no worked planning example from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists hard preconditions, a degraded roster when a category is unavailable, and refusal when run as the wrong agent."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs team tools and asks the user to edit a configuration file, which goes beyond pure planning but fits its orchestration task."
+      }
+    }
   }
 }

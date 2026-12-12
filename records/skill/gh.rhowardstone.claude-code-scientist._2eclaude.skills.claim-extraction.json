@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured method for literature review and evidence synthesis to support the research capabilities of the agent.",
+    "reason": "Adds literature evidence extraction for scientific review, which the coding workflow capabilities do not cover, while sharing a focus on checked and justified outputs.",
     "tags": []
   },
   "score": {
@@ -210,10 +210,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-01-08",
   "summary": {
-    "text": "This tool assists in identifying and recording specific findings from academic papers by tracking evidence and source details.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides evidence extraction from research papers, with exact quotes, DOIs, page locations and justified confidence scores for each claim. Use it when reviewing literature so that every claim keeps its provenance.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "17fb28f54541fe328aa1ed2953cf049066aa6b32d9d84452d322b76f19a59bf0",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state that it applies when reviewing literature to keep provenance tracking intact."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It lists which paper sections to mine and the required fields and output file, but gives no ordered procedure from start to finish."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a JSON claim structure, a conflict record and an output format example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets a confidence floor and lists anti-patterns, but does not name the skill's own limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The frontmatter requests no tool access, and the task only needs to write a report file."
+      }
+    }
   }
 }

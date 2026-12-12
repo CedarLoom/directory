@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:07:00Z",
+    "pushedAt": "2026-12-12T16:24:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v5.1.107",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "720268a551170384c3bf55f1914de52fcf0edb93"
+    "headSha": "1b2d2da687bca6e46c0769e19f65e331be7f1612"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "popularity": [
@@ -73,7 +73,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a read-only analysis tool that generates reports without modifying any repository state.",
+    "reason": "Shares the one worker per issue idea with CedarLoom but only reports and never acts on GitHub, adding a read-only triage pass beside its merge and fix flows.",
     "tags": []
   },
   "score": {
@@ -174,7 +174,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "720268a551170384c3bf55f1914de52fcf0edb93",
+  "ratedCommit": "1b2d2da687bca6e46c0769e19f65e331be7f1612",
   "instructionHash": "156a3dec81aa0c80614c3a211f282099fe08610aa1c43e4ea5017ced5e68fb50",
   "kind": "skill",
   "frontmatterFields": [
@@ -423,40 +423,40 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/github-triage",
-    "commit": "720268a551170384c3bf55f1914de52fcf0edb93"
+    "commit": "1b2d2da687bca6e46c0769e19f65e331be7f1612"
   },
   "flagLines": [],
   "itemLastCommit": "2026-05-13",
   "summary": {
-    "text": "The github-triage skill fetches open GitHub issues and pull requests to generate evidence-based analysis reports in local files.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "github-triage is a read-only skill that analyzes every open GitHub issue and pull request in parallel and writes evidence-backed reports to a temporary folder. It takes no action on GitHub, so it posts no comments and makes no merges, closes or labels.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "c452477a04febe53e364ec7662679c073a9b71ea7d396ef06855bbb8f3dd3d2d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it triggers on specific phrases like triage or github triage to start analyzing open items."
+        "reason": "The description lists explicit trigger phrases and states the read-only triage purpose."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed multi-phase procedure for fetching items, classifying them and spawning individual subagents."
+        "reason": "Phases 0 to 3 give a numbered procedure covering setup, fetching, classifying and spawning subagents."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes examples of permalink construction and the required file path structure for reports."
+        "answer": "partly",
+        "reason": "It includes code snippets and prompt templates but no worked example of a finished report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly forbids any GitHub mutations and mandates the use of commit SHAs rather than branch names for links."
+        "reason": "It states a zero-action policy, a permalink requirement and handling for large backlogs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It restricts tool use to read-only operations and limits file writes to a specific directory."
+        "reason": "Subagents may use only read commands, Grep, Read, Glob and a Write to the temp report folder."
       }
     }
   }

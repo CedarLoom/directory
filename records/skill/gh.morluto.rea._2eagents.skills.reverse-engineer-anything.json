@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:04:51Z",
+    "pushedAt": "2026-12-12T14:15:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "headSha": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -79,7 +79,8 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds binary, package and runtime reverse engineering, which none of the CedarLoom capabilities cover, beside its repository and audit tools.",
     "tags": []
   },
   "score": {
@@ -177,11 +178,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
+  "ratedCommit": "4acbc17e9058441e635265adefe10b968f2d8fe8",
   "instructionHash": "9830a175095d46a1a5691f1585d7386e749686b2c01118555678394d09f49d40",
   "kind": "skill",
   "frontmatterFields": [
@@ -456,7 +456,7 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/reverse-engineer-anything",
-    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "commit": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "flagLines": [
     {
@@ -465,5 +465,38 @@
       "line": 58
     }
   ],
-  "itemLastCommit": "2026-12-10"
+  "itemLastCommit": "2026-12-10",
+  "summary": {
+    "text": "Reverse engineers native, managed, JavaScript, packaged, firmware and browser targets with the REA toolkit, and builds agent environments of web and Linux desktop apps. Skip it for ordinary source repository analysis.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "409b94a3c6f9cce7bc2861ba08642ac05af1c9caf4b099bf711fb0351ab112ec",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states when to use REA for shipped artifacts or runtime evidence and when to skip it for ordinary source analysis."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a routing order by target type and step-by-step commands for connection, recovery and analysis."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a concrete command for analyzing a JavaScript application and saving the evidence."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as unavailable engines, client approval needs, deadline behavior and prerequisites REA setup does not install."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for many tools, package installs and registration changes, which goes beyond what a single analysis task usually needs."
+      }
+    }
+  }
 }

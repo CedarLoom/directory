@@ -72,7 +72,8 @@
     "writing-assistant"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools.",
     "tags": []
   },
   "score": {
@@ -170,8 +171,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "15b6100ceb38b0cda3c0b8fc8934fa68da520cc7",
@@ -211,5 +211,38 @@
     "commit": "15b6100ceb38b0cda3c0b8fc8934fa68da520cc7"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-04"
+  "itemLastCommit": "2026-12-04",
+  "summary": {
+    "text": "Writes complete Chinese novels of 10 to 50 chapters from scratch, using staged questions, chapter outlines, optional parallel writing and automatic length and quality checks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "8620acecac0a2053091909dc2b1c39caef3223a3d0a94d1a03f56d088691ce4c",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text names the requests that trigger it, such as writing novels, serialized stories, long fiction, or continuing an unfinished novel project."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text lays out ordered phases for initialization, planning, writing mode selection, drafting and validation, each with its own procedure file."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text gives no sample prompts, sample chapters or sample outputs."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It caps repair at three rounds and marks unresolved chapters as needs attention, but it does not state limits on story quality or content."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It runs a local Node script, starts a background viewer and writes novel files, which fits a writing task without broader access."
+      }
+    }
+  }
 }

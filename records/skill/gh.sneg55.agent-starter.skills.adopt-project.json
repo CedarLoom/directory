@@ -69,8 +69,7 @@
     "claude-skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It provides a guided process to retrofit project configurations for agent usage by auditing files and requesting explicit user approval for each proposed change.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -257,10 +256,36 @@
   ],
   "itemLastCommit": "2026-12-04",
   "summary": {
-    "text": "The adopt-project skill audits an existing codebase to identify development patterns and suggests applying agent-starter components such as instructions, lint configurations, and automation hooks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Adds agent-starter patterns to an existing project by auditing it first, then applying only the hooks, skills, instruction files and lint configs the developer approves, merging rather than overwriting.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "f86fe4ae47e8614908ce5e5c786118752e11aea612f38504144ba0c9ed13d35d",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body name the trigger phrases and state that it is for existing codebases, not new projects."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives a phased procedure covering interview, read-only audit, grouped proposals and tiered application."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives sample paths and shell commands for the audit and merge steps, but no complete worked example of an adoption run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets guardrails such as branching before writes, stopping on red tests, defaulting to non-invasive changes when no tests exist, and surfacing convention conflicts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash, Write and Edit are broad, but they are needed to run installers, git commands and merges that the task requires."
+      }
+    }
   }
 }

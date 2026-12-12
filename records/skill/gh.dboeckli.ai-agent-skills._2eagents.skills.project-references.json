@@ -64,7 +64,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a mechanism to search and reference existing codebase conventions to guide development in new tasks.",
+    "reason": "It searches local reference repositories and lists workflow triggers, which the Directory capabilities do not cover beside repository setup and audits.",
     "tags": []
   },
   "score": {
@@ -285,10 +285,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-27",
   "summary": {
-    "text": "This skill helps agents search local copies of developer repositories to identify architectural patterns or workflow configurations. It provides tools to manage these reference projects and report on continuous integration triggers.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Looks up conventions and implementations in locally cloned reference repositories of your own GitHub projects, clones or pulls them through scripts, and lists GitHub Actions triggers across them.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "fbe90c26322809d05b9cf091e04d10bed85d5947cd5000e892c34f6e5b4b1ecc",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body name concrete triggers, such as uncertainty about Helm, Kubernetes, CI or Docker conventions, and requests to clone, update or search references."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered steps for checking the local mirror, asking which project to use, searching file first and citing the source."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Four worked examples cover a Helm convention lookup, cloning a new reference repo, a configuration search and a workflow trigger overview."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that operations on reference projects are read-only, that sync runs only on explicit request and that pulls are refused when local changes exist."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs shell, git and gh access for cloning, pulling and searching, which matches the reference lookup task without edits to the reference projects."
+      }
+    }
   }
 }

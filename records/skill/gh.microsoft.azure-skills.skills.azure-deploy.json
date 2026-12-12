@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specific deployment workflows for Azure infrastructure that sit outside the core maintenance and setup tasks managed by CedarLoom.",
+    "reason": "Adds Azure deployment execution with prerequisite gates and error recovery, which the listed capabilities do not cover beside their own build, review and release flow.",
     "tags": []
   },
   "score": {
@@ -219,10 +219,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-02",
   "summary": {
-    "text": "This item executes deployments to Azure for applications with pre-existing plans and infrastructure files using built-in error recovery.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Runs Azure deployments such as azd up, azd deploy, terraform apply and az deployment for an app that is already prepared and validated, with error recovery and checks before and after. It does not create new applications or infrastructure code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "47827ed4c902eff702be7e362010cc7ed28ce9c0047d099eab66a86b3f472fb1",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to use the skill and names the cases to hand to another skill instead."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered table walks through plan check, pre-deploy checklist, recipe loading, execution, verification and reporting."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Trigger phrases such as run azd up and go live show usage, but no worked example of a full deployment is included."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets prerequisites, forbids manual status changes, requires asking the owner before destructive actions and limits its scope to execution."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The deployment commands and MCP tools fit the task, but subscription listing and role queries reach beyond what deployment strictly needs."
+      }
+    }
   }
 }

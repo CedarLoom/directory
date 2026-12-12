@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the capabilities of the repository by providing specific functions for visual diagram management.",
+    "reason": "Adds Lark whiteboard export and update, a document diagram task that none of the listed CedarLoom capabilities cover.",
     "tags": []
   },
   "score": {
@@ -206,35 +206,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-06",
   "summary": {
-    "text": "This skill enables the querying and editing of Lark whiteboard content.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Lark whiteboard skill for exporting, inspecting and editing whiteboards in Lark cloud documents, including preview images, raw node structures and Mermaid, PlantUML or SVG updates.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "35f0a29420d50ca6c65acccf2aa15beaecd82d6e96e9c78b565b79ec56c7ca1f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides a clear decision table to determine when to view, export or edit whiteboards."
+        "reason": "The skill states that it applies when a user needs to view, export or edit a whiteboard, and it names the adjacent skills for other content."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It includes detailed workflows and shortcuts for performing different types of whiteboard operations."
+        "reason": "It gives a decision table that routes read and write requests to specific shortcuts, plus workflow references for creating and editing boards."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It lists various scenarios like exporting images or updating diagrams with code formats."
+        "answer": "partly",
+        "reason": "The tables map user needs to shortcuts, but the text gives no worked example of a request and its result."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that it does not handle document content, sheets or base integrations."
+        "reason": "It names the out of scope tasks, requires confirmation before a full board rebuild, and asks for a lossy check before SVG edits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses CLI tools and requires reading shared authentication files to manage permissions correctly."
+        "reason": "It needs the lark-cli binary and an npx package for its checks, which fits exporting and updating whiteboards."
       }
     }
   }

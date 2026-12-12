@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill manages specialized conferencing workflows and meeting artifacts that extend beyond general calendar and messenger operations.",
+    "reason": "Adds Feishu meeting domain routing and commands that the plugin does not provide, and shares no session, review or GitHub workflow features with it.",
     "tags": []
   },
   "score": {
@@ -221,10 +221,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-12",
   "summary": {
-    "text": "This tool allows users to manage and query Lark video conferencing data, including meeting records, live session interactions, and meeting minutes. It facilitates tasks such as searching for history, summarizing content, and automating bot participation in meetings.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Routes Feishu video meeting tasks through lark-cli, covering meeting records, notes, transcripts, Minutes files and live in-meeting interaction under either a user or bot identity.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "d7e9b01ffc89a7c8a0d685714efb17e45c6b00264b1a116ee1e4561da35938ba",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the scene list name the meeting tasks and identifiers that trigger each route."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The skill sends the reader to scene manuals for step-by-step procedures, and its own text gives only identity and routing steps."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes bash command examples for querying active meetings and fetching meeting events."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states identity limits, such as never switching identity to force a command to succeed, and invariants about identifiers that cannot be swapped."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the lark-cli binary and can send chat, join meetings and leave them, which goes beyond read-only queries for some tasks."
+      }
+    }
   }
 }

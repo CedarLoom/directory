@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:03:10Z",
+    "pushedAt": "2026-12-12T17:07:42Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.10.37",
+      "tag": "v0.10.39",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "e3e72ab82beafad2f3e13ddec8f21c92c142d9f7"
+    "headSha": "b221a4a7a73a32d8d6f6a6a1a28d05967656e76a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "popularity": [
@@ -41,7 +41,7 @@
     "stars": 99000,
     "starTrend": 0.12,
     "adoption": 9500,
-    "sentiment": 0.85,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 333,
@@ -80,7 +80,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured procedure for migrating React-based video projects to an HTML-based animation framework.",
+    "reason": "Adds a one-way migration path from Remotion source code, which sits beside the session rules, build flow and repository setup the plugin already provides.",
     "tags": []
   },
   "score": {
@@ -88,7 +88,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 95.1,
+    "total": 94.2,
     "parts": [
       {
         "signal": "stars",
@@ -107,7 +107,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 5.1,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -293,10 +293,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-19",
   "summary": {
-    "text": "This skill translates Remotion video composition source code into HyperFrames HTML and GSAP animation code.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Ports an existing Remotion React composition into HyperFrames HTML, one way only. It lints the source for patterns that cannot translate cleanly, then maps timing, sequencing and media onto HyperFrames equivalents, and it declines new builds and non-Remotion sources.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "37aa3c84f740941f8f3cc54f829a0e86fdfae4f98efda6b35e710b8852f897e0",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names explicit migration trigger phrases and lists the cases where it should not run."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow of linting the source, planning the translation and generating the composition files."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It lists sample trigger phrases such as port my Remotion project and migrate from Remotion."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names blockers that stop translation, warnings that drop constructs, and the unsupported reverse and non-Remotion directions."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a lint script and shell commands such as npx catalog searches and a skill update, which reach beyond the file edits the translation itself needs."
+      }
+    }
   }
 }

@@ -8,7 +8,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 89.2,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -33,7 +33,7 @@
       "owner": "revfactory",
       "repo": "harness",
       "score": 88.12,
-      "stars": 9455,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -56,7 +56,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -71,7 +71,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "Open code review performs automated code analysis to identify potential issues and explains the impact of workspace changes or pull requests. It produces detailed line-level feedback and behavior insights using independent model providers and built-in rulesets.",
+      "summary": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
       "fitReason": "A skill for review."
     },
     {
@@ -81,7 +81,7 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59278,
+      "stars": 59300,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -96,7 +96,7 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool enables the host agent to perform code reviews by delegating rule resolution to a local command line utility.",
+      "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
       "fitReason": "A skill for review."
     },
     {
@@ -106,7 +106,7 @@
       "owner": "NevaMind-AI",
       "repo": "memU",
       "score": 79.3,
-      "stars": 14668,
+      "stars": 14669,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -125,8 +125,8 @@
         "sandbox",
         "skills"
       ],
-      "summary": "This skill installs or uninstalls the memU long-term memory system for various AI agents by following host-specific setup guides.",
-      "fitReason": "It adds a persistent memory layer to AI agents by managing the installation and removal of integration binaries and background bridging tasks."
+      "summary": "Installs or removes the memU long-term memory service for the agent running the skill, by adding a helper package and following the host guide it ships with. The guide wires memory recording and retrieval into that agent.",
+      "fitReason": "It adds cross-session personal memory, which CedarLoom does not provide, and it routes the install through a host-specific guide."
     },
     {
       "id": "gh.revfactory.harness.skills.evolve",
@@ -135,7 +135,7 @@
       "owner": "revfactory",
       "repo": "harness",
       "score": 88.12,
-      "stars": 9455,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -148,8 +148,8 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "This skill captures feedback from previous agent task runs to generalize improvements and update the internal configuration of existing agent teams.",
-      "fitReason": "It focuses on refining existing agent logic and workflows based on performance history rather than building or designing new agent structures."
+      "summary": "Evolves an existing agent harness by collecting feedback and run traces, generalizing them into changes for its agents, skills and orchestrator, and recording each change in a history log.",
+      "fitReason": "It adds feedback-driven tuning of existing agent and skill files with a change history, beside the audit and maintenance passes CedarLoom already runs."
     },
     {
       "id": "gh.revfactory.harness.skills.harness",
@@ -158,9 +158,9 @@
       "owner": "revfactory",
       "repo": "harness",
       "score": 87,
-      "stars": 9455,
+      "stars": 9456,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-28T05:19:20Z",
       "archived": false,
@@ -171,8 +171,8 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "Harness allows users to build and maintain custom agent teams and operational skills for specific projects.",
-      "fitReason": "It provides a structured framework for designing, configuring, and managing multi-agent workflows and specialized task instructions."
+      "summary": "Designs a domain-specific agent harness for a project, defining specialized agents, the skills they use, and the execution mode for each workflow. It also audits, syncs and maintains an existing harness.",
+      "fitReason": "Shares agent and skill design and maintenance work with the Directory's audit and sync capabilities, and adds a method for choosing workflow, persistent or subagent execution modes."
     }
   ]
 }

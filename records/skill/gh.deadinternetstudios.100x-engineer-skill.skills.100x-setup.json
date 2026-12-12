@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:54:12Z",
+    "pushedAt": "2026-12-12T17:06:41Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "headSha": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 6300,
+    "stars": 6400,
     "starTrend": 0,
     "adoption": 500,
     "sentiment": 0.6,
@@ -77,7 +77,8 @@
     "windsurf"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It shares the config and judge settings with the Directory's setup and doctor capabilities, and adds the per-job model sorting that they do not cover.",
     "tags": []
   },
   "score": {
@@ -85,11 +86,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 91.07,
+    "total": 91.09,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -175,11 +176,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "15bfc953e806b2921c4501417fe6191ce69e2067",
+  "ratedCommit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c",
   "instructionHash": "98e0ab3a6a16c4586edca55aa441d218361245663941f0a5254caf97122ed3af",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,8 +226,41 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-setup",
-    "commit": "15bfc953e806b2921c4501417fe6191ce69e2067"
+    "commit": "c29637eadd1d714f210b51a2e0442667e8e8bc9c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-10"
+  "itemLastCommit": "2026-12-10",
+  "summary": {
+    "text": "The skill sets up which models, effort levels and judge the 100x tool uses for each job. It asks the owner one question, sorts the answer into jobs and saves the result to the settings.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "fe678664d6e1909726be4ee4a4ab1ae71da7fbf46dd6453da9dc1ce179a9913c",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill says it runs on the setup command or when the owner wants to choose models, effort or the judge, or when a doctor check reports missing settings."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered steps covering the settings read, scope, the one question, sorting the answer and saving the result."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes the exact question text for each app family and sample answers the owner can give."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, such as refusing ids that fail the pattern check and writing no judge command without the owner's yes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs several shell commands across different apps and writes settings files, which goes beyond the single config task it needs."
+      }
+    }
+  }
 }

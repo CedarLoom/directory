@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill adds remote build and test execution for Apple projects to the agent capabilities.",
+    "reason": "It adds remote Xcode build, run and test commands that a build-and-review flow could call, and it does not provide that flow itself.",
     "tags": []
   },
   "score": {
@@ -418,10 +418,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This item provides a command line interface to build, test and run Apple applications on remote infrastructure. It enables developers to perform Xcode operations from any environment by syncing source code to a managed build instance.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Builds iOS and Apple apps on a remote Xcode instance through the lim CLI, runs project commands and XCTest suites there, and works from any environment such as Linux or Windows. It covers Xcode version selection, detached builds, and private network access.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "b6ad7cf9a7e6292e726723da156ea6a44a1e4caf0d0fc2ff72d33a0ab1186420",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description names the triggers, such as building an iOS project, running tests, or shipping a signed IPA, and names the skill to use instead for simulator interaction or Bazel."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives ordered commands for installing the CLI, authenticating, building, selecting an Xcode version, and reading logs."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes many bash examples for build, detached logs, version selection and URL opening."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states limits such as beta Xcode uploads being rejected by Apple, the Debug-only dev server URL, and the Expo flag behavior."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "the work is done through the lim CLI and a few shell commands, and it asks only for the credentials that CLI use requires."
+      }
+    }
   }
 }

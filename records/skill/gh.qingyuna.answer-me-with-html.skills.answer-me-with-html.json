@@ -72,8 +72,7 @@
     "ste100"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds a visualization layer to textual answers by converting structured information into single-page documents.",
+    "label": "not-assessed",
     "tags": []
   },
   "score": {
@@ -294,10 +293,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill generates visual HTML pages from Markdown drafts to explain complex concepts or workflows.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Turns a chat answer into a one-page visual HTML explainer. The model writes a short Markdown draft and a bundled Node script builds the page, with rules for when to offer one.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "aed948987e04be487f82841c282251593040cb93c9428575a2792ba298d59cc5",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and section 1 list clear triggers, such as flows, comparisons, diagnoses and explicit requests for a picture."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Section 2 gives a numbered workflow from listing panels to writing the draft and running one render command."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible text gives no worked example of a draft or a finished page, though the rest of the file is cut off."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names skip cases, a Node 20 requirement, a fallback for sandboxes that block writes, and a ban on hand-written HTML."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a bundled script through Bash and may offer to install Node with the user's agreement, which goes beyond rendering a page."
+      }
+    }
   }
 }

@@ -60,7 +60,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on animation interruption and fluid UI transitions which are outside the core automated maintenance and agent governance flow.",
+    "reason": "Adds a focused check for whether animations can be interrupted, a UI topic that the general audit and maintenance passes do not cover.",
     "tags": []
   },
   "score": {
@@ -200,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill identifies UI animations that block user input or cause visual jumps when triggered repeatedly and provides methods to make them responsive.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Interrupts each animation in an app at its midpoint, finds the ones that jump, restart, ignore clicks or block the page, and fixes their causes. It also rechecks each fix at normal and slowed speed.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "4733e388b6d54990fffded1f9fbf236a5bcb179db05c2a51f314d8e92871225d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and opening section list the exact situations, such as a jump on quick retrigger, a menu that cannot close while opening, and clicks ignored during animation."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the workflow runs in four numbered stages, listing, interrupting, fixing by cause and checking again."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "a sample output table and a cause and fix table are given, but there is no full worked walkthrough of one interruption."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "the hard rules set boundaries such as not removing animations and only clicking through demo data in a local or test environment, and they note where keyframes are acceptable."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs a browser, DevTools and screen recording for interruption testing, which fits the task, and it asks for no broader access such as file writes or network changes."
+      }
+    }
   }
 }

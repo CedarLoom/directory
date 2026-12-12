@@ -7,12 +7,12 @@
       "name": "context-mode",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.5,
-      "stars": 37264,
+      "score": 89.2,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,7 +37,7 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Context Mode is a plugin that offloads tool output to a local SQLite database to reduce the data sent to a coding agent's context window. It uses a sandbox and search index to provide agents only with the specific information they request.",
+      "summary": "Context Mode is a local plugin that runs tool output in a sandbox and stores it in a searchable SQLite index, so only the part an agent asks for enters its context window. It supports 11 coding agents.",
       "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
@@ -49,7 +49,7 @@
       "score": 74,
       "stars": 11071,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T21:47:34Z",
       "archived": false,
@@ -76,8 +76,8 @@
         "modelcontextprotocol",
         "skills"
       ],
-      "summary": "This skill assists in building, modifying, and verifying TypeScript based MCP servers and applications. It follows a structured workflow for developing tools, interactive views, and authentication flows using the framework.",
-      "fitReason": "This skill provides specialized development procedures for the framework, whereas CedarLoom manages the broader agent sessions and automated maintenance."
+      "summary": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
+      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -85,12 +85,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 94.9,
-      "stars": 37264,
+      "score": 94.6,
+      "stars": 37617,
       "licenseClass": "source-available",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -115,8 +115,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This skill automates the release process for a specific software branch by running diagnostic checks, test suites, and deployment workflows.",
-      "fitReason": "It provides a structured release procedure that coordinates testing and workflow monitoring outside of standard agent operations."
+      "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -124,12 +124,12 @@
       "name": "ctx-doctor",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.9,
-      "stars": 37264,
+      "score": 89.6,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -154,8 +154,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This skill verifies that the context mode plugin is installed and operational by displaying its status table.",
-      "fitReason": "It adds a diagnostic tool to ensure the efficiency of context window management."
+      "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -163,12 +163,12 @@
       "name": "ctx-stats",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.9,
-      "stars": 37264,
+      "score": 89.6,
+      "stars": 37617,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T03:31:22Z",
+      "pushedAt": "2026-12-12T16:17:16Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -193,8 +193,8 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "This tool generates a report detailing the amount of context window space saved by filtering tool output.",
-      "fitReason": "It provides usage metrics for context management tools that reduce the data sent to language models."
+      "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
     },
     {
       "id": "gh.zebbern.claude-code-guide.skills.academic-paper-reviewer",
@@ -232,7 +232,6 @@
         "mcp-tools",
         "vscode-extension"
       ],
-      "summary": "This tool simulates an academic peer review process by evaluating submitted research papers across four core dimensions of quality.",
       "fitReason": "A skill for review."
     },
     {
@@ -244,7 +243,7 @@
       "score": 74,
       "stars": 4743,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-12T00:42:22Z",
       "archived": false,
@@ -270,9 +269,7 @@
         "mcp-agents",
         "mcp-tools",
         "vscode-extension"
-      ],
-      "summary": "This skill provides techniques and command sequences for conducting penetration testing and security assessments of Active Directory environments.",
-      "fitReason": "It adds a library of scripts and workflows for red team operations to the agent toolkit."
+      ]
     }
   ]
 }

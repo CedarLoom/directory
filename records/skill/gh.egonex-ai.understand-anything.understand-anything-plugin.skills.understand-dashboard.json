@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-08T08:00:12Z",
+    "pushedAt": "2026-12-12T11:03:44Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.9.8",
       "date": "2026-11-15"
     },
     "archived": false,
-    "headSha": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+    "headSha": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
   "popularity": [
@@ -75,7 +75,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a tool to inspect project structure and relationships through a visual interface that is not part of the core plugin capabilities.",
+    "reason": "Adds a visual dashboard of the knowledge graph, which none of the session, review, repository or maintenance capabilities provide.",
     "tags": []
   },
   "score": {
@@ -176,7 +176,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+  "ratedCommit": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
   "instructionHash": "69560cde006bf94464e4955e01586f0098b8edcb6809c4fd63701d19caa49ea2",
   "kind": "skill",
   "frontmatterFields": [
@@ -571,40 +571,40 @@
   "copyFrom": {
     "repository": "Egonex-AI/Understand-Anything",
     "path": "understand-anything-plugin/skills/understand-dashboard",
-    "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc"
+    "commit": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "flagLines": [],
   "itemLastCommit": "2026-10-14",
   "summary": {
-    "text": "This skill launches an interactive web dashboard to visualize and explore a knowledge graph generated from a codebase.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Launches an interactive web dashboard that visualizes the knowledge graph of the current project or a given project path. It runs a prebuilt viewer for the installed plugin version, or falls back to building and starting a local dev server, then reports a tokenized local URL.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "dc0839ec14506f19f2d83f1efd0e9a3e7725e6294348842dac7e191c16da4923",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The text specifies using the skill to visualize the knowledge graph for a project after analysis."
+        "answer": "partly",
+        "reason": "The skill states what it does but does not say when to pick it, though it notes that a knowledge graph must exist first."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text provides a sequential procedure for locating the dashboard code, building it if necessary, and starting the server."
+        "reason": "It gives numbered steps for resolving paths, checking the graph, launching the viewer or server and reporting the URL."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text includes code blocks and shell commands that demonstrate how to identify directories and start the server."
+        "answer": "partly",
+        "reason": "It shows command snippets and an argument hint, but no worked example of a run."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "The text notes risks like the need for a token, potential network issues, and constraints on port availability."
+        "answer": "partly",
+        "reason": "It names the port fallback, the need to run the analysis first and how to stop the server, but the notes are cut off."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill limits its Bash access to project directory resolution and server management tasks."
+        "reason": "It needs the shell to run the viewer or dev server, and it names no tools beyond that."
       }
     }
   }

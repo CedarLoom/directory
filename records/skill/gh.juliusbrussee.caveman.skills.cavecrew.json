@@ -68,7 +68,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares the function of delegating tasks like code investigation, editing and review to subagents while optimizing token usage.",
+    "reason": "Shares subagent delegation for diff review and small edits with the directory's review and worker capabilities, but adds terse output presets for locating code.",
     "tags": []
   },
   "score": {
@@ -209,35 +209,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-06-14",
   "summary": {
-    "text": "This skill provides three specialized subagent presets that return compressed output to conserve context window space.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Delegation guide for three compressed-output subagents that locate code, make one or two file edits and review diffs, so the main session keeps more context.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "41ccec2691b0ca5f1f85ccf4268f0087d154b782faa3bb39f11162d4c76f1b97",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides a clear table and rule of thumb to decide between using compressed subagents, vanilla agents or the main thread."
+        "reason": "The skill states when to spawn each subagent instead of working inline or using the vanilla agents, with a decision table."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It defines structured output formats and chaining patterns for common workflows like locating, fixing and verifying code."
+        "reason": "It gives a locate, fix and verify chain plus parallel scouting and single-shot edit patterns."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes specific output templates for the investigator, builder and reviewer roles to illustrate the format."
+        "answer": "partly",
+        "reason": "It shows output formats and chaining patterns but no complete worked example from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists specific constraints for task size and file count, warning that the output is cryptic and unsuitable for general feedback."
+        "reason": "A What NOT to do section names the cases where each subagent fails, such as builder on unknown files."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The tool limits its scope to code navigation and editing tasks that align with the defined subagent presets."
+        "reason": "The frontmatter requests no tools and the skill only directs delegation to existing subagents."
       }
     }
   }

@@ -77,7 +77,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides the architectural context and design constraints that an agent must respect when performing maintenance, integration, or development tasks.",
+    "reason": "It supplies the architecture record that the change-control gate, the audit passes and the maintenance passes lack, and it defers gating to change control.",
     "tags": []
   },
   "score": {
@@ -282,10 +282,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-16",
   "summary": {
-    "text": "This skill provides a reference for developers to consult regarding architecture decisions, design invariants, and system constraints when modifying plugins. It documents technical rules for hooks, plugin compatibility, and versioning to ensure changes remain consistent with project requirements.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "The skill records the load-bearing design decisions, invariants and known weak points of the claude-night-market repository, so a design change can be judged against them. Read it before changes that cross plugin boundaries, touch hooks, add skills or bump versions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "ad2253e907da3713c741db3f4b686ea64c5f5bd6279de3e47b91919ebc522317",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state clearly when to read the skill and point gating questions to another skill."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives verification commands and a practical test for extracting shared code, but no ordered procedure for judging a change."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It cites concrete commits, hooks, workflow files and outages as worked examples of each decision."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names accepted weak points, uneven CI coverage and stale figures, and says which records need updating."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The body suggests only read-only git log and rg checks, which fits a reference document."
+      }
+    }
   }
 }

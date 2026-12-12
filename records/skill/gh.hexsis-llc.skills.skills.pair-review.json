@@ -152,7 +152,8 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "c06d7221c25f5c96ac5266aa13a6d0f612342a6a",
@@ -249,10 +250,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-27",
   "summary": {
-    "text": "The pair-review skill allows the agent to collaborate with the user on reviewing GitHub pull requests by managing findings and discussions in a shared local file. It guides the agent to draft comments based on user input and verify proposed fixes before submitting them to the pull request.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides a joint review of a GitHub pull request in which the agent and user agree on findings, the user posts one review as themselves, and later checks whether the author's replies are fixed.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "430922a2a2c93f21c70e492312b5b811119941f14aaf61b5e0c2afd7d17ab1ef",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state the trigger phrases and the case of verifying replies to a review."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered setup steps, a review procedure, a discussion loop, and a drafting and posting process."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes one JSON draft example and the fix-type table, but no full worked session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Hard rules forbid posting before the user agrees, and limit resolving, replying and filing issues to what the user asks for."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs write access through gh to post reviews, resolve threads and file issues, which the task requires, though that access is broad and gated on user approval."
+      }
+    }
   }
 }

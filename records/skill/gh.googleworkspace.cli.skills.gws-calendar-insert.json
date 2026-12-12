@@ -73,7 +73,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds functionality for scheduling calendar events which falls outside the listed repository management and agent coordination capabilities.",
+    "reason": "Adds a Google Calendar event creation command for the gws command line tool, which CedarLoom does not provide.",
     "tags": []
   },
   "score": {
@@ -239,35 +239,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This skill creates new events on a Google Calendar using the command line.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Creates a new Google Calendar event with a title, start and end time, and optional location, attendees and Meet link.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "618a42d0d2000ef31d59db5d16525a3c67b363adc41c00cc669452e1b161ae76",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The documentation explicitly defines the command usage for creating events."
+        "answer": "partly",
+        "reason": "The text says what the command creates but gives no situations for choosing it over other calendar commands."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides the command syntax and mandatory flags for performing the action."
+        "answer": "partly",
+        "reason": "It lists the usage and flags for one command but gives no ordered procedure beyond running it."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes clear command line samples for common scheduling tasks."
+        "reason": "It includes three runnable command examples covering a basic event, an event with an attendee and an event with a Meet link."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It warns that the command modifies calendar data and requires user confirmation."
+        "answer": "partly",
+        "reason": "It names the required flags, the time format and a confirm-before-running caution, but no other risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requests access to the Google Workspace calendar API through the required binary."
+        "reason": "It needs only the gws command to create one event, which fits the task."
       }
     }
   }

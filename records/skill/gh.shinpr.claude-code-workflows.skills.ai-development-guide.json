@@ -71,8 +71,8 @@
     "subagents"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds decision frameworks and logic for auditing instructions and code quality to improve how a developer evaluates implementations during a session.",
+    "label": "overlaps",
+    "reason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes.",
     "tags": []
   },
   "score": {
@@ -211,10 +211,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-24",
   "summary": {
-    "text": "This tool provides a set of technical guidelines, checklists, and anti-pattern detections to support code reviews and development tasks. It helps developers enforce design criteria, trace error causes, and maintain consistent quality standards across projects.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "3a8d0ca0c210526efa3c8c2bb9afa74b1b5e557afe5552bacf3e251a26f7f18b",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says it applies when implementing, reviewing or diagnosing code, so the trigger is stated."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It lists guidelines, criteria and a pattern for handling errors, but gives no step-by-step procedure for a task."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a pseudocode pattern contrasting silent fallback with explicit failure, but no worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states when fallbacks are acceptable and lists review triggers that require design review."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no tool access, only guidance on how to write and review code."
+      }
+    }
   }
 }

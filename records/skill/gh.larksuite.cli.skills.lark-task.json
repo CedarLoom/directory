@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It interacts with the Lark task system to automate task management workflows and task agent operations.",
+    "reason": "It adds Lark Tasks management through the lark-cli tool, which none of the listed capabilities cover, since they focus on GitHub repositories, issues and pull requests.",
     "tags": []
   },
   "score": {
@@ -221,35 +221,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-29",
   "summary": {
-    "text": "This skill provides commands to manage tasks, task lists, and task-related agents within the Lark suite. It enables users to create to-do items, track progress, assign responsibilities, and organize project lists.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Lark task skill that creates and tracks Lark Tasks, task lists, subtasks, attachments and task agents through the lark-cli tool. It also guides command discovery and handles the user's own identity for task queries.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f7c2e58a05d2a6fecfd8a1295d6c6863312ed46d77bb93b09ffd84aed19b051b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly lists scenarios for creating, tracking, managing, and assigning tasks as well as registering agents."
+        "reason": "the description and routing rules state clearly when to create todos, review task lists, track progress or assign work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a strict procedure for command discovery, parameter confirmation, and selecting task groupings."
+        "reason": "it gives a numbered command discovery procedure that runs help, then schema, then the resource method."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes references to specific operational flows and schema usage examples for task sections."
+        "answer": "partly",
+        "reason": "the visible text names schema-first examples in a reference file but shows few inline examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies restrictions on cross-tenant assignments, timing dependencies, and task disambiguation from meeting notes."
+        "reason": "it states rules such as due dates being required for repeat rules and reminders, start times preceding due times, and tenant tokens being unable to add cross-tenant members."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires access to the Lark command line interface and instructs agents to read shared authentication and permission data."
+        "reason": "it needs only the lark-cli binary and a Read of its shared guide, which fits a task-management skill."
       }
     }
   }

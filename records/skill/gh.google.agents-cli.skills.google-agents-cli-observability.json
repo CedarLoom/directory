@@ -69,7 +69,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It assists with the observability of agent deployments by configuring telemetry exports, debugging conversations, and setting up monitoring dashboards.",
+    "reason": "It gives step-by-step guidance for observing agents, including telemetry setup, content retention and quality review, which the plugin's own capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -216,10 +216,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This item provides tools to trace and monitor artificial intelligence agents running locally or on Google Cloud.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Traces and monitors AI agents and OpenTelemetry apps locally or on Google Cloud, covering logs, token and cost tracking, alerts, dashboards, transcript retention and turning production failures into eval cases. It also covers third-party tools such as AgentOps and Phoenix.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "9f2dc9119a9562016adee07a2ac8da45c547172407df981fdbd335615c3d154a",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the opening sections list the concrete tasks that trigger the skill, such as traces, cost tracking, alerts and debugging one conversation."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Numbered setup and verification steps, plus a task table with a done-when condition for each task, guide the work."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Command lines and table entries show what to run, but there are few full worked examples of a session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns about personal data, retention, empty results from a name mismatch, silent exporter failures and the need for explicit approval before changing retention."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs commands, queries telemetry and can run a Terraform apply, but it gates that apply behind an explicit yes from the user."
+      }
+    }
   }
 }

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:04:51Z",
+    "pushedAt": "2026-12-12T14:15:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "headSha": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -78,7 +78,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It defines a process for integrating support for specific binary or firmware file structures into existing analysis tooling.",
+    "reason": "It adds a format guide for reverse engineering tooling beside the audit and maintenance passes, sharing only the habit of bounded and reported changes.",
     "tags": []
   },
   "score": {
@@ -179,7 +179,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
+  "ratedCommit": "4acbc17e9058441e635265adefe10b968f2d8fe8",
   "instructionHash": "62f70cb56604d84b0b1ae9b02534db73cc1bc3c034ea8ca602df05df8cefe2e4",
   "kind": "skill",
   "frontmatterFields": [
@@ -212,40 +212,40 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-artifact-format",
-    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
+    "commit": "4acbc17e9058441e635265adefe10b968f2d8fe8"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "This skill provides instructions for creating or modifying file format parsers for use in artifact inspection and extraction.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides contributors in adding or changing a file format that the artifact inspector recognizes and the extractor unpacks, such as firmware images or compiled program containers. It does not cover provider-backed native analysis.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "d7a26b668eb3099a087159203e4451886d551666aa6a48221fd1f5f6c14f9555",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly states it is for adding or changing file formats that the system recognizes and extracts."
+        "reason": "It states that it applies when adding or changing a file format that the inspector recognizes and the extractor reads."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure including collecting samples, comparing fields, establishing boundaries and listing entries."
+        "reason": "It gives an ordered procedure, starting from the nearest existing format, collecting samples, establishing field layouts and reporting results."
       },
       "examples": {
         "answer": "no",
-        "reason": "It directs users to look at existing formats and samples but provides no concrete code or file examples in the skill document."
+        "reason": "It includes no worked examples, only references to a guide and to sample files that a contributor must gather."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns against including decryption or unpacking mechanisms and emphasizes reporting unknown facts and sample limitations."
+        "reason": "It names limits, including that decryption or recovery of protected content is out of scope without a maintainer decision."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The guidelines focus on data extraction and parsing without requesting excessive system or network permissions."
+        "answer": "partly",
+        "reason": "It names no tool list, so access is implied by the code, tests and docs work it describes, which is reasonable for its task."
       }
     }
   }

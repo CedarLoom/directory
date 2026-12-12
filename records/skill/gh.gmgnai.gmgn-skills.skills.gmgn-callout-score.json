@@ -60,7 +60,8 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds a verdict on external crypto callers that none of the listed capabilities cover.",
     "tags": []
   },
   "score": {
@@ -211,5 +212,38 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Scores a call-out wallet on whether the coins it calls actually run and whether it sells into the attention its own calls create, then returns a follow or don't-follow verdict. It builds on the GMGN call-out data and the caller's per-trade ledger.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "422ef52f71c7ea49de2b2b3057583347202a4a5a75a0cad0f6001a257a943e4e",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists trigger phrases and explicitly separates itself from neighbouring skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure starting with a config check and handle resolution, then scoring steps."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes preset phrases showing the entry sentences it answers."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It has a section stating what it cannot answer and where those questions should go."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Its task needs only gmgn-cli, but it also tells the agent to run network interface and external IP commands for an IPv6 check."
+      }
+    }
+  }
 }

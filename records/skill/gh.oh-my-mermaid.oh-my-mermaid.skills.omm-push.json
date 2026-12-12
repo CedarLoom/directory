@@ -70,7 +70,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds the ability to sync visual architecture diagrams to external cloud storage for sharing.",
+    "reason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features.",
     "tags": []
   },
   "score": {
@@ -225,10 +225,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-23",
   "summary": {
-    "text": "This plugin automates the process of authenticating, linking, and uploading architecture documentation files to a cloud service.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Pushes omm architecture docs to the oh-my-mermaid cloud service after checking login and project link, then reports the result. Use it when asked to push or share architecture docs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "ec3136f9065ca26fc03a781143c275062b7bb936ff88d4aeaf0764d1a184d08e",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the trigger phrases and the situations where the skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for login, linking, pushing and reporting, in a fixed order."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no worked example of a run or sample command output, only message wording."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It lists error cases and stop rules, but does not state what the skill cannot do or what the cloud service limits are."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only Bash to run the omm commands, though the install step is a global npm install."
+      }
+    }
   }
 }

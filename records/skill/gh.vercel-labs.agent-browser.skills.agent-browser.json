@@ -59,7 +59,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized browser automation capabilities that allow agents to interact with websites and desktop applications.",
+    "reason": "Adds browser automation that the Directory's workflow, review and repository-setup capabilities do not cover, and it does not overlap with them.",
     "tags": []
   },
   "score": {
@@ -259,35 +259,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-13",
   "summary": {
-    "text": "This tool provides a command line interface for artificial intelligence agents to perform browser automation tasks like navigating pages, filling forms, and extracting data.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "agent-browser is a skill that stubs out a browser automation CLI for AI agents, pointing to versioned workflow guides for web pages, Electron apps, Slack, QA testing and cloud browsers. It works through Chrome or Chromium over CDP using accessibility-tree element refs.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f46f251c28b68a94b049893980a843afd2e99f1d1bfaac7982875d488f5cf845",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description clearly lists triggers and scenarios where the skill should be applied."
+        "reason": "The description lists many concrete triggers such as opening a site, filling forms and testing web apps."
       },
       "steps": {
-        "answer": "no",
-        "reason": "The text acts as a discovery stub and directs the user to fetch the actual workflow content from the command line tool."
+        "answer": "partly",
+        "reason": "The stub gives commands to load the core guide and specialized skills, but the actual procedure lives in another skill content."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The document provides commands for fetching guides but lacks concrete examples of a browser automation session."
+        "answer": "partly",
+        "reason": "It shows install and skills-get command lines, though no full task example appears in the stub."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It acknowledges that the tool is a CLI and mentions reliance on specific versions and external skill content."
+        "answer": "no",
+        "reason": "The text names no limits or risks of browser automation, such as sites that block automation or credential handling."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The text specifies the tool access as restricted to the agent browser command."
+        "reason": "The only tool granted is Bash limited to the agent-browser command, which matches its task."
       }
     }
   }

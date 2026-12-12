@@ -58,7 +58,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It covers Lark CLI identity, auth and output rules, while CedarLoom's risk classes and refusals are general workflow controls.",
     "tags": []
   },
   "score": {
@@ -199,9 +200,37 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-10-29",
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Shared base rules for the lark-cli skills, covering user and bot identity, login and scopes, the JSON output contract, and confirmation before high-risk writes. It points to reference files for each topic.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
-    "sourceHash": "ad5b0ec905388392e1234917d0cdd986f39e42eb3c13521593839e38be80c954"
+    "sourceHash": "ad5b0ec905388392e1234917d0cdd986f39e42eb3c13521593839e38be80c954",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the reference trigger table name the situations where the skill applies."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives general rules and a reference lookup order, but no step-by-step procedure for a task."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill includes no worked examples of commands or responses."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names risks such as high-risk writes, unsafe file paths and key exposure, but does not state its own limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only the lark-cli binary, which matches the task of running Lark CLI commands."
+      }
+    }
   }
 }

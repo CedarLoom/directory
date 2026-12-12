@@ -270,10 +270,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-26",
   "summary": {
-    "text": "This tool analyzes GitHub Actions cron schedules across multiple repositories to identify overlapping job times and suggests alternative slots to reduce resource contention.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "cron-schedule-planner scans GitHub Actions schedule cron entries across repositories, converts UTC times to a local timezone and reports hourly collisions with redistribution suggestions for CPU-heavy jobs. It is read-only and changes workflows only after confirmation.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "7c10364ae06cf4502c789a6808d36a71ba1a5e698fd30b67095253529962084e",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the body state clearly when to run it, with example user requests."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered steps for choosing scope, running the script and presenting and applying results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Two worked examples show a collision check and a Testcontainers scheduling request."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its heuristic nature, the DST caveat, sparse queue data and the need for an authenticated gh."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs gh and a bash script to read repositories, and it states it never edits workflows, but the script itself is not fully reviewed here."
+      }
+    }
   }
 }

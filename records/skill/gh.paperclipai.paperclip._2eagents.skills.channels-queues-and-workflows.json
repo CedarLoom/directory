@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T10:07:06Z",
+    "pushedAt": "2026-12-12T17:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.1207.0",
       "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2"
+    "headSha": "3f29f871694381317e5806ca8d0ce3834f91014d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
   "popularity": [
@@ -77,7 +77,7 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It provides mechanisms to organize work, manage agent task assignments, and track the status of issues across a project lifecycle.",
+    "reason": "Shares work queue draining and stage handoffs between agents with the per-issue worker flow that CedarLoom starts and tracks.",
     "tags": []
   },
   "score": {
@@ -178,7 +178,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
+  "ratedCommit": "3f29f871694381317e5806ca8d0ce3834f91014d",
   "instructionHash": "9e4d4d3c85f3f45147a268a215bf4e124e6d3b948d07d4d1ec818568c87aeed2",
   "kind": "skill",
   "frontmatterFields": [
@@ -252,40 +252,40 @@
   "copyFrom": {
     "repository": "paperclipai/paperclip",
     "path": ".agents/skills/channels-queues-and-workflows",
-    "commit": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2"
+    "commit": "3f29f871694381317e5806ca8d0ce3834f91014d"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This item coordinates multi-agent workflows and task queues using channels, task status tracking, and dependency management.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Teaches how to set up and run Paperclip channels, task queues, inboxes and multi-agent workflows using leases, handoffs, labels, dependencies and human gates.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "46aa6cf00e73286149b33987b19d930192089b7ddbf4661123d357ce8b3d5747",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It describes using the skill to manage multi-agent work, triage incoming signals, and execute sequenced or parallel workflows."
+        "reason": "It states when each queue and workflow pattern applies, such as single-thread relay or DAG fan-out."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides command line examples and procedures for creating tasks, claiming work, and performing handoffs between stages."
+        "reason": "It gives ordered command sequences for creating, claiming, handing off and blocking tasks."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets demonstrating direct work queues, two-step inbox patterns, and DAG-based task dependencies."
+        "reason": "It includes shell command examples for each queue and workflow pattern."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes risks such as potential concurrency conflicts when managing task states and the need for atomic state transitions."
+        "answer": "partly",
+        "reason": "It mentions lease timing and the force option, but the shown text names no explicit limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It operates via a command line interface and only interacts with issues and task metadata as defined by the user."
+        "reason": "It only calls the pc command line tool for the coordination work it describes."
       }
     }
   }

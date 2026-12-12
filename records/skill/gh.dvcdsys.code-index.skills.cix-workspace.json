@@ -77,7 +77,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill extends the semantic code search platform by adding tools for cross-project scoping and navigation.",
+    "reason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -367,10 +367,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-07",
   "summary": {
-    "text": "This skill provides a research workflow for conducting searches across multiple repositories within a defined workspace. It helps identify relevant projects, locate entry points and plan cross-repository changes for complex tasks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "b699786ace354a6e4d95cd3f90fed0844520c3a8cfcb091331ee291df73fd8ea",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states it applies when a request spans multiple repos and must be loaded explicitly."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered workflow from orienting on the server through repo search, code search and planning changes."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it contrasts good and bad short search queries and shows command lines for each step."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names the need for a populated workspace, server consistency, stale index results and the rule to skip it for single-file fixes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it allows only the cix command line and the Agent tool, which match the search and fan-out tasks."
+      }
+    }
   }
 }

@@ -74,8 +74,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "This skill provides specialized development procedures for the framework, whereas CedarLoom manages the broader agent sessions and automated maintenance.",
+    "label": "overlaps",
+    "reason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself.",
     "tags": []
   },
   "score": {
@@ -214,35 +214,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-26",
   "summary": {
-    "text": "This skill assists in building, modifying, and verifying TypeScript based MCP servers and applications. It follows a structured workflow for developing tools, interactive views, and authentication flows using the framework.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "70d6cc2c0a8a8f5a4b6c800b806ae28881e68e6909f69b6e8a0184f19a8018c0",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists scenarios like building, modifying, debugging, and migrating servers or apps."
+        "reason": "The description and opening paragraph state clearly which tasks trigger it, such as building, migrating or verifying MCP servers and Views."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text provides a clear ordered workflow and a set of core invariants for implementation."
+        "reason": "The Workflow section gives numbered steps from inspecting the project through scaffolding, reading references and validating."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text describes general patterns and architectural rules rather than providing concrete code samples."
+        "answer": "partly",
+        "reason": "It names templates and file layouts, but it includes no worked code examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The guardrails section clearly defines what not to do and lists specific risks to avoid during development."
+        "reason": "The Guardrails section names limits such as not inventing exports, not deploying without request, and not claiming success from a source build alone."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It focuses on code manipulation and verification within the project scope without requesting unnecessary external access."
+        "answer": "partly",
+        "reason": "The text asks for no explicit tool grants, but it assumes scaffolding, editing and running builds, which is reasonable for its task."
       }
     }
   }

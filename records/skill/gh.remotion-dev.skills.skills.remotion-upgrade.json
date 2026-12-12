@@ -52,7 +52,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on dependency management for a specific software library rather than the broad project maintenance or audit capabilities.",
+    "reason": "It adds a dependency upgrade flow for Remotion packages, which the other capabilities such as changelog reading and maintenance passes do not perform.",
     "tags": []
   },
   "score": {
@@ -209,35 +209,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill automates the process of updating the Remotion video framework and its related packages within a project.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Upgrades Remotion and its related packages in a project to one matching version, then refreshes the installed Remotion skills. It uses the Remotion CLI upgrade command when the CLI is installed, and otherwise edits the manifests and runs the package manager.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "c4717ce6beba3a609efc0cf20811acbcb4eef8d19b8a39f07ecb587a43b32ae8",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill explicitly targets projects using the Remotion framework that need to upgrade their dependencies."
+        "answer": "partly",
+        "reason": "The description names the task, Upgrade Remotion and related packages, but gives no explicit trigger conditions for when to run it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure to detect the package manager and execute the appropriate update commands."
+        "reason": "The skill gives a numbered procedure covering inspection, the CLI path, the manual path, skill updates and verification."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes bash commands to perform upgrades and update project skills."
+        "answer": "no",
+        "reason": "It lists commands but includes no worked example of an upgrade run or its output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It mentions skipping steps when the command line interface is available and notes the need to review diffs."
+        "answer": "partly",
+        "reason": "It says to preserve unrelated changes and workspace conventions, but it does not name risks such as breaking changes or failed installs."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The skill limits its actions to package manifest updates and dependency version alignment as required for the task."
+        "answer": "partly",
+        "reason": "It needs a shell and package manager, but the skills update runs with --yes, which skips confirmation for every listed skill."
       }
     }
   }

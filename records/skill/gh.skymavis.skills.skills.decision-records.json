@@ -53,7 +53,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "The item handles records and index generation, which the CedarLoom rules and owner-gated steps touch only loosely; it adds a decision record registry with its own promotion flow beside them.",
     "tags": []
   },
   "score": {
@@ -151,8 +152,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "c1ebc6f804e3d389e71975baedf97c804ff8688d",
@@ -367,5 +367,38 @@
     "commit": "c1ebc6f804e3d389e71975baedf97c804ff8688d"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-11"
+  "itemLastCommit": "2026-09-11",
+  "summary": {
+    "text": "decision-records drafts, promotes, archives and supersedes ADR-style decision records and keeps their index and cross-links generated, through a bundled Python tool. Its skill text is cut off before its promotion mechanics, so checks on that part are not visible here.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "3f6a1d8424df09bd2ad07621b12dcdff7646de28acf72f0a6ee914c5032dad83",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the usage section name the operations and the situations that call for them."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill lists the commands and the stages from draft to accepted to archived with their directories."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the command lines with arguments but gives no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that promotion needs explicit human sign-off and that accepted records may not reference drafts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The tool runs from a script in the repo and can rewrite files and check a git ref, which goes a little beyond writing records."
+      }
+    }
+  }
 }

@@ -63,7 +63,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the analytical capabilities of the agent by performing systematic web structure evaluations and health checks.",
+    "reason": "Adds a website crawl and Google indexing review, a domain the CedarLoom capabilities do not cover, beside its repository and session tooling.",
     "tags": []
   },
   "score": {
@@ -305,10 +305,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "The site-audit skill crawls websites to detect technical issues including broken links, redirect chains, indexing problems and sitemap errors.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Audits a website for technical SEO problems by crawling its pages and checking sitemaps, robots rules, redirects, canonicals, hreflang and Google indexing status. Returns a ranked list of fixes, each with its supporting evidence.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "2fa2fe681001ead021061408ecd33675415d3155ae53f37a17effc7d1b5954c7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and trigger list name the exact situations where the skill applies, such as site audits, crawl errors, indexing issues and post-migration checks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a numbered method with a clear order from checks first through crawling, coverage, site-level checks and page checks."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows concrete commands and sample URLs for crawling and probing, but gives no full worked report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names crawl page caps, rate limits, firewall blocks, unknown results and the need to ask about intentional noindex sections before calling anything an error."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Crawling and fetching pages need network requests and an optional CLI, and it asks the owner for Search Console access rather than requiring it."
+      }
+    }
   }
 }

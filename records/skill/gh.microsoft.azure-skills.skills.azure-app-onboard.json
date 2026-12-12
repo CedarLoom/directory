@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the system by providing specialized infrastructure orchestration and cloud deployment capabilities for Azure environments.",
+    "reason": "It adds Azure deployment planning and infrastructure scaffolding beside the repository setup and pull request flow, which it does not cover.",
     "tags": []
   },
   "score": {
@@ -224,10 +224,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This item automates the end to end onboarding of applications to Azure by analyzing requirements, planning architecture, generating infrastructure code, and performing deployments.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Orchestrates the path from an app idea or existing app to a running Azure deployment, covering service selection, cost estimates, infrastructure code and a pre-deploy approval gate. It runs discovery, architecture, scaffolding and deployment phases, with the owner approving each gate.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "d61309399f0009bbf5bbb8c34e869eb2f6f07d320dfc067bae29a0a64e85e14d",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill lists clear use cases and a set of trigger phrases for when to invoke it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a ten-step sequence with an action and a reference for each step."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it lists trigger phrases but includes no worked example of a session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it has a DO NOT USE list and a When NOT to use table that names the alternative skill for each case."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "deploying resources needs broad Azure CLI and subscription rights that go beyond reading the code."
+      }
+    }
   }
 }

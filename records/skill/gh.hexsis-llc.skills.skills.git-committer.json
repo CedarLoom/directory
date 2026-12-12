@@ -51,8 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It performs tasks related to the automated handling of repository changes by inspecting diffs to create descriptive summaries.",
+    "label": "complements",
+    "reason": "Drafts commit messages from diffs, a step the plugin's build, review and pull request flow does not cover.",
     "tags": []
   },
   "score": {
@@ -191,10 +191,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-02-08",
   "summary": {
-    "text": "This tool generates short commit messages that follow conventional patterns based on the changes in a repository.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Generates one line conventional commit messages from a git diff, covering staged, unstaged and untracked files.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "11116fd604677469310d8bcd121663724eef237ce2367cb486be2e85b0f55835",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The text says what the skill produces but does not say when to invoke it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure for gathering changes, reading recent history and writing the message."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill includes no example commit messages or sample output."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits, such as very large diffs or binary files, beyond a rule to split changes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only runs read-only git commands plus cat and sed to inspect untracked files, which fits the task."
+      }
+    }
   }
 }

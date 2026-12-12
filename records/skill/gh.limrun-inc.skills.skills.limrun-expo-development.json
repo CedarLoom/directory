@@ -59,7 +59,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specialized workflows for mobile development environments that extend the core agent task management capabilities.",
+    "reason": "Adds Expo dev client build, install and Metro steps for remote Limrun devices, which the plugin's session, review and GitHub capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -571,10 +571,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill enables the development of Expo and React Native applications on the Limrun platform. It manages the configuration, remote building, and testing of development clients on emulators and simulators.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guides preparing and running Expo and React Native apps on remote Limrun iOS simulators and Android emulators, using a dev client build so JavaScript changes load through Metro without repeated native rebuilds.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "623bc107a97435aad715624147f2265bd91209d171720d8be8be1a3e63b1a62b",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section state the cases to use it, such as an Expo dev build, Metro tunnel, or running an app on a remote simulator."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering app checks, dev client setup, asset reuse or fresh builds, device creation, and starting Metro."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete shell commands for each stage, such as lim ios create, lim gradle build and npx expo start."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names conditions that change the flow, such as stale assets after native changes, the Android reverse tunnel, and simulator inactivity timeouts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs shell access to the lim CLI, npx and git, which the device build and Metro workflow requires."
+      }
+    }
   }
 }

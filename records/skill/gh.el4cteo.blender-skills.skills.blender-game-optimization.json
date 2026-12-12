@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 5700,
+    "stars": 5800,
     "starTrend": 0,
     "adoption": 550,
     "sentiment": 0.55,
@@ -76,7 +76,8 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Blender game asset budgeting, LOD generation and collision planning, which none of the listed capabilities cover.",
     "tags": []
   },
   "score": {
@@ -84,11 +85,11 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 90.47,
+    "total": 90.5,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.17,
+        "points": 9.2,
         "max": 10
       },
       {
@@ -174,8 +175,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
@@ -237,5 +237,38 @@
     "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Guides reduction of triangle count, draw calls and texture memory for Blender game assets. It measures budgets for mobile, web, VR, console or desktop, builds static LODs, and plans collision proxies and instancing.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "d11bc288afbbbe78287238c1c44199706c81572cd78d0999cbe9a863f62627f0",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and opening section name the tasks such as measuring budgets, cleaning meshes and making LODs."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the LOD section gives numbered steps and the cost section gives ordered actions."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes runnable command lines for measuring a baseline and building LODs, plus a budget table."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states that estimates ignore instancing, batching and compression, and that LOD copies are static snapshots."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "the commands run Blender scripts that can edit and save the source file, which goes beyond read-only analysis."
+      }
+    }
+  }
 }

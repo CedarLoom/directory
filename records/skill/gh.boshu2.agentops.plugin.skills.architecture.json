@@ -71,7 +71,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides design analysis and architectural proposals as a judgment layer for development tasks.",
+    "reason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs.",
     "tags": []
   },
   "score": {
@@ -225,10 +225,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-10",
   "summary": {
-    "text": "This tool identifies structural friction in a codebase and suggests interface or module boundary changes to simplify development.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "31dcd20ba45de276c69e1acf564cbc45f94ff3921acd6064ab7030d5ed5ca1d8",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states it applies when a change spreads across modules or a boundary is unclear."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered procedure runs from naming the pain through locating friction, designing alternatives, planning test moves and ranking proposals."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives a proposal template and before and after sketch fields, but the visible text has no worked example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states it is read-only, makes no code edits, and sends behavior changes and single transformations to other skills."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The Authority section limits it to reading source, docs and Git history, with no file, branch or worktree changes."
+      }
+    }
   }
 }

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 38000,
-    "starTrend": 0.65,
+    "starTrend": 0.66,
     "adoption": 3500,
     "sentiment": 0.65,
     "release": true,
@@ -80,7 +80,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool offers a structured methodology for identifying and chaining security vulnerabilities, building upon general agent instructions to guide red-team activities.",
+    "reason": "Adds a security testing workflow with local tool paths, which the listed capabilities of reviewing, pull requests and repository upkeep do not cover.",
     "tags": []
   },
   "score": {
@@ -737,10 +737,36 @@
   ],
   "itemLastCommit": "2026-11-27",
   "summary": {
-    "text": "This skill provides a systematic framework for conducting bug bounty hunting and web security vulnerability research.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Runs the full bug bounty workflow from recon through reporting and points to local paths for tools, wordlists and clones such as SecLists, ffuf and dalfox. Covers web, API, OAuth and LLM security testing, bug chaining and finding validation.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "9facdd031e467e22ba0c4178957571c3b643b924d71415bf76bfdae6e2717d5b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states the trigger clearly and separates it from the general bug-bounty skill for workflow routing without local tooling."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text lays out a five stage pipeline and a six step cluster hunt protocol with clear order."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes worked chain examples, one for an S3 bucket to OAuth flow and one for a chatbot stored XSS case."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets kill rules and warns against over-relying on automation, but the visible part names few explicit scope or legal limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The frontmatter declares no tool list and the visible text only names local tool paths, so the access it needs cannot be confirmed."
+      }
+    }
   }
 }

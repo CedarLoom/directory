@@ -73,7 +73,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the capabilities of the system by providing read access to calendar scheduling information.",
+    "reason": "Adds a read-only calendar lookup that none of the plugin's workflow, repository or session capabilities provide.",
     "tags": []
   },
   "score": {
@@ -244,35 +244,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This tool lists upcoming events from Google Calendar across all user calendars with options to filter by date range or specific calendar.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Lists upcoming events from all Google Calendar calendars for today, tomorrow, this week or a set number of days. It is read-only and can filter by calendar or timezone.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f562eca0fd31d03f8b0dbf56361bcaf49e8b448efc4a438ca8842da43004189c",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It specifies that it is for showing upcoming events."
+        "reason": "The skill states clearly which time ranges it shows, such as today, tomorrow, this week or a number of days ahead."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a command and a list of flags to configure the view."
+        "answer": "partly",
+        "reason": "It gives a single usage command and a flag table, but no multi-step procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It lists multiple commands showing various filter options."
+        "reason": "It includes five runnable command examples covering the main flags."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It clarifies that the tool is read only and cannot modify events."
+        "answer": "partly",
+        "reason": "It states that it is read-only and queries all calendars by default, but it names no rate, permission or account limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only requests the permissions needed to list calendar entries."
+        "reason": "It needs only the gws command to run a read-only calendar query, which fits its task."
       }
     }
   }

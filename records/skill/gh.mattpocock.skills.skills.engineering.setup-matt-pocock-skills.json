@@ -56,8 +56,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds metadata and guidance files that other agent skills use to interact with the repository issue tracker and documentation.",
+    "label": "overlaps",
+    "reason": "It shares with the Directory's repo setup capability the work of writing agent instructions and label names, but it covers only the tracker, labels and docs layout.",
     "tags": []
   },
   "score": {
@@ -216,35 +216,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This skill creates configuration files and documentation to prepare a repository for automated engineering workflows.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Scaffolds per-repo configuration for engineering skills by setting up the issue tracker, triage label names and domain doc layout. Run it once before first use of the other engineering skills.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "2b3d18fc45536ad3ffa91c540483710150590566a47045989b570e38b10d2825",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly instructs users to run it once before utilizing other engineering skills."
+        "reason": "It states that it runs once before first use of the other engineering skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The process involves a clear multi-step flow of exploration, presentation, confirmation, and file creation."
+        "reason": "It gives a numbered process of explore, present and ask, confirm and edit, write and done."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text describes the process and templates but provides no concrete examples of interaction."
+        "answer": "partly",
+        "reason": "It includes a draft block template and a sample label override, but no worked run-through."
       },
       "limits": {
-        "answer": "no",
-        "reason": "It does not explicitly list its risks or functional constraints in a dedicated section."
+        "answer": "partly",
+        "reason": "It names skip conditions and forbids overwriting user edits, but it does not spell out risks of label creation."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It limits its operations to reading repository state and writing specific configuration files as requested."
+        "answer": "partly",
+        "reason": "Besides editing docs it runs git reads and creates labels on the tracker with gh or glab, which goes beyond writing local files."
       }
     }
   }

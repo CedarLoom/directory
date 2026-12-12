@@ -69,8 +69,8 @@
     "openclaw-security"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It adds runtime security enforcement and vulnerability scanning to prevent unauthorized actions which the default system does not fully address.",
+    "label": "overlaps",
+    "reason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
     "tags": []
   },
   "score": {
@@ -294,10 +294,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-21",
   "summary": {
-    "text": "Reins enforces security policies and restricts destructive operations by monitoring agent tool usage.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "05cc8eea0a408cd688b78859c04e9e71c249358d0830487906c16ba80545bb7d",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists specific triggers such as blocked commands, deletions, credentials, MCP access and network requests."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a hook exit table, a required response procedure for blocks and a CLI reference with ordered commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample block message and a sample JSONL audit entry showing the expected format."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It explains the merge order and the fallback to cached policies when the cloud is unreachable, but it does not name the item's own coverage limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It installs hooks into settings, installs a global package and reads a cloud API key, which goes beyond advice and needs the owner's consent."
+      }
+    }
   }
 }

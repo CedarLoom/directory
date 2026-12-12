@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill provides specialized file content manipulation that extends the broader file management capabilities offered by the general drive utility.",
+    "reason": "Adds Lark Drive Markdown file handling, which none of the listed capabilities cover, beside the session, review and repository tooling.",
     "tags": []
   },
   "score": {
@@ -211,10 +211,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-15",
   "summary": {
-    "text": "This skill enables the management of native Markdown files stored within the Lark cloud drive. It provides commands for users to view, create, edit, upload, and compare the content of these files.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Lets an agent view, create, upload, edit and compare native Markdown files stored in Lark Drive through the lark-cli tool. Plain local Markdown work and Docx imports are handled by other tools.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "59e3cbee2600278b60dacdd6972664e8e83ee7e26a0a8357024b9142e633781e",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to use the skill and explicitly excludes plain local Markdown files, Docx imports and general Drive management."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a routing list and command choices for each task, but no single ordered procedure from start to finish."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes bash examples that contrast an unescaped regex pattern with a correctly escaped one for the patch command."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, including the required md suffix, the non-atomic patch behaviour, the ban on empty results and the retry rules."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the lark-cli binary and the Lark identity that each Drive task requires, with no broader access requested."
+      }
+    }
   }
 }

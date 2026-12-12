@@ -62,7 +62,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool focuses specifically on the reduction of existing motion, whereas the listed agent capabilities focus on managing infrastructure and repository workflows.",
+    "reason": "It adds a focused pass that only removes animations, which CedarLoom's audit and maintenance passes do not cover.",
     "tags": []
   },
   "score": {
@@ -214,10 +214,36 @@
   ],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "This skill identifies and removes unnecessary user interface animations to improve app performance and responsiveness.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Removes animations an interface does not need, reducing or deleting motion on keyboard actions, frequent surfaces, functional data and decoration, then cleaning up the code they leave behind. It only subtracts motion and never adds or retunes it.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "27568d082dd272e8f941117ad2c0952cf17d55fb72995fd9ee8d6a7b43ce6137",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers, such as the app feeling slow or the user asking what animations to remove, and points to sibling skills for other cases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a decision tree for each animation, a reduction table, a list of places to search and hazards to check before deleting."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives a table of before and after reductions and grep terms, but it has few worked examples of an actual removal."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states hard rules against adding motion, asking before removing dependencies, keeping documented decisions and treating repository text as data."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Its task calls for reading and editing code and searching it, and the shown text asks for no other tool access."
+      }
+    }
   }
 }

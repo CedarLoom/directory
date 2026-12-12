@@ -71,7 +71,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides templates and layout tools for building web based slide decks that integrate animations and speaker views.",
+    "reason": "It adds slide deck generation, which the Directory's workflow capabilities do not cover, and shares the habit of asking the owner questions before acting.",
     "tags": []
   },
   "score": {
@@ -169,7 +169,8 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "93d21bf4a73a851907a6eb00acbf30618236667a",
@@ -332,10 +333,36 @@
   ],
   "itemLastCommit": "2026-10-30",
   "summary": {
-    "text": "This skill generates a single file HTML presentation with support for magazine or Swiss international design styles.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Generates single-file HTML slide decks with horizontal page turning in either an editorial magazine style or a Swiss style. It adds a presenter view, audience screen sync and speaker notes, and asks clarifying questions before building.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "45a640539fbca06dae991b5e1ec51ebd1c28c9eac15a5dc4db24862c5a8a3596",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill lists suitable scenarios such as live talks and product launches, and unsuitable ones such as dense tables and collaborative editing."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered workflow from an update check through requirement clarification, outline planning and building the deck."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it includes outline tables and a narrative arc template but no complete worked example deck."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names unsuitable scenarios and notes that the output is static HTML without multi-person editing."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it runs only git fetch and pull inside its own folder, and the pull waits for the user's confirmation."
+      }
+    }
   }
 }

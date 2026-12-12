@@ -56,8 +56,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It focuses on evaluating past performance to suggest updates to project documentation and automated checks.",
+    "label": "overlaps",
+    "reason": "Shares its aim of tightening agent instructions and checks with the audit capability, but it works on one past session rather than running maintenance passes.",
     "tags": []
   },
   "score": {
@@ -200,35 +200,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-24",
   "summary": {
-    "text": "This skill guides the analysis of past coding sessions to identify improvements for the development environment.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides a retrospective on a past coding session and proposes ranked fixes to the agent's environment, such as checks, coding rules, navigation pointers and instruction files.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "67c1decf09c335a802b72885adb7b475485d3803636c70053467d99fb0a508bc",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific criteria such as navigation delays or agent errors for triggering a retrospective."
+        "reason": "Each candidate category states when to use it, and the skill is invoked only when the user asks for it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lists clear procedural steps including information gathering and evaluation categories."
+        "reason": "It gives a numbered procedure that reads the sources, looks for candidates in fixed categories and then presents them in order of severity."
       },
       "examples": {
         "answer": "no",
-        "reason": "It defines categories of improvement but lacks concrete examples of the final output."
+        "reason": "The text includes no worked examples of a retrospective or of the candidates it should produce."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It acknowledges context pressure differences between implementation and review roles."
+        "answer": "partly",
+        "reason": "It sets a few boundaries, such as the review agent owning coding standards and a 1,000 line threshold for the standards file, but it names no general limits on scope or risk."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requests only the necessary ability to read session logs and repository files."
+        "reason": "It needs only the Skill tool plus reading session logs and repository files, and it asks for no write access to carry out its task."
       }
     }
   }

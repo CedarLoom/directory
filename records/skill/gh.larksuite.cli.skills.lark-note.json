@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It ensures that older configuration references are redirected to the current meeting management functionality.",
+    "reason": "It adds a redirect for an older skill name beside the Lark meeting skill and shares no workflow with the CedarLoom capabilities listed.",
     "tags": []
   },
   "score": {
@@ -200,35 +200,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-21",
   "summary": {
-    "text": "This skill provides backward compatibility by routing all requests intended for a legacy note tool to the meeting skill.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "A legacy compatibility entry for the lark-note name that does no work itself and instead directs the agent to read and follow the lark-meeting skill for every request.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "074093d07f3d218cc56a386162f2f278cbc57f774b83993c0c76a9c2e66a3ffc",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly states to use this skill only when users or configurations require it."
+        "reason": "The description says it applies only when the user or upstream configuration explicitly names lark-note."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It instructs to read the documentation of the meeting skill and follow its provided procedures."
+        "answer": "partly",
+        "reason": "It gives one step, reading the lark-meeting SKILL file and following its routing, but no further procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It provides no concrete examples of how to invoke the tool or handle tasks."
+        "reason": "The text includes no examples of requests or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that the skill does not process any business logic itself and is only for compatibility."
+        "reason": "It states that it exists only for compatibility and does not handle business requests directly."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires access to the meeting skill and a specific command line binary as defined in its metadata."
+        "answer": "partly",
+        "reason": "It needs the lark-cli binary and only reads a file, so the required binary goes beyond what a redirect needs."
       }
     }
   }

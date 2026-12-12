@@ -59,7 +59,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This item adds specialized spreadsheet management capabilities to the agent beyond its base task orchestration functions.",
+    "reason": "Adds spreadsheet editing commands for Lark Sheets that CedarLoom does not provide, such as charts, pivot tables and formula checks.",
     "tags": []
   },
   "score": {
@@ -227,10 +227,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-15",
   "summary": {
-    "text": "This item provides commands to manage and manipulate spreadsheets including data entry, formatting, formula application, and visualization.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Skill for creating and editing Lark spreadsheets through the lark-cli tool, covering sheet structure, cell reads and writes, formulas, charts, pivot tables, filters, conditional formatting, and import or export of Excel and CSV files.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "20abcb9b0fcf53e9b7d9c4f0e66baa6d2925bc7e19b501ebfb3b83d6fee2dc77",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states that it applies to creating or editing tables, statistics, charts, formulas and financial modeling, and it routes Base and Drive searches to other skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives a scene-to-command table with a required Read step before each action and a numbered set of editing rules."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The command table shows the correct call forms for each task, but the visible text includes no full worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The text names routing exceptions, marks high-risk commands, requires reading the shared auth guide first and requires read-back checks after writes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill needs only the lark-cli binary and its sibling shared skill, which matches the spreadsheet task it performs."
+      }
+    }
   }
 }

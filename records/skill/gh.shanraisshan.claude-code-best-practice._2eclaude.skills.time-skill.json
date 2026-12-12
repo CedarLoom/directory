@@ -73,7 +73,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specific time reporting function that works alongside the automated task management and repository maintenance capabilities of the agent.",
+    "reason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide.",
     "tags": []
   },
   "score": {
@@ -213,35 +213,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-12",
   "summary": {
-    "text": "This skill retrieves and displays the current date and time in Pakistan Standard Time.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "bdb0d1926aeccfe845185c2ef7287d85594b4f9f581a8d6171dc98678ea7719f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly defines the triggers for using the skill based on user requests regarding Pakistan time."
+        "reason": "The description states it applies when the user asks for the current time, Pakistan time or PKT."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The provided instructions detail the specific bash command and output format required to perform the task."
+        "reason": "The skill gives two numbered steps, one to run the date command and one to show the result in a set format."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text includes a template showing the exact format the output must follow."
+        "answer": "partly",
+        "reason": "It shows an output template with placeholders but no worked example with real values."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not mention potential constraints such as network issues or server timezone configuration conflicts."
+        "reason": "The text names no limits, risks or failure cases, such as a missing date command or a non-Unix shell."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only requires access to the system date command which is necessary for its function."
+        "reason": "It asks only to run one date command, which is the minimum shell access the task needs."
       }
     }
   }

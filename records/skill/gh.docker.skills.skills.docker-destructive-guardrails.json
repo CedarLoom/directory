@@ -68,7 +68,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds a Docker-specific policy for destructive commands that CedarLoom's risk classes and owner confirmation rules do not cover.",
     "tags": []
   },
   "score": {
@@ -209,10 +210,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
   "summary": {
-    "text": "This skill mandates explicit user confirmation before executing potentially destructive Docker CLI commands that remove or clear system resources.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Guardrail skill that makes the agent state what a destructive Docker command would delete and get confirmation first, with a narrow exception for low-risk container removal. It also indexes destructive commands owned by other Docker skills.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "e84102d95385867f1fe1c540479a0d02cb146d41bdffdf4ee1740e35147f3856",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the When to use section list clear triggers, including vague requests like clean up and reset."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a confirm-before-running rule and tiers, but no numbered procedure for carrying out the check."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible text lists commands and flags but shows no worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what it excludes, such as Compose-specific commands and non-Docker operations, and it points to other skills."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It declares no tool access in its frontmatter and only guides when Docker commands should run."
+      }
+    }
   }
 }

@@ -61,7 +61,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for managing Apple account resources and automated store distribution workflows not covered by the current CedarLoom toolset.",
+    "reason": "It adds Apple Developer and App Store Connect credential and upload management, which none of the listed capabilities cover, though it also requires the owner to approve key saving and store changes.",
     "tags": []
   },
   "score": {
@@ -231,10 +231,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-05",
   "summary": {
-    "text": "This extension manages Apple Developer and App Store Connect resources including credentials, API keys, bundle IDs, and provisioning profiles. It enables authorized builds to perform cloud signing and app uploads to the App Store.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Manages Apple Developer and App Store Connect credentials and resources through the Limrun CLI, including sign-in, saved API keys, bundle IDs, profiles and App Store uploads. Use it for Apple store login and signing credentials, not simulator login or ordinary Limrun login.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "3d68b0ad511242f9ab85a33d6b0ae7a2fcb5f3ebf0a29deadfa993744f0709ac",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states it is for Apple store login, signing credentials or App Store Connect resources, and not for simulator login or ordinary lim login."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering checking saved secrets, signing in, saving a key, and uploading a build."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command lines for listing secrets, signing in, creating a key, uploading and deleting a secret."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as sign-in not authorizing key saves or uploads, the ADMIN role requirement, and that revoking a key cannot be undone."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for secret write, delete and key revocation rights, which go beyond what a read-only check of saved credentials would need."
+      }
+    }
   }
 }

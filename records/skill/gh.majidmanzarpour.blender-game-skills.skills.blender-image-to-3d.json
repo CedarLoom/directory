@@ -53,7 +53,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a Blender asset pipeline with its own build scripts and review renders, which none of the directory's capabilities cover.",
     "tags": []
   },
   "score": {
@@ -151,8 +152,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "f5a1a73aad4a75911185df76dcafd60b1a506c6d",
@@ -298,5 +298,38 @@
     "commit": "f5a1a73aad4a75911185df76dcafd60b1a506c6d"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-24"
+  "itemLastCommit": "2026-09-24",
+  "summary": {
+    "text": "Builds a game-ready 3D asset in Blender from reference images through gated phases that compare rendered evidence against the reference. It covers modelling, validation, baking, GLB or FBX export and reimport, using bpy scripts and manifests.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "73f800d5ab15755a349ef254cb929eab9cfd37339e08a76dafb2f8d3c134fde6",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies whenever a user supplies a reference image and wants a 3D or game asset made from it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It sets out numbered phases, a gate protocol with render and measure steps, and a fixed brief structure to fill in first."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command lines, script tables and a brief template, but the visible text has no worked example of a finished asset."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, including inferred dimensions, per-view deviation ceilings, the Blender version range and the GPU requirement on headless Linux."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs Blender headless and can use an optional live session, which fits a modelling task but still needs broad command execution."
+      }
+    }
+  }
 }

@@ -86,7 +86,7 @@
       "owner": "revfactory",
       "repo": "harness",
       "score": 88.12,
-      "stars": 9455,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -109,6 +109,43 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 81.84,
+      "stars": 452,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-11-29T04:29:51Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-harness",
+        "agent-plugins",
+        "agent-skills",
+        "agentic-coding",
+        "agentic-engineering",
+        "antigravity",
+        "bounded-autonomy",
+        "claude-code",
+        "claude-code-plugin",
+        "claude-code-plugins",
+        "claude-code-skills",
+        "codex",
+        "context-engineering",
+        "github-copilot",
+        "harness-engineering",
+        "loop-engineering",
+        "openai-codex",
+        "skills",
+        "spec-driven",
+        "spec-driven-development"
+      ]
+    },
+    {
+      "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
+      "kind": "skill",
+      "name": "migration",
+      "owner": "dryforge-ai",
+      "repo": "dryforge-plugin",
+      "score": 83.34,
       "stars": 452,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -138,47 +175,8 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "This tool executes a project plan by performing tasks and verifying them with tests.",
-      "fitReason": "It runs the build and fix flow for tasks and uses subagents for parallel work as specified in the provided repository orchestration rules."
-    },
-    {
-      "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
-      "kind": "skill",
-      "name": "migration",
-      "owner": "dryforge-ai",
-      "repo": "dryforge-plugin",
-      "score": 83.34,
-      "stars": 452,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-11-29T04:29:51Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-harness",
-        "agent-plugins",
-        "agent-skills",
-        "agentic-coding",
-        "agentic-engineering",
-        "antigravity",
-        "bounded-autonomy",
-        "claude-code",
-        "claude-code-plugin",
-        "claude-code-plugins",
-        "claude-code-skills",
-        "codex",
-        "context-engineering",
-        "github-copilot",
-        "harness-engineering",
-        "loop-engineering",
-        "openai-codex",
-        "skills",
-        "spec-driven",
-        "spec-driven-development"
-      ],
-      "summary": "This skill converts an existing codebase into a structured documentation layer designed to guide future agent interactions.",
-      "fitReason": "It adds a setup utility that captures project intent and constraints into a standardized format for subsequent agent use."
+      "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
+      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
     },
     {
       "id": "gh.revfactory.harness.skills.evolve",
@@ -187,7 +185,7 @@
       "owner": "revfactory",
       "repo": "harness",
       "score": 88.12,
-      "stars": 9455,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -200,8 +198,8 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "This skill captures feedback from previous agent task runs to generalize improvements and update the internal configuration of existing agent teams.",
-      "fitReason": "It focuses on refining existing agent logic and workflows based on performance history rather than building or designing new agent structures."
+      "summary": "Evolves an existing agent harness by collecting feedback and run traces, generalizing them into changes for its agents, skills and orchestrator, and recording each change in a history log.",
+      "fitReason": "It adds feedback-driven tuning of existing agent and skill files with a change history, beside the audit and maintenance passes CedarLoom already runs."
     },
     {
       "id": "gh.revfactory.harness.skills.harness",
@@ -210,9 +208,9 @@
       "owner": "revfactory",
       "repo": "harness",
       "score": 87,
-      "stars": 9455,
+      "stars": 9456,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-28T05:19:20Z",
       "archived": false,
@@ -223,8 +221,8 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "Harness allows users to build and maintain custom agent teams and operational skills for specific projects.",
-      "fitReason": "It provides a structured framework for designing, configuring, and managing multi-agent workflows and specialized task instructions."
+      "summary": "Designs a domain-specific agent harness for a project, defining specialized agents, the skills they use, and the execution mode for each workflow. It also audits, syncs and maintains an existing harness.",
+      "fitReason": "Shares agent and skill design and maintenance work with the Directory's audit and sync capabilities, and adds a method for choosing workflow, persistent or subagent execution modes."
     }
   ]
 }

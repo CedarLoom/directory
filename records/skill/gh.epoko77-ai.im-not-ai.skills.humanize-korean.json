@@ -76,7 +76,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill enhances the quality of written output by applying linguistic refinement and stylistic adjustments to text generated during agent tasks.",
+    "reason": "Adds a Korean prose rewriting skill that none of the listed session, repository or GitHub workflow capabilities cover.",
     "tags": []
   },
   "score": {
@@ -233,10 +233,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill rewrites AI-generated Korean text to sound natural by identifying and removing common machine-like patterns and awkward phrasing while preserving original meaning. It uses an orchestration process to adjust rhythm and style based on the complexity of the input text.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Rewrites Korean text that reads as AI-written so it sounds more like human writing, changing style, rhythm and wording while keeping the content. It detects many AI tell patterns and picks a light, standard or heavy path based on the text.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "00bc0fd002933d616c258e015f41a2818664f71bf9df436abee48978b0b86651",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists trigger phrases and states which neighbouring tasks, such as spelling fixes, translation and new writing, belong to other skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill sets out phases, a run identifier and explicit rules for choosing the route from the user's request and the routing hint."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The shown text lists trigger phrases but gives no worked input and output example of a rewrite."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The skill states that content must not change, that adding or removing content is out of scope, and that a rewrite is rolled back when a key idea is lost."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The skill runs shell commands and writes run folders, which the rewriting itself needs only in part, since the core task is text editing."
+      }
+    }
   }
 }

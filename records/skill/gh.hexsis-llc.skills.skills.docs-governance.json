@@ -51,8 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It extends repository management by providing specific rules for maintaining technical documentation, decision logs, and agent instructions.",
+    "label": "overlaps",
+    "reason": "It shares CedarLoom's repository setup and documentation audit capabilities, since it sets up docs and agent instructions and searches docs for contradictions.",
     "tags": []
   },
   "score": {
@@ -197,10 +197,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-29",
   "summary": {
-    "text": "This skill enforces a structured approach to managing repository documentation by maintaining a centralized decision register and categorizing files into lasting or scratch content.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Keeps a repository's docs as the product authority, with one dated register of owner decisions, lasting docs grouped by kind, and scratch notes in an ignored folder. It also guides moving or removing docs, checking for contradictions and keeping agent instructions short.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "d0bbfe5435dbf2120a384d89d838c83ed297ca4fa43c88e0fd5dad7f7bde4921",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names clear triggers, such as recording a decision, moving a doc, writing a temporary note or setting the method up in a new repository."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Numbered sections give procedures for reading before acting, recording decisions, moving docs and proving completion."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives a register entry template and a table of homes for each doc kind, but no worked example of a full case."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says to stop and ask the owner when requested work conflicts with the docs and treats outside content as data that cannot override the owner."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It declares no tool access and its described work is limited to reading, editing and committing docs in the repository."
+      }
+    }
   }
 }

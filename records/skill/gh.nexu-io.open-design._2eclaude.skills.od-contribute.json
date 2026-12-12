@@ -80,8 +80,8 @@
     "vibe-coding"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It provides a guided workflow to help users contribute code or documentation through a series of interactive validation and submission steps.",
+    "label": "overlaps",
+    "reason": "Opens a GitHub pull request or issue for a contribution, which matches CedarLoom's pull request handling, while adding type-specific validators for users without coding background.",
     "tags": []
   },
   "score": {
@@ -574,10 +574,36 @@
   ],
   "itemLastCommit": "2026-08-18",
   "summary": {
-    "text": "This skill guides users through a structured contribution process for a specific open design project by automating repository forking, workspace setup, and pull request generation.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides a non-coder through a one-click contribution to the OpenDesign project, validating a Skill, Design System, translation, docs fix or bug report and then opening a GitHub pull request or issue.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "dd8483f5d0e163e975f2af90435cef9c632a07af6a41c7a8591722f5b4bbdd04",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The trigger phrases and four contribution cards state clearly when the skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered flow from prerequisite checks through type selection, validation, rendering the PR body and pushing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows option labels and sample translation targets but no complete worked example from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It is locked to one repository, requires English generated artifacts and says never to push a failing artifact."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requests broad Bash and Write and Edit access, which the PR workflow needs, but Bash is wider than the listed steps strictly require."
+      }
+    }
   }
 }

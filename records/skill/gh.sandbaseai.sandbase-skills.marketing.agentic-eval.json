@@ -80,7 +80,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on the specialized task of conducting evaluations and testing, which supplements the general maintenance and workflow capabilities of the plugin.",
+    "reason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover.",
     "tags": []
   },
   "score": {
@@ -219,10 +219,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-08",
   "summary": {
-    "text": "This skill helps plan, develop, and review agentic evaluation workflows within a project while maintaining consistency and verification standards.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Plans, implements or reviews agentic eval work in an existing codebase with checks on compatibility, security and verification. Calls the SandBase API only for external data or model inference, and asks for confirmation before any paid call.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "7d7a8b754caca8867f84fdd02e3b8a956445aaf0fa0b8b5a3c376d92b30b517c",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description says it applies when the user explicitly requests agentic eval work, which is a clear trigger."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the workflow section gives five ordered steps from inspection to handoff."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "the skill includes no worked examples or sample inputs and outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states that SandBase failures must not be faked, that paid calls need confirmation and that unresolved limitations must be reported."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "the SandBase tools include a run tool and an account tool that go beyond the local eval work the skill mainly needs, though each is gated by confirmation."
+      }
+    }
   }
 }

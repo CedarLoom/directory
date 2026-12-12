@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "it adds specialized workflow automation for managing project translation files alongside general agentic repository management tasks.",
+    "reason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -287,35 +287,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-03",
   "summary": {
-    "text": "This skill fills missing translation entries across web and mobile locales using parallel subagents and verifies catalog completeness.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "0c5d476c4a63c8478493a3f9ac1742278f249edc9714580c0287212b6875d7fd",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly defines triggers including translation requests and missing locale strings."
+        "reason": "It names the trigger phrases and states when not to activate, such as ordinary prose translation or a read-only audit."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed, sequential procedure for inventory, parallel translation, and verification."
+        "reason": "It gives a numbered baseline, a translation phase with worker briefs, and a verification phase with ordered commands."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes specific terminal commands and templates for worker instructions."
+        "answer": "no",
+        "reason": "The shown text has no worked examples of inputs and outputs, and the rest of the file is not visible."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns against using it for ordinary prose or read-only audits and highlights dependencies on existing configuration."
+        "reason": "It forbids resets, commits, pushes and releases, keeps existing translations, and requires a final review of meaning and glossary terms."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It relies on existing project scripts and requires no additional external tools or services."
+        "answer": "partly",
+        "reason": "It needs shell, package and delegation access for writing catalogs and running checks, but it also asks for broad delegated-task and shell use."
       }
     }
   }

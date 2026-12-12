@@ -69,7 +69,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a persistent memory layer to AI agents by managing the installation and removal of integration binaries and background bridging tasks.",
+    "reason": "It adds cross-session personal memory, which CedarLoom does not provide, and it routes the install through a host-specific guide.",
     "tags": []
   },
   "score": {
@@ -208,10 +208,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
   "summary": {
-    "text": "This skill installs or uninstalls the memU long-term memory system for various AI agents by following host-specific setup guides.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Installs or removes the memU long-term memory service for the agent running the skill, by adding a helper package and following the host guide it ships with. The guide wires memory recording and retrieval into that agent.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "a015abd59625f0ca69100630ca8da7c3b4993a1491b898d748826301599ce212",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the opening audience note state clearly that it applies when the user asks to install, set up, remove or uninstall memU."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered three-step install flow plus a separate uninstall procedure with ordered actions."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the exact pip command, a host table and a sample retrieve query, but no full worked example of a complete run."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It stops on unsupported hosts, blocks on missing required inputs and enforces one backend, but it does not spell out risks of the Codex sandbox change."
+      },
+      "toolAccess": {
+        "answer": "no",
+        "reason": "It runs package installs, edits config, switches Codex to full access or bypass mode and removes packages, which goes beyond what a memory setup needs."
+      }
+    }
   }
 }

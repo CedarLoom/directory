@@ -10,7 +10,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T04:49:17Z",
+    "pushedAt": "2026-12-12T16:08:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It defines structural design patterns like CQRS and agentic workflows for tasks involving multiple backend components.",
+    "reason": "Adds architecture guidance for building iii backends, which the plugin's session rules, risk-based build flow and review capabilities do not provide.",
     "tags": []
   },
   "score": {
@@ -165,8 +165,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e",
@@ -207,35 +206,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-25",
   "summary": {
-    "text": "This skill provides a collection of architectural patterns for building backend services using asynchronous primitives.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides choosing and building backend architectures from iii primitives, covering durable workflows, reactive backends, observers, agentic pipelines, CQRS and event-driven automation. Each pattern comes with TypeScript, Python or Rust examples.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f1e85e360347cb23da8138ed40c4a38501537617760871696a7e63aadbb2466f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific criteria for selecting patterns based on requirement types."
+        "reason": "The skill opens with a clear statement of when to use it, naming the requirements that call for each pattern."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives code snippets and patterns for implementing various backend architectures."
+        "answer": "partly",
+        "reason": "It gives a pattern map and code for each pattern, but no ordered procedure for picking and applying one beyond short selection rules."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes functional examples in TypeScript, Python and Rust."
+        "reason": "It includes TypeScript, Python and Rust code for the durable workflow and examples for the other patterns."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It warns about echo loops and depth limits for observers."
+        "answer": "partly",
+        "reason": "It notes that observer activations are at most once and fire-and-forget and names the depth limit, but it does not name general limits of the patterns."
       },
       "toolAccess": {
-        "answer": "no",
-        "reason": "It describes how to design systems rather than requesting specific tool access."
+        "answer": "yes",
+        "reason": "The shown text asks for no tool access of its own, only calls to the iii runtime within its code samples."
       }
     }
   }

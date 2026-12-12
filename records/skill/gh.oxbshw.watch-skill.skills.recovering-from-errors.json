@@ -81,7 +81,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds troubleshooting logic for local software dependencies and error recovery flows that are not managed by the core agent task cycle.",
+    "reason": "It adds error recovery for a video watching tool, while CedarLoom covers its own workflow, mishap log and maintenance rather than this tool's failures.",
     "tags": []
   },
   "score": {
@@ -238,10 +238,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-08",
   "summary": {
-    "text": "This tool provides a diagnostic command to identify and repair failures in video processing and model environments.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Diagnoses and recovers from Watch Skill failures by running its doctor check, applying the stated fixes, and retrying the original operation once. It keeps security and cost limits in place during recovery.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "be1f0913f46720ae970de1b816aabca8d48c1a1a077b3d267d89667b5713dafc",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists clear triggers such as a failed command, missing ffmpeg or yt-dlp, provider errors and user requests to repair the setup."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered route of running doctor, applying only the stated fixes, re-running doctor once and then retrying the failed command."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the doctor command and a list of common error routes, but gives no full worked example of a recovery."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It forbids endless retries, silent provider switching, enabling cloud speech-to-text, reprocessing indexed videos and raising cost ceilings."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for Bash to run the doctor and retry commands and Read to inspect the results, which matches its task."
+      }
+    }
   }
 }

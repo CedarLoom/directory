@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.07,
+    "starTrend": 0.08,
     "adoption": 12000,
     "sentiment": 0.85,
     "release": true,
@@ -68,7 +68,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides visibility into deferred technical decisions and helps track the status of temporary shortcuts.",
+    "reason": "Adds a one-shot report on deferred shortcut comments, which sits beside the Directory's audit and maintenance passes and its mishap log rather than duplicating any of them.",
     "tags": []
   },
   "score": {
@@ -76,7 +76,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 95.9,
+    "total": 96.3,
     "parts": [
       {
         "signal": "stars",
@@ -85,7 +85,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6.8,
+        "points": 7.2,
         "max": 8
       },
       {
@@ -209,35 +209,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-15",
   "summary": {
-    "text": "This tool scans a repository for specific code comments that represent deferred work and reports them as a ledger.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "ponytail-debt lists every shortcut comment in a repository as a debt ledger, flagging those with no upgrade trigger. It only reports and changes nothing.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "f21ae7c109130043949c6ec44836575d094fe4285b9715e148aca9088e5d0de7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using the skill when checking for deferred tasks or what was simplified."
+        "reason": "The text gives explicit trigger phrases and a slash command for when to run it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for scanning the repository with search patterns and formatting the output."
+        "reason": "It lists the grep scan, the output row format, the no-trigger flag and the closing count."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes an example of how the output row should look and the commands to use."
+        "answer": "partly",
+        "reason": "It shows one row template and a sample grep command but no worked example output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that it is a read only tool and identifies how to flag markers that lack a trigger."
+        "reason": "It states it reads and reports only, changes nothing, and is one-shot, and it says to skip non-deferral hits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It only requires read access to files to perform its search and reporting function."
+        "answer": "partly",
+        "reason": "It needs git grep, git blame and optionally file writes on request, which fits the task, though it does not state a tool list."
       }
     }
   }

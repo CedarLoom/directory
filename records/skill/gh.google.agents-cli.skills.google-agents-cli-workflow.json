@@ -70,7 +70,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a multi-stage process for agent development including project scaffolding, evaluation and deployment tasks.",
+    "reason": "It adds a stage-by-stage workflow for building Google ADK agents, which sits beside CedarLoom's own build, review and fix flow.",
     "tags": []
   },
   "score": {
@@ -228,10 +228,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill provides a structured workflow for designing, building and managing AI agent projects using a command line interface.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an assistant through planning, building, evaluating, deploying and publishing a new AI agent with the agents-cli tool on Google Cloud. It runs in ordered stages and calls companion skills for each one.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "d218091a2625e570c383093a6e9ced3d1b39856c3333a7d021819adb71ca9277",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the situations that trigger it, such as building a new agent, adding memory or OAuth, and resuming from a spec file."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives eight ordered stages, each with a named skill to call and a clear done condition."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows sample commands such as agents-cli run with a prompt, but it gives no full worked example of an agent build."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets rules such as keeping the existing model and changing only what is asked, but it does not state clearly what the skill cannot do."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs the agents-cli binary, the Skill tool and file writes, which match the building and deploying work it describes."
+      }
+    }
   }
 }

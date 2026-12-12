@@ -82,7 +82,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a bridge between agent commands and browser control to facilitate session persistence and web data extraction for other tasks.",
+    "reason": "Adds browser control through the Chrome DevTools Protocol, which none of the listed capabilities cover, for reusing login sessions and running page scripts.",
     "tags": []
   },
   "score": {
@@ -369,10 +369,36 @@
   ],
   "itemLastCommit": "2026-11-27",
   "summary": {
-    "text": "This item enables automated interaction with the Chrome browser via the Chrome DevTools Protocol to reuse existing authentication sessions.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill controls a Chrome browser through the Chrome DevTools Protocol so it can reuse existing login sessions. It opens pages, runs JavaScript, takes snapshots and extracts text or auth tokens.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 5,
     "sourceHash": "e3e87a5f46eb5770974e4beedf5a51b04dec2874553ebc1043dff82f60aecb86",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states the use case and lists trigger phrases for browser automation and login reuse."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives an ordered startup flow, branch rules for Chrome state and the commands to run."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes bash examples for opening a URL, evaluating JavaScript, taking snapshots and clicking elements."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names prerequisites, a consent step before ending Chrome, exit codes, timeouts and the experimental Windows support."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a setup script and shell commands that can end Chrome processes, which is broader than reading pages alone."
+      }
+    }
   }
 }

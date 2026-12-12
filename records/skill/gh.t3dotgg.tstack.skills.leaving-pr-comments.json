@@ -52,7 +52,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specific attribution and formatting standard for automated feedback that is not covered by the existing repository management and communication capabilities.",
+    "reason": "Adds a comment attribution format and a secret check for GitHub comments, which the other Directory capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -150,7 +150,8 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "1b7c50ecfdd85154180fa0282a75a7f635ea451e",
@@ -191,10 +192,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-04",
   "summary": {
-    "text": "This skill formats and attributes comments posted by an agent on GitHub pull requests.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Adds an attribution note to comments an agent posts on GitHub for a user, naming the model and user, with a check for secrets first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "0c7fd8aeeca61c7285e47567fb2eeb191188f64fc62d90be6b0fe1d7d563b908",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description says to use it whenever leaving comments on GitHub, so the trigger is clear."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered procedure covering the note format, secret check, preview, posting, URL verification and thread resolution."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes a template showing the exact note callout layout around a comment."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it names exclusions such as PR descriptions and commit messages, but it does not state failure cases or what to do if the model name is unavailable."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it asks for no tool access beyond what posting a comment needs, and does not name any specific tools."
+      }
+    }
   }
 }

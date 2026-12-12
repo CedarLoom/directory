@@ -81,7 +81,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds the capability to ingest and analyze multimedia files for content retrieval whereas the core directory functions focus on code management and repository workflow orchestration.",
+    "reason": "Adds video analysis with a persisted index, a capability CedarLoom does not offer beside its session rules, risk classes and GitHub workflow.",
     "tags": []
   },
   "score": {
@@ -268,10 +268,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-08",
   "summary": {
-    "text": "This skill processes video and audio files by extracting frames, text via optical character recognition, and transcriptions to create a searchable index.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "This skill lets an agent watch a video from a URL, a local file, a recording or a playlist by downloading it, extracting timestamped frames, running OCR and transcribing speech into one searchable index.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
     "sourceHash": "ab5af9b2b6d137716ea1f35a33ad780d0505e7cf34e8a9396fe574d092463a4a",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the triggers, such as a shared video link, a recording or a request to summarize a video."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives ordered commands for checking the index, watching one video, batch processing and first-run setup."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command templates with options, but no worked example of a full session or its output."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes a duration bound for live streams and a transcript-only shortcut, but does not state its risks or failure cases."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for Bash and Read, which its task needs, though Bash is broad and covers any shell command."
+      }
+    }
   }
 }
