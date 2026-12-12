@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/CedarLoom/directory/compare/v0.7.0...v0.7.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* let Claude summaries think so Haiku passes the summary rules, and pass ANTHROPIC_API_KEY to the refresh ([#272](https://github.com/CedarLoom/directory/issues/272)) ([361b0f6](https://github.com/CedarLoom/directory/commit/361b0f664fb62dca0f1694e52ae21e2bf8d1045c))
+
 ## [0.7.0](https://github.com/CedarLoom/directory/compare/v0.6.0...v0.7.0) (2026-12-11)
 
 
