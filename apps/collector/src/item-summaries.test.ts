@@ -345,7 +345,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 6, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -363,9 +363,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'claude-haiku-5-5', promptVersion: 5, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 6, sourceHash }],
     second: [
-      [undefined, { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 6, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -395,6 +395,21 @@ it('asks again for a summary or a dropped answer of an earlier prompt, though th
     ]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.']);
+});
+
+it('asks again for a dropped answer of an earlier prompt and reuses a summary of a reusable one', async () => {
+  const generate = model(written);
+  const result = await run([record('lint'), record('format')], [source, source], {
+    generate,
+    previous: previousRun([
+      ['lint', { summary: { ...earlier, promptVersion: 5 } }],
+      ['format', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } }],
+    ]),
+  });
+  expect({ summaries: result.summaries, calls: generate.requests.length }).toEqual({
+    summaries: ['Runs ESLint on each file Claude edits.', 'Runs ESLint on each edited file.'],
+    calls: 1,
+  });
 });
 
 it('writes a summary from the repository description alone and counts it as gained', async () => {
@@ -501,9 +516,10 @@ it('logs the failed contract rules without the answer text and counts drops per 
 
 it('replaces exact safe character equals before the contract check without changing any word', async () => {
   const raw =
-    'Formats Claude\u2019s \u2018edited\u2019 files in 1\u20135\u00A0seconds for pre\u2010commit and read\u2011only hooks.';
+    'Formats Claude\u2019s \u2018edited\u2019 files in 1\u20135\u00A0seconds for pre\u2010commit and read\u2011only hooks\u2014with \u201cstrict\u201d or "loose" rules \u2014 never both.';
   const accepted = await run([record('lint')], [source], { generate: model({ text: raw }) });
-  const expected = "Formats Claude's 'edited' files in 1-5 seconds for pre-commit and read-only hooks.";
+  const expected =
+    "Formats Claude's 'edited' files in 1-5 seconds for pre-commit and read-only hooks - with 'strict' or 'loose' rules - never both.";
   const expectedWords = [
     'Formats',
     'Claude',
@@ -521,6 +537,13 @@ it('replaces exact safe character equals before the contract check without chang
     'read',
     'only',
     'hooks',
+    'with',
+    'strict',
+    'or',
+    'loose',
+    'rules',
+    'never',
+    'both',
   ];
   expect({
     summary: accepted.summaries[0],
@@ -537,8 +560,6 @@ it('replaces exact safe character equals before the contract check without chang
 
 it('leaves characters without an exact safe equal and claims dropped after safe character replacement', async () => {
   const rejectedAnswers: SummaryAnswer[] = [
-    { text: 'Formats code\u2014runs tests.' },
-    { text: 'Formats \u201cESLint\u201d files.' },
     { text: 'Formats café menus.' },
     { text: 'Install it from evil\u00AD.com today.' },
     { text: 'Visit evil\u3002com today.' },
@@ -546,8 +567,8 @@ it('leaves characters without an exact safe equal and claims dropped after safe 
   ];
   let index = 0;
   const rejected = await run(
-    [record('emdash'), record('quotes'), record('accent'), record('softhyphen'), record('fullstop'), record('claim')],
-    ['a', 'b', 'c', 'd', 'e', 'f'],
+    [record('accent'), record('softhyphen'), record('fullstop'), record('claim')],
+    ['a', 'b', 'c', 'd'],
     { generate: async () => rejectedAnswers[index++] ?? written },
   );
   expect({
@@ -555,10 +576,10 @@ it('leaves characters without an exact safe equal and claims dropped after safe 
     dropped: rejected.run.dropped,
     droppedByRule: rejected.run.droppedByRule,
   }).toEqual({
-    summaries: [undefined, undefined, undefined, undefined, undefined, undefined],
-    dropped: 6,
+    summaries: [undefined, undefined, undefined, undefined],
+    dropped: 4,
     droppedByRule: {
-      [characterRule]: 5,
+      [characterRule]: 3,
       'a claim about the item': 1,
       'a full stop inside a word, a number or a sentence': 1,
     },
@@ -749,7 +770,7 @@ it('stores the review of a skill from its check lines with the model and date, a
 });
 
 it('keeps the summary and review of another model when the chosen model drops its answer for the same texts', async () => {
-  const dropped = { model: 'gemini-3.1-flash-lite', promptVersion: 5, sourceHash };
+  const dropped = { model: 'gemini-3.1-flash-lite', promptVersion: 6, sourceHash };
   const first = await reviewRun([], { summary: earlier, review }, 'gemini-3.1-flash-lite', 'NONE');
   expect(first).toMatchObject({ calls: 1, summary: earlier.text, review, dropped });
   const next = await reviewRun([], { summary: earlier, review, droppedSummary: dropped }, 'gemini-3.1-flash-lite');
