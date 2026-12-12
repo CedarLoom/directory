@@ -682,7 +682,7 @@ const checkLines = [
   '1. When to use: yes: It names the edits it lints.',
   '- Steps: partly. It lists the commands in no order.',
   '**Examples:** no: It shows no example.',
-  'Limits: no: It names no limit.',
+  'Limits: no, It names no limit.',
   'Tool access: yes: It asks for the shell alone.',
 ];
 const review = {

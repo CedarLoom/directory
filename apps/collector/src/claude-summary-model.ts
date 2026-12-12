@@ -9,6 +9,8 @@ const messagesUrl = 'https://api.anthropic.com/v1/messages';
 const apiVersion = '2026-10-21';
 // 50 requests a minute, the lowest usage tier's limit: https://platform.claude.com/docs/en/api/rate-limits
 const summaryIntervalMs = 1200;
+// Thinking counts against max_tokens; without it Haiku drafts and corrects its answer in the visible text.
+const thinkingTokens = 3500;
 
 const messageResponse = z.looseObject({
   content: z.array(z.looseObject({ type: z.string(), text: z.string().optional() })),
@@ -48,11 +50,10 @@ export function claudeSummaryModel(options: SummaryProviderOptions): SummaryMode
       url: messagesUrl,
       body: JSON.stringify({
         model,
-        max_tokens: maxTokens,
+        max_tokens: maxTokens + thinkingTokens,
         system,
         messages: [{ role: 'user', content: prompt }],
-        // Two sentences need no reasoning, and thinking tokens would count against the output cap.
-        thinking: { type: 'disabled' },
+        thinking: { type: 'adaptive' },
         output_config: { effort: 'low' },
       }),
       label: `Claude API ${model} messages`,

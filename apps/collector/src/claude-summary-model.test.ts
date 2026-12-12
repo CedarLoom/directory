@@ -34,10 +34,10 @@ it('sends the key in the x-api-key header and never in the URL or the log', asyn
     version: '2026-10-21',
     body: {
       model: 'claude-haiku-5-5',
-      max_tokens: 200,
+      max_tokens: 3700,
       system: 'Describe the item.',
       messages: [{ role: 'user', content: 'The plugin lint and its README:\n<source>\nRuns ESLint.\n</source>' }],
-      thinking: { type: 'disabled' },
+      thinking: { type: 'adaptive' },
       output_config: { effort: 'low' },
     },
     keyInLog: false,
