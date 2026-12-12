@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.larksuite.cli.skills.lark-note",
   "name": "lark-note",
   "links": {
@@ -40,7 +40,7 @@
     "stars": 18000,
     "starTrend": 0,
     "adoption": 1400,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 55,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 44,
     "bodyTokens": 33,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -56,15 +58,15 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a legacy mapping layer to ensure that commands directed at old names are routed correctly to current task handlers.",
+    "reason": "It ensures that older configuration references are redirected to the current meeting management functionality.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 87.5,
+    "total": 87.2,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +85,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +159,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "db662eae8bc0739f4f509b9036f2996a4cbc441587e765fd14494f7e3bf23ef1",
   "kind": "skill",
@@ -158,6 +170,17 @@
     "metadata"
   ],
   "bodyLines": 6,
+  "words": 25,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 44,
     "body": 33
@@ -177,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-21",
   "summary": {
-    "text": "This tool acts as a redirect to manage Lark meeting requests through the appropriate skill.",
+    "text": "This skill provides backward compatibility by routing all requests intended for a legacy note tool to the meeting skill.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "074093d07f3d218cc56a386162f2f278cbc57f774b83993c0c76a9c2e66a3ffc",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly states to use this skill only when users or configurations require it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It instructs to read the documentation of the meeting skill and follow its provided procedures."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It provides no concrete examples of how to invoke the tool or handle tasks."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that the skill does not process any business logic itself and is only for compatibility."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access to the meeting skill and a specific command line binary as defined in its metadata."
+      }
+    }
   }
 }

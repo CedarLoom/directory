@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mem0ai.mem0.skills.mem0-cli",
   "name": "mem0-cli",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": true,
     "metadataTokens": 232,
     "bodyTokens": 1012,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 0
   },
   "flags": [
     "paid-promotion"
@@ -72,13 +74,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for external state management and data retrieval that fall outside the standard workflow and repository maintenance tasks of the provided plugin.",
+    "reason": "It adds the ability for agents to manage persistent memory directly from the terminal without using the programming SDKs.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 93.08,
     "parts": [
@@ -149,8 +151,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -163,7 +175,7 @@
     "community-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "54a03cc7217c22afdc6153a9e61cc6413416001f",
   "instructionHash": "b3c8f0f467cc4f781ea6b4e7c2f86d5f6e99e0b169278d9141ec3a47f605ff75",
   "kind": "skill",
@@ -175,6 +187,93 @@
     "compatibility"
   ],
   "bodyLines": 134,
+  "words": 686,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 11,
+      "url": 3,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 29
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 34
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 43
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 48
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 51
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 57
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 62
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 67
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 72
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 77
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 77
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 82
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 87
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 152
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 153
+      }
+    ]
+  },
   "tokens": {
     "metadata": 232,
     "body": 1012
@@ -200,10 +299,36 @@
   ],
   "itemLastCommit": "2026-04-23",
   "summary": {
-    "text": "This command line interface enables users to manage persistent memory data for AI agents by adding, searching, updating, and deleting records from a terminal.",
+    "text": "The Mem0 CLI provides a terminal interface to interact with the Mem0 memory platform for adding, searching, listing, updating, and deleting persistent user memories.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "00e8012408c57e036e43a3813b469897310ef0489e407cd6017230e7e3b82ab8",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides specific triggers based on command line usage and user intent to interact with the Mem0 CLI."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines the installation, setup, and various command procedures including examples for each action."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes clear code blocks demonstrating how to perform memory operations from a shell environment."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes the asynchronous processing delay and the mutually exclusive behavior of delete modes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only standard terminal access and an environment variable for authentication as required for its task."
+      }
+    }
   }
 }

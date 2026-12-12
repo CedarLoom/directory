@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.tigerless-labs.autoharness.skills.learn",
   "name": "learn",
   "links": {
@@ -34,9 +34,9 @@
     }
   ],
   "signals": {
-    "stars": 11000,
-    "starTrend": 0.03,
-    "adoption": 670,
+    "stars": 10000,
+    "starTrend": -0.05,
+    "adoption": 660,
     "sentiment": 0.65,
     "release": false,
     "nameValid": true,
@@ -45,7 +45,9 @@
     "licenseField": false,
     "metadataTokens": 26,
     "bodyTokens": 253,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -59,15 +61,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a mechanism for capturing and managing durable knowledge beyond the automatic instruction auditing and maintenance provided by the core agent capabilities.",
+    "reason": "It adds a process for distilling past interactions into permanent rules while avoiding the creation of duplicate content.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 85.1,
+    "total": 81.9,
     "parts": [
       {
         "signal": "stars",
@@ -76,7 +78,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 5.2,
+        "points": 2,
         "max": 8
       },
       {
@@ -136,8 +138,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -149,7 +161,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "9e75f5643d185b31cd31bf491b8c043371f23f51",
   "instructionHash": "66052bb967301fc195a8bb97e4aff21af62b7ef048397f2f5e69e593e06450ec",
   "kind": "skill",
@@ -159,6 +171,17 @@
     "category"
   ],
   "bodyLines": 19,
+  "words": 162,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 26,
     "body": 253
@@ -178,10 +201,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-08",
   "summary": {
-    "text": "This skill allows an agent to distill lessons from current sessions into a reusable skill library.",
+    "text": "This skill extracts reusable insights from a session to update the library of instructions.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "691bd22d647fee4828bbacb94002f71bc387457bb2e9d5ffc85668aa367dc310",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly instructs to use the tool when the user requests to save or distill lessons."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure to identify, compare, reconcile and stage lessons."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It does not include concrete examples of how to format or write a specific skill."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists criteria to exclude one off narratives and specifies that only the staging tool should be used for updates."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts all modifications to the use of the staging tool for a single intent per lesson."
+      }
+    }
   }
 }

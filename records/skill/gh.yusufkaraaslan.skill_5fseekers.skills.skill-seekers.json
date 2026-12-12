@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
   "name": "skill-builder",
   "links": {
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 55,
     "bodyTokens": 703,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -73,13 +75,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides automated extraction and formatting of knowledge for AI consumption which enhances the existing agent capabilities.",
+    "reason": "It adds the capability to ingest and format external information for agent use which extends the agent's knowledge base.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 88.3,
     "parts": [
@@ -150,8 +152,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -163,7 +175,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "7c9da8f5baeb99c1e99f73641eb5ff51ed4b6d23",
   "instructionHash": "6999aa366d6b4f6db7e089d37d0a8f3b781ee01b36c421af6e320a38edbb981f",
   "kind": "skill",
@@ -172,6 +184,23 @@
     "description"
   ],
   "bodyLines": 65,
+  "words": 443,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 1,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 25
+      }
+    ]
+  },
   "tokens": {
     "metadata": 55,
     "body": 703
@@ -191,10 +220,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-05-30",
   "summary": {
-    "text": "This tool converts diverse information sources like documentation websites, code repositories and media files into usable AI skills.",
+    "text": "This tool converts documentation, repositories and other knowledge sources into AI skills.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "c6f24a8379a0df017f7d52f9544fbfc778ffbb232267bdb7e7a3e7beb3e4eef5",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides a clear list of user scenarios for creating or syncing skills from various documentation sources."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines a multi-step procedure for detecting input types, scraping data and packaging the resulting skill."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It lists types of input patterns and specific tools but lacks concrete end-to-end example dialogues."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It does not explicitly discuss the potential failure modes or resource constraints when scraping large external sources."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It organizes access to specific scraping and export tools based on the detected source type without overreaching."
+      }
+    }
   }
 }

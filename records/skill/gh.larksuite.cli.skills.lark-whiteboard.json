@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.larksuite.cli.skills.lark-whiteboard",
   "name": "lark-whiteboard",
   "links": {
@@ -40,7 +40,7 @@
     "stars": 18000,
     "starTrend": 0,
     "adoption": 1400,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 152,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 74,
     "bodyTokens": 465,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -56,15 +58,15 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the agent capabilities to manage visual whiteboard content by integrating with external command line tools for data manipulation.",
+    "reason": "It extends the capabilities of the repository by providing specific functions for visual diagram management.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 92.5,
+    "total": 92.2,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +85,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +159,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "75d7b8e8cd2650457ac5045772c741199181ed2a370180abb88ed2dfd0734362",
   "kind": "skill",
@@ -158,6 +170,23 @@
     "metadata"
   ],
   "bodyLines": 44,
+  "words": 209,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 39
+      }
+    ]
+  },
   "tokens": {
     "metadata": 74,
     "body": 465
@@ -177,10 +206,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-06",
   "summary": {
-    "text": "This tool provides commands to view, export, and edit digital whiteboards stored within Lark cloud documents.",
+    "text": "This skill enables the querying and editing of Lark whiteboard content.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "35f0a29420d50ca6c65acccf2aa15beaecd82d6e96e9c78b565b79ec56c7ca1f",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides a clear decision table to determine when to view, export or edit whiteboards."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It includes detailed workflows and shortcuts for performing different types of whiteboard operations."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It lists various scenarios like exporting images or updating diagrams with code formats."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that it does not handle document content, sheets or base integrations."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses CLI tools and requires reading shared authentication files to manage permissions correctly."
+      }
+    }
   }
 }

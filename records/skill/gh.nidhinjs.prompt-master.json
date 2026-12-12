@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.nidhinjs.prompt-master",
   "name": "prompt-master",
   "links": {
@@ -36,7 +36,7 @@
     "stars": 17000,
     "starTrend": 0.03,
     "adoption": 1900,
-    "sentiment": 0.5,
+    "sentiment": 0.4,
     "release": false,
     "nameValid": true,
     "descriptionLength": 333,
@@ -44,7 +44,9 @@
     "licenseField": false,
     "metadataTokens": 96,
     "bodyTokens": 8223,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 26,
+    "toolClasses": 0
   },
   "flags": [
     "high-stakes",
@@ -58,13 +60,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized prompt engineering capabilities to the agent that focus on optimizing interactions for external AI systems.",
+    "reason": "It assists with the creation of instructions that guide models to perform tasks effectively.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -85,7 +87,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 3,
+        "points": 2.4,
         "max": 6
       },
       {
@@ -135,8 +137,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 5.5,
-        "max": 7
+        "points": 3.14,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0.32,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "b9f82f6173b93bc6a2663c131262aa49150ca045",
   "instructionHash": "5900c83e2b207916da77ff484aac78b61a06b53c79826ef3bb941738abb047c1",
   "kind": "skill",
@@ -158,6 +170,17 @@
     "description"
   ],
   "bodyLines": 494,
+  "words": 5055,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 96,
     "body": 8223
@@ -177,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
   "summary": {
-    "text": "This skill generates and optimizes prompts for various artificial intelligence tools based on user intent and specific model requirements. It filters requests to provide tailored, production-ready prompts while maintaining strict constraints on reasoning and output structure.",
+    "text": "This skill generates optimized prompts for AI systems by identifying user intent and specific tool requirements.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "2ab923326f61ee4f148606e4b734744c8b04f8482295a3e449616a895b46a01e",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill clearly defines that it activates only when the user explicitly requests to create or adapt a prompt for an AI tool."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a structured workflow covering intent extraction, tool routing, and a final production ready output format."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes examples for specific models and suggests placeholder formats for content creation prompts."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names risks related to complex reasoning techniques and includes a gate for checking current model documentation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits its operations to text generation and asks for no elevated system or file access beyond its task."
+      }
+    }
   }
 }

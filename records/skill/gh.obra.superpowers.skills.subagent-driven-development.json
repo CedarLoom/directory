@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.obra.superpowers.skills.subagent-driven-development",
   "name": "subagent-driven-development",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T00:51:00Z",
+    "pushedAt": "2026-12-12T00:33:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v7.0.2",
-      "date": "2026-11-03"
+      "tag": "v7.1.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "22f0b463e7a5e579904dd6211a520321035526f7"
+    "headSha": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/45416?u=37d9e6e1ec50898b8c0b4005613538db1f7a4167&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 34,
     "bodyTokens": 4871,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 30,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present"
@@ -65,16 +67,16 @@
     "superpowers"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It uses specialized subagents for task implementation and reviews similar to the CedarLoom capacity to start one worker per issue and manage a review flow for changes.",
+    "label": "complements",
+    "reason": "It extends agent capabilities by formalizing a workflow where separate subagents handle implementation and verification tasks to maintain isolated context and quality.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 95,
+    "total": 93,
     "parts": [
       {
         "signal": "stars",
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -159,7 +171,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "cc707a3b8f80b7a4f6bd15ed237206e122d4bfc8a2a8e7bbfae056ebbc418c8c",
   "kind": "skill",
@@ -168,6 +180,53 @@
     "description"
   ],
   "bodyLines": 335,
+  "words": 2895,
+  "scriptLines": 306,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 7,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "file-write",
+        "path": "scripts/review-package",
+        "line": 61
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/sdd-workspace",
+        "line": 84
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/sdd-workspace",
+        "line": 85
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/sdd-workspace",
+        "line": 102
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/task-brief",
+        "line": 72
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/task-brief",
+        "line": 97
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/task-brief",
+        "line": 99
+      }
+    ]
+  },
   "tokens": {
     "metadata": 34,
     "body": 4871
@@ -187,10 +246,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-03",
   "summary": {
-    "text": "This skill automates software development by dispatching independent subagents to execute implementation tasks and perform quality reviews for each step.",
+    "text": "This skill provides a development methodology that executes independent tasks by dispatching fresh subagents for each piece of work and its subsequent review.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "33d83f5dfd0eb4da843c8994ae4d0b3bda555871551c15d33717c9dfe6aca066",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly defines the criteria for when to apply this methodology versus manual execution or inline planning."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed procedural process for setup, task delegation, review cycles, and final cleanup."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text relies on diagrams and process definitions rather than concrete code or interaction examples to illustrate the flow."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies specific scenarios like irreversible operations or security actions where the agent must stop and consult the user."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill focuses on workflow management and does not request broad or unnecessary access to system tools."
+      }
+    }
   }
 }

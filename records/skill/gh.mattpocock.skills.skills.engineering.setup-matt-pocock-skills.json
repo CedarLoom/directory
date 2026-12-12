@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.engineering.setup-matt-pocock-skills",
   "name": "setup-matt-pocock-skills",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,21 +49,23 @@
     "licenseField": false,
     "metadataTokens": 65,
     "bodyTokens": 1678,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 6,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It sets up the repository structure and configuration files that other agent skills use to manage issues and documentation.",
+    "reason": "It adds metadata and guidance files that other agent skills use to interact with the repository issue tracker and documentation.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 95.4,
+    "total": 95.32,
     "parts": [
       {
         "signal": "stars",
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.92,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "6dcf5695bf0f7b4aa4e286ed961788eea7030cb439dd293ab63acc6190362ae8",
   "kind": "skill",
@@ -158,6 +170,33 @@
     "disable-model-invocation"
   ],
   "bodyLines": 113,
+  "words": 1030,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 1,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 45
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 102
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 114
+      }
+    ]
+  },
   "tokens": {
     "metadata": 65,
     "body": 1678
@@ -177,10 +216,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This tool configures a repository for engineering skills by setting up issue tracking, triage labels, and domain documentation layouts.",
+    "text": "This skill creates configuration files and documentation to prepare a repository for automated engineering workflows.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "2b3d18fc45536ad3ffa91c540483710150590566a47045989b570e38b10d2825",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly instructs users to run it once before utilizing other engineering skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The process involves a clear multi-step flow of exploration, presentation, confirmation, and file creation."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text describes the process and templates but provides no concrete examples of interaction."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It does not explicitly list its risks or functional constraints in a dedicated section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits its operations to reading repository state and writing specific configuration files as requested."
+      }
+    }
   }
 }

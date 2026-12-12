@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.dietrichgebert.ponytail.skills.ponytail-debt",
   "name": "ponytail-debt",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T16:02:30Z",
+    "pushedAt": "2026-12-12T04:18:38Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.3.3",
-      "date": "2026-10-29"
+      "tag": "v5.4.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "14f133a35df6c6e629faaec19135c0aa79d05665"
+    "headSha": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/137048761?u=fa5643ba9b6ff39e8a68c56316756ae3931c06b6&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 61,
     "bodyTokens": 380,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -66,13 +68,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides manual audit visibility into technical shortcuts that are not tracked by existing automated maintenance or agent control workflows.",
+    "reason": "It provides visibility into deferred technical decisions and helps track the status of temporary shortcuts.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.9,
     "parts": [
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,8 +170,8 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "14f133a35df6c6e629faaec19135c0aa79d05665",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
   "instructionHash": "073571005e9bf69929aa9798ead9b7ecee1142e2a40bf0fac584809ac2e4ba0c",
   "kind": "skill",
   "frontmatterFields": [
@@ -167,6 +179,17 @@
     "description"
   ],
   "bodyLines": 37,
+  "words": 269,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 61,
     "body": 380
@@ -181,15 +204,41 @@
   "copyFrom": {
     "repository": "DietrichGebert/ponytail",
     "path": "skills/ponytail-debt",
-    "commit": "14f133a35df6c6e629faaec19135c0aa79d05665"
+    "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "flagLines": [],
   "itemLastCommit": "2026-10-15",
   "summary": {
-    "text": "This plugin scans code for comment markers to generate a report of deferred development tasks and potential technical debt.",
+    "text": "This tool scans a repository for specific code comments that represent deferred work and reports them as a ledger.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "f21ae7c109130043949c6ec44836575d094fe4285b9715e148aca9088e5d0de7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies using the skill when checking for deferred tasks or what was simplified."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for scanning the repository with search patterns and formatting the output."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes an example of how the output row should look and the commands to use."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that it is a read only tool and identifies how to flag markers that lack a trigger."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only requires read access to files to perform its search and reporting function."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.productivity.handoff",
   "name": "handoff",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,19 +49,21 @@
     "licenseField": false,
     "metadataTokens": 51,
     "bodyTokens": 183,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It shares the ability to preserve session context for future tasks with the capability to clear or compact the conversation.",
+    "label": "complements",
+    "reason": "It adds a method to transfer context between agent sessions by generating a summary file for future use.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.4,
     "parts": [
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "b30df67d82dfcd659bde0fbf28cbc81b29ff33742bccd741934d5bef872b707b",
   "kind": "skill",
@@ -159,6 +171,17 @@
     "disable-model-invocation"
   ],
   "bodyLines": 10,
+  "words": 144,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 51,
     "body": 183
@@ -178,10 +201,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-06",
   "summary": {
-    "text": "This skill creates a summary document of the current session to assist another agent in continuing the work.",
+    "text": "This skill creates a summary document of the current session to assist another agent in resuming the task.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "70c8242322bfea4bbe540cba50be712c2b1c07a53086e4ca8a59e8b08c3595b0",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It instructs the user to create a handoff document when transitioning work to a new agent session."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides instructions on how to structure the document and where to save the resulting file."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It does not provide specific text examples of what a final handoff document should look like."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that sensitive information must be redacted and warns against duplicating existing documentation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool access as it simply creates and saves a text file based on the conversation."
+      }
+    }
   }
 }

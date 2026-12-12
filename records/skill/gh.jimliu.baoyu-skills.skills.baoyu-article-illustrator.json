@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.jimliu.baoyu-skills.skills.baoyu-article-illustrator",
   "name": "baoyu-article-illustrator",
   "links": {
@@ -51,7 +51,9 @@
     "licenseField": false,
     "metadataTokens": 104,
     "bodyTokens": 2970,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 8,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -64,15 +66,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specialized workflow for document illustration and image generation that integrates with various backend providers to create custom visuals.",
+    "reason": "It extends the creative capabilities of the agent by providing a structured workflow for generating and managing image content based on text.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 93.26,
+    "total": 93.02,
     "parts": [
       {
         "signal": "stars",
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.76,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -154,7 +166,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
   "instructionHash": "68d52a85fde2329917da2ccc9a7ecfcb10a89d79977aed5f349da3feb004f0a9",
   "kind": "skill",
@@ -165,6 +177,28 @@
     "metadata"
   ],
   "bodyLines": 173,
+  "words": 1598,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 1,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 7
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 126
+      }
+    ]
+  },
   "tokens": {
     "metadata": 104,
     "body": 2970
@@ -184,10 +218,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-01",
   "summary": {
-    "text": "This tool analyzes article content to identify effective placements for visual aids and generates them using a structured approach for type, style, and color palette.",
+    "text": "This skill analyzes articles to identify locations for visuals and generates illustrations using a defined approach for type, style, and color palette.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "c59352e773dc1b0480c823974e14a689b9973edebe57a2cde21157765c3b30d0",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly lists triggers such as requests to illustrate an article or add images."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It defines a six step workflow including analysis, confirmation, prompt preparation, and generation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It provides examples for command flags and the three dimension control approach."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It forbids bitmap text patching and requires explicit user confirmation for image generation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It specifies a hierarchy of image backends and prioritizes native runtime tools."
+      }
+    }
   }
 }

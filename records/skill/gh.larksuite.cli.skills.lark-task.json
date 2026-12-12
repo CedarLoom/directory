@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.larksuite.cli.skills.lark-task",
   "name": "lark-task",
   "links": {
@@ -40,7 +40,7 @@
     "stars": 18000,
     "starTrend": 0,
     "adoption": 1400,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 178,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 76,
     "bodyTokens": 2303,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -56,15 +58,15 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This plugin provides task management functions within a broader suite of tools for the Lark business environment.",
+    "reason": "It interacts with the Lark task system to automate task management workflows and task agent operations.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 92.5,
+    "total": 92.2,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +85,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +159,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "ce7c042aa31d1ec712546adc62434c34bcb6f415564531edfefba580de49a1cc",
   "kind": "skill",
@@ -158,6 +170,38 @@
     "metadata"
   ],
   "bodyLines": 198,
+  "words": 960,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 90
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 90
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 91
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 91
+      }
+    ]
+  },
   "tokens": {
     "metadata": 76,
     "body": 2303
@@ -177,10 +221,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-29",
   "summary": {
-    "text": "This plugin enables management of tasks and task lists within the Lark platform. It supports creating tasks, updating status, assigning collaborators, managing subtasks, and handling task agent data.",
+    "text": "This skill provides commands to manage tasks, task lists, and task-related agents within the Lark suite. It enables users to create to-do items, track progress, assign responsibilities, and organize project lists.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "f7c2e58a05d2a6fecfd8a1295d6c6863312ed46d77bb93b09ffd84aed19b051b",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly lists scenarios for creating, tracking, managing, and assigning tasks as well as registering agents."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a strict procedure for command discovery, parameter confirmation, and selecting task groupings."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes references to specific operational flows and schema usage examples for task sections."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies restrictions on cross-tenant assignments, timing dependencies, and task disambiguation from meeting notes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access to the Lark command line interface and instructs agents to read shared authentication and permission data."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.obra.superpowers.skills.using-superpowers",
   "name": "using-superpowers",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T00:51:00Z",
+    "pushedAt": "2026-12-12T00:33:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v7.0.2",
-      "date": "2026-11-03"
+      "tag": "v7.1.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "22f0b463e7a5e579904dd6211a520321035526f7"
+    "headSha": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/45416?u=37d9e6e1ec50898b8c0b4005613538db1f7a4167&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 48,
     "bodyTokens": 745,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -64,13 +66,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a framework for enforcing systematic behavior patterns that ensure specific methodologies are applied to every user request.",
+    "reason": "It adds a requirement to process information using specific framework skills before taking action or asking questions.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95,
     "parts": [
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -157,7 +169,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "a78f8daa5bc295e19399330df3f3c555c46a5704613e2559d9ce804578912b7c",
   "kind": "skill",
@@ -166,6 +178,17 @@
     "description"
   ],
   "bodyLines": 61,
+  "words": 492,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 48,
     "body": 745
@@ -185,10 +208,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-19",
   "summary": {
-    "text": "This skill manages the sequence of operations for an agent by requiring the identification and invocation of relevant task modules before any other response or action.",
+    "text": "This skill mandates that the agent identifies and invokes relevant pre-defined procedures before starting any task or communication.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "b6ec03eb4404b442c1dd5912aacf9071940b242f0be06d06fb2c834c52b78e99",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly requires using this skill at the start of any conversation or task."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for identifying and invoking appropriate skills."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It lists common scenarios like building features or fixing bugs to illustrate the process."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explains that subagents should ignore the skill and user instructions override its requirements."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires no special tool access to enforce its mandatory invocation rule."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.k-dense-ai.scientific-agent-skills.skills.13c-metabolic-flux",
   "name": "13c-metabolic-flux",
   "links": {
@@ -48,7 +48,9 @@
     "licenseField": true,
     "metadataTokens": 241,
     "bodyTokens": 2935,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 40,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present",
@@ -75,13 +77,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill extends agent capabilities by adding domain-specific scientific analysis workflows for metabolic flux estimation to existing agent frameworks.",
+    "reason": "It adds tools for metabolic flux analysis in isotopic steady state which are not present in the base capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -152,8 +154,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -165,7 +177,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
   "instructionHash": "5dd495464ad8809abf8e6503134852afadedbd4dc0cce696dcea071c834df9d4",
   "kind": "skill",
@@ -177,6 +189,83 @@
     "metadata"
   ],
   "bodyLines": 207,
+  "words": 1545,
+  "scriptLines": 636,
+  "instructions": {
+    "counts": {
+      "command": 9,
+      "url": 3,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 54
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 55
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 81
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 92
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 100
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 137
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 142
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 159
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 164
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 213
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 214
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 215
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/mfa.py",
+        "line": 73
+      }
+    ]
+  },
   "tokens": {
     "metadata": 241,
     "body": 2935
@@ -196,10 +285,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-01",
   "summary": {
-    "text": "This item estimates intracellular metabolic flux rates from steady-state carbon isotope tracing data by fitting flux models to labeling measurements. It provides tools to check data feasibility, simulate labeling patterns, and profile individual reaction fluxes within a metabolic network.",
+    "text": "This skill estimates intracellular metabolic fluxes from steady-state isotope-tracing measurements by fitting flux profiles to experimental data.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "5c1a19d6f8619f0b805ef8b9d011d810c5fa2bd3f5b2a4a40640f7966834ad80",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly specifies that it is for estimating fluxes from steady-state carbon-13 isotope-tracing measurements."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear, numbered procedure for preparing inputs, checking feasibility, simulating, fitting, and inspecting results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes an executable worked example for a two-route model to demonstrate the fitting process."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It outlines constraints such as the requirement for steady-state assumptions and cautions against over-interpreting profile results."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access only to local file-based data and installed dependencies without network or sensitive credential use."
+      }
+    }
   }
 }

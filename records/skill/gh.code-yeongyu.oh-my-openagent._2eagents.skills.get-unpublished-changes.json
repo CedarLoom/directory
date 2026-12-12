@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.get-unpublished-changes",
   "name": "get-unpublished-changes",
   "links": {
@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:43:07Z",
+    "pushedAt": "2026-12-12T10:07:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.1.106",
-      "date": "2026-12-11"
+      "tag": "v5.1.107",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "5e526f4e12a7425c866683840ca7971663ea01df"
+    "headSha": "720268a551170384c3bf55f1914de52fcf0edb93"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "popularity": [
@@ -47,7 +47,9 @@
     "licenseField": false,
     "metadataTokens": 54,
     "bodyTokens": 531,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -68,13 +70,14 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It extends repository maintenance by focusing on semantic versioning and release impact reporting across specific project layers.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 89.1,
     "parts": [
@@ -145,8 +148,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,8 +171,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "5e526f4e12a7425c866683840ca7971663ea01df",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "720268a551170384c3bf55f1914de52fcf0edb93",
   "instructionHash": "9d11d57439eed1db3ad98578ebab3e45a663d9f7ef83140c35d2ca87ca7b6beb",
   "kind": "skill",
   "frontmatterFields": [
@@ -167,6 +180,17 @@
     "description"
   ],
   "bodyLines": 38,
+  "words": 338,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 54,
     "body": 531
@@ -181,15 +205,41 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/get-unpublished-changes",
-    "commit": "5e526f4e12a7425c866683840ca7971663ea01df"
+    "commit": "720268a551170384c3bf55f1914de52fcf0edb93"
   },
   "flagLines": [],
   "itemLastCommit": "2026-08-01",
   "summary": {
-    "text": "This tool compares the current repository state to recent published releases to identify and categorize unpublished changes by their impact layer.",
+    "text": "This skill compares current code against the latest published versions to categorize changes by release layer and suggest versioning updates.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "dc86f7c336ba00fe88613ed96747a8212baf0b4e5ce019f86d80bf43c9d07420",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides specific triggers to initiate the analysis of unpublished changes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines a clear six step process for version tracking and impact assessment."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It provides specific formats for describing features, fixes and refactors."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It defines scope by listing specific paths to include or exclude during the analysis."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access to git diffs and version history data to perform its task."
+      }
+    }
   }
 }

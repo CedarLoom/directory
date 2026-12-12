@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.cherryhq.cherry-studio._2eagents.skills.cherry-regression-test",
   "name": "cherry-regression-test",
   "links": {
@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:48:59Z",
+    "pushedAt": "2026-12-12T10:02:27Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "861c56f901c7139d07c78db8a7553927c99d5dce"
+    "headSha": "22d611eae9201406e7b8e561a4478ac49dfb4098"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "popularity": [
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 80,
     "bodyTokens": 871,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -68,13 +70,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specialized testing suite for system validation that operates independently of the general agent maintenance tasks.",
+    "reason": "It adds a specialized testing capability for a specific application that operates outside the general repository maintenance tasks.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 93.4,
     "parts": [
@@ -145,8 +147,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,8 +170,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "861c56f901c7139d07c78db8a7553927c99d5dce",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "22d611eae9201406e7b8e561a4478ac49dfb4098",
   "instructionHash": "5bdc85d6e3f6334ebf75477beff351412e3ba8a7aef8df852b16ab99414241d2",
   "kind": "skill",
   "frontmatterFields": [
@@ -167,6 +179,48 @@
     "description"
   ],
   "bodyLines": 85,
+  "words": 503,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 6,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 61
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 71
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 82
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 83
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 85
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 86
+      }
+    ]
+  },
   "tokens": {
     "metadata": 80,
     "body": 871
@@ -181,15 +235,41 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/cherry-regression-test",
-    "commit": "861c56f901c7139d07c78db8a7553927c99d5dce"
+    "commit": "22d611eae9201406e7b8e561a4478ac49dfb4098"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-16",
   "summary": {
-    "text": "This tool executes end to end regression tests for the Cherry Studio application using the Playwright framework. It runs automated checks across multiple platforms to validate core features without requiring model intervention.",
+    "text": "This skill executes system regression tests for the Cherry Studio application using the Playwright framework. It verifies core features like agents, tools and chat by running automated end to end scenarios.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "daf0c40e5b4a48514a9fbcca33fffbefbb00e64f7355c42ed7b93c8bbcb6c2f5",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It specifies usage for full regression, release acceptance, development branch validation and named test tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed workflow procedure including initialization, execution via CLI and specific validation steps."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes code snippets for case definitions, command line execution and listing tests."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns against using specific tools and processes to avoid secret exposure or system conflicts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It adheres to the task by only interacting with the necessary test processes and directories."
+      }
+    }
   }
 }

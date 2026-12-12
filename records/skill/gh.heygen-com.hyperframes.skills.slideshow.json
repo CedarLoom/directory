@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.heygen-com.hyperframes.skills.slideshow",
   "name": "slideshow",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:55:39Z",
+    "pushedAt": "2026-12-12T10:03:10Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.10.35",
-      "date": "2026-12-11"
+      "tag": "v0.10.37",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "150542e6e68f5559a22f35a9c617e993d3446fd0"
+    "headSha": "e3e72ab82beafad2f3e13ddec8f21c92c142d9f7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "popularity": [
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 99000,
-    "starTrend": 0.13,
+    "starTrend": 0.12,
     "adoption": 9500,
     "sentiment": 0.85,
     "release": true,
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 109,
     "bodyTokens": 8297,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 23,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,15 +78,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specialized authoring tool for presentations that extends the capabilities of a general video composition system.",
+    "reason": "It provides a specialized workflow for authoring presentations that function as dynamic web compositions rather than linear video files.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 91.47,
+    "total": 90.69,
     "parts": [
       {
         "signal": "stars",
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 5.46,
-        "max": 7
+        "points": 3.12,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0.56,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -169,7 +181,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "8d2b6e7bdc1c2c26d1abf64ef075c00a1bb230a2",
   "instructionHash": "55c6e614f0357ae2aee45fdd54dd566de5baf73ada56db4495140971456fff09",
   "kind": "skill",
@@ -178,6 +190,38 @@
     "description"
   ],
   "bodyLines": 520,
+  "words": 4515,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 3,
+      "url": 0,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 489
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 492
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 512
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 518
+      }
+    ]
+  },
   "tokens": {
     "metadata": 109,
     "body": 8297
@@ -197,10 +241,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-22",
   "summary": {
-    "text": "This skill creates interactive, navigable presentations with speaker notes and branching logic using the HyperFrames framework. It enables the assembly of discrete slides from HTML compositions and manages slideshow metadata through a dedicated script block.",
+    "text": "This skill creates interactive, navigable slide decks using HyperFrames by defining scenes and a JSON metadata island.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "aa0979ded73013eb8e869406979fc0ff9d03bb8587f30686cda231a4fc34a3ca",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly defines when to confirm intent with the user and when to route to other domains."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed contract for scene creation and the specific JSON island structure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes code snippets for HTML scene declarations and JSON metadata schema."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It clearly states that rendering to MP4 is not supported and explains the need for confirmation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts tool usage to specific commands and mandates explicit confirmation for non-explicit requests."
+      }
+    }
   }
 }

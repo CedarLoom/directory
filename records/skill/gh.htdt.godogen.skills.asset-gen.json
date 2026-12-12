@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.htdt.godogen.skills.asset-gen",
   "name": "asset-gen",
   "links": {
@@ -35,7 +35,7 @@
   "signals": {
     "stars": 7600,
     "starTrend": 0,
-    "adoption": 700,
+    "adoption": 710,
     "sentiment": 0.65,
     "release": false,
     "nameValid": true,
@@ -44,7 +44,9 @@
     "licenseField": false,
     "metadataTokens": 122,
     "bodyTokens": 1778,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 45,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present"
@@ -68,15 +70,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the development environment with specialized tools for multimedia content creation and automated asset management.",
+    "reason": "This skill extends the agent's capabilities by automating the creation and configuration of multimedia project assets alongside standard coding tasks.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 88.28,
+    "total": 86.28,
     "parts": [
       {
         "signal": "stars",
@@ -145,8 +147,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,7 +170,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965",
   "instructionHash": "92a143eaf353ed48eb46061cd2e2fe783a107a607d8d454f9ea4c7e538a52e69",
   "kind": "skill",
@@ -167,6 +179,88 @@
     "description"
   ],
   "bodyLines": 80,
+  "words": 1188,
+  "scriptLines": 778,
+  "instructions": {
+    "counts": {
+      "command": 1,
+      "url": 1,
+      "file-write": 12,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 26
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 138
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 145
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 241
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 291
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 299
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 324
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 348
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 374
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 378
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 545
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/asset_gen.py",
+        "line": 548
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/grid_slice.py",
+        "line": 21
+      }
+    ]
+  },
   "tokens": {
     "metadata": 122,
     "body": 1778
@@ -186,10 +280,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-21",
   "summary": {
-    "text": "This skill generates visual and audio assets including images, 3D models, animations, and sound effects using local tools or paid services. It provides commands for tasks like character rigging, lip-syncing, and processing assets with Blender.",
+    "text": "This skill generates media assets including images, 3D models, animations, and audio using either local GPU tools or paid third party services. It integrates with development workflows to produce game-ready files, manage asset budgets, and maintain documentation for generated content.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "2a108649b7ab2c0a7331014a30ce5173e1993bd7305a75c991136e8f0d476e42",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use the skill whenever a project requires generated art, three dimensional models, or audio components."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides detailed workflows for generating characters, sprites, and audio, including command line usage and sequential batch processing."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes tables showing command usage, manifest formatting, and project asset integration."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It clearly outlines hardware requirements like GPU needs and disk space, plus cost implications for paid API usage."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests and uses only the necessary filesystem, shell, and API access required for generating and saving project files."
+      }
+    }
   }
 }

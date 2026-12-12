@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.paperclipai.paperclip._2eagents.skills.add-product-e2e-eval",
   "name": "add-product-e2e-eval",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:57:15Z",
+    "pushedAt": "2026-12-12T10:07:06Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.1207.0",
       "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "fc09a601b1c2bc523dfef8a1bc3395b8af14aed2"
+    "headSha": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
   "popularity": [
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 43,
     "bodyTokens": 1077,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -75,13 +77,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides automated testing capabilities for specific product evaluation tasks that are not managed by the core agent directory plugin.",
+    "reason": "It provides a procedure for setting up test environments and verifying software behavior through browser based interactions.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 93.9,
     "parts": [
@@ -152,8 +154,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -165,8 +177,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "fc09a601b1c2bc523dfef8a1bc3395b8af14aed2",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
   "instructionHash": "f141de0829e80a51eb1973840121805d4f50e16b6732efe699726bf518a0c360",
   "kind": "skill",
   "frontmatterFields": [
@@ -174,6 +186,43 @@
     "description"
   ],
   "bodyLines": 81,
+  "words": 577,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 5,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 46
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 47
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 59
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 60
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 61
+      }
+    ]
+  },
   "tokens": {
     "metadata": 43,
     "body": 1077
@@ -188,15 +237,41 @@
   "copyFrom": {
     "repository": "paperclipai/paperclip",
     "path": ".agents/skills/add-product-e2e-eval",
-    "commit": "fc09a601b1c2bc523dfef8a1bc3395b8af14aed2"
+    "commit": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-15",
   "summary": {
-    "text": "This skill adds or extends end to end testing workflows, test fixtures, and report paths for the Paperclip platform.",
+    "text": "This skill adds or extends end to end evaluation workflows, fixtures, and report paths for a full stack runner.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "5120eec55fd728f19eb7b2933f05984897aa7838404733858b7584c9ed689068",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies using the skill for product end to end evaluations including workflows and fixtures."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines a clear procedure for locating the repository, inspecting existing files, and defining a new workflow."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text includes code snippets for listing suites and running credential free checks."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns against including credentials in catalog data and prohibits direct database writes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The task requires standard test runner and repository file system access which is appropriate."
+      }
+    }
   }
 }

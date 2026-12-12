@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.ayghri.i-have-adhd.skills.i-have-adhd",
   "name": "i-have-adhd",
   "links": {
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 66000,
-    "starTrend": 0.09,
+    "starTrend": 0.08,
     "adoption": 3900,
     "sentiment": 0.75,
     "release": true,
@@ -49,7 +49,9 @@
     "licenseField": true,
     "metadataTokens": 103,
     "bodyTokens": 1696,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 7,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -62,15 +64,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds formatting and communication constraints that refine how an agent interacts with the user during any session.",
+    "reason": "It adjusts the communication style and structure of model output to improve task focus and clarity.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 98.07,
+    "total": 97.51,
     "parts": [
       {
         "signal": "stars",
@@ -79,7 +81,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 7.6,
+        "points": 7.2,
         "max": 8
       },
       {
@@ -139,8 +141,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.84,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -152,7 +164,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "658a9d0ff51e087300d864d8fa3569426337f997",
   "instructionHash": "65c7c32144b09b46ec542d0a718c4739c05cb4d8f05db496160f4e1a03501b5f",
   "kind": "skill",
@@ -164,6 +176,17 @@
     "metadata"
   ],
   "bodyLines": 133,
+  "words": 1242,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 103,
     "body": 1696
@@ -183,10 +206,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-19",
   "summary": {
-    "text": "This tool modifies the output style of a coding agent to present tasks, steps, and progress in a direct and concise format designed for neurodivergent users.",
+    "text": "This skill formats model responses to prioritize immediate actions and clear progress tracking for users with attention deficits.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "ffcd96dfc010b570c79b0dff13626f404de92334792ad5706a9ca4ef51ad33d7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly defines the activation trigger and the conditions for use."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed set of formatting rules and a pre-send checklist for responses."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It uses clear before and after examples for each formatting rule."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It defines specific scenarios and system constraints where the rules should be bypassed."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill requires no external tool access to perform its text formatting function."
+      }
+    }
   }
 }

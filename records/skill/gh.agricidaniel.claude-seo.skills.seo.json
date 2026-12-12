@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.agricidaniel.claude-seo.skills.seo",
   "name": "seo",
   "links": {
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 35000,
+    "stars": 36000,
     "starTrend": 0,
     "adoption": 4600,
     "sentiment": 0.8,
@@ -49,7 +49,9 @@
     "licenseField": true,
     "metadataTokens": 195,
     "bodyTokens": 5571,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 16,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -63,15 +65,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specialized web analysis and site reporting workflows to the agent's capabilities.",
+    "reason": "This skill adds specialized search engine optimization diagnostic, planning, and reporting capabilities to the agent workspace.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 93.58,
+    "total": 92.82,
     "parts": [
       {
         "signal": "stars",
@@ -140,8 +142,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 6.73,
-        "max": 7
+        "points": 3.85,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.12,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -153,7 +165,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
   "instructionHash": "c8f97898cf8142387cee769a8ab98c84c7a425a49fd6ac592ca39c2a573f19fc",
   "kind": "skill",
@@ -166,6 +178,38 @@
     "metadata"
   ],
   "bodyLines": 332,
+  "words": 3119,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 2,
+      "file-write": 1,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 94
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 101
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 166
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 167
+      }
+    ]
+  },
   "tokens": {
     "metadata": 195,
     "body": 5571
@@ -185,10 +229,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This tool performs comprehensive website audits and search engine optimization analysis including technical, content, and schema evaluations.",
+    "text": "This skill performs comprehensive search engine optimization analysis including site audits, content assessment, schema validation, and competitor benchmarking. It coordinates multiple specialized subagents to generate detailed technical and strategic reports for various business types.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "2eeed224d84280eec0343f92238f7ff5d3659933948e3b9146eb3946e7d23ee7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation clearly lists commands and triggers for diverse SEO tasks such as audits, page analysis, and strategic planning."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed command structure and an orchestration workflow for managing parallel subagent tasks."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The table provided in the documentation clearly shows available commands and their specific purposes."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies the need for credentials for premium data sources and provides diagnostic tools to check system readiness."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The documentation emphasizes using a specific bundled script and explicit setup commands, ensuring controlled access to system resources."
+      }
+    }
   }
 }

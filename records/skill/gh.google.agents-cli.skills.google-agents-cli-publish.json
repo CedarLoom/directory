@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.google.agents-cli.skills.google-agents-cli-publish",
   "name": "google-agents-cli-publish",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 121,
     "bodyTokens": 1407,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -64,13 +66,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the workflow by handling the external publication and cataloging of agents once they are deployed.",
+    "reason": "It extends the agent deployment process by adding the ability to manage and list registered AI services.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 91.98,
     "parts": [
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -155,7 +167,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "50c4828e6063cfe63ccb780abd711ed0a0feb796f762b08e7c24da896aa96c5b",
   "kind": "skill",
@@ -165,6 +177,53 @@
     "metadata"
   ],
   "bodyLines": 77,
+  "words": 787,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 5,
+      "url": 2,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 39
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 52
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 53
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 72
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 73
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 74
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 83
+      }
+    ]
+  },
   "tokens": {
     "metadata": 121,
     "body": 1407
@@ -184,10 +243,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This tool manages the registration of AI agents in Gemini Enterprise and the Agent Registry.",
+    "text": "This item registers agents and MCP servers in Gemini Enterprise and the Agent Registry.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "7dbe4852c3f773e35d8f3072406d48dbe0196a628fc2abe7b2160d2e13730bf3",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use the skill when the user wants to publish an agent to Gemini Enterprise or list and update entries in the Registry."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a procedure for CLI usage including prerequisites, configuration flags, and examples for different environments."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes code snippets for CLI commands in various deployment scenarios and shows how to use environment variables."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists specific restrictions such as requirements for text-based agents and common error scenarios to address."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses the agents-cli binary only for the specific tasks of publishing and managing agent registration."
+      }
+    }
   }
 }

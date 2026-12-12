@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mksglu.context-mode._2eclaude.skills.release",
   "name": "release",
   "links": {
@@ -13,14 +13,14 @@
     "class": "source-available"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:52:54Z",
+    "pushedAt": "2026-12-12T03:31:22Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.2.13",
+      "tag": "v2.2.14",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "3fd9683e44ffdd6efd07831f78a9aabea2aca1e4"
+    "headSha": "714a05e5e48a8fc6c13c787ecfe908f9f4a0bbd8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6067714?u=263fd8c4c1dda349256475eeeeda265ab95c2095&v=4",
   "popularity": [
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 37000,
-    "starTrend": 0.1,
+    "starTrend": 0.12,
     "adoption": 2500,
     "sentiment": 0.9,
     "release": true,
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 55,
     "bodyTokens": 640,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -75,14 +77,14 @@
     "zed-extension"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It shares the ability to run release workflows and monitor their progress while performing automated checks.",
+    "label": "complements",
+    "reason": "It provides a structured release procedure that coordinates testing and workflow monitoring outside of standard agent operations.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 94.9,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,8 +178,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "3fd9683e44ffdd6efd07831f78a9aabea2aca1e4",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "714a05e5e48a8fc6c13c787ecfe908f9f4a0bbd8",
   "instructionHash": "f6e240d91e86689927e2cc38b9523a60905ae29d0eef13653b1513a30a18235d",
   "kind": "skill",
   "frontmatterFields": [
@@ -176,6 +188,17 @@
     "disable-model-invocation"
   ],
   "bodyLines": 14,
+  "words": 468,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 55,
     "body": 640
@@ -190,15 +213,41 @@
   "copyFrom": {
     "repository": "mksglu/context-mode",
     "path": ".claude/skills/release",
-    "commit": "3fd9683e44ffdd6efd07831f78a9aabea2aca1e4"
+    "commit": "714a05e5e48a8fc6c13c787ecfe908f9f4a0bbd8"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-01",
   "summary": {
-    "text": "This skill automates the release process for a specific software version by running validation checks, end to end tests and live tests before initiating a deployment workflow.",
+    "text": "This skill automates the release process for a specific software branch by running diagnostic checks, test suites, and deployment workflows.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "58b2fe78fa015b6c29ede27fe2eada2e3855aaf1f3ac0435216609567c711173",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It specifies that the skill is used to release version two of the software from the designated branch."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed numbered procedure covering branch validation, test execution, preview steps, and deployment tracking."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text describes steps to execute but does not provide specific usage examples for the agent or user."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It clearly defines conditions for stopping the release, such as failed tests, dirty work trees, or reaching live skip limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The steps limit tool usage to necessary git, node, and github commands for the specific release task."
+      }
+    }
   }
 }

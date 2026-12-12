@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.iii-hq.iii.skills.iii-engine-config",
   "name": "iii-engine-config",
   "links": {
@@ -10,14 +10,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:37:37Z",
+    "pushedAt": "2026-12-12T04:49:17Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "667d27b8848f8ed47cd8966a5b3103331f4ec49c"
+    "headSha": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/258310054?v=4",
   "popularity": [
@@ -46,7 +46,9 @@
     "licenseField": false,
     "metadataTokens": 69,
     "bodyTokens": 2055,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 6,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -65,15 +67,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the system by defining infrastructure parameters for engine workers, observability limits, and network proxy security policies.",
+    "reason": "It provides commands to structure and define engine operating parameters that the plugin uses to maintain or supervise the environment.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 87.2,
+    "total": 87.12,
     "parts": [
       {
         "signal": "stars",
@@ -142,8 +144,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.92,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -153,10 +165,11 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "667d27b8848f8ed47cd8966a5b3103331f4ec49c",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e",
   "instructionHash": "a1b439e4ee5c5780ffae45cbec60c1953a48b251a939017e0e52b7943c0d2d94",
   "kind": "skill",
   "frontmatterFields": [
@@ -164,6 +177,48 @@
     "description"
   ],
   "bodyLines": 185,
+  "words": 1040,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 5,
+      "url": 1,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 40
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 65
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 108
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 129
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 163
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 164
+      }
+    ]
+  },
   "tokens": {
     "metadata": 69,
     "body": 2055
@@ -178,15 +233,41 @@
   "copyFrom": {
     "repository": "iii-hq/iii",
     "path": "skills/iii-engine-config",
-    "commit": "667d27b8848f8ed47cd8966a5b3103331f4ec49c"
+    "commit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-17",
   "summary": {
-    "text": "This skill provides configuration management for iii engines by defining settings for managed worker processes, observer behavior, and access control.",
+    "text": "This skill manages the configuration of a local engine by editing its setup files for workers, observers, and security proxies.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "c08611b4ff0b75c9ce0fee3a84613d907f25b22268770dac9423d52e49fb491e",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly identifies configuration scenarios for managed or supervised engine modes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides specific YAML structures and terminal commands for engine deployment and worker modification."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes functional YAML snippets and command-line instructions for various configuration tasks."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists constraints such as unsupported worker types, port binding requirements, and the need to avoid mixing configuration modes."
+      },
+      "toolAccess": {
+        "answer": "no",
+        "reason": "It describes configuration management without requesting excessive permissions or unauthorized access to external systems."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.google.agents-cli.skills.google-agents-cli-adk-code",
   "name": "google-agents-cli-adk-code",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 145,
     "bodyTokens": 1384,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -64,13 +66,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on domain specific development and implementation logic rather than the repository wide automation and workflow orchestration provided by the directory.",
+    "reason": "It provides specialized coding support for the ADK framework to build, connect, and manage AI agent tools and workflows.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 91.74,
     "parts": [
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -155,7 +167,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "ffc0f3f2e2ebab46f51f48c25f3d6c28eeb9ffbfdee9cb929c7edf91d34efa85",
   "kind": "skill",
@@ -165,6 +177,28 @@
     "metadata"
   ],
   "bodyLines": 39,
+  "words": 864,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 1,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 29
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 33
+      }
+    ]
+  },
   "tokens": {
     "metadata": 145,
     "body": 1384
@@ -184,10 +218,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This tool assists with writing, debugging and maintaining agent code built with the Google ADK framework in Python, Go, Java, Kotlin and TypeScript.",
+    "text": "This skill writes and updates agent code for Python, Go, Java, Kotlin, and TypeScript projects using the Google ADK.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "af47ad8b22e3fc03a973d2621839ebf13877cbbb0d89ec3831ade0673967b877",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly instructs to use the skill when a project uses the ADK, when a user names it, or when adding tools and workflows."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedural flow for verifying project state, checking language versions, and following specific agent coding rules."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text includes examples of CLI commands to check agent status and versioning for different programming languages."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies boundaries by suggesting when to hand off to other skills or fetch external reference documentation for design trade-offs."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits tool interaction to specific diagnostic and evaluation commands provided by the framework."
+      }
+    }
   }
 }

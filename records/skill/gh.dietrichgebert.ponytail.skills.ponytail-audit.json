@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.dietrichgebert.ponytail.skills.ponytail-audit",
   "name": "ponytail-audit",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T16:02:30Z",
+    "pushedAt": "2026-12-12T04:18:38Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.3.3",
-      "date": "2026-10-29"
+      "tag": "v5.4.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "14f133a35df6c6e629faaec19135c0aa79d05665"
+    "headSha": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/137048761?u=fa5643ba9b6ff39e8a68c56316756ae3931c06b6&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 99,
     "bodyTokens": 1254,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -65,14 +67,14 @@
     "yagni"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It provides automated code analysis and instruction-based audits that align with the capacity to audit code and documentation.",
+    "label": "complements",
+    "reason": "It adds a comprehensive manual review process that documents findings for a developer rather than automatically applying fixes to the repository.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.9,
     "parts": [
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,8 +170,8 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "14f133a35df6c6e629faaec19135c0aa79d05665",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
   "instructionHash": "de607b7da8532a9ff216c957e2c94ba7bdd0b586139fc37165278263be286315",
   "kind": "skill",
   "frontmatterFields": [
@@ -167,6 +179,17 @@
     "description"
   ],
   "bodyLines": 94,
+  "words": 900,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 99,
     "body": 1254
@@ -181,15 +204,41 @@
   "copyFrom": {
     "repository": "DietrichGebert/ponytail",
     "path": "skills/ponytail-audit",
-    "commit": "14f133a35df6c6e629faaec19135c0aa79d05665"
+    "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "flagLines": [],
   "itemLastCommit": "2026-10-08",
   "summary": {
-    "text": "This tool performs a comprehensive quality audit of a repository to identify bugs, security vulnerabilities, performance bottlenecks and unnecessary code. It generates a prioritized report with findings and remediation suggestions without modifying any files.",
+    "text": "This skill performs a quality audit of a repository to identify bugs, security issues, performance bottlenecks, and opportunities to remove or consolidate code. It provides a structured report ranked by impact without making changes to the codebase.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "114d893d16c0d5f7f6285a1f11743aaf76e0306c5a762a6b7ee3d492973c6009",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it should be used for auditing a codebase, reviewing the whole repository, finding bloat, or identifying deletable items."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed four phase procedure covering mapping, inspection criteria, validation steps, and output formatting."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a clear example of a bug finding, its impact, a fix, and the consequences of ignoring it."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that it is a one-shot report that makes no changes and requires the user to designate specific parts for review."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only read access to the repository to generate the audit report."
+      }
+    }
   }
 }

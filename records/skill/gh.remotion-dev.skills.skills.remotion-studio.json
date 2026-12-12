@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.remotion-dev.skills.skills.remotion-studio",
   "name": "remotion-studio",
   "links": {
@@ -33,7 +33,7 @@
   "signals": {
     "stars": 9200,
     "starTrend": 0,
-    "adoption": 1000,
+    "adoption": 1100,
     "sentiment": 0.35,
     "release": false,
     "nameValid": true,
@@ -42,7 +42,9 @@
     "licenseField": false,
     "metadataTokens": 20,
     "bodyTokens": 363,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -50,13 +52,13 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for visual media development and project iteration not covered by the standard workflow capabilities.",
+    "reason": "It adds the ability to interact with media production software tools that are not included in the core functionality of the agent.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 76.98,
     "parts": [
@@ -127,8 +129,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -141,7 +153,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
   "instructionHash": "56f8dedc05fa231741754346a1952b57294a5961cd3eedab39fb15accb76e9c2",
   "kind": "skill",
@@ -151,6 +163,28 @@
     "version"
   ],
   "bodyLines": 27,
+  "words": 214,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 12
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 18
+      }
+    ]
+  },
   "tokens": {
     "metadata": 20,
     "body": 363
@@ -170,10 +204,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill launches the Remotion video preview interface within an agent environment.",
+    "text": "This skill enables users to launch a local development server for previewing and editing video projects within their browser.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "50f38a6665c8e3d077d0f94c3e1a28735212fb812902080ee6e4a90639ac69d9",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It specifies that the skill is used when creating or editing a video project once it is ready to run."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides command line instructions for starting the studio and handling browser integration."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It illustrates the use of the main command and useful configuration flags."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that some configurations require specific in app browser support and explains how to handle existing instances."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests only the command execution access needed to start the specified development server process."
+      }
+    }
   }
 }

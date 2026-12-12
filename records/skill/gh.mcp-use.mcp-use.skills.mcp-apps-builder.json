@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
   "name": "mcp-apps-builder",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:42:53Z",
+    "pushedAt": "2026-12-11T21:47:34Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "f1b982a14ea1886b26e2d2ba81d59f02380c871a"
+    "headSha": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/207005519?v=4",
   "popularity": [
@@ -44,7 +44,9 @@
     "licenseField": false,
     "metadataTokens": 65,
     "bodyTokens": 865,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [
     "high-stakes"
@@ -73,13 +75,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on application development and scaffold patterns for Model Context Protocol tools and interfaces.",
+    "reason": "This skill provides specialized development procedures for the framework, whereas CedarLoom manages the broader agent sessions and automated maintenance.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -150,8 +152,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -161,11 +173,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "f1b982a14ea1886b26e2d2ba81d59f02380c871a",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595",
   "instructionHash": "427764c3f345c6a8b381175cdb4a4b7f9fca0a68e5b04957235059fca4180af3",
   "kind": "skill",
   "frontmatterFields": [
@@ -173,6 +184,17 @@
     "description"
   ],
   "bodyLines": 39,
+  "words": 497,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 65,
     "body": 865
@@ -187,15 +209,41 @@
   "copyFrom": {
     "repository": "mcp-use/mcp-use",
     "path": "skills/mcp-apps-builder",
-    "commit": "f1b982a14ea1886b26e2d2ba81d59f02380c871a"
+    "commit": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595"
   },
   "flagLines": [],
   "itemLastCommit": "2026-10-26",
   "summary": {
-    "text": "This skill provides instructions and a framework for building, modifying and verifying Model Context Protocol servers and applications.",
+    "text": "This skill assists in building, modifying, and verifying TypeScript based MCP servers and applications. It follows a structured workflow for developing tools, interactive views, and authentication flows using the framework.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "70d6cc2c0a8a8f5a4b6c800b806ae28881e68e6909f69b6e8a0184f19a8018c0",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly lists scenarios like building, modifying, debugging, and migrating servers or apps."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text provides a clear ordered workflow and a set of core invariants for implementation."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text describes general patterns and architectural rules rather than providing concrete code samples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The guardrails section clearly defines what not to do and lists specific risks to avoid during development."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It focuses on code manipulation and verification within the project scope without requesting unnecessary external access."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.engineering.code-review",
   "name": "code-review",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 114,
     "bodyTokens": 1545,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 6,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
@@ -61,9 +63,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 95.26,
+    "total": 95.18,
     "parts": [
       {
         "signal": "stars",
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.92,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "fce74cfa55dd903d25b8e9691d9144638c2414ef74c3c2da99ca30f7c826dd07",
   "kind": "skill",
@@ -157,6 +169,17 @@
     "description"
   ],
   "bodyLines": 85,
+  "words": 1086,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 114,
     "body": 1545
@@ -176,10 +199,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This tool evaluates code changes against project documentation and task requirements by running parallel subagent reviews.",
+    "text": "This skill performs a two axis code review by comparing a diff against a specified point in history for both coding standards and spec adherence.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "8320801c098385727990bc88c701e901161139536b7a575f37e331df09150093",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use this when the user requests a review of a branch, a pull request, or work in progress."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It defines a clear five step procedure involving pinning a fixed point, identifying spec and standard sources, and spawning subagents."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It provides a detailed list of code smells that act as a baseline for the standards review process."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that it should skip anything already enforced by other tooling and defines clear boundaries for each review axis."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only requires access to the git repository and relevant documentation to function as intended."
+      }
+    }
   }
 }

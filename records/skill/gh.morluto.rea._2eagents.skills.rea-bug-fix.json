@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.morluto.rea._2eagents.skills.rea-bug-fix",
   "name": "rea-bug-fix",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:58:58Z",
+    "pushedAt": "2026-12-12T10:04:51Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "36faac4ed79ff90711efa84ce4aef9a2873922a9"
+    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 50,
     "bodyTokens": 722,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -75,14 +77,14 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It guides the diagnosis and repair of code errors, sharing the task of running a build review and fix flow.",
+    "label": "complements",
+    "reason": "It focuses on pinpointing and fixing logical errors in system components rather than managing workflows or repository maintenance.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.7,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -164,11 +176,10 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "36faac4ed79ff90711efa84ce4aef9a2873922a9",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
   "instructionHash": "f85a8f5a6d1cae1ca1ee040427124051af32e56c9cc26fd495d773021a1fec72",
   "kind": "skill",
   "frontmatterFields": [
@@ -176,6 +187,17 @@
     "description"
   ],
   "bodyLines": 62,
+  "words": 471,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 50,
     "body": 722
@@ -190,15 +212,41 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-bug-fix",
-    "commit": "36faac4ed79ff90711efa84ce4aef9a2873922a9"
+    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This skill provides instructions for identifying and resolving defects within the production boundaries of a tool or service.",
+    "text": "This skill guides the agent in identifying and resolving the root cause of defects within specific functional boundaries.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "44d1af398b5c35114bbbdbd84945fef41d66de3873c3c30f7977e52d162039fc",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description specifies the skill is for fixing confirmed defects rather than adding features or performing broad audits."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for tracing bugs to their source, checking related code, creating tests, and cleaning up redundant logic."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The document offers conceptual guidance on tracing and fixing but lacks specific code or command examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns against creating new abstractions or mechanisms and requires agreement for architectural changes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The instructions focus on logic and code modification without requesting excessive or unnecessary tool permissions."
+      }
+    }
   }
 }

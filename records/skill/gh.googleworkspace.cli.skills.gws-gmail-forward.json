@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.googleworkspace.cli.skills.gws-gmail-forward",
   "name": "gws-gmail-forward",
   "links": {
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 59,
     "bodyTokens": 703,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -71,13 +73,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds email communication management capabilities that are outside the specified agent core functions.",
+    "reason": "It provides email management capabilities which are not among the listed core plugins.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 85.5,
     "parts": [
@@ -148,8 +150,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -159,10 +171,9 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
   "instructionHash": "b2c2907afa1ba302410a7d8e34208ae64cf243050e32bf8af1d3f7e1f0e5a9cd",
   "kind": "skill",
@@ -172,6 +183,68 @@
     "metadata"
   ],
   "bodyLines": 57,
+  "words": 465,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 8,
+      "url": 0,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 45
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 46
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 47
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 48
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 48
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 49
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 50
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 51
+      }
+    ]
+  },
   "tokens": {
     "metadata": 59,
     "body": 703
@@ -191,10 +264,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This tool forwards an existing Gmail message to one or more specified recipients. Users can add custom notes, include or exclude attachments, or save the forwarded email as a draft.",
+    "text": "This tool forwards a specific email message to new recipients using the Gmail service.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "e74c4bae87a3c405b8f568337792251a3f5ab442825fe667eb1cc3f1aa69e2ea",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explains that this skill is for forwarding messages to new recipients."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear command line syntax with required flags for message identification and target emails."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Multiple examples show common use cases like adding bodies, cc fields, and attachments."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that there is a total file attachment size limit of 25 megabytes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses the existing Gmail integration to perform the requested email forwarding action."
+      }
+    }
   }
 }

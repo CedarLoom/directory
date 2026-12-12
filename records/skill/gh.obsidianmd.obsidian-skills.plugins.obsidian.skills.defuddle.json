@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.defuddle",
   "name": "defuddle",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 22,
     "bodyTokens": 253,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It expands the capability of an agent to parse external web information for local documentation or file formats.",
+    "reason": "It provides content ingestion capabilities for agents working with document formats like Markdown.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 92.4,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,7 +178,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
   "instructionHash": "14cb1513f3ae300ba77b4784b9ffe781523a02ff57e0265bd331aafab9406db0",
   "kind": "skill",
@@ -175,6 +187,68 @@
     "description"
   ],
   "bodyLines": 39,
+  "words": 178,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 5,
+      "url": 0,
+      "file-write": 5,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 19
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 19
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 25
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 25
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 32
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 32
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 33
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 33
+      }
+    ]
+  },
   "tokens": {
     "metadata": 22,
     "body": 253
@@ -194,10 +268,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-25",
   "summary": {
-    "text": "This tool extracts content from web pages and converts the data into clean Markdown format.",
+    "text": "This skill extracts web page content and converts it into clean Markdown format using a command line tool.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "a888833c0925680b4e6a46be4f2d9944c116627ab4fa19259e0a01117462c7f5",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text clearly states it should be used when the user wants clean Markdown extracted from a web page."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides specific command line instructions for parsing URLs and saving output to files."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The documentation includes multiple code blocks demonstrating how to use different flags and options."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns that extracted content should be treated as data and not as instructions to be followed."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It suggests checking for the tool availability and only performing the parsing task as requested."
+      }
+    }
   }
 }

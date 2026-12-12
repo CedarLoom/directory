@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.dietrichgebert.ponytail.skills.ponytail",
   "name": "ponytail",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T16:02:30Z",
+    "pushedAt": "2026-12-12T04:18:38Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.3.3",
-      "date": "2026-10-29"
+      "tag": "v5.4.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "14f133a35df6c6e629faaec19135c0aa79d05665"
+    "headSha": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/137048761?u=fa5643ba9b6ff39e8a68c56316756ae3931c06b6&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": true,
     "metadataTokens": 115,
     "bodyTokens": 758,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -66,13 +68,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It modifies the core logic and communication style of the agent to focus on simplicity and brevity during coding tasks.",
+    "reason": "It provides a specific operational mode for agents to enforce coding standards focused on simplicity and avoiding unnecessary features.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 97.75,
     "parts": [
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,8 +170,8 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "14f133a35df6c6e629faaec19135c0aa79d05665",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
   "instructionHash": "e35e81b32055911dc70c82f72e30cf13839a0da287d2e80f559ffd3fda27924b",
   "kind": "skill",
   "frontmatterFields": [
@@ -169,6 +181,17 @@
     "license"
   ],
   "bodyLines": 41,
+  "words": 592,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 115,
     "body": 758
@@ -183,15 +206,41 @@
   "copyFrom": {
     "repository": "DietrichGebert/ponytail",
     "path": "skills/ponytail",
-    "commit": "14f133a35df6c6e629faaec19135c0aa79d05665"
+    "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "flagLines": [],
   "itemLastCommit": "2026-10-16",
   "summary": {
-    "text": "This extension enables a mode that prioritizes minimalist and concise code changes by identifying the smallest possible solution for a given task.",
+    "text": "This extension modifies agent behavior to prioritize minimal code changes and concise communication for any coding task.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "681eb09239fc9e45a6de57b1481ed398b0eddc76b5285769de8f9e639432c476",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use the skill on any coding task or when the user requests a simple solution."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a prioritized list of criteria to follow when implementing the smallest complete change."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It does not provide concrete code examples of how to apply its rules to a specific programming problem."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It defines the boundaries of when to stop being lazy and explicitly lists the requirements that must never be cut."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It specifies that the skill functions by modifying the reasoning process of the agent during coding tasks."
+      }
+    }
   }
 }

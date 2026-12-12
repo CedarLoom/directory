@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.juliusbrussee.caveman.skills.caveman-compress",
   "name": "caveman-compress",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 96,
     "bodyTokens": 1121,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 41,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present",
@@ -69,15 +71,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a method to optimize memory and documentation files for lower token usage in agent sessions.",
+    "reason": "It adds a method to decrease token usage by summarizing natural language content in documentation files before the agent processes them.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 85,
+    "total": 83,
     "parts": [
       {
         "signal": "stars",
@@ -146,8 +148,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -161,7 +173,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "3440c691ebe6708c94b5c3854908d4e8b1dd01db08419b3473f2f0903e448a4c",
   "kind": "skill",
@@ -170,6 +182,53 @@
     "description"
   ],
   "bodyLines": 103,
+  "words": 720,
+  "scriptLines": 739,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 7,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 119
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 122
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 138
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 141
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 309
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 364
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/compress.py",
+        "line": 387
+      }
+    ]
+  },
   "tokens": {
     "metadata": 96,
     "body": 1121
@@ -195,10 +254,36 @@
   ],
   "itemLastCommit": "2026-07-21",
   "summary": {
-    "text": "This tool reduces the token size of natural language files by shortening sentences while preserving technical content and code structures.",
+    "text": "This tool reduces the token count of text files by removing filler words while keeping code and technical structures intact.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "0fca813dbecb4daa3ade257c744ea5c33e4f887a6c10aa4b83ea006df7f4fa15",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies it is for compressing memory files such as instruction sets and preference logs to save tokens."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for initiating the script and describes the automated validation and error handling process."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text provides clear before and after examples of how the compression rules are applied to natural language segments."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It defines explicit boundaries on file types to compress and details how to protect code and handle backups."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only requires access to file system read and write operations and the ability to call a language model for compression."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.iii-hq.iii.skills.iii-observe",
   "name": "iii-observe",
   "links": {
@@ -10,14 +10,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:37:37Z",
+    "pushedAt": "2026-12-12T04:49:17Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "667d27b8848f8ed47cd8966a5b3103331f4ec49c"
+    "headSha": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/258310054?v=4",
   "popularity": [
@@ -46,7 +46,9 @@
     "licenseField": false,
     "metadataTokens": 138,
     "bodyTokens": 9251,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 25,
+    "toolClasses": 0
   },
   "flags": [
     "high-stakes"
@@ -67,13 +69,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a framework for event driven function execution across multiple programming languages and runtime environments.",
+    "reason": "It provides a mechanism for event-based automation and function chaining that integrates with various external triggers.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -144,8 +146,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 5.02,
-        "max": 7
+        "points": 2.87,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0.4,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -155,10 +167,11 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "667d27b8848f8ed47cd8966a5b3103331f4ec49c",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e",
   "instructionHash": "63054e48835a1a186e16a621bf1ed5d8a5d366ae6ddb93a0d77e653d4b9c282f",
   "kind": "skill",
   "frontmatterFields": [
@@ -166,6 +179,38 @@
     "description"
   ],
   "bodyLines": 653,
+  "words": 4809,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 4,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 247
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 270
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 626
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 644
+      }
+    ]
+  },
   "tokens": {
     "metadata": 138,
     "body": 9251
@@ -180,15 +225,41 @@
   "copyFrom": {
     "repository": "iii-hq/iii",
     "path": "skills/iii-observe",
-    "commit": "667d27b8848f8ed47cd8966a5b3103331f4ec49c"
+    "commit": "98905d5c124cd3cac3ba03f677e2ff343ffe4f3e"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-17",
   "summary": {
-    "text": "This tool enables defining reactive workflows where the execution of one function triggers another based on defined events or conditions.",
+    "text": "This skill links two functions so that the execution of a source function automatically triggers a target function with specified event data. It supports event-driven workflows across multiple languages.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "0ae558d268e9703e3f91bb35a49cc4011e6a812600f76f1a8fdfb19b6f6354f0",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly defines its purpose for binding functions to events, schedules, queues, and state changes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear API structure with parameters for source, target, and optional filtering or payload capture."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text includes detailed code snippets for TypeScript, Python, Rust, and Go."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explains how filters, payload capturing, and worker registrations define and constrain the observer behavior."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access only to function registration and observation interfaces provided by the SDK."
+      }
+    }
   }
 }

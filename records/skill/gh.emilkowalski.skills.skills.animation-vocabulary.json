@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.emilkowalski.skills.skills.animation-vocabulary",
   "name": "animation-vocabulary",
   "links": {
@@ -45,7 +45,9 @@
     "licenseField": false,
     "metadataTokens": 117,
     "bodyTokens": 3153,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 11,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -58,15 +60,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a terminology lookup tool that aids users in describing motion concepts to developers or other AI systems.",
+    "reason": "It provides a glossary lookup for web animation terminology to help users communicate with design or development teams.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 91.83,
+    "total": 91.35,
     "parts": [
       {
         "signal": "stars",
@@ -135,8 +137,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.52,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -149,7 +161,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
   "instructionHash": "6b728ab1e5e084af99059868366376e888a765b0085ddea51c575074826e7eee",
   "kind": "skill",
@@ -158,6 +170,17 @@
     "description"
   ],
   "bodyLines": 175,
+  "words": 2189,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 117,
     "body": 3153
@@ -177,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This skill identifies the technical names of web animation effects based on descriptive user input.",
+    "text": "This tool translates casual descriptions of motion effects into their precise technical terms.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "b59a372cbedbab3730946001c9609711ce13b4afb79f710291222fd66f4843ef",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use the tool when a user describes an effect without knowing its name or wants to find the right term."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure to identify intent, use authoritative glossary definitions, and handle ambiguity."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes examples for feel-based descriptions, disambiguation between similar terms, and physics-based effects."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that it is for naming effects rather than designing them and directs users to say if a term is not in the glossary."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires no external tool access to provide its terminology lookup service."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.agricidaniel.claude-obsidian.skills.canvas",
   "name": "canvas",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 82,
     "bodyTokens": 1405,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for visual knowledge organization and file-based graph management within the Obsidian workspace.",
+    "reason": "It adds capabilities to manage visual spatial layouts and node links within a local knowledge vault.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 93.1,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,7 +178,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "c4caf861f34bb53a6ee427b3722775e9a6122334",
   "instructionHash": "f56a206331ca370aa7a6b34d85d40aba4567e6a4ef44da3b6938e5b06a5d9f89",
   "kind": "skill",
@@ -175,6 +187,48 @@
     "description"
   ],
   "bodyLines": 136,
+  "words": 868,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 5,
+      "url": 1,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 15
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 16
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 17
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 28
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 131
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 133
+      }
+    ]
+  },
   "tokens": {
     "metadata": 82,
     "body": 1405
@@ -194,10 +248,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "The canvas skill enables the creation, inspection, and modification of Obsidian JSON canvas files within a vault. It manages spatial layouts and visual nodes through a transaction-based system to ensure file integrity.",
+    "text": "This skill creates, inspects and updates JSON Canvas boards for Obsidian.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "922db309eedc58ebefc6640baf2e57ccedeb7ef0a6e796a1cbc280bace0232fb",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text clearly identifies when to use this skill for status, lists, visual maps, spatial layouts or adding files to a board."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The provided instructions detail the reading, drafting, previewing and transaction application processes."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The documentation includes specific JSON node structure examples for text and file types."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly states the inability to rename or delete board files and explains vault-relative path security constraints."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts operations to vault-relative paths and explicitly limits its scope to specific JSON Canvas modifications."
+      }
+    }
   }
 }

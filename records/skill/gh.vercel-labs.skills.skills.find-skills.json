@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.vercel-labs.skills.skills.find-skills",
   "name": "find-skills",
   "links": {
@@ -48,19 +48,21 @@
     "licenseField": false,
     "metadataTokens": 84,
     "bodyTokens": 1279,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends agent capabilities by managing external tools whereas the base system focuses on internal repository workflows and agent instructions.",
+    "reason": "It enables the discovery and integration of third party workflows that add specialized functions to the agent environment.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 92.8,
     "parts": [
@@ -131,8 +133,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -145,7 +157,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
   "instructionHash": "8467a4696757d4529e67cc280204c66b2f51b93844a5a11291a543bde6e553e3",
   "kind": "skill",
@@ -154,6 +166,53 @@
     "description"
   ],
   "bodyLines": 137,
+  "words": 846,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 3,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 45
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 56
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 56
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 92
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 100
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 100
+      }
+    ]
+  },
   "tokens": {
     "metadata": 84,
     "body": 1279
@@ -173,10 +232,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-10",
   "summary": {
-    "text": "This tool helps users search for and install modular packages that add new functionality to their agent.",
+    "text": "This tool searches for and installs modular packages that extend the capabilities of the agent.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "f67600fc809050c19222fa5cb24512411f6cbae958ae9f0686550ac500d4b797",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly lists user queries and scenarios that trigger the need for this skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed procedure covering identification, searching, quality verification, and installation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes multiple clear examples of search queries and expected conversational responses."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It advises caution with low installation counts and unknown sources to manage security and quality risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The instructions focus on search and installation and do not request excessive permissions for the task."
+      }
+    }
   }
 }

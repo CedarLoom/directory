@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.discord.skills.configure",
   "name": "configure",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T18:15:16Z",
+    "pushedAt": "2026-12-12T04:07:03Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "c976f697a0dd0ea98e9836908c6954f490674239"
@@ -45,7 +45,9 @@
     "licenseField": false,
     "metadataTokens": 88,
     "bodyTokens": 979,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 3
   },
   "flags": [],
   "tags": [
@@ -55,15 +57,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds functionality to set up external communication channels that the base agent capabilities do not cover.",
+    "reason": "It provides a specific interface for managing external service credentials and communication policies within the agent environment.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 89.9,
+    "total": 89.23,
     "parts": [
       {
         "signal": "stars",
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 0.33,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -146,7 +158,7 @@
     "official-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "c976f697a0dd0ea98e9836908c6954f490674239",
   "instructionHash": "1b547420a5aa7f2b5b12964d3367325a0b67064f6dc37e85df3bef267ad09705",
   "kind": "skill",
@@ -157,6 +169,38 @@
     "allowed-tools"
   ],
   "bodyLines": 89,
+  "words": 684,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 4
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 6
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 7
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 8
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 9
+      }
+    ]
+  },
   "tokens": {
     "metadata": 88,
     "body": 979
@@ -180,10 +224,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-20",
   "summary": {
-    "text": "This tool manages Discord bot authentication and access policies by storing tokens and configuring user permissions.",
+    "text": "This skill manages Discord bot authentication and access control by saving tokens and guiding users through channel configuration.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "d031d54e3fd94f7eba8da82d06a9ac0c9bb5bfb510d264b0b536006e834795f3",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly defines triggers such as receiving a bot token or requests for Discord setup or status checks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for reading and writing configuration files and managing access policies."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes specific commands and guidance prompts to help users move toward a secure access policy."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It emphasizes that pairing mode is temporary and provides instructions to achieve a restricted allowlist."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits its operations to the file system tools needed to store credentials and read access settings."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.productivity.grill-me",
   "name": "grill-me",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,18 +49,21 @@
     "licenseField": false,
     "metadataTokens": 28,
     "bodyTokens": 10,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds an interactive interrogation method to refine reasoning that is not covered by the current agent capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 90.4,
     "parts": [
@@ -131,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "32c5013d415ea77b7c9b6725d85ee60433b3871cc1c4dc4ef9bad52367e252bb",
   "kind": "skill",
@@ -157,6 +170,17 @@
     "disable-model-invocation"
   ],
   "bodyLines": 2,
+  "words": 22,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 28,
     "body": 10
@@ -176,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-15",
   "summary": {
-    "text": "This tool acts as a structured interviewer to help refine technical plans and design documents through a series of challenging questions.",
+    "text": "This skill initiates a structured interview process to critique and improve project plans or design concepts.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "0457d1dca58d8f57c6b923f9a7d31d7450c8b87c8d1df01c37bca5f9970ab95f",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that the skill should be used to sharpen a plan or design."
+      },
+      "steps": {
+        "answer": "no",
+        "reason": "It provides only a command to call the tool and lacks a detailed procedure for the interview."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It fails to provide any scenarios or demonstrations of the questioning process."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It does not discuss the potential boundaries or risks of the interview process."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires minimal access as it focuses on conversation rather than system modification."
+      }
+    }
   }
 }

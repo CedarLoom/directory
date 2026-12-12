@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
   "name": "open-code-review-delegate",
   "links": {
@@ -12,11 +12,11 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T14:48:37Z",
+    "pushedAt": "2026-12-12T05:25:26Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.11",
-      "date": "2026-12-10"
+      "tag": "v1.14.12",
+      "date": "2026-12-12"
     },
     "archived": false,
     "headSha": "d924178d2637413fbf924d138922a59a778c2c5a"
@@ -38,7 +38,7 @@
   ],
   "signals": {
     "stars": 59000,
-    "starTrend": 0.07,
+    "starTrend": 0.06,
     "adoption": 4700,
     "sentiment": 0.9,
     "release": true,
@@ -48,7 +48,9 @@
     "licenseField": true,
     "metadataTokens": 210,
     "bodyTokens": 2610,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 9,
+    "toolClasses": 0
   },
   "flags": [
     "high-stakes"
@@ -69,7 +71,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -80,7 +82,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6.8,
+        "points": 6.4,
         "max": 8
       },
       {
@@ -140,8 +142,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.68,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -153,7 +165,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "d924178d2637413fbf924d138922a59a778c2c5a",
   "instructionHash": "7182cdd590eb1e1fd6164d73665950e9db92d0b2ddc2f6b396c27634b6665b07",
   "kind": "skill",
@@ -165,6 +177,128 @@
     "metadata"
   ],
   "bodyLines": 203,
+  "words": 1735,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 11,
+      "url": 1,
+      "file-write": 10,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 18
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 54
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 54
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 69
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 69
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 74
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 74
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 80
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 80
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 82
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 82
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 88
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 88
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 89
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 89
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 90
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 90
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 96
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 96
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 222
+      }
+    ]
+  },
   "tokens": {
     "metadata": 210,
     "body": 2610
@@ -184,10 +318,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-22",
   "summary": {
-    "text": "Open-code-review-delegate enables an AI agent to perform code reviews of workspace changes, commits, or branch comparisons by delegating analysis to the host model.",
+    "text": "This tool enables the host agent to perform code reviews by delegating rule resolution to a local command line utility.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "6a418bfbddcb5b87378a7a3839dc80887368017f79440cf399fae50c586b47f3",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use the tool when the user lacks a separate API key or prefers to reuse their existing coding agent setup."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed seven step procedure for previewing files, resolving rules, diffing code, and reporting results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes tables and command snippets showing how to invoke the tool for workspace, branch, and commit comparisons."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns against running specific analysis commands and notes requirements for the local installation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access to git commands and the local file system to read diffs and repository state as needed for the task."
+      }
+    }
   }
 }

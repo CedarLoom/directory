@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.juliusbrussee.caveman.skills.caveman-commit",
   "name": "caveman-commit",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 98,
     "bodyTokens": 542,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -66,13 +68,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a focused generation task that avoids running git operations or managing git worktrees.",
+    "reason": "It provides a specialized method for creating brief commit messages that does not overlap with the automated workflows or repository management tasks.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95,
     "parts": [
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,7 +170,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "41d739573ade2d510093012e3ac3b4da16ce3b97b692b7455d287696c992889b",
   "kind": "skill",
@@ -167,6 +179,17 @@
     "description"
   ],
   "bodyLines": 57,
+  "words": 384,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 98,
     "body": 542
@@ -186,10 +209,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-06-01",
   "summary": {
-    "text": "This tool generates concise commit messages that follow conventional standards and emphasize reasoning.",
+    "text": "This skill generates concise commit messages following the Conventional Commits format with a focus on reasoning over description.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "adc30faf8ed01cbd87dcc54a477e9011e79140fa174a7493536179f0bb7215d2",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists specific user commands and triggers that signal when the skill should generate a commit message."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It defines rules for formatting subjects and bodies while excluding unnecessary filler text."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It provides specific scenarios for standard features and breaking changes to show expected output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly states it does not perform git operations or stage files and only generates text."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It performs no actions outside of text generation and does not require elevated system permissions."
+      }
+    }
   }
 }

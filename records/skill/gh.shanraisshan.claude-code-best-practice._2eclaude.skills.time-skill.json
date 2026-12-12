@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
   "name": "time-skill",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T06:34:10Z",
+    "pushedAt": "2026-12-12T06:34:32Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "094880cbb2138a7966ec8dd39c35228312762561"
+    "headSha": "7b0488175d31b1dbaf47789a43def11bf4d28b5c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11731897?u=37cd4e0ee19dd4a85104c420710c43c58db6db14&v=4",
   "popularity": [
@@ -44,7 +44,9 @@
     "licenseField": false,
     "metadataTokens": 46,
     "bodyTokens": 154,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -71,13 +73,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specific utility for retrieving localized time information that the core capabilities do not cover.",
+    "reason": "It provides a specific time reporting function that works alongside the automated task management and repository maintenance capabilities of the agent.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 90.2,
     "parts": [
@@ -148,8 +150,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -161,8 +173,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "094880cbb2138a7966ec8dd39c35228312762561",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "7b0488175d31b1dbaf47789a43def11bf4d28b5c",
   "instructionHash": "5bf8e5d3b988d2ac5f969b5cee4944944355faf0ef4cb3dddf0ded1743110998",
   "kind": "skill",
   "frontmatterFields": [
@@ -171,6 +183,17 @@
     "user-invocable"
   ],
   "bodyLines": 27,
+  "words": 125,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 46,
     "body": 154
@@ -185,15 +208,41 @@
   "copyFrom": {
     "repository": "shanraisshan/claude-code-best-practice",
     "path": ".claude/skills/time-skill",
-    "commit": "094880cbb2138a7966ec8dd39c35228312762561"
+    "commit": "7b0488175d31b1dbaf47789a43def11bf4d28b5c"
   },
   "flagLines": [],
   "itemLastCommit": "2026-03-12",
   "summary": {
-    "text": "This extension provides the current date and time for the Pakistan Standard Time zone.",
+    "text": "This skill retrieves and displays the current date and time in Pakistan Standard Time.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "bdb0d1926aeccfe845185c2ef7287d85594b4f9f581a8d6171dc98678ea7719f",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly defines the triggers for using the skill based on user requests regarding Pakistan time."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The provided instructions detail the specific bash command and output format required to perform the task."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text includes a template showing the exact format the output must follow."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It does not mention potential constraints such as network issues or server timezone configuration conflicts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only requires access to the system date command which is necessary for its function."
+      }
+    }
   }
 }

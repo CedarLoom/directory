@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.remotion-dev.skills.skills.remotion-captions",
   "name": "remotion-captions",
   "links": {
@@ -33,7 +33,7 @@
   "signals": {
     "stars": 9200,
     "starTrend": 0,
-    "adoption": 1000,
+    "adoption": 1100,
     "sentiment": 0.35,
     "release": false,
     "nameValid": true,
@@ -42,7 +42,9 @@
     "licenseField": false,
     "metadataTokens": 26,
     "bodyTokens": 266,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -50,13 +52,13 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for generating and handling caption data that are not included in the core set of repository maintenance or automation tasks.",
+    "reason": "It adds capabilities for media processing and caption generation that the core plugin does not provide.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 76.98,
     "parts": [
@@ -127,8 +129,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -141,7 +153,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
   "instructionHash": "fbdca981f769911f9dabbc85114517e852f9098edd066f8f7f5bc21f5ec3dea2",
   "kind": "skill",
@@ -151,6 +163,23 @@
     "version"
   ],
   "bodyLines": 37,
+  "words": 142,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 1,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 7
+      }
+    ]
+  },
   "tokens": {
     "metadata": 26,
     "body": 266
@@ -170,10 +199,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill provides functions to transcribe audio and video files into text and format them for use in video projects.",
+    "text": "This skill handles the transcription, display and animation of video captions.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "5c1f0b20b81469489778556283d383f08ad592b38d5db41f54c9fe1ee9e0d68a",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it is for transcribing, displaying and animating captions in videos."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides guidance on generating, displaying and importing captions through specific linked files."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It defines the caption data structure but lacks concrete implementation examples."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It does not mention potential constraints or risks associated with transcription accuracy or performance."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests access to audio and video files only as needed for transcription tasks."
+      }
+    }
   }
 }

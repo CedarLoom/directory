@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.remotion-dev.skills.skills.remotion-create",
   "name": "remotion-create",
   "links": {
@@ -33,7 +33,7 @@
   "signals": {
     "stars": 9200,
     "starTrend": 0,
-    "adoption": 1000,
+    "adoption": 1100,
     "sentiment": 0.35,
     "release": false,
     "nameValid": true,
@@ -42,7 +42,9 @@
     "licenseField": false,
     "metadataTokens": 20,
     "bodyTokens": 747,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [
     "remote-instruction",
@@ -51,13 +53,13 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specialized task for initiating creative development that is not covered by the standard project management or maintenance capabilities.",
+    "reason": "It provides a specific procedure to initialize a project while referring to other skills for video design, layout and composition development.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 66.98,
     "parts": [
@@ -128,8 +130,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -142,7 +154,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
   "instructionHash": "31b25f5f21fa3dafed9917129934448e557fca7e5ace9c5e7fcbdb6290486833",
   "kind": "skill",
@@ -152,6 +164,33 @@
     "version"
   ],
   "bodyLines": 69,
+  "words": 438,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 3,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 27
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 36
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 37
+      }
+    ]
+  },
   "tokens": {
     "metadata": 20,
     "body": 747
@@ -177,10 +216,36 @@
   ],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This tool generates a new video project using the Remotion framework by scaffolding the necessary files and dependencies. It handles the initial setup for either empty or existing project directories.",
+    "text": "This skill automates the creation of a new video project by running the required scaffolding commands and installing dependencies.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "b69a7368d8513b2da023bdc01c7867018944bccd7cbea7718b6ae26f6c509c0d",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly instructs the user to initiate this process when creating a new project."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines the specific terminal commands for scaffolding in empty or existing folders."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes bash snippets for creating projects with required flags."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns the user about folder contents and potential errors during dependency installation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts its usage to necessary shell commands and file system checks."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
   "name": "arena",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 67,
     "bodyTokens": 1511,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -75,13 +77,14 @@
     "pstack"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds a multi-agent orchestration strategy for refining complex artifacts beyond the existing task-based workflows.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.62,
     "parts": [
@@ -152,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -165,7 +178,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "57e5f8db6fb5fa727f9f9d32a4dc56a385be22e4",
   "instructionHash": "c3d2ffa3a7e45d0844509990e4361256e5fde1f51b10244dd0a79011f70dc8f7",
   "kind": "skill",
@@ -174,6 +187,33 @@
     "description"
   ],
   "bodyLines": 62,
+  "words": 985,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 1,
+      "tool-request": 2
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 24
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 35
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 59
+      }
+    ]
+  },
   "tokens": {
     "metadata": 67,
     "body": 1511
@@ -192,9 +232,37 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-25",
-  "droppedSummary": {
+  "summary": {
+    "text": "This skill generates multiple concurrent candidates for a task and synthesizes a final result by selecting a base version and grafting in high-quality components from the other attempts.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
-    "sourceHash": "6eb00c660e8a842376424e7c94aaaa7b7c99421e30c52ae42688b7b0c6e27d37"
+    "promptVersion": 5,
+    "sourceHash": "6eb00c660e8a842376424e7c94aaaa7b7c99421e30c52ae42688b7b0c6e27d37",
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use this when a single attempt would risk selecting a suboptimal design or when facing a non-trivial artifact."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a six-phase procedure for framing, generating, judging, picking, grafting and verifying results."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It describes a process but provides no concrete example input or output to demonstrate the execution."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explains that failure to reach consensus requires reframing and that mechanical pasting is discouraged."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only standard agent spawning and file management capabilities that are necessary for its multi-candidate strategy."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.vercel-labs.agent-skills.skills.web-design-guidelines",
   "name": "web-design-guidelines",
   "links": {
@@ -46,19 +46,21 @@
     "licenseField": false,
     "metadataTokens": 77,
     "bodyTokens": 441,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds the ability to perform specialized audits on interface files according to predefined design rules.",
+    "reason": "It adds the ability to verify user interface code against a specific set of design guidelines which is not among the core capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 86.6,
     "parts": [
@@ -129,8 +131,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -143,7 +155,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "1b782c717661455905f33fa7217145140ac68077a32895c6663896e1f6746864",
   "kind": "skill",
@@ -153,6 +165,28 @@
     "metadata"
   ],
   "bodyLines": 43,
+  "words": 257,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 2,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 27
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 39
+      }
+    ]
+  },
   "tokens": {
     "metadata": 77,
     "body": 441
@@ -172,10 +206,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-09",
   "summary": {
-    "text": "This item reviews user interface code to check for compliance with established web design and accessibility guidelines.",
+    "text": "This skill audits web interface code to check for compliance with accessibility and design standards.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "3371d8368c10abc32704df38e31bbcdaa7efcdd1d7bbc7050c4ae0e08be9acde",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly defines triggers such as requests to review UI, check accessibility or audit design."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure of reading the rules, identifying target files and outputting findings in a specified format."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text describes the process but fails to provide actual examples of the review output."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It does not discuss the constraints or potential shortcomings of the automated design review process."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The instructions focus on reading local files and do not request unnecessary network or system permissions."
+      }
+    }
   }
 }

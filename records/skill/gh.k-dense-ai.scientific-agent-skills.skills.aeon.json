@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.k-dense-ai.scientific-agent-skills.skills.aeon",
   "name": "aeon",
   "links": {
@@ -47,7 +47,9 @@
     "licenseField": true,
     "metadataTokens": 203,
     "bodyTokens": 3520,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 8,
+    "toolClasses": 3
   },
   "flags": [
     "allowed-tools-unrestricted-bash"
@@ -73,15 +75,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill provides specialized tools for temporal data analysis that expand the scientific capabilities of the agent.",
+    "reason": "This item adds specialized algorithmic capabilities for temporal data processing to general agentic workflows.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 92.47,
+    "total": 91.56,
     "parts": [
       {
         "signal": "stars",
@@ -150,8 +152,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.76,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 0.33,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -163,7 +175,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
   "instructionHash": "d445d8fd463057372aefb696070c24d2be5bda351f376de51c7290d680592a8f",
   "kind": "skill",
@@ -176,6 +188,88 @@
     "metadata"
   ],
   "bodyLines": 411,
+  "words": 1579,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 11,
+      "file-write": 0,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 5
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 17
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 19
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 37
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 43
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 356
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 402
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 403
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 404
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 405
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 415
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 417
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 419
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 420
+      }
+    ]
+  },
   "tokens": {
     "metadata": 203,
     "body": 3520
@@ -199,10 +293,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-01",
   "summary": {
-    "text": "Aeon is a Python toolkit that provides a range of algorithms for time series machine learning tasks such as classification, regression, clustering, and forecasting. It follows a consistent interface compatible with standard machine learning workflows.",
+    "text": "Aeon provides a Python toolkit for time series machine learning tasks such as classification, forecasting, clustering, and anomaly detection. It features a consistent interface compatible with standard machine learning libraries for analyzing univariate and multivariate temporal data.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "055622cf6330a75c77842a5e1332e36d817176d8e5432d1436abc1739ecb5b5e",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly lists scenarios like classification, forecasting, and anomaly detection for temporal data."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides code snippets for initialization, training, and prediction for each supported task."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes functional Python examples for using various estimators and transformations."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies specific experimental modules and warns about potential dependency version conflicts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests standard file and shell access appropriate for a data science library."
+      }
+    }
   }
 }

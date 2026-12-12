@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.titanwings.distilly",
   "name": "distilly",
   "links": {
@@ -44,7 +44,9 @@
     "licenseField": false,
     "metadataTokens": 92,
     "bodyTokens": 871,
-    "testsShipped": true
+    "testsShipped": true,
+    "readMinutes": 3,
+    "toolClasses": 3
   },
   "flags": [
     "allowed-tools-unrestricted-bash",
@@ -73,15 +75,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds the ability to generate and maintain custom behavioral profiles for agents, a task not covered by the current CedarLoom capabilities.",
+    "reason": "It adds the capability to build and manage custom agent personalities based on specific individuals.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 89.3,
+    "total": 88.63,
     "parts": [
       {
         "signal": "stars",
@@ -150,8 +152,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 0.33,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -163,7 +175,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
   "instructionHash": "c5a0462af508a91575c19c97d7ae67e7ff5d9f393a1ce1dc2f8afb587c9c58ae",
   "kind": "skill",
@@ -176,6 +188,28 @@
     "allowed-tools"
   ],
   "bodyLines": 33,
+  "words": 561,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 1,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 7
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 31
+      }
+    ]
+  },
   "tokens": {
     "metadata": 92,
     "body": 871
@@ -199,10 +233,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-13",
   "summary": {
-    "text": "This item enables users to create and manage personal profiles and agent skills by extracting patterns from source material or direct user input.",
+    "text": "Distilly generates personal agent profiles from user data and extracts behavioral patterns from external sources to create reusable character skills.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "784792002cea5ebe242e041ad629a4c9b466af6389496c02089a6d788cb2cad7",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides a clear mapping of user requests to specific workflows for profile creation and updates."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It specifies a systematic process for routing requests and reading flow files to generate and update agent profiles."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The documentation lists triggers and flow names but lacks concrete examples of generated profile content."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly forbids storing credentials and mandates specific tools for writing skill files."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts allowed tools to read, write, edit and bash which are necessary for managing project files."
+      }
+    }
   }
 }

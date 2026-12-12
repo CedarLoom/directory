@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.google.agents-cli.skills.google-agents-cli-deploy",
   "name": "google-agents-cli-deploy",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 129,
     "bodyTokens": 3093,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 10,
+    "toolClasses": 0
   },
   "flags": [
     "hidden-html-comment",
@@ -68,13 +70,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specialized workflows for infrastructure provisioning, evaluation, and deployment of agent applications on Google Cloud infrastructure.",
+    "reason": "This item adds specialized deployment workflows and infrastructure orchestration for Google Cloud AI agents to the existing automation capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -145,8 +147,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.6,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -159,7 +171,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "f6fee55ae008a3fe448fc188c73f86be61e82f2638204d1dd0a26d8740f06257",
   "kind": "skill",
@@ -169,6 +181,48 @@
     "metadata"
   ],
   "bodyLines": 127,
+  "words": 1853,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 3,
+      "url": 1,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 104
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 121
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 122
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 139
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 139
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 142
+      }
+    ]
+  },
   "tokens": {
     "metadata": 129,
     "body": 3093
@@ -194,10 +248,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This tool deploys AI agents to Google Cloud targets including Agent Runtime, Cloud Run and GKE using the command line interface.",
+    "text": "This skill provides procedures for deploying AI agents to Google Cloud environments including Agent Runtime, Cloud Run, and GKE using command line tools. It manages the configuration, infrastructure provisioning, and testing steps required for production releases.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "49c8aff2b56092249d0210dbaaade29c395fa449dc9fffdbee147d99481f0a72",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text clearly states it should be used when the user wants to deploy to production, add deployment targets, or set up infrastructure."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for choosing targets, running evaluations, getting user approval, and provisioning infrastructure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The documentation lists commands and configuration structures but lacks concrete, end-to-end usage examples for specific scenarios."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies constraints such as target-specific framework support, identity management behaviors, and requirements for manual approval."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The instructions focus on executing specific command line operations without requesting broad access beyond the deployment task."
+      }
+    }
   }
 }

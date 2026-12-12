@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.fission-ai.openspec.skills.openspec-verify-change",
   "name": "openspec-verify-change",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:50:26Z",
+    "pushedAt": "2026-12-12T06:03:24Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.3.0",
-      "date": "2026-12-02"
+      "tag": "v2.4.0",
+      "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "e6dd0c847fca55c3569f7c95a814fc7933ea4c0d"
+    "headSha": "051247716d725b5752d00274990cdafc6e5d6322"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
   "popularity": [
@@ -40,7 +40,7 @@
     "stars": 77000,
     "starTrend": 0,
     "adoption": 5300,
-    "sentiment": 0.9,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 229,
@@ -48,7 +48,9 @@
     "licenseField": true,
     "metadataTokens": 101,
     "bodyTokens": 5044,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 15,
+    "toolClasses": 1
   },
   "flags": [],
   "tags": [
@@ -65,15 +67,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a verification layer to the development lifecycle to ensure implementation completeness and consistency before archiving changes.",
+    "reason": "It adds specific validation steps for project specifications and task tracking status that are not covered by the generic workflow automation capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 95.37,
+    "total": 94.28,
     "parts": [
       {
         "signal": "stars",
@@ -92,7 +94,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 5.4,
+        "points": 5.1,
         "max": 6
       },
       {
@@ -142,8 +144,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 6.98,
-        "max": 7
+        "points": 3.99,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -155,8 +167,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "e6dd0c847fca55c3569f7c95a814fc7933ea4c0d",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "051247716d725b5752d00274990cdafc6e5d6322",
   "instructionHash": "734d198e246c18e2a75e64f854683caff535755b408a43464af7026424449d91",
   "kind": "skill",
   "frontmatterFields": [
@@ -168,6 +180,43 @@
     "metadata"
   ],
   "bodyLines": 216,
+  "words": 2956,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 2,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 4
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 50
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 50
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 60
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 60
+      }
+    ]
+  },
   "tokens": {
     "metadata": 101,
     "body": 5044
@@ -184,7 +233,7 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-verify-change",
-    "commit": "e6dd0c847fca55c3569f7c95a814fc7933ea4c0d"
+    "commit": "051247716d725b5752d00274990cdafc6e5d6322"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
@@ -200,10 +249,36 @@
     ]
   },
   "summary": {
-    "text": "This tool validates that code changes align with registered specifications, tasks, and design documents.",
+    "text": "This skill verifies that code implementations align with spec-driven development artifacts.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "fa40b62f5fc95495ca9baec55ee4e50289caa474e7010f69d119d6b05cdc8b1b",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides specific triggers based on user requests or project completion states."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines a detailed procedure for selecting changes, checking status, loading context, and performing verification."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes example commands and expected output formats for the verification process."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly defines constraints regarding missing evidence and intentionally omitted artifacts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts tool usage to the specified shell commands required for verification."
+      }
+    }
   }
 }

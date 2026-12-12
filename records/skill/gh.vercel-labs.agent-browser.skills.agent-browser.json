@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.vercel-labs.agent-browser.skills.agent-browser",
   "name": "agent-browser",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:42:02Z",
+    "pushedAt": "2026-12-12T07:52:50Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.45.0",
       "date": "2026-11-25"
     },
     "archived": false,
-    "headSha": "773f26e7a8913fb424aee166bfe63a06c4a887b8"
+    "headSha": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
   "popularity": [
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 253,
     "bodyTokens": 573,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 1
   },
   "flags": [
     "high-stakes",
@@ -57,13 +59,13 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends agent capabilities to web and desktop applications which the listed plugins do not natively control.",
+    "reason": "It adds specialized browser automation capabilities that allow agents to interact with websites and desktop applications.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -134,8 +136,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,8 +160,8 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "773f26e7a8913fb424aee166bfe63a06c4a887b8",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
   "instructionHash": "f10341119cca9b2b8a330689eacfed46bc9000aa9cf4b25f8796c6fa4d9cb2a2",
   "kind": "skill",
   "frontmatterFields": [
@@ -159,6 +171,73 @@
     "hidden"
   ],
   "bodyLines": 45,
+  "words": 472,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 10,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 4
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 19
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 32
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 33
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 34
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 35
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 36
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 37
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 38
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 39
+      }
+    ]
+  },
   "tokens": {
     "metadata": 253,
     "body": 573
@@ -175,15 +254,41 @@
   "copyFrom": {
     "repository": "vercel-labs/agent-browser",
     "path": "skills/agent-browser",
-    "commit": "773f26e7a8913fb424aee166bfe63a06c4a887b8"
+    "commit": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e"
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-13",
   "summary": {
-    "text": "This tool enables artificial intelligence agents to automate browser interactions including form filling, data scraping, and website navigation.",
+    "text": "This tool provides a command line interface for artificial intelligence agents to perform browser automation tasks like navigating pages, filling forms, and extracting data.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "f46f251c28b68a94b049893980a843afd2e99f1d1bfaac7982875d488f5cf845",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description clearly lists triggers and scenarios where the skill should be applied."
+      },
+      "steps": {
+        "answer": "no",
+        "reason": "The text acts as a discovery stub and directs the user to fetch the actual workflow content from the command line tool."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The document provides commands for fetching guides but lacks concrete examples of a browser automation session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It acknowledges that the tool is a CLI and mentions reliance on specific versions and external skill content."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text specifies the tool access as restricted to the agent browser command."
+      }
+    }
   }
 }

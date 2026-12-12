@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.larksuite.cli.skills.lark-approval",
   "name": "lark-approval",
   "links": {
@@ -40,7 +40,7 @@
     "stars": 18000,
     "starTrend": 0,
     "adoption": 1400,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 128,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 66,
     "bodyTokens": 1069,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -56,15 +58,15 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill provides specific actions for approval tasks that are distinct from standard task management features.",
+    "reason": "It provides a dedicated interface for interacting with approval tasks, instances, and definitions via the Lark command line.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 92.5,
+    "total": 92.2,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +85,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +159,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "bbd11ae8f4bffd621f85cb0aaafb9ce0b75d0f7503875a96ddb43b11c53c8c9d",
   "kind": "skill",
@@ -158,6 +170,58 @@
     "metadata"
   ],
   "bodyLines": 90,
+  "words": 400,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 5,
+      "url": 0,
+      "file-write": 3,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 90
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 91
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 91
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 92
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 92
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 93
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 94
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 94
+      }
+    ]
+  },
   "tokens": {
     "metadata": 66,
     "body": 1069
@@ -177,10 +241,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-27",
   "summary": {
-    "text": "This tool allows the agent to search for, create, and manage approval workflows within the Lark platform.",
+    "text": "This tool allows users to query, manage, and initiate workflows within the Lark approval system.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "8e6260459241684170462e78232d231205b355b84dcda05852d065eacc72d626",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies that it should be used whenever the user needs to process approval tasks or search for and initiate approval instances."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear mapping of user intents to specific commands and outlines the logical flow for common operations."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes example commands for searching, getting details, creating instances, and performing actions like approval or rejection."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly states that it does not handle approval definition creation, third party approvals, or non-approval tasks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires the lark-cli binary and instructs the agent to use read tools to fetch reference documentation rather than guessing parameters."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.github.awesome-copilot.skills.git-commit",
   "name": "git-commit",
   "links": {
@@ -44,7 +44,9 @@
     "licenseField": true,
     "metadataTokens": 165,
     "bodyTokens": 1978,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 7,
+    "toolClasses": 1
   },
   "flags": [],
   "tags": [
@@ -59,15 +61,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a specific automated workflow for composing and finalizing git commits to existing repository management capabilities.",
+    "reason": "It extends the workflow by handling technical tasks like staging files and formatting commit messages according to project standards.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 90.95,
+    "total": 90.79,
     "parts": [
       {
         "signal": "stars",
@@ -136,8 +138,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.84,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,10 +159,9 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "661f6a79af554bc8dde726805b757a35b3a6224a",
   "instructionHash": "9ceff7660b957ef0d28d205451de38351332a3d6a80ff2da6364460cdd26123d",
   "kind": "skill",
@@ -162,6 +173,123 @@
     "allowed-tools"
   ],
   "bodyLines": 156,
+  "words": 1383,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 18,
+      "url": 2,
+      "file-write": 0,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 6
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 11
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 31
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 72
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 73
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 74
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 84
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 85
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 86
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 87
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 88
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 105
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 106
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 117
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 118
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 119
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 120
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 144
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 145
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 153
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 154
+      }
+    ]
+  },
   "tokens": {
     "metadata": 165,
     "body": 1978
@@ -183,10 +311,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-05",
   "summary": {
-    "text": "This skill analyzes repository changes and stages files to create a git commit that follows the Conventional Commits specification.",
+    "text": "This skill automates the creation of git commits by analyzing diffs to generate messages following the Conventional Commits specification.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "3e0cbc8cd40da774d4a31446df38d530d7aae0fac5975bfd2a985da414c2fbe3",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill clearly defines conditions for use such as when the user requests a commit or a conventional commit format."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed procedure including repository rule checks, diff analysis, file staging, and commit execution."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The document includes code examples for message formatting, commit commands, and temporary file usage."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly lists operations to avoid, such as pushing, rebasing, or committing sensitive information like keys."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts its usage to git shell commands, which is appropriate for the defined task of managing commits."
+      }
+    }
   }
 }

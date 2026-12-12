@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
   "name": "architect",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 68,
     "bodyTokens": 348,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a design phase that precedes the execution tasks performed by the other agents.",
+    "reason": "It provides a design phase that precedes the automated coding and auditing tasks performed by the other plugins.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.62,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,7 +178,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "57e5f8db6fb5fa727f9f9d32a4dc56a385be22e4",
   "instructionHash": "d033edb2701c2dd7f3508efab3a448bc65f965c2453d3ccaf62cf09438bfc856",
   "kind": "skill",
@@ -175,6 +187,17 @@
     "description"
   ],
   "bodyLines": 16,
+  "words": 229,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 68,
     "body": 348
@@ -194,10 +217,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-18",
   "summary": {
-    "text": "This skill helps define system architecture by sketching types and module structures before implementation begins.",
+    "text": "This skill helps users define system structures and interface shapes before beginning code implementation.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "814387b1caf503ad6c0a8e7dddaad7c8929d466d236e706062d1fd6cdba3b57f",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly states to use it for non-trivial tasks or when planning design shapes before coding."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a procedure of tracing systems, sketching options and comparing implementation against the design."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It does not provide concrete code or project examples to illustrate the sketching process."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that one should use the arena skill for large or contested designs and warns against editing sketches to justify code."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill does not request or require any specific tool access to function."
+      }
+    }
   }
 }

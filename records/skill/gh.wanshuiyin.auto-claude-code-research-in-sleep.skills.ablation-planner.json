@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.ablation-planner",
   "name": "ablation-planner",
   "links": {
@@ -40,7 +40,7 @@
   "signals": {
     "stars": 21000,
     "starTrend": 0.06,
-    "adoption": 1600,
+    "adoption": 1700,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 79,
     "bodyTokens": 1203,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 4
   },
   "flags": [
     "allowed-tools-unrestricted-bash"
@@ -84,9 +86,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 94,
+    "total": 93,
     "parts": [
       {
         "signal": "stars",
@@ -155,8 +157,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 0,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -168,7 +180,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
   "instructionHash": "d3fb600df1afac2df287fa8c7a57015d326282fb0a4edacfe7d920d54d54ac8d",
   "kind": "skill",
@@ -179,6 +191,23 @@
     "allowed-tools"
   ],
   "bodyLines": 117,
+  "words": 708,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 1
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 5
+      }
+    ]
+  },
   "tokens": {
     "metadata": 79,
     "body": 1203
@@ -203,10 +232,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-06",
   "summary": {
-    "text": "This skill designs and organizes ablation studies for machine learning experiments by using an external reasoning model to prioritize tests and assess feasibility.",
+    "text": "This skill assists in the design and execution of structured ablation studies for research projects by coordinating an automated review process.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "5a15e249bef940aa95463dde9b6aab9e3643185610b387ce8c601da43cce80f2",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill specifies clear criteria including the completion of main results and user requests."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed five step procedure for preparing context, designing studies, parsing plans, feasibility checks and implementation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text includes structured templates for ablation plans and test configurations."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It identifies constraints such as compute budgets and the need to prioritize configuration changes over code modifications."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The allowed tools are appropriately scoped to file reading, editing, and interacting with the coding assistant."
+      }
+    }
   }
 }

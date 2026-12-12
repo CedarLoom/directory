@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.adkid-zephyr.anti-defensive-writing-skill.skills.anti-defensive-writing",
   "name": "anti-defensive-writing",
   "links": {
@@ -37,7 +37,7 @@
     }
   ],
   "signals": {
-    "stars": 8000,
+    "stars": 8100,
     "starTrend": 0,
     "adoption": 200,
     "sentiment": 0.55,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 65,
     "bodyTokens": 469,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -60,19 +62,19 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specialized instructions for academic writing and argumentative framing that extend the existing audit and maintenance capabilities.",
+    "reason": "It focuses on narrative strategy and structural organization for papers rather than the agentic workflows of the CedarLoom plugins.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 87.98,
+    "total": 88,
     "parts": [
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.69,
         "max": 10
       },
       {
@@ -137,8 +139,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -150,7 +162,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
   "instructionHash": "0a64a73a8df280c2bf3c75ec5159d60268aba9591dd86c546cadc099a1037965",
   "kind": "skill",
@@ -159,6 +171,17 @@
     "description"
   ],
   "bodyLines": 84,
+  "words": 128,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 65,
     "body": 469
@@ -178,10 +201,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-11",
   "summary": {
-    "text": "This skill guides users to craft academic papers by focusing on the primary value of their research rather than listing experimental logs or admitting weaknesses. It enforces a narrative style that highlights strengths and removes self-defeating language to improve persuasion.",
+    "text": "This skill provides guidelines and principles to help authors focus on presenting the strengths of their research during academic writing.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "314a29767050e14f0ae84efc41647d9ce99ee552a479b264c42206e4ab863a3e",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists clear trigger words and scenarios where the skill should be applied to academic documents."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a structured set of rules for narrative, language, experiments, and document structure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "While it offers detailed principles and checklists, it lacks concrete before and after text examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It acknowledges that results might not always support an initial narrative and suggests structural redefinition."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill describes logical and textual transformation processes that do not require external tool access."
+      }
+    }
   }
 }

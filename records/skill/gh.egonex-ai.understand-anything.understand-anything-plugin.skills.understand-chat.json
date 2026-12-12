@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand-chat",
   "name": "understand-chat",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 39,
     "bodyTokens": 1146,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -73,13 +75,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a semantic search and relationship mapping capability based on precomputed project analysis.",
+    "reason": "It provides a query interface for exploring codebase relationships that the agent otherwise discovers through direct file analysis.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 93.3,
     "parts": [
@@ -150,8 +152,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -161,10 +173,9 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
   "instructionHash": "e7b2e414368fb9e2039797d3b70c72705bde7767b2eca4ce64096f9a5c3a2d33",
   "kind": "skill",
@@ -174,6 +185,17 @@
     "argument-hint"
   ],
   "bodyLines": 65,
+  "words": 691,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 39,
     "body": 1146
@@ -193,10 +215,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-17",
   "summary": {
-    "text": "This tool allows users to query a project codebase by searching through a knowledge graph represented in a data file.",
+    "text": "This skill allows agents to search and interpret a project knowledge graph to answer questions about code structure and dependencies.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "0c76d9d3ac063202d44500f73be25d5ec75ca54caa76dbb10e3ea671e97234b8",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description explicitly states it should be used when the user needs to ask questions about a codebase."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text provides a clear sequence of operations for checking freshness and querying the graph file."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The documentation describes the data structure and search process but lacks concrete user question examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explains the potential for stale data if the graph is not updated after code changes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The procedure specifies efficient read operations that avoid loading the entire data file into context."
+      }
+    }
   }
 }

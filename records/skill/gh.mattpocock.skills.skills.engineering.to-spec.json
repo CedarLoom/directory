@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.engineering.to-spec",
   "name": "to-spec",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,19 +49,21 @@
     "licenseField": false,
     "metadataTokens": 53,
     "bodyTokens": 707,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a process for documenting development plans and tracking tasks within an issue system.",
+    "reason": "It expands the agent capabilities by formalizing project requirements and planning tasks in an issue tracker before implementation begins.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.4,
     "parts": [
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "4ce2ff3fb51557e5f8ae2a93db3c1e54c024af104229329ed0ead9ce25a6a038",
   "kind": "skill",
@@ -158,6 +170,17 @@
     "disable-model-invocation"
   ],
   "bodyLines": 70,
+  "words": 493,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 53,
     "body": 707
@@ -177,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-08-19",
   "summary": {
-    "text": "This skill converts active chat sessions into structured project specifications and publishes them as issues.",
+    "text": "This tool generates technical specifications based on existing conversation context and posts them to the project issue tracker.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "572bf70eeadf76d193ed2e9c8f6c0bfe38fded46241f5c650b91292d3d77f113",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that users should run a setup command if the issue tracker configuration is missing."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a structured process and a template to guide the creation of the specification document."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a clear example of the expected format for user stories within the provided template."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that users should avoid including file paths or code snippets that might become outdated."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It describes the task of synthesizing information without requiring excessive or unnecessary permissions."
+      }
+    }
   }
 }

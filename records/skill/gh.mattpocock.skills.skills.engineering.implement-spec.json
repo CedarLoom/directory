@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.engineering.implement-spec",
   "name": "implement-spec",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,19 +49,21 @@
     "licenseField": false,
     "metadataTokens": 32,
     "bodyTokens": 662,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
-    "reason": "It shares the ability to start multiple workers in dedicated git worktrees and manages their integration into a single branch.",
+    "label": "complements",
+    "reason": "It extends the automation of development tasks by orchestrating the end to end execution of a specification through modular subagent management.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 90.4,
     "parts": [
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "fd3953d2acecfb4d4388c2dd8b6a877b65bc9fd41c4e6d0529e0e357c6f48c24",
   "kind": "skill",
@@ -158,6 +170,17 @@
     "disable-model-invocation"
   ],
   "bodyLines": 35,
+  "words": 435,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 32,
     "body": 662
@@ -177,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-24",
   "summary": {
-    "text": "This skill automates the implementation of project specifications by managing a task graph of tickets using concurrent subagents and separate worktrees.",
+    "text": "This skill automates the implementation of technical specifications by managing a task graph of tickets using concurrent subagents across separate git worktrees.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "889cbcedc064de6a6a3cedca17d8b24594ed1179b4888e7fa7f6ee87264c3127",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that the skill should be used once a specification and associated tickets are provided."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed nine step procedure for managing task graphs, branches, and subagents."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It describes the process using abstract roles and tasks but does not provide specific implementation examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It mentions the need for an issue tracker and specifies the required workflow for merging and cleaning up worktrees."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It relies on internal skills for building and code review and restricts its actions to the defined workflow."
+      }
+    }
   }
 }

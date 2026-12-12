@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.addyosmani.agent-skills.skills.ci-cd-and-automation",
   "name": "ci-cd-and-automation",
   "links": {
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 120000,
-    "starTrend": 0.05,
+    "starTrend": 0.04,
     "adoption": 13000,
-    "sentiment": 0.85,
+    "sentiment": 0.8,
     "release": true,
     "nameValid": true,
     "descriptionLength": 207,
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 62,
     "bodyTokens": 2775,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 9,
+    "toolClasses": 0
   },
   "flags": [
     "high-stakes"
@@ -63,13 +65,14 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It defines steps for automated quality gates, deployment strategies, and continuous integration workflows.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -80,7 +83,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6,
+        "points": 5.6,
         "max": 8
       },
       {
@@ -90,7 +93,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 5.1,
+        "points": 4.8,
         "max": 6
       },
       {
@@ -140,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.68,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -154,7 +167,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
   "instructionHash": "0aab4f38e9a65d1e720e2485e2e463c5bfb8aac5bfed84ad87e41e2c51075083",
   "kind": "skill",
@@ -163,6 +176,17 @@
     "description"
   ],
   "bodyLines": 391,
+  "words": 1605,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 62,
     "body": 2775
@@ -181,9 +205,37 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-22",
-  "droppedSummary": {
+  "summary": {
+    "text": "This skill manages the creation and configuration of automated build, test, and deployment pipelines for software projects.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
-    "sourceHash": "d88788927ddb82f0b54f6cd62222a2906820068335c81a662cea6b041e7563e5"
+    "promptVersion": 5,
+    "sourceHash": "d88788927ddb82f0b54f6cd62222a2906820068335c81a662cea6b041e7563e5",
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It clearly specifies when to set up pipelines, configure automated checks, or debug build failures."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides detailed procedures and configuration templates for integration, testing, and deployment."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes YAML snippets for GitHub Actions and TypeScript patterns for feature flags."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns about security practices like secret handling and the risks of shell injection."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It describes standard CI processes that require only basic repository and environment access."
+      }
+    }
   }
 }

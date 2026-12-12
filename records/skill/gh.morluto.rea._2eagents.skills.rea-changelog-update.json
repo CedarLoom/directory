@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.morluto.rea._2eagents.skills.rea-changelog-update",
   "name": "rea-changelog-update",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:58:58Z",
+    "pushedAt": "2026-12-12T10:04:51Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "36faac4ed79ff90711efa84ce4aef9a2873922a9"
+    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 51,
     "bodyTokens": 1628,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It focuses on editorial content generation and contributor attribution while tracking repository history for release documentation.",
+    "reason": "It focuses on editorial content and contributor attribution for releases rather than the automated management of pull requests or repository configuration.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.7,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,8 +178,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "36faac4ed79ff90711efa84ce4aef9a2873922a9",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
   "instructionHash": "e2de5bf98175ea05e75dd0097220b7b8651b83aaa570076ef25816a85dacd7ed",
   "kind": "skill",
   "frontmatterFields": [
@@ -175,6 +187,38 @@
     "description"
   ],
   "bodyLines": 123,
+  "words": 899,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 4,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 29
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 33
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 110
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 112
+      }
+    ]
+  },
   "tokens": {
     "metadata": 51,
     "body": 1628
@@ -189,15 +233,41 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-changelog-update",
-    "commit": "36faac4ed79ff90711efa84ce4aef9a2873922a9"
+    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This tool prepares and edits release changelogs and notes by analyzing commit history and contributor data.",
+    "text": "This skill generates release changelogs and contributor credits by processing Git history and local inventory files.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "247ce43723f6b277beb9cfbdbb5c4eb13ef28c358f9230f44b6420963f2de68d",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly states it is for release note preparation and contributor attribution."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed procedure covering inventory creation, prose drafting, validation, and integration with release pull requests."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes code blocks for running the node scripts and examples of markdown section structures."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies that it does not merge or publish and notes that network errors or unresolved identities require manual inspection."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only requires read access to local git history, inventory files, and authenticated access to the github command line tool."
+      }
+    }
   }
 }

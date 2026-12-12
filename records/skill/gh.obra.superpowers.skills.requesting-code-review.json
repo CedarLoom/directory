@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.obra.superpowers.skills.requesting-code-review",
   "name": "requesting-code-review",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T00:51:00Z",
+    "pushedAt": "2026-12-12T00:33:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v7.0.2",
-      "date": "2026-11-03"
+      "tag": "v7.1.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "22f0b463e7a5e579904dd6211a520321035526f7"
+    "headSha": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/45416?u=37d9e6e1ec50898b8c0b4005613538db1f7a4167&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 38,
     "bodyTokens": 703,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 3,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -70,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95,
     "parts": [
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -157,7 +169,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "88cf6038e8d496ab6b767733e40c31f248edb744b1724502686f8c1ba1ae6fc3",
   "kind": "skill",
@@ -166,6 +178,28 @@
     "description"
   ],
   "bodyLines": 91,
+  "words": 425,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 28
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 29
+      }
+    ]
+  },
   "tokens": {
     "metadata": 38,
     "body": 703
@@ -185,10 +219,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-10",
   "summary": {
-    "text": "This skill initiates a code review subagent to analyze differences between commit points without access to current session history.",
+    "text": "This skill dispatches a subagent to evaluate code changes by comparing two commits.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "395d7f3a11d1c09d884ba1aa07b22cf3aeca0754e28613a46012315a14818e93",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists specific scenarios like task completion or major features."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear three step procedure involving git hashes, template use and feedback management."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a concrete scenario showing inputs and outcomes."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly forbids skipping reviews or ignoring critical issues."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only requires access to git commands and the capability to dispatch subagents."
+      }
+    }
   }
 }

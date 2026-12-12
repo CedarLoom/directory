@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.googleworkspace.cli.skills.gws-calendar-insert",
   "name": "gws-calendar-insert",
   "links": {
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 58,
     "bodyTokens": 380,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -71,13 +73,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides specific calendar management functions not included in the core workflow capabilities.",
+    "reason": "It adds functionality for scheduling calendar events which falls outside the listed repository management and agent coordination capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 85.5,
     "parts": [
@@ -148,8 +150,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -159,10 +171,9 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
   "instructionHash": "aff2fc77bc5c75aa1243351192d9f526bd9c58b7be8c51f5701d42ef6e2ebe7e",
   "kind": "skill",
@@ -172,6 +183,43 @@
     "metadata"
   ],
   "bodyLines": 46,
+  "words": 266,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 4,
+      "url": 0,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 42
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 43
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 44
+      }
+    ]
+  },
   "tokens": {
     "metadata": 58,
     "body": 380
@@ -191,10 +239,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This tool creates a new event in a Google Calendar account with options for attendees and meeting links.",
+    "text": "This skill creates new events on a Google Calendar using the command line.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "618a42d0d2000ef31d59db5d16525a3c67b363adc41c00cc669452e1b161ae76",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly defines the command usage for creating events."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides the command syntax and mandatory flags for performing the action."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes clear command line samples for common scheduling tasks."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns that the command modifies calendar data and requires user confirmation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests access to the Google Workspace calendar API through the required binary."
+      }
+    }
   }
 }

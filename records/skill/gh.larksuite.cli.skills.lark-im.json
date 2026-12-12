@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.larksuite.cli.skills.lark-im",
   "name": "lark-im",
   "links": {
@@ -40,7 +40,7 @@
     "stars": 18000,
     "starTrend": 0,
     "adoption": 1400,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 224,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 87,
     "bodyTokens": 5900,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 15,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -56,15 +58,15 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill extends Claude Code capabilities by providing an interface for direct communication and team collaboration features within the Lark ecosystem.",
+    "reason": "This tool adds messaging capabilities to the agent by integrating with the Lark communication platform.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 92.08,
+    "total": 91.16,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +85,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 6.58,
-        "max": 7
+        "points": 3.76,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +159,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "e88959a9e465e5b6708d67ffe5e74b8d9e6a1b7e5facb20618e3632390e9cb61",
   "kind": "skill",
@@ -158,6 +170,43 @@
     "metadata"
   ],
   "bodyLines": 271,
+  "words": 2977,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 1,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 40
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 144
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 144
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 145
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 145
+      }
+    ]
+  },
   "tokens": {
     "metadata": 87,
     "body": 5900
@@ -177,10 +226,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-22",
   "summary": {
-    "text": "This tool provides commands to manage Lark instant messaging, including sending messages, searching chat history, and managing groups and threads. It also supports interactive card handling, file management, and message reactions.",
+    "text": "Lark-im provides commands for managing Lark instant messaging including sending messages and managing chat groups.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "c0e140d1758db7bc8c59541964334e386c9151500c21e75bdc9a775bae0d3ed7",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly lists scenarios for when to use the skill such as sending messages or managing group chats."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text provides detailed procedures for common tasks and links to specific workflows for interactive cards and resources."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The text includes specific command patterns, flag types, and usage notes for different message types."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The text outlines constraints regarding file formats, identity-based permissions, and specific data requirements for interactive cards."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill relies on the lark-cli binary and requires defined scopes for user or bot identity access."
+      }
+    }
   }
 }

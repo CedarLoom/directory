@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.heygen-com.hyperframes.skills.style-sampling",
   "name": "style-sampling",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:55:39Z",
+    "pushedAt": "2026-12-12T10:03:10Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.10.35",
-      "date": "2026-12-11"
+      "tag": "v0.10.37",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "150542e6e68f5559a22f35a9c617e993d3446fd0"
+    "headSha": "e3e72ab82beafad2f3e13ddec8f21c92c142d9f7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "popularity": [
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 99000,
-    "starTrend": 0.13,
+    "starTrend": 0.12,
     "adoption": 9500,
     "sentiment": 0.85,
     "release": true,
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 81,
     "bodyTokens": 1254,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds creative video production and media generation capabilities to the agent beyond the existing repository maintenance and workflow automation tasks.",
+    "reason": "It adds capabilities for video production and content generation to the workspace alongside existing repository management tasks.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 97.1,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -167,8 +179,8 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "150542e6e68f5559a22f35a9c617e993d3446fd0",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "e3e72ab82beafad2f3e13ddec8f21c92c142d9f7",
   "instructionHash": "3ec89b47e44a2c4a9adfcc11a0491cb33bcbe1619dd15f3f12d6fe6206fa9362",
   "kind": "skill",
   "frontmatterFields": [
@@ -176,6 +188,23 @@
     "description"
   ],
   "bodyLines": 50,
+  "words": 890,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 1,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 43
+      }
+    ]
+  },
   "tokens": {
     "metadata": 81,
     "body": 1254
@@ -190,15 +219,41 @@
   "copyFrom": {
     "repository": "heygen-com/hyperframes",
     "path": "skills/style-sampling",
-    "commit": "150542e6e68f5559a22f35a9c617e993d3446fd0"
+    "commit": "e3e72ab82beafad2f3e13ddec8f21c92c142d9f7"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "This skill generates videos by applying professional visual templates and production styles to a user's chosen topic.",
+    "text": "This skill generates new video content based on specific series templates by leveraging existing stylistic structures.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "67ba79c57a312cd1785e3e39ced3f7f42ee2cf7e1de244a21d4281432f3fb1f6",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly lists triggers like an episode of or in the style of to initiate the video creation process."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear sequence of operations including authentication, subscription checks, template selection, and generation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a table mapping specific video styles to their respective series and the user inputs required for each."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It clearly states restrictions such as not using real people's likenesses and defines the requirement for a professional account."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits tool interaction to specific CLI commands for template management and media generation as required by the task."
+      }
+    }
   }
 }

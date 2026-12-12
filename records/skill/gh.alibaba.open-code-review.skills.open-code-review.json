@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.alibaba.open-code-review.skills.open-code-review",
   "name": "open-code-review",
   "links": {
@@ -12,11 +12,11 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T14:48:37Z",
+    "pushedAt": "2026-12-12T05:25:26Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.11",
-      "date": "2026-12-10"
+      "tag": "v1.14.12",
+      "date": "2026-12-12"
     },
     "archived": false,
     "headSha": "d924178d2637413fbf924d138922a59a778c2c5a"
@@ -38,7 +38,7 @@
   ],
   "signals": {
     "stars": 59000,
-    "starTrend": 0.07,
+    "starTrend": 0.06,
     "adoption": 4700,
     "sentiment": 0.9,
     "release": true,
@@ -48,7 +48,9 @@
     "licenseField": true,
     "metadataTokens": 230,
     "bodyTokens": 3956,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 25,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present",
@@ -70,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 74,
     "parts": [
@@ -81,7 +83,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 6.8,
+        "points": 6.4,
         "max": 8
       },
       {
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0.4,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -154,7 +166,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "d924178d2637413fbf924d138922a59a778c2c5a",
   "instructionHash": "4e483b6a4293e5038a2a1bc4f17412240b0b68a6dee402eca5459d5f0b71b330",
   "kind": "skill",
@@ -166,6 +178,118 @@
     "metadata"
   ],
   "bodyLines": 212,
+  "words": 2480,
+  "scriptLines": 248,
+  "instructions": {
+    "counts": {
+      "command": 7,
+      "url": 10,
+      "file-write": 3,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 19
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 44
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 156
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 215
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 221
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 221
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 222
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 223
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 224
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 231
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 232
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 233
+      },
+      {
+        "type": "url",
+        "path": "scripts/review_pr.py",
+        "line": 18
+      },
+      {
+        "type": "url",
+        "path": "scripts/review_pr.py",
+        "line": 60
+      },
+      {
+        "type": "url",
+        "path": "scripts/review_pr.py",
+        "line": 74
+      },
+      {
+        "type": "url",
+        "path": "scripts/review_pr.py",
+        "line": 76
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/review_pr.py",
+        "line": 124
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/review_pr.py",
+        "line": 174
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/review_pr.py",
+        "line": 203
+      },
+      {
+        "type": "url",
+        "path": "scripts/review_pr.py",
+        "line": 216
+      }
+    ]
+  },
   "tokens": {
     "metadata": 230,
     "body": 3956
@@ -196,10 +320,36 @@
     ]
   },
   "summary": {
-    "text": "This extension reviews workspace changes, commits, and pull requests by identifying issues and analyzing code behavior.",
+    "text": "Open code review performs automated code analysis to identify potential issues and explains the impact of workspace changes or pull requests. It produces detailed line-level feedback and behavior insights using independent model providers and built-in rulesets.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "af220e57d1405a87cafbad6000ab7b4e4d0fb74436a4679c3fcc6c3306cab4d7",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states to use this skill when reviewing workspace changes, commits, or branch comparisons."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed workflow for gathering context, running reviews, and verifying results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a table with specific command patterns for different review scenarios."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It defines specific conditions for failures and notes that some claims may remain uncertain."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only standard CLI interaction and does not seek excessive permissions."
+      }
+    }
   }
 }

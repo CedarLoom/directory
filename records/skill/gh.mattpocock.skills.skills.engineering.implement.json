@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.mattpocock.skills.skills.engineering.implement",
   "name": "implement",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T13:50:02Z",
+    "pushedAt": "2026-12-12T09:21:12Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "26fa27ad68141638ee4bc87a99b37dbca79a13da"
+    "headSha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "popularity": [
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 340000,
+    "stars": 350000,
     "starTrend": 0.05,
     "adoption": 29000,
     "sentiment": 0.9,
@@ -49,19 +49,21 @@
     "licenseField": false,
     "metadataTokens": 31,
     "bodyTokens": 123,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It performs tasks such as running build and review flows and handling issues through structured development cycles.",
+    "reason": "It shares the ability to run build and review flows for code changes and commit them to the current branch.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 90.4,
     "parts": [
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "13ce97610a5653c978467fcc7ca13aac595a555424d6e1520de437f64c74c3ce",
   "kind": "skill",
@@ -158,6 +170,17 @@
     "disable-model-invocation"
   ],
   "bodyLines": 12,
+  "words": 103,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 31,
     "body": 123
@@ -177,10 +200,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This tool executes tasks based on project specifications or issue tickets by running tests, performing type checks and initiating code reviews.",
+    "text": "This skill executes development tasks based on provided specifications or tickets by integrating testing and review processes.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "84615db01b522e82f722c8e818179635d40aae1f493dc7fe9f63a1535afc93cb",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It explicitly instructs the user to apply it when there is a specification or set of tickets to implement."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure including fetching tickets, running tests and performing reviews."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It does not provide any concrete examples of how to use the tool in a real scenario."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It fails to describe the risks or boundaries of the implementation process."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests access only to the necessary tools for testing, reviewing and committing code."
+      }
+    }
   }
 }

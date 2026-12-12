@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.wuyoscar.gpt-image2-skill.skills.gpt-image",
   "name": "gpt-image",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 150,
     "bodyTokens": 2858,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 12,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present",
@@ -75,15 +77,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This item adds specialized image generation and manipulation tools that extend the capabilities of the agent beyond text and code.",
+    "reason": "This tool expands the agent capabilities by integrating image creation and editing workflows into the development environment.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 80.42,
+    "total": 79.86,
     "parts": [
       {
         "signal": "stars",
@@ -152,8 +154,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 1.44,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -165,7 +177,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "8a1e114104a5c0eb4cdccaad21d90ba7819379a5",
   "instructionHash": "2a21a78d18ead97638ea2a63b37a69096e2cb2e2e76f8381f860f3a82c6c67a4",
   "kind": "skill",
@@ -176,6 +188,53 @@
     "metadata"
   ],
   "bodyLines": 131,
+  "words": 1715,
+  "scriptLines": 64,
+  "instructions": {
+    "counts": {
+      "command": 3,
+      "url": 4,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 5
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 48
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 51
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 54
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 54
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 67
+      },
+      {
+        "type": "url",
+        "path": "scripts/generate.py",
+        "line": 28
+      }
+    ]
+  },
   "tokens": {
     "metadata": 150,
     "body": 2858
@@ -201,10 +260,36 @@
   ],
   "itemLastCommit": "2026-11-08",
   "summary": {
-    "text": "This skill enables generation and editing of images using a command line interface for various model versions. It supports tasks including inpainting, animation, and the creation of image based web assets.",
+    "text": "This item provides a command line interface and agentic workflow for generating and editing images using OpenAI models. It enables users to create posters, typography, animations, and image based website assets through standardized prompts.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "970de85e48632851cde51d27efd61d66add01945e2a9110525c382d4da2664ac",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides a detailed operating loop that defines how to classify requests and select appropriate models for different tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines a clear procedure for task execution, including preflight checks, command execution via a CLI, and reporting of results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes specific command line usage patterns for various operations like generation, inpainting, and sprite sheet animation."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly identifies risks regarding cost, API usage, model version constraints, and handling of authentication secrets."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests only the environment variables and CLI execution permissions necessary to interface with the specified image generation models."
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.github.awesome-copilot.skills.acquire-codebase-knowledge",
   "name": "acquire-codebase-knowledge",
   "links": {
@@ -44,7 +44,9 @@
     "licenseField": true,
     "metadataTokens": 238,
     "bodyTokens": 2030,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 36,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present",
@@ -62,15 +64,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured documentation output that assists in the onboarding and codebase mapping process for any repository.",
+    "reason": "It automates the creation of architectural and technical reference manuals to assist developers in onboarding.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 80.22,
+    "total": 78.22,
     "parts": [
       {
         "signal": "stars",
@@ -139,8 +141,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -152,7 +164,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "661f6a79af554bc8dde726805b757a35b3a6224a",
   "instructionHash": "2f570967454fddea08916a389f68bf41590fc5c4323c17dd34cd52874a5fb40f",
   "kind": "skill",
@@ -165,6 +177,38 @@
     "argument-hint"
   ],
   "bodyLines": 157,
+  "words": 1174,
+  "scriptLines": 600,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 56
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 62
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/scan.py",
+        "line": 563
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/scan.py",
+        "line": 564
+      }
+    ]
+  },
   "tokens": {
     "metadata": 238,
     "body": 2030
@@ -190,10 +234,36 @@
   ],
   "itemLastCommit": "2026-09-16",
   "summary": {
-    "text": "This tool scans a codebase to produce a set of seven documents that detail the project architecture, tech stack, and development conventions.",
+    "text": "This skill generates a comprehensive set of documentation for a codebase by scanning files and analyzing project structure.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "3f62e90fe85dfb3d8e3055c39e0f74221131690f232b837776be1327aac480ab",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides specific triggers such as requests to map, document or onboard into an existing codebase."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It follows a four phase procedure that includes scanning, investigation, documentation population and final validation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It provides tables of anti patterns and specific instructions on how to handle monorepos and configuration files."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns against making assumptions and requires marking unknown or intent dependent items as tasks for the user."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires access to the file system and execution of a scan script which is necessary for its task of analyzing the code."
+      }
+    }
   }
 }

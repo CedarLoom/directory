@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.htdt.godogen.skills.engine-guide",
   "name": "engine-guide",
   "links": {
@@ -35,7 +35,7 @@
   "signals": {
     "stars": 7600,
     "starTrend": 0,
-    "adoption": 700,
+    "adoption": 710,
     "sentiment": 0.65,
     "release": false,
     "nameValid": true,
@@ -44,7 +44,9 @@
     "licenseField": false,
     "metadataTokens": 116,
     "bodyTokens": 1170,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -66,13 +68,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "it adds domain-specific setup and technical guidance for external engine toolchains that are not currently part of the core plugin workflow.",
+    "reason": "it adds specialized domain knowledge for game development environments that sits alongside the automated repository setup of the parent system.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 88.34,
     "parts": [
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -156,7 +168,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965",
   "instructionHash": "12e37b06d23a508b1886d8cd4d581e0ad2b96e29abdd1a1f5147e2e3ae8c6a01",
   "kind": "skill",
@@ -165,6 +177,17 @@
     "description"
   ],
   "bodyLines": 31,
+  "words": 871,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 116,
     "body": 1170
@@ -184,10 +207,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-19",
   "summary": {
-    "text": "This extension provides guides for selecting and setting up various game engines and web rendering libraries for projects.",
+    "text": "This skill provides documentation and guides for selecting and setting up game engines including Godot, Bevy, Babylon, and three.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "107f9fc4092c4371fd9d7ef17dd6071d4da8f5f826401dfcf1ca84be9ff4f7ed",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies using the skill when starting or working on games, interactive pages, or engine-based video projects."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a procedure for selecting an engine based on the project requirements and explains the setup and build commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The skill outlines scenarios for choosing engines such as Godot for desktop apps or web-based engines for browser content."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that changing engines later requires a rewrite and that API updates in engines like Bevy can outpace existing documentation."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool access as it serves as an informational guide for the user and the agent."
+      }
+    }
   }
 }

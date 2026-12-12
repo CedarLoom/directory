@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.morluto.rea._2eagents.skills.rea-artifact-format",
   "name": "rea-artifact-format",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T19:58:58Z",
+    "pushedAt": "2026-12-12T10:04:51Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "36faac4ed79ff90711efa84ce4aef9a2873922a9"
+    "headSha": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 59,
     "bodyTokens": 444,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the file parsing and analysis capabilities of the system rather than managing agent workflows or automated development tasks.",
+    "reason": "It defines a process for integrating support for specific binary or firmware file structures into existing analysis tooling.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95.7,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,8 +178,8 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
-  "ratedCommit": "36faac4ed79ff90711efa84ce4aef9a2873922a9",
+  "changedAt": "2026-12-12",
+  "ratedCommit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3",
   "instructionHash": "62f70cb56604d84b0b1ae9b02534db73cc1bc3c034ea8ca602df05df8cefe2e4",
   "kind": "skill",
   "frontmatterFields": [
@@ -175,6 +187,17 @@
     "description"
   ],
   "bodyLines": 39,
+  "words": 313,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 59,
     "body": 444
@@ -189,15 +212,41 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-artifact-format",
-    "commit": "36faac4ed79ff90711efa84ce4aef9a2873922a9"
+    "commit": "6e48a42cb12727b59e3d6f3ad180a8ca508f77f3"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-03",
   "summary": {
-    "text": "This skill provides instructions and a process for adding support for new binary file formats so that the agent can recognize and extract their contents.",
+    "text": "This skill provides instructions for creating or modifying file format parsers for use in artifact inspection and extraction.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "d7a26b668eb3099a087159203e4451886d551666aa6a48221fd1f5f6c14f9555",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text explicitly states it is for adding or changing file formats that the system recognizes and extracts."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure including collecting samples, comparing fields, establishing boundaries and listing entries."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It directs users to look at existing formats and samples but provides no concrete code or file examples in the skill document."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns against including decryption or unpacking mechanisms and emphasizes reporting unknown facts and sample limitations."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The guidelines focus on data extraction and parsing without requesting excessive system or network permissions."
+      }
+    }
   }
 }

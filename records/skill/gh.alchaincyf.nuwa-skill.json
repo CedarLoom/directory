@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.alchaincyf.nuwa-skill",
   "name": "huashu-nuwa",
   "links": {
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 134,
     "bodyTokens": 2019,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 38,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present",
@@ -78,15 +80,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the Claude Code capability of agent instruction management by providing a structured framework for creating specialized persona based skill modules.",
+    "reason": "It adds a structured distillation workflow to transform raw research into executable agent instructions and mental models.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 83.96,
+    "total": 81.96,
     "parts": [
       {
         "signal": "stars",
@@ -155,8 +157,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -168,7 +180,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
   "instructionHash": "aeaac1ef988119555817944e1d4fa5b7c90a948b0ebb15f5d5632d2ceebb49b7",
   "kind": "skill",
@@ -178,6 +190,63 @@
     "metadata"
   ],
   "bodyLines": 221,
+  "words": 665,
+  "scriptLines": 678,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 4,
+      "file-write": 5,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 11
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 12
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 221
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 232
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/download_subtitles.sh",
+        "line": 14
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/download_subtitles.sh",
+        "line": 18
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/download_subtitles.sh",
+        "line": 27
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/download_subtitles.sh",
+        "line": 33
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/srt_to_transcript.py",
+        "line": 105
+      }
+    ]
+  },
   "tokens": {
     "metadata": 134,
     "body": 2019
@@ -203,10 +272,36 @@
   ],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "This item provides a process for researching and distilling the thinking patterns of individuals or specific themes into executable skill agents. It guides users through research, evidence extraction, and quality verification to create cognitive models that inform decision making and analysis.",
+    "text": "The item generates a custom skill that replicates the cognitive patterns and decision frameworks of a specific person or topic.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "b31abfd9b925c0254f1f38fca4d0cca0c040fdbeee8b1b100ef09021207cd9a0",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It defines triggers for both specific person requests and general needs for thinking advisors."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a detailed six-step distillation process including research, extraction and validation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It uses examples like Munger and Feynman to illustrate the target outcomes of its distillation process."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly mentions the need for incremental knowledge and distinguishes between standard and deep research tiers."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires only standard file operations and script execution for its defined research and quality check tasks."
+      }
+    }
   }
 }

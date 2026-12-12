@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.anthropics.skills.skills.web-artifacts-builder",
   "name": "web-artifacts-builder",
   "links": {
@@ -46,7 +46,9 @@
     "licenseField": true,
     "metadataTokens": 93,
     "bodyTokens": 674,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 19,
+    "toolClasses": 0
   },
   "flags": [
     "scripts-present"
@@ -56,15 +58,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities for frontend development and asset bundling that are not part of the core project management or automation features.",
+    "reason": "It adds support for bundling multi-component frontend projects into single files which the directory capabilities do not cover.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 88.2,
+    "total": 87.08,
     "parts": [
       {
         "signal": "stars",
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0.88,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -148,7 +160,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "2679cff3687d9bd4efc8c42f8cc87cc1efd847e8d6c13d742f179ba521647314",
   "kind": "skill",
@@ -158,6 +170,118 @@
     "license"
   ],
   "bodyLines": 69,
+  "words": 446,
+  "scriptLines": 335,
+  "instructions": {
+    "counts": {
+      "command": 3,
+      "url": 2,
+      "file-write": 15,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 28
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 29
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 49
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 52
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 74
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/bundle-artifact.sh",
+        "line": 26
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/bundle-artifact.sh",
+        "line": 36
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/bundle-artifact.sh",
+        "line": 44
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 28
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 30
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 41
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 66
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 82
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 92
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 164
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 234
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 250
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 255
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/init-artifact.sh",
+        "line": 281
+      },
+      {
+        "type": "url",
+        "path": "scripts/init-artifact.sh",
+        "line": 283
+      }
+    ]
+  },
   "tokens": {
     "metadata": 93,
     "body": 674
@@ -177,10 +301,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-20",
   "summary": {
-    "text": "This tool creates complex React applications using Tailwind CSS and shadcn components and bundles them into a single HTML file for use as artifacts.",
+    "text": "This tool generates self-contained HTML files containing complex React applications for use as artifacts.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "a046cbca5860bb2715a78da86db95134174efafb2d580a7d62b68c73bd853c06",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies that it is for complex artifacts using React and other modern web technologies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for project initialization, development, bundling and sharing."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "While it describes the workflow, it lacks specific code examples for building the actual artifact content."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It advises against using this for simple single-file artifacts and provides design guidance to avoid common aesthetic issues."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It outlines the use of specific scripts and bundling tools required for the task."
+      }
+    }
   }
 }

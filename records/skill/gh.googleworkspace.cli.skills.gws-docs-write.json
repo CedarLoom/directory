@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.googleworkspace.cli.skills.gws-docs-write",
   "name": "gws-docs-write",
   "links": {
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 56,
     "bodyTokens": 223,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -71,13 +73,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides functionality to modify external documents which falls outside the automated repository and session management tasks performed by CedarLoom.",
+    "reason": "It provides a specific method for appending content to documents that is not covered by the existing capabilities of the agent.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 85.5,
     "parts": [
@@ -148,8 +150,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -159,10 +171,9 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
   "instructionHash": "cc898157579d1c5a9b5bc4723b8d768d018752a1d674d5dbdc08506841525c45",
   "kind": "skill",
@@ -172,6 +183,33 @@
     "metadata"
   ],
   "bodyLines": 38,
+  "words": 170,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 36
+      }
+    ]
+  },
   "tokens": {
     "metadata": 56,
     "body": 223
@@ -191,10 +229,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
   "summary": {
-    "text": "This skill adds text to the end of a specified Google document.",
+    "text": "This skill adds text to the end of a Google Docs file using a command line tool.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "c28142a1979c75a7aa91497261e98056029b0fd12840f61ed8623915b23317cf",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides a clear command for adding text to a specific document."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines the required flags and the command syntax for usage."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a command example demonstrating how to append a phrase to a document."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that the tool only handles plain text and advises using a different method for rich formatting."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It is a single purpose tool that requests access only to the document write operation."
+      }
+    }
   }
 }

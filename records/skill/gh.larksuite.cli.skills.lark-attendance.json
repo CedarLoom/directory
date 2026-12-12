@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.larksuite.cli.skills.lark-attendance",
   "name": "lark-attendance",
   "links": {
@@ -40,7 +40,7 @@
     "stars": 18000,
     "starTrend": 0,
     "adoption": 1400,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 18,
@@ -48,7 +48,9 @@
     "licenseField": false,
     "metadataTokens": 39,
     "bodyTokens": 255,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 1,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -56,15 +58,15 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a specific functional interface for time tracking data that is not covered by the core CedarLoom management capabilities.",
+    "reason": "It adds capabilities for employee attendance management not covered by the listed CedarLoom functions.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 87.5,
+    "total": 87.2,
     "parts": [
       {
         "signal": "stars",
@@ -83,7 +85,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -133,8 +135,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -147,7 +159,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "d0e34e8321097416b5864133cb8b8995911670261e18e08e4302bad563c62c4a",
   "kind": "skill",
@@ -158,6 +170,38 @@
     "metadata"
   ],
   "bodyLines": 47,
+  "words": 131,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 0,
+      "file-write": 2,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 42
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 42
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 43
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 43
+      }
+    ]
+  },
   "tokens": {
     "metadata": 39,
     "body": 255
@@ -177,10 +221,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-04-11",
   "summary": {
-    "text": "This tool allows users to query their personal attendance records through the Lark platform.",
+    "text": "This tool enables users to query their personal attendance records through the Lark platform.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "b5daa24f694d31b5466bdeac4f0ae72c195c8618189679726bcc92ec7867482e",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill clearly defines its purpose as querying personal attendance records."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides the command structure and specific parameter requirements for API calls."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It illustrates how to automatically inject required fields when building command parameters."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns users to verify parameter structures using schema commands instead of guessing fields."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It specifies the exact read only permission required to perform attendance queries."
+      }
+    }
   }
 }

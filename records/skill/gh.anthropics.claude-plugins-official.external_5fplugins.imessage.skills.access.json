@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.imessage.skills.access",
   "name": "access",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T18:15:16Z",
+    "pushedAt": "2026-12-12T04:07:03Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "c976f697a0dd0ea98e9836908c6954f490674239"
@@ -45,7 +45,9 @@
     "licenseField": false,
     "metadataTokens": 79,
     "bodyTokens": 1101,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 3
   },
   "flags": [],
   "tags": [
@@ -55,15 +57,15 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a dedicated control interface for messaging channels which is not explicitly covered by the base plugin capabilities.",
+    "reason": "It extends the system by adding dedicated user-invocable commands to control access for an external messaging channel.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
-    "total": 89.9,
+    "total": 89.23,
     "parts": [
       {
         "signal": "stars",
@@ -132,8 +134,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 0.33,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -146,7 +158,7 @@
     "official-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "c976f697a0dd0ea98e9836908c6954f490674239",
   "instructionHash": "9cd8d9e661c9e3b5814b73831ebe6bbbeac358dd2f5727a28a5ffa64ae435c68",
   "kind": "skill",
@@ -157,6 +169,38 @@
     "allowed-tools"
   ],
   "bodyLines": 130,
+  "words": 663,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 4
+    },
+    "lines": [
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 6
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 7
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 8
+      },
+      {
+        "type": "tool-request",
+        "path": "SKILL.md",
+        "line": 9
+      }
+    ]
+  },
   "tokens": {
     "metadata": 79,
     "body": 1101
@@ -180,10 +224,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-18",
   "summary": {
-    "text": "This tool manages access control settings for an iMessage integration by editing a local configuration file. It provides commands to approve pending pairing requests, maintain allowlists, and define communication policies for direct messages and group chats.",
+    "text": "This skill manages access control settings for an iMessage integration by editing a local configuration file. It provides commands to approve pairings, maintain allowlists, and set communication policies.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "d4a88507c3f1bf30f958acb22b99d83cf2092747b2c179395a5b01bcad85b8d6",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The documentation explicitly states to use this when a user asks to pair, approve a contact, check settings, or change policy."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure for each command including status checks, pairing validation, and file manipulation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes example structures for the configuration file and lists valid command arguments."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns that it must never process requests originating from untrusted channel notifications to prevent injection attacks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It restricts its operations to reading and writing local files related to channel settings."
+      }
+    }
   }
 }

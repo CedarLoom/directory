@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.agricidaniel.claude-obsidian.skills.autoresearch",
   "name": "autoresearch",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 104,
     "bodyTokens": 1492,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This skill adds specialized research and evidence synthesis capabilities that operate outside the existing project management and maintenance tasks of the plugin.",
+    "reason": "It provides a guided research loop that synthesizes evidence into structured proposals for manual review.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 93.06,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,7 +178,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "c4caf861f34bb53a6ee427b3722775e9a6122334",
   "instructionHash": "193cb57fb52ac3a6d02ca929aa0d28c0ccdcd6d058bb6e808d235b9dcca4b19e",
   "kind": "skill",
@@ -175,6 +187,48 @@
     "description"
   ],
   "bodyLines": 128,
+  "words": 857,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 6,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 22
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 23
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 24
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 105
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 107
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 128
+      }
+    ]
+  },
   "tokens": {
     "metadata": 104,
     "body": 1492
@@ -194,10 +248,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-10",
   "summary": {
-    "text": "This skill performs autonomous research by scanning documents and public web sources to draft a cited dossier for user review. It then manages the integration of research findings into a knowledge base using distinct transaction bundles.",
+    "text": "Autoresearch performs deep searches across the web and local notes to compile cited research dossiers.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "483200ab1047b3b2bcf93d9121d349a1d20c1c3654ead3daa8421765a34c1cec",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It defines specific triggers and scenarios for when to initiate a research task."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It details a multi-round procedure for data gathering, evidence assessment, and transaction filing."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text describes procedures but does not provide concrete examples of the research loop in action."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies constraints on evidence reliability, budget, and the scope of external data access."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits interaction to specific transaction commands and prohibits direct file manipulation."
+      }
+    }
   }
 }

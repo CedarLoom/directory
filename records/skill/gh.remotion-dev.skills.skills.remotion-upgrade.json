@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.remotion-dev.skills.skills.remotion-upgrade",
   "name": "remotion-upgrade",
   "links": {
@@ -33,7 +33,7 @@
   "signals": {
     "stars": 9200,
     "starTrend": 0,
-    "adoption": 1000,
+    "adoption": 1100,
     "sentiment": 0.35,
     "release": false,
     "nameValid": true,
@@ -42,7 +42,9 @@
     "licenseField": false,
     "metadataTokens": 23,
     "bodyTokens": 467,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 2,
+    "toolClasses": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -50,13 +52,13 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds specific version synchronization for dependencies and the automated maintenance of related project skills.",
+    "reason": "It focuses on dependency management for a specific software library rather than the broad project maintenance or audit capabilities.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 76.98,
     "parts": [
@@ -127,8 +129,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -141,7 +153,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
   "instructionHash": "f37543d72580a5e0cd3efec33ad7dee5f37f8f23c5ce6fd4c521d3260d3a601b",
   "kind": "skill",
@@ -151,6 +163,33 @@
     "version"
   ],
   "bodyLines": 26,
+  "words": 241,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 2,
+      "url": 1,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 13
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 26
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 31
+      }
+    ]
+  },
   "tokens": {
     "metadata": 23,
     "body": 467
@@ -170,10 +209,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill updates the Remotion framework and its related packages to the latest stable version.",
+    "text": "This skill automates the process of updating the Remotion video framework and its related packages within a project.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "c4717ce6beba3a609efc0cf20811acbcb4eef8d19b8a39f07ecb587a43b32ae8",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill explicitly targets projects using the Remotion framework that need to upgrade their dependencies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a clear procedure to detect the package manager and execute the appropriate update commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes bash commands to perform upgrades and update project skills."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It mentions skipping steps when the command line interface is available and notes the need to review diffs."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill limits its actions to package manifest updates and dependency version alignment as required for the task."
+      }
+    }
   }
 }

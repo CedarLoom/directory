@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.obra.superpowers.skills.dispatching-parallel-agents",
   "name": "dispatching-parallel-agents",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T00:51:00Z",
+    "pushedAt": "2026-12-12T00:33:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v7.0.2",
-      "date": "2026-11-03"
+      "tag": "v7.1.0",
+      "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "22f0b463e7a5e579904dd6211a520321035526f7"
+    "headSha": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/45416?u=37d9e6e1ec50898b8c0b4005613538db1f7a4167&v=4",
   "popularity": [
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 39,
     "bodyTokens": 1473,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -64,13 +66,13 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares the ability to start one worker per issue in a separate context to address tasks concurrently.",
+    "reason": "It coordinates task delegation by launching separate subagents to work on different problem domains in parallel.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 95,
     "parts": [
@@ -141,8 +143,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -157,7 +169,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "273cf1a49df67299c61a97a0d1838039ee3db63a8ef10824de7a5ddcf90864df",
   "kind": "skill",
@@ -166,6 +178,17 @@
     "description"
   ],
   "bodyLines": 163,
+  "words": 865,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 39,
     "body": 1473
@@ -185,10 +208,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-24",
   "summary": {
-    "text": "This skill provides a pattern for delegating independent tasks to multiple specialized agents working in parallel.",
+    "text": "This skill enables the concurrent execution of multiple independent agents to resolve distinct issues.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "48ac6f439a22e20ba4cb257bc7d832c5aec64ef44cbac4df7d6b1c2ca8b0a3ff",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides a clear decision structure for when to use parallel dispatch versus sequential investigation."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It outlines a logical procedure including identification, prompt creation, dispatch and integration."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It provides a detailed walkthrough of handling multiple test failures after a refactor."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly warns against use cases involving shared state or interdependent failures."
+      },
+      "toolAccess": {
+        "answer": "no",
+        "reason": "It describes a management pattern and does not require or specify any particular tool access."
+      }
+    }
   }
 }

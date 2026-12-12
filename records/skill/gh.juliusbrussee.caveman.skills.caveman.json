@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.juliusbrussee.caveman.skills.caveman",
   "name": "caveman",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 111,
     "bodyTokens": 1385,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 5,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -66,13 +68,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a persistent output formatting style for coding sessions that functions independently of the automated repository management tasks.",
+    "reason": "It modifies how the agent formats its reasoning and responses to increase efficiency across all session interactions.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 94.89,
     "parts": [
@@ -143,8 +145,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -158,7 +170,7 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "2692c40b2e5c188d0fe1c2eabf8b395579821678076b85c46ee17322374e90f2",
   "kind": "skill",
@@ -167,6 +179,17 @@
     "description"
   ],
   "bodyLines": 79,
+  "words": 842,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 0,
+      "tool-request": 0
+    },
+    "lines": []
+  },
   "tokens": {
     "metadata": 111,
     "body": 1385
@@ -186,10 +209,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-21",
   "summary": {
-    "text": "Caveman modifies agent communication to use concise language by removing filler words and articles to reduce token consumption.",
+    "text": "This skill instructs the agent to use a highly compressed communication style that reduces token usage while maintaining technical accuracy.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "f1215977cd97abec7de1dc034c61c933ddc8350a7dcc2080a500b9082f4e765c",
-    "generatedAt": "2026-12-09T22:19:14.050Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text specifies clear triggers such as user keywords or requests for efficiency."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It provides a defined set of rules and intensity levels to guide the compression process."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes multiple examples for different intensity levels across both English and classical Chinese."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explicitly defines when to stop using the style, such as for security warnings or ambiguous instructions."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requires no additional tool access as it only manages the generation of text output."
+      }
+    }
   }
 }

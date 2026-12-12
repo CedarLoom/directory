@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.knap",
   "name": "knap",
   "links": {
@@ -49,7 +49,9 @@
     "licenseField": false,
     "metadataTokens": 61,
     "bodyTokens": 964,
-    "testsShipped": false
+    "testsShipped": false,
+    "readMinutes": 4,
+    "toolClasses": 0
   },
   "flags": [],
   "tags": [
@@ -76,13 +78,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "This tool extends the agent capability to manage structured documentation and files outside the direct scope of the existing agent workflows.",
+    "reason": "It provides a mechanism to format data into notes which supports the creation of repository documentation.",
     "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     "total": 97.4,
     "parts": [
@@ -153,8 +155,18 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 7,
-        "max": 7
+        "points": 4,
+        "max": 4
+      },
+      {
+        "signal": "readMinutes",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "safety",
@@ -166,7 +178,7 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-11",
+  "changedAt": "2026-12-12",
   "ratedCommit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
   "instructionHash": "61d55b62a4e34a686e6246de95a9ba981b182dec379170517451a64f2f361e54",
   "kind": "skill",
@@ -175,6 +187,88 @@
     "description"
   ],
   "bodyLines": 98,
+  "words": 633,
+  "scriptLines": 0,
+  "instructions": {
+    "counts": {
+      "command": 12,
+      "url": 1,
+      "file-write": 1,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 15
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 16
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 17
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 18
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 19
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 29
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 35
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 41
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 42
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 53
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 73
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 83
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 83
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 94
+      }
+    ]
+  },
   "tokens": {
     "metadata": 61,
     "body": 964
@@ -194,10 +288,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-06",
   "summary": {
-    "text": "This tool renders Markdown documents using templates combined with structured data from JSON or CSV files. It enables the automated generation of notes and content based on variable substitution and logic.",
+    "text": "This tool generates Markdown documents by populating templates with structured data provided in JSON or CSV formats.",
     "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "promptVersion": 5,
     "sourceHash": "df97e4391c7b14348e47edddbdb3054c2252f8778b2daf4e898340755e48ac7d",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "review": {
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It provides specific criteria such as applying templates or transforming data into notes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It describes clear command usage for rendering, batching and validating template structures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes functional command line examples for various data sources and template scenarios."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It specifies requirements like Node versioning and notes that validation does not check runtime variable existence."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It performs file and data operations limited to the rendering tasks requested by the user."
+      }
+    }
   }
 }
