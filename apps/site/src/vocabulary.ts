@@ -5,17 +5,16 @@ function everyValueOf<T extends string>() {
   return <const L extends readonly T[]>(list: L & ([T] extends [L[number]] ? unknown : never)): L => list;
 }
 
-export const kinds = everyValueOf<Kind>()(['skill', 'plugin', 'mcp-server']);
+export const kinds = everyValueOf<Kind>()(['skill', 'plugin']);
 /** The path segment of each kind's pages. */
 export const kindPaths: Readonly<Record<Kind, string>> = {
   skill: 'skill',
   plugin: 'plugin',
-  'mcp-server': 'mcp-server',
 };
 
 /** Whether a raw index row belongs to one of the kinds the site lists. */
 export function isListedRow(row: IndexFile['items'][number]): row is Row {
-  return row.kind === 'skill' || row.kind === 'plugin' || row.kind === 'mcp-server';
+  return row.kind === 'skill' || row.kind === 'plugin';
 }
 
 /** The kind whose pages a path segment names, or undefined for a segment no kind's pages use. */

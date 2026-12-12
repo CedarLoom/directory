@@ -1,7 +1,6 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
 import { type pluginFileSignals, readMinutes, type Scorable, type skillFileSignals } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
-import type { McpServerFacts } from './mcp-server-analyzer.ts';
 import { type Flagged, lineFlags } from './skill-safety.ts';
 
 type Flag = Scorable['flags'][number];
@@ -159,24 +158,6 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ['unpinned-source', facts.source.pin === 'none'],
       ['unknown-frontmatter-field', facts.instructionChecks.unknownFields],
       ['unknown-manifest-key', facts.unknownManifestKeys],
-    ]),
-  };
-}
-
-export function mcpServerAssessment(server: McpServerFacts, name: string, owner: string): Assessment {
-  return {
-    signals: {
-      transportDeclared: server.transports.length > 0,
-      versionPinned: server.versionPinned,
-      versionLabel: server.version !== undefined,
-      registryActive: server.registryStatus === 'active',
-      // A GitHub-verified namespace names the repository's owner.
-      namespaceMatches: name.toLowerCase().startsWith(`io.github.${owner.toLowerCase()}/`),
-    },
-    flags: raised([
-      ['mcp-stdio-unpinned-package', server.transports.includes('stdio') && !server.versionPinned],
-      ['mcp-remote', server.remoteHosts > 0],
-      ['mcp-secrets-required', server.requiredSecrets > 0],
     ]),
   };
 }

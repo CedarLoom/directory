@@ -1,18 +1,7 @@
-import { count, dateTime, itemId, kind, sourceId, summaryModel } from '@directory/contracts';
+import { count, dateTime, itemId, kind, summaryModel } from '@directory/contracts';
 import { z } from 'zod';
 import { instructionFlags } from './item-signals.ts';
 import { lineFlags } from './skill-safety.ts';
-
-/** How an adapter with a client of its own read its source. */
-const sourceRead = z.strictObject({
-  id: sourceId,
-  /** Items without a GitHub repository to rank them by; they get no record. */
-  withoutRepository: count,
-  /** Requests sent to this source, which has a client of its own. */
-  requests: count,
-});
-
-export type SourceRead = z.infer<typeof sourceRead>;
 
 const byKind = z.record(kind, count);
 
@@ -74,10 +63,10 @@ export const lineFlagRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(13),
+  schemaVersion: z.literal(14),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
-  /** Requests to GitHub, the MCP Registry and skills.sh, retries included. */
+  /** Requests to GitHub and skills.sh, retries included. */
   requests: count,
   refused: count,
   excluded: count,
@@ -85,8 +74,6 @@ export const runReport = z.strictObject({
   discovered: byKind,
   /** Records built. */
   items: byKind,
-  /** How each source with a client of its own was read. */
-  sources: z.array(sourceRead),
   summaries: summaryRun,
   lineFlags: lineFlagRun,
   /** Plugins each flag of the checks of a skill's instruction text was raised for. */

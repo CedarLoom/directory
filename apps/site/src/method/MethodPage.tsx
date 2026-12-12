@@ -22,7 +22,6 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
     message: 'The catalogs of five more official Anthropic repositories',
   }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
-  'mcp-registry': msg({ id: 'source.mcp-registry', message: 'The MCP Registry' }),
   'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time, Trending and Hot skill lists' }),
   seeds: msg({ id: 'source.seeds', message: 'A curated list of repositories' }),
 };
@@ -38,7 +37,6 @@ const sourceRepositories: Readonly<Record<string, readonly string[]>> = {
     'anthropics/claude-for-legal',
     'anthropics/financial-services',
   ],
-  'mcp-registry': ['modelcontextprotocol/registry'],
 };
 
 function RepositoryLinks({ repositories }: { repositories: readonly string[] }) {
@@ -134,9 +132,9 @@ function InShort() {
     <List>
       <List.Item>
         <Trans id="method.short.rubric">
-          Every item in the Directory, a skill, plugin or MCP server for Claude Code, gets a score from 0 to 100. A
-          program computes it from public facts with the rubric of the item's kind: a published list of what is measured
-          and how many points each measurement is worth, shown below.
+          Every item in the Directory, a skill or plugin for Claude Code, gets a score from 0 to 100. A program computes
+          it from public facts with the rubric of the item's kind: a published list of what is measured and how many
+          points each measurement is worth, shown below.
         </Trans>
       </List.Item>
       <List.Item>
@@ -224,11 +222,11 @@ function ContentFacts() {
         </List.Item>
         <List.Item>
           <Trans id="method.contentFacts.code">
-            Code: runs code where the item is an MCP server, ships scripts or bin executables, or has command or HTTP
-            hooks, mod modules, workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command
-            or a download its text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code
-            outside its scripts folder is not counted. A plugin with skills or commands and none of these is not known,
-            as the scripts of its skills are not read, and its commands only for piped installs.
+            Code: runs code where the item ships scripts or bin executables, or has command or HTTP hooks, mod modules,
+            workflow code, MCP servers, LSP servers, monitors, a headers helper, an install command or a download its
+            text says to pipe into a shell. No code found otherwise, which is no proof: a skill's code outside its
+            scripts folder is not counted. A plugin with skills or commands and none of these is not known, as the
+            scripts of its skills are not read, and its commands only for piped installs.
           </Trans>
         </List.Item>
         <List.Item>
@@ -596,10 +594,9 @@ function FlagsAndLabels() {
       <FileLabels />
       <Text>
         <Trans id="method.rubricChange">
-          Skill and plugin rubrics 3.0.0 made this change, followed by the MCP server rubric 3.0.0. Each safety flag
-          costs what it did before; the 5 points of shipped evals went to skill safety, now 25, and to a plugin's
-          listing in the official Anthropic catalog. The MCP server rubric keeps the maximum of each category. The score
-          history marks the new rubric beside its first total, so that change is no measurement error.
+          Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of
+          shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The
+          score history marks the new rubric beside its first total, so that change is no measurement error.
         </Trans>
       </Text>
     </>

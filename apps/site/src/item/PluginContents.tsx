@@ -92,7 +92,7 @@ export function PluginContents({ record }: { record: PluginRecord }) {
     },
     {
       key: 'mcpServers',
-      label: i18n._(kindPluralLabels['mcp-server']),
+      label: <Trans id="item.mcpServers">MCP servers</Trans>,
       names: componentNames?.mcpServers,
       count: servers,
     },

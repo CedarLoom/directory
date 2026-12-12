@@ -1,15 +1,7 @@
 import { expect, expectTypeOf, it } from 'vitest';
 import type { z } from 'zod';
 import { canonicalJson, contentHash } from './content-hash.ts';
-import {
-  agentRecord,
-  hookRecord,
-  marketplaceRecord,
-  mcpServerRecord,
-  outputStyleRecord,
-  pluginRecord,
-  skillRecord,
-} from './item.ts';
+import { marketplaceRecord, pluginRecord, skillRecord } from './item.ts';
 import { indexFile } from './listing.ts';
 import { metaFile } from './meta.ts';
 import { rubricFile } from './rubric.ts';
@@ -43,10 +35,6 @@ it('takes every parsed record and file as input', () =>
       | typeof marketplaceRecord
       | typeof pluginRecord
       | typeof skillRecord
-      | typeof agentRecord
-      | typeof hookRecord
-      | typeof mcpServerRecord
-      | typeof outputStyleRecord
       | typeof indexFile
       | typeof metaFile
       | typeof rubricFile

@@ -1,4 +1,4 @@
-import { mcpServerRecord, pluginRecord, skillRecord } from '@directory/contracts';
+import { pluginRecord, skillRecord } from '@directory/contracts';
 import { z } from 'zod';
 import type { DataFiles } from './data-files.ts';
 import { type ItemAnswer, queryEachApart } from './github-graphql.ts';
@@ -8,7 +8,7 @@ import { itemFile, itemFilesQuery } from './item-files.ts';
 import type { ItemRecord } from './records.ts';
 import { earlierNames, type Renames } from './repository-renames.ts';
 
-const contracts = { skill: skillRecord, plugin: pluginRecord, 'mcp-server': mcpServerRecord } as const;
+const contracts = { skill: skillRecord, plugin: pluginRecord } as const;
 
 type Rating = NonNullable<ItemRecord['value']['sinceLastRating']>;
 
@@ -35,13 +35,8 @@ function earlierRatings(records: readonly ItemRecord[], previous: DataFiles, ren
   const earlier = earlierNames(renames);
   return records.flatMap((record) => {
     const names = earlier.get(record.repository) ?? [];
-    // An MCP server keeps its registry id over a rename; other ids start with the repository's.
-    const ids = [
-      record.id,
-      ...(record.kind === 'mcp-server'
-        ? []
-        : names.map((name) => `${name}${record.id.slice(record.repository.length)}`)),
-    ];
+    // An id starts with its repository's, so an earlier name of the repository gives the earlier id.
+    const ids = [record.id, ...names.map((name) => `${name}${record.id.slice(record.repository.length)}`)];
     const text = ids
       .map((id) => previous.get(`records/${record.kind}/${id}.json`))
       .find((found) => found !== undefined);

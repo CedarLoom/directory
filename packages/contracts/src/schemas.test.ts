@@ -9,26 +9,18 @@ import historyFixture from '../fixtures/history.json' with { type: 'json' };
 import indexFixture from '../fixtures/index.json' with { type: 'json' };
 import metaFixture from '../fixtures/meta.json' with { type: 'json' };
 import popularityFixture from '../fixtures/popularity.json' with { type: 'json' };
-import agent from '../fixtures/records/agent.json' with { type: 'json' };
-import hook from '../fixtures/records/hook.json' with { type: 'json' };
 import marketplace from '../fixtures/records/marketplace.json' with { type: 'json' };
-import mcpServer from '../fixtures/records/mcp-server.json' with { type: 'json' };
-import outputStyle from '../fixtures/records/output-style.json' with { type: 'json' };
 import plugin from '../fixtures/records/plugin.json' with { type: 'json' };
 import skill from '../fixtures/records/skill.json' with { type: 'json' };
 import rubricFixture from '../fixtures/rubric.json' with { type: 'json' };
 import {
-  agentRecord,
   correctionsFile,
   departuresFile,
   exclusionsFile,
   historyFile,
-  hookRecord,
   indexFile,
   marketplaceRecord,
-  mcpServerRecord,
   metaFile,
-  outputStyleRecord,
   pluginRecord,
   popularityFile,
   rubricFile,
@@ -39,10 +31,6 @@ const records = [
   ['marketplace', marketplaceRecord, marketplace],
   ['plugin', pluginRecord, plugin],
   ['skill', skillRecord, skill],
-  ['agent', agentRecord, agent],
-  ['hook', hookRecord, hook],
-  ['mcp-server', mcpServerRecord, mcpServer],
-  ['output-style', outputStyleRecord, outputStyle],
 ] as const;
 
 const files = [
@@ -172,11 +160,6 @@ const objects: [string, z.ZodType, unknown, Path[]][] = [
   ['marketplace', marketplaceRecord, marketplace, [...commonObjects, ...maintenanceObjects]],
   ['plugin', pluginRecord, plugin, [...commonObjects, ...maintenanceObjects, ['components'], ['summary']]],
   ['skill', skillRecord, skill, [...commonObjects, ...maintenanceObjects, ['tokens'], ['files']]],
-  ['agent', agentRecord, agent, [...commonObjects, ...maintenanceObjects, ['tokens']]],
-  ['hook', hookRecord, hook, [...commonObjects, ...maintenanceObjects]],
-  // The MCP server fixture has no popularity entry and no maintenance facts.
-  ['mcp-server', mcpServerRecord, mcpServer, commonObjects.filter(([key]) => key !== 'popularity')],
-  ['output-style', outputStyleRecord, outputStyle, [...commonObjects, ...maintenanceObjects]],
   ['index', indexFile, indexFixture, [[], ['items', 0]]],
   ['meta', metaFile, metaFixture, [[], ['sources', 0], ['stats']]],
   ['rubric', rubricFile, rubricFixture, [[], ['signals', 0], ['signals', 0, 'scale'], ['flagPenalties', 0]]],
@@ -414,8 +397,8 @@ it('requires pluginRecord v6 for the telemetry and paid promotion labels', () =>
 
 it('keeps the telemetry and paid promotion labels to the flags of a skill or plugin record', () => {
   expect([
-    agentRecord.safeParse({ ...agent, flags: ['credential-access'] }).success,
-    agentRecord.safeParse({ ...agent, flags: ['telemetry'] }).success,
+    marketplaceRecord.safeParse({ ...marketplace, flags: ['credential-access'] }).success,
+    marketplaceRecord.safeParse({ ...marketplace, flags: ['telemetry'] }).success,
     skillRecord.safeParse(changedSkill(['credential-access'])).success,
     skillRecord.safeParse(changedSkill(['paid-promotion'])).success,
   ]).toEqual([true, false, true, false]);
@@ -465,7 +448,7 @@ it('requires skillRecord v11 and pluginRecord v8 for the front matter, manifest 
     skillRecord.safeParse({ ...labeledSkill, schemaVersion: 11 }).success,
     pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 7 }).error?.issues,
     pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 8 }).success,
-    agentRecord.safeParse({ ...agent, flags: ['unknown-frontmatter-field'] }).success,
+    marketplaceRecord.safeParse({ ...marketplace, flags: ['unknown-frontmatter-field'] }).success,
   ]).toMatchObject([
     [{ path: ['flags', 0] }, { path: ['flags', 1] }],
     true,
@@ -486,4 +469,22 @@ it('keeps missing-file to skill records, unknown-manifest-key to plugin records 
     pluginRecord.safeParse(pluginWith({ flagLines: [{ flag: 'unknown-manifest-key', file: 'SKILL.md', line: 1 }] }))
       .success,
   ]).toEqual([false, false, false, false]);
+});
+
+const pick = (values: Record<string, unknown>) =>
+  Object.fromEntries(['marketplace', 'plugin', 'skill'].map((name) => [name, values[name]]));
+
+it('names in meta v3 only the kinds the Directory writes records of', () => {
+  const { schemaVersions, rubricVersions, stats } = metaFixture;
+  const v3 = {
+    ...metaFixture,
+    schemaVersion: 3,
+    schemaVersions: pick(schemaVersions),
+    rubricVersions: pick(rubricVersions),
+    stats: { ...stats, itemsByKind: pick(stats.itemsByKind) },
+  };
+  expect([
+    metaFile.safeParse(v3).success,
+    metaFile.safeParse({ ...v3, schemaVersions }).error?.issues.map(({ path }) => path),
+  ]).toEqual([true, [['schemaVersions']]]);
 });

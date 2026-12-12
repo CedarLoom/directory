@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { count, flag, keyword, kind, semver, share } from './fields.ts';
+import { count, flag, keyword, semver, share, v1Kind } from './fields.ts';
 
 // Each scale maps one measurement to a share of the signal's maximum points.
 const v1Scales = [
@@ -78,7 +78,7 @@ function rubricVariant<V extends 1 | 2 | 3, G extends z.ZodType, S extends z.Zod
 ) {
   return z.strictObject({
     schemaVersion: z.literal(schemaVersion),
-    kind,
+    kind: v1Kind,
     version: semver,
     signals: z
       .array(

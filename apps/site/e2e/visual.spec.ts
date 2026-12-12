@@ -7,7 +7,6 @@ const pages = [
   { name: 'list-skill', path: '/skill/' },
   { name: 'item-plugin', path: '/plugin/gh.example-org.plugins.code-review/' },
   { name: 'item-skill', path: '/skill/gh.example-org.skills.pdf-forms/' },
-  { name: 'item-mcp-server', path: '/mcp-server/io.github.acme-labs.issue-tracker/' },
   { name: 'method', path: '/method/' },
   { name: 'not-found', path: '/no-such-page/' },
 ];

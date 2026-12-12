@@ -11,11 +11,7 @@ const brainstormSkill = {
   name: 'brainstorm',
 } as const;
 const guideSkill = { kind: 'skill', id: 'gh.example-org.plugins', name: 'plugins-guide' } as const;
-const mcpServer = {
-  kind: 'mcp-server',
-  id: 'io.github.acme-labs.issue-tracker',
-  name: 'io.github.acme-labs/issue-tracker',
-} as const;
+const releaseNotes = { kind: 'plugin', id: 'gh.acme-labs.release-notes', name: 'release-notes' } as const;
 
 const meta = {
   component: HomePage,
@@ -41,30 +37,30 @@ const meta = {
       rising: [
         { ...skill, gain: 95 },
         { ...plugin, gain: 37 },
-        { ...mcpServer, gain: 21 },
+        { ...releaseNotes, gain: 21 },
       ],
       safety: [
         { ...skill, flagCount: 1, top: { severity: 'high', count: 1 } },
         { ...plugin, flagCount: 2, top: { severity: 'medium', count: 2 } },
-        { ...mcpServer, flagCount: 1, top: { severity: 'medium', count: 1 } },
+        { ...releaseNotes, flagCount: 1, top: { severity: 'medium', count: 1 } },
       ],
       new: [
-        { ...mcpServer, listed: '2026-11-15', score: 100 },
+        { ...releaseNotes, listed: '2026-11-15', score: 100 },
         { ...skill, listed: '2026-11-12', score: 93.2 },
         { ...plugin, listed: '2026-11-10' },
       ],
       movers: [
         { ...plugin, change: 9 },
-        { ...mcpServer, change: -6 },
+        { ...releaseNotes, change: -6 },
         { ...skill, change: 5 },
       ],
       releases: [
         { ...plugin, tag: 'v1.2.0', date: '2026-11-14' },
         { ...skill, tag: 'v0.4.1', date: '2026-11-09' },
-        { ...mcpServer, tag: 'v3.0.0', date: '2026-11-03' },
+        { ...releaseNotes, tag: 'v3.0.0', date: '2026-11-03' },
       ],
       top: [
-        { ...mcpServer, score: 100 },
+        { ...releaseNotes, score: 100 },
         { ...skill, score: 93.2 },
         { ...plugin, score: 87.6 },
       ],

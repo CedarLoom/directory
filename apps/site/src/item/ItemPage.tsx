@@ -39,11 +39,6 @@ function Links({ links }: { links: ItemRecord['links'] }) {
           <Trans id="item.install">Install instructions</Trans>
         </ExternalLink>
       )}
-      {links.registry !== undefined && (
-        <ExternalLink href={links.registry}>
-          <Trans id="item.registry">MCP Registry entry</Trans>
-        </ExternalLink>
-      )}
     </Group>
   );
 }

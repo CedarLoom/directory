@@ -1,14 +1,12 @@
 import { recordContracts } from '@directory/contracts';
 import { expect, test } from 'vitest';
-import weather from '../fixtures/data/v1/records/mcp-server/io.github.example-org.weather.json' with { type: 'json' };
 import releaseNotes from '../fixtures/data/v1/records/plugin/gh.acme-labs.release-notes.json' with { type: 'json' };
 import pdfForms from '../fixtures/data/v1/records/skill/gh.example-org.skills.pdf-forms.json' with { type: 'json' };
 import sqlReview from '../fixtures/data/v1/records/skill/gh.example-org.skills.sql-review.json' with { type: 'json' };
 import { codeUse } from './code-use.ts';
 
-test('reads a skill with scripts and an MCP server as running code, a skill without scripts as no code found', () => {
+test('reads a skill with scripts as running code and a skill without scripts as no code found', () => {
   expect(codeUse(recordContracts.skill.parse(pdfForms))).toBe('runs-code');
-  expect(codeUse(recordContracts['mcp-server'].parse(weather))).toBe('runs-code');
   expect(codeUse(recordContracts.skill.parse(sqlReview))).toBe('no-code-found');
 });
 

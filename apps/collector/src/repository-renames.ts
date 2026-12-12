@@ -69,11 +69,10 @@ function currentInstall(install: NonNullable<Candidate['installs']>[number], ren
 /** The candidates with each repository under its current name: in their location, source link, ids and installs. */
 export function currentNames(candidates: readonly Candidate[], renames: Renames): Candidate[] {
   return candidates.map((candidate) => {
-    const { kind, id, container, listedIn, installs, location, links } = candidate;
+    const { id, container, listedIn, installs, location, links } = candidate;
     return {
       ...candidate,
-      // An MCP server's id is its registry name, not its repository.
-      id: kind === 'mcp-server' ? id : currentId(id, renames),
+      id: currentId(id, renames),
       ...(container === undefined ? {} : { container: currentId(container, renames) }),
       listedIn: listedIn.map((marketplace) => currentId(marketplace, renames)),
       ...(installs === undefined ? {} : { installs: installs.map((install) => currentInstall(install, renames)) }),

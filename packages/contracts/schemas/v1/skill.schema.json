@@ -29,7 +29,7 @@
     "name": {
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$",
-      "description": "The identifier of the item, never a display name: the manifest or frontmatter `name` of a marketplace, plugin, skill or agent, the registry name of an MCP server, the file stem of an output style (its frontmatter `name` is a display name), and for a hook the name of the plugin folder or repository that holds its hooks file."
+      "description": "The identifier of the item, never a display name: the manifest or frontmatter `name` of a marketplace, plugin or skill."
     },
     "links": {
       "type": "object",
@@ -45,11 +45,6 @@
           "pattern": "^https:\\/\\/(?:github\\.com|registry\\.modelcontextprotocol\\.io|www\\.npmjs\\.com|pypi\\.org|skills\\.sh|claude\\.com)(?:\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*)?$"
         },
         "install": {
-          "type": "string",
-          "maxLength": 512,
-          "pattern": "^https:\\/\\/(?:github\\.com|registry\\.modelcontextprotocol\\.io|www\\.npmjs\\.com|pypi\\.org|skills\\.sh|claude\\.com)(?:\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*)?$"
-        },
-        "registry": {
           "type": "string",
           "maxLength": 512,
           "pattern": "^https:\\/\\/(?:github\\.com|registry\\.modelcontextprotocol\\.io|www\\.npmjs\\.com|pypi\\.org|skills\\.sh|claude\\.com)(?:\\/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*)?$"
@@ -394,11 +389,7 @@
               "enum": [
                 "marketplace",
                 "plugin",
-                "skill",
-                "agent",
-                "hook",
-                "mcp-server",
-                "output-style"
+                "skill"
               ]
             },
             "version": {

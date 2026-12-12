@@ -18,7 +18,6 @@ import {
   kind,
   licenseClass,
   pluginFlag,
-  registryName,
   semver,
   share,
   skillFlag,
@@ -35,12 +34,11 @@ import { droppedSummary, fitReason, itemReview, itemSummary } from './summary.ts
 
 // Strict objects throughout: a key outside the contract, such as a copied description, is refused.
 
-// An item off the allow-listed hosts (a registry entry, a plugin on another git host) has no source link and no maintenance facts.
+// An item off the allow-listed hosts, such as a plugin on another git host, has no source link and no maintenance facts.
 const links = z.strictObject({
   source: httpsUrl.optional(),
   homepage: httpsUrl.optional(),
   install: httpsUrl.optional(),
-  registry: httpsUrl.optional(),
 });
 
 const maintenance = z.strictObject({
@@ -58,7 +56,7 @@ const common = {
     .describe('2 adds that a score part with `closedGate` has 0 points; the collector writes 2.'),
   id: itemId,
   name: itemName.describe(
-    'The identifier of the item, never a display name: the manifest or frontmatter `name` of a marketplace, plugin, skill or agent, the registry name of an MCP server, the file stem of an output style (its frontmatter `name` is a display name), and for a hook the name of the plugin folder or repository that holds its hooks file.',
+    'The identifier of the item, never a display name: the manifest or frontmatter `name` of a marketplace, plugin or skill.',
   ),
   links,
   container: itemId.optional(),
@@ -508,71 +506,5 @@ export const skillRecord = z
   .superRefine(fieldsFrom(12, ['words', 'scriptLines', 'instructions']))
   .superRefine(fieldsFrom(13, ['review']));
 
-export const agentRecord = z
-  .strictObject({
-    ...common,
-    kind: z.literal('agent'),
-    toolsDeclared: z.boolean(),
-    toolClasses: z.array(toolClass),
-    modelSet: z.boolean(),
-    tokens,
-  })
-  .superRefine(closedGatesScoreNothing);
-
-export const hookRecord = z
-  .strictObject({
-    ...common,
-    kind: z.literal('hook'),
-    events: authorKeys,
-    handlerTypes: z.array(z.enum(['command', 'http', 'prompt', 'agent'])),
-    commandForms: z.array(z.enum(['shell', 'exec'])),
-    matcherBreadth: z.enum(['match-all', 'specific', 'none']),
-  })
-  .superRefine(closedGatesScoreNothing);
-
-export const mcpServerRecord = z
-  .strictObject({
-    ...common,
-    schemaVersion: z
-      .literal([1, 2, 3, 4])
-      .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `cedarloomFit.reason`; 4 adds `ratedCommit` and `sinceLastRating`; the collector writes 4.',
-      ),
-    ...rating,
-    kind: z.literal('mcp-server'),
-    cedarloomFit: reasonedFit,
-    name: registryName.describe('The registry name of the MCP server, `<namespace>/<name>`.'),
-    links: links.extend({ registry: httpsUrl }),
-    version: versionLabel.optional().describe('The registry version; absent when it is no version label.'),
-    registryStatus: z.enum(['active', 'deprecated']),
-    transports: z.array(z.enum(['stdio', 'streamable-http', 'sse'])),
-    packageRegistryTypes: z.array(z.enum(['npm', 'pypi', 'oci', 'nuget', 'mcpb', 'cargo'])),
-    versionPinned: z
-      .boolean()
-      .describe('Every package names an exact version; also true for a server without packages.'),
-    requiredSecrets: count,
-    remoteHosts: count,
-  })
-  .superRefine(closedGatesScoreNothing)
-  .superRefine(fitReasonFrom(3))
-  .superRefine(fieldsFrom(4, ratingKeys));
-
-export const outputStyleRecord = z
-  .strictObject({
-    ...common,
-    kind: z.literal('output-style'),
-    tokens: count,
-    frontmatterFields: authorKeys,
-  })
-  .superRefine(closedGatesScoreNothing);
-
 /** A record of any kind. */
-export type ItemRecord = z.infer<
-  | typeof marketplaceRecord
-  | typeof pluginRecord
-  | typeof skillRecord
-  | typeof agentRecord
-  | typeof hookRecord
-  | typeof mcpServerRecord
-  | typeof outputStyleRecord
->;
+export type ItemRecord = z.infer<typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord>;

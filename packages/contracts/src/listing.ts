@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { count, dateTime, fitLabel, itemId, itemName, kind, licenseClass, registryName, tag } from './fields.ts';
+import { count, dateTime, fitLabel, itemId, itemName, licenseClass, registryName, tag, v1Kind } from './fields.ts';
 import { fitReason, summaryText } from './summary.ts';
 
 const row = z.strictObject({
   id: itemId,
-  kind,
+  kind: v1Kind,
   name: itemName,
   owner: itemName.optional(),
   repo: z
@@ -67,7 +67,7 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
     schemaVersion: z.literal(1),
     items: z.array(
       // An MCP server keeps its registry name, which may be longer than the names of the other kinds.
-      z.discriminatedUnion('kind', [mcpServerRow, row.extend({ kind: kind.exclude(['mcp-server']) })]),
+      z.discriminatedUnion('kind', [mcpServerRow, row.extend({ kind: v1Kind.exclude(['mcp-server']) })]),
     ),
   }),
   z.strictObject({
@@ -76,7 +76,7 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
       z.discriminatedUnion('kind', [
         mcpServerRow,
         v2SkillRow,
-        row.extend({ kind: kind.exclude(['mcp-server', 'skill']) }),
+        row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill']) }),
       ]),
     ),
   }),
@@ -86,7 +86,7 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
       z.discriminatedUnion('kind', [
         mcpServerRow.extend(v3Fields),
         v2SkillRow.extend(v3Fields),
-        row.extend({ kind: kind.exclude(['mcp-server', 'skill']), ...v3Fields }),
+        row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill']), ...v3Fields }),
       ]),
     ),
   }),

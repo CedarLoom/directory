@@ -1,9 +1,9 @@
 import { indexFile } from '@directory/contracts';
 import { GraphQLError, parse } from 'graphql';
-import { expect, it, onTestFinished, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
-import { collect, perKind } from './collect.ts';
+import { collect } from './collect.ts';
 import { createHttpClient } from './http-client.ts';
 import type { SummaryAnswer, SummaryRequest, SummarySettings } from './item-summaries.ts';
 import { makersAdapter } from './makers.ts';
@@ -63,70 +63,6 @@ function pluginRepository(index: number): FakeRepository {
   };
 }
 
-/** A registry entry of a server whose source is the GitHub repository `example-org/mcp-<index>`. */
-function registryEntry(index: number, status = 'active') {
-  return {
-    server: {
-      name: `io.github.example-org/mcp-${index}`,
-      description: marker,
-      version: '1.0.0',
-      repository: { url: `https://github.com/example-org/mcp-${index}`, source: 'github' },
-      packages: [
-        {
-          registryType: 'npm',
-          identifier: `@example-org/mcp-${index}`,
-          version: '1.0.0',
-          transport: { type: 'stdio' },
-          environmentVariables: [{ name: 'TOKEN', description: marker, isRequired: true, isSecret: true }],
-        },
-      ],
-      remotes: [
-        {
-          type: 'streamable-http',
-          url: 'https://mcp.example.test/mcp',
-          headers: [
-            { name: 'Authorization', isRequired: true, isSecret: true },
-            { name: 'X-Team', isRequired: true, isSecret: true },
-          ],
-        },
-      ],
-    },
-    _meta: { 'io.modelcontextprotocol.registry/official': { status, publishedAt: '2026-11-01T10:00:00Z' } },
-  };
-}
-
-/** 25 servers with a GitHub repository, one of them deprecated, one deleted, and one hosted elsewhere. */
-const registryEntries = [
-  ...Array.from({ length: 25 }, (_, index) => registryEntry(index, index === 1 ? 'deprecated' : 'active')),
-  registryEntry(25, 'deleted'),
-  {
-    server: {
-      name: 'com.example/hosted',
-      version: '2.0.0',
-      remotes: [{ type: 'sse', url: 'https://example.test/sse' }],
-    },
-    _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
-  },
-];
-
-const publishedEntry = z.object({
-  _meta: z.object({ 'io.modelcontextprotocol.registry/official': z.object({ publishedAt: z.string() }) }),
-});
-
-function publishedAt(server: unknown): number {
-  const { _meta } = publishedEntry.parse(server);
-  return Date.parse(_meta['io.modelcontextprotocol.registry/official'].publishedAt);
-}
-
-/** A registry that lists `servers` on one page; with `updated_since`, only the entries published from then on. */
-function registryFetch(servers: readonly unknown[]) {
-  return async (input: string | URL | Request): Promise<Response> => {
-    const since = new URL(new Request(input).url).searchParams.get('updated_since');
-    const listed = since === null ? servers : servers.filter((server) => publishedAt(server) >= Date.parse(since));
-    return Response.json({ servers: listed, metadata: { count: listed.length } });
-  };
-}
-
 function marketplaceRepository(index: number): FakeRepository {
   const plugins = [
     { name: 'local', source: './local', description: marker },
@@ -141,8 +77,8 @@ function marketplaceRepository(index: number): FakeRepository {
 }
 
 /**
- * A GitHub of 1,000 listed plugin repositories, a listed plugin that moved away, two listing marketplaces, 25 topic
- * marketplaces and the repositories of 26 registry servers.
+ * A GitHub of 1,000 listed plugin repositories, a listed plugin that moved away, two listing marketplaces and 25 topic
+ * marketplaces.
  */
 // The capability list the summary model reads beside each item.
 const cedarloomRepository: FakeRepository = {
@@ -189,10 +125,6 @@ function fakeWorld() {
     ...Array.from({ length: 25 }, (_, index): [string, FakeRepository] => [
       `example-org/market-${index}`,
       marketplaceRepository(index),
-    ]),
-    ...Array.from({ length: 26 }, (_, index): [string, FakeRepository] => [
-      `example-org/mcp-${index}`,
-      { stars: 300 + index, files: {} },
     ]),
   ]);
   return repositories;
@@ -352,7 +284,6 @@ function skillsShFetch({ allTime = [], trending = [], hot = [] }: FakeSkillsSh =
 
 interface RunOptions {
   topicRepositories?: readonly string[];
-  registry?: readonly unknown[];
   skillsSh?: FakeSkillsSh;
   log?: (line: string) => void;
   time?: string;
@@ -394,7 +325,6 @@ async function run(
   previous: ReadonlyMap<string, string> = new Map(),
   {
     topicRepositories = [],
-    registry = registryEntries,
     skillsSh,
     log = () => undefined,
     time = '06:00:00',
@@ -418,7 +348,6 @@ async function run(
     ),
     600,
   );
-  const registryClient = fakeClient(registryFetch(registry), 10);
   const skillsShClient = fakeClient(skillsShFetch(skillsSh), 10);
   return collect(client, {
     adapters: [
@@ -426,7 +355,6 @@ async function run(
       marketplaceAdapter('community-marketplace', [{ owner: 'example-org', repo: 'market' }]),
       ...adapters,
     ],
-    registryClient,
     skillsShClient,
     topics: ['claude-code-marketplace'],
     excluded,
@@ -437,38 +365,20 @@ async function run(
   });
 }
 
-const firstItems = {
-  marketplace: 0,
-  plugin: 59,
-  skill: 59,
-  agent: 0,
-  hook: 0,
-  'mcp-server': 25,
-  'output-style': 0,
-};
+const firstItems = { marketplace: 0, plugin: 59, skill: 59 };
 
 it('builds a first batch of each kind in under 300 requests', async () => {
   const { report } = await run(fakeWorld(), '2026-11-16');
-  const sources = report.sources.map(({ id }) => id);
   const { pluginFlags: _pluginFlags, ...rest } = report;
-  expect({ ...rest, requests: report.requests < 300, sources, lineFlags: report.lineFlags.counts }).toEqual({
+  expect({ ...rest, requests: report.requests < 300, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 13,
+    schemaVersion: 14,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
     excluded: 1,
-    discovered: {
-      marketplace: 0,
-      plugin: 1001,
-      skill: 59,
-      agent: 0,
-      hook: 0,
-      'mcp-server': 26,
-      'output-style': 0,
-    },
+    discovered: { marketplace: 0, plugin: 1001, skill: 59 },
     items: firstItems,
-    sources: ['mcp-registry'],
     summaries: {
       model: 'claude-haiku-5-5',
       calls: 0,
@@ -615,44 +525,6 @@ it('labels the unknown plugin.json keys of a plugin and the unknown front matter
   ]);
 });
 
-it('finishes inside the GitHub request cap when the registry has more servers than the cap allows facts for', async () => {
-  const world = fakeWorld();
-  const registry = Array.from({ length: 30_000 }, (_, index) => {
-    world.set(`example-org/server-${index}`, { stars: index, files: {} });
-    return {
-      server: {
-        name: `io.github.example-org/server-${index}`,
-        version: '1.0.0',
-        repository: { url: `https://github.com/example-org/server-${index}`, source: 'github' },
-      },
-      _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
-    };
-  });
-  const { report } = await run(world, '2026-11-16', new Map(), { registry });
-  expect({
-    requests: report.requests < 300,
-    discovered: report.discovered['mcp-server'],
-    items: report.items['mcp-server'],
-  }).toEqual({ requests: true, discovered: 30_000, items: 60 });
-});
-
-it('refills MCP server places past three rounds of refusals, as a refill reads no file', async () => {
-  const world = fakeWorld();
-  // The most stars of the run, under a license id without a class, so its servers rank first and are refused.
-  world.set('example-org/odd', { stars: 99_999, files: {}, license: 'Odd-1.0' });
-  // Four rounds of refusals, one more than a fill bounded by its refill rounds reads.
-  const odd = Array.from({ length: 4 * perKind }, (_, index) => ({
-    server: {
-      name: `io.github.example-org/odd-${index}`,
-      version: '1.0.0',
-      repository: { url: 'https://github.com/example-org/odd', source: 'github' },
-    },
-    _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
-  }));
-  const { report } = await run(world, '2026-11-16', new Map(), { registry: [...registryEntries, ...odd] });
-  expect(report.items['mcp-server']).toBe(25);
-});
-
 it('refuses a topic repository whose name is too long for an id and finishes the run', async () => {
   const lines: string[] = [];
   const { report } = await run(fakeWorld(), '2026-11-16', new Map(), {
@@ -667,56 +539,6 @@ it('refuses a topic repository whose name is too long for an id and finishes the
     refused: 2,
     items: firstItems,
     lines: ['topic search: refused: value too_big'],
-  });
-});
-
-it('refuses a registry server whose repository name is too long for an id and finishes the run', async () => {
-  const lines: string[] = [];
-  const long = registryEntry(26);
-  const { report } = await run(fakeWorld(), '2026-11-16', new Map(), {
-    registry: [
-      ...registryEntries,
-      {
-        ...long,
-        server: {
-          ...long.server,
-          name: 'io.github.example-org/long',
-          repository: { url: `https://github.com/example-org/${'_'.repeat(70)}`, source: 'github' },
-        },
-      },
-    ],
-    log: (line) => lines.push(line),
-  });
-  expect({
-    refused: report.refused,
-    items: report.items,
-    lines: lines.filter((line) => line.startsWith('mcp-registry: refused')),
-  }).toEqual({
-    refused: 2,
-    items: firstItems,
-    lines: ['mcp-registry: refused a server: value too_big'],
-  });
-});
-
-it('writes the record and the index row of a server whose registry name is longer than 64 characters', async () => {
-  const name = `io.github.example-org/${'long-name-'.repeat(7)}end`;
-  const world = fakeWorld();
-  world.set('example-org/long', { stars: 1, files: {} });
-  const long = registryEntry(26);
-  const { files } = await run(world, '2026-11-16', new Map(), {
-    registry: [
-      ...registryEntries,
-      { ...long, server: { ...long.server, name, repository: { url: 'https://github.com/example-org/long' } } },
-    ],
-  });
-  const id = name.replace('/', '.');
-  const index = indexFile.parse(JSON.parse(files.get('index.json') ?? '{}'));
-  expect({
-    name: ownFields(files, `records/mcp-server/${id}.json`)['name'],
-    row: index.items.find((item) => item.id === id)?.name,
-  }).toEqual({
-    name: 'io.github.example-org/long-name-long-name-long-name-long-name-long-name-long-name-long-name-end',
-    row: 'io.github.example-org/long-name-long-name-long-name-long-name-long-name-long-name-long-name-end',
   });
 });
 
@@ -882,69 +704,6 @@ it('refuses the listing of an eligible plugin when an excluded plugin lists the 
   expect(lines.filter((line) => line.startsWith('gh.example-org.market.skills.foo:'))).toEqual([
     'gh.example-org.market.skills.foo: refused: the path skills/foo has the id of the path Skills/Foo',
   ]);
-});
-
-const hostedServer = (name: string) => ({
-  server: { name, version: '1.0.0', remotes: [{ type: 'sse', url: 'https://example.test/sse' }] },
-  _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', publishedAt: '2026-11-01T10:00:00Z' } },
-});
-
-it('drops the record of a plugin refused for the id of an MCP server', async () => {
-  const world = fakeWorld();
-  world.set('example-org/clash', {
-    stars: 99_999,
-    files: {
-      '.claude-plugin/marketplace.json': JSON.stringify({
-        name: 'clash',
-        plugins: [{ name: 'foo', source: './plugins/foo' }],
-      }),
-      'plugins/foo/.claude-plugin/plugin.json': JSON.stringify({
-        name: 'foo',
-        version: '1.0.0',
-        description: marker,
-      }),
-    },
-  });
-  const lines: string[] = [];
-  const { report, files } = await run(world, '2026-11-16', new Map(), {
-    topicRepositories: ['example-org/clash'],
-    registry: [...registryEntries, hostedServer('gh.example-org.clash.plugins/foo')],
-    log: (line) => lines.push(line),
-  });
-  expect({
-    records: [...files.keys()].filter((path) => path.startsWith('records/') && path.includes('clash')),
-    refused: report.refused,
-    refusals: lines.filter((line) => line.includes('clash')),
-  }).toEqual({
-    records: [],
-    refused: 2,
-    refusals: ['gh.example-org.clash.plugins.foo: refused: the plugin has the id of the mcp-server'],
-  });
-});
-
-it('refuses a skill whose id is the id of a registry server of a kind before it', async () => {
-  const world = fakeWorld();
-  world.set('example/x', {
-    stars: 99_999,
-    files: { 'SKILL.md': `---\nname: x\ndescription: ${marker}\n---\n${marker}\n` },
-  });
-  const lines: string[] = [];
-  const { report, files } = await run(world, '2026-11-16', new Map(), {
-    topicRepositories: ['example/x'],
-    registry: [...registryEntries, hostedServer('gh.example/x')],
-    log: (line) => lines.push(line),
-  });
-  expect({
-    skill: files.has('records/skill/gh.example.x.json'),
-    servers: report.discovered['mcp-server'],
-    refused: report.refused,
-    refusals: lines.filter((line) => line.startsWith('gh.example.x:')),
-  }).toEqual({
-    skill: false,
-    servers: 27,
-    refused: 2,
-    refusals: ['gh.example.x: refused: the skill has the id of the mcp-server'],
-  });
 });
 
 it('refuses a skill with more than 64 frontmatter fields before selection, so the next skill takes its place', async () => {
@@ -1844,26 +1603,14 @@ it('writes records, popularity files, the index and its slices, and no third-par
     history: paths.filter((path) => path.startsWith('history/')).length,
     popularity: paths.filter((path) => path.startsWith('popularity/')).length,
     others: paths.filter(
-      (path) =>
-        !/^((records|history)\/(marketplace|plugin|skill|agent|hook|mcp-server|output-style)|popularity)\/[a-z0-9._-]+\.json$/.test(
-          path,
-        ),
+      (path) => !/^((records|history)\/(marketplace|plugin|skill)|popularity)\/[a-z0-9._-]+\.json$/.test(path),
     ),
     quoting: paths.filter((path) => files.get(path)?.includes('curl') === true),
   }).toEqual({
-    records: 143,
-    history: 143,
-    popularity: 84,
-    others: [
-      'kinds/marketplace.json',
-      'kinds/plugin.json',
-      'kinds/skill.json',
-      'kinds/agent.json',
-      'kinds/hook.json',
-      'kinds/mcp-server.json',
-      'kinds/output-style.json',
-      'index.json',
-    ],
+    records: 118,
+    history: 118,
+    popularity: 59,
+    others: ['kinds/marketplace.json', 'kinds/plugin.json', 'kinds/skill.json', 'index.json'],
     quoting: [],
   });
 });
@@ -1927,13 +1674,11 @@ it('sets may-conflict from always-on hooks and from skills or commands for plann
     row: row === undefined ? undefined : [row.fit, 'fitReason' in row ? row.fitReason : undefined],
     skill: fit('records/skill/gh.example-org.plugin-0.skills.merge-queue.json'),
     plain: fit('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
-    server: fit('records/mcp-server/io.github.example-org.mcp-0.json'),
   }).toEqual({
     plugin: { label: 'may-conflict', tags: [], reason },
     row: ['may-conflict', reason],
     skill: { label: 'may-conflict', tags: [], reason: 'A skill for merges.' },
     plain: { label: 'not-assessed', tags: [] },
-    server: { label: 'not-assessed', tags: [] },
   });
 });
 
@@ -2122,25 +1867,6 @@ const expectedFacts = [
     ratedCommit: sha,
     instructionHash: 'aa82bd2cfc6b6ad6f9f8c3aab41b0bc401e2f90accc51af7e880788ddd23c8c7',
   },
-  {
-    id: 'io.github.example-org.mcp-0',
-    name: 'io.github.example-org/mcp-0',
-    kind: 'mcp-server',
-    listedIn: [],
-    license: github,
-    maintenance,
-    ownerAvatarUrl: avatar,
-    itemLastCommit: '2026-11-10',
-    provenance: ['github', 'mcp-registry'],
-    ratedCommit: sha,
-    version: '1.0.0',
-    registryStatus: 'active',
-    transports: ['stdio', 'streamable-http'],
-    packageRegistryTypes: ['npm'],
-    versionPinned: true,
-    requiredSecrets: 2,
-    remoteHosts: 1,
-  },
 ];
 
 it('records the facts read for each kind', async () => {
@@ -2148,7 +1874,6 @@ it('records the facts read for each kind', async () => {
   expect([
     ownFields(files, 'records/plugin/gh.example-org.plugin-0.json'),
     ownFields(files, 'records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
-    ownFields(files, 'records/mcp-server/io.github.example-org.mcp-0.json'),
   ]).toEqual(expectedFacts);
 });
 
@@ -2165,13 +1890,11 @@ it("tags each item with its repository's topics, sorted, without a topic that op
     'agent-skills',
     'claude-code-skill',
   ]);
-  expect(tags('records/mcp-server/io.github.example-org.mcp-0.json')).toEqual([]);
 });
 
 const scoredPaths = [
   'records/plugin/gh.example-org.plugin-0.json',
   'records/skill/gh.example-org.plugin-0.skills.skill-0.json',
-  'records/mcp-server/io.github.example-org.mcp-0.json',
 ];
 const scoredFields = z.object({ signals: z.unknown(), flags: z.unknown(), score: z.object({ total: z.number() }) });
 
@@ -2223,22 +1946,6 @@ const expectedScores = [
     },
     flags: ['scripts-present', 'pipe-to-shell', 'injection-phrase'],
     total: 53.65,
-  },
-  {
-    signals: {
-      stars: 300,
-      starTrend: 0,
-      adoption: 0,
-      sentiment: 0.5,
-      release: true,
-      transportDeclared: true,
-      versionPinned: true,
-      versionLabel: true,
-      registryActive: true,
-      namespaceMatches: true,
-    },
-    flags: ['mcp-remote', 'mcp-secrets-required'],
-    total: 79.86,
   },
 ];
 
@@ -2371,15 +2078,6 @@ it('adds a history entry once the push age crosses a step and keeps the history 
   });
 });
 
-it('keeps a deprecated server and leaves out a deleted one and one without a GitHub repository', async () => {
-  const { files } = await run(fakeWorld(), '2026-11-16');
-  expect({
-    deprecated: ownFields(files, 'records/mcp-server/io.github.example-org.mcp-1.json')['registryStatus'],
-    deleted: files.has('records/mcp-server/io.github.example-org.mcp-25.json'),
-    hosted: files.has('records/mcp-server/com.example.hosted.json'),
-  }).toEqual({ deprecated: 'deprecated', deleted: false, hosted: false });
-});
-
 it('publishes meta.json with the run time, the versions, the sources read and the run statistics', async () => {
   const { report, files } = await run(fakeWorld(), '2026-11-16');
   const meta = JSON.parse(
@@ -2390,26 +2088,16 @@ it('publishes meta.json with the run time, the versions, the sources read and th
       { excluded: new Set(), license: 'MIT License', corrections: [] },
     ).files.get('meta.json') ?? '',
   );
-  const versions = (version: unknown) => Object.fromEntries(Object.keys(firstItems).map((kind) => [kind, version]));
   expect(meta).toEqual({
-    schemaVersion: 2,
+    schemaVersion: 3,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { ...versions(2), plugin: 8, skill: 13, 'mcp-server': 4 },
-    rubricVersions: {
-      marketplace: '1.1.0',
-      plugin: '3.2.0',
-      skill: '3.3.0',
-      agent: '2.0.0',
-      hook: '2.0.0',
-      'mcp-server': '3.0.0',
-      'output-style': '1.1.0',
-    },
+    schemaVersions: { marketplace: 2, plugin: 8, skill: 13 },
+    rubricVersions: { marketplace: '1.1.0', plugin: '3.2.0', skill: '3.3.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'github', readAt: '2026-11-16T06:00:00Z' },
-      { id: 'mcp-registry', readAt: '2026-11-16T06:00:00Z' },
     ],
     stats: { requests: 123, itemsByKind: firstItems, otherSourceKinds: 0 },
   });
@@ -2429,61 +2117,6 @@ it('changes only meta.json on a second run on the same run date without upstream
     corrections: [],
   });
   expect({ changed: [...files.keys()], removed }).toEqual({ changed: ['meta.json'], removed: [] });
-});
-
-it('reads the whole registry again after a published run, whose data holds only the selected servers', async () => {
-  const first = await run(fakeWorld(), '2026-11-16');
-  const { files } = publication(first.files, new Map(), first.report, {
-    excluded: new Set(),
-    license: 'MIT License',
-    corrections: [],
-  });
-  const second = await run(fakeWorld(), '2026-11-17', files);
-  expect({
-    published: first.report.items['mcp-server'],
-    discovered: second.report.discovered['mcp-server'],
-  }).toEqual({ published: 25, discovered: 26 });
-});
-
-function registryPage(nextCursor?: string) {
-  return JSON.stringify({ servers: [], metadata: { ...(nextCursor && { nextCursor }) } });
-}
-
-it('reads no further registry page once another source has failed', async () => {
-  // Fake timers let the crawl run to rest, whatever timers and promise turns lie between its pages.
-  vi.useFakeTimers();
-  onTestFinished(() => {
-    vi.useRealTimers();
-  });
-  const firstPage = Promise.withResolvers<string>();
-  const urls: string[] = [];
-  const getText = async (url: string) => {
-    urls.push(url);
-    return urls.length === 1 ? firstPage.promise : registryPage();
-  };
-  const client = { requests: 0, getText, postText: getText };
-  const collecting = collect(client, {
-    adapters: [
-      {
-        id: 'community-marketplace',
-        collect: async () => {
-          throw new Error('source failed');
-        },
-      },
-    ],
-    registryClient: client,
-    skillsShClient: fakeClient(skillsShFetch(), 10),
-    topics: [],
-    excluded: new Set(),
-    previous: new Map(),
-    runAt: '2026-11-16T06:00:00Z',
-    summaries: noApiKey,
-    log: () => undefined,
-  });
-  await expect(collecting).rejects.toThrow('source failed');
-  firstPage.resolve(registryPage('next'));
-  await vi.runAllTimersAsync();
-  expect(urls).toEqual(['https://registry.modelcontextprotocol.io/v0.1/servers?version=latest&limit=100']);
 });
 
 /**
@@ -2939,7 +2572,7 @@ it('writes skills.sh metrics to index v3 and slices without churning skill recor
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,
-    metaVersion: 2,
+    metaVersion: 3,
     metaHasSkillsSh: true,
   });
 });

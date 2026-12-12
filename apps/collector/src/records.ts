@@ -1,7 +1,6 @@
 import {
   gitSha,
   type ItemRecord as RecordValue,
-  mcpServerRecord,
   pluginRecord,
   type Pin,
   relativePath,
@@ -27,10 +26,9 @@ import type { ComponentReads } from './component-reads.ts';
 import { type FitSignals, ownedSteps, signalFit } from './fit-signals.ts';
 import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { SkillFolders } from './item-files.ts';
-import { type Assessment, mcpServerAssessment, pluginAssessment, skillAssessment } from './item-signals.ts';
+import { type Assessment, pluginAssessment, skillAssessment } from './item-signals.ts';
 import { licenseFileNames, licenseOf } from './license-class.ts';
 import { isFromMakers } from './makers.ts';
-import type { McpServerFacts } from './mcp-server-analyzer.ts';
 import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
 import { receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
@@ -40,7 +38,7 @@ import { instructionFiles, instructionHash } from './instruction-changes.ts';
 import { instructionList } from './instruction-list.ts';
 import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
-export type ItemKind = 'skill' | 'plugin' | 'mcp-server';
+export type ItemKind = 'skill' | 'plugin';
 
 /**
  * A record that passed its contract, where the item lives, the repository whose popularity file it points to and that
@@ -52,7 +50,7 @@ export interface ItemRecord {
   location: GitHubLocation;
   repository: string;
   owner: string;
-  value: z.output<typeof skillRecord | typeof pluginRecord | typeof mcpServerRecord> & { score: Score };
+  value: z.output<typeof skillRecord | typeof pluginRecord> & { score: Score };
   /** Where each line check of a skill or of a plugin's skill, agent and command files matched, for the run report. */
   findings: readonly Flagged[];
   /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
@@ -88,7 +86,6 @@ export type RecordInput = {
       tests: boolean;
       licenseFile: boolean;
     }
-  | { kind: 'mcp-server'; mcpServer: McpServerFacts }
 );
 type InputOf<K extends ItemKind> = Extract<RecordInput, { kind: K }>;
 
@@ -97,7 +94,6 @@ const sourceOrder: readonly SourceId[] = [
   'community-marketplace',
   'anthropic-marketplaces',
   'github',
-  'mcp-registry',
   'skills-sh',
   'seeds',
 ];
@@ -125,7 +121,6 @@ function baseFields(
   const pointer = { ref: repository, scope: 'repository', source: 'github' } as const;
   const provenance = new Set<SourceId>([...candidate.provenance, 'github']);
   return {
-    schemaVersion: 4,
     id: candidate.id,
     name: candidate.name,
     links: candidate.links,
@@ -290,22 +285,11 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
   );
 }
 
-function mcpServer(input: InputOf<'mcp-server'>, runDate: string) {
-  const { candidate, mcpServer: server } = input;
-  const assessment = mcpServerAssessment(server, candidate.name, candidate.location.owner);
-  return scored(
-    mcpServerRecord,
-    { ...baseFields(input, runDate, { ...assessment, version: server.version }), kind: 'mcp-server', ...server },
-    runDate,
-  );
-}
-
 /** Builds the record of one item and parses it with its contract; a refused record throws a ZodError. */
 export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   const { id, location } = input.candidate;
   const base = { kind: input.kind, id, location, repository: repositoryId(location), owner: location.owner };
   if (input.kind === 'plugin') return { ...base, ...plugin(input, runDate), instructions: [] };
-  if (input.kind === 'mcp-server') return { ...base, value: mcpServer(input, runDate), findings: [], instructions: [] };
   const findings = skillFindings(input.text, input.scripts);
   const instructions = instructionFiles(input.text, input.scripts);
   return { ...base, value: skill(input, runDate, findings, instructions), findings, instructions };

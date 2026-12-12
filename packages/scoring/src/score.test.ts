@@ -1,18 +1,6 @@
-import {
-  agentRecord,
-  hookRecord,
-  marketplaceRecord,
-  mcpServerRecord,
-  outputStyleRecord,
-  pluginRecord,
-  skillRecord,
-} from '@directory/contracts';
+import { marketplaceRecord, pluginRecord, skillRecord } from '@directory/contracts';
 import { describe, expect, it } from 'vitest';
-import agentFixture from '../../contracts/fixtures/records/agent.json' with { type: 'json' };
-import hookFixture from '../../contracts/fixtures/records/hook.json' with { type: 'json' };
 import marketplaceFixture from '../../contracts/fixtures/records/marketplace.json' with { type: 'json' };
-import mcpServerFixture from '../../contracts/fixtures/records/mcp-server.json' with { type: 'json' };
-import outputStyleFixture from '../../contracts/fixtures/records/output-style.json' with { type: 'json' };
 import pluginFixture from '../../contracts/fixtures/records/plugin.json' with { type: 'json' };
 import skillFixture from '../../contracts/fixtures/records/skill.json' with { type: 'json' };
 import { currentRubric } from './rubrics.ts';
@@ -25,11 +13,7 @@ const withReception = <T extends Scorable>(record: T): T => ({
   signals: { ...reception, ...record.signals },
 });
 
-const agent = agentRecord.parse(agentFixture);
-const hook = hookRecord.parse(hookFixture);
 const marketplace = marketplaceRecord.parse(marketplaceFixture);
-const mcpServer = withReception(mcpServerRecord.parse(mcpServerFixture));
-const outputStyle = outputStyleRecord.parse(outputStyleFixture);
 const plugin = withReception(pluginRecord.parse(pluginFixture));
 const skill = withReception(skillRecord.parse(skillFixture));
 
@@ -43,25 +27,14 @@ function scored(record: Scorable, at = now) {
 describe('total at a fixed run date', () => {
   it.each([
     ['skill', skill, 85.73],
-    ['agent', agent, 90],
     ['plugin', plugin, 80.94],
     ['marketplace', marketplace, 75],
-    ['hook', hook, 100],
-    ['mcp-server', mcpServer, 56.14],
-    ['output-style', outputStyle, 90],
   ])('%s', (_kind, record, total) => expect(scored(record).total).toBe(total));
 });
 
 describe('no token-cost points without content, so an empty item scores below the same item with content', () => {
   it.each([
     ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [73.14, 85.73]],
-    ['agent', { ...agent, signals: { ...agent.signals, bodyLines: 0, bodyTokens: 0 } }, agent, [70, 90]],
-    [
-      'output-style',
-      { ...outputStyle, signals: { ...outputStyle.signals, bodyLines: 0, tokens: 20 } },
-      outputStyle,
-      [50, 90],
-    ],
     [
       'plugin',
       { ...plugin, signals: { ...plugin.signals, alwaysOnComponents: 0, hasComponents: false } },
@@ -139,18 +112,15 @@ it('gives an archived item no maintenance points', () =>
   ).toBe(70.73));
 
 it('gives half the license points to a license no SPDX id names', () =>
-  expect(scored({ ...agent, license: { source: 'github-detected', class: 'none' } }).total).toBe(85));
+  expect(scored({ ...skill, license: { source: 'github-detected', class: 'none' } }).total).toBe(83.23));
 
 it('gives no license points to a license the item withholds', () =>
-  expect(scored({ ...agent, license: { source: 'frontmatter', class: 'none', withheld: true } }).total).toBe(80));
+  expect(scored({ ...skill, license: { source: 'frontmatter', class: 'none', withheld: true } }).total).toBe(80.73));
 
 it('takes points off for a risk flag only, not for a declared capability', () =>
   expect(scored({ ...plugin, flags: ['hook-shell-command', 'hook-session-start', 'unpinned-source'] }).total).toBe(
     70.94,
   ));
-
-it('takes points off an agent for an instruction risk flag, not for inheriting every tool', () =>
-  expect(scored({ ...agent, flags: ['agent-inherits-all-tools', 'injection-phrase'] }).total).toBe(75));
 
 it('splits the flags into safety flags, which cost points, and information labels, which cost none', () => {
   const rubric: Parameters<typeof safetyFlags>[1] = {
@@ -191,9 +161,7 @@ it('gives the official listing its points as a signal', () =>
   expect(scored({ ...plugin, signals: { ...plugin.signals, listedOfficialMarketplace: true } }).total).toBe(85.94));
 
 it('refuses a record that lacks a signal of its rubric', () =>
-  expect(() => scored({ ...hook, signals: { release: true } })).toThrow(
-    'The hook record has no signal matchersSpecific',
-  ));
+  expect(() => scored({ ...plugin, signals: { release: true } })).toThrow('The plugin record has no signal stars'));
 
 it('refuses a number signal that is not finite', () =>
   expect(() => scored({ ...skill, signals: { ...skill.signals, bodyTokens: Number.NaN } })).toThrow(
@@ -201,4 +169,4 @@ it('refuses a number signal that is not finite', () =>
   ));
 
 it('refuses a rubric of another kind', () =>
-  expect(() => score(skill, currentRubric('agent'), now)).toThrow('A agent rubric cannot score a skill record'));
+  expect(() => score(skill, currentRubric('plugin'), now)).toThrow('A plugin rubric cannot score a skill record'));
