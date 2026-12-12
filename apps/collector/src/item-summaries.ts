@@ -446,9 +446,9 @@ function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Pre
   const there = previousOutcome(step.summariesFrom, record);
   // A dropped answer there keeps the last run's summary of the same texts, as a new dropped answer would.
   const { summary, fit, review, conflicted } = before;
-  const kept =
+  const outcome =
     sameTexts(before, sourceHash).summary === undefined ? there : { ...there, summary, fit, review, conflicted };
-  return unchanged(step, record, kept, sourceHash);
+  return unchanged(step, record, outcome, sourceHash);
 }
 
 /** What the model reads of an item: its own text cut to the input cap and its repository's description. */
