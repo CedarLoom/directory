@@ -54,7 +54,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "adds blockchain data and Alchemy app admin tools that the CedarLoom session, change and repository workflow does not cover.",
     "tags": []
   },
   "score": {
@@ -290,5 +291,38 @@
     "commit": "add94e5059c39edc9917bb5a4585cc1a1cefeed2"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-26"
+  "itemLastCommit": "2026-08-26",
+  "summary": {
+    "text": "Gives an AI client access to a hosted Alchemy server for live blockchain queries, transaction simulation, tracing, NFT and portfolio data, and Alchemy app administration. Not meant for production application code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "2bd71928f6e4bfef12ea2e8fba859362327f1f4163e528dc9a21edbaf7814765",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to use the skill and names the alchemy-cli, alchemy-api and agentic-gateway skills to use instead in other cases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered bootstrap sequence of listing apps and selecting one before any RPC or Data call, plus connection steps for each client."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a create app call, tool tables and a task to tool map with concrete tool names and parameters."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that it is not for production application code and that an app must be selected before RPC or Data tools run."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Needs OAuth access to the owner's account, including admin tools that create apps and edit allowlists, beyond what read-only queries need."
+      }
+    }
+  }
 }

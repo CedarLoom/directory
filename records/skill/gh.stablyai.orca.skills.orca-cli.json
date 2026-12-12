@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:40:20Z",
+    "pushedAt": "2026-12-12T20:27:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.4.308",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "47af57a0df6971219d26db8fdaf78e6b87bfac2f"
+    "headSha": "cf4da00319e9b2b2566d1a5887dd2c1fb93acb70"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
   "popularity": [
@@ -76,7 +76,8 @@
     "yc-backed"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It shares worktree handling and starting agent sessions in separate worktrees with the plugin, and adds terminal reading, agent messaging and browser control through the Orca CLI.",
     "tags": []
   },
   "score": {
@@ -178,7 +179,7 @@
     "skills-sh"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "47af57a0df6971219d26db8fdaf78e6b87bfac2f",
+  "ratedCommit": "cf4da00319e9b2b2566d1a5887dd2c1fb93acb70",
   "instructionHash": "6585ebea45afe591161928a54a9bf44c8123f069ff89b250e746b0cb5227ace3",
   "kind": "skill",
   "frontmatterFields": [
@@ -211,8 +212,41 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orca-cli",
-    "commit": "47af57a0df6971219d26db8fdaf78e6b87bfac2f"
+    "commit": "cf4da00319e9b2b2566d1a5887dd2c1fb93acb70"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-27"
+  "itemLastCommit": "2026-11-27",
+  "summary": {
+    "text": "Guides an agent to operate the Orca app from the command line, covering worktrees, terminals, repos, automations, worktree comments and Orca's embedded browser. It first picks the right executable, then loads the version-matched guide.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "92ebf6f5636f5a5f9cd2e21b825bbc8854d01fa474634917bd64077387f20848",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the trigger phrases and the situations where the skill applies, and says when a different tool should be used instead."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives steps for choosing the executable and loading the guide, but the operational steps are left to the downloaded guide."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples; the only command shown is a template with a placeholder."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names clear limits, such as never running the open command to retry, never falling through to another executable and stopping on unknown commands."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access to run the Orca executable and may request escalated permissions after sandbox errors, which goes beyond what a read-only task would need."
+      }
+    }
+  }
 }

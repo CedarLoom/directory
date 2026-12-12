@@ -76,7 +76,8 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "adds Gaussian splat import, budget checks and filtering in Blender, a niche that the listed session, review, repository and maintenance capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -246,5 +247,38 @@
     "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Imports and inspects 3D Gaussian splat scans from PLY or SPZ files in Blender, checking point counts, opacity and scale, then previews a local crop or saves a filtered copy for comparison.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "9ced410d75da343a22fd48a113f400b0227925cd6d8ff777c82b8a387682a18c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text states it is for trained Gaussian splats and separates them from mesh PLY files, LiDAR clouds and terrain splat maps."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps covering identification, import, measuring local bounds, trimming with filters, copying and checking the render."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes runnable command lines for header inspection, import and filtered copies, with the flags explained."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the Blender version needed, memory limits of header counts, invalid point handling and that payloads are not decoded."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It runs only its own Blender splat tool on the named scan files and saves copies, which matches the import and filtering task."
+      }
+    }
+  }
 }

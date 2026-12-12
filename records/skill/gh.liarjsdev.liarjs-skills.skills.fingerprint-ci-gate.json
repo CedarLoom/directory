@@ -71,7 +71,8 @@
     "web-scraping"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover.",
     "tags": []
   },
   "score": {
@@ -241,5 +242,38 @@
     "commit": "4068c79209753c74f895a4a5a6d117fcde8d94d1"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-04"
+  "itemLastCommit": "2026-08-04",
+  "summary": {
+    "text": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "dff1cf76b8b2da596749873c97684a8a262fc5c4386c30f58ccbf1cb5af80699",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the 'Use when' sentence say when to add the check to a pipeline, catch Chromium regressions, or track scores across commits."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives ordered steps for saving a baseline, running a diff, setting an absolute floor, and wiring GitHub Actions with an artifact upload."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell commands for the floor and diff modes and a complete GitHub Actions YAML job."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as headless scoring lower, datacenter IPs tripping checks, offline mode dropping cross-layer checks, and the need to pin the version."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for Bash, Read, Edit and Write, which cover running scans and editing pipeline files, with no network or account access requested."
+      }
+    }
+  }
 }

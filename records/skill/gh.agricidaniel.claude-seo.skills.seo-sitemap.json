@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T16:33:39Z",
+    "pushedAt": "2026-12-12T20:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.7.1",
@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a domain specific SEO check for sitemaps, which the plugin's own audit and maintenance passes do not cover.",
     "tags": []
   },
   "score": {
@@ -251,5 +252,38 @@
     "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Analyzes existing XML sitemaps for format, URL limits, lastmod accuracy and image, video and news subtypes, or generates new sitemaps from industry templates with a sitemap index when needed.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "169fa4fd595eb5702441f77199d0ddfefe2056edf4e46512b05921acee4f4819",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description lists the trigger phrases such as sitemap, generate sitemap and XML sitemap."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "both modes give a numbered process, with discovery, validation, quality gates and output generation in order."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes a standard sitemap and a sitemap index as XML examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states the script cannot judge lastmod accuracy, that extension tag removals need rechecking, and it sets page count quality gates."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it runs only its bundled helper script and fetches sitemap URLs, which the analysis task needs."
+      }
+    }
+  }
 }

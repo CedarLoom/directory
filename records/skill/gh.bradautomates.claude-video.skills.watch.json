@@ -61,7 +61,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds video watching and transcription, a capability none of the listed items cover, though it shares the plugin's setup questions and config files.",
     "tags": []
   },
   "score": {
@@ -462,5 +463,38 @@
       "line": 12
     }
   ],
-  "itemLastCommit": "2026-09-25"
+  "itemLastCommit": "2026-09-25",
+  "summary": {
+    "text": "Lets the agent watch a video from a URL or local file by downloading it, extracting timestamped frames and transcribing speech, or by sending it to Google's Gemini model, which answers questions about the content.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "c358adc77b761e586ec3d5ee8fc539dd4761f8bd9c894a3ca419c544ed4df222",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section state that the skill serves questions about a video's content and explain which engine applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered setup flow, an engine choice, then the script command and how to answer from frames or transcript."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command templates with placeholders but no sample question and answer in the visible part."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that transcript-only evidence cannot establish visual facts and says what leaves the machine when Gemini is used."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash is broad, though the work is running bundled scripts and editing a config file, so Read and AskUserQuestion fit the task."
+      }
+    }
+  }
 }

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:30:54Z",
+    "pushedAt": "2026-12-12T20:23:00Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.10.39",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f21c58309480973e55ef09e814be8b1c0a4830c0"
+    "headSha": "62616e0e5a79f3e83660531a5d23b97e4480524f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "popularity": [
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 99000,
-    "starTrend": 0.12,
+    "starTrend": 0.13,
     "adoption": 9500,
     "sentiment": 0.7,
     "release": true,
@@ -80,7 +80,8 @@
     "video-generation"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a caption-only skill for existing footage that the plugin's build, review and release flow does not cover, with its own identity catalog and render steps.",
     "tags": []
   },
   "score": {
@@ -652,5 +653,38 @@
       "line": 254
     }
   ],
-  "itemLastCommit": "2026-09-19"
+  "itemLastCommit": "2026-09-19",
+  "summary": {
+    "text": "Adds captions or subtitles to an existing talking-head video without changing the footage, using a verbatim lower-third rail with optional cinematic text placed behind the subject. Runs locally, including transcription and subject matting.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "8f271a3cf2edf881a5277c47b694b9b1547254fd7cc6ec6ded3230107d50302c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states the trigger cases, such as plain captions, cinematic captions, VFX captions and the named identity catalog."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a numbered pipeline from decision gate through preparation, authoring, visual QA and render."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names sample requests and identity types, but the visible text gives no worked example of input and output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says the footage is delivered untouched, split multi-shot footage first, and embed only the peak words."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs an npx update, shell scripts and renders, which goes beyond reading the clip, though all of it serves the captioning task."
+      }
+    }
+  }
 }

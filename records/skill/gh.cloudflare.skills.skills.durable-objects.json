@@ -59,7 +59,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Cloudflare Durable Objects guidance that the CedarLoom session rules and review flow do not cover, and works alongside them when writing stateful code.",
     "tags": []
   },
   "score": {
@@ -228,5 +229,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-30"
+  "itemLastCommit": "2026-10-30",
+  "summary": {
+    "text": "Teaches agents to build, debug and review Cloudflare Durable Objects for persistent state and coordination, covering wrangler setup, SQL storage, RPC methods, alarms and testing with Vitest.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "eebdf588d4cd7b5248b7a48b2ac4063a5746437cae24456beb5308fce6d2b1c5",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Lists the situations for creating classes, RPC, alarms, reviews, wrangler setup and testing, so the trigger is clear."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "Gives a quick reference and patterns but no numbered procedure for building or debugging a class from start to finish."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Includes a wrangler configuration, a basic class with storage, stub creation, storage operations and alarm code."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Has a Do NOT Use For list and anti-patterns that name risks such as a single global object and lost in-memory state."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Asks for no tool access of its own and only points to documentation pages to fetch when implementing features."
+      }
+    }
+  }
 }

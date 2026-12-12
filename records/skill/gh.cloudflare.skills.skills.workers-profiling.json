@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a focused profiling workflow for deployed Cloudflare Workers, which the plugin's session rules, review and repository setup capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -206,5 +207,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "Profiles or debugs CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects, then uses the pprof evidence to find hotspots and suggest the smallest code change that fixes them.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "9578aea2207cef60c66b728d65c1b30f5ba9babf9efa4d09e2a2a2ea0381c714",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and first steps say when to use it, such as CPU spikes, latency or memory growth in deployed Workers."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered list of profiling steps, from identifying the symptom through to reporting findings."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples or sample profiles to follow."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes missing symbols and source maps, but it does not set out a clear list of limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses the cf CLI only to capture profiles and asks the user before installing it, which fits the task."
+      }
+    }
+  }
 }

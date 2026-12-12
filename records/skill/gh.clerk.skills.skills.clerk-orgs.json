@@ -54,7 +54,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Clerk-specific organization setup guidance beside the plugin's own rules for team-scoped data and access control.",
     "tags": []
   },
   "score": {
@@ -398,5 +399,38 @@
     "commit": "f25dff657c833aba94556b4b117272c1975e04f5"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-08"
+  "itemLastCommit": "2026-12-08",
+  "summary": {
+    "text": "Clerk skill for setting up Organizations in B2B and multi-tenant apps, covering org switching, roles and permissions, domain checks, enterprise SSO and member invitations. It also helps decide whether an app needs Organizations at all.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "f96b5e76aeba44c316d81951fae27b3a5c34e62a8cfa080400e308647dbca06b",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill says when to use it, including team, workspace, tenant and multi-user sharing cases even when the word organization is absent."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The Quick Start gives five numbered steps from enabling Organizations to capping membership."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete CLI and API command examples for creating orgs, managing members and patching settings."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names prerequisites and the tradeoff between membership modes, but has no dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Only WebFetch is listed, yet the text runs clerk CLI commands that would need shell access."
+      }
+    }
+  }
 }

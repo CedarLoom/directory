@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a website performance audit that CedarLoom does not cover, using a browser trace and Core Web Vitals, while CedarLoom's audit capability covers instructions, docs and code.",
     "tags": []
   },
   "score": {
@@ -216,5 +217,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "Audits and optimizes website loading and interaction speed by tracing a page in Chrome DevTools, then reviewing Core Web Vitals, network requests, accessibility gaps and the build setup of the codebase. Ends with a prioritized list of issues.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "882902359474676fbd9fecdaed35b7eae57a7a3f5968342acc11216af0fd37f3",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and opening section name auditing, diagnosing and optimizing loading speed, interaction speed and Core Web Vitals for a website."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the skill sets out five numbered phases with a progress checklist, from performance trace through codebase analysis, each with concrete tool calls."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it gives tool call examples for navigating, tracing and analyzing insights, plus a sample server configuration entry."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it notes fallbacks when trace tools are missing and skips codebase analysis for third-party sites, but it does not spell out broader risks or boundaries."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs browser and trace tools for its task, but it also allows changing MCP configuration when the user has authorized that setup, which goes beyond analysis."
+      }
+    }
+  }
 }

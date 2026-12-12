@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T16:33:39Z",
+    "pushedAt": "2026-12-12T20:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.7.1",
@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It audits live websites for search engine visibility, a different domain from the plugin's rules, change risk and repository audits, and it adds no overlapping workflow.",
     "tags": []
   },
   "score": {
@@ -241,5 +242,38 @@
     "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Audits a website's technical SEO across crawlability, indexability, security headers, URLs, mobile, Core Web Vitals, rendering, structured data and IndexNow, using bundled scripts for sitemap and transport checks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "b7ce574f22597c7e0013a0a547f9e8ab8b1570dd8cfb122e7deb616d1040609b",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and steps state that it applies to a technical SEO audit or to questions on crawling, indexing, rendering or site speed, and exclude content strategy and backlinks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Each category gives ordered checks, and several name the exact script command and the findings to report."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a concrete robots rules example for selectively blocking AI training crawlers while allowing search indexing."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states fetch size caps, that security headers are not a confirmed ranking signal, that HSTS preload status is not checked, and that mixed content is outside one script."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs bundled scripts against a URL, which fits the audit, but that means executing local commands rather than only reading the site."
+      }
+    }
+  }
 }

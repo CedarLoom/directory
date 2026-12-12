@@ -63,7 +63,8 @@
     "tmodloader"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a specialised decompile and port workflow for Blitz3D games and their models, which the plugin's session rules, review flow and repository setup do not cover.",
     "tags": []
   },
   "score": {
@@ -200,5 +201,38 @@
     "commit": "a34eae75732d7fd5e7810abde188063e72829525"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "Decompiles a Blitz3D game to readable Blitz source with B3DDecomp, then ports its logic and animated models to another engine. It stops at protected builds and at assets the user has no rights to.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "dd5125b4d2ad1b86823e30c620e786cc326d30a9d0f38fde2305bb254f80a766",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states it applies when a Blitz3D game's code or animated models are needed."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered phases for building the tools, disassembling and decompiling, finding the system, porting and verifying."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names concrete runtime behaviours and file layouts, but it includes no worked example of a port."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states the rights rule, the stop at protected builds and the rule against publishing decompiled output."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for shell use to build and run the decompiler and inspect the exe, which the decompile task needs."
+      }
+    }
+  }
 }

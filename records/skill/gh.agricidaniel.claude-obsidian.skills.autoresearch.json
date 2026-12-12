@@ -78,7 +78,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a guided research loop that synthesizes evidence into structured proposals for manual review.",
+    "reason": "Adds a source-grounded research workflow with draft-only dossiers, which none of the listed capabilities cover, while reusing the reviewed transaction style of vault filing.",
     "tags": []
   },
   "score": {
@@ -248,35 +248,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-09-10",
   "summary": {
-    "text": "Autoresearch performs deep searches across the web and local notes to compile cited research dossiers.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Runs a bounded research loop on a topic with optional public web access, drafts a cited dossier from gathered sources, and files it into an Obsidian vault only after the owner reviews a proposed transaction.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "483200ab1047b3b2bcf93d9121d349a1d20c1c3654ead3daa8421765a34c1cec",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It defines specific triggers and scenarios for when to initiate a research task."
+        "reason": "The skill names its trigger phrases and states it is for autonomous or deep research that may access the public web."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It details a multi-round procedure for data gathering, evidence assessment, and transaction filing."
+        "reason": "It gives a numbered six-step research loop plus a defined sequence for inspecting and applying the dossier bundle."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text describes procedures but does not provide concrete examples of the research loop in action."
+        "reason": "It lists trigger phrases but includes no worked example of a research run, a source record or a filed dossier."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies constraints on evidence reliability, budget, and the scope of external data access."
+        "reason": "It sets round, fetch and page budgets, requires egress consent, forbids fabricated answers and states stop conditions for incomplete coverage."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits interaction to specific transaction commands and prohibits direct file manipulation."
+        "reason": "Shell and network use are gated by consent and vault writes must go through the transaction tool rather than host write or edit tools."
       }
     }
   }

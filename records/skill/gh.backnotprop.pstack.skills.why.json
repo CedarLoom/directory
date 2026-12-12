@@ -65,7 +65,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a design history read from commits and pull requests, which the plugin's build, review, audit and watcher capabilities do not provide.",
     "tags": []
   },
   "score": {
@@ -204,5 +205,38 @@
     "commit": "94ebba6275c36a116d99b2057deb94ae8123bcd4"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-23"
+  "itemLastCommit": "2026-11-23",
+  "summary": {
+    "text": "Answers why questions about a codebase from its commit history and pull request discussions, citing what the authors wrote and marking its own inferences as inferences. It also states what the record leaves unanswered.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "d3edd9775ab37bfb4e25f9718df3542357da97a37d666ea617077966d96a4fc5",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description names triggers such as why questions, design rationale and postmortems, and says to use how for runtime behavior."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "the body gives one short procedure of reading the introducing commits, later changes and other sources, but no numbered steps."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "the skill includes no sample questions or sample answers."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it requires marking inferences and stating what the record does not answer."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it names no tools and needs only read access to the history it describes."
+      }
+    }
+  }
 }

@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds hands-on control of a running cloud simulator, which the listed capabilities do not cover, while relying on the build and install steps that other capabilities handle.",
     "tags": []
   },
   "score": {
@@ -548,5 +549,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Drives an app running on a Limrun cloud iOS simulator, letting the agent launch it, tap and type, read the accessibility tree, take screenshots, record video, read logs, and set network, camera, permission and device state.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "7a966351ee42ce8b3b9df5d9fabbea4f60b861aefad5c1d5a16d86783d3267b5",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the frontmatter name the situations and phrases that trigger the skill and point to the build skills for building first."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives command sequences for attaching and installing an app, but most detailed procedures sit in separate reference files."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete lim commands for creating, attaching, syncing and driving a simulator."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that it is build-agnostic, forbids local Xcode and simulators, and explains token access levels and detach behavior."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the lim CLI and instance access, which fits its task, but it covers many commands, including detaching and installing, beyond the core driving actions."
+      }
+    }
+  }
 }

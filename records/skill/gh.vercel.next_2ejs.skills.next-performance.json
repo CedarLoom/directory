@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T17:41:27Z",
+    "pushedAt": "2026-12-12T20:25:50Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v16.5.1",
@@ -70,7 +70,8 @@
     "vercel"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a focused performance diagnosis workflow for Next apps, while the Directory plugin provides session rules, risk classes and repository audits that this skill does not cover.",
     "tags": []
   },
   "score": {
@@ -213,5 +214,38 @@
     "commit": "aa5e6e880b4c4353011a75095d9ab3df0119d242"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Diagnoses slow or intermittent Next app routes, browser startup and navigation, and heavy client JavaScript, starting from the app's local request insights before any self-run measurements. It edits only on request.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "870a01267df3f7b481e77d4f2d7bff9d273916b60b6edfdcd8d74c516d3826ed",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening line name the triggers, including slow routes, slow navigation, heavy client JavaScript and unknown slow sides."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a routing procedure for server, browser and unknown cases, with ordered actions and a required report format."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked example, though it shows one install command and the request insights commands."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states the default diagnose-only mode, the 500-request retention cap, the need to ask before config changes and that unrecorded requests cannot be recovered."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks before installing a package or changing next config and otherwise limits itself to running local diagnostics the task needs."
+      }
+    }
+  }
 }

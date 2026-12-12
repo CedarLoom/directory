@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares record and field editing with the WeCom doc and sheet capabilities, but adds smart sheet reads, attachment downloads, styling and a webhook fallback for refused writes.",
     "tags": []
   },
   "score": {
@@ -149,8 +150,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -201,5 +201,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Manages WeCom smart sheet content through wecom-cli, covering reading tables and records, downloading attachments, editing sub-sheets, fields, records, views and charts, and cell or row colour styling.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "5be3e1a28bffc6ff254ed2ef0b129b06869bcc3d00e1b6ee58d5bace4f7280d8",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists trigger phrases, links and the in-scope and out-of-scope tasks in clear terms."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a routing table that maps each intent to reference files, but the procedure for each intent sits in those separate files."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It gives lists of allowed and refused request examples for the reporting and statistics rules."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names refused requests, out-of-scope tasks and features the skill cannot provide, such as history and export."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs wecom-cli and may write through a webhook or save files locally, which goes beyond reading the sheet alone."
+      }
+    }
+  }
 }

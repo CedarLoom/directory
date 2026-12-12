@@ -53,7 +53,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a Three JS rendering speed reference that the session rules do not cover, such as renderer counters and draw call reduction.",
     "tags": []
   },
   "score": {
@@ -197,5 +198,38 @@
       "line": 172
     }
   ],
-  "itemLastCommit": "2026-10-19"
+  "itemLastCommit": "2026-10-19",
+  "summary": {
+    "text": "Guide for speeding up Three JS scenes by measuring render statistics and memory counters, then cutting draw calls through merging, instancing and batching, plus LOD, shadows, shader stalls and GPU compute.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "ac3ee6f6903d26bebc5fc789e6fdab8cd12224058ac577327b6b8dc50ce3691d",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description says it applies when a scene is slow, janks or exceeds memory."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a measure first procedure and ordered reducers for draw calls, such as merging, instancing and batching."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes runnable code for render counters, frame timing, merging, instancing and batching."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names trade-offs such as merged meshes losing frustum culling granularity and instanced meshes culling as one sphere."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "the text asks for no tool access, since it is reference material with code samples only."
+      }
+    }
+  }
 }

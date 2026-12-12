@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds Limrun cloud access token handling, which none of the CedarLoom capabilities cover, though it shares the idea of refusing token access beyond the owner's own steps.",
     "tags": []
   },
   "score": {
@@ -231,5 +232,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Explains how to mint and revoke temporary Limrun access tokens through the CLI or TypeScript SDK, choosing permissions and lifetimes so a client can use an instance without the organization API key.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "b20ec41013cbbec0fdfbdcd1c84d6adfa43475057961954be5dbb2d3fd39c399",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state plainly when to delegate instance control, streaming, asset access or device installation with a token."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered procedures for choosing permissions, creating a token with the CLI or SDK, and revoking it."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes CLI create and revoke commands and a TypeScript SDK snippet with the matching REST routes."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as the one hour default, the 14,400 second maximum, no expansion of permissions, and revocation not closing existing connections."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the API key or login for the CLI and also suggests an MCP feedback tool, which goes beyond what minting tokens requires."
+      }
+    }
+  }
 }

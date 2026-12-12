@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Adds working rules to sessions, but its task is Cloudflare Agents SDK guidance rather than the CedarLoom change flow.",
     "tags": []
   },
   "score": {
@@ -381,5 +382,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "agents-sdk is a skill that guides Claude Code through building, debugging or reviewing Cloudflare Agents SDK apps. It tells the session to prefer fresh Cloudflare docs over memory and lists the doc topics, setup steps and Wrangler configuration gotchas.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "317b3a81c48d2c8c995a1615100d232a75ddf139bc814c1a61d54a54cd29ea07",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section state it applies to building, debugging or reviewing Agents SDK applications."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives install checks and a Wrangler setup sequence, but the visible text has no full procedure for building an agent."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a Wrangler configuration example and a TypeScript agent class example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It warns that model knowledge may be outdated and lists gotchas, but names no explicit boundaries of its scope."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no tool access beyond what its guidance and install checks need."
+      }
+    }
+  }
 }

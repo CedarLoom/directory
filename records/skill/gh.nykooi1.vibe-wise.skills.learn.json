@@ -55,7 +55,8 @@
     "codex-plugin"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Sets up session working rules and tracks work per session, but adds a learner-led teaching loop the CedarLoom capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -199,5 +200,38 @@
     "commit": "eefb53df406ab89e31444684ff32c1df205221f8"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-09"
+  "itemLastCommit": "2026-10-09",
+  "summary": {
+    "text": "Activates or resumes a learning-first mode in which the user leads the design and Claude gives concise feedback, explains concepts and writes the agreed code. It keeps local learner notes, runs onboarding on first use and resumes pending checkpoints.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "87521b1bda70da871d60ef498daa137eb42dfb847f8181d02a209b0a8841500c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it activates or resumes learning mode and says when onboarding runs."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering locating state, reading guides, resuming checkpoints and onboarding."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples of a learning session or of the state files."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that missing state is normal and that legacy notes are kept, but it does not name clear risks or boundaries of the teaching approach."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for Read, Glob and conditional shell checks, which fit its task, though the Bash allowance is broader than the guide reads need."
+      }
+    }
+  }
 }

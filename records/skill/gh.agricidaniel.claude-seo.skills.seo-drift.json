@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T16:33:39Z",
+    "pushedAt": "2026-12-12T20:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.7.1",
@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Tracks live web page SEO over time, which is separate from the plugin's repository, branch and GitHub workflows, and adds page monitoring beside them.",
     "tags": []
   },
   "score": {
@@ -306,5 +307,38 @@
     "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "SEO drift monitor that captures baselines of on-page SEO elements, compares later page states against them to flag regressions by severity, and stores the history locally in SQLite. Scans cover titles, meta tags, headings, schema, Open Graph tags, Core Web Vitals and status codes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "4de824b4217098487169d74703fbc824bf5fe90d888bc91b9384d29f0a1a2881",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists trigger phrases and states when to run each command, such as before and after a deployment or while investigating a traffic drop."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Each command has numbered steps, from validating the URL through fetching, parsing, hashing and storing the snapshot."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Typical workflows show deployment checks, ongoing monitoring and investigating a traffic drop, with exact commands."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "An error handling table covers unreachable URLs, missing baselines, blocked private addresses and missing speed data keys."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It sets no allowed tools list and runs shell commands to fetch pages and write the local database, which goes beyond simple reading."
+      }
+    }
+  }
 }

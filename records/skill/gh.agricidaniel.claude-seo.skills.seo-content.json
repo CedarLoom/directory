@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T16:33:39Z",
+    "pushedAt": "2026-12-12T20:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.7.1",
@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds content-quality scoring and draft cleanup beside the plugin's audits of instructions, docs and code, covering text quality rather than technical checks.",
     "tags": []
   },
   "score": {
@@ -231,5 +232,38 @@
     "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Evaluates page content for helpfulness, E-E-A-T, readability, thin text and AI citation readiness, and cleans up AI-typical phrasing and invisible Unicode characters in drafts.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "980ef2d7ad8e8130587c7b9a8034794003537f88bbd6783cd5bb4555a962f006",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states plainly that it is for content-only analysis and not full-page technical checks."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It sets out the who, how and why test, score bands and script commands, but gives no numbered procedure for a full run."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives bash command examples for the cleanup script, but no sample inputs or outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that scores are heuristics, that no tool reliably detects statistical watermarks and that it must not strip provenance from content the user does not own."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It calls only the bundled script and fetches a page, but the rest of the file is cut off, so later tool needs cannot be confirmed."
+      }
+    }
+  }
 }

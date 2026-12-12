@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds the legacy lim xcode rbe tunnel, upload and simulator setup beside the newer Bazel path, sharing the remote build and simulator install idea.",
     "tags": []
   },
   "score": {
@@ -243,5 +244,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Builds a Bazel iOS app on Limrun's remote Xcode workers through the legacy lim xcode rbe command, and can install it on an attached remote iOS simulator. Meant only for workspaces already on that path or when a user asks for it.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "498e7c429f846c250f266ac06c01f89799544ff75204a6d3eaf9e9876670068f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states clearly that it applies only to workspaces already on lim xcode rbe or on explicit request, and names the newer skill for other cases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives numbered build steps from the workspace root, followed by simulator attach and upload procedures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes concrete command lines for building, attaching a simulator, uploading and tearing down."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "a gotchas section names known failure modes such as hash function mismatches, missing local output files and cache eviction errors."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it stays within the lim CLI and Bazel commands but also asks for a global npm install and reads an API key from the environment."
+      }
+    }
+  }
 }

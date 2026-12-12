@@ -59,7 +59,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the deploy, debug and close-out review steps with the Directory's session rules, but adds CloudBase specific APIs, site setup and MCP configuration beside them.",
     "tags": []
   },
   "score": {
@@ -217,5 +218,38 @@
       "line": 131
     }
   ],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "CloudBase skill guiding coding agents through building, deploying, debugging and migrating Tencent CloudBase apps for web, WeChat mini programs and mobile, covering auth, databases, functions, storage and built-in AI.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "80436939e2362c39d365d87b582016efb108839d1a9c61ca64302e7cdd0664a5",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names its trigger cases clearly, including the CloudBase products and the non-CloudBase projects it should not handle."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered workflow runs from exploration through implementation to close-out, with ordering constraints between stages."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names many API and tool identifiers and a few config snippets, but the shown text has few worked end-to-end examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states exclusions and notes that some tools, such as NoSQL database tools, are unavailable on the international site."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for MCP, CLI, API key and browser login access across several paths, which is broader than a single narrow task would need."
+      }
+    }
+  }
 }

@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Cloudflare Worker guidance for Gateway Forward policies, a topic none of the listed capabilities covers, beside the session rules and repository setup.",
     "tags": []
   },
   "score": {
@@ -226,5 +227,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "Guides building, debugging and reviewing Cloudflare Workers that Gateway invokes through the Forward action in HTTP policies, covering the GatewayMiddleware entrypoint, context and next continuation.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "8c497dbf95ec6e233715a3ea7adb13925fb2c05684c0f08f54a1645f01892b6d",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It opens by stating it applies when building, debugging or reviewing Workers invoked by Gateway Forward policies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered workflow walks through choosing a template, exporting the entrypoint, using context and calling next."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It names the entrypoint and method signatures but gives no worked code example, pointing to templates and guides instead."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists Forward limitations such as HTTPS decryption, WebSocket bypass, dropped Workers VPC traffic and fail-closed invocation failures."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only describes Worker code and testing steps and requests no tool permissions or access grants."
+      }
+    }
+  }
 }

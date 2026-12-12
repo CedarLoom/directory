@@ -54,7 +54,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "adds WeCom spreadsheet and local table handling that the Directory's session, review and git workflow capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -152,8 +153,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -234,5 +234,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-28"
+  "itemLastCommit": "2026-10-28",
+  "summary": {
+    "text": "Guides an agent through WeCom online spreadsheets and local Excel or CSV files, covering sheet creation and import, cell reads and writes, sub-sheets, styles, search, validation, filters and version history via the wecom-cli tool.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "83f9b68aa8cd7316d0bd0b719817654b63298810994aba4c8576ae144a5fe41c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the text lists triggers such as online sheet links, Excel or CSV requests and writing to sheets."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a routing table that names the reference to read for each user action, plus operating rules to follow first."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it lists many actions and sample link types, but the shown text has few concrete command examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names excluded tasks, routes them to other skills, and refuses exporting online sheets to local files."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it requires the wecom-cli binary and a shared prerequisite check, but the cut-off text leaves the full tool scope unclear."
+      }
+    }
+  }
 }

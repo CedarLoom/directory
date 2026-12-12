@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Wrangler-specific command, config and deployment guidance for existing projects, which none of the listed capabilities cover, while sending new projects to the cf CLI.",
     "tags": []
   },
   "score": {
@@ -326,5 +327,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "Guides agents through running and troubleshooting Wrangler CLI commands in projects with a Wrangler config file, covering local development, Previews, deployment and resource management. New projects are directed to the cf CLI instead.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "a8d707529857777b679598886fc7aafac4674748819113160ce8d839c1d6c6e8",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly that it applies to projects with a Wrangler config file and names the cases where the cf CLI should be used instead."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a procedure covering project inspection, documentation retrieval, and then making and checking the change."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text shown has no worked command or configuration examples, only links to reference pages."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as unavailable retrieval, dashboard overwrites, the non-granular OAuth login, and the rule against pasting token values into chat."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for the Wrangler, documentation and project access its task needs, and it bars handling secret values in commands or chat."
+      }
+    }
+  }
 }

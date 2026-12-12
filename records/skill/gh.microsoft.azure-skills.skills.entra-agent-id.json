@@ -60,7 +60,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Microsoft Entra agent identity provisioning and token exchange, which the plugin's own capabilities do not cover, while the plugin handles session rules, change review and pull requests.",
     "tags": []
   },
   "score": {
@@ -301,5 +302,38 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-28"
+  "itemLastCommit": "2026-07-28",
+  "summary": {
+    "text": "Skill for creating Microsoft Entra Agent Identity Blueprints, principals and per-instance agent identities through Microsoft Graph, and setting up OAuth token exchange for agents, including the Entra SDK for AgentID sidecar.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "1f92b98ae8f67bffeb3eaaec5c1da8dc36881dab911e993c75e4622923ded85b",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear trigger phrases and a DO NOT USE section that points to the related skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The core workflow gives numbered steps for creating the Blueprint, its principal and the agent identities."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Python snippets for authentication, Blueprint creation, principal creation and agent identity creation are included."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names limits such as the unsupported credential type and required roles, but the rest of the file is cut off, so other limits cannot be checked."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The Graph scopes and the documentation search tool match the provisioning task, and the skill does not ask for broader access."
+      }
+    }
+  }
 }

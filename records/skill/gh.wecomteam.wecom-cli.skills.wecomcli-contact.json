@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a read-only contact lookup that a session can call during work, beside the plugin's own build, review and repository management flows.",
     "tags": []
   },
   "score": {
@@ -149,8 +150,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -201,5 +201,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-14"
+  "itemLastCommit": "2026-08-14",
+  "summary": {
+    "text": "Searches the WeCom contact directory by name, pinyin, English name or alias through wecom-cli, returning matching people with their user ID, department and management position.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "2d1e948f7da2d0d202bba89c31d1d1cf5760a0b634b610818bafeeba752ec80d",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it applies to finding contacts, telling apart people with the same name, getting a user ID and listing all same-name people."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a precondition, a command template and parameter rules, but no numbered procedure for the lookup."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the command template and sample phrasings for full-list requests, but no complete worked example with results."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the limits of ten keywords per call, the five-person display cap and the hint shown when results are partial."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for the wecom-cli search command, which matches its single lookup task."
+      }
+    }
+  }
 }

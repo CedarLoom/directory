@@ -77,7 +77,8 @@
     "spec-driven-development"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan.",
     "tags": []
   },
   "score": {
@@ -234,5 +235,38 @@
     "commit": "07f092a54ad90f56d994bb902fa2a2394e0f14d0"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-29"
+  "itemLastCommit": "2026-11-29",
+  "summary": {
+    "text": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "4fe46cea7edc9975d23c5f897c91bd7ab95dd83d68f7cf2067500dbe5e9db95a",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text says to use it when the user invokes the go skill after ready."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lays out a wave lifecycle that derives task order from the plan, dispatches subagents and runs gates."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible text gives no worked examples of inputs or outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names escalation to the user, stops on spec conflicts, requires git and never merges on its own."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It declares only read tools, yet the work edits code and runs git, so the listed access does not match the task."
+      }
+    }
+  }
 }

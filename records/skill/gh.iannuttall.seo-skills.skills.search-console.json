@@ -33,7 +33,7 @@
     }
   ],
   "signals": {
-    "stars": 0,
+    "stars": 1,
     "starTrend": 0,
     "adoption": 0,
     "sentiment": 0.5,
@@ -62,7 +62,8 @@
     "site-audit"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Ranks site search performance fixes and runs audit style checks, like the maintenance and audit passes, but adds Search Console CTR curves, decay diagnosis and date windows beside them.",
     "tags": []
   },
   "score": {
@@ -272,5 +273,38 @@
       "line": 145
     }
   ],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Analyzes one site's Google Search Console performance data to rank fixes, including low click-through rate pages, quick wins, striking distance keywords, content decay, cannibalization and traffic drops after Google updates. Works from the Search Console UI or API.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "fc91fb85abb32fe87a15c69bbff980d313a64aae189e88c94f1b3f1b11d979c8",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section list specific triggers, such as traffic drops, title rewrites, Google updates and GSC audits."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered sequence of checks, from access and date windows through the overview, CTR curve, quick wins, decay and cannibalization."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives a date window table, a diagnosis table and a fallback CTR curve, but no worked example of a finding or report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It flags preliminary data, brand query exclusions, automated impression filters and that the fallback curve is a heuristic."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the Search Console UI or API through the owner's account, plus a reference to web search for documentation, which fits the analysis task."
+      }
+    }
+  }
 }

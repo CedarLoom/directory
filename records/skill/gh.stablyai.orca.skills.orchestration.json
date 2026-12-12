@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:40:20Z",
+    "pushedAt": "2026-12-12T20:27:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.4.308",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "47af57a0df6971219d26db8fdaf78e6b87bfac2f"
+    "headSha": "cf4da00319e9b2b2566d1a5887dd2c1fb93acb70"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
   "popularity": [
@@ -76,7 +76,8 @@
     "yc-backed"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the idea of isolated worker agents and worktrees with the plugin's worker and watcher features, but runs work through Orca's own CLI and workers.",
     "tags": []
   },
   "score": {
@@ -178,7 +179,7 @@
     "skills-sh"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "47af57a0df6971219d26db8fdaf78e6b87bfac2f",
+  "ratedCommit": "cf4da00319e9b2b2566d1a5887dd2c1fb93acb70",
   "instructionHash": "8aa64ccbe24ffc03460d7651e8b0ba3d425e23be6dae1d0e41f61baef48c3e65",
   "kind": "skill",
   "frontmatterFields": [
@@ -211,8 +212,41 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orchestration",
-    "commit": "47af57a0df6971219d26db8fdaf78e6b87bfac2f"
+    "commit": "cf4da00319e9b2b2566d1a5887dd2c1fb93acb70"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-27"
+  "itemLastCommit": "2026-11-27",
+  "summary": {
+    "text": "Starts and tracks separate Orca worker agents for split or parallel code changes and for work that needs another agent such as Codex, then returns their results. It also covers hand offs and terminal control through the Orca command line.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "e01b3d682dd9970adaaea12fc899295c6f21f8acd4a776cc2f87bf5d32862e6f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the triggers clearly, including the slash command, requests for parallel or other-agent work, and hand-off phrasing."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives ordered steps for choosing the CLI and loading the guide, but leaves the orchestration steps to the loaded guide."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command lines for loading the guide and reading help, but includes no worked example of a task."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states limits such as not substituting other subagent tools, not reopening the window to retry, and stopping when the CLI cannot run."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access to the Orca CLI, but it also asks for escalated permissions in some cases, which goes beyond what a routine call needs."
+      }
+    }
+  }
 }

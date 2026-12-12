@@ -78,7 +78,8 @@
     "xinchuang"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds an intake and routing layer for Chinese government document writing skills, which the CedarLoom session rules and reviews do not cover.",
     "tags": []
   },
   "score": {
@@ -242,5 +243,38 @@
     "commit": "635ea7215f192476ae871bb5bf90962d460c391e"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Entry skill for Chinese government document writing that identifies the unit, role, document type and writing direction, plans a route to the right specialist skill, and gives a first-pass document type. It drafts and edits nothing.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "817405b8bba8c1673a282de3ad51e6fd3f5b903f8305f8a17af3031b39f3b9dc",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly that it is the entry point for unclear requests, first use, calendar and capability questions, and fallbacks when a target skill is not installed."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered opening check, a table mapping user phrases to actions, and a four-dimension identification procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It lists sample user phrases and example routes, such as preparing for an inspection visit or asking which document type fits."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, stating it does not draft or revise text and listing the tasks handed to other skills."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It reads profile files and runs one optional local secret check script only when Python is present, which fits its routing task."
+      }
+    }
+  }
 }

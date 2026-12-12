@@ -57,7 +57,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds browser testing of local web apps through Playwright and server startup helpers, which the plugin's own build, review and fix flow does not provide.",
     "tags": []
   },
   "score": {
@@ -213,5 +214,38 @@
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-04-20"
+  "itemLastCommit": "2026-04-20",
+  "summary": {
+    "text": "Gives Claude a guide for writing Python Playwright scripts that test and debug local web apps, with a helper that starts dev servers and tips on screenshots and browser console logs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "7358f3976f1542791da7561975cfce0c5a6122d11486223a47f9f687838ea116",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text states that it applies to testing local web applications with Playwright, covering frontend checks, UI debugging, screenshots and browser logs."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a decision tree and a numbered reconnaissance-then-action pattern for inspecting the rendered page and then acting on it."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell commands for starting one or several servers and a complete Python Playwright script, plus reference example files."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It warns about waiting for network idle and says to use the helper as a black box, but it does not name clear limits of the approach."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for running its helper script and driving a headless browser, which matches the testing task it describes."
+      }
+    }
+  }
 }

@@ -58,7 +58,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It extends the automation capabilities of agent sessions by allowing the creation of reusable workflows for specific platform tasks.",
+    "reason": "It adds a guide for authoring Lark-specific skills, which the Directory's setup and audit capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -266,10 +266,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-03-28",
   "summary": {
-    "text": "This tool provides a template and instructions for developers to create custom skills that interface with Lark API commands via the Lark command line tool.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Guide for writing a custom skill file for the Lark command line tool, wrapping single API calls or multi-step workflows into reusable instructions for AI agents.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "dec37e195169ba1536950152c69ad026e287c39292439e4e99340bf60d0195a8",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says it applies when a user wants Lark API operations wrapped into a reusable skill, with trigger keywords included."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It walks through researching available commands, checking parameters, writing the skill file and following key principles for scope, auth and orchestration."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives command snippets and a file template, but no complete worked skill from start to finish."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It advises confirming user intent before writes and previewing with a dry-run flag, but does not state clear boundaries on what the skill may do."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requires only the lark-cli binary, yet the raw api command can reach any OpenAPI path, which is broader than a template-writing task needs."
+      }
+    }
   }
 }

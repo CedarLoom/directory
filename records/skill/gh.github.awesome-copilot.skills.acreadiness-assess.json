@@ -60,8 +60,8 @@
     "prompt-engineering"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It extends the audit capabilities of CedarLoom by providing specialized reporting on repository health and setup metrics.",
+    "label": "overlaps",
+    "reason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce.",
     "tags": []
   },
   "score": {
@@ -212,10 +212,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-05-04",
   "summary": {
-    "text": "This skill assesses a repository for artificial intelligence readiness and generates a static HTML dashboard containing maturity scores and remediation plans.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Runs the AgentRC readiness scan on the current repository and hands the results to a custom agent, which writes a static HTML dashboard with maturity level, scores, pillar breakdowns and a prioritised plan of next steps.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "2a71518ca61b48c6edc82ae9d676e19ad0c623495827c0a2fcf01a843a5cd7e1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state clearly that it applies when the user asks to assess, audit, score or check the AI readiness of a repository."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered steps covering prerequisites, policy choice, the readiness scan and the hand off to the reporter agent."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows invocation patterns with and without a policy file and a CI gating command, but gives no worked output example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that it only creates the report file and mentions CI gating, but does not spell out failure cases or required Node setup beyond a version minimum."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs a shell to run the scan and write access for the single report file, which matches its task without extra permissions."
+      }
+    }
   }
 }

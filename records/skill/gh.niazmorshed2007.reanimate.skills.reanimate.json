@@ -62,7 +62,8 @@
     "playwright"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a frame by frame workflow for cloning animations, with capture and comparison scripts that the Directory's other capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -401,5 +402,38 @@
       "line": 364
     }
   ],
-  "itemLastCommit": "2026-10-30"
+  "itemLastCommit": "2026-10-30",
+  "summary": {
+    "text": "Clones a section, widget, page or animation from a website, screen recording, gif or Lottie file into your own codebase, then records the copy and compares it frame by frame against the reference until timing and layout match.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "a3499bf0bf57ad0482c0b6179dfe8dfa7246a23a494048adfd163fed34ea365e",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states many trigger phrases and cases, such as cloning a hover effect, a carousel or a video animation, and when to match exactly."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered workflow from scoping and setup through capture, spec writing, building and verification."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists sample request phrases and sample commands, but it gives no worked example from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It defines fidelity levels, asks the user when readings differ, and handles login-walled sources by requesting a screen recording."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a browser, ffmpeg and installed packages, which the capture task needs, but the setup downloads about 250 MB of tools."
+      }
+    }
+  }
 }

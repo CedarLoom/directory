@@ -74,7 +74,8 @@
     "windalice"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds market data lookups for stocks, funds, bonds and macro indicators, which CedarLoom's repository and workflow tools do not provide.",
     "tags": []
   },
   "score": {
@@ -359,5 +360,38 @@
       "line": 26
     }
   ],
-  "itemLastCommit": "2026-09-09"
+  "itemLastCommit": "2026-09-09",
+  "summary": {
+    "text": "Queries Wind financial market data through a local command line tool and seven data services, covering stocks, funds, indexes, bonds, filings, news, economic indicators and analytics. Answers rely only on the data the service returns.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "74c7d204b3a040e381aa5ef3dd1d95ac19d54c820f71f538b5ba11e91e60bab7",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It sets out a routing table by instrument type and a priority order for ambiguous requests."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a four-step procedure of routing, running the command, reading the response and summarizing."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The front matter lists nine example queries covering stocks, funds, indexes, filings and economic data."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It limits answers to returned data, caps batch calls at 50 codes, and sets concurrency and error handling rules."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requests network, file read and write and child process access, and the write access goes beyond what a data query strictly needs."
+      }
+    }
+  }
 }

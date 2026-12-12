@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Apple sign-in, stored signing credentials and App Store uploads, which the plugin's own capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -236,5 +237,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-05"
+  "itemLastCommit": "2026-12-05",
+  "summary": {
+    "text": "Guides an agent through Apple Developer and App Store Connect tasks with the Limrun CLI, including sign-in, saving an API key as an organization secret, and uploading iOS builds to the App Store.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "082b3c0a58ba2f3da9bdee058d3096e338139a1e014b73e1df3c4825ec543909",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies to Apple store login and signing credentials, and not to simulator login or ordinary Limrun login."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure of checking saved secrets, signing in, saving the API key, and then uploading the build."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes the exact lim commands for listing secrets, signing in, creating a key, uploading and deleting a secret."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that sign-in alone authorizes nothing, that the Administrator role is required, that the App Store Connect record must already exist, and that revoking a key cannot be undone."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell use with commands that can delete secrets and revoke Apple keys, which goes beyond the listing and upload tasks it describes."
+      }
+    }
+  }
 }

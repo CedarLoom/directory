@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the diff review in a fresh agent and the code review work of the Directory, and adds staged audits with dependency advisory checks and lifecycle passes beside them.",
     "tags": []
   },
   "score": {
@@ -205,5 +206,38 @@
     "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Guides defensive security reviews of code, from a single diff or focused question to a full multi-phase audit that ranks findings by severity and gives source evidence and fixes. Sessions can pick the workflow that fits the change.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "8288247900845f316e12d8c86ca22258e5b5265c01b244180d9fadbe612592ab",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the requests that call for it, such as security questions, focused reviews, diff reviews and full audits, and says when a full audit applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered decision list, a script to run first, and the passes to add, each with its unit of work and cost."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The shown part has a cost table and a decision order, but no worked example of a finding or a run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states what each workflow misses, that unexecuted results stay unvalidated, and that deployed settings go to the owners."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It reads the checkout and runs a local script that executes no code, and it asks the user before any network fetch or repository access."
+      }
+    }
+  }
 }

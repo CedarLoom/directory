@@ -57,7 +57,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares the ability to run build and review flows for code changes and commit them to the current branch.",
+    "reason": "Runs the build, review and fix flow for a change, similar to the CedarLoom build and review capability, but it lacks the risk classes, fresh-subagent review and pull request handling.",
     "tags": []
   },
   "score": {
@@ -200,35 +200,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This skill executes development tasks based on provided specifications or tickets by integrating testing and review processes.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Implement is a skill that takes a spec or ticket, fetches it when a reference is given, and carries out the work with test-driven steps, typechecks, a final full test run, a code review pass and a commit to the current branch.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "84615db01b522e82f722c8e818179635d40aae1f493dc7fe9f63a1535afc93cb",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It explicitly instructs the user to apply it when there is a specification or set of tickets to implement."
+        "answer": "partly",
+        "reason": "The description says it implements a spec or set of tickets, but it gives no clear conditions for when to pick it over other skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure including fetching tickets, running tests and performing reviews."
+        "reason": "It lists an ordered procedure covering ticket fetch, tdd, typecheck, tests, code review and commit."
       },
       "examples": {
         "answer": "no",
-        "reason": "It does not provide any concrete examples of how to use the tool in a real scenario."
+        "reason": "The text includes no worked examples or sample inputs."
       },
       "limits": {
         "answer": "no",
-        "reason": "It fails to describe the risks or boundaries of the implementation process."
+        "reason": "It names no limits or risks, such as what to do when tests fail or when the branch is shared."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requests access only to the necessary tools for testing, reviewing and committing code."
+        "answer": "partly",
+        "reason": "It calls the Skill tool and implies issue tracker access and commits, which fit the task, but it does not restrict these tools."
       }
     }
   }

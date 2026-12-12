@@ -52,7 +52,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds the ability to retrieve external library information which is not included in the core capabilities.",
+    "reason": "Adds a documentation lookup for Remotion, which the plugin's working rules do not cover, and points to a separate Remotion guidance skill for code patterns.",
     "tags": []
   },
   "score": {
@@ -214,35 +214,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-07",
   "summary": {
-    "text": "This skill provides a procedure for finding and retrieving current documentation for the Remotion library.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Teaches the agent to search the Remotion documentation through its search index, then read matching pages in plain text by adding a suffix to each page address, so it can write code from current docs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "be5cd70480b8c1fce7fa9cb0a1fb67cb05ab1fa354c5f224e899771464afedbd",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It instructs the agent to use the skill when searching for information on the library."
+        "reason": "the text states its purpose and names the other Remotion skill to load when this one does not apply."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear four step process for searching and fetching documentation."
+        "reason": "it gives a numbered four step workflow from search to implementation."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It lists multiple example URLs to demonstrate how to retrieve files as Markdown."
+        "answer": "partly",
+        "reason": "it shows sample page addresses and a search request template but no full worked example."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not mention any risks or limitations related to the search or retrieval process."
+        "reason": "it names no limits, rate caps or risks of the search and fetch calls."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires network access for searching and fetching, which is necessary for the task."
+        "reason": "it needs only web requests to the search index and docs pages, which fits its task."
       }
     }
   }

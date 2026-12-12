@@ -289,10 +289,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-07-24",
   "summary": {
-    "text": "This skill sets up isolated development environments by preferring native platform tools or falling back to git worktrees.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Sets up an isolated git workspace for feature work by first detecting existing isolation, then using a native worktree tool or a manual git worktree fallback, then installing dependencies and running baseline tests.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "af68b2a2a6c3334ba74a17fb556d84f56ee2c6ac3c5cf766f4312ea3d85ed4aa",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and overview state when to use it, namely starting feature work that needs isolation or before executing implementation plans."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps from detecting existing isolation through creating the workspace, project setup and baseline verification."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes shell commands and a report template, but no worked end-to-end example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the submodule guard, the sandbox permission fallback, the risk of an unignored worktree directory and the rule to defer to native tools."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only shell and git access, plus the dependency install commands that its setup step requires for the task."
+      }
+    }
   }
 }

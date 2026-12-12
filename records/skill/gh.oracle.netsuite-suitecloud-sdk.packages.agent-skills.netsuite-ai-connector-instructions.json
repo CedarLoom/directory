@@ -65,7 +65,8 @@
     "suitecloud-sdk"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds NetSuite tool order, output formats and accounting rules, which the session rules do not cover, though it also loads its rules into context at session start.",
     "tags": []
   },
   "score": {
@@ -261,5 +262,38 @@
     "commit": "d0069ddee009765d04e1afbe6ac5dde8b6b263cf"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-06-15"
+  "itemLastCommit": "2026-06-15",
+  "summary": {
+    "text": "The skill sets the order for choosing NetSuite report, saved search, record and SuiteQL tools in an AI session connected through the MCP Connector. It also gives number and link formats for replies, NetSuite accounting notes and a SuiteQL guard list.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "8f5bfb780779c29aff5f78010ec8b765b136a580b439e152171805ca95beda05",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "It applies to any AI and NetSuite connector session but does not name specific triggering situations beyond that."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a mandatory tool priority order and a step by step decision logic."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes number format and URL pattern tables, but no worked session examples."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names constraints such as the row limit, user confirmation and no automatic retry, but does not state its own scope limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text requests no tool access itself, and the tools it names are those the connector already exposes for its task."
+      }
+    }
+  }
 }

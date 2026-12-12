@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T17:41:27Z",
+    "pushedAt": "2026-12-12T20:25:50Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v16.5.1",
@@ -70,7 +70,8 @@
     "vercel"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Shares the plugin's habit of separating audit from fix and checking changes against risk, but adds a focused analysis workflow for Next client bundles.",
     "tags": []
   },
   "score": {
@@ -243,5 +244,38 @@
     "commit": "aa5e6e880b4c4353011a75095d9ab3df0119d242"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Audits a Next app's browser initial-load work, reporting oversized client bundles, duplicate dependencies and features that can wait for interaction, and changing source only when the owner asks for fixes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "7dc46a0b204c4fcbba0d3fe55ad4950bb1ce49db1c2abe3f3834831465850e1b",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and first section name the triggers, such as slow route startup, oversized client bundles, duplicate dependencies and deferrable features."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Numbered sections set scope, capture a baseline, interpret the evidence, then explain and rank candidates in order."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives concrete shell commands for capture and export, but no worked example of a finished analysis or report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It separates build evidence from browser claims, asks before changing behavior, and states a sandbox rule and completion checks for each stage."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Its task needs running the analyzer and reading files, but it also installs skills with npx and may run captures outside the sandbox, which goes past pure analysis."
+      }
+    }
+  }
 }

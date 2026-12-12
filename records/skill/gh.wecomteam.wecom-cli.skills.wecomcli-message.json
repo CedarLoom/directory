@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a WeCom messaging skill that finds reachable chats and sends messages through wecom-cli, a capability the plugin does not provide beside its own workflow and watcher.",
     "tags": []
   },
   "score": {
@@ -149,8 +150,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -441,5 +441,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-14"
+  "itemLastCommit": "2026-08-14",
+  "summary": {
+    "text": "Lists the chats this WeCom bot can reach and sends text, Markdown, image, file, AMR voice or video messages through the wecom-cli tool. Targets must come from the current session list, and sends are limited to the owner or recent conversations.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "81fa28080cb584fd582311ebb1a7447680e159e9d03b2a9b2f3706d3a2c1a707",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description lists trigger phrases such as sending a message to someone, notifying a group or sending a file to WeCom."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the skill gives a numbered procedure that lists sessions, matches the target, uploads media if needed and then calls send."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "each message type has a complete wecom-cli command with a JSON body, and the video section shows optional fields."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names byte limits, the recent-session scope, the ban on invented IDs and the rule against truncating content silently."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only the wecom-cli binary plus the two companion skills it reads, which matches the messaging task."
+      }
+    }
+  }
 }

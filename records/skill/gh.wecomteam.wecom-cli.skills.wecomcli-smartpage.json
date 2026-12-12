@@ -53,7 +53,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a document platform editing workflow that none of the listed capabilities cover, working beside the repository and session tools rather than duplicating them.",
     "tags": []
   },
   "score": {
@@ -151,8 +152,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -213,5 +213,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Creates, imports, reads and edits WeCom smart documents from the terminal with wecom-cli, covering page trees, block edits, file uploads and data pages with charts or forms. Includes strict input checks before any write.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "98cf8fd092300c909a88ad3a635b790d46349d41128983397d98d6bbcba8d269",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names clear triggers such as smart document links, Markdown import and requests to create or edit a document."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered procedures for importing Markdown in one pass and for creating an empty page before appending content."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the Markdown preparation steps and a routing table, but the visible part has few complete command examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists out-of-scope actions, such as PDF export and published-page editing, and sets rules that refuse unsafe content."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the wecom-cli binary for its task, and it sets command quoting rules to keep input literal."
+      }
+    }
+  }
 }

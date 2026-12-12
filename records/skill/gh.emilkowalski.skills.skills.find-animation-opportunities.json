@@ -62,7 +62,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides a structured evaluation process that helps determine where animation adds value versus where it should be avoided.",
+    "reason": "shares its focus on motion with the animation review and fix skills, but finds new motion opportunities rather than auditing existing animations, and adds a strict filtering gate.",
     "tags": []
   },
   "score": {
@@ -214,10 +214,36 @@
   ],
   "itemLastCommit": "2026-12-10",
   "summary": {
-    "text": "This skill identifies and proposes specific animation improvements for a codebase by evaluating potential motion against strict criteria for frequency, purpose, and performance.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Read-only skill that sweeps a codebase or UI for places that should animate, filters each candidate through a strict gate of frequency, purpose, speed and function, and proposes exact motion values without changing code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "96710ea4111984b9bff1ed89332371248310c5f1efb25e56ad137bbfb891f4dd",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it names the questions that trigger it, such as asking what could be animated here, and points to sibling skills for other animation tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered workflow of recon, sweep, gate and report, with stated completion conditions for each step."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it includes concrete duration and value examples and grep search patterns, but no full worked example of a finished report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it sets hard rules against editing source, caps the number of suggestions and rejects high-frequency keyboard actions and decorative motion on dense data."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "its task is a read-only search, and its rules forbid modifying source code, so it needs no write or execution access."
+      }
+    }
   }
 }

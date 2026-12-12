@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds Cloudflare command guidance and a cf versus Wrangler choice that the plugin's session rules and repository setup do not cover.",
     "tags": []
   },
   "score": {
@@ -326,5 +327,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-02"
+  "itemLastCommit": "2026-12-02",
+  "summary": {
+    "text": "Teaches agents to use Cloudflare's cf command line tool for the public Cloudflare API and Workers projects, covering sign in, command search, dry-run previews, DNS, zones, D1, KV and R2, and when to pick cf or Wrangler.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "bccbfee292225f98a771ba81bd462707b2170097b3ff11705ca2b73cfbf83490",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the tasks that trigger it, such as finding commands, signing in and choosing between cf and Wrangler."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps from installing and signing in through searching, previewing and running commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It shows concrete command lines for search, schema lookups, dry runs and resource commands."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the beta status, the exit code quirk on aborted deletes, the limits of --local and the Wrangler commands cf does not yet support."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks the agent to run installs, logins, deletes and edits to agent instruction files, which is more than a reference task strictly needs."
+      }
+    }
+  }
 }

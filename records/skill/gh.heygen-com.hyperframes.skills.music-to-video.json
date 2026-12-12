@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:30:54Z",
+    "pushedAt": "2026-12-12T20:23:00Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.10.39",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f21c58309480973e55ef09e814be8b1c0a4830c0"
+    "headSha": "62616e0e5a79f3e83660531a5d23b97e4480524f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "popularity": [
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 99000,
-    "starTrend": 0.12,
+    "starTrend": 0.13,
     "adoption": 9500,
     "sentiment": 0.7,
     "release": true,
@@ -80,7 +80,8 @@
     "video-generation"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a separate video-making workflow with its own beat analyzer and per-frame sub-agents, which the directory's code and development workflows do not cover.",
     "tags": []
   },
   "score": {
@@ -356,5 +357,38 @@
     "commit": "8d2b6e7bdc1c2c26d1abf64ef075c00a1bb230a2"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-19"
+  "itemLastCommit": "2026-09-19",
+  "summary": {
+    "text": "Turns a music track, a video's audio or a mood brief into a beat-synced video such as a lyric video, slideshow or kinetic promo, placing any supplied images or videos on the beat grid. Narrated pieces are routed to other workflows.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "e872c50cdb74bbba88e59e73c666638ca775d6bd7effedbfd1620eccda4b240e",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states that it applies to a music track input and routes narrated pieces or unclear requests to other workflows."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the skill sets out ordered steps from setup through analysis, planning, building, assembly and rendering, each with a gate."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it gives shell commands for init, copying audio and running the analyzer, but no worked example of a finished video."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names approval gates, the caveat that beat timing is reliable only on rhythmic music, and the lack of narration support."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it runs package installs, provider authentication and sub-agents, which goes beyond editing files for a video project."
+      }
+    }
+  }
 }

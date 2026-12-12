@@ -59,7 +59,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It aids in repository setup by formalizing complex tasks that require human input which the agent cannot perform independently.",
+    "reason": "Adds guided scripts for steps only a human can perform, which the Directory's setup and GitHub watcher flows leave to the owner.",
     "tags": []
   },
   "score": {
@@ -201,35 +201,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-09",
   "summary": {
-    "text": "This skill provides a bash script template to create interactive wizards that guide humans through manual setup procedures or migrations.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Generates an interactive bash wizard that walks a human through manual steps such as credential setup or a migration, capturing values into the env file or GitHub secrets. The agent scopes the steps and writes the stages on top of a fixed template.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "6b816e86d67b4b25cd14f2455ff3acda44f5dc4365fd30227b62a3f75ae0d08f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists scenarios like provisioning infrastructure or setting up secrets where human intervention is required."
+        "reason": "the description and the opening rules name the setup, dashboard, secrets and cutover cases and also say when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed four step procedure for scoping the task, mapping the journey, authoring the script and verifying it."
+        "reason": "the process has four numbered sections, each with a clear done condition."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes an example template script structure and provides specific commands for common actions like writing secrets or environment files."
+        "reason": "it gives a concrete dashboard path and an example of the stage layout to copy."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns not to use the wizard for steps the agent can perform itself and advises against inventing unknown UI steps."
+        "reason": "it says not to run the script end to end, not to invent unknown UI steps, and not to touch the template library."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requests access only to the necessary environment files and GitHub secret storage tools required to complete the setup process."
+        "answer": "partly",
+        "reason": "no tools are declared, and the work needs only file edits and shell syntax checks, though nothing restricts it."
       }
     }
   }

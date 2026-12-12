@@ -62,7 +62,8 @@
     "workbuddy-skill"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It shares meeting and recording management with the directory's session rules and watcher, but it works against an external meeting service and does not handle repository build, review or release flows.",
     "tags": []
   },
   "score": {
@@ -201,5 +202,38 @@
     "commit": "5b225a7677d7116fad1ae3bdd9d754601db75050"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-08"
+  "itemLastCommit": "2026-12-08",
+  "summary": {
+    "text": "Command line skill for the Tencent Meeting CLI (tmeet) that manages meetings, searches recordings, reads minutes, transcripts and to-dos, changes sharing and permissions, and covers participant reports and in-meeting controls.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "851e997d4887068d5916708b4044514cc0c307a2934c1a291310b1c064f725f1",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear triggers such as scheduling or cancelling meetings, finding recordings, requesting minutes and inviting participants."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The visible text routes each request to a scene manual or command reference in a set lookup order, but it gives no step by step procedure for the task itself."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The first 8000 bytes show no usage examples, and the rest of the file is cut off."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that a missing login fails with a known error and that cancelling a meeting cannot be undone, but the remaining limits are not shown."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the tmeet binary, and its read and write commands match the meeting and recording tasks it describes."
+      }
+    }
+  }
 }

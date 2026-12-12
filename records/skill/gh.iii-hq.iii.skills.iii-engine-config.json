@@ -10,7 +10,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:41:34Z",
+    "pushedAt": "2026-12-12T19:59:48Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
@@ -67,7 +67,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It provides commands to structure and define engine operating parameters that the plugin uses to maintain or supervise the environment.",
+    "reason": "Gives setup guidance for the iii engine and its RBAC proxy, which sits beside the listed capabilities rather than repeating any of them.",
     "tags": []
   },
   "score": {
@@ -237,35 +237,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-11-17",
   "summary": {
-    "text": "This skill manages the configuration of a local engine by editing its setup files for workers, observers, and security proxies.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Explains how to configure an iii engine, either as a managed Compose engine or as a directly supervised engine, covering ports, the rbac-proxy access layer, observer limits and storage paths.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "c08611b4ff0b75c9ce0fee3a84613d907f25b22268770dac9423d52e49fb491e",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly identifies configuration scenarios for managed or supervised engine modes."
+        "reason": "The description and the opening section name the tasks it covers, such as engine ports, RBAC, observer limits and storage."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides specific YAML structures and terminal commands for engine deployment and worker modification."
+        "answer": "partly",
+        "reason": "It gives the start commands and the ordered rules for each mode, but no numbered procedure for making a change."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes functional YAML snippets and command-line instructions for various configuration tasks."
+        "reason": "It includes complete YAML files for both modes, the observer settings and the shell commands that start them."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists constraints such as unsupported worker types, port binding requirements, and the need to avoid mixing configuration modes."
+        "reason": "It states that the two modes must not be mixed, that RBAC is required on untrusted networks, and that observer changes need a restart."
       },
       "toolAccess": {
-        "answer": "no",
-        "reason": "It describes configuration management without requesting excessive permissions or unauthorized access to external systems."
+        "answer": "partly",
+        "reason": "It sets no allowed-tools list, and it names process-stopping commands such as iii kill that reach beyond configuration editing."
       }
     }
   }

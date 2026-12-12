@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "adds WeCom online meeting management to the terminal, a domain the plugin's own capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -149,8 +150,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -201,5 +201,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-10"
+  "itemLastCommit": "2026-12-10",
+  "summary": {
+    "text": "Creates, searches, updates and cancels WeCom online meetings with links, and fetches their details, minutes, to-dos and transcripts. Routes plain calendar events elsewhere and asks the owner to choose first when unclear.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "99efd788d495036f8c3b2d681475176f4ae00bdc0361cae612b52138b7359585",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and routing table state clearly which requests belong to meetings and which go to the calendar skill."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The operation protocol gives a sequence, but the detailed workflows sit in reference files that are not shown."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Routing examples such as holding a meeting in a room appear, but no full worked examples are visible in the shown text."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A not-applicable section and a known limitations note name what the skill cannot do, such as replying to invitations."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the wecom-cli command and the ability to read its reference files."
+      }
+    }
+  }
 }

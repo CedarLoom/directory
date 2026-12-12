@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T15:35:32Z",
+    "pushedAt": "2026-12-12T19:21:11Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v3.4.0",
       "date": "2026-09-28"
     },
     "archived": false,
-    "headSha": "065f11b3ff39d29bc1a8b8026f8c09316fccc2c8"
+    "headSha": "489c5ed6b14264380a767b550bad2664ad864014"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/48523873?u=8134ac52f936baee23bd0a46b1b4510d8ecb6948&v=4",
   "popularity": [
@@ -76,7 +76,8 @@
     "worktrees"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels.",
     "tags": []
   },
   "score": {
@@ -177,7 +178,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "065f11b3ff39d29bc1a8b8026f8c09316fccc2c8",
+  "ratedCommit": "489c5ed6b14264380a767b550bad2664ad864014",
   "instructionHash": "20c39edea8cb416ed1a5fd28a7656ff7e5957ffe83989be35172b1ff4504ca0a",
   "kind": "skill",
   "frontmatterFields": [
@@ -217,7 +218,7 @@
   "copyFrom": {
     "repository": "rohitg00/pro-workflow",
     "path": "skills/auto-setup",
-    "commit": "065f11b3ff39d29bc1a8b8026f8c09316fccc2c8"
+    "commit": "489c5ed6b14264380a767b550bad2664ad864014"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
@@ -231,5 +232,38 @@
         "flagged": []
       }
     ]
+  },
+  "summary": {
+    "text": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "7c2701c77c2d93bd0994f4d8e77561e37c1b6f5487213656d84af885465bc696",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text lists clear triggers, namely starting work on a new project, onboarding to an unfamiliar codebase, and setting up CI integration."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for identifying the project type, configuring gates, verifying tools and creating the configuration."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes JSON gate configurations for Node, Python, Rust and Go, plus an output template."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets rules such as never overwriting settings without asking and reporting missing tools, but it does not state what the skill cannot detect."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell commands to list files and run version checks, which fits the task, though it also writes settings files and the text does not limit its scope."
+      }
+    }
   }
 }

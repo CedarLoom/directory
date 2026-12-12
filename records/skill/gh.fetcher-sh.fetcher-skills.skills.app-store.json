@@ -55,7 +55,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds Apple App Store data lookups for research, which none of the CedarLoom capabilities provide, and sits beside them as an outside data source.",
     "tags": []
   },
   "score": {
@@ -324,5 +325,38 @@
     "commit": "d7e88be6e1210bae14803dcb435e19d36cf8a17c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-04"
+  "itemLastCommit": "2026-08-04",
+  "summary": {
+    "text": "Looks up iOS apps and app bundles on the App Store through a paid HTTP API, covering keyword search, details, reviews, similar apps and developer catalogs across any country storefront. Calls are paid per use in USDC via x402 or with prepaid credits.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "da7c0369817148e41a09a16ac0e27742510aca9983ea79b2b59994491ebb4391",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names clear triggers such as searching iOS apps by keyword, fetching reviews and monitoring competitors."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The skill lists endpoints and call patterns but gives no numbered procedure for combining them."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes curl examples for storefront search, app details, reviews, similar apps, bundles and developer catalogs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the error codes, the lack of refunds on upstream failures and the required parameters."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only makes HTTP GET calls with an optional key header, which matches the lookup task."
+      }
+    }
+  }
 }

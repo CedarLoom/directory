@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds remote Android Gradle builds on Limrun sandboxes, which the working rules and build flow do not cover, along with cache snapshots and private tunnels.",
     "tags": []
   },
   "score": {
@@ -373,5 +374,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-05"
+  "itemLastCommit": "2026-12-05",
+  "summary": {
+    "text": "Builds Android apps on a remote Gradle sandbox through the lim command line tool, covering APK and AAB builds, release signing, Gradle cache snapshots, private network tunnels and detached build logs. Emulator interaction is left to a separate skill.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "21c31ba17306edf21c797081e8132a4cc55be81f1b44a2faa326c9709e495a12",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the build, signing, publish prep, log, snapshot and tunnel cases it covers, and names the skills to use instead for emulator or iOS work."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered commands for installing the tool, creating an instance, syncing, building, using snapshots and deleting the instance."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command lines for APK builds, Expo builds, snapshot cycles, credential copies and tunnel builds."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as tunnel and id flags not combining, snapshot key character rules, restores only at creation, and proxy-ignoring connections that never reach the tunnel."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for shell commands and copies credential files such as npmrc and netrc from the home directory, which goes beyond a plain build task."
+      }
+    }
+  }
 }

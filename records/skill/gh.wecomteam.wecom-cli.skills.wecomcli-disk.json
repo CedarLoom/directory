@@ -53,7 +53,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds WeCom Disk file operations that CedarLoom does not cover, sharing only the general habit of reading prerequisites before running commands.",
     "tags": []
   },
   "score": {
@@ -151,8 +152,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -259,5 +259,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-28"
+  "itemLastCommit": "2026-10-28",
+  "summary": {
+    "text": "Lists, searches, inspects, uploads, downloads, renames and creates folders for files on the WeCom Disk, while leaving document content and deletions to other tools.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "b91ea1b05e4a6f4ebed704bdaa636edf72c8eb0d9d524c4e2d5b97f0345c1a59",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names clear trigger phrases, Disk links and the file operations it handles, and routes other document types elsewhere."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Each interface gives a command, its input fields with types and defaults, and the returned fields in order."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Each operation includes a concrete wecom-cli command with a JSON payload to copy."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A dedicated list of unsupported actions such as moving, deleting, sharing and version control names what the skill will not do."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the wecom-cli binary and the Disk commands its task uses, with no broader access requested."
+      }
+    }
+  }
 }

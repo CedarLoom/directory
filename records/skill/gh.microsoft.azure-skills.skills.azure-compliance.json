@@ -60,7 +60,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "The item adds Azure cloud scanning and Key Vault expiry checks, while the Directory's other capabilities audit instructions, docs and code in repositories.",
     "tags": []
   },
   "score": {
@@ -200,5 +201,38 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-02"
+  "itemLastCommit": "2026-10-02",
+  "summary": {
+    "text": "Runs Azure compliance and security audits with the azqr scanner and checks Key Vault keys, secrets and items for expiry, flagging problems and proposing fixes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "258d46b1c50b3a434f17ab5d837379b54f543e9f2966fc8c401871bc24cbb874",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and trigger list name compliance scans, security audits, Key Vault expiry checks and orphaned resources."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The assessment workflow gives five ordered steps, from choosing scope through running azqr to classifying findings."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill names no worked examples and offers only links to SDK reference guides."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It lists prerequisites and error fixes but does not name the limits or risks of running scans against live subscriptions."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The tools are mainly list and get calls for audit work, and the skill needs only az login and read permissions."
+      }
+    }
+  }
 }

@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It is specific to Unreal Engine and writes a project document, which sits beside CedarLoom's own repository setup and instruction audit flows.",
     "tags": []
   },
   "score": {
@@ -200,5 +201,38 @@
     "commit": "f3742d7b688690810df369802b90430324e380b9"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-28"
+  "itemLastCommit": "2026-09-28",
+  "summary": {
+    "text": "Creates and repairs the project context document for an Unreal Engine project by scanning its project and config files, then filling gaps through a short interview with the user. Other Unreal skills read this document first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "e5720baa55d17dfb97857a78f29b2595d2e3f7eef510db26a434a3eb6201a8ce",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states its triggers clearly, including file creation, refresh and repair requests and the user phrases that call for it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered scan, correct and save procedure with clear ordering between the steps."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows a table of files and an example field value, but it has no full worked example of a finished context file."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says it reads project files only, never guesses, marks unknown fields and sends gaps to the user."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only reads project files and calls no engine API, which matches the task."
+      }
+    }
+  }
 }

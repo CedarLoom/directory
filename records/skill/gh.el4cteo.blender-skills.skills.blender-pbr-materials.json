@@ -76,7 +76,8 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Blender material wiring from texture maps and presets, a domain the directory's session, review and repository capabilities do not cover.",
     "tags": []
   },
   "score": {
@@ -231,5 +232,38 @@
     "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Builds physically based materials in Blender from texture map sets or measured presets, covering channel packing, color spaces, normal conventions, transparency, displacement and checks for the target engine.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "a8bddd4a3f09709a32bb1b46a09d0ac54ead1438523a91ad434955de8ed7fa7d",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the trigger terms, such as Principled BSDF, ORM packing, normal conventions and displacement."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure of identifying channels, building the material, inspecting the returned slots and verifying the target."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes two concrete command lines with the build tool and its arguments."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names caveats such as first-match filename conflicts, AO multiplication into albedo and the lack of a fixed engine alpha cutoff."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only a shell command to run the Blender script runner, which matches its task."
+      }
+    }
+  }
 }

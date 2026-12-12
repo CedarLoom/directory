@@ -67,7 +67,8 @@
     "yagni"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It shares the worktree and branch setup, opening the pull request, and reviewing a diff in a fresh subagent with the reasoning hidden, and it adds a loop that answers and resolves review threads.",
     "tags": []
   },
   "score": {
@@ -268,5 +269,38 @@
     "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11"
+  "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Turns a task or open pull request into a reviewed GitHub pull request through a worktree, branch, code, tests and up to 10 rounds of fresh-agent review with fixes, replies and resolved threads. It runs only when the user calls it by name.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "adf0f10c09490a5c4e7c450a5325236d89381a1d3def510918a23229f5500a1f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it runs only when the user calls it by name and never on its own, because it pushes and posts on GitHub."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered sections covering the task, worktree, implementation, review loop and the judge, fix, answer and resolve order."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a review prompt template and GraphQL and gh commands, but no worked example of a task from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its requirements of git, gh and the ponytail-review skill, caps review at 10 rounds, asks before expanding scope and falls back to a non-independent review when no subagent exists."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs broad GitHub write access to push, post reviews and resolve threads, plus agent spawning, which its task requires but which is still wide."
+      }
+    }
+  }
 }

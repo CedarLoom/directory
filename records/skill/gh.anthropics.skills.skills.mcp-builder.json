@@ -59,7 +59,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds no overlap with the session rules, workflow or review capabilities, and instead supplies domain guidance for building MCP servers.",
     "tags": []
   },
   "score": {
@@ -266,5 +267,38 @@
       "line": 64
     }
   ],
-  "itemLastCommit": "2026-10-28"
+  "itemLastCommit": "2026-10-28",
+  "summary": {
+    "text": "Guide for building MCP servers that let LLMs call external APIs through well designed tools, covering planning, TypeScript or Python implementation, build and inspector testing, and evaluation questions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "4ab6f1e043d75434b5ad201b3fed04f539086c67795c3d21752363df63153d53",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states that it applies when building MCP servers to integrate external APIs or services in Python or TypeScript."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a four phase workflow with numbered sub steps for research, implementation, review and testing, and evaluation."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows tool naming patterns and build and inspector commands, but the evaluation section that may hold more examples is cut off."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets version rules for the TypeScript SDK and warns against mixing v1 and v2 code, but it names no general risks of building servers."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for web fetches, web searches and npx runs of a migration tool, which goes beyond authoring code and deserves a check before use."
+      }
+    }
+  }
 }

@@ -55,7 +55,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Covers Vercel deployments, environment variables and domains, which the Directory's capabilities do not, while the Directory adds session rules, risk classes and GitHub pull request flow.",
     "tags": []
   },
   "score": {
@@ -560,5 +561,38 @@
     "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-04-17"
+  "itemLastCommit": "2026-04-17",
+  "summary": {
+    "text": "Teaches the agent to deploy and manage Vercel projects through the Vercel CLI, using an access token found in the environment or an env file, with steps for linking projects and handling variables and domains.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "39467cac7c2758376ed348604e21424bf77e044bdd79e3cb6bb0488f684793f7",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and text name concrete triggers such as deploying to Vercel, setting up Vercel and adding environment variables."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps for locating the token, locating the project and team, linking the project, deploying and managing variables."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell commands for each token scenario, deploy, link, environment variable and domain task."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns against passing tokens as flags, against linking in unlinked directories and against pushing or changing plans without the user's approval."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access and reads of env files to find tokens, which is broader than the CLI calls alone, though the Vercel task requires it."
+      }
+    }
+  }
 }

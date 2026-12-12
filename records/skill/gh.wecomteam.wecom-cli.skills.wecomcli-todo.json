@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds WeCom to-do handling through wecom-cli, which none of the CedarLoom capabilities provide, so it sits beside them rather than repeating them.",
     "tags": []
   },
   "score": {
@@ -149,8 +150,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -190,5 +190,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-10"
+  "itemLastCommit": "2026-09-10",
+  "summary": {
+    "text": "Lets an assistant manage WeCom to-do items through the wecom-cli command line tool, covering creating, deleting or leaving, completing, querying and filtering, and editing titles, descriptions, assignees and deadlines.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "5c1b42d2301fd3617e551e99e999ee82eda3d4ae5f7a96fd51fdfca2bfe4d184",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Lists the user intents that trigger it and routes each one to a named reference document."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Gives an ordered flow of locating a record with list, confirming it with get, then reading the reference before running a command."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Gives two JSON examples of the deadline object but none for the commands themselves."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "States that keyword matching is literal, only existing records are searched, todo IDs stay hidden and reminders depend on the back end."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Needs only the wecom-cli binary declared in its metadata, which matches the task of managing to-do items."
+      }
+    }
+  }
 }

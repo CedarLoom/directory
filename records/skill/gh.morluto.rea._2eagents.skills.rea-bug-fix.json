@@ -77,8 +77,8 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "reason": "It focuses on pinpointing and fixing logical errors in system components rather than managing workflows or repository maintenance.",
+    "label": "overlaps",
+    "reason": "Shares the build, review and fix flow by setting how a defect is traced, tested and reported, and adds a sibling search and removal of superseded code.",
     "tags": []
   },
   "score": {
@@ -217,35 +217,35 @@
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
   "summary": {
-    "text": "This skill guides the agent in identifying and resolving the root cause of defects within specific functional boundaries.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Fixes a reproduced REA defect at the boundary that produces the wrong fact, then removes the copies the fix makes redundant, with an independent regression test written first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "44d1af398b5c35114bbbdbd84945fef41d66de3873c3c30f7977e52d162039fc",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
   },
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description specifies the skill is for fixing confirmed defects rather than adding features or performing broad audits."
+        "reason": "The description and body state that it applies when a tool, contract, recovery, lifecycle or result is wrong, and excludes new features and suite-wide CI audits."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for tracing bugs to their source, checking related code, creating tests, and cleaning up redundant logic."
+        "reason": "It gives an ordered procedure covering boundary tracing, sibling checks, a failing regression test, removal of superseded code and a final report."
       },
       "examples": {
         "answer": "no",
-        "reason": "The document offers conceptual guidance on tracing and fixing but lacks specific code or command examples."
+        "reason": "The text contains no worked example, sample input or sample output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly warns against creating new abstractions or mechanisms and requires agreement for architectural changes."
+        "answer": "partly",
+        "reason": "It names what it excludes, but it does not discuss risks of a wrong fix or how to handle a fix that breaks callers beyond a short note on breaking changes."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The instructions focus on logic and code modification without requesting excessive or unnecessary tool permissions."
+        "reason": "It declares no tool list and asks for no tools beyond what editing code and running tests would require."
       }
     }
   }

@@ -59,7 +59,7 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It establishes a rigid verification loop process that guides the agent through investigation and testing phases to ensure fixes address specific failure patterns.",
+    "reason": "Adds a bug diagnosis method that the plugin's build and fix flow does not cover, and it asks the owner to redact secrets before command output is shown.",
     "tags": []
   },
   "score": {
@@ -212,10 +212,36 @@
   "flagLines": [],
   "itemLastCommit": "2026-10-07",
   "summary": {
-    "text": "This skill provides a structured methodology for isolating, reproducing, and fixing software bugs or performance regressions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Skill for diagnosing hard bugs and performance regressions, starting by building a tight pass or fail feedback loop, then reproducing, minimising, testing ranked hypotheses and adding a regression test before the fix.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "1c04f51bbfc2f170001679cb867d628537eaf355331f4a7a4c311299bd734bfd",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body say to use it when the user asks to diagnose or debug, or reports something broken, throwing, failing or slow."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives five ordered phases, each with its own checks, from feedback loop through to fix and regression test."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists ten kinds of feedback loop and a hypothesis format, but gives no worked example of a full diagnosis."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says to stop and ask the user when no loop can be built or redacted output is not enough, but it does not state a scope boundary."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs to run commands, browsers and debuggers, which the task requires, and it asks permission before adding production instrumentation, but it sets no explicit tool limit."
+      }
+    }
   }
 }

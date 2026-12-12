@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:34:04Z",
+    "pushedAt": "2026-12-12T20:12:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.30.0",
+      "tag": "cedarloom-v0.31.0",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "40a221547f89b85d5e5842ae009b62185a9a8c8c"
+    "headSha": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "popularity": [
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 7,
-    "starTrend": 0,
+    "stars": 8,
+    "starTrend": 0.13,
     "adoption": 0,
     "sentiment": 0.75,
     "release": true,
@@ -70,7 +70,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 75.08,
+    "total": 79.08,
     "parts": [
       {
         "signal": "stars",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 4,
+        "points": 8,
         "max": 8
       },
       {
@@ -163,7 +163,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "40a221547f89b85d5e5842ae009b62185a9a8c8c",
+  "ratedCommit": "a0cc57496d632f7bbba53312b069b7735edbb7fd",
   "instructionHash": "0822c1d0984dfd90da0d8609ce0b9503e26721da44c0f1861bf7f5f10e87bada",
   "kind": "skill",
   "frontmatterFields": [
@@ -205,7 +205,7 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/backlog",
-    "commit": "40a221547f89b85d5e5842ae009b62185a9a8c8c"
+    "commit": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-12",
@@ -219,5 +219,38 @@
         "flagged": []
       }
     ]
+  },
+  "summary": {
+    "text": "Cleans up a GitHub issue backlog by checking each issue against the code, pull requests and releases, mapping duplicates and dependencies, and applying only the changes the owner signs off on.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "9d9a6499837384f85df4948b6960266e90ede98f6e985afc140d5027828d8a37",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and metadata say when to run it, on request, before a release plan, after a development stretch or as recurring upkeep."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Six numbered passes run from baseline to reconcile, each pointing to a supporting file that sets out the procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Example argument strings are listed with what each one does, such as a quick pass over bug issues or an audit-only report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Rules forbid closing issues for age, deleting anything, changing code and writing to GitHub without a plan action the owner has agreed."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Local writes stay in the ledger folder, and GitHub writes go only through the apply step, which the task needs, though it can still change issues, labels and relationships."
+      }
+    }
   }
 }

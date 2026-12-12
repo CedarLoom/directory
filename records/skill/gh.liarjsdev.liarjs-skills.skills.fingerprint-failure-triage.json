@@ -71,7 +71,8 @@
     "web-scraping"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Interprets liarjs scan results by check id, where the audit skill that runs the scan and the CI gate skill that holds results steady sit beside it, and it adds no change-risk or review flow.",
     "tags": []
   },
   "score": {
@@ -225,5 +226,38 @@
     "commit": "4068c79209753c74f895a4a5a6d117fcde8d94d1"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-04"
+  "itemLastCommit": "2026-08-04",
+  "summary": {
+    "text": "Attributes each failing check in a liarjs browser fingerprint report to the component that produced it, such as launch flags, page-modifying layers, network path or machine image, and marks which failures are inherent to headless or datacenter setups.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "883a9cf5f90e73259d46ff5ff125ee533226a9605b3aff48c0da4ea1f4d1e292",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states it applies when a scan returns a low score or a check id such as webdriver needs explaining."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure covering full results, grouping by source, marking inherent failures, single-change rescans and diffs."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names several check ids with their meanings and offsets, but it includes no worked sample report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says it explains measurements rather than prescribing fixes and that a local score does not forecast how a site will respond."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Bash and Read cover running the liarjs commands and reading the saved report, which is what the task needs."
+      }
+    }
+  }
 }

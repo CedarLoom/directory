@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:34:04Z",
+    "pushedAt": "2026-12-12T20:12:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.30.0",
+      "tag": "cedarloom-v0.31.0",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "40a221547f89b85d5e5842ae009b62185a9a8c8c"
+    "headSha": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "popularity": [
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 7,
-    "starTrend": 0,
+    "stars": 8,
+    "starTrend": 0.13,
     "adoption": 0,
     "sentiment": 0.75,
     "release": true,
@@ -70,7 +70,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 76.05,
+    "total": 80.05,
     "parts": [
       {
         "signal": "stars",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 4,
+        "points": 8,
         "max": 8
       },
       {
@@ -163,7 +163,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "40a221547f89b85d5e5842ae009b62185a9a8c8c",
+  "ratedCommit": "a0cc57496d632f7bbba53312b069b7735edbb7fd",
   "instructionHash": "d2cd66e1e6b6cd8ce5eb984b2bc87490b74f1d1da80bb7e1f2e884e9b648c382",
   "kind": "skill",
   "frontmatterFields": [
@@ -199,7 +199,7 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/spec",
-    "commit": "40a221547f89b85d5e5842ae009b62185a9a8c8c"
+    "commit": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
@@ -215,10 +215,36 @@
     ]
   },
   "summary": {
-    "text": "This tool creates a formal specification for a coding task to define its goal, risk level, and acceptance criteria.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "Settles one task through questions and writes a spec file outside the repository with the goal, scope, risk class, steps, acceptance table and open questions, editing nothing in the repository.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "d13fd185ff0d46c02a4516ea4248c98424c81c160edf5914d3040b60ac0f7d07",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it is used on request for work whose goal, scope or risk is open, and that routine tasks need no spec."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives five numbered steps covering questions, read-only exploration, settling the spec, writing the file and ending with its path."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill includes no worked example of a task, a finished spec file or sample questions."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The skill names its limits, including that it edits nothing in the repository, skips spec work for small routine tasks and writes open questions to a tracker only when headless."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Exploration is read-only with commands that change nothing, and the only write is one spec file outside the repository plus a tracker issue when headless."
+      }
+    }
   }
 }

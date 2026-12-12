@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a fresh-subagent review of plan files, which the audit capability does not cover since it targets instructions, docs and code rather than plans.",
     "tags": []
   },
   "score": {
@@ -188,5 +189,38 @@
     "commit": "48224824aee556c3685e85ae4773d257eec26b6a"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-12"
+  "itemLastCommit": "2026-12-12",
+  "summary": {
+    "text": "Sends a finished plan to a fresh subagent with clean context, which reviews it against a fixed rubric covering open questions, alternatives and gaps. The owner then decides which findings to apply.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "1e587887b130250abf53a1cf3f0d2fefd8c9a479e265fcc0487395ba5a3140a4",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies once a plan is settled, when a plan file is written or shared, when the plan-review hook fires, or when the owner asks for a review."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives four numbered steps, from getting the plan as a file through to offering the next actions."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Only one illustrative fact appears in the prompt guidance, and no worked example of a review or its output is given."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets constraints such as no fork agents, no self-review and no repeat runs on an unchanged plan, but it does not name the item's own limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs the Agent tool for a general-purpose subagent and pbcopy for copying the review, which fits the task."
+      }
+    }
+  }
 }

@@ -66,7 +66,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Expo dev-client and Metro setup on top of the plugin's build, device and worktree flows, reusing the same lim commands for builds and devices.",
     "tags": []
   },
   "score": {
@@ -576,5 +577,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-07"
+  "itemLastCommit": "2026-12-07",
+  "summary": {
+    "text": "Guides an agent through running Expo and React Native apps on Limrun, covering Debug build assets, Metro tunnels to remote iOS simulators and Android emulators, and hot reload without repeated native rebuilds.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "f6a7ef8e3425782967c81652027d39467f3e4a466ce6ae6ab26703c48aaa268f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section state the trigger clearly, covering Expo dev builds, Metro tunnels, hot reload and running Expo apps on remote devices."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure from checking the Expo config through asset reuse, device creation, builds and starting Metro."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete shell commands for every stage, such as lim ios create, lim gradle build and npx expo start."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes stale assets after native changes and the need to rebuild first, but it has no dedicated section on its limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It calls for shell, lim, npx and git commands, which the Expo development task needs and nothing beyond that."
+      }
+    }
+  }
 }

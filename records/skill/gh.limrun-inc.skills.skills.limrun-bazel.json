@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds remote Bazel builds on Limrun's build plane with a shared cache, which CedarLoom's build flow and repository setup do not provide.",
     "tags": []
   },
   "score": {
@@ -238,5 +239,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03"
+  "itemLastCommit": "2026-12-03",
+  "summary": {
+    "text": "Builds Bazel workspaces for iOS and Android targets on Limrun's shared build plane using lim bazel setup and a limrun config, with one remote cache, and covers CI setup and fixes for auth and worker errors.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "f6a949e5c7a8bf452693fb148d5e17488e428561b1015eb088fc4f4caf9ca25a",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the Bazel workspace case, the remote build and simulator run needs, and the legacy flow to avoid."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered setup, build, run and CI steps, with the commands for each."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell commands for setup, building, installing the app and CI use."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the Bazel 8 requirement, the legacy flow exclusion, per region caches and the need for a terminal or the yes flag."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs a shell, global npm installs, a Limrun key and a feedback command, which go beyond reading files."
+      }
+    }
+  }
 }

@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T16:33:39Z",
+    "pushedAt": "2026-12-12T20:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.7.1",
@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a focused search experience analysis that the workflow capabilities do not cover, such as SERP page type matching, user stories and persona scoring.",
     "tags": []
   },
   "score": {
@@ -205,5 +206,38 @@
     "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Diagnoses whether a page matches search intent by comparing its page type with what ranks in Google results, then scores it against user personas and can draft a wireframe of fixes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "92c6441f9cdd9929524ad4e865dd32705a46a02a3e30a2a69a872ed74a5d4e6c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the command table say when to run it, namely when ranking problems look intent or layout driven."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives a numbered pipeline from target acquisition through SERP analysis, mismatch detection, gap scoring and persona scoring."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows one user story template and a concrete wireframe placeholder, but it gives no complete worked example of an analysis."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes reduced precision when falling back to web search and keeps the SXO score separate, but it has no explicit limits section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses page rendering, parsing, web search and optional paid SERP data, and it asks for cost confirmation before paid calls, which fits the task."
+      }
+    }
+  }
 }

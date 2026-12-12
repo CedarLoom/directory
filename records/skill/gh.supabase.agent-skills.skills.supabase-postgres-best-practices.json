@@ -62,7 +62,8 @@
     "supabase"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Supplies Postgres domain rules that the plugin's risk classes and review flow can apply to database changes, adding guidance the plugin does not provide itself.",
     "tags": []
   },
   "score": {
@@ -228,5 +229,38 @@
     "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-30"
+  "itemLastCommit": "2026-07-30",
+  "summary": {
+    "text": "Postgres guidance from Supabase covering queries, indexes, schema design, migrations, row-level security and connections. Loaded before changing a Postgres database or diagnosing slow queries.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "5b0d809138a8225634414c7098248ef2456e29a13fab5ba8badd86240d0b58a9",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the text states it must be loaded before any change to tables, policies, functions, queues or data imports."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "it points to rule files and says how to read them, but gives no step-by-step procedure for a task."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "each rule file includes incorrect and correct SQL examples with explanations."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "the text describes its scope but names no limits or risks of applying its rules."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it asks for no tool access and only refers to reference files it reads."
+      }
+    }
+  }
 }

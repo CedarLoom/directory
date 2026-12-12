@@ -74,7 +74,8 @@
     "slash-commands"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow.",
     "tags": []
   },
   "score": {
@@ -217,5 +218,38 @@
       "line": 45
     }
   ],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Evaluates system boundaries and architectural tradeoffs, producing diagnoses, option comparisons, ADRs and optional structural diagrams for design reviews and architecture decisions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "2e06a8eed3527aed7475bb8186979950721224b21073b7cbb5c5ae5344222caa",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists clear triggers such as architecture decisions, design reviews, module boundaries, ADRs and API versioning, and names neighbouring skills for other work."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The canonical workflow path gives seven ordered steps from scoping the problem through choosing a mode, analysing tradeoffs, checking and writing the artifact."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible part of the text contains no worked examples of inputs or outputs, so the reader cannot see a sample run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It has explicit When NOT to use routing, failure and recovery rules for thin evidence and conflicting stakeholders, and a partial success exit state."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads source and docs and writes to docs and results folders, which fits its task, but it also runs bunx skill commands and a code-intelligence provider that go beyond pure analysis."
+      }
+    }
+  }
 }

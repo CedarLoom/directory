@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds emulator driving tools beside the plugin, sharing only its build and install flow with the Gradle build step and its feedback reporting.",
     "tags": []
   },
   "score": {
@@ -463,5 +464,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Drives an app on a Limrun cloud Android emulator, covering install, launch, taps, screenshots, logs, performance, battery, network capture and proxy or block rules. Use it after a build to test and interact with the app.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "7cbd39ac1330a204f772da6faaa474c46bc34ef35400b186144ff2a903803e58",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the text names the situations to use it, after a build, and lists the trigger phrases users are likely to say."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives ordered CLI steps for creating an emulator, attaching or installing the APK, targeting an instance and launching the app."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes concrete bash commands for each step, with flags and package names."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it states some limits such as never using a local emulator and the access levels of signed links, but the rest of the file is cut off."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs the lim CLI and can run shell and adb commands on the instance, which goes beyond the screenshots and taps the task mainly needs."
+      }
+    }
+  }
 }

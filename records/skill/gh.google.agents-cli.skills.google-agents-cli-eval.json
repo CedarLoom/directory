@@ -69,7 +69,7 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds structured automated testing and quality measurement to the development lifecycle of AI agents.",
+    "reason": "It adds an eval workflow with cases, judge metrics and a score-driven fix loop that CedarLoom does not cover, beside its build, review and fix flow.",
     "tags": []
   },
   "score": {
@@ -222,10 +222,36 @@
   ],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "This tool evaluates agent performance by running defined test cases, grading them with metrics, and reporting scores to guide iterative improvements.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Guides an agent through evaluating agents built with agents-cli, covering eval cases, LLM-judge metrics, scoring runs and a fix loop that repeats until the cases meet the bar.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "4b55ea9893144f816cf2edf6c9b107bf8179431e045e83bc9081799e497d4748",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear triggers, such as writing eval cases, measuring hallucination or tool use, and comparing runs after a change."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered loop walks through writing cases, running eval, reading failures, fixing the agent and rerunning until the bar is met."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the main commands and results file fields, but has few full worked examples of cases or configs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as multi-turn metric restrictions, dropped failed cases, session store behavior and the Gemini 4 sampling exception."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs the agents-cli binary and the Skill tool, which match running evals and reading framework guidance."
+      }
+    }
   }
 }

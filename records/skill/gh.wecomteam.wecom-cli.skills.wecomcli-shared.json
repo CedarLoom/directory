@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a pre-command install, version and login check for WeCom CLI tools, plus a rule hiding internal IDs in replies, which CedarLoom does not cover.",
     "tags": []
   },
   "score": {
@@ -149,8 +150,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -215,5 +215,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-16"
+  "itemLastCommit": "2026-09-16",
+  "summary": {
+    "text": "Shared prerequisite skill for WeCom CLI business skills that checks the wecom-cli install and version, starts a QR login when needed, and bars internal ID fields from replies. It does not handle business requests itself.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "200161799e2832847b77a2bc4886bca55c1d79f2a74ba8bcc91327db3aa3d02d",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it must be read before any wecom-cli command runs and names the trigger conditions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives three numbered steps covering version check, authorization status and credential initialization, each with its command."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows exact shell commands and expected outputs but no worked end-to-end example of a conversation or task."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states it cannot replace the business skills and stops business operations when install, upgrade or login fails."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a global npm install and starts a login flow, which goes beyond a read-only check and may need owner consent."
+      }
+    }
+  }
 }

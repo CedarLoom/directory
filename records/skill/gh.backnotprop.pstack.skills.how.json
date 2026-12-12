@@ -65,7 +65,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Explains code architecture and runtime flow on demand, which is a narrower read-only task than the plugin's audit and maintenance passes.",
     "tags": []
   },
   "score": {
@@ -204,5 +205,38 @@
     "commit": "94ebba6275c36a116d99b2057deb94ae8123bcd4"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-23"
+  "itemLastCommit": "2026-11-23",
+  "summary": {
+    "text": "Explains how a codebase works by having a read-only subagent explore it and write a walkthrough for a senior engineer. It also covers placement and ownership questions and is invoked by the user only.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "929c46afb4c314fccfc8a77a3edb1cbb0d32328db8701411b02e954f2e4996f6",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the question forms that trigger it and says when to use why instead."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives two steps, explore through a subagent and then present the output, but the procedure is brief."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no example questions or sample outputs."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits or risks, such as the scope being ambiguous or the subagent being needed only when the harness has one."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for a read-only subagent, which matches an explanation task."
+      }
+    }
+  }
 }

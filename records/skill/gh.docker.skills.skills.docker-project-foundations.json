@@ -71,7 +71,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Docker-specific project scaffolding that the repository setup capability does not cover, while sharing its goal of preparing a repository for work.",
     "tags": []
   },
   "score": {
@@ -241,5 +242,38 @@
     "commit": "8dda0341f9789928a2bc94d76b5fa822500ad830"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-07"
+  "itemLastCommit": "2026-12-07",
+  "summary": {
+    "text": "Guides an agent in setting up a project for containerized local development, creating the build definition, the Compose stack and the build context ignore list, with databases and caches run as containers rather than host installs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "81c3820414cfe157e0eb160b52c10046913211999b2cd84d960ca2a869352eb6",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists clear activation cases, including Dockerizing a project, adding a service dependency and running a project locally with Docker available."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering the build context ignore list, the Docker build file, the Compose file, file placement and a verification script."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a BuildKit secret command and a Compose override snippet, and points to asset files for the rest, but the assets are not shown here."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names cases where the skill should not be used and points to other skills for optimization, debugging and destructive commands."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs to run Docker builds, Compose commands and a shell script, which goes beyond file editing but fits the setup task it describes."
+      }
+    }
+  }
 }

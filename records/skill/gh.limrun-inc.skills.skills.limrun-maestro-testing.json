@@ -66,7 +66,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Maestro UI test runs on remote iOS simulators, a testing step that the plugin's build, review and pull request flows do not cover.",
     "tags": []
   },
   "score": {
@@ -315,5 +316,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-07"
+  "itemLastCommit": "2026-12-07",
+  "summary": {
+    "text": "Runs Maestro YAML test flows against a remote Limrun cloud iOS simulator using the lim CLI, with setup checks, Expo support, flow limits and cleanup notes. Use it to write, run or debug Maestro UI tests on iOS.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "2c2fe0db35eb2b2327c6020e1c0c7ed6be10d17e37191508c001c222ee60d9ee",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section clearly state when to run, write, debug or migrate Maestro flows and when to use other skills instead."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered setup, a verification flow and separate run, instance and cleanup procedures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a full hello flow file, several lim commands and an Expo URL example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A gotchas section lists unsupported commands, plain HTTP refusals, timing variance and selector pitfalls."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the lim CLI, a global npm install, Java and access to an API key in the environment, which goes beyond the flow itself."
+      }
+    }
+  }
 }

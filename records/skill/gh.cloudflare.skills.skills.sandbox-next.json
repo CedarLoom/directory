@@ -57,7 +57,8 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds Cloudflare Sandbox SDK rules and doc routing that the plugin's build, review and maintenance flows do not cover.",
     "tags": []
   },
   "score": {
@@ -291,5 +292,38 @@
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27"
+  "itemLastCommit": "2026-10-27",
+  "summary": {
+    "text": "Guides an agent building or maintaining Cloudflare Sandbox apps on the next preview line of the SDK, with a package check, rules for exec and process handles, and a map of which docs to open for each task.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "988d99a2472da7e846051f9c7fbeed2124260bdf6682884e6d772771baba535c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states it is for new projects on the next line and names the stable-to-next porting case."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "it gives a package-line gate and a fetch-docs-first procedure, but no full build walkthrough."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes a minimal exec and output code shape and points to an examples index."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names limits such as no stdin on handles, no mixing of package and image lines, and bridge still on stable."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it asks for no tool grants beyond reading the app and fetching the docs it names."
+      }
+    }
+  }
 }

@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a session handoff with a knowledge-base flush that the plugin does not provide, sharing only the idea of clearing and compacting sessions with the plugin's context rules.",
     "tags": []
   },
   "score": {
@@ -190,5 +191,38 @@
     "commit": "48224824aee556c3685e85ae4773d257eec26b6a"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-12"
+  "itemLastCommit": "2026-12-12",
+  "summary": {
+    "text": "Compacts the current session into a handoff document for a new agent, first moving lasting knowledge into the project's OKF knowledge base. Meant for ending a session or passing work to another agent, and it saves the handoff file in the tmp folder.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "4c374fc82eed68eec71c522e4e8ae36af5af98e36139f0c69744659904f98c68",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description names clear triggers such as clearing context, ending a session or handing work to another agent."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered procedure covering the summary, artifact references, reading order, skill suggestions, cleanup and the focus argument."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it gives sample trigger phrases but no worked example of a finished handoff document."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it says to strip secrets and that handoffs are disposable, but it names no other risks or failure cases."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it only needs to read the project knowledge base and write one temporary file, and it names no other tools."
+      }
+    }
+  }
 }

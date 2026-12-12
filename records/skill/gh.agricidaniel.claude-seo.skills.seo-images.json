@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T16:33:39Z",
+    "pushedAt": "2026-12-12T20:13:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.7.1",
@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds image audit and conversion checks for SEO, while the other capabilities cover code changes, pull requests and repository setup rather than page image analysis.",
     "tags": []
   },
   "score": {
@@ -306,5 +307,38 @@
     "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01"
+  "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Analyzes images on a web page for SEO and performance, covering alt text, file sizes, served formats, responsive images, lazy loading and layout shift, and can convert image files to WebP or AVIF and add metadata.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "9fbbefd673b026ef87099160b02f2a3576be1b323d886a9062b6bdb21300126f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the trigger phrases, such as image audit, alt text and convert to webp."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a procedure, including a probe command that reads served formats and sizes before any finding is reported."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes good and bad alt text examples and a picture element pattern with code."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets rules such as skipping decorative images and treating unverified formats as unknown, but the visible text names no wider scope limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The audit needs only fetching and reading, but the conversion and metadata injection in its description go beyond read-only analysis, and the rest of the file is not shown."
+      }
+    }
+  }
 }

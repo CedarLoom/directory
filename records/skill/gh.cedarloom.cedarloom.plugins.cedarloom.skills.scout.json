@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T18:34:04Z",
+    "pushedAt": "2026-12-12T20:12:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.30.0",
+      "tag": "cedarloom-v0.31.0",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "40a221547f89b85d5e5842ae009b62185a9a8c8c"
+    "headSha": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "popularity": [
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 7,
-    "starTrend": 0,
+    "stars": 8,
+    "starTrend": 0.13,
     "adoption": 0,
     "sentiment": 0.75,
     "release": true,
@@ -70,7 +70,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 75.64,
+    "total": 79.64,
     "parts": [
       {
         "signal": "stars",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "starTrend",
-        "points": 4,
+        "points": 8,
         "max": 8
       },
       {
@@ -163,7 +163,7 @@
     "github"
   ],
   "changedAt": "2026-12-12",
-  "ratedCommit": "40a221547f89b85d5e5842ae009b62185a9a8c8c",
+  "ratedCommit": "a0cc57496d632f7bbba53312b069b7735edbb7fd",
   "instructionHash": "70d03bf135ff3b774382c8fb3f53f855422b8f83d11973d6143491fcd912be59",
   "kind": "skill",
   "frontmatterFields": [
@@ -209,15 +209,41 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/scout",
-    "commit": "40a221547f89b85d5e5842ae009b62185a9a8c8c"
+    "commit": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-09",
   "summary": {
-    "text": "Scout monitors project dependencies by scanning changelogs, releases, and documentation to report updates and potential improvements.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 4,
+    "text": "scout reads the changelogs, releases and docs of the tools and dependencies a repository builds on, ranks what could be gained or must be handled, and writes a report for the user to decide on. It writes only into a local folder and files nothing until the user agrees.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
     "sourceHash": "8293719bb62ef2ea173ef635cfb3108d38d872077ed66edddfa4e4562840cb01",
-    "generatedAt": "2026-12-11T19:43:06.602Z"
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly it runs on request in a clone, for example weekly or before planning work."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered run steps from last-seen state through reading, ranking, watch list, report and state update."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command patterns and a sample issue search, but gives no full worked report example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names rules against installing, fetching untrusted commands and filing issues without the user's word, and caps page reads at five."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs gh, network reads and subagents, which fit the task, but it also permits writing issues and comments on the user's word."
+      }
+    }
   }
 }

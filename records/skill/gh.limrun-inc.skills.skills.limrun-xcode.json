@@ -68,7 +68,8 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds remote Xcode build, run and test commands for Apple projects, which the plugin's own build and review flow does not provide.",
     "tags": []
   },
   "score": {
@@ -423,5 +424,38 @@
     "commit": "f130b92e3817eef20d3f6460feefd2e6c1aa725f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09"
+  "itemLastCommit": "2026-12-09",
+  "summary": {
+    "text": "Builds iOS and Apple apps on Limrun's remote Xcode with lim xcode build, runs project commands and XCTest suites from any environment, and hands running apps to the simulator skill.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "f341a3197b65873a3cd442efd95080356e8586ee5e21b2fa0026b54558bfd725",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the triggers, such as building, testing or shipping an Apple project from a non-macOS environment, and says when to use Bazel or the simulator skill instead."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a sequence of commands for install, build, detached builds, logs, Xcode version selection and private network setup."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete lim xcode build, logs and version commands with flags for scheme, workspace and configuration."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as beta Xcode rejections by Apple, refused switches while a build runs, the Debug-only dev server URL and the need for a separate tool for simulator interaction."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the lim CLI, Limrun credentials, network tunnels and App Store upload access, which goes beyond a plain build but matches its stated signing and upload tasks."
+      }
+    }
+  }
 }

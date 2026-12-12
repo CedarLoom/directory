@@ -53,7 +53,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds WeCom mail actions beside the plugin's workflow, sharing no capability with its change classes, review flow, pull request handling or watcher.",
     "tags": []
   },
   "score": {
@@ -151,8 +152,7 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "changedAt": "2026-12-12",
   "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
@@ -193,5 +193,38 @@
     "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-10"
+  "itemLastCommit": "2026-09-10",
+  "summary": {
+    "text": "Lets Claude Code send, reply to and forward WeCom mail, search mail lists and read mail details, including attachments and inline images, through the wecom-cli tool. It also sends calendar invitations and meeting notices by email when the owner explicitly names email.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "8238790dc53031c09725c0b6ee1d5f7ba86518b92df2844543c9277b532e04d2",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the mail intents it covers and states that calendar and meeting management belongs to separate skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a routing table to reference files, requires reading them first and sets a preview step before each send."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows output layouts for mail lists, mail details and send previews, but gives few sample user requests."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists unsupported actions such as recalling mail, saving drafts, marking read or deleting, and points the owner to the WeCom client."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the wecom-cli binary plus two dependent skills for contacts and media downloads, which matches the mail task."
+      }
+    }
+  }
 }

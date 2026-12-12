@@ -55,7 +55,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Shares the CLI login, project selection and config download steps with the setup and repository configuration parts, but it adds Firebase-specific command guidance.",
     "tags": []
   },
   "score": {
@@ -226,5 +227,38 @@
       "line": 18
     }
   ],
-  "itemLastCommit": "2026-12-02"
+  "itemLastCommit": "2026-12-02",
+  "summary": {
+    "text": "firebase-basics is a skill for Firebase CLI setup, including version checks, login, project creation and switching, and downloading Android or iOS app config files. It does not cover Hosting, Firestore, Auth or other specific products.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "ea2514967ab6e8c32b9f171fa7f9a33882d4cb3f38ac38e903840316ea2bf885",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states it is for CLI login, project creation or switching, and downloading app config files, and names products it does not cover."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered setup steps with exact commands for checking the CLI, logging in, choosing a project and fetching config files."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command examples for version checks, login, project use, project creation and apps sdkconfig."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names excluded products and warns against the naked firebase command, but it does not state risks of the login or project commands."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It relies on shell commands and MCP and web fetching for docs, which goes beyond the basic CLI task, though those tools are mostly optional fallbacks."
+      }
+    }
+  }
 }
