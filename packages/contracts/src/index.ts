@@ -1,6 +1,6 @@
 export { canonicalJson, contentHash } from './content-hash.ts';
 export { type CorrectionsFile, correctionsFile } from './corrections.ts';
-export { dataFileContract, isIndexSlice, recordContracts } from './data-file.ts';
+export { dataFileContract, isDroppedRecord, isIndexSlice, recordContracts } from './data-file.ts';
 export { departuresFile } from './departures.ts';
 export { exclusionsFile } from './exclusions.ts';
 export {
@@ -22,20 +22,17 @@ export {
   type SourceId,
   sourceId,
   tag,
+  v1Kind,
   versionLabel,
 } from './fields.ts';
 export { type HistoryFile, historyFile } from './history.ts';
 export {
-  agentRecord,
-  hookRecord,
   instructionType,
   type ItemRecord,
   marketplaceRecord,
   maxChangeEntries,
   maxComponentNames,
   maxInstructionEntries,
-  mcpServerRecord,
-  outputStyleRecord,
   pluginRecord,
   skillRecord,
 } from './item.ts';

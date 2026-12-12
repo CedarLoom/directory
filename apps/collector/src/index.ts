@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, InvalidArgumentError } from '@commander-js/extra-typings';
-import { correctionsFile, itemId, kind, summaryModel } from '@directory/contracts';
+import { correctionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
@@ -12,7 +12,6 @@ import { gitHubHeaders } from './github-contents.ts';
 import { graphQlErrorAnswer } from './github-graphql.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
 import type { SummarySettings } from './item-summaries.ts';
-import { registryHeaders } from './mcp-registry-adapter.ts';
 import { publication } from './publication.ts';
 import { readRubricFiles } from './rubric-files.ts';
 import { runReport } from './run-report.ts';
@@ -26,8 +25,7 @@ const defaultExclusions = fileURLToPath(new URL('../../../curation/exclusions.js
 const correctionsPath = fileURLToPath(new URL('../../../curation/corrections.json', import.meta.url));
 const rubricsFolder = fileURLToPath(new URL('../../../rubrics', import.meta.url));
 const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
-// A hard cap under the 1,000 requests per hour of the workflow token; repository facts take one request per 25 registry servers,
-// and two more per 25 whose root license GitHub cannot name.
+// A hard cap under the 1,000 requests per hour of the workflow token.
 const requestCap = 800;
 // GitHub's secondary limit allows 900 REST points per minute; one request per second stays far below it.
 const requestIntervalMs = 1000;
@@ -35,9 +33,6 @@ const requestIntervalMs = 1000;
 const requestTimeoutMs = 30_000;
 // The retry waits of each client in a run, so rate limits cannot hold the collect job until its timeout.
 const maxTotalDelayMs = 10 * 60_000;
-// A full crawl reads 100 servers a page, and 200 pages reached only names starting with `dev.`: 2,000 pages leave room
-// for the whole registry and its growth, at one request a second, and still stop a cursor that never ends.
-const registryRequestCap = 2000;
 // Three public HTML pages (/, /trending, /hot), with headroom for retries.
 const skillsShRequestCap = 10;
 // The cheapest current Claude model: https://platform.claude.com/docs/en/about-claude/pricing
@@ -108,13 +103,16 @@ function exclusionId(value: string): string {
   return value;
 }
 
-/** Adds the kinds of one `--allow-removals` value, a comma list, to those of the earlier ones. */
+/**
+ * Adds the kinds of one `--allow-removals` value, a comma list, to those of the earlier ones; a kind the Directory no
+ * longer writes records of too, whose published items a run removes.
+ */
 function allowedKinds(value: string, previous: readonly string[]): string[] {
   return [
     ...previous,
     ...value.split(',').map((part) => {
-      const parsed = kind.safeParse(part.trim());
-      if (!parsed.success) throw new InvalidArgumentError(`not a kind; one of ${kind.options.join(', ')}`);
+      const parsed = v1Kind.safeParse(part.trim());
+      if (!parsed.success) throw new InvalidArgumentError(`not a kind; one of ${v1Kind.options.join(', ')}`);
       return parsed.data;
     }),
   ];
@@ -146,9 +144,7 @@ program
 
 program
   .command('collect')
-  .description(
-    'Reads the sources, the MCP Registry, skills.sh and GitHub, builds the records of every kind and prints the run report.',
-  )
+  .description('Reads the sources, skills.sh and GitHub, builds the records of every kind and prints the run report.')
   .option('--dry-run', 'print the run report as JSON and write nothing')
   .option('--out <folder>', 'writes every data file of the run into this folder')
   .option(
@@ -184,12 +180,10 @@ program
       cap: requestCap,
       errorAnswer: graphQlErrorAnswer,
     });
-    // The registry and skills.sh get their own clients, so the GitHub token never leaves for another host.
-    const registryClient = createHttpClient({ ...limits, headers: registryHeaders, cap: registryRequestCap });
+    // skills.sh gets its own client, so the GitHub token never leaves for another host.
     const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
     const { report, files } = await collect(client, {
       adapters: sourceAdapters,
-      registryClient,
       skillsShClient,
       topics,
       excluded,

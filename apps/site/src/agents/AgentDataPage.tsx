@@ -118,7 +118,7 @@ function ListingFields() {
         <Trans id="agents.field.kind">one of the kinds above.</Trans>
       </Field>
       <Field name="name">
-        <Trans id="agents.field.name">the item's name; an MCP server's is its name in the MCP Registry.</Trans>
+        <Trans id="agents.field.name">the item's name.</Trans>
       </Field>
       <Field name="owner, repo">
         <Trans id="agents.field.repo">the GitHub owner and repository that hold the item; optional.</Trans>

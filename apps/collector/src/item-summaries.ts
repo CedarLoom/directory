@@ -144,7 +144,6 @@ const isCheckLine = (line: string, index: number) => index > 0 && checkStart.tes
 const sourceNames: Record<ItemKind, string> = {
   plugin: 'README',
   skill: 'SKILL.md',
-  'mcp-server': 'README',
 };
 
 /** The source text cut to the input cap at a character boundary. */

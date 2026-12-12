@@ -24,10 +24,7 @@ const histories = new Map([
       { date: '2026-12-08', rubric: '1.1.0', total: 64 },
     ]),
   ],
-  [
-    'mcp-server/io.github.a.same',
-    history('mcp-server', 'io.github.a.same', [{ date: '2026-11-01', rubric: '1.0.0', total: 80 }]),
-  ],
+  ['plugin/gh.a.same', history('plugin', 'gh.a.same', [{ date: '2026-11-01', rubric: '1.0.0', total: 80 }])],
   [
     'skill/gh.a.rubric',
     history('skill', 'gh.a.rubric', [
@@ -43,13 +40,13 @@ it('has an entry for an added item and a changed total, and none for an unchange
   const rows: Row[] = [
     { ...base, kind: 'skill', id: 'gh.a.new', name: 'new' },
     { ...base, kind: 'plugin', id: 'gh.a.changed', name: 'changed' },
-    { ...base, kind: 'mcp-server', id: 'io.github.a.same', name: 'same' },
+    { ...base, kind: 'plugin', id: 'gh.a.same', name: 'same' },
     { ...base, kind: 'skill', id: 'gh.a.rubric', name: 'rubric' },
     { ...base, kind: 'plugin', id: 'gh.a.reverted', name: 'reverted' },
   ];
   const previous: Row[] = [
     { ...base, kind: 'plugin', id: 'gh.a.changed', name: 'changed', score: 60.2 },
-    { ...base, kind: 'mcp-server', id: 'io.github.a.same', name: 'same', score: 79.6 },
+    { ...base, kind: 'plugin', id: 'gh.a.same', name: 'same', score: 79.6 },
     { ...base, kind: 'skill', id: 'gh.a.rubric', name: 'rubric', score: 50 },
     { ...base, kind: 'plugin', id: 'gh.a.reverted', name: 'reverted', score: 64 },
   ];

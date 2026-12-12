@@ -3,17 +3,16 @@ import { publication } from './publication.ts';
 import type { RunReport } from './run-report.ts';
 
 const license = 'MIT License';
-const none = { marketplace: 0, plugin: 0, skill: 0, agent: 0, hook: 0, 'mcp-server': 0, 'output-style': 0 };
+const none = { marketplace: 0, plugin: 0, skill: 0 };
 const report: RunReport = {
   format: 'directory-run-report',
-  schemaVersion: 13,
+  schemaVersion: 14,
   runAt: '2026-11-23T06:00:00Z',
   requests: 0,
   refused: 0,
   excluded: 0,
   discovered: { ...none, skill: 1 },
   items: { ...none, skill: 1 },
-  sources: [],
   summaries: {
     model: 'claude-haiku-5-5',
     calls: 0,

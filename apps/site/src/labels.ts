@@ -22,13 +22,11 @@ import type { ScoreBand } from './score-band.ts';
 export const kindLabels = {
   skill: msg({ id: 'kind.skill', message: 'Skill' }),
   plugin: msg({ id: 'kind.plugin', message: 'Plugin' }),
-  'mcp-server': msg({ id: 'kind.mcp-server', message: 'MCP server' }),
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const kindPluralLabels = {
   skill: msg({ id: 'kinds.skill', message: 'Skills' }),
   plugin: msg({ id: 'kinds.plugin', message: 'Plugins' }),
-  'mcp-server': msg({ id: 'kinds.mcp-server', message: 'MCP servers' }),
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const licenseClassLabels = {
@@ -276,11 +274,6 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   readMinutes: msg({ id: 'signal.readMinutes', message: 'Read time (minutes)' }),
   toolClasses: msg({ id: 'signal.toolClasses', message: 'Tool classes requested' }),
   safety: msg({ id: 'signal.safety', message: 'Safety flags' }),
-  transportDeclared: msg({ id: 'signal.transportDeclared', message: 'Declares its transport' }),
-  versionPinned: msg({ id: 'signal.versionPinned', message: 'Exact package versions' }),
-  versionLabel: msg({ id: 'signal.versionLabel', message: 'Has a version' }),
-  registryActive: msg({ id: 'signal.registryActive', message: 'Active in the MCP Registry' }),
-  namespaceMatches: msg({ id: 'signal.namespaceMatches', message: 'Namespace matches the repository' }),
   manifestFields: msg({ id: 'signal.manifestFields', message: 'Manifest fields' }),
   noRootClaudeMd: msg({ id: 'signal.noRootClaudeMd', message: 'No CLAUDE.md at the plugin root' }),
   alwaysOnComponents: msg({ id: 'signal.alwaysOnComponents', message: 'Always-on components' }),

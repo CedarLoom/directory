@@ -83,6 +83,7 @@ test.describe('retired category paths return not found', () => {
     '/agent/',
     '/hook/',
     '/output-style/',
+    '/mcp-server/',
     '/catalog/gh.example-org.plugins/',
   ])
     test(`${path} shows the not-found page`, async ({ page }) => {

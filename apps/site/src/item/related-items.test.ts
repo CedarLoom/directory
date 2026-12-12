@@ -13,7 +13,7 @@ const rows = [
   row('skill', 'self', item.tags, 90),
   row('plugin', 'self', ['docs'], 10),
   row('skill', 'two-low', ['docs', 'review'], 40),
-  row('mcp-server', 'two-high', ['review', 'docs'], 80),
+  row('plugin', 'two-high', ['review', 'docs'], 80),
   row('skill', 'three', ['testing', 'docs', 'review', 'other'], 5),
   row('skill', 'repeated', ['docs', 'docs', 'docs']),
   row('plugin', 'one-unscored', ['testing']),
@@ -27,7 +27,7 @@ const rows = [
 it('lists up to 8 other items by shared tags, then score, then name', () => {
   expect(relatedItems(rows, item).map(({ kind, id }) => `${kind}/${id}`)).toEqual([
     'skill/three',
-    'mcp-server/two-high',
+    'plugin/two-high',
     'skill/two-low',
     'skill/one-top',
     'skill/one-a',

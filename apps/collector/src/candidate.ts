@@ -1,7 +1,6 @@
 import type { Pin, SourceId, SourceKind } from '@directory/contracts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
-import type { McpServerFacts } from './mcp-server-analyzer.ts';
 
 /** A marketplace that lists a plugin: its id, its repository, the `name` of its file and the name of the plugin's entry. */
 interface Install {
@@ -16,11 +15,11 @@ export type Located = Candidate & { location: GitHubLocation };
 
 /** An item a source names, before analysis: ids, names, links and facts, no third-party text. */
 export interface Candidate {
-  kind: 'marketplace' | 'plugin' | 'skill' | 'mcp-server';
+  kind: 'marketplace' | 'plugin' | 'skill';
   id: string;
   name: string;
-  links: { source?: string; homepage?: string; registry?: string };
-  /** Where the item lives on GitHub; absent for npm, archive and command sources, other hosts and an MCP server without a GitHub repository. */
+  links: { source?: string; homepage?: string };
+  /** Where the item lives on GitHub; absent for npm, archive and command sources and other hosts. */
   location?: GitHubLocation;
   /** The id of the plugin a skill belongs to. */
   container?: string;
@@ -38,8 +37,6 @@ export interface Candidate {
   entryLicense?: string;
   /** How many plugin entries a marketplace file lists, used to detect one-plugin marketplaces. */
   pluginCount?: number;
-  /** An MCP server's facts as its registry entry gives them. */
-  mcpServer?: McpServerFacts;
 }
 
 function union<T>(first: readonly T[], second: readonly T[]): T[] {

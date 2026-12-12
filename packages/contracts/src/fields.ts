@@ -5,8 +5,11 @@ import { z } from 'zod';
 // Records hold no third-party prose: every string is an id, a name, a URL, a date, a value of an own vocabulary or a
 // generated summary in the Directory's own words.
 
-const kinds = ['marketplace', 'plugin', 'skill', 'agent', 'hook', 'mcp-server', 'output-style'] as const;
-export const kind = z.enum(kinds);
+const v1Kinds = ['marketplace', 'plugin', 'skill', 'agent', 'hook', 'mcp-server', 'output-style'] as const;
+/** The kinds of the first published data, which earlier file versions, kept histories and released rubrics name. */
+export const v1Kind = z.enum(v1Kinds);
+/** The kinds the Directory writes records of. */
+export const kind = v1Kind.extract(['marketplace', 'plugin', 'skill']);
 
 export const itemId = z
   .string()

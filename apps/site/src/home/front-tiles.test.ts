@@ -211,7 +211,7 @@ test('lists every makers item, plugins first, then by name, whether it ranks or 
     [
       item('m1', { name: 'zeta', fromMakers: true }),
       item('m2', { kind: 'plugin', name: 'workflow', fromMakers: true }),
-      item('m3', { kind: 'mcp-server', name: 'alpha', fromMakers: true }),
+      item('m3', { name: 'alpha', fromMakers: true }),
       item('o1', { name: 'beta', score: 99, installs: 900 }),
     ],
     runAt,

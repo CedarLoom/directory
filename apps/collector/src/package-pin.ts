@@ -1,7 +1,7 @@
 import { npmExactSpec } from '@directory/contracts';
 
 /** An image names a tag or digest other than `latest`; the tag follows the last `/`, after any registry port. */
-export function imagePinned(identifier: string): boolean {
+function imagePinned(identifier: string): boolean {
   const image = identifier.slice(identifier.lastIndexOf('/') + 1);
   return /[:@]/.test(image) && !image.endsWith(':latest');
 }

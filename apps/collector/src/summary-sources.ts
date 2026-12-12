@@ -6,7 +6,6 @@ import type { ItemKind, ItemRecord } from './records.ts';
 const sourceFiles: Record<ItemKind, string> = {
   plugin: 'README.md',
   skill: 'SKILL.md',
-  'mcp-server': 'README.md',
 };
 
 /** Cache key for a record's summary source text, scoped by kind so a plugin and skill in one folder never collide. */

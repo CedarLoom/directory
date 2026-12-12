@@ -3,10 +3,10 @@ import type { RelatedItem } from './item/related-items.ts';
 import { loadRubric } from './method/rubrics.ts';
 
 // Lazy globs: Vite emits one chunk per file, so an item page loads its own record only.
-const records = import.meta.glob<ItemRecord>('/data/v1/records/{skill,plugin,mcp-server}/*.json', {
+const records = import.meta.glob<ItemRecord>('/data/v1/records/{skill,plugin}/*.json', {
   import: 'default',
 });
-const histories = import.meta.glob<HistoryFile>('/data/v1/history/{skill,plugin,mcp-server}/*.json', {
+const histories = import.meta.glob<HistoryFile>('/data/v1/history/{skill,plugin}/*.json', {
   import: 'default',
 });
 const popularity = import.meta.glob<PopularityFile>('/data/v1/popularity/*.json', { import: 'default' });

@@ -8,7 +8,7 @@ import { readRubricFiles } from './rubric-files.ts';
 import { checkRun, type RunFiles } from './validation.ts';
 
 const folder = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-// The site's fixture data: 22 items of every kind, each with its record, history and popularity file.
+// The site's fixture data: 10 items of each kind it lists, each with its record, history and popularity file.
 const published = await readDataFolder(folder('../../site/fixtures/data/v1'));
 const publishedIndex = published.get('index.json');
 const { rubrics, lock } = await readRubricFiles(folder('../../../rubrics'));
@@ -24,7 +24,7 @@ const indexRows = z.looseObject({ items: z.array(z.looseObject({ kind: z.string(
 const fixtureIndex = indexRows.parse(JSON.parse(publishedIndex ?? ''));
 
 /** The fixture items of each kind as the run report counts them. */
-const fixtureCounts = { marketplace: 3, plugin: 3, skill: 4, agent: 3, hook: 3, 'mcp-server': 3, 'output-style': 3 };
+const fixtureCounts = { marketplace: 3, plugin: 3, skill: 4 };
 
 /** The check of a run of these files, with the fixture counts in its report unless `reportedItems` is given. */
 const check = (files: Partial<RunFiles> = {}) =>
@@ -73,13 +73,23 @@ const skillPath = 'records/skill/gh.example-org.skills.pdf-forms.json';
 
 it('accepts a run that produced the published files', () => expect(refusals()).toEqual([]));
 
+// The published index of a run that still listed MCP servers, a kind the Directory no longer writes records of.
+const servers = ['io.github.example-org.weather', 'io.github.acme-labs.issue-tracker', 'io.github.db-folks.postgres'];
 const noMcpServers = {
-  candidate: candidate(indexWithout([16, 17, 18])),
-  reportedItems: { ...fixtureCounts, 'mcp-server': 0 },
+  publishedIndex: JSON.stringify({
+    ...fixtureIndex,
+    items: [...fixtureIndex.items, ...servers.map((id) => ({ id, kind: 'mcp-server' }))],
+  }),
 };
 
 it('refuses a run in which every published MCP server vanished', () =>
   expect(refusals(noMcpServers)).toEqual(['index.json: all 3 published mcp-server items vanished']));
+
+it('accepts the removal of every published MCP server when the removals of that kind are allowed', () =>
+  expect(check({ ...noMcpServers, allowRemovals: new Set(['mcp-server']) })).toEqual({
+    refused: [],
+    accepted: ['index.json: all 3 published mcp-server items vanished'],
+  }));
 
 it('accepts a run in which one of the 4 published skills vanished, 25 percent but within the floor', () =>
   expect(refusals({ candidate: candidate(indexWithout([6])), reportedItems: { ...fixtureCounts, skill: 3 } })).toEqual(
@@ -100,10 +110,6 @@ it.each([1, 2])('refuses a run that emptied a kind of %i published skills', (cou
         marketplace: 240,
         plugin: 0,
         skill: 0,
-        agent: 0,
-        hook: 0,
-        'mcp-server': 0,
-        'output-style': 0,
       },
       publishedIndex: copies(count, 240).get('index.json'),
     }),
@@ -118,10 +124,6 @@ const sixtyToOne = {
     marketplace: 240,
     plugin: 0,
     skill: 1,
-    agent: 0,
-    hook: 0,
-    'mcp-server': 0,
-    'output-style': 0,
   },
   publishedIndex: copies(60, 240).get('index.json'),
 };
@@ -138,9 +140,9 @@ it('accepts a kind that fell from 60 items to 1 when its removals are allowed, a
   }));
 
 it('refuses a run report whose item counts differ from the index', () =>
-  expect(refusals({ reportedItems: { ...fixtureCounts, skill: 5, hook: 2 } })).toEqual([
+  expect(refusals({ reportedItems: { ...fixtureCounts, plugin: 2, skill: 5 } })).toEqual([
+    'index.json: 3 plugin items, the run report counts 2',
     'index.json: 4 skill items, the run report counts 5',
-    'index.json: 3 hook items, the run report counts 2',
   ]));
 
 // The published index with a key its contract does not know, as one written under another contract version holds.
@@ -165,9 +167,9 @@ it('refuses a record at a path its kind and id do not name, and an index row wit
 
 it('refuses a run that lacks a slice of the index or whose slice differs from the index rows it names', () => {
   const files = candidate({ 'tags/docs.json': published.get('tags/review.json') ?? '' });
-  files.delete('kinds/hook.json');
+  files.delete('kinds/plugin.json');
   expect(refusals({ candidate: files })).toEqual([
-    'kinds/hook.json: missing',
+    'kinds/plugin.json: missing',
     'tags/docs.json: differs from the rows of index.json it names',
   ]);
 });
@@ -201,3 +203,8 @@ it('refuses meta.json in a run and a record with a free-text field', () =>
     'records/skill/gh.example-org.skills.pdf-forms.json: value unrecognized_keys',
     'meta.json: written by publish, never by a run',
   ]));
+
+it('refuses a record of a kind the Directory no longer writes records of', () =>
+  expect(refusals({ candidate: candidate({ 'records/mcp-server/io.github.example-org.weather.json': '{}' }) })).toEqual(
+    ['records/mcp-server/io.github.example-org.weather.json: not a file of the data layout'],
+  ));
