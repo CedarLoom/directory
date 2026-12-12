@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/CedarLoom/directory/compare/v0.8.0...v0.9.0) (2026-12-12)
+
+
+### Features
+
+* reuse the summaries of a failed refresh with collect --summaries-from ([#277](https://github.com/CedarLoom/directory/issues/277)) ([5f18988](https://github.com/CedarLoom/directory/commit/5f18988df938265376e856248dba92c6336d810a))
+
+
+### Bug Fixes
+
+* reuse a skill summary of the chosen model from --summaries-from over the last run's of another model ([#279](https://github.com/CedarLoom/directory/issues/279)) ([41e2948](https://github.com/CedarLoom/directory/commit/41e294838e021fde3106c77814e8aa9244477cc3))
+
 ## [0.8.0](https://github.com/CedarLoom/directory/compare/v0.7.0...v0.8.0) (2026-12-12)
 
 
