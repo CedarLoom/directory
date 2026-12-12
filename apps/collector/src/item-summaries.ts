@@ -441,13 +441,14 @@ function unchanged(
 
 /** The record from `unchanged` with the last run's outcome, else with that of `summariesFrom`. */
 function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Previous, sourceHash: string) {
-  const { summariesFrom } = step;
-  return (
-    unchanged(step, record, before, sourceHash) ??
-    (summariesFrom === undefined
-      ? undefined
-      : unchanged(step, record, previousOutcome(summariesFrom, record), sourceHash))
-  );
+  const here = unchanged(step, record, before, sourceHash);
+  if (here !== undefined || step.summariesFrom === undefined) return here;
+  const there = previousOutcome(step.summariesFrom, record);
+  // A dropped answer there keeps the last run's summary of the same texts, as a new dropped answer would.
+  const { summary, fit, review, conflicted } = before;
+  const kept =
+    sameTexts(before, sourceHash).summary === undefined ? there : { ...there, summary, fit, review, conflicted };
+  return unchanged(step, record, kept, sourceHash);
 }
 
 /** What the model reads of an item: its own text cut to the input cap and its repository's description. */

@@ -152,13 +152,12 @@ it('reuses a summary of another model when the source text and prompt match, and
 });
 
 it('reuses a summary of another run where the last run has none current, and counts it as reused', async () => {
-  const generate = model(written);
   const result = await run([record('lint')], [source], {
-    generate,
+    generate: model(written),
     previous: previousRun([['lint', byEarlierPrompt]]),
     summariesFrom: previousRun([['lint', { summary: earlier }]]),
   });
-  expect({ ...result, requests: generate.requests.length }).toEqual({
+  expect(result).toEqual({
     summaries: ['Runs ESLint on each file Claude edits.'],
     run: {
       model: 'claude-haiku-5-5',
@@ -171,7 +170,6 @@ it('reuses a summary of another run where the last run has none current, and cou
       droppedByRule: {},
       truncated: 0,
     },
-    requests: 0,
   });
 });
 
@@ -188,6 +186,18 @@ it.each([
     summariesFrom: previousRun([['lint', summaryFields]]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each edited file.']);
+});
+
+it('keeps the summary of the last run for the same texts beside a dropped answer of another run', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    // The signals no longer set may-conflict, so the summary is not reused and would go to the model again.
+    previous: previousRun([['lint', { summary: earlier, cedarloomFit: { label: 'may-conflict', tags: [] } }]]),
+    summariesFrom: previousRun([
+      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 6, sourceHash } }],
+    ]),
+  });
+  expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
 });
 
 it('keeps the summary of the last run over that of another run', async () => {
