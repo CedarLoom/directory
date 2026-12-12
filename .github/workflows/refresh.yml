@@ -35,7 +35,7 @@ jobs:
     # The request caps allow 2,810 requests at one a second, plus the waits of the retries; the summary step starts no
     # request after SUMMARY_MAX_MINUTES (60 when unset) and so ends within 65, after sources of about 20.
     timeout-minutes: 120
-    # Holds EXCLUSIONS_KEY and GEMINI_API_KEY.
+    # Holds EXCLUSIONS_KEY, GEMINI_API_KEY and ANTHROPIC_API_KEY.
     environment: refresh
     permissions:
       contents: read
@@ -67,9 +67,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EXCLUSIONS_KEY: ${{ secrets.EXCLUSIONS_KEY }}
-          # Turns on the item summaries; without it, each record keeps its last summary.
+          # The key of the SUMMARY_MODEL's provider turns on the item summaries; without it, each record keeps its last
+          # summary.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Picks the Gemini model unless the repository variable overrides it.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Picks the Gemini model unless the repository variable overrides it, as claude-haiku-5-5 does.
           SUMMARY_MODEL: ${{ vars.SUMMARY_MODEL || 'gemini-3.1-flash-lite' }}
           # Optional; an unset variable reaches the collector as an empty value, which keeps its default.
           SUMMARY_MAX_CALLS: ${{ vars.SUMMARY_MAX_CALLS }}

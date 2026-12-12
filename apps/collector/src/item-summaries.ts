@@ -125,7 +125,7 @@ const checkNames: Record<keyof Checks, string> = {
   toolAccess: 'tool access',
 };
 const checkNamePattern = '(?:[-*]\\s+|\\d+[.)]\\s+)?\\**(when to use|steps|examples|limits|tool access)';
-const checkLine = new RegExp(`^${checkNamePattern}\\**\\s*:\\s*\\**\\s*(yes|partly|no)\\**\\s*[:.-]\\s*(.+)$`, 'i');
+const checkLine = new RegExp(`^${checkNamePattern}\\**\\s*:\\s*\\**\\s*(yes|partly|no)\\**\\s*[:.,-]\\s*(.+)$`, 'i');
 // A check name and a colon, which no summary text holds, keep a line out of the summary though the rest is unreadable.
 const checkStart = new RegExp(`^${checkNamePattern}\\**\\s*:`, 'i');
 // The first line is the summary, whatever it holds.
