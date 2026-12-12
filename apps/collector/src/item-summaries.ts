@@ -444,10 +444,12 @@ function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Pre
   const here = unchanged(step, record, before, sourceHash);
   if (here !== undefined || step.summariesFrom === undefined) return here;
   const there = previousOutcome(step.summariesFrom, record);
-  // A dropped answer there keeps the last run's summary of the same texts, as a new dropped answer would.
+  // Without a reusable summary there, its dropped answer keeps the last run's summary of the same texts, as a new one would.
   const { summary, fit, review, conflicted } = before;
-  const outcome =
-    sameTexts(before, sourceHash).summary === undefined ? there : { ...there, summary, fit, review, conflicted };
+  const keep =
+    sameTexts(before, sourceHash).summary !== undefined &&
+    reusable(record, there, sourceHash, step.settings.model) === undefined;
+  const outcome = keep ? { ...there, summary, fit, review, conflicted } : there;
   return unchanged(step, record, outcome, sourceHash);
 }
 

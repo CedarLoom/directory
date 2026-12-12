@@ -200,6 +200,24 @@ it('keeps the summary of the last run for the same texts beside a dropped answer
   expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
 });
 
+it('reuses the summary of another run by the chosen model where the last run holds one of another model', async () => {
+  const skill: ItemRecord = { ...record('lint'), kind: 'skill' };
+  const skillRun = (summary: object) =>
+    new Map([[`records/skill/${skill.id}.json`, JSON.stringify({ ...skill.value, summary })]]);
+  const result = await summarize([skill], {
+    settings: { generate: model(written), model: 'claude-haiku-5-5', maxCalls: 50, maxMinutes: 60, now: () => 0 },
+    previous: skillRun({ ...earlier, model: 'gemini-3.1-flash-lite' }),
+    summariesFrom: skillRun(earlier),
+    generatedAt: '2026-12-01T06:00:00Z',
+    readSources: async () => [source],
+    describe: () => undefined,
+    readCapabilities,
+    log: () => undefined,
+  });
+  expect(result.records.map(({ value }) => value.summary?.model)).toEqual(['claude-haiku-5-5']);
+  expect(result.run.reused).toBe(1);
+});
+
 it('keeps the summary of the last run over that of another run', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),
