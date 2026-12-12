@@ -66,7 +66,8 @@
     "claude-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a standalone commit step, while CedarLoom handles commits only inside its wider build and pull request flow.",
     "tags": []
   },
   "score": {
@@ -224,6 +225,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-03-31",
+  "summary": {
+    "text": "Creates a single git commit from the current changes by reading the status, diff, branch and recent commits, then writing a short message that explains why, in the repository's usual style.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "0013ed152348433bb4f1dd37da734e8bc0dd790a04439637a539e26bccf5e708",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "It says to make one commit from current changes but names no trigger phrases or exclusions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives context gathering followed by drafting a message, staging files and committing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows a commit command template but no sample message."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It forbids amending, skipping hooks, editing git config and committing likely secrets."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits shell access to git add, git status and git commit."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

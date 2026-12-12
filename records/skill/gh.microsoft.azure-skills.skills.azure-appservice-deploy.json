@@ -61,7 +61,8 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds deployment to Azure hosting, beside CedarLoom's flow that opens pull requests and fixes failed checks.",
     "tags": []
   },
   "score": {
@@ -213,6 +214,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-08",
+  "summary": {
+    "text": "Deploys code-only Python, Node, Java, PHP and dotnet apps to Linux Azure App Service, creating the resource group, plan and web app when missing. It follows a fixed workflow, then prints a post-deploy message and ends.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "1bf4b3c3022b4f0d33d964c4f7818b04a363ab2d663c88b709ab286a1e594085",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists frameworks to use it for and says not to use it for infrastructure as code."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an eight step workflow from context and framework detection to deploy and a final message."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows runtime and deploy command fragments, but no full worked example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets hard rules, such as no post-deploy probing and no deprecated command, and lists out of scope hosts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It uses Azure MCP tools and the command line for deployment, which fits but is broad."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

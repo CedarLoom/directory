@@ -66,7 +66,8 @@
     "india"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Covers Indian compliance fact lookup, a domain that none of the CedarLoom capabilities touch.",
     "tags": []
   },
   "score": {
@@ -268,6 +269,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-09-21",
+  "summary": {
+    "text": "Looks up Indian compliance facts such as due dates, rates, thresholds and late fees in a sourced knowledge base before answering, then lays out the answer as verdict, workings, rule and source with the capture date.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "782d4ffbdd9cd1f1f30679a81440e80395089e2b0e57d2ec73e8dc0d12895eec",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "A section says to use it before any time-sensitive fact, even when the answer seems known."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It sets an order of lookup, how to run the search, how to read facts, check age and shape the answer."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It shows sample search commands, the reply format and a worked answer to a due date question."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says to mark a fact unconfirmed when the knowledge base is weak, and to state the age of old facts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a bundled script that needs internet and may open a browser, and declares no tool list."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

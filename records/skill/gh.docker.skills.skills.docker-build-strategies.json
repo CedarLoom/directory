@@ -71,7 +71,8 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Covers container image build rules, which CedarLoom's workflow and review capabilities do not include.",
     "tags": []
   },
   "score": {
@@ -252,6 +253,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-08",
+  "summary": {
+    "text": "Gives rules for writing, reviewing and optimizing Dockerfiles, including multi-stage builds, layer caching, build secrets and SSH mounts, ignore files and non-root users. It aims to cut image size and build time.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "3a29eccf6df8449d82cf7d374b084d317aa670f638ab7050d7186e33f91abe5e",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It has sections for when to use it and when not to, such as compose wiring and first scaffolds."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered rules for stages, caching, secrets and ignore files."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes Dockerfile and build command samples for secrets, SSH and cache mounts."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists when not to use it and warns about credentials leaking into layers and logs."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only file edits and Docker build commands, and leaves SSH agent setup to the user."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

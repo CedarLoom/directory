@@ -64,7 +64,8 @@
     "token-optimization"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter.",
     "tags": []
   },
   "score": {
@@ -202,6 +203,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-09-27",
+  "summary": {
+    "text": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "75e1ea249ca7f59c8986d6c335047abec090ec6166c43bf715e4fc8a5ab8ceb0",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says to use it when adding or editing a skill or agent or before a pull request touching plugins."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A four step process finds the files, checks each skill and agent and reports issues grouped by file."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no worked input and output examples, only rules and a pairing note."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says never to auto fix invocation settings or descriptions and to confirm edits first."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only file search and edits, with confirmation before changes."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

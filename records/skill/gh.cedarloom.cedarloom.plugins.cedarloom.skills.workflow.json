@@ -219,6 +219,39 @@
       }
     ]
   },
+  "summary": {
+    "text": "Picks a flow for a task by its risk class, with a default build, review, fix and pull request flow for routine and elevated changes, a critical flow, and routes for research, docs passes and batches.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "f39e883c2bda4b230da42add2541c567d7e6ab2b4790be537e318f69b77bf328",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It says to use it before the first edit, before issue or pull request work and before research with several items."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Five numbered steps cover classify, build, review once, fix and pull request, with a batch variant."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It describes the risk line format, but has no sample task run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It caps fix rounds at two, says to stop on GitHub 403 or 429 answers and bars retry loops."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a text script, git and subagents, and declares no tool list."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

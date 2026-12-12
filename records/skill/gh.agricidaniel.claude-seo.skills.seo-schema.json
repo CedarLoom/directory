@@ -64,7 +64,8 @@
     "seo"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Covers structured data markup for search, which none of the CedarLoom capabilities address.",
     "tags": []
   },
   "score": {
@@ -227,6 +228,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-01",
+  "summary": {
+    "text": "Detects, validates and generates JSON-LD structured data for a page, flags missing fields and retired rich result types, and writes a report with ready-to-use snippets.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "0cb21c81e702bfdb12ba40f5b82a6f10a995230210d8229198c1f310a503f1f9",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It says to use it only when structured data or rich-result markup is requested."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lists detection, validation and generation steps, ending with validation of the output before it is presented."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes JSON-LD templates for Organization, LocalBusiness and Article, plus an output table layout."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists retired and still supported types and an error table for unreachable pages, bad syntax and missing markup."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a bundled script and fetches page content, but declares no tool list to bound that."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

@@ -66,7 +66,8 @@
     "india"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Covers Indian tax filing work, a domain that none of the CedarLoom capabilities touch.",
     "tags": []
   },
   "score": {
@@ -238,6 +239,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-09-21",
+  "summary": {
+    "text": "Builds the GST annual return and its reconciliation statement for one tax number and year, tying books to monthly returns, explaining differences and preparing a handover for the accountant who signs.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "da8c036f8310ef03b5319743bd93bcf963a92f48cfa25aa1e72e50e9d76c2985",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists annual return, reconciliation and table questions for a given tax number and year."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Seven numbered steps run from fixing the year through collection, table rebuilds and reconciliation to the handover."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives a table of common problem areas and a file naming pattern, but no worked sample."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that a filed return cannot be revised, missed credit cannot be claimed this way and the preparer does not sign."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs Python 3, internet and a browser tool, and sends the user's file to an outside service."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

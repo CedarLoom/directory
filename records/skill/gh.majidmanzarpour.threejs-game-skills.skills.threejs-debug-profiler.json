@@ -51,7 +51,8 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds game specific debugging and frame time profiling, beside CedarLoom flows that fix failing checks on pull requests.",
     "tags": []
   },
   "score": {
@@ -189,6 +190,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-27",
+  "summary": {
+    "text": "Finds root causes of defects in Three JS browser games, such as blank canvases, bloom blackouts and loading or resize bugs, and profiles draw calls, memory, shader cost and bundle size. It follows a reproduce, fix and retest routine.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "b740dfe939aac4ba2843b934bcd74961476e4590f200ce0681bf255eb7ce6e29",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It says to use it when diagnosing defects or optimizing frame times, and not for new features."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives reproduce, fix and retest steps and a baseline, change and re-measure profiling loop."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no worked examples and leaves detail to a playbook."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It excludes greenfield work and asks to name residual risks, but lists few other limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for reading errors, running the game and measuring, which matches the task."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

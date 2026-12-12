@@ -59,7 +59,8 @@
     "research-tools"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds diagnosis of deep learning failures, beside CedarLoom's flow for building, reviewing and fixing code changes.",
     "tags": []
   },
   "score": {
@@ -219,6 +220,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-09-06",
+  "summary": {
+    "text": "Diagnoses training and inference failures such as tracebacks, memory errors and shape mismatches before any code is changed. It proposes the smallest fix and asks for approval before editing.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "6f8eba069b3a0d071d052226c2c7ba51842e1b2d11bcdf1fdeacba8f4fc7c90a",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists when to apply, such as a traceback or failure symptom, and when not to apply."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It says to diagnose first, propose a minimal fix and get approval, but gives no detailed procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no worked example, only a list of output files."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says no code changes by default, asks approval first and notes when a fix changes experiment meaning."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It avoids modifying code by default and requires explicit approval before any change."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

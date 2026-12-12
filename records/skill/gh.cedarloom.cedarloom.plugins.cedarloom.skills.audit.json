@@ -214,6 +214,39 @@
       }
     ]
   },
+  "summary": {
+    "text": "Audits agent instructions, docs, code or the drift between docs and code, and lists findings with file and line evidence while changing nothing. A fix mode applies the findings as cuts and diffs, each after the user agrees.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "664623636b21073b5f7dfdea1172afc5d1c8ee7e804760d47a419b5b4a8aad9f",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Its metadata says to use it on request, before cleanups or releases, and after instructions or docs grew."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Numbered steps cover scope, measuring, full reads, candidates, verification and the report."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives a report layout with placeholders, but no filled example finding."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Rules say the report changes nothing, protected text is never cut, credential files stay unopened and each finding needs evidence."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads files and git state and uses read-only subagents, but declares no tool list, and fix mode edits files after consent."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

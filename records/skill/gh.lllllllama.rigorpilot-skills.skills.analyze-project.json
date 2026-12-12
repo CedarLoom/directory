@@ -59,7 +59,8 @@
     "research-tools"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "overlaps",
+    "reason": "Like CedarLoom's audits of code it inspects a repository for problems, but it is read-only and aimed at deep learning projects.",
     "tags": []
   },
   "score": {
@@ -234,6 +235,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-09-06",
+  "summary": {
+    "text": "Reads a deep learning research repository without changing it, mapping model structure, training and inference entrypoints, configs and likely insertion points, and flagging suspicious patterns as heuristics. It writes a summary and a risk list to an analysis outputs folder.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "c7e6b249e4df737e2917510ef7822b16b1d6ae8fddd0b69b9806fa0fc76b138a",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It has explicit lists of when to apply and when not to apply it."
+      },
+      "steps": {
+        "answer": "no",
+        "reason": "It lists a purpose and outputs but no steps or procedure for the analysis."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "No examples or sample outputs are given."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A boundaries section says it never patches code and marks findings as heuristics."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It is read-mostly and runs only lightweight static inspection helpers."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

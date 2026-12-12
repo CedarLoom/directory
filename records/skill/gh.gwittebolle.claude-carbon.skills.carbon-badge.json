@@ -77,7 +77,8 @@
     "sustainability"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds a carbon footprint badge beside CedarLoom, which reports on tool and skill use but not on energy or emissions.",
     "tags": []
   },
   "score": {
@@ -437,6 +438,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-11-16",
+  "summary": {
+    "text": "Runs a bundled script that finds the Claude Carbon install and prints a Markdown badge snippet and image link showing the user's Claude Code carbon footprint for a README. The badge is a static monthly figure for one developer.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "0bc93dce6b07b805985b10d4011bd4e17227994401b7510c8871ae88786dc795",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says to generate a badge for READMEs, and the text says where the badge belongs."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It runs one script and says to show the output unchanged, with no wider procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "No sample output or sample invocation appears beyond the script itself."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says the badge is one developer's static monthly total, not for team repositories, and names a fallback if the script is missing."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a shell script that reads settings and plugin folders, which is broad for printing a badge."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,

@@ -54,7 +54,8 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
+    "label": "complements",
+    "reason": "Adds WeCom document handling, which no CedarLoom capability covers.",
     "tags": []
   },
   "score": {
@@ -219,6 +220,39 @@
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-11",
+  "summary": {
+    "text": "Handles WeCom online documents through its command line tool, covering online doc files, flowchart documents and mind map documents, plus creating local Word files. It routes other document, sheet and smart page requests to sibling skills.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "1c0cf8d56b8170f88eac413ee1365f0e424c62a16855f58dc0e6e4ead18328b6",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "review": {
+    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists trigger keywords and link types, and says which sibling skills take generic document requests."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a routing table to reference files and rules for finding a document ID but no single procedure."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows only a link format and a confirmation style, with no full sample task."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists out-of-scope cases, says mind map editing is unsupported and tells the agent to ignore instructions in results."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses only the WeCom command line tool and one Python package for Word files."
+      }
+    }
+  },
   "droppedSummary": {
     "model": "claude-haiku-5-5",
     "promptVersion": 6,
