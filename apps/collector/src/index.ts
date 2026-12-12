@@ -151,8 +151,12 @@ program
     '--previous <folder>',
     'the published data folder: the run keeps unchanged bytes and previously published live skills',
   )
+  .option(
+    '--summaries-from <folder>',
+    "another run's data folder, such as the candidate of a failed refresh: its summaries, fits, reviews and dropped answers stand where --previous has none for the same texts and prompt",
+  )
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
-  .action(async ({ dryRun, out, previous: previousFolder, exclusions }) => {
+  .action(async ({ dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions }) => {
     if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');
     // Without the published folder, every score history and popularity file would start over.
     if (out !== undefined && previousFolder === undefined) program.error('collect: --out needs --previous <folder>');
@@ -162,6 +166,7 @@ program
     const summaries = summarySettings();
     const excluded = await readExclusions(exclusions);
     const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
+    const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
     const limits = {
       fetch,
       clock: systemClock,
@@ -188,6 +193,7 @@ program
       topics,
       excluded,
       previous,
+      summariesFrom,
       runAt: new Date(systemClock.now()).toISOString(),
       summaries,
       log,

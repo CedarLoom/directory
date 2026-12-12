@@ -58,6 +58,8 @@ export interface CollectOptions {
   excluded: Exclusions;
   /** The data files of the last run, so unchanged files keep their bytes and live skills stay listed. */
   previous: DataFiles;
+  /** The data files of another run, read for its summaries alone. */
+  summariesFrom?: DataFiles | undefined;
   /** The run's start as an ISO date-time; its date is the run date. */
   runAt: string;
   summaries: SummarySettings;
@@ -907,11 +909,12 @@ function withSummaries(
   { client, skillTexts }: Reading,
   records: readonly ItemRecord[],
   facts: ReadonlyMap<string, RepositoryFacts>,
-  { summaries, previous, runAt, log }: CollectOptions,
+  { summaries, previous, summariesFrom, runAt, log }: CollectOptions,
 ) {
   return summarize(records, {
     settings: summaries,
     previous,
+    summariesFrom,
     generatedAt: runAt,
     readSources: (items) => readSummarySources(client, items, skillTexts),
     describe: ({ location }) => facts.get(repositoryId(location))?.description,

@@ -356,6 +356,8 @@ interface SummaryStep {
   droppedByRule: Map<string, number>;
   generatedAt: string;
   log: (line: string) => void;
+  previous: DataFiles;
+  summariesFrom: DataFiles | undefined;
   /** The time after which the step starts no request. */
   deadline: number;
 }
@@ -437,6 +439,17 @@ function unchanged(
   return undefined;
 }
 
+/** The record from `unchanged` with the last run's outcome, else with that of `summariesFrom`. */
+function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Previous, sourceHash: string) {
+  const { summariesFrom } = step;
+  return (
+    unchanged(step, record, before, sourceHash) ??
+    (summariesFrom === undefined
+      ? undefined
+      : unchanged(step, record, previousOutcome(summariesFrom, record), sourceHash))
+  );
+}
+
 /** What the model reads of an item: its own text cut to the input cap and its repository's description. */
 interface Sources {
   source: string | undefined;
@@ -482,11 +495,11 @@ async function summarizeOne(
   step: SummaryStep,
   record: ItemRecord,
   { text, description }: { text: string | undefined; description: string | undefined },
-  before: Previous,
 ): Promise<ItemRecord> {
   const { settings, run } = step;
+  const before = previousOutcome(step.previous, record);
   const { sources, truncated, sourceHash } = readable(text, description);
-  const last = unchanged(step, record, before, sourceHash);
+  const last = unchangedHereOrThere(step, record, before, sourceHash);
   if (last !== undefined) return last;
   const current = { ...before, summary: stillCurrent(before.summary, sources, sourceHash) };
   const stopped = stopReason(step);
@@ -527,6 +540,8 @@ export interface SummaryOptions {
   settings: SummarySettings;
   /** The data files of the last run, whose records hold the summaries to reuse and the dropped answers. */
   previous: DataFiles;
+  /** The data files of another run, such as a failed refresh, whose current summaries and dropped answers stand where `previous` has none. */
+  summariesFrom?: DataFiles | undefined;
   /** The run's start as an ISO date-time. */
   generatedAt: string;
   /** The source text of each record, undefined where it has none: its README or its SKILL.md. */
@@ -542,14 +557,14 @@ export interface SummaryOptions {
  * Adds a summary, the model's CedarLoom fit and a skill's review to each record from its own text and its repository's description,
  * with CedarLoom's capabilities in the instructions: the last run's when these texts
  * and a reusable prompt version are unchanged, whatever model wrote it (a skill's only when the chosen model wrote it, with its review),
- * else a new one from the model, one request at a time up to the call cap and the time budget, unless the model's
+ * else the same from `summariesFrom`, else a new one from the model, one request at a time up to the call cap and the time budget, unless the model's
  * answer for the same texts was dropped before.
  * Past the cap or the budget and after a refused or failed request, the last run's summary and fit stay for a source
  * text that did not change; without an API key, whose run reads no source text, every one stays.
  */
 export async function summarize(
   records: readonly ItemRecord[],
-  { settings, previous, generatedAt, readSources, describe, readCapabilities, log }: SummaryOptions,
+  { settings, previous, summariesFrom, generatedAt, readSources, describe, readCapabilities, log }: SummaryOptions,
 ): Promise<{ records: ItemRecord[]; run: SummaryRun }> {
   const run: SummaryRun = {
     model: settings.model,
@@ -569,15 +584,16 @@ export async function summarize(
   }
   const deadline = settings.now() + settings.maxMinutes * 60_000;
   const sources = await readSources(records);
-  const droppedByRule = new Map<string, number>();
   let system: Promise<string> | undefined;
   const step: SummaryStep = {
     settings: { ...settings, generate },
     system: () => (system ??= readCapabilities().then(systemPrompt)),
     run,
-    droppedByRule,
+    droppedByRule: new Map(),
     generatedAt,
     log,
+    previous,
+    summariesFrom,
     deadline,
   };
   // One request at a time, so the call cap holds and the run stays within the rate limit.
@@ -588,12 +604,12 @@ export async function summarize(
     done.push(
       text === undefined && description === undefined
         ? record
-        : await summarizeOne(step, record, { text, description }, previousOutcome(previous, record)),
+        : await summarizeOne(step, record, { text, description }),
     );
     return done;
   }, Promise.resolve([]));
   run.droppedByRule = Object.fromEntries(
-    [...droppedByRule.entries()].toSorted(([first], [second]) => byCodeUnits(first, second)),
+    [...step.droppedByRule.entries()].toSorted(([first], [second]) => byCodeUnits(first, second)),
   );
   return { records: summarized, run };
 }

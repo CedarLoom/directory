@@ -91,6 +91,7 @@ async function run(
     maxMinutes = 60,
     now = () => 0,
     previous = new Map<string, string>(),
+    summariesFrom = new Map<string, string>(),
     descriptions = {},
     log = () => undefined,
   }: Partial<{
@@ -100,6 +101,7 @@ async function run(
     maxMinutes: number;
     now: () => number;
     previous: Map<string, string>;
+    summariesFrom: Map<string, string>;
     /** The repository description of each record, by its name. */
     descriptions: Record<string, string>;
     log: (line: string) => void;
@@ -108,6 +110,7 @@ async function run(
   const result = await summarize(records, {
     settings: { generate, model: runModel, maxCalls, maxMinutes, now },
     previous,
+    summariesFrom,
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
     describe: ({ value }) => descriptions[value.name],
@@ -146,6 +149,54 @@ it('reuses a summary of another model when the source text and prompt match, and
       truncated: 0,
     },
   });
+});
+
+it('reuses a summary of another run where the last run has none current, and counts it as reused', async () => {
+  const generate = model(written);
+  const result = await run([record('lint')], [source], {
+    generate,
+    previous: previousRun([['lint', byEarlierPrompt]]),
+    summariesFrom: previousRun([['lint', { summary: earlier }]]),
+  });
+  expect({ ...result, requests: generate.requests.length }).toEqual({
+    summaries: ['Runs ESLint on each file Claude edits.'],
+    run: {
+      model: 'claude-haiku-5-5',
+      calls: 0,
+      generated: 0,
+      gained: 0,
+      reused: 1,
+      kept: 0,
+      dropped: 0,
+      droppedByRule: {},
+      truncated: 0,
+    },
+    requests: 0,
+  });
+});
+
+it.each([
+  ['another source hash', { summary: { ...earlier, sourceHash: 'b'.repeat(64) } }],
+  ['an earlier prompt version', byEarlierPrompt],
+  [
+    'a dropped answer of an earlier prompt version',
+    { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } },
+  ],
+])('asks the model when the summary of another run has %s', async (_, summaryFields) => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    summariesFrom: previousRun([['lint', summaryFields]]),
+  });
+  expect(result.summaries).toEqual(['Runs ESLint on each edited file.']);
+});
+
+it('keeps the summary of the last run over that of another run', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    previous: previousRun([['lint', { summary: earlier }]]),
+    summariesFrom: previousRun([['lint', { summary: { ...earlier, text: 'Lints each edited file.' } }]]),
+  });
+  expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
 });
 
 it('writes a new summary when the source text changed', async () => {
