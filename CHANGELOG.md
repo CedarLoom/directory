@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.8.0](https://github.com/CedarLoom/directory/compare/v0.7.0...v0.8.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* list plugins and skills only; MCP servers, agents, hooks and output styles go ([#276](https://github.com/CedarLoom/directory/issues/276))
+
+### Features
+
+* list plugins and skills only; MCP servers, agents, hooks and output styles go ([#276](https://github.com/CedarLoom/directory/issues/276)) ([7f11bb8](https://github.com/CedarLoom/directory/commit/7f11bb87178850526040266446c2d3cf0f1fb9e9))
+
+
+### Bug Fixes
+
+* let Claude summaries think so Haiku passes the summary rules, and pass ANTHROPIC_API_KEY to the refresh ([#272](https://github.com/CedarLoom/directory/issues/272)) ([361b0f6](https://github.com/CedarLoom/directory/commit/361b0f664fb62dca0f1694e52ae21e2bf8d1045c))
+* spell out the summary rules for Haiku, replace dashes and quotation marks, and ask again only for dropped answers ([#274](https://github.com/CedarLoom/directory/issues/274)) ([8ac7432](https://github.com/CedarLoom/directory/commit/8ac7432ceebccade578fcabf0747a7791bd9f78c))
+
 ## [0.7.0](https://github.com/CedarLoom/directory/compare/v0.6.0...v0.7.0) (2026-12-11)
 
 
