@@ -27,6 +27,16 @@ export function isIndexSlice(path: string): boolean {
   return (folder === 'kinds' ? v1Kind : tag).safeParse(name).success;
 }
 
+/**
+ * A record of a kind the Directory no longer writes records of, which the published data holds until a run removes it;
+ * it has no contract.
+ */
+export function isDroppedRecord(path: string): boolean {
+  const [, folder, folderKind, id] = layoutPath.exec(path) ?? [];
+  const dropped = v1Kind.safeParse(folderKind).success && !kind.safeParse(folderKind).success;
+  return folder === 'records' && dropped && itemId.safeParse(id).success;
+}
+
 /** The contract of a record, history or popularity file by its path; undefined for a path outside the layout. */
 function itemFileContract(path: string): z.ZodType | undefined {
   const [, folder, folderKind, id] = layoutPath.exec(path) ?? [];

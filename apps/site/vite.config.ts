@@ -1,6 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
-import { dataFileContract, historyFile, indexFile, metaFile, recordContracts } from '@directory/contracts';
+import {
+  dataFileContract,
+  historyFile,
+  indexFile,
+  isDroppedRecord,
+  metaFile,
+  recordContracts,
+} from '@directory/contracts';
 import { lingui } from '@lingui/vite-plugin';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
@@ -20,6 +27,16 @@ const dataFolder = join(import.meta.dirname, 'data/v1');
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(join(dataFolder, path), 'utf8'));
+}
+
+/** Refuses a path outside the data layout and parses each used popularity file with its contract. */
+function checkLayout(paths: readonly string[], used: ReadonlySet<string>): void {
+  for (const path of paths) {
+    const contract = dataFileContract(path);
+    // No page reads a record of a kind the Directory no longer writes records of, which a run removes later.
+    if (contract === undefined && !isDroppedRecord(path)) throw new Error(`${path} is not a file of the data layout`);
+    if (used.has(path)) contract?.parse(readJson(path));
+  }
 }
 
 /**
@@ -49,11 +66,7 @@ function validatedData() {
     if (top !== undefined) summaries[`${row.kind}/${row.id}`] = top;
     tileItems.push(tileItem(row, record, history, top));
   }
-  for (const path of paths) {
-    const contract = dataFileContract(path);
-    if (contract === undefined) throw new Error(`${path} is not a file of the data layout`);
-    if (used.has(path)) contract.parse(readJson(path));
-  }
+  checkLayout(paths, used);
   const { runAt } = metaFile.parse(readJson('meta.json'));
   return {
     items,

@@ -19,6 +19,7 @@ import {
   exclusionsFile,
   historyFile,
   indexFile,
+  isDroppedRecord,
   marketplaceRecord,
   metaFile,
   pluginRecord,
@@ -488,3 +489,13 @@ it('names in meta v3 only the kinds the Directory writes records of', () => {
     metaFile.safeParse({ ...v3, schemaVersions }).error?.issues.map(({ path }) => path),
   ]).toEqual([true, [['schemaVersions']]]);
 });
+
+it('tells a record of a kind the Directory no longer writes records of from other paths', () =>
+  expect(
+    [
+      'records/mcp-server/io.github.example-org.weather.json',
+      'records/skill/gh.example-org.skills.pdf-forms.json',
+      'history/mcp-server/io.github.example-org.weather.json',
+      'records/widget/gh.example-org.widget.json',
+    ].map(isDroppedRecord),
+  ).toEqual([true, false, false, false]));
