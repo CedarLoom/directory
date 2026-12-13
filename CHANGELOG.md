@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.10.0](https://github.com/CedarLoom/directory/compare/v0.9.1...v0.10.0) (2026-12-13)
+
+
+### Features
+
+* list the plugins of the official Codex marketplace ([#293](https://github.com/CedarLoom/directory/issues/293)) ([8126581](https://github.com/CedarLoom/directory/commit/8126581c6c435e4f4921ac2d55149156c1f47071))
+* record which agents each skill and plugin works in ([#291](https://github.com/CedarLoom/directory/issues/291)) ([00cb45c](https://github.com/CedarLoom/directory/commit/00cb45c907fb2352e27d7c7ea3cdcbefb05dffe5))
+* replace the skills.sh tiles of the front page with tiles from the Directory's own data ([#282](https://github.com/CedarLoom/directory/issues/282)) ([0e60180](https://github.com/CedarLoom/directory/commit/0e601804f82ac7bc65ac059c1c866f7b2fd3e91d))
+* **site:** show the agents each item works in, with an agent filter ([#292](https://github.com/CedarLoom/directory/issues/292)) ([b3258f9](https://github.com/CedarLoom/directory/commit/b3258f9fa85bfabd00eb864a4664bd6500e53e2d))
+* **site:** take the shared top bar entry Integrations ([#290](https://github.com/CedarLoom/directory/issues/290)) ([ef04bdd](https://github.com/CedarLoom/directory/commit/ef04bddc4b5315bd19bb6e6ae4a80ccef98c9ed9))
+* **site:** take the shared top bar of Home, App, Workflow, CLI, Directory and Plugins ([#285](https://github.com/CedarLoom/directory/issues/285)) ([03caac7](https://github.com/CedarLoom/directory/commit/03caac74c51ee6b05eb0ca3d7ad86134f2c5464d))
+* **site:** take the shared top bar of Home, Workflow, CLI, App, Directory and Plugins ([#289](https://github.com/CedarLoom/directory/issues/289)) ([55e9212](https://github.com/CedarLoom/directory/commit/55e9212c082b44d60bb54d9b5e905c33cbbecf5a))
+
+
+### Bug Fixes
+
+* let the front page tiles of a short row widen to fill it ([#284](https://github.com/CedarLoom/directory/issues/284)) ([868de67](https://github.com/CedarLoom/directory/commit/868de6770cb1786f67b5b4ef444f7541a4b82ded))
+
 ## [0.9.1](https://github.com/CedarLoom/directory/compare/v0.9.0...v0.9.1) (2026-12-13)
 
 
