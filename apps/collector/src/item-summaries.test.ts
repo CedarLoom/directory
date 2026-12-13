@@ -497,6 +497,15 @@ it.each([
   expect([result.summaries, result.run.calls]).toEqual([['Runs ESLint on each edited file.'], 1]);
 });
 
+it('keeps no summary that copies the repository description beside a dropped answer', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model({ text: 'NONE' }),
+    previous: previousRun([['lint', { summary: { ...earlier, promptVersion: 2 } }]]),
+    descriptions: { lint: earlier.text },
+  });
+  expect([result.summaries, result.run.dropped]).toEqual([[undefined], 1]);
+});
+
 it('writes a summary from the repository description alone and counts it as gained', async () => {
   const generate = model(written);
   const result = await run([record('lint'), record('format')], [undefined, undefined], {

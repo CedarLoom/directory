@@ -61,7 +61,7 @@ const maxOutputTokens = 500;
 const noSummary = 'NONE';
 // Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
 const promptVersion = 6;
-// Summaries of this prompt version or later are reused while they pass today's checks; raise it to the current prompt version when every summary should be redone.
+// Summaries of this prompt version or later are reused while they pass today's checks; raise promptVersion and set this to it when every summary should be redone.
 const firstReusable = 1;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.
 const firstWithDescription = 3;
@@ -395,19 +395,18 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
 
 /** The last run's summary while it holds: from the current texts, of a reusable prompt version and passing today's checks, whatever model wrote it. */
 function reusable(record: ItemRecord, { summary, conflicted }: Previous, texts: Texts): ItemSummary | undefined {
-  const current = sameTexts({ summary }, texts);
-  if (current === undefined) return undefined;
   // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
   if (conflicted && record.value.cedarloomFit.label !== 'may-conflict') return undefined;
-  // The summary contract is checked as the record is read; an answer that repeats the description fails today's checks too.
-  const { description } = texts.sources;
-  return description !== undefined && wording(current.text) === wording(description) ? undefined : current;
+  return sameTexts({ summary }, texts);
 }
 
-/** The last run's summary from the current texts and of a reusable prompt version. */
-function sameTexts({ summary }: Pick<Previous, 'summary'>, texts: Texts) {
-  const current = stillCurrent(summary, texts.sources, texts.sourceHash);
-  return current !== undefined && current.promptVersion >= firstReusable ? current : undefined;
+/** The last run's summary from the current texts, of a reusable prompt version and passing today's checks. */
+function sameTexts({ summary }: Pick<Previous, 'summary'>, { sources, sourceHash }: Texts) {
+  const current = stillCurrent(summary, sources, sourceHash);
+  if (current === undefined || current.promptVersion < firstReusable) return undefined;
+  // The summary contract is checked as the record is read; an answer that repeats the description fails today's checks too.
+  const { description } = sources;
+  return description !== undefined && wording(current.text) === wording(description) ? undefined : current;
 }
 
 /** The last run's summary, fit and review from the current texts, which a dropped answer of another model leaves. */
