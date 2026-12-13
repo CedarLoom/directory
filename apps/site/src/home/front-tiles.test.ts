@@ -12,10 +12,7 @@ function item(id: string, fields: Partial<TileItem> = {}): TileItem {
     score: undefined,
     stars: undefined,
     starsGained30d: undefined,
-    installs: undefined,
-    installs24h: undefined,
-    hotChange24h: undefined,
-    hotRank: undefined,
+    fit: 'not-assessed',
     archived: false,
     fromMakers: false,
     flagCount: 0,
@@ -96,55 +93,85 @@ test('orders Safety watch by severity, then its count, then all flags, and leave
   ]);
 });
 
-test('moves items by 5 points or more over 30 days and leaves out a history shorter than the window', () => {
+function history(rubric: string, ...points: [string, number][]): TileItem['history'] {
+  return points.map(([date, total]) => ({ date, rubric, total }));
+}
+
+test('splits score changes of 5 points or more over 30 days into gainers and losers under one rubric version', () => {
   const tiles = frontTiles(
     [
-      item('up', {
-        history: [
-          { date: '2026-11-20', total: 70 },
-          { date: '2026-12-10', total: 77 },
-        ],
+      item('up', { history: history('3.0.0', ['2026-11-20', 70], ['2026-12-10', 77]) }),
+      item('up-more', { history: history('3.0.0', ['2026-11-01', 60], ['2026-12-30', 72]) }),
+      item('even', { history: history('3.0.0', ['2026-11-01', 60], ['2026-12-30', 65]) }),
+      item('small', { history: history('3.0.0', ['2026-11-01', 60], ['2026-12-30', 64]) }),
+      item('down', { history: history('3.0.0', ['2026-11-01', 80], ['2026-12-20', 74]) }),
+      item('down-more', { history: history('3.0.0', ['2026-10-01', 90], ['2026-12-20', 70]) }),
+      item('down-even', { history: history('3.0.0', ['2026-11-30', 50], ['2026-12-29', 45]) }),
+      item('short', { history: history('3.0.0', ['2026-12-02', 40], ['2026-12-30', 90]) }),
+      item('new-rubric', {
+        history: [...history('2.0.0', ['2026-11-01', 40]), ...history('3.0.0', ['2026-12-20', 90])],
       }),
-      item('down', {
+      item('error', {
         history: [
-          { date: '2026-12-01', total: 80 },
-          { date: '2026-12-20', total: 74 },
-        ],
-      }),
-      item('even', {
-        history: [
-          { date: '2026-11-01', total: 60 },
-          { date: '2026-12-30', total: 65 },
-        ],
-      }),
-      item('small', {
-        history: [
-          { date: '2026-11-01', total: 60 },
-          { date: '2026-12-30', total: 64 },
-        ],
-      }),
-      item('short', {
-        history: [
-          { date: '2026-12-02', total: 40 },
-          { date: '2026-12-30', total: 90 },
+          ...history('3.0.0', ['2026-11-01', 60]),
+          { date: '2026-12-30', rubric: '3.0.0', total: 95, measurementError: true },
         ],
       }),
     ],
     runAt,
   );
-  expect(tiles.movers.map((row) => [row.id, row.change])).toEqual([
-    ['up', 7],
-    ['down', -6],
-    ['even', 5],
-  ]);
+  expect({
+    gainers: tiles.gainers.map((row) => [row.id, row.change]),
+    losers: tiles.losers.map((row) => [row.id, row.change]),
+  }).toEqual({
+    gainers: [
+      ['up-more', 12],
+      ['up', 7],
+      ['even', 5],
+    ],
+    losers: [
+      ['down-more', -20],
+      ['down', -6],
+      ['down-even', -5],
+    ],
+  });
+});
+
+test('ranks Most starred by stars and Pairs well with CedarLoom by score among complementing items only', () => {
+  const tiles = frontTiles(
+    [
+      item('a', { stars: 900, score: 50, fit: 'complements' }),
+      item('b', { stars: 12_000, score: 90, fit: 'overlaps' }),
+      item('c', { stars: 40, score: 80, fit: 'complements' }),
+      item('d', { stars: 3000, score: 70, fit: 'complements' }),
+      item('e', { score: 99, fit: 'may-conflict' }),
+    ],
+    runAt,
+  );
+  expect({
+    stars: tiles.stars.map((row) => [row.id, row.stars]),
+    complements: tiles.complements.map((row) => [row.id, row.score]),
+  }).toEqual({
+    stars: [
+      ['b', 12_000],
+      ['d', 3000],
+      ['a', 900],
+      ['c', 40],
+    ],
+    complements: [
+      ['c', 80],
+      ['d', 70],
+      ['a', 50],
+    ],
+  });
 });
 
 test('lists as new the items first listed in the last 7 days once the history reaches past that window', () => {
   const items = [
-    item('old', { history: [{ date: '2026-12-24', total: 50 }] }),
-    item('a', { score: 60, history: [{ date: '2026-12-25', total: 60 }] }),
-    item('b', { score: 80, history: [{ date: '2026-12-31', total: 80 }] }),
-    item('c', { score: 70, history: [{ date: '2026-12-28', total: 70 }] }),
+    item('old', { history: [{ date: '2026-12-24', rubric: '3.0.0', total: 50 }] }),
+    item('a', { score: 60, history: [{ date: '2026-12-25', rubric: '3.0.0', total: 60 }] }),
+    item('b', { score: 80, history: [{ date: '2026-12-31', rubric: '3.0.0', total: 80 }] }),
+    item('c', { score: 70, history: [{ date: '2026-12-28', rubric: '3.0.0', total: 70 }] }),
   ];
   expect(frontTiles(items, runAt).new.map((row) => [row.id, row.listed])).toEqual([
     ['b', '2026-12-31'],
@@ -171,48 +198,13 @@ test('lists releases of the last 14 days, newest first', () => {
   ]);
 });
 
-test('ranks Popular, Trending and Hot skills one per repo, with hotRank 1 first, and omits archived or fewer than 3', () => {
-  const items = [
-    item('s1', { repo: 'r1', installs: 5000, installs24h: 400, hotChange24h: 19, hotRank: 2 }),
-    item('s1-dup', { repo: 'r1', installs: 1000, installs24h: 100, hotChange24h: 5, hotRank: 4 }),
-    item('s2', { repo: 'r2', installs: 9000, installs24h: 200, hotChange24h: 19, hotRank: 1 }),
-    item('s3', { repo: 'r3', installs: 3000, installs24h: 800, hotChange24h: 12, hotRank: 3 }),
-    item('arch', { repo: 'r4', installs: 99_999, installs24h: 9999, hotChange24h: 99, hotRank: 1, archived: true }),
-    item('plug', { kind: 'plugin', repo: 'r5', installs: 99_999, installs24h: 9999, hotChange24h: 99, hotRank: 1 }),
-  ];
-  const tiles = frontTiles(items, runAt);
-  expect({
-    popular: tiles.popularSkills.map((row) => [row.id, row.installs]),
-    trending: tiles.trendingSkills.map((row) => [row.id, row.installs24h]),
-    hot: tiles.hotSkills.map((row) => [row.id, row.change]),
-    tooFew: frontTiles(items.slice(0, 2), runAt).popularSkills,
-  }).toEqual({
-    popular: [
-      ['s2', 9000],
-      ['s1', 5000],
-      ['s3', 3000],
-    ],
-    trending: [
-      ['s3', 800],
-      ['s1', 400],
-      ['s2', 200],
-    ],
-    hot: [
-      ['s2', 19],
-      ['s1', 19],
-      ['s3', 12],
-    ],
-    tooFew: [],
-  });
-});
-
 test('lists every makers item, plugins first, then by name, whether it ranks or not', () => {
   const tiles = frontTiles(
     [
       item('m1', { name: 'zeta', fromMakers: true }),
       item('m2', { kind: 'plugin', name: 'workflow', fromMakers: true }),
       item('m3', { name: 'alpha', fromMakers: true }),
-      item('o1', { name: 'beta', score: 99, installs: 900 }),
+      item('o1', { name: 'beta', score: 99 }),
     ],
     runAt,
   );

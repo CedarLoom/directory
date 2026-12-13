@@ -11,17 +11,15 @@ export interface TileItem {
   score: number | undefined;
   stars: number | undefined;
   starsGained30d: number | undefined;
-  installs: number | undefined;
-  installs24h: number | undefined;
-  hotChange24h: number | undefined;
-  hotRank: number | undefined;
+  /** How the summary model placed the item beside CedarLoom. */
+  fit: Row['fit'];
   archived: boolean;
   fromMakers: boolean;
   flagCount: number;
   /** The most serious of the counted flags; undefined without them. */
   top: TopSeverity | undefined;
-  /** The score history, oldest first. */
-  history: readonly { date: string; total: number }[];
+  /** The score history, oldest first: one entry per change of the total or the rubric version. */
+  history: readonly { date: string; rubric: string; total: number; measurementError?: true }[];
   latestRelease: { tag: string; date: string } | undefined;
 }
 
@@ -35,15 +33,15 @@ export interface TileRow {
 /** The rows of each tile with the figures it shows; an empty list hides the tile. */
 export interface FrontTiles {
   fromMakers: TileRow[];
-  popularSkills: (TileRow & { installs: number })[];
-  trendingSkills: (TileRow & { installs24h: number })[];
-  hotSkills: (TileRow & { change: number })[];
+  top: (TileRow & { score: number })[];
+  stars: (TileRow & { stars: number })[];
+  new: (TileRow & { listed: string; score?: number })[];
+  complements: (TileRow & { score: number })[];
   rising: (TileRow & { gain: number })[];
   safety: (TileRow & { flagCount: number; top: TopSeverity })[];
-  new: (TileRow & { listed: string; score?: number })[];
-  movers: (TileRow & { change: number })[];
+  gainers: (TileRow & { change: number })[];
+  losers: (TileRow & { change: number })[];
   releases: (TileRow & { tag: string; date: string })[];
-  top: (TileRow & { score: number })[];
 }
 
 const maxRows = 6;
@@ -54,12 +52,6 @@ interface Candidate<R> {
   /** Orders the tile, highest first. */
   key: number;
   row: R;
-}
-
-function skillFields(row: Row): Pick<TileItem, 'installs' | 'installs24h' | 'hotChange24h' | 'hotRank'> {
-  if (row.kind !== 'skill')
-    return { installs: undefined, installs24h: undefined, hotChange24h: undefined, hotRank: undefined };
-  return { installs: row.installs, installs24h: row.installs24h, hotChange24h: row.hotChange24h, hotRank: row.hotRank };
 }
 
 /** What the tiles read of an item; `history` is undefined when the item has no score history file. */
@@ -78,7 +70,7 @@ export function tileItem(
     score: row.score,
     stars: row.stars,
     starsGained30d: row.starsGained30d,
-    ...skillFields(row),
+    fit: row.fit,
     archived: row.archived,
     fromMakers: row.fromMakers === true,
     flagCount: row.flagCount,
@@ -125,36 +117,6 @@ function fromMakers(items: readonly TileItem[]): FrontTiles['fromMakers'] {
     .map(ref);
 }
 
-function popularSkills(items: readonly TileItem[]): FrontTiles['popularSkills'] {
-  return tileRows(
-    items.flatMap((item) =>
-      item.kind === 'skill' && item.installs !== undefined
-        ? [{ item, key: item.installs, row: { ...ref(item), installs: item.installs } }]
-        : [],
-    ),
-  );
-}
-
-function trendingSkills(items: readonly TileItem[]): FrontTiles['trendingSkills'] {
-  return tileRows(
-    items.flatMap((item) =>
-      item.kind === 'skill' && item.installs24h !== undefined
-        ? [{ item, key: item.installs24h, row: { ...ref(item), installs24h: item.installs24h } }]
-        : [],
-    ),
-  );
-}
-
-function hotSkills(items: readonly TileItem[]): FrontTiles['hotSkills'] {
-  return tileRows(
-    items.flatMap((item) =>
-      item.kind === 'skill' && item.hotRank !== undefined && item.hotChange24h !== undefined
-        ? [{ item, key: -item.hotRank, row: { ...ref(item), change: item.hotChange24h } }]
-        : [],
-    ),
-  );
-}
-
 function rising(items: readonly TileItem[]): FrontTiles['rising'] {
   return tileRows(
     items.flatMap((item) => {
@@ -193,15 +155,23 @@ function newItems(items: readonly TileItem[], runDate: string): FrontTiles['new'
   );
 }
 
-function movers(items: readonly TileItem[], runDate: string): FrontTiles['movers'] {
+/** The score change over 30 days under one rubric version, so a new rubric moves no item; undefined without it. */
+function scoreChange(item: TileItem, runDate: string): number | undefined {
   const from = daysBefore(runDate, 30);
+  const entries = item.history.filter((entry) => entry.measurementError !== true);
+  const now = entries.at(-1);
+  // The history writes an entry only on a change, so the total in effect at the window start is the last entry before it.
+  const before = entries.findLast((entry) => entry.date <= from);
+  if (now === undefined || before === undefined || before.rubric !== now.rubric) return undefined;
+  return now.total - before.total;
+}
+
+function scoreChanges(items: readonly TileItem[], runDate: string, sign: 1 | -1): (TileRow & { change: number })[] {
   return tileRows(
     items.flatMap((item) => {
-      // The total in effect at the window start; none when the history starts later.
-      const before = item.history.findLast((entry) => entry.date <= from)?.total;
-      const now = item.history.at(-1)?.total;
-      if (before === undefined || now === undefined || Math.abs(now - before) < 5) return [];
-      return [{ item, key: Math.abs(now - before), row: { ...ref(item), change: now - before } }];
+      const change = scoreChange(item, runDate);
+      if (change === undefined || change * sign < 5) return [];
+      return [{ item, key: change * sign, row: { ...ref(item), change } }];
     }),
   );
 }
@@ -214,6 +184,24 @@ function releases(items: readonly TileItem[], runDate: string): FrontTiles['rele
       if (release === undefined || release.date <= since) return [];
       return [{ item, key: Date.parse(release.date), row: { ...ref(item), ...release } }];
     }),
+  );
+}
+
+function mostStarred(items: readonly TileItem[]): FrontTiles['stars'] {
+  return tileRows(
+    items.flatMap((item) =>
+      item.stars === undefined ? [] : [{ item, key: item.stars, row: { ...ref(item), stars: item.stars } }],
+    ),
+  );
+}
+
+function complements(items: readonly TileItem[]): FrontTiles['complements'] {
+  return tileRows(
+    items.flatMap((item) =>
+      item.fit !== 'complements' || item.score === undefined
+        ? []
+        : [{ item, key: item.score, row: { ...ref(item), score: item.score } }],
+    ),
   );
 }
 
@@ -232,14 +220,14 @@ export function frontTiles(items: readonly TileItem[], runAt: string): FrontTile
   const listed = items.filter((item) => !item.archived);
   return {
     fromMakers: fromMakers(listed),
-    popularSkills: popularSkills(listed),
-    trendingSkills: trendingSkills(listed),
-    hotSkills: hotSkills(listed),
+    top: top(listed),
+    stars: mostStarred(listed),
+    new: newItems(listed, runDate),
+    complements: complements(listed),
     rising: rising(listed),
     safety: safety(listed),
-    new: newItems(listed, runDate),
-    movers: movers(listed, runDate),
+    gainers: scoreChanges(listed, runDate, 1),
+    losers: scoreChanges(listed, runDate, -1),
     releases: releases(listed, runDate),
-    top: top(listed),
   };
 }

@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Stack, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 import type { MetaFile } from '../data-types.ts';
 import { SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { kindPluralLabels } from '../labels.ts';
@@ -92,66 +93,6 @@ function FromMakersCard({ rows }: { rows: FrontTiles['fromMakers'] }) {
   );
 }
 
-function PopularSkillsTile({ rows, dataDate }: { rows: FrontTiles['popularSkills']; dataDate: string }) {
-  const { count } = useFormats();
-  return (
-    <Tile
-      id="popular-skills"
-      title={<Trans id="home.popularSkills.title">Popular skills</Trans>}
-      scope={<Trans id="home.popularSkills.window">All-time installs on skills.sh as of {dataDate}.</Trans>}
-      rows={rows.map((row) => {
-        const installs = count(row.installs);
-        return { row, figure: <Trans id="home.popularSkills.installs">{installs} installs</Trans> };
-      })}
-      more={{
-        label: <Trans id="home.popularSkills.more">All time skills</Trans>,
-        board: 'all-time',
-        sort: 'installs.desc',
-      }}
-    />
-  );
-}
-
-function TrendingSkillsTile({ rows, dataDate }: { rows: FrontTiles['trendingSkills']; dataDate: string }) {
-  const { count } = useFormats();
-  return (
-    <Tile
-      id="trending-skills"
-      title={<Trans id="home.trendingSkills.title">Trending skills</Trans>}
-      scope={<Trans id="home.trendingSkills.window">24-hour installs on skills.sh as of {dataDate}.</Trans>}
-      rows={rows.map((row) => {
-        const installs = count(row.installs24h);
-        return { row, figure: <Trans id="home.trendingSkills.installs">{installs} / 24h</Trans> };
-      })}
-      more={{
-        label: <Trans id="home.trendingSkills.more">All trending skills</Trans>,
-        board: 'trending',
-        sort: 'installs24h.desc',
-      }}
-    />
-  );
-}
-
-function HotSkillsTile({ rows, dataDate }: { rows: FrontTiles['hotSkills']; dataDate: string }) {
-  const { signed } = useFormats();
-  return (
-    <Tile
-      id="hot-skills"
-      title={<Trans id="home.hotSkills.title">Hot skills</Trans>}
-      scope={<Trans id="home.hotSkills.window">24-hour momentum on skills.sh as of {dataDate}.</Trans>}
-      rows={rows.map((row) => {
-        const change = signed(row.change);
-        return { row, figure: <Trans id="home.hotSkills.change">{change} / 24h</Trans> };
-      })}
-      more={{
-        label: <Trans id="home.hotSkills.more">All hot skills</Trans>,
-        board: 'hot',
-        sort: 'hotRank.asc',
-      }}
-    />
-  );
-}
-
 function RisingTile({ rows, dataDate }: { rows: FrontTiles['rising']; dataDate: string }) {
   const { signed } = useFormats();
   return (
@@ -212,17 +153,61 @@ function NewTile({ rows, dataDate }: { rows: FrontTiles['new']; dataDate: string
   );
 }
 
-function MoversTile({ rows, dataDate }: { rows: FrontTiles['movers']; dataDate: string }) {
+function ScoreChangeTile({
+  id,
+  title,
+  rows,
+  dataDate,
+}: {
+  id: string;
+  title: ReactNode;
+  rows: FrontTiles['gainers'];
+  dataDate: string;
+}) {
   const { signed } = useFormats();
   return (
     <Tile
-      id="movers"
-      title={<Trans id="home.movers.title">Score movers</Trans>}
-      scope={<Trans id="home.movers.window">Score changed by 5 points or more in the 30 days to {dataDate}.</Trans>}
+      id={id}
+      title={title}
+      scope={
+        <Trans id="home.scoreChange.window">
+          Score changed by 5 points or more in the 30 days to {dataDate}, under the same rubric version.
+        </Trans>
+      }
       rows={rows.map((row) => {
         const change = signed(row.change);
-        return { row, figure: <Trans id="home.movers.change">{change} points</Trans> };
+        return { row, figure: <Trans id="home.scoreChange.change">{change} points</Trans> };
       })}
+    />
+  );
+}
+
+function StarsTile({ rows, dataDate }: { rows: FrontTiles['stars']; dataDate: string }) {
+  const { count } = useFormats();
+  return (
+    <Tile
+      id="stars"
+      title={<Trans id="home.stars.title">Most starred</Trans>}
+      scope={<Trans id="home.stars.window">GitHub stars of the item's repository on {dataDate}.</Trans>}
+      rows={rows.map((row) => {
+        const stars = count(row.stars);
+        return { row, figure: <Trans id="home.stars.count">{stars} stars</Trans> };
+      })}
+    />
+  );
+}
+
+function ComplementsTile({ rows, dataDate }: { rows: FrontTiles['complements']; dataDate: string }) {
+  return (
+    <Tile
+      id="complements"
+      title={<Trans id="home.complements.title">Pairs well with CedarLoom</Trans>}
+      scope={
+        <Trans id="home.complements.window">
+          Items the summary model labeled as complementing CedarLoom on {dataDate}, by score.
+        </Trans>
+      }
+      rows={rows.map((row) => ({ row, figure: <ScoreBadge score={row.score} /> }))}
     />
   );
 }
@@ -267,15 +252,25 @@ export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles })
         <FromMakersCard rows={fromMakers} />
       </div>
       <div className="tiles">
-        <PopularSkillsTile rows={tiles.popularSkills} dataDate={dataDate} />
-        <TrendingSkillsTile rows={tiles.trendingSkills} dataDate={dataDate} />
-        <HotSkillsTile rows={tiles.hotSkills} dataDate={dataDate} />
+        <TopTile rows={tiles.top} dataDate={dataDate} />
+        <StarsTile rows={tiles.stars} dataDate={dataDate} />
+        <NewTile rows={tiles.new} dataDate={dataDate} />
+        <ComplementsTile rows={tiles.complements} dataDate={dataDate} />
         <RisingTile rows={tiles.rising} dataDate={dataDate} />
         <SafetyTile rows={tiles.safety} dataDate={dataDate} />
-        <NewTile rows={tiles.new} dataDate={dataDate} />
-        <MoversTile rows={tiles.movers} dataDate={dataDate} />
+        <ScoreChangeTile
+          id="gainers"
+          title={<Trans id="home.gainers.title">Score gainers</Trans>}
+          rows={tiles.gainers}
+          dataDate={dataDate}
+        />
+        <ScoreChangeTile
+          id="losers"
+          title={<Trans id="home.losers.title">Score losers</Trans>}
+          rows={tiles.losers}
+          dataDate={dataDate}
+        />
         <ReleasesTile rows={tiles.releases} dataDate={dataDate} />
-        <TopTile rows={tiles.top} dataDate={dataDate} />
       </div>
     </Stack>
   );

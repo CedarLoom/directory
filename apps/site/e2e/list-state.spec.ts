@@ -166,14 +166,3 @@ test('pressed skill board button stays visually distinct from unpressed buttons 
   expect(pressed.borderWidth).not.toBe(unpressed.borderWidth);
   expect(pressed.fontWeight).not.toBe(unpressed.fontWeight);
 });
-
-test('a front-page skill tile link opens the Skills list on that board and sort', async ({ page }) => {
-  await openList(page, '/');
-  await page.getByRole('link', { name: 'All trending skills' }).click();
-  await hydrated(page);
-  await expect(page).toHaveURL(/\/skill\/\?.*board=trending/);
-  await expect(
-    page.getByRole('group', { name: 'Skill lists' }).getByRole('button', { name: 'Trending', exact: true }),
-  ).toHaveAttribute('aria-pressed', 'true');
-  await expect(sortSelect(page)).toHaveValue('installs24h.desc');
-});
