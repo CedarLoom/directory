@@ -61,8 +61,8 @@ const maxOutputTokens = 500;
 const noSummary = 'NONE';
 // Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
 const promptVersion = 6;
-// Summaries of this prompt version or later are reused; raise it to the new prompt version when every summary should be redone.
-const firstReusable = 5;
+// Summaries of this prompt version or later are reused while they pass today's checks; raise it to the current prompt version when every summary should be redone.
+const firstReusable = 1;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.
 const firstWithDescription = 3;
 
@@ -393,25 +393,28 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
   }
 }
 
-/** The last run's summary while it holds: the same texts and a reusable prompt version, its fit kept and a skill's reviewer the model. */
-function reusable(
-  record: ItemRecord,
-  { summary, conflicted }: Previous,
-  sourceHash: string,
-  model: string,
-): ItemSummary | undefined {
-  if (summary?.sourceHash !== sourceHash || summary.promptVersion < firstReusable) return undefined;
+/** The last run's summary while it holds: from the current texts, of a reusable prompt version and passing today's checks, whatever model wrote it. */
+function reusable(record: ItemRecord, { summary, conflicted }: Previous, texts: Texts): ItemSummary | undefined {
+  const current = sameTexts({ summary }, texts);
+  if (current === undefined) return undefined;
   // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
   if (conflicted && record.value.cedarloomFit.label !== 'may-conflict') return undefined;
-  // A skill's review is redone by a new model, so reviews of different models never stand as one.
-  return record.kind !== 'skill' || summary.model === model ? summary : undefined;
+  // The summary contract is checked as the record is read; an answer that repeats the description fails today's checks too.
+  const { description } = texts.sources;
+  return description !== undefined && wording(current.text) === wording(description) ? undefined : current;
 }
 
-/** The last run's summary, fit and review from the same texts and a reusable prompt version, which a dropped answer of another model leaves. */
-function sameTexts({ summary, fit, review }: Previous, sourceHash: string): Written {
-  return summary?.sourceHash === sourceHash && summary.promptVersion >= firstReusable
-    ? { summary, fit, review }
-    : { summary: undefined, fit: undefined, review: undefined };
+/** The last run's summary from the current texts and of a reusable prompt version. */
+function sameTexts({ summary }: Pick<Previous, 'summary'>, texts: Texts) {
+  const current = stillCurrent(summary, texts.sources, texts.sourceHash);
+  return current !== undefined && current.promptVersion >= firstReusable ? current : undefined;
+}
+
+/** The last run's summary, fit and review from the current texts, which a dropped answer of another model leaves. */
+function sameWritten(previous: Previous, texts: Texts): Written {
+  return sameTexts(previous, texts) === undefined
+    ? { summary: undefined, fit: undefined, review: undefined }
+    : { summary: previous.summary, fit: previous.fit, review: previous.review };
 }
 
 /** The record with the last run's summary when its texts and prompt are unchanged, or its dropped answer for the same model. */
@@ -419,38 +422,42 @@ function unchanged(
   { settings, run }: SummaryStep,
   record: ItemRecord,
   previous: Previous,
-  sourceHash: string,
+  texts: Texts,
 ): ItemRecord | undefined {
   const { fit, dropped, review } = previous;
-  const summary = reusable(record, previous, sourceHash, settings.model);
+  const summary = reusable(record, previous, texts);
   if (summary !== undefined) {
     run.reused += 1;
     return withSummary(record, { summary, fit, review });
   }
   // The same text goes to the same model and prompt only once, so an answer that keeps being dropped uses no call.
   if (
-    dropped?.sourceHash === sourceHash &&
+    dropped?.sourceHash === texts.sourceHash &&
     dropped.model === settings.model &&
     dropped.promptVersion === promptVersion
   ) {
     run.dropped += 1;
-    return withDropped(withSummary(record, sameTexts(previous, sourceHash)), dropped);
+    return withDropped(withSummary(record, sameWritten(previous, texts)), dropped);
   }
   return undefined;
 }
 
 /** The record from `unchanged` with the last run's outcome, else with that of `summariesFrom`. */
-function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Previous, sourceHash: string) {
-  const here = unchanged(step, record, before, sourceHash);
+function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Previous, texts: Texts) {
+  const here = unchanged(step, record, before, texts);
   if (here !== undefined || step.summariesFrom === undefined) return here;
   const there = previousOutcome(step.summariesFrom, record);
   // Without a reusable summary there, its dropped answer keeps the last run's summary of the same texts, as a new one would.
   const { summary, fit, review, conflicted } = before;
-  const keep =
-    sameTexts(before, sourceHash).summary !== undefined &&
-    reusable(record, there, sourceHash, step.settings.model) === undefined;
+  const keep = sameTexts(before, texts) !== undefined && reusable(record, there, texts) === undefined;
   const outcome = keep ? { ...there, summary, fit, review, conflicted } : there;
-  return unchanged(step, record, outcome, sourceHash);
+  return unchanged(step, record, outcome, texts);
+}
+
+/** What the model reads of an item and the hash of these texts. */
+interface Texts {
+  sources: Sources;
+  sourceHash: string;
 }
 
 /** What the model reads of an item: its own text cut to the input cap and its repository's description. */
@@ -502,7 +509,7 @@ async function summarizeOne(
   const { settings, run } = step;
   const before = previousOutcome(step.previous, record);
   const { sources, truncated, sourceHash } = readable(text, description);
-  const last = unchangedHereOrThere(step, record, before, sourceHash);
+  const last = unchangedHereOrThere(step, record, before, { sources, sourceHash });
   if (last !== undefined) return last;
   const current = { ...before, summary: stillCurrent(before.summary, sources, sourceHash) };
   const stopped = stopReason(step);
@@ -522,7 +529,7 @@ async function summarizeOne(
     }
     // The answer is never logged: it may echo the third-party text.
     step.log(`${record.id}: summary dropped: ${answer.dropped}`);
-    return withDropped(withSummary(record, sameTexts(before, sourceHash)), {
+    return withDropped(withSummary(record, sameWritten(before, { sources, sourceHash })), {
       model: settings.model,
       promptVersion,
       sourceHash,
@@ -559,7 +566,7 @@ export interface SummaryOptions {
 /**
  * Adds a summary, the model's CedarLoom fit and a skill's review to each record from its own text and its repository's description,
  * with CedarLoom's capabilities in the instructions: the last run's when these texts
- * and a reusable prompt version are unchanged, whatever model wrote it (a skill's only when the chosen model wrote it, with its review),
+ * are unchanged and it passes today's checks, of a reusable prompt version and whatever model wrote it (a skill's with its review),
  * else the same from `summariesFrom`, else a new one from the model, one request at a time up to the call cap and the time budget, unless the model's
  * answer for the same texts was dropped before.
  * Past the cap or the budget and after a refused or failed request, the last run's summary and fit stay for a source
