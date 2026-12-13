@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T20:12:04Z",
+    "pushedAt": "2026-12-13T17:56:26Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.31.0",
-      "date": "2026-12-12"
+      "tag": "cedarloom-v0.33.0",
+      "date": "2026-12-13"
     },
     "archived": false,
-    "headSha": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
+    "headSha": "c5b386999ba5af1d161616835785cca1f22b81ec"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "popularity": [
@@ -40,16 +40,16 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.13,
+    "starTrend": 0.12,
     "adoption": 0,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 331,
     "bodyLines": 28,
     "licenseField": false,
     "metadataTokens": 198,
-    "bodyTokens": 1161,
+    "bodyTokens": 1200,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -70,7 +70,7 @@
       "kind": "skill",
       "version": "3.3.0"
     },
-    "total": 79.52,
+    "total": 79.22,
     "parts": [
       {
         "signal": "stars",
@@ -89,7 +89,7 @@
       },
       {
         "signal": "sentiment",
-        "points": 4.5,
+        "points": 4.2,
         "max": 6
       },
       {
@@ -162,9 +162,9 @@
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a0cc57496d632f7bbba53312b069b7735edbb7fd",
-  "instructionHash": "a8a935ee7eb73ac424048f3848b98ba336b7fdd9141f8a0b751f2ed508710bc7",
+  "changedAt": "2026-12-13",
+  "ratedCommit": "c5b386999ba5af1d161616835785cca1f22b81ec",
+  "instructionHash": "68cf2afeeec8e1a6bb8109f3ad75bba3f9a24b748c1cbb1ede781d05ddda737e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -173,7 +173,7 @@
     "metadata"
   ],
   "bodyLines": 28,
-  "words": 859,
+  "words": 889,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -197,7 +197,7 @@
   },
   "tokens": {
     "metadata": 198,
-    "body": 1161
+    "body": 1200
   },
   "allowedTools": [],
   "codexSupport": true,
@@ -209,51 +209,51 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/tune",
-    "commit": "a0cc57496d632f7bbba53312b069b7735edbb7fd"
+    "commit": "c5b386999ba5af1d161616835785cca1f22b81ec"
   },
   "flagLines": [],
   "itemLastCommit": "2026-12-12",
   "sinceLastRating": {
-    "commit": "40a221547f89b85d5e5842ae009b62185a9a8c8c",
+    "commit": "a0cc57496d632f7bbba53312b069b7735edbb7fd",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 23,
-        "removed": 3,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
   "summary": {
-    "text": "Prints the watcher's weekly measures, headed by tokens per merged change, and proposes up to three changes for the owner to decide. With the improve feature on, it groups failures by cause and opens up to three draft pull requests that each replace text in one instruction file.",
-    "model": "claude-haiku-5-5",
+    "text": "This skill analyzes task metrics for CedarLoom sessions to identify performance trends and proposes specific workflow or instruction changes to address recurring failures.",
+    "model": "gemini-3.1-flash-lite",
     "promptVersion": 6,
-    "sourceHash": "2b857ff0aa641dad1ba09bf5832a5929d478f215ed47ffb2b5a460ea48fe90b7",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "sourceHash": "4367ba3cb90127fd79a0484994ee587cd2f4cd26001a06e6dac11bf8eb74e410",
+    "generatedAt": "2026-12-13T17:53:37.422Z"
   },
   "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-13T17:53:37.422Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill says it runs on request, for example once a week, and before and after a change to compare the numbers."
+        "reason": "The documentation explicitly defines usage before and after workflow changes and for routine weekly performance comparisons."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a numbered procedure for measuring, proposing, then ranking causes and opening draft pull requests."
+        "reason": "It provides a clear procedure for calculating metrics, identifying failure causes, and generating draft pull requests."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill describes its output and inputs in prose but includes no worked example of a measure, cause or pull request."
+        "reason": "It provides procedural steps but lacks concrete input and output examples to illustrate the data analysis."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The skill caps proposals at three, needs five runs per measure, merges nothing and treats failure text as data."
+        "reason": "It correctly identifies that it cannot propose changes for metrics based on fewer than five runs and restricts its modifications."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It pushes branches and opens pull requests, which its task needs, but the grant to write to the CedarLoom repository is broad."
+        "answer": "yes",
+        "reason": "It requests only the necessary access to read metrics and propose changes without executing unauthorized modifications."
       }
     }
   }
