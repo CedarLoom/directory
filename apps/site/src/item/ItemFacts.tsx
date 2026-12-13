@@ -4,10 +4,10 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import { Fragment } from 'react';
 import { codeUse } from '../code-use.ts';
-import type { ItemRecord, PopularityFile, Rubric, SkillInstalls } from '../data-types.ts';
+import type { CodingAgent, ItemRecord, PopularityFile, Rubric, SkillInstalls } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
 import { githubRepository, repositoryOfId } from '../github-repository.ts';
-import { GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
+import { AgentChips, GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
   codeUseLabels,
   fitLabels,
@@ -21,7 +21,6 @@ import {
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import './catalog.ts';
-import { worksInCodex } from './codex-support.ts';
 
 type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'plugin' | 'skill' }>['flagLines']>[number];
 
@@ -126,22 +125,16 @@ function InformationLabels({ record, rubric }: { record: ItemRecord; rubric: Rub
   );
 }
 
-/** Codex support, shown only where a file proves it, with the rule it was read by. */
-function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
+/** The coding agents the item works in, by the files it ships; nothing where the record names none. */
+function WorksIn({ agents }: { agents: readonly CodingAgent[] | undefined }) {
+  if (agents === undefined || agents.length === 0) return null;
   return (
-    <GlanceFact label={<Trans id="item.codex">Codex</Trans>}>
-      <Trans id="item.yes">yes</Trans>
+    <GlanceFact label={<Trans id="item.worksIn">Works in</Trans>}>
+      <AgentChips agents={agents} />
       <Text size="sm" c="dimmed">
-        {kind === 'plugin' ? (
-          <Trans id="item.codexPlugin">
-            The plugin ships a Codex plugin manifest: .codex-plugin/plugin.json, or a plugin.json at its root with the
-            Agent Plugins schema.
-          </Trans>
-        ) : (
-          <Trans id="item.codexSkill">
-            The SKILL.md frontmatter has a name and a description, the two fields Codex requires.
-          </Trans>
-        )}
+        <Trans id="item.worksInNote">
+          Read from the files it ships and the catalogs that list it; an agent not named may still run it.
+        </Trans>
       </Text>
     </GlanceFact>
   );
@@ -382,9 +375,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         {record.tags.length > 0 && (
           <GlanceFact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</GlanceFact>
         )}
-        {(record.kind === 'plugin' || record.kind === 'skill') && worksInCodex(record) && (
-          <CodexSupport kind={record.kind} />
-        )}
+        <WorksIn agents={record.agents} />
       </dl>
       <Flags record={record} rubric={rubric} />
       <InformationLabels record={record} rubric={rubric} />

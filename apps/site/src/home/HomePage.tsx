@@ -26,12 +26,13 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
   return (
     <Stack gap="sm">
       <Title order={1}>
-        <Trans id="home.heading">Claude Code extensions, scored</Trans>
+        <Trans id="home.heading">Skills and plugins for coding agents, scored</Trans>
       </Title>
       <Text size="lg" c="dimmed">
         <Trans id="home.lead">
-          Find skills and plugins for Claude Code, Anthropic's coding assistant. Each item has a score from 0 to 100,
-          built from public facts such as how recently it was updated, its license and risky patterns in its files.
+          Find skills and plugins for coding agents: Claude Code, Codex, Antigravity and OpenCode. Each item has a score
+          from 0 to 100, built from public facts such as how recently it was updated, its license and risky patterns in
+          its files, and names the agents it works in.
         </Trans>
       </Text>
       <Text>
@@ -39,6 +40,10 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
           Pick a kind below to see its items, highest score first, or read{' '}
           <Anchor href={`${import.meta.env.BASE_URL}method/`} underline="always">
             how the score works
+          </Anchor>{' '}
+          and{' '}
+          <Anchor href={`${import.meta.env.BASE_URL}method/#works-in-heading`} underline="always">
+            how each agent is read
           </Anchor>
           .
         </Trans>

@@ -17,7 +17,7 @@ export const Route = createRootRoute({
         name: 'description',
         content: t({
           id: 'site.description',
-          message: 'Claude Code skills and plugins, scored by an open rubric.',
+          message: 'Skills and plugins for coding agents, scored by an open rubric.',
         }),
       },
       { title: t({ id: 'site.title', message: 'CedarLoom Directory' }) },

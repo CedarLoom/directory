@@ -77,6 +77,20 @@ describe('filterRows', () => {
     expect(ids({ code: ['no-code-found'] })).toEqual(['mid-stars']);
     expect(ids({ code: ['runs-code', 'no-code-found'] })).toEqual(['few-stars', 'mid-stars']);
   });
+
+  it('keeps the rows that work in any chosen agent and drops rows without agents', () => {
+    const listed = [
+      row('both', { agents: ['claude-code', 'codex'] }),
+      row('claude', { agents: ['claude-code'] }),
+      row('open', { agents: ['claude-code', 'opencode'] }),
+      row('unread', {}),
+    ];
+    const agents = (agent: (typeof defaultSearch)['agent']) =>
+      filterRows(listed, { ...defaultSearch, agent }, runAt, {}).map((match) => match.id);
+    expect(agents(['codex'])).toEqual(['both']);
+    expect(agents(['codex', 'opencode'])).toEqual(['both', 'open']);
+    expect(agents([])).toEqual(['both', 'claude', 'open', 'unread']);
+  });
 });
 
 describe('filterRows skill boards', () => {
