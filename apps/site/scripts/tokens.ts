@@ -3,7 +3,7 @@ import { colorsTuple } from '@mantine/core';
 import { z } from 'zod';
 
 // The one place that pins the shared CedarLoom design files: raise it to take a newer version of them.
-const brandCommit = '5e2d9fb545e80182ed92d5f4860badf96e1fb11b';
+const brandCommit = '28809c1acf88f57d3412acff97584afb1d00fcbc';
 const brand = `https://raw.githubusercontent.com/CedarLoom/cedarloom/${brandCommit}/brand/`;
 const root = new URL('../', import.meta.url);
 
