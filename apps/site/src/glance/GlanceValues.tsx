@@ -2,9 +2,11 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Text } from '@mantine/core';
 import { CircleAlert, Info, type LucideIcon, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
+import type { CodingAgent } from '../data-types.ts';
 import type { FlagSeverity, TopSeverity } from '../flag-severity.ts';
 import { scoreBandLabels, severityCountLabels } from '../labels.ts';
 import { scoreBand } from '../score-band.ts';
+import { agentNames } from '../vocabulary.ts';
 
 /** A label and its value in a list of facts, `<dl>`. */
 export function GlanceFact({ label, children }: { label: ReactNode; children: ReactNode }) {
@@ -13,6 +15,17 @@ export function GlanceFact({ label, children }: { label: ReactNode; children: Re
       <dt>{label}</dt>
       <dd>{children}</dd>
     </div>
+  );
+}
+
+/** The coding agents an item works in, one text chip each. */
+export function AgentChips({ agents }: { agents: readonly CodingAgent[] }) {
+  return (
+    <ul className="agent-chips" role="list">
+      {agents.map((agent) => (
+        <li key={agent}>{agentNames[agent]}</li>
+      ))}
+    </ul>
   );
 }
 

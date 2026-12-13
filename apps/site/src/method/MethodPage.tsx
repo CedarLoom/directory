@@ -132,9 +132,9 @@ function InShort() {
     <List>
       <List.Item>
         <Trans id="method.short.rubric">
-          Every item in the Directory, a skill or plugin for Claude Code, gets a score from 0 to 100. A program computes
-          it from public facts with the rubric of the item's kind: a published list of what is measured and how many
-          points each measurement is worth, shown below.
+          Every item in the Directory, a skill or plugin for coding agents, gets a score from 0 to 100. A program
+          computes it from public facts with the rubric of the item's kind: a published list of what is measured and how
+          many points each measurement is worth, shown below.
         </Trans>
       </List.Item>
       <List.Item>
@@ -202,7 +202,7 @@ function ContentFacts() {
   return (
     <section aria-labelledby="content-facts-heading">
       <Title order={2} id="content-facts-heading">
-        <Trans id="method.contentFactsHeading">What a plugin holds, code and Codex support</Trans>
+        <Trans id="method.contentFactsHeading">What a plugin holds and code</Trans>
       </Title>
       <List>
         <List.Item>
@@ -229,12 +229,51 @@ function ContentFacts() {
             scripts of its skills are not read, and its commands only for piped installs.
           </Trans>
         </List.Item>
+      </List>
+    </section>
+  );
+}
+
+/** The rule by which each coding agent is named under Works in, with the agent's docs. */
+function WorksIn() {
+  return (
+    <section aria-labelledby="works-in-heading">
+      <Title order={2} id="works-in-heading">
+        <Trans id="method.worksInHeading">Works in: the coding agents</Trans>
+      </Title>
+      <Text>
+        <Trans id="method.worksIn.intro">
+          Each skill and plugin names the coding agents it works in, read from the files it ships. One item stays one
+          entry, however many agents it works in. Nothing is installed or run, so an agent not named may still run the
+          item.
+        </Trans>
+      </Text>
+      <List>
         <List.Item>
-          <Trans id="method.contentFacts.codex">
-            Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, or a plugin.json at
-            its root with the Agent Plugins schema, and a skill whose SKILL.md frontmatter has a name and a description,
-            the two fields Codex requires. Nothing is installed or run, so an item without this fact may still work in
-            Codex.
+          <Trans id="method.worksIn.claudeCode">
+            Claude Code: every skill, and a plugin that a Claude Code plugin catalog lists (
+            <ExternalLink href="https://code.claude.com/docs/en/plugins">Claude Code docs</ExternalLink>).
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.worksIn.codex">
+            Codex: a skill whose SKILL.md frontmatter has a name and a description, the two fields Codex asks for, and a
+            plugin whose folder holds .codex-plugin/plugin.json or a plugin.json at its root with the Agent Plugins
+            schema (<ExternalLink href="https://developers.openai.com/codex/plugins/build/">Codex docs</ExternalLink>).
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.worksIn.antigravity">
+            Antigravity: a skill whose SKILL.md frontmatter has a description, by which Antigravity offers the skill to
+            the model, and a plugin whose folder holds .antigravity-plugin/plugin.json (
+            <ExternalLink href="https://antigravity.google/docs/build-plugins/">Antigravity docs</ExternalLink>).
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.worksIn.opencode">
+            OpenCode: a skill whose SKILL.md frontmatter has a description, as OpenCode offers no skill without one to
+            the model (<ExternalLink href="https://opencode.ai/docs/skills">OpenCode docs</ExternalLink>). Plugins are
+            not read for OpenCode.
           </Trans>
         </List.Item>
       </List>
@@ -669,6 +708,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <Sources meta={meta} />
       <Rubrics rubrics={rubrics} />
       <ContentFacts />
+      <WorksIn />
       <ReadTimeAndInstructions />
       <NotMeasured />
       <OwnInterest />

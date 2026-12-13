@@ -51,6 +51,8 @@ export function filterRows(
     (row) => matchesBoard(row, filters.board),
     (row) => matchesText(row, filters.q),
     (row) => filters.tag === '' || row.tags.includes(filters.tag),
+    // A row without agents, from an index before schemaVersion 4, fails any choice.
+    (row) => filters.agent.length === 0 || filters.agent.some((agent) => row.agents?.includes(agent) === true),
     (row) => oneOf(filters.license, row.licenseClass),
     (row) => oneOf(filters.maintenance, maintenanceOf(row, runAt)),
     // A row without a code use fails any choice.
