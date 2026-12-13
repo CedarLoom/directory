@@ -108,10 +108,10 @@ function Places() {
   return (
     <Text>
       <Trans id="method.places">
-        Skills grow up to 2,000 places. Previously listed skills stay while they remain live on GitHub and are not
-        excluded. Each daily run reads the public All time, Trending and Hot lists on skills.sh and adds up to 100 new
-        skills across all three lists, and fills up to 300 baseline places in turns by repository stars when fewer than
-        300 skills stay from earlier runs.
+        Skills grow up to 2,000 places. A listed skill stays while it is live on GitHub and not excluded. Each daily run
+        reads the public All time, Trending and Hot lists on skills.sh and adds up to 100 new skills across all three
+        lists, and fills up to 300 baseline places in turns by repository stars when fewer than 300 skills stay from
+        earlier runs.
       </Trans>
     </Text>
   );
@@ -299,9 +299,9 @@ function ReadTimeAndInstructions() {
             rounded up to whole minutes. A word is a run of characters between blanks, frontmatter included, so text
             without blanks, such as Chinese, counts low. Scripts are the readable files of the scripts folder; the files
             count adds the SKILL.md and the files of its scripts, references and assets folders, whose references are
-            not read. The tools are the tool classes its allowed-tools field names. The skill rubric from 3.3.0 on
-            scores both: full points for the read time at 5 minutes or less, none at 30, and full points for the tools
-            at one class or none, none at four.
+            not read. The tools are the tool classes its allowed-tools field names. The skill rubric scores both: full
+            points for the read time at 5 minutes or less, none at 30, and full points for the tools at one class or
+            none, none at four.
           </Trans>
         </List.Item>
         <List.Item>
@@ -573,14 +573,13 @@ function WeakenedGuardrails() {
   return (
     <Text>
       <Trans id="method.weakenedGuardrails">
-        From skill rubric 3.1.0 and plugin rubric 3.2.0 on, weakened guardrails cost 10 points: a line of a SKILL.md, of
-        a skill's script or of a plugin's skill, agent or command file that says to skip or delete tests, commit with
-        --no-verify, push with --force, turn off TLS or certificate checks, run chmod 777, allow CORS from any origin or
-        turn off auth or row-level security. A line that warns against it raises nothing: never, avoid, instead of or
-        look for in its clause or in a comment after it, or a list item or fenced code block under a lead-in such as
-        "Never run:". A script runs whatever its comments say, so in a script no word counts as a warning. Vaguer
-        wording, such as relaxing the security settings, is not matched. The item page names the file and line of the
-        first match of each line check.
+        Weakened guardrails cost 10 points: a line of a SKILL.md, of a skill's script or of a plugin's skill, agent or
+        command file that says to skip or delete tests, commit with --no-verify, push with --force, turn off TLS or
+        certificate checks, run chmod 777, allow CORS from any origin or turn off auth or row-level security. A line
+        that warns against it raises nothing: never, avoid, instead of or look for in its clause or in a comment after
+        it, or a list item or fenced code block under a lead-in such as "Never run:". A script runs whatever its
+        comments say, so in a script no word counts as a warning. Vaguer wording, such as relaxing the security
+        settings, is not matched. The item page names the file and line of the first match of each line check.
       </Trans>
     </Text>
   );
@@ -615,9 +614,9 @@ function FlagsAndLabels() {
           Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
           points, moderate below. Only patterns that hide or smuggle behavior or weaken guardrails cost points, such as
           hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions,
-          credential access, weakened guardrails and unpinned sources or MCP server packages. From plugin rubric 3.1.0
-          on, the SKILL.md of each skill of a plugin and each of its agent and command files are checked like a skill's
-          SKILL.md: a flag found there costs the plugin what it costs a skill, once however many of its files raise it.
+          credential access, weakened guardrails and unpinned sources or MCP server packages. The SKILL.md of each skill
+          of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there
+          costs the plugin what it costs a skill, once however many of its files raise it.
         </Trans>
       </Text>
       <WeakenedGuardrails />
@@ -638,11 +637,7 @@ function FlagsAndLabels() {
       </Text>
       <FileLabels />
       <Text>
-        <Trans id="method.rubricChange">
-          Skill and plugin rubrics 3.0.0 made this change. Each safety flag costs what it did before; the 5 points of
-          shipped evals went to skill safety, now 25, and to a plugin's listing in the official Anthropic catalog. The
-          score history marks the new rubric beside its first total, so that change is no measurement error.
-        </Trans>
+        <Trans id="method.rubricChange">The score history marks each new rubric version beside its first total.</Trans>
       </Text>
     </>
   );
