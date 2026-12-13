@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/CedarLoom/directory/compare/v0.9.0...v0.9.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* keep every summary that passes today's checks, whatever model or prompt wrote it ([#280](https://github.com/CedarLoom/directory/issues/280)) ([e223701](https://github.com/CedarLoom/directory/commit/e223701e261fabbfbc5f04c4a62ce5f440926b43))
+
 ## [0.9.0](https://github.com/CedarLoom/directory/compare/v0.8.0...v0.9.0) (2026-12-12)
 
 
