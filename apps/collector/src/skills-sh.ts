@@ -5,7 +5,7 @@ import { byCodeUnits } from './code-unit-order.ts';
 import { userAgent } from './github-contents.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, parseRepository, repositoryId } from './github-location.ts';
-import { type HttpClient, RequestError } from './http-client.ts';
+import { AnswerStatusError, type HttpClient, RequestError } from './http-client.ts';
 import { issueSummary } from './issue-summary.ts';
 import type { ItemRecord } from './records.ts';
 import { currentRepository, type Renames } from './repository-renames.ts';
@@ -299,6 +299,11 @@ export function matchSkillsSh(
   };
 }
 
+/** The folder that names a skill on skills.sh: the last path segment, or the repository for a skill at its root. */
+function skillFolder({ repo, path }: GitHubLocation): string {
+  return path === '' ? repo : (path.split('/').at(-1) ?? '');
+}
+
 /**
  * Maps built skill records to their skills.sh metrics, keeping at most one canonical record per `(repository, skillId)`
  * in `pathPriority` then code-unit order so mirrored copies never duplicate install counts or `hotRank`.
@@ -310,8 +315,7 @@ export function skillsShMetrics(
   const best = new Map<string, { id: string; path: string; metrics: SkillsShMetrics }>();
   for (const record of records) {
     if (record.kind !== 'skill') continue;
-    const folder = record.location.path === '' ? record.location.repo : (record.location.path.split('/').at(-1) ?? '');
-    const key = lookupKey(record.location, folder, board);
+    const key = lookupKey(record.location, skillFolder(record.location), board);
     const metrics = key === undefined ? undefined : board.metrics.get(key);
     if (key === undefined || metrics === undefined) continue;
     const seen = best.get(key);
@@ -319,6 +323,117 @@ export function skillsShMetrics(
       best.set(key, { id: record.id, path: record.location.path, metrics });
   }
   return new Map([...best.values()].map(({ id, metrics }) => [id, metrics]));
+}
+
+// A row of a repository page links a skill of the repository and ends with its install count.
+const skillRowPattern = /<a\b[^>]*\shref="\/([^"/]+)\/([^"/]+)\/([^"/?#]+)"[^>]*>([\s\S]*?)<\/a>/g;
+const spanPattern = /<span\b[^>]*>([^<]*)<\/span>/g;
+// The page shows a count as `534`, `986.4K` or `1.2M`.
+const shownCountPattern = /^(\d+(?:\.\d+)?)([KMB]?)$/;
+const countUnits: Readonly<Record<string, number>> = { '': 1, K: 1e3, M: 1e6, B: 1e9 };
+
+function shownCount(text: string, label: string): number {
+  const [, digits, unit] = shownCountPattern.exec(text.trim()) ?? [];
+  const scale = unit === undefined ? undefined : countUnits[unit];
+  if (digits === undefined || scale === undefined) throw new RequestError(`${label}: unexpected install count`);
+  return Math.round(Number(digits) * scale);
+}
+
+function decodedSkillId(segment: string, label: string): string {
+  try {
+    return decodeURIComponent(segment).toLowerCase();
+  } catch (error) {
+    throw new RequestError(`${label}: invalid skill link`, { cause: error });
+  }
+}
+
+/** The lowercase skillId and install count of a row that links a skill of the repository, else undefined. */
+function skillRow(match: RegExpExecArray, repositoryPath: string, label: string): [string, number] | undefined {
+  const [, owner = '', repo = '', skillId = '', row = ''] = match;
+  if (`/${owner}/${repo}`.toLowerCase() !== repositoryPath) return undefined;
+  const shown = [...row.matchAll(spanPattern)].at(-1)?.[1];
+  if (shown === undefined) throw new RequestError(`${label}: a skill row without an install count`);
+  return [decodedSkillId(skillId, label), shownCount(shown, label)];
+}
+
+/** The install counts a repository page shows, by lowercase skillId; a page without a skill row has changed its layout. */
+function pageInstalls(html: string, repositoryPath: string, label: string): Map<string, number> {
+  const installs = new Map<string, number>();
+  for (const match of html.matchAll(skillRowPattern)) {
+    const [id, shown] = skillRow(match, repositoryPath, label) ?? [];
+    if (id !== undefined && shown !== undefined && !installs.has(id)) installs.set(id, shown);
+  }
+  if (installs.size === 0) throw new RequestError(`${label}: no skill rows`);
+  return installs;
+}
+
+const notListed = (failure: unknown) => failure instanceof AnswerStatusError && failure.status === 404;
+
+/** The install counts of one repository's skills.sh page; empty when skills.sh has no page for the repository. */
+async function readRepositoryPage(client: HttpClient, { owner, repo }: Repository): Promise<Map<string, number>> {
+  // skills.sh redirects any other case to the lowercase path, and the client answers rather than follows a redirect.
+  const path = `/${owner}/${repo}`.toLowerCase();
+  const label = `skills.sh ${path}`;
+  try {
+    const html = await client.getText(`${baseUrl}${path}`, {
+      accept: 'text/html',
+      maxBytes: maxPageBytes,
+      label,
+      handled: notListed,
+    });
+    return pageInstalls(html, path, label);
+  } catch (error) {
+    if (notListed(error)) return new Map();
+    throw error;
+  }
+}
+
+/** The count of the skill on its repository page: its own row, the only row for a skill at the root, else 0. */
+function pageCount(location: GitHubLocation, page: ReadonlyMap<string, number>): number {
+  const own = page.get(skillFolder(location).toLowerCase());
+  if (own !== undefined) return own;
+  const [only, ...rest] = page.values();
+  return location.path === '' && only !== undefined && rest.length === 0 ? only : 0;
+}
+
+/**
+ * The installs of each skill record as its repository's skills.sh page shows them, 0 when the page does not list the
+ * skill. The first failed page read stops the reads, and the skills of that and every later repository get no count.
+ */
+export async function readSkillInstalls(
+  client: HttpClient,
+  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'location'>[],
+  log: (line: string) => void,
+): Promise<Map<string, number>> {
+  const skills = records.filter((record) => record.kind === 'skill');
+  const repositories = [...new Map(skills.map(({ location }) => [repositoryId(location), location]))].toSorted(
+    ([first], [second]) => byCodeUnits(first, second),
+  );
+  // One page at a time, so a failure leaves the later pages unrequested.
+  const { pages, failure } = await repositories.reduce<
+    Promise<{ pages: Map<string, ReadonlyMap<string, number>>; failure?: RequestError }>
+  >(
+    async (earlier, [id, location]) => {
+      const done = await earlier;
+      if (done.failure !== undefined) return done;
+      try {
+        done.pages.set(id, await readRepositoryPage(client, location));
+        return done;
+      } catch (error) {
+        if (!(error instanceof RequestError)) throw error;
+        return { ...done, failure: error };
+      }
+    },
+    Promise.resolve({ pages: new Map() }),
+  );
+  if (failure !== undefined)
+    log(`skills.sh: ${repositories.length - pages.size} repository pages unread: ${failure.message}`);
+  return new Map(
+    skills.flatMap(({ id, location }) => {
+      const page = pages.get(repositoryId(location));
+      return page === undefined ? [] : [[id, pageCount(location, page)] as const];
+    }),
+  );
 }
 
 /** Reads the public All time, Trending and Hot pages of skills.sh sequentially through its own client, without any GitHub token. */

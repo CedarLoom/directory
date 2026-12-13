@@ -30,7 +30,7 @@ import { type Assessment, pluginAssessment, skillAssessment } from './item-signa
 import { licenseFileNames, licenseOf } from './license-class.ts';
 import { isFromMakers } from './makers.ts';
 import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
-import { receptionSignals } from './reception.ts';
+import { quantizeCount, receptionSignals } from './reception.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
 import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill, readSize } from './skill-analyzer.ts';
@@ -66,6 +66,8 @@ export type RecordInput = {
   candidate: Located;
   facts: RepositoryFacts;
   starTrend?: number | undefined;
+  /** Stars gained since the newest popularity snapshot at least 30 days old; 0 while none is that old. */
+  starsGained30d?: number | undefined;
   containerLicense?: string | undefined;
   inContainerFolder?: boolean;
   folderLicenseText?: string | undefined;
@@ -113,7 +115,7 @@ function ratedCommit(ref: string, headSha: string | undefined) {
 
 /** The fields every kind shares; a release or a version label counts as a release. */
 function baseFields(
-  { candidate, facts, starTrend, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
+  { candidate, facts, starTrend, starsGained30d, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
   runDate: string,
   { signals, flags, version }: Assessment & { version?: string | undefined },
   license: Parameters<typeof licenseOf>[1] = {},
@@ -144,7 +146,10 @@ function baseFields(
     ],
     signals: {
       // Self-hosted marketplaces (same repository id) do not count as independent catalog listings.
-      ...receptionSignals(facts, candidate.listedIn.filter((listing) => listing !== repository).length, starTrend ?? 0),
+      ...receptionSignals(facts, candidate.listedIn.filter((listing) => listing !== repository).length, {
+        starTrend,
+        starsGained30d,
+      }),
       release: facts.maintenance?.latestRelease !== undefined || version !== undefined,
       ...signals,
     },
@@ -294,4 +299,10 @@ export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   const findings = skillFindings(input.text, input.scripts);
   const instructions = instructionFiles(input.text, input.scripts);
   return { ...base, value: skill(input, runDate, findings, instructions), findings, instructions };
+}
+
+/** The skill record with its skills.sh installs, scored again, as the score reads the signals. */
+export function withInstalls(record: ItemRecord, installs: number, runDate: string): ItemRecord {
+  const signals = { ...record.value.signals, installs: quantizeCount(installs) };
+  return { ...record, value: scored(skillRecord, { ...record.value, signals }, runDate) };
 }

@@ -1,5 +1,5 @@
-import { popularityFile } from '@directory/contracts';
-import { ZodError } from 'zod';
+import { count, popularityFile } from '@directory/contracts';
+import { z, ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { type DataFiles, dataFiles } from './data-files.ts';
@@ -25,10 +25,10 @@ import { withLastCommits } from './item-last-commits.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
 import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
 import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
-import { starTrend30d } from './popularity-file.ts';
+import { starsGained30d, starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
-import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
+import { buildRecord, type ItemKind, type ItemRecord, type RecordInput, withInstalls } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
 import { type Inspection, manifestPaths } from './repository-tree.ts';
@@ -38,6 +38,7 @@ import { instructionFlags } from './item-signals.ts';
 import {
   currentSkillsSh,
   matchSkillsSh,
+  readSkillInstalls,
   readSkillsSh,
   type SkillsShBoard,
   skillsShCandidateKey,
@@ -250,10 +251,15 @@ function holderOf({ id, container }: Located, { locations, licenses, shared }: C
   return location === undefined ? undefined : { location, license: licenses.get(container) };
 }
 
-function previousTrend(previous: DataFiles, repository: string, stars: number, runDate: string): number {
+/** The star trend and the star change over 30 days, from the published popularity file; 0 without one. */
+function starGrowth(previous: DataFiles, repository: string, stars: number, runDate: string) {
   const text = previous.get(`popularity/${repository}.json`);
-  if (text === undefined) return 0;
-  return starTrend30d(popularityFile.parse(JSON.parse(text)), stars, runDate);
+  if (text === undefined) return { starTrend: 0, starsGained30d: 0 };
+  const file = popularityFile.parse(JSON.parse(text));
+  return {
+    starTrend: starTrend30d(file, stars, runDate),
+    starsGained30d: starsGained30d(file, stars, runDate) ?? 0,
+  };
 }
 
 /**
@@ -269,15 +275,15 @@ function recordBuilder(runDate: string, refuse: Refuse, containers: Containers, 
       refuse(id, new Error(unreadManifest[manifest]));
       return 'refused';
     }
-    const starTrend = previousTrend(previous, repositoryId(location), input.facts.stars, runDate);
+    const growth = starGrowth(previous, repositoryId(location), input.facts.stars, runDate);
     try {
       // An item lives in its plugin's repository, so the same path is the plugin's own folder.
       return buildRecord(
         holder === undefined
-          ? { ...input, starTrend }
+          ? { ...input, ...growth }
           : {
               ...input,
-              starTrend,
+              ...growth,
               containerLicense: manifest?.license,
               inContainerFolder: holder.location.path === location.path,
             },
@@ -1211,6 +1217,14 @@ async function inspectAndSelect(
   return { all: merged.all, kept: merged.kept, built };
 }
 
+const previousSignals = z.looseObject({ signals: z.looseObject({ installs: count.optional() }) });
+
+/** The installs of the skill's published record, kept while its skills.sh page could not be read. */
+function previousInstalls(previous: DataFiles, id: string): number | undefined {
+  const text = previous.get(`records/skill/${id}.json`);
+  return text === undefined ? undefined : previousSignals.parse(JSON.parse(text)).signals.installs;
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -1230,12 +1244,18 @@ export async function collect(
     skillTexts: new Map(),
   };
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
-  const { records, run: summaries } = await withSummaries(
-    reading,
-    await withRatingChanges(client, await withLastCommits(client, built), { previous, renames }),
-    facts,
-    options,
-  );
+  // The skills.sh pages go through their own client, so they are read while GitHub and the summary model answer.
+  const [{ records: summarized, run: summaries }, installs] = await Promise.all([
+    withLastCommits(client, built)
+      .then((dated) => withRatingChanges(client, dated, { previous, renames }))
+      .then((rated) => withSummaries(reading, rated, facts, options)),
+    readSkillInstalls(options.skillsShClient, built, log),
+  ]);
+  const records = summarized.map((record) => {
+    if (record.kind !== 'skill') return record;
+    const shown = installs.get(record.id) ?? previousInstalls(previous, record.id);
+    return shown === undefined ? record : withInstalls(record, shown, runDate);
+  });
   const report = buildReport(options, {
     requests: client.requests + options.skillsShClient.requests,
     refused: counter.refused,

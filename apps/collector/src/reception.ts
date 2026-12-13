@@ -31,15 +31,16 @@ export function sentimentScore({
   return Math.round((0.5 * reactions + 0.5 * issues) * 20) / 20;
 }
 
-/** The four reception signals stored on every item record and scored by the v2 rubrics. */
+/** The reception signals stored on every item record; a star loss over 30 days counts as no gain. */
 export function receptionSignals(
   facts: RepositoryFacts,
   listedInCount: number,
-  starTrend: number,
-): Record<'stars' | 'starTrend' | 'adoption' | 'sentiment', number> {
+  { starTrend = 0, starsGained30d = 0 }: { starTrend?: number | undefined; starsGained30d?: number | undefined },
+): Record<'stars' | 'starTrend' | 'starsGained30d' | 'adoption' | 'sentiment', number> {
   return {
     stars: quantizeCount(facts.stars),
     starTrend,
+    starsGained30d: quantizeCount(starsGained30d),
     // Forks reflect hands-on reuse; independent catalog listings add peer curation weight.
     adoption: quantizeCount((facts.forks ?? 0) + listedInCount * 10),
     sentiment: sentimentScore({

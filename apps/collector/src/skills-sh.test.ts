@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import type { Located } from './candidate.ts';
 import { locationId, locationLink } from './github-location.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
-import { currentSkillsSh, matchSkillsSh, readSkillsSh, skillsShMetrics } from './skills-sh.ts';
+import { currentSkillsSh, matchSkillsSh, readSkillInstalls, readSkillsSh, skillsShMetrics } from './skills-sh.ts';
 
 /** Wraps an `initialSkills` array in a minimal Next.js RSC push script matching skills.sh HTML. */
 function ssrPage(skills: readonly unknown[]): string {
@@ -10,13 +10,14 @@ function ssrPage(skills: readonly unknown[]): string {
   return `<!doctype html><html><body><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script></body></html>`;
 }
 
-function client(pages: Readonly<Record<string, string>>) {
+/** Answers each path with its page, or with its error status; any other path answers 404. */
+function client(pages: Readonly<Record<string, string | number>>) {
   const clock = { now: () => 0, sleep: async () => undefined };
   return createHttpClient({
     fetch: async (input) => {
       const path = new URL(new Request(input).url).pathname;
-      const body = pages[path];
-      return body === undefined ? new Response(null, { status: 404 }) : new Response(body);
+      const body = pages[path] ?? 404;
+      return typeof body === 'string' ? new Response(body) : new Response(null, { status: body });
     },
     clock,
     headers: {},
@@ -194,5 +195,47 @@ it('deduplicates mirrored folders by path priority, falls back to sole root skil
       ['gh.new-org.mirror.skills.alpha', { installs: 100, installs24h: 12, hotChange24h: 8, hotRank: 1 }],
       ['gh.acme.sole-repo', { installs: 50 }],
     ],
+  });
+});
+
+function repositoryPage(path: string, rows: Readonly<Record<string, string>>): string {
+  const links = Object.entries(rows).map(
+    ([skillId, shown]) =>
+      `<a class="group" href="${path}/${skillId}"><h3>${skillId}</h3><span class="font-mono">${shown}</span></a>`,
+  );
+  return `<!doctype html><main><a href="/">Skills</a>${links.join('')}</main>`;
+}
+
+function skillAt(id: string, owner: string, repo: string, path = '') {
+  return { kind: 'skill', id, location: { owner, repo, path, ref: 'HEAD' } } as const;
+}
+
+it('reads the installs of each skill from its repository page, and no count once a page read fails', async () => {
+  const lines: string[] = [];
+  const installs = await readSkillInstalls(
+    client({
+      '/acme/a-multi': repositoryPage('/Acme/A-Multi', { Alpha: '986.4K', beta: '534' }),
+      '/acme/a-root': repositoryPage('/acme/a-root', { 'other-name': '1.2M' }),
+      '/acme/c-moved': '<!doctype html><main>Moved</main>',
+      '/acme/d-later': repositoryPage('/acme/d-later', { 'd-later': '7' }),
+    }),
+    [
+      skillAt('alpha', 'Acme', 'A-Multi', 'skills/alpha'),
+      skillAt('gamma', 'Acme', 'A-Multi', 'skills/gamma'),
+      skillAt('root', 'acme', 'a-root'),
+      skillAt('missing', 'acme', 'b-missing'),
+      skillAt('moved', 'acme', 'c-moved'),
+      skillAt('later', 'acme', 'd-later'),
+    ],
+    (line) => lines.push(line),
+  );
+  expect({ installs: [...installs.entries()], lines }).toEqual({
+    installs: [
+      ['alpha', 986_400],
+      ['gamma', 0],
+      ['root', 1_200_000],
+      ['missing', 0],
+    ],
+    lines: ['skills.sh: 2 repository pages unread: skills.sh /acme/c-moved: no skill rows'],
   });
 });
