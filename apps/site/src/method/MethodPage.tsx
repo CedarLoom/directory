@@ -202,7 +202,7 @@ function ContentFacts() {
   return (
     <section aria-labelledby="content-facts-heading">
       <Title order={2} id="content-facts-heading">
-        <Trans id="method.contentFactsHeading">What a plugin holds and code</Trans>
+        <Trans id="method.contentFactsHeading">What a plugin holds and whether it runs code</Trans>
       </Title>
       <List>
         <List.Item>
@@ -243,9 +243,9 @@ function WorksIn() {
       </Title>
       <Text>
         <Trans id="method.worksIn.intro">
-          Each skill and plugin names the coding agents it works in, read from the files it ships. One item stays one
-          entry, however many agents it works in. Nothing is installed or run, so an agent not named may still run the
-          item.
+          Each skill and plugin names the coding agents it works in, read from the files it ships and, for a plugin in
+          Claude Code, from the catalogs that list it. One item stays one entry, however many agents it works in.
+          Nothing is installed or run, so an agent not named may still run the item.
         </Trans>
       </Text>
       <List>

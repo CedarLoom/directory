@@ -132,7 +132,9 @@ function WorksIn({ agents }: { agents: readonly CodingAgent[] | undefined }) {
     <GlanceFact label={<Trans id="item.worksIn">Works in</Trans>}>
       <AgentChips agents={agents} />
       <Text size="sm" c="dimmed">
-        <Trans id="item.worksInNote">Read from the files it ships; an agent not named may still run it.</Trans>
+        <Trans id="item.worksInNote">
+          Read from the files it ships and the catalogs that list it; an agent not named may still run it.
+        </Trans>
       </Text>
     </GlanceFact>
   );
