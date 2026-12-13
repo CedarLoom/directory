@@ -388,9 +388,14 @@ async function readRepositoryPage(client: HttpClient, { owner, repo }: Repositor
   }
 }
 
-/** The count of the skill on its repository page: its own row, the only row for a skill at the root, else 0. */
-function pageCount(location: GitHubLocation, page: ReadonlyMap<string, number>): number {
-  const own = page.get(skillFolder(location).toLowerCase());
+type PagedSkill = Pick<ItemRecord, 'kind' | 'id' | 'location'> & { value: Pick<ItemRecord['value'], 'name'> };
+
+/**
+ * The count of the skill on its repository page: the row of its frontmatter name, which skills.sh lists it by, else of
+ * its folder, else the only row for a skill at the root, else 0.
+ */
+function pageCount({ location, value }: PagedSkill, page: ReadonlyMap<string, number>): number {
+  const own = page.get(value.name.toLowerCase()) ?? page.get(skillFolder(location).toLowerCase());
   if (own !== undefined) return own;
   const [only, ...rest] = page.values();
   return location.path === '' && only !== undefined && rest.length === 0 ? only : 0;
@@ -398,40 +403,37 @@ function pageCount(location: GitHubLocation, page: ReadonlyMap<string, number>):
 
 /**
  * The installs of each skill record as its repository's skills.sh page shows them, 0 when the page does not list the
- * skill. The first failed page read stops the reads, and the skills of that and every later repository get no count.
+ * skill. The skills of a page that could not be read get no count; a failed request stops the client, so the later
+ * pages go unrequested.
  */
 export async function readSkillInstalls(
   client: HttpClient,
-  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'location'>[],
+  records: readonly PagedSkill[],
   log: (line: string) => void,
+  signal: AbortSignal,
 ): Promise<Map<string, number>> {
   const skills = records.filter((record) => record.kind === 'skill');
   const repositories = [...new Map(skills.map(({ location }) => [repositoryId(location), location]))].toSorted(
     ([first], [second]) => byCodeUnits(first, second),
   );
-  // One page at a time, so a failure leaves the later pages unrequested.
-  const { pages, failure } = await repositories.reduce<
-    Promise<{ pages: Map<string, ReadonlyMap<string, number>>; failure?: RequestError }>
-  >(
-    async (earlier, [id, location]) => {
-      const done = await earlier;
-      if (done.failure !== undefined) return done;
-      try {
-        done.pages.set(id, await readRepositoryPage(client, location));
-        return done;
-      } catch (error) {
-        if (!(error instanceof RequestError)) throw error;
-        return { ...done, failure: error };
-      }
-    },
-    Promise.resolve({ pages: new Map() }),
-  );
-  if (failure !== undefined)
-    log(`skills.sh: ${repositories.length - pages.size} repository pages unread: ${failure.message}`);
+  const pages = new Map<string, ReadonlyMap<string, number>>();
+  const failures = await repositories.reduce<Promise<RequestError[]>>(async (earlier, [id, location]) => {
+    const failed = await earlier;
+    signal.throwIfAborted();
+    try {
+      pages.set(id, await readRepositoryPage(client, location));
+    } catch (error) {
+      if (!(error instanceof RequestError)) throw error;
+      failed.push(error);
+    }
+    return failed;
+  }, Promise.resolve([]));
+  const [first] = failures;
+  if (first !== undefined) log(`skills.sh: ${failures.length} repository pages unread, the first: ${first.message}`);
   return new Map(
-    skills.flatMap(({ id, location }) => {
-      const page = pages.get(repositoryId(location));
-      return page === undefined ? [] : [[id, pageCount(location, page)] as const];
+    skills.flatMap((skill) => {
+      const page = pages.get(repositoryId(skill.location));
+      return page === undefined ? [] : [[skill.id, pageCount(skill, page)] as const];
     }),
   );
 }

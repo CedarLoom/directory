@@ -1225,6 +1225,32 @@ function previousInstalls(previous: DataFiles, id: string): number | undefined {
   return text === undefined ? undefined : previousSignals.parse(JSON.parse(text)).signals.installs;
 }
 
+/**
+ * The records with their last commits, rating changes and summaries, and the skills.sh installs, which go through their
+ * own client and so are read while GitHub and the summary model answer; one failure stops the other.
+ */
+async function summarizedWithInstalls(
+  reading: Reading,
+  built: readonly ItemRecord[],
+  { facts, renames }: Awaited<ReturnType<typeof discoverRun>>,
+  options: CollectOptions,
+) {
+  const { client } = reading;
+  const failed = new AbortController();
+  try {
+    const [{ records: summarized, run: summaries }, installs] = await Promise.all([
+      withLastCommits(client, built)
+        .then((dated) => withRatingChanges(client, dated, { previous: options.previous, renames }))
+        .then((rated) => withSummaries(reading, rated, facts, options)),
+      readSkillInstalls(options.skillsShClient, built, options.log, failed.signal),
+    ]);
+    return { summarized, summaries, installs };
+  } catch (error) {
+    failed.abort();
+    throw error;
+  }
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
@@ -1235,7 +1261,7 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { board, facts, containers, renames } = discovered;
+  const { board, facts, containers } = discovered;
   const reading: Reading = {
     client,
     refuse,
@@ -1244,13 +1270,7 @@ export async function collect(
     skillTexts: new Map(),
   };
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
-  // The skills.sh pages go through their own client, so they are read while GitHub and the summary model answer.
-  const [{ records: summarized, run: summaries }, installs] = await Promise.all([
-    withLastCommits(client, built)
-      .then((dated) => withRatingChanges(client, dated, { previous, renames }))
-      .then((rated) => withSummaries(reading, rated, facts, options)),
-    readSkillInstalls(options.skillsShClient, built, log),
-  ]);
+  const { summarized, summaries, installs } = await summarizedWithInstalls(reading, built, discovered, options);
   const records = summarized.map((record) => {
     if (record.kind !== 'skill') return record;
     const shown = installs.get(record.id) ?? previousInstalls(previous, record.id);

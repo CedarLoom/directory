@@ -206,36 +206,50 @@ function repositoryPage(path: string, rows: Readonly<Record<string, string>>): s
   return `<!doctype html><main><a href="/">Skills</a>${links.join('')}</main>`;
 }
 
-function skillAt(id: string, owner: string, repo: string, path = '') {
-  return { kind: 'skill', id, location: { owner, repo, path, ref: 'HEAD' } } as const;
+function skillAt(id: string, repository: string, path = '', name = id) {
+  const [owner = '', repo = ''] = repository.split('/');
+  return { kind: 'skill', id, location: { owner, repo, path, ref: 'HEAD' }, value: { name } } as const;
 }
 
-it('reads the installs of each skill from its repository page, and no count once a page read fails', async () => {
+it('reads the installs of each skill from the row of its name or folder on its repository page, and no count for a page it could not read', async () => {
   const lines: string[] = [];
   const installs = await readSkillInstalls(
     client({
-      '/acme/a-multi': repositoryPage('/Acme/A-Multi', { Alpha: '986.4K', beta: '534' }),
+      '/acme/a-multi': repositoryPage('/Acme/A-Multi', {
+        Alpha: '986.4K',
+        beta: '534',
+        'named-delta': '2.5K',
+        delta: '0',
+      }),
       '/acme/a-root': repositoryPage('/acme/a-root', { 'other-name': '1.2M' }),
       '/acme/c-moved': '<!doctype html><main>Moved</main>',
       '/acme/d-later': repositoryPage('/acme/d-later', { 'd-later': '7' }),
+      '/acme/e-down': 500,
+      '/acme/f-unrequested': repositoryPage('/acme/f-unrequested', { 'f-unrequested': '9' }),
     }),
     [
-      skillAt('alpha', 'Acme', 'A-Multi', 'skills/alpha'),
-      skillAt('gamma', 'Acme', 'A-Multi', 'skills/gamma'),
-      skillAt('root', 'acme', 'a-root'),
-      skillAt('missing', 'acme', 'b-missing'),
-      skillAt('moved', 'acme', 'c-moved'),
-      skillAt('later', 'acme', 'd-later'),
+      skillAt('alpha', 'Acme/A-Multi', 'skills/alpha'),
+      skillAt('gamma', 'Acme/A-Multi', 'skills/gamma'),
+      skillAt('delta', 'Acme/A-Multi', 'skills/delta', 'named-delta'),
+      skillAt('root', 'acme/a-root'),
+      skillAt('missing', 'acme/b-missing'),
+      skillAt('moved', 'acme/c-moved'),
+      skillAt('later', 'acme/d-later'),
+      skillAt('down', 'acme/e-down'),
+      skillAt('unrequested', 'acme/f-unrequested'),
     ],
     (line) => lines.push(line),
+    new AbortController().signal,
   );
   expect({ installs: [...installs.entries()], lines }).toEqual({
     installs: [
       ['alpha', 986_400],
       ['gamma', 0],
+      ['delta', 2_500],
       ['root', 1_200_000],
       ['missing', 0],
+      ['later', 7],
     ],
-    lines: ['skills.sh: 2 repository pages unread: skills.sh /acme/c-moved: no skill rows'],
+    lines: ['skills.sh: 3 repository pages unread, the first: skills.sh /acme/c-moved: no skill rows'],
   });
 });
