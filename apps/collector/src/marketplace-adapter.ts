@@ -6,7 +6,7 @@ import {
   marketplaceFile,
   type SourceId,
 } from '@directory/contracts';
-import { ZodError } from 'zod';
+import { ZodError, z } from 'zod';
 import type { Candidate } from './candidate.ts';
 import { readRepositoryFile, type Repository } from './github-contents.ts';
 import {
@@ -24,16 +24,40 @@ import { jsonText } from './json-text.ts';
 import { licenseField } from './plugin-analyzer.ts';
 import type { SourceAdapter, SourceResult } from './source-adapter.ts';
 
-const marketplacePath = '.claude-plugin/marketplace.json';
 // The largest file read, the community marketplace, has about 1.6 MB.
 const marketplaceMaxBytes = 8 * 1024 * 1024;
 
-/** A marketplace file as its entries see it: the source that read it, where it lives, its id and its `name`. */
+/** Where an agent's marketplace file lives and how its entries name their plugins. */
+export interface MarketplaceFormat {
+  path: string;
+  /** The `source` of an entry in the form `classifySource` reads. */
+  source: (value: unknown) => unknown;
+  /** The marketplace is Claude Code's, whose entries `/plugin install` names. */
+  claudeCode: boolean;
+}
+
+export const claudeCodeFormat: MarketplaceFormat = {
+  path: '.claude-plugin/marketplace.json',
+  source: (value) => value,
+  claudeCode: true,
+};
+
+// A `local` source is a path from the marketplace root: https://developers.openai.com/codex/plugins/build/.
+const localSource = z.object({ source: z.literal('local'), path: z.string() });
+
+export const codexFormat: MarketplaceFormat = {
+  path: '.agents/plugins/marketplace.json',
+  source: (value) => localSource.safeParse(value).data?.path ?? value,
+  claudeCode: false,
+};
+
+/** A marketplace file as its entries see it: the source that read it, where it lives, its id, its `name` and format. */
 interface Listing {
   source: SourceId;
   marketplace: GitHubLocation;
   marketplaceId: string;
   name: string;
+  format: MarketplaceFormat;
 }
 
 /** A skill folder an entry lists, named by its folder. */
@@ -63,8 +87,9 @@ function ownLicense(value: unknown, location: GitHubLocation | undefined, listin
 /** The plugin of one entry and the skills it lists; a plugin without a location of its own is identified by its name. */
 export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   const entry = marketplaceEntry.parse(raw);
-  const source = classifySource(entry.source);
-  const location = locateSource(entry.source, source.kind, listing.marketplace);
+  const entrySource = listing.format.source(entry.source);
+  const source = classifySource(entrySource);
+  const location = locateSource(entrySource, source.kind, listing.marketplace);
   const located = location !== undefined && locationId(location) !== listing.marketplaceId;
   const id = located ? locationId(location) : entryNameId(listing.marketplace, entry.name);
   // A homepage off the allow-listed hosts is not stored.
@@ -81,14 +106,18 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
     ...(location === undefined ? {} : { location }),
     listedIn: [listing.marketplaceId],
     provenance: [listing.source],
-    installs: [
-      {
-        marketplace: listing.marketplaceId,
-        repository: `${listing.marketplace.owner}/${listing.marketplace.repo}`,
-        name: listing.name,
-        plugin: entry.name,
-      },
-    ],
+    ...(listing.format.claudeCode
+      ? {
+          installs: [
+            {
+              marketplace: listing.marketplaceId,
+              repository: `${listing.marketplace.owner}/${listing.marketplace.repo}`,
+              name: listing.name,
+              plugin: entry.name,
+            },
+          ],
+        }
+      : {}),
     source,
     ...(license === undefined ? {} : { entryLicense: license }),
   };
@@ -104,13 +133,13 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
 async function readMarketplace(
   client: HttpClient,
   repository: Repository,
-  source: SourceId,
+  { source, format }: { source: SourceId; format: MarketplaceFormat },
   log: (line: string) => void,
 ): Promise<SourceResult> {
-  const text = await readRepositoryFile(client, repository, marketplacePath, marketplaceMaxBytes);
+  const text = await readRepositoryFile(client, repository, format.path, marketplaceMaxBytes);
   const marketplace = { ...repository, path: '', ref: 'HEAD' };
   const file = jsonText.pipe(marketplaceFile).parse(text);
-  const listing = { source, marketplace, marketplaceId: locationId(marketplace), name: file.name };
+  const listing = { source, marketplace, marketplaceId: locationId(marketplace), name: file.name, format };
   const candidates: Candidate[] = [
     {
       kind: 'marketplace',
@@ -136,12 +165,18 @@ async function readMarketplace(
   return { candidates, refused };
 }
 
-/** An adapter that reads the marketplace file of each repository. */
-export function marketplaceAdapter(id: SourceId, repositories: readonly Repository[]): SourceAdapter {
+/** An adapter that reads the marketplace file of each repository, Claude Code's unless another format is given. */
+export function marketplaceAdapter(
+  id: SourceId,
+  repositories: readonly Repository[],
+  format = claudeCodeFormat,
+): SourceAdapter {
   return {
     id,
     async collect(client, log) {
-      const results = await Promise.all(repositories.map((repository) => readMarketplace(client, repository, id, log)));
+      const results = await Promise.all(
+        repositories.map((repository) => readMarketplace(client, repository, { source: id, format }, log)),
+      );
       return {
         candidates: results.flatMap((result) => result.candidates),
         refused: results.reduce((sum, result) => sum + result.refused, 0),

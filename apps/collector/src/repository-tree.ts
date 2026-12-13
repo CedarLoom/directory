@@ -19,9 +19,19 @@ export const directoryPaths = {
 
 export const manifestPath = '.claude-plugin/plugin.json';
 
+/**
+ * The plugin manifests of Claude Code, of Codex and the portable one of Agent Plugins, which Codex reads too
+ * (https://developers.openai.com/codex/plugins/build/), by key.
+ */
+export const manifestPaths = {
+  manifest: manifestPath,
+  codexManifest: '.codex-plugin/plugin.json',
+  portableManifest: 'plugin.json',
+} as const;
+
 /** The layout files an inspection reads, by key. */
 export const filePaths = {
-  manifest: manifestPath,
+  ...manifestPaths,
   marketplace: '.claude-plugin/marketplace.json',
   hooks: 'hooks/hooks.json',
   mcp: '.mcp.json',
@@ -75,7 +85,13 @@ function keysOf<T extends object>(value: T): Extract<keyof T, string>[] {
   return Object.keys(value).filter((key): key is Extract<keyof T, string> => key in value);
 }
 
-/** The text of each layout file, or too large when one of them other than the marketplace file is. */
+// A cut manifest of another agent reads as none, so a file a location holds for another use refuses nothing.
+const otherAgentManifests: ReadonlySet<string> = new Set<FileKey>(['codexManifest', 'portableManifest']);
+
+/**
+ * The text of each layout file, or too large when one of them other than the marketplace file and the manifests of
+ * other agents is.
+ */
 function layoutFiles(
   answer: Readonly<Record<string, unknown>>,
 ): Pick<Inspection, 'files' | 'marketplaceTooLarge'> | 'too-large' {
@@ -84,7 +100,8 @@ function layoutFiles(
   for (const key of keysOf(filePaths)) {
     const read = fileRead(blob.parse(answer[key]));
     if (read === 'too-large' && key === 'marketplace') marketplaceTooLarge = true;
-    else if (read === 'too-large') return read;
+    else if (read === 'too-large' && !otherAgentManifests.has(key)) return read;
+    else if (read === 'too-large') continue;
     else if (read.text !== undefined) found[key] = read.text;
   }
   return marketplaceTooLarge ? { files: found, marketplaceTooLarge: true } : { files: found };

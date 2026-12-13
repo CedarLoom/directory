@@ -11,7 +11,7 @@ import type { HttpClient } from './http-client.ts';
 import { type InspectedPlace, inspectionCandidates, skillCandidates } from './inspection-candidates.ts';
 import {
   type ComponentItems,
-  componentFiles,
+  componentDocuments,
   componentItems,
   componentTargets,
   manifestLicense,
@@ -31,7 +31,7 @@ import { withRatingChanges } from './rating-changes.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
-import { type Inspection, manifestPath } from './repository-tree.ts';
+import { type Inspection, manifestPaths } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
 import { lineFlags } from './skill-safety.ts';
 import { instructionFlags } from './item-signals.ts';
@@ -389,7 +389,7 @@ function unshare(
     batch.flatMap(({ candidate: { id, location } }, index): [string, SharedHolder][] => {
       const inspection = inspected.inspections[index];
       if (typeof inspection !== 'object' || folders.get(locationId(location))?.length === 1) return [];
-      return [[id, { location, license: manifestLicense(inspection.files.manifest, undefined), plugin: id }]];
+      return [[id, { location, license: manifestLicense(inspection.files, undefined), plugin: id }]];
     }),
   );
   return inspected.found.map(({ container, ...item }) => {
@@ -402,7 +402,7 @@ function unshare(
 
 /**
  * Reads the component locations of each plugin with a manifest and then the files of its skills, agents and commands,
- * which give its requested tools and the flags of their text, and its portable plugin.json, where the locations were read.
+ * which give its requested tools and the flags of their text.
  */
 async function readPluginComponents(
   client: HttpClient,
@@ -428,7 +428,7 @@ async function readPluginComponents(
         manifest !== undefined &&
         typeof read === 'object' &&
         !(read instanceof Error);
-      return { location, paths: located ? componentFiles(manifest, inspection.directories, read) : [] };
+      return { location, paths: located ? componentDocuments(manifest, inspection.directories, read) : [] };
     }),
   );
 }
@@ -451,7 +451,7 @@ function pluginReader(reading: Reading, found: Candidate[], inspectedRoots: Set<
       places.map((place) => place.location),
     );
     const manifests = inspections.map((inspection) =>
-      typeof inspection === 'object' ? readManifest(inspection.files.manifest) : undefined,
+      typeof inspection === 'object' ? readManifest(inspection.files) : undefined,
     );
     // Only a plugin that gets a record has its component locations read, and its skills found there.
     const readable = batch.map(({ candidate }, index) => {
@@ -501,7 +501,7 @@ function pluginInput(
   const { source } = candidate;
   if (inspection === 'too-large') return 'refused';
   if (inspection === undefined) return undefined;
-  containers.licenses.set(candidate.id, manifestLicense(inspection.files.manifest, candidate.entryLicense));
+  containers.licenses.set(candidate.id, manifestLicense(inspection.files, candidate.entryLicense));
   if (source === undefined || manifest === undefined || read === undefined) return undefined;
   if (read === 'too-large') {
     refuse(candidate.id, new Error(tooLarge));
@@ -569,14 +569,20 @@ async function readManifestLicenses({ client, containers }: Reading, batch: read
     const location = locations.get(id);
     return location === undefined ? [] : [{ id, location }];
   });
-  const manifests = await readItemFiles(
+  const paths = Object.entries(manifestPaths);
+  const reads = await readItemFiles(
     client,
-    plugins.map(({ location }) => ({ location, file: manifestPath })),
+    plugins.flatMap(({ location }) => paths.map(([, file]) => ({ location, file }))),
     'file',
   );
   for (const [index, { id }] of plugins.entries()) {
-    const file = manifests[index]?.file;
-    licenses.set(id, file === 'too-large' ? file : manifestLicense(file?.text, entryLicenses.get(id)));
+    const files = paths.map(([key], at) => ({ key, file: reads[index * paths.length + at]?.file }));
+    const texts = files.flatMap(({ key, file }) =>
+      file === undefined || file === 'too-large' || file.text === undefined ? [] : [[key, file.text]],
+    );
+    // As in an inspection, only a cut Claude Code manifest refuses the plugin's items.
+    const cut = files.some(({ key, file }) => key === 'manifest' && file === 'too-large');
+    licenses.set(id, cut ? 'too-large' : manifestLicense(Object.fromEntries(texts), entryLicenses.get(id)));
   }
 }
 
@@ -661,10 +667,10 @@ function topicHolder(
   if (listed === undefined) {
     if (files.manifest === undefined) return undefined;
     locations.set(id, location);
-    licenses.set(id, manifestLicense(files.manifest, undefined));
+    licenses.set(id, manifestLicense(files, undefined));
     return id;
   }
-  return sole(listed) ?? { location, license: manifestLicense(files.manifest, undefined) };
+  return sole(listed) ?? { location, license: manifestLicense(files, undefined) };
 }
 
 /**

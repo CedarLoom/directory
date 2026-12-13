@@ -49,11 +49,30 @@ const emptyMarketplace = (repo: string) => ({
   container: undefined,
 });
 
-const contentsUrl = /^https:\/\/api\.github\.com\/repos\/(.+)\/contents\/\.claude-plugin\/marketplace\.json$/;
+/** The Codex marketplace file, `.agents/plugins/marketplace.json` of openai/plugins. */
+const codexMarketplace = {
+  name: 'openai-curated',
+  interface: { displayName: 'Codex official' },
+  plugins: [
+    { name: 'linear', source: { source: 'local', path: './plugins/linear' }, policy: {}, category: 'Productivity' },
+    { name: 'foundry', source: { source: 'url', url: 'https://github.com/example-org/foundry.git' } },
+    {
+      name: 'qodo',
+      source: { source: 'git-subdir', url: 'https://github.com/example-org/qodo.git', path: 'codex-packages/qodo' },
+    },
+    { name: 'escape', source: { source: 'local', path: '../outside' } },
+  ],
+};
+
+const contentsUrl = /^https:\/\/api\.github\.com\/repos\/(.+?\/.+?)\/contents\/(.+)$/;
 
 async function fetch(input: string | URL | Request): Promise<Response> {
-  const [, repository] = contentsUrl.exec(new Request(input).url) ?? [];
-  const file = repository === undefined ? undefined : marketplaces[repository];
+  const [, repository, path] = contentsUrl.exec(new Request(input).url) ?? [];
+  const files: Record<string, unknown> = {
+    '.claude-plugin/marketplace.json': repository === undefined ? undefined : marketplaces[repository],
+    '.agents/plugins/marketplace.json': repository === 'openai/plugins' ? codexMarketplace : undefined,
+  };
+  const file = path === undefined ? undefined : files[path];
   return file === undefined ? new Response(null, { status: 404 }) : new Response(JSON.stringify(file));
 }
 
@@ -224,5 +243,37 @@ it('reads the official Anthropic topic marketplaces with the skills a plugin lis
     emptyMarketplace('life-sciences'),
     emptyMarketplace('claude-for-legal'),
     emptyMarketplace('financial-services'),
+  ]);
+});
+
+it('reads the Codex marketplace without Claude Code installs', async () => {
+  const adapter = sourceAdapters.find(({ id }) => id === 'codex-marketplace');
+  const lines: string[] = [];
+  const result = await adapter?.collect(client(), (line) => lines.push(line));
+  const codex = 'gh.openai.plugins';
+  const plugin = (id: string, name: string, source: string, kind: string) => ({
+    kind: 'plugin',
+    id,
+    name,
+    links: { source },
+    listedIn: [codex],
+    provenance: ['codex-marketplace'],
+    source: { kind, pin: kind === 'path' ? 'marketplace-commit' : 'none' },
+  });
+  expect([result?.refused, lines]).toEqual([1, [`${codex}: refused plugins[3]: entry invalid_format`]]);
+  expect(result?.candidates.slice(1).map(({ location: _location, ...candidate }) => candidate)).toEqual([
+    plugin(
+      'gh.openai.plugins.plugins.linear',
+      'linear',
+      'https://github.com/openai/plugins/tree/HEAD/plugins/linear',
+      'path',
+    ),
+    plugin('gh.example-org.foundry', 'foundry', 'https://github.com/example-org/foundry', 'url'),
+    plugin(
+      'gh.example-org.qodo.codex-packages.qodo',
+      'qodo',
+      'https://github.com/example-org/qodo/tree/HEAD/codex-packages/qodo',
+      'git-subdir',
+    ),
   ]);
 });

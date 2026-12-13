@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { count, dateTime, kind, semver, sourceId, v1Kind, v1SourceId } from './fields.ts';
+import { count, dateTime, kind, metaV2SourceId, semver, sourceId, v1Kind, v1SourceId } from './fields.ts';
 
 /** The run's time, license, versions and counts, with one key per kind of `kinds`. */
 function runFields(kinds: typeof v1Kind | typeof kind) {
@@ -26,11 +26,17 @@ export const metaFile = z.discriminatedUnion('schemaVersion', [
   z.strictObject({
     schemaVersion: z.literal(2),
     ...runFields(v1Kind),
-    sources: z.array(z.strictObject({ id: sourceId, readAt: dateTime })),
+    sources: z.array(z.strictObject({ id: metaV2SourceId, readAt: dateTime })),
   }),
   // Version 3 names only the kinds the Directory writes records of.
   z.strictObject({
     schemaVersion: z.literal(3),
+    ...runFields(kind),
+    sources: z.array(z.strictObject({ id: metaV2SourceId, readAt: dateTime })),
+  }),
+  // Version 4 adds the source `codex-marketplace`.
+  z.strictObject({
+    schemaVersion: z.literal(4),
     ...runFields(kind),
     sources: z.array(z.strictObject({ id: sourceId, readAt: dateTime })),
   }),

@@ -476,6 +476,7 @@ declare module '@lingui/core' {
       | 'sort.asc'
       | 'sort.desc'
       | 'source.anthropic-marketplaces'
+      | 'source.codex-marketplace'
       | 'source.community-marketplace'
       | 'source.github'
       | 'source.official-marketplace'

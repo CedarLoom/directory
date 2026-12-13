@@ -19,7 +19,7 @@ import { holdsTests } from './item-files.ts';
 import type { InstructionChecks } from './item-signals.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
-import { type Entry, type Inspection, filePaths, manifestPath } from './repository-tree.ts';
+import { type Entry, type Inspection, filePaths, manifestPath, type manifestPaths } from './repository-tree.ts';
 import { skillToolClasses, textChecks } from './skill-analyzer.ts';
 import { lineFlags, type SkillFile, skillFindings } from './skill-safety.ts';
 import { classUnion } from './tool-classes.ts';
@@ -232,17 +232,6 @@ export function componentDocuments(
   return documents.slice(0, maxDocuments);
 }
 
-/** The component documents and, where the plugin's root holds it, the portable `plugin.json`, to read into `reads`. */
-export function componentFiles(
-  plugin: PluginManifest,
-  directories: Inspection['directories'],
-  reads: ComponentReads,
-): string[] {
-  const portable =
-    directories.root?.some(({ name, type }) => name === portableManifestPath && type === 'blob') ?? false;
-  return [...componentDocuments(plugin, directories, reads), ...(portable ? [portableManifestPath] : [])];
-}
-
 /**
  * The checks of a standalone skill's SKILL.md over each file; a line check finds the first line of the first file that
  * raises its flag, so a flag of several files counts once.
@@ -412,6 +401,33 @@ const text = z.string().min(1);
 export const licenseField = (value: unknown): string | undefined => text.safeParse(value).data;
 const manifestObject = jsonText.pipe(manifest.pick({ license: true }));
 
+// The Agent Plugins schema that marks a root plugin.json as the portable manifest Codex reads.
+const agentPluginsSchema = /^https:\/\/agent-plugins\.org\/schemas\/[^/]+\/plugin\.schema\.json$/;
+const portableManifest = jsonText.pipe(
+  z.object({
+    $schema: z.string().regex(agentPluginsSchema),
+    extensions: z.object({ 'com.openai': z.object({ hooks: z.unknown().optional() }).optional() }).optional(),
+  }),
+);
+// A portable plugin keeps its MCP servers in `mcp.json` and its hooks in the `com.openai` extension.
+const portableMcpPath = 'mcp.json';
+
+type ManifestFiles = Pick<Inspection['files'], keyof typeof manifestPaths>;
+
+/** The portable manifest of a root plugin.json that names the Agent Plugins schema. */
+const portableOf = (files: ManifestFiles) => portableManifest.safeParse(files.portableManifest).data;
+
+/** The text of a manifest of another agent that reads as a plugin manifest; one that does not counts as none. */
+const readable = (file: string | undefined) =>
+  file !== undefined && jsonText.pipe(manifest).safeParse(file).success ? file : undefined;
+
+/** The text of Claude Code's manifest, else Codex's. */
+const ownText = (files: ManifestFiles): string | undefined => files.manifest ?? readable(files.codexManifest);
+
+/** The text of the manifest the plugin is read by: Claude Code's, else Codex's, else the portable one. */
+const manifestText = (files: ManifestFiles): string | undefined =>
+  ownText(files) ?? (portableOf(files) === undefined ? undefined : files.portableManifest);
+
 /** The license field of plugin.json, else that of the plugin's marketplace entry. */
 const pluginLicense = (field: unknown, entryLicense: string | undefined): string | undefined =>
   licenseField(field) ?? entryLicense;
@@ -421,16 +437,28 @@ const pluginLicense = (field: unknown, entryLicense: string | undefined): string
  * refuses them as it refuses the plugin's own record.
  */
 export function manifestLicense(
-  file: string | undefined,
+  files: ManifestFiles,
   entryLicense: string | undefined,
 ): { license: string | undefined } | 'invalid' {
+  const file = manifestText(files);
   const parsed = file === undefined ? {} : manifestObject.safeParse(file).data;
   return parsed === undefined ? 'invalid' : { license: pluginLicense(parsed.license, entryLicense) };
 }
 
-/** The manifest's keys; only a missing file is an empty manifest, so JSON null, like any non-object, fails. */
-export const readManifest = (file: string | undefined) =>
-  (file === undefined ? manifest : jsonText.pipe(manifest)).safeParse(file ?? {});
+/**
+ * The keys of the manifest the plugin is read by, those of a portable one with the component paths of its extension;
+ * only a missing file is an empty manifest, so JSON null, like any non-object, fails.
+ */
+export function readManifest(files: ManifestFiles) {
+  const file = manifestText(files);
+  const read = (file === undefined ? manifest : jsonText.pipe(manifest)).safeParse(file ?? {});
+  const portable = ownText(files) === undefined ? portableOf(files) : undefined;
+  if (!read.success || portable === undefined) return read;
+  return {
+    ...read,
+    data: { ...read.data, hooks: portable.extensions?.['com.openai']?.hooks, mcpServers: portableMcpPath },
+  };
+}
 
 /** The manifest's experimental values and the component locations it names. */
 function manifestLocations(plugin: z.infer<typeof manifest>) {
@@ -439,24 +467,19 @@ function manifestLocations(plugin: z.infer<typeof manifest>) {
 }
 
 const layoutPaths: ReadonlySet<string> = new Set(Object.values(filePaths));
-// The manifests of other agents: https://developers.openai.com/codex/plugins/build/, https://antigravity.google/docs/build-plugins/.
-const codexFolder = '.codex-plugin';
+// The manifest of Antigravity: https://antigravity.google/docs/build-plugins/.
 const antigravityFolder = '.antigravity-plugin';
-const portableManifestPath = 'plugin.json';
-// The Agent Plugins schema that marks a root plugin.json as the portable manifest Codex reads.
-const agentPluginsSchema = /^https:\/\/agent-plugins\.org\/schemas\/[^/]+\/plugin\.schema\.json$/;
-const portableManifest = jsonText.pipe(z.object({ $schema: z.string().regex(agentPluginsSchema) }));
-const holdsManifest = (reads: ComponentReads, folder: string): boolean =>
-  reads.files.get(folder)?.includes('plugin.json') ?? false;
 
-/** The agents that take the plugin: Claude Code where a marketplace lists it, the others by their manifests. */
-function pluginAgents(listedIn: readonly string[], reads: ComponentReads) {
-  const codex =
-    holdsManifest(reads, codexFolder) || portableManifest.safeParse(reads.texts.get(portableManifestPath)).success;
+/**
+ * The agents that take the plugin: Claude Code where a Claude Code marketplace lists it or it holds Claude Code's
+ * plugin.json, the others by their manifests.
+ */
+function pluginAgents(claudeListed: boolean, files: ManifestFiles, reads: ComponentReads) {
+  const codex = files.codexManifest !== undefined || portableOf(files) !== undefined;
   return [
-    ...(listedIn.length > 0 ? ['claude-code' as const] : []),
+    ...(claudeListed || files.manifest !== undefined ? ['claude-code' as const] : []),
     ...(codex ? ['codex' as const] : []),
-    ...(holdsManifest(reads, antigravityFolder) ? ['antigravity' as const] : []),
+    ...((reads.files.get(antigravityFolder)?.includes('plugin.json') ?? false) ? ['antigravity' as const] : []),
   ];
 }
 
@@ -470,7 +493,7 @@ export function componentTargets(
   const rootNames = new Set(directories.root?.map((entry) => entry.name));
   const held = (path: string) => path === '' || rootNames.has(path.split('/')[0] ?? '');
   return {
-    folders: [...new Set([...Object.values(folders).flat(), codexFolder, antigravityFolder])].filter(held),
+    folders: [...new Set([...Object.values(folders).flat(), antigravityFolder])].filter(held),
     texts: [...new Set(Object.values(configs).flat())].filter((path) => !layoutPaths.has(path) && held(path)),
   };
 }
@@ -488,13 +511,13 @@ function configTexts(files: Inspection['files'], reads: ComponentReads, paths: r
 
 /**
  * The facts of a plugin directory, read at the component locations of its manifest, with the license of the
- * marketplace entry when plugin.json states none and the marketplaces that list it.
+ * marketplace entry when the manifest states none and the installs of the Claude Code marketplaces that list it.
  */
 export function analyzePlugin(
   { directories, files }: Inspection,
   plugin: PluginManifest,
   reads: ComponentReads,
-  { entryLicense, listedIn }: { entryLicense?: string | undefined; listedIn: readonly string[] },
+  { entryLicense, installs }: { entryLicense?: string | undefined; installs?: readonly unknown[] | undefined },
 ) {
   const version = versionLabel.safeParse(plugin.version);
   const { experimentalValues, folders, configs } = manifestLocations(plugin);
@@ -527,7 +550,7 @@ export function analyzePlugin(
     },
     componentNames: componentNames(plugin, { skills, agents: agentFiles, commands: commandList, servers }),
     ...requestedTools(reads, skills, agentFiles),
-    agents: pluginAgents(listedIn, reads),
+    agents: pluginAgents(installs !== undefined, files, reads),
     modules: hookModules([...parsed(configs.hooks), ...inlineHooks]),
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
     workflowCode,
