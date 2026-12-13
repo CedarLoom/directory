@@ -11,6 +11,9 @@ export const v1Kind = z.enum(v1Kinds);
 /** The kinds the Directory writes records of. */
 export const kind = v1Kind.extract(['marketplace', 'plugin', 'skill']);
 
+/** The coding agents a skill or plugin works in, by the files it ships. */
+export const codingAgent = z.enum(['claude-code', 'codex', 'antigravity', 'opencode']);
+
 export const itemId = z
   .string()
   .max(200)

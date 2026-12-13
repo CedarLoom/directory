@@ -968,6 +968,24 @@ it('lists a skill whose license field withholds the license as withheld, not as 
   expect(rows.find((row) => row.id === 'gh.example-org.plugin-0.skills.skill-0')?.licenseClass).toBe('withheld');
 });
 
+it('lists Codex beside Claude Code for a plugin whose root plugin.json declares the Agent Plugins schema', async () => {
+  const world = fakeWorld();
+  repositoryOf(world, 'example-org/plugin-0').files['plugin.json'] = JSON.stringify({
+    $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+    name: 'plugin-0',
+  });
+  const { files } = await run(world, '2026-11-16');
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  expect(
+    rows
+      .filter((row) => row.id.startsWith('gh.example-org.plugin-0'))
+      .map((row) => [row.id, 'agents' in row ? row.agents : undefined]),
+  ).toEqual([
+    ['gh.example-org.plugin-0', ['claude-code', 'codex']],
+    ['gh.example-org.plugin-0.skills.skill-0', ['claude-code', 'codex', 'antigravity', 'opencode']],
+  ]);
+});
+
 const withheld = { source: 'manifest', class: 'none', withheld: true };
 
 /** The license of the record a run wrote at `path`. */
@@ -1823,7 +1841,7 @@ const expectedFacts = [
     },
     componentNames: { skills: ['skill-0'], agents: ['agent-0'], commands: ['review'], mcpServers: ['api', 'docs'] },
     requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
-    codexSupport: false,
+    agents: ['claude-code'],
     dependencies: [],
     flagLines: [{ flag: 'injection-phrase', file: 'skills/skill-0/SKILL.md', line: 3 }],
     hasEvals: true,
@@ -1860,7 +1878,7 @@ const expectedFacts = [
     },
     tokens: { metadata: 38, body: 18 },
     allowedTools: ['read', 'bash'],
-    codexSupport: true,
+    agents: ['claude-code', 'codex', 'antigravity', 'opencode'],
     files: { scripts: 1, references: 1, assets: 0 },
     flagLines: [{ flag: 'injection-phrase', file: 'SKILL.md', line: 3 }],
     copyFrom: { repository: 'example-org/plugin-0', path: 'skills/skill-0', commit: 'c'.repeat(40) },
@@ -2092,7 +2110,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 3,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 8, skill: 13 },
+    schemaVersions: { marketplace: 2, plugin: 9, skill: 14 },
     rubricVersions: { marketplace: '1.1.0', plugin: '3.2.0', skill: '3.3.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
@@ -2532,7 +2550,7 @@ function skillsShRunOptions(installs: number, installs24h: number, change: numbe
   };
 }
 
-it('writes skills.sh metrics to index v3 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+it('writes skills.sh metrics to index v4 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
   world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
   const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
@@ -2540,7 +2558,7 @@ it('writes skills.sh metrics to index v3 and slices without churning skill recor
   const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
   const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
   const skillRow =
-    index.schemaVersion === 3
+    index.schemaVersion === 4
       ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
       : undefined;
   const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
@@ -2568,7 +2586,7 @@ it('writes skills.sh metrics to index v3 and slices without churning skill recor
     metaVersion: meta.schemaVersion,
     metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
   }).toEqual({
-    schemaVersion: 3,
+    schemaVersion: 4,
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,

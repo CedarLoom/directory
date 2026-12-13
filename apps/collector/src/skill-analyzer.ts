@@ -16,9 +16,19 @@ import { toolClasses, unrestrictedBash } from './tool-classes.ts';
 /** The tool classes a skill's `allowed-tools` field names. */
 export const skillToolClasses = (frontmatter: Frontmatter) => toolClasses(frontmatter.fields.get('allowed-tools'));
 
-// Codex asks only this of a skill: "The SKILL.md file must include name and description." https://learn.chatgpt.com/docs/build-skills
-const codexReadable = (frontmatter: Frontmatter): boolean =>
-  textField(frontmatter, 'name') !== undefined && textField(frontmatter, 'description') !== undefined;
+/**
+ * The agents that take the skill: Codex asks for a name and a description
+ * (https://developers.openai.com/plugins/build/skills); Antigravity and OpenCode offer a skill to the model by its
+ * description (https://antigravity.google/docs/build-plugins/, https://opencode.ai/docs/skills).
+ */
+function skillAgents(frontmatter: Frontmatter) {
+  const described = textField(frontmatter, 'description') !== undefined;
+  return [
+    'claude-code' as const,
+    ...(described && textField(frontmatter, 'name') !== undefined ? ['codex' as const] : []),
+    ...(described ? ['antigravity' as const, 'opencode' as const] : []),
+  ];
+}
 
 // The YAML true or the strings "true" and "1", as the skills CLI reads `metadata.internal`: https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md
 const internalValue = /^(?:true|True|TRUE|"true"|'true'|"1"|'1')(?:[ \t]+#.*)?$/s;
@@ -68,7 +78,7 @@ export function analyzeSkill(text: string, entries: readonly FolderEntry[]) {
     tokens: tokenEstimate(frontmatter),
     allowedTools: skillToolClasses(frontmatter),
     unrestrictedBash: unrestrictedBash(frontmatter.fields.get('allowed-tools')),
-    codexSupport: codexReadable(frontmatter),
+    agents: skillAgents(frontmatter),
     unknownFields: unknownFields(frontmatter, 'skill').length > 0,
     missingFiles: missingFiles(text, entries).length > 0,
     ...textChecks(text),

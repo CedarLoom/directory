@@ -12,9 +12,10 @@
         5,
         6,
         7,
-        8
+        8,
+        9
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; the collector writes 8."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; the collector writes 9."
     },
     "id": {
       "type": "string",
@@ -894,8 +895,21 @@
       ],
       "additionalProperties": false
     },
+    "agents": {
+      "description": "The coding agents the item works in, in the order of the list of values, by its files without installing or running it: `claude-code` where a Claude Code marketplace lists the plugin; `codex` where its folder holds `.codex-plugin/plugin.json` or a root `plugin.json` whose `$schema` is the Agent Plugins schema (https://developers.openai.com/codex/plugins/build/); `antigravity` where it holds `.antigravity-plugin/plugin.json` (https://antigravity.google/docs/build-plugins/). An agent left out may still run the plugin. Present from schemaVersion 9 on.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "claude-code",
+          "codex",
+          "antigravity",
+          "opencode"
+        ]
+      }
+    },
     "codexSupport": {
-      "description": "The plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest (https://developers.openai.com/plugins/build/plugins); false means only that this was not shown, as the portable root `plugin.json` that Codex also reads is not counted.",
+      "description": "Before schemaVersion 9: the plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest; false means only that this was not shown.",
       "type": "boolean"
     },
     "dependencies": {

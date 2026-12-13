@@ -4,6 +4,7 @@ declare module '@lingui/core' {
   interface Register {
     messageIds:
       | 'agents.feed'
+      | 'agents.field.agents'
       | 'agents.field.archived'
       | 'agents.field.fit'
       | 'agents.field.fitReason'

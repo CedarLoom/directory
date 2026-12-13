@@ -172,7 +172,7 @@ function scored<T extends z.ZodType<RecordValue>>(
 
 function plugin(input: InputOf<'plugin'>, runDate: string) {
   // The scoring-only facts stay out of the record; the manifest license feeds the record's license.
-  const analyzed = analyzePlugin(input.inspection, input.manifest, input.components, input.candidate.entryLicense);
+  const analyzed = analyzePlugin(input.inspection, input.manifest, input.components, input.candidate);
   const {
     manifestLicense,
     rootClaudeMd: _rootClaudeMd,
@@ -202,7 +202,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         { ...assessment, version: facts.version },
         { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 8,
+      schemaVersion: 9,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -265,7 +265,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 13,
+      schemaVersion: 14,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {

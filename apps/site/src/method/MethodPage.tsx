@@ -231,9 +231,10 @@ function ContentFacts() {
         </List.Item>
         <List.Item>
           <Trans id="method.contentFacts.codex">
-            Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, and a skill whose
-            SKILL.md frontmatter has a name and a description, the two fields Codex requires. Nothing is installed or
-            run, so an item without this fact may still work in Codex.
+            Codex: a plugin whose folder holds .codex-plugin/plugin.json, the Codex plugin manifest, or a plugin.json at
+            its root with the Agent Plugins schema, and a skill whose SKILL.md frontmatter has a name and a description,
+            the two fields Codex requires. Nothing is installed or run, so an item without this fact may still work in
+            Codex.
           </Trans>
         </List.Item>
       </List>

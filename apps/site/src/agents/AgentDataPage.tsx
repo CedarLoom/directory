@@ -93,7 +93,7 @@ function Fields() {
       </Title>
       <Text>
         <Trans id="agents.fieldsIntro">
-          The index and each slice hold schemaVersion, which is 3, and items, the rows ordered by kind and id. A field
+          The index and each slice hold schemaVersion, which is 4, and items, the rows ordered by kind and id. A field
           the list marks as optional is left out where it has no value. The{' '}
           <ExternalLink href={indexSchema}>JSON Schema</ExternalLink> states each field exactly.
         </Trans>
@@ -134,6 +134,12 @@ function ListingFields() {
       <Field name="starsGained30d">
         <Trans id="agents.field.starsGained30d">
           the stars gained since the newest count 30 or more days before the run, negative for a loss; optional.
+        </Trans>
+      </Field>
+      <Field name="agents">
+        <Trans id="agents.field.agents">
+          the coding agents a skill or plugin works in by the files it ships: claude-code, codex, antigravity or
+          opencode; skills and plugins only.
         </Trans>
       </Field>
     </>

@@ -232,6 +232,17 @@ export function componentDocuments(
   return documents.slice(0, maxDocuments);
 }
 
+/** The component documents and, where the plugin's root holds it, the portable `plugin.json`, to read into `reads`. */
+export function componentFiles(
+  plugin: PluginManifest,
+  directories: Inspection['directories'],
+  reads: ComponentReads,
+): string[] {
+  const portable =
+    directories.root?.some(({ name, type }) => name === portableManifestPath && type === 'blob') ?? false;
+  return [...componentDocuments(plugin, directories, reads), ...(portable ? [portableManifestPath] : [])];
+}
+
 /**
  * The checks of a standalone skill's SKILL.md over each file; a line check finds the first line of the first file that
  * raises its flag, so a flag of several files counts once.
@@ -428,10 +439,26 @@ function manifestLocations(plugin: z.infer<typeof manifest>) {
 }
 
 const layoutPaths: ReadonlySet<string> = new Set(Object.values(filePaths));
-// The folder of the Codex plugin manifest, https://developers.openai.com/plugins/build/plugins.
+// The manifests of other agents: https://developers.openai.com/codex/plugins/build/, https://antigravity.google/docs/build-plugins/.
 const codexFolder = '.codex-plugin';
-const codexManifest = (reads: ComponentReads): boolean =>
-  reads.files.get(codexFolder)?.includes('plugin.json') ?? false;
+const antigravityFolder = '.antigravity-plugin';
+const portableManifestPath = 'plugin.json';
+// The Agent Plugins schema that marks a root plugin.json as the portable manifest Codex reads.
+const agentPluginsSchema = /^https:\/\/agent-plugins\.org\/schemas\/[^/]+\/plugin\.schema\.json$/;
+const portableManifest = jsonText.pipe(z.object({ $schema: z.string().regex(agentPluginsSchema) }));
+const holdsManifest = (reads: ComponentReads, folder: string): boolean =>
+  reads.files.get(folder)?.includes('plugin.json') ?? false;
+
+/** The agents that take the plugin: Claude Code where a marketplace lists it, the others by their manifests. */
+function pluginAgents(listedIn: readonly string[], reads: ComponentReads) {
+  const codex =
+    holdsManifest(reads, codexFolder) || portableManifest.safeParse(reads.texts.get(portableManifestPath)).success;
+  return [
+    ...(listedIn.length > 0 ? ['claude-code' as const] : []),
+    ...(codex ? ['codex' as const] : []),
+    ...(holdsManifest(reads, antigravityFolder) ? ['antigravity' as const] : []),
+  ];
+}
 
 /** The component folders and the configuration files beyond the layout files that the manifest names and the plugin's root holds. */
 export function componentTargets(
@@ -443,7 +470,7 @@ export function componentTargets(
   const rootNames = new Set(directories.root?.map((entry) => entry.name));
   const held = (path: string) => path === '' || rootNames.has(path.split('/')[0] ?? '');
   return {
-    folders: [...new Set([...Object.values(folders).flat(), codexFolder])].filter(held),
+    folders: [...new Set([...Object.values(folders).flat(), codexFolder, antigravityFolder])].filter(held),
     texts: [...new Set(Object.values(configs).flat())].filter((path) => !layoutPaths.has(path) && held(path)),
   };
 }
@@ -461,13 +488,13 @@ function configTexts(files: Inspection['files'], reads: ComponentReads, paths: r
 
 /**
  * The facts of a plugin directory, read at the component locations of its manifest, with the license of the
- * marketplace entry when plugin.json states none.
+ * marketplace entry when plugin.json states none and the marketplaces that list it.
  */
 export function analyzePlugin(
   { directories, files }: Inspection,
   plugin: PluginManifest,
   reads: ComponentReads,
-  entryLicense?: string,
+  { entryLicense, listedIn }: { entryLicense?: string | undefined; listedIn: readonly string[] },
 ) {
   const version = versionLabel.safeParse(plugin.version);
   const { experimentalValues, folders, configs } = manifestLocations(plugin);
@@ -500,7 +527,7 @@ export function analyzePlugin(
     },
     componentNames: componentNames(plugin, { skills, agents: agentFiles, commands: commandList, servers }),
     ...requestedTools(reads, skills, agentFiles),
-    codexSupport: codexManifest(reads),
+    agents: pluginAgents(listedIn, reads),
     modules: hookModules([...parsed(configs.hooks), ...inlineHooks]),
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
     workflowCode,

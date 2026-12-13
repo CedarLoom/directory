@@ -11,6 +11,7 @@ import { newIssueUrl } from '../new-issue-url.ts';
 import { kindPaths } from '../vocabulary.ts';
 import { AdaptIt } from './AdaptIt.tsx';
 import { AiReview } from './AiReview.tsx';
+import { worksInCodex } from './codex-support.ts';
 import { CopyableCode } from './CopyableCode.tsx';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { Instructions } from './Instructions.tsx';
@@ -82,7 +83,7 @@ const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
  */
 function Install({ item: { record, plugin } }: { item: Item }) {
   if (record.kind === 'plugin' && record.installs !== undefined)
-    return <PluginInstalls installs={record.installs} pin={record.pin} codex={record.codexSupport === true} />;
+    return <PluginInstalls installs={record.installs} pin={record.pin} codex={worksInCodex(record)} />;
   if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
     return <SkillInstall name={record.name} copyFrom={record.copyFrom} plugin={plugin} />;
   return null;

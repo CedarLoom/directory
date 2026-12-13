@@ -21,6 +21,7 @@ import {
 } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import './catalog.ts';
+import { worksInCodex } from './codex-support.ts';
 
 type FlagLine = NonNullable<Extract<ItemRecord, { kind: 'plugin' | 'skill' }>['flagLines']>[number];
 
@@ -132,7 +133,10 @@ function CodexSupport({ kind }: { kind: 'plugin' | 'skill' }) {
       <Trans id="item.yes">yes</Trans>
       <Text size="sm" c="dimmed">
         {kind === 'plugin' ? (
-          <Trans id="item.codexPlugin">The plugin ships a Codex plugin manifest, .codex-plugin/plugin.json.</Trans>
+          <Trans id="item.codexPlugin">
+            The plugin ships a Codex plugin manifest: .codex-plugin/plugin.json, or a plugin.json at its root with the
+            Agent Plugins schema.
+          </Trans>
         ) : (
           <Trans id="item.codexSkill">
             The SKILL.md frontmatter has a name and a description, the two fields Codex requires.
@@ -378,7 +382,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
         {record.tags.length > 0 && (
           <GlanceFact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</GlanceFact>
         )}
-        {(record.kind === 'plugin' || record.kind === 'skill') && record.codexSupport === true && (
+        {(record.kind === 'plugin' || record.kind === 'skill') && worksInCodex(record) && (
           <CodexSupport kind={record.kind} />
         )}
       </dl>
