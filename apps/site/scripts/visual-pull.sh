@@ -20,7 +20,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 gh run download "$run" --name screenshots --dir "$work/artifact"
 
-# The artifact's own __screenshots__ folder holds the old baselines: only the renders in test-results are new.
+# The artifact's own __screenshots__ folder holds the checkout's baselines: test-results holds every changed render.
 find "$work/artifact" -path '*/test-results/*' -name '*-actual.png' >"$work/actual"
 if [ ! -s "$work/actual" ]; then
   echo "visual:pull: the screenshots artifact of run $run holds no -actual.png in test-results" >&2
