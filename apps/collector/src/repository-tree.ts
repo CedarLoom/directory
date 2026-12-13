@@ -19,9 +19,19 @@ export const directoryPaths = {
 
 export const manifestPath = '.claude-plugin/plugin.json';
 
+/**
+ * The plugin manifests of Claude Code, of Codex and the portable one of Agent Plugins, which Codex reads too
+ * (https://developers.openai.com/codex/plugins/build/), by key.
+ */
+export const manifestPaths = {
+  manifest: manifestPath,
+  codexManifest: '.codex-plugin/plugin.json',
+  portableManifest: 'plugin.json',
+} as const;
+
 /** The layout files an inspection reads, by key. */
 export const filePaths = {
-  manifest: manifestPath,
+  ...manifestPaths,
   marketplace: '.claude-plugin/marketplace.json',
   hooks: 'hooks/hooks.json',
   mcp: '.mcp.json',

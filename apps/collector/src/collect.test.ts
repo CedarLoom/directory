@@ -1663,7 +1663,7 @@ it('writes the summary of each item from its README or its SKILL.md', async () =
     record: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
-      promptVersion: 6,
+      promptVersion: 7,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },
@@ -1727,7 +1727,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     summary: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
-      promptVersion: 6,
+      promptVersion: 7,
       sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
       generatedAt: '2026-11-16T06:00:00Z',
     },
@@ -2107,11 +2107,11 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     ).files.get('meta.json') ?? '',
   );
   expect(meta).toEqual({
-    schemaVersion: 3,
+    schemaVersion: 4,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 9, skill: 14 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '3.2.0', skill: '3.3.0' },
+    schemaVersions: { marketplace: 2, plugin: 10, skill: 15 },
+    rubricVersions: { marketplace: '1.1.0', plugin: '3.3.0', skill: '3.3.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },
@@ -2590,7 +2590,7 @@ it('writes skills.sh metrics to index v4 and slices without churning skill recor
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,
-    metaVersion: 3,
+    metaVersion: 4,
     metaHasSkillsSh: true,
   });
 });

@@ -1,13 +1,7 @@
 import { expect, it } from 'vitest';
 import { ZodError } from 'zod';
 import type { ComponentReads } from './component-reads.ts';
-import {
-  analyzePlugin,
-  componentDocuments,
-  componentFiles,
-  componentTargets,
-  readManifest,
-} from './plugin-analyzer.ts';
+import { analyzePlugin, componentDocuments, componentTargets, readManifest } from './plugin-analyzer.ts';
 import type { Entry, Inspection } from './repository-tree.ts';
 
 const none: ComponentReads = { files: new Map(), texts: new Map() };
@@ -17,13 +11,13 @@ const holding = (files: Record<string, string[]>, texts: Record<string, string> 
 });
 
 function manifestOf({ files }: Inspection) {
-  const read = readManifest(files.manifest);
+  const read = readManifest(files);
   if (!read.success) throw read.error;
   return read.data;
 }
 
 const analyze = (inspection: Inspection, reads: ComponentReads) =>
-  analyzePlugin(inspection, manifestOf(inspection), reads, { listedIn: [] });
+  analyzePlugin(inspection, manifestOf(inspection), reads, {});
 
 it('counts no MCP server whose type is named like an object property', () => {
   const mcp = JSON.stringify({ mcpServers: { odd: { type: 'constructor' }, docs: { type: 'http' } } });
@@ -524,40 +518,60 @@ it('names the first ten components of a kind in code unit order and leaves out a
   ]);
 });
 
-it('reads the agents of a plugin from its listing and the manifests of Codex and Antigravity', () => {
-  const portable = (schema: string) => holding({}, { 'plugin.json': JSON.stringify({ $schema: schema }) });
-  const cases: [string[], ComponentReads][] = [
-    [['gh.acme.market'], none],
-    [[], holding({ '.codex-plugin': ['plugin.json'], '.antigravity-plugin': ['plugin.json'] })],
-    [['gh.acme.market'], holding({ '.codex-plugin': ['README.md'], '.antigravity-plugin': [''] })],
-    [['gh.acme.market'], portable('https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')],
-    [['gh.acme.market'], portable('https://antigravity.google/schemas/v1/plugin.json')],
-    [['gh.acme.market'], holding({}, { 'plugin.json': '{"$schema":' })],
+const portableSchema = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
+const portable = (schema: string) => JSON.stringify({ $schema: schema, name: 'lint' });
+
+/** The keys of the manifest a plugin with these files is read by that the fallback decides. */
+function manifestKeys(files: Inspection['files']) {
+  const { name, version, hooks, mcpServers } = manifestOf({ directories: {}, files });
+  return { name, version, hooks, mcpServers };
+}
+
+it('reads the agents of a plugin from its Claude Code listing and the manifests of each agent', () => {
+  const install = [{ marketplace: 'gh.acme.market', repository: 'acme/market', name: 'market', plugin: 'lint' }];
+  const cases: [Inspection['files'], ComponentReads, typeof install | undefined][] = [
+    [{}, none, install],
+    [{ codexManifest: '{}' }, holding({ '.antigravity-plugin': ['plugin.json'] }), undefined],
+    [{ manifest: '{}', codexManifest: '{}' }, holding({ '.antigravity-plugin': [''] }), undefined],
+    [{ portableManifest: portable(portableSchema) }, none, undefined],
+    [{ portableManifest: portable('https://antigravity.google/schemas/v1/plugin.json') }, none, install],
+    [{ portableManifest: '{"$schema":' }, none, install],
   ];
-  const inspection = { directories: {}, files: {} };
   expect(
-    cases.map(([listedIn, reads]) => analyzePlugin(inspection, manifestOf(inspection), reads, { listedIn }).agents),
+    cases.map(([files, reads, installs]) => {
+      const inspection = { directories: {}, files };
+      return analyzePlugin(inspection, manifestOf(inspection), reads, { installs }).agents;
+    }),
   ).toEqual([
     ['claude-code'],
     ['codex', 'antigravity'],
-    ['claude-code'],
     ['claude-code', 'codex'],
+    ['codex'],
     ['claude-code'],
     ['claude-code'],
   ]);
 });
 
-it('reads the manifest folders of other agents only where the plugin root holds them', () =>
+it('reads the manifest of Codex, else the portable one, where Claude Code has none', () => {
+  const hooks = './hooks/audit.json';
+  const extended = JSON.stringify({ $schema: portableSchema, name: 'lint', extensions: { 'com.openai': { hooks } } });
+  expect([
+    manifestKeys({ manifest: '{"name":"claude"}', codexManifest: '{"name":"codex"}', portableManifest: extended }),
+    manifestKeys({ codexManifest: '{"name":"codex","version":"1.0.0"}', portableManifest: extended }),
+    manifestKeys({ portableManifest: extended }),
+    manifestKeys({ portableManifest: '{"name":"other"}' }),
+  ]).toEqual([
+    { name: 'claude', version: undefined, hooks: undefined, mcpServers: undefined },
+    { name: 'codex', version: '1.0.0', hooks: undefined, mcpServers: undefined },
+    { name: 'lint', version: undefined, hooks, mcpServers: 'mcp.json' },
+    { name: undefined, version: undefined, hooks: undefined, mcpServers: undefined },
+  ]);
+});
+
+it('reads the manifest folder of Antigravity only where the plugin root holds it', () =>
   expect(
     [['.codex-plugin', '.antigravity-plugin', 'skills'], ['skills']].map(
       (names) =>
         targets({ directories: { root: names.map((name) => ({ name, type: 'tree' as const })) }, files: {} }).folders,
     ),
-  ).toEqual([['skills', '.codex-plugin', '.antigravity-plugin'], ['skills']]));
-
-it('reads a plugin.json file at the plugin root after the component documents', () =>
-  expect(
-    [[{ name: 'plugin.json', type: 'blob' as const }], [{ name: 'plugin.json', type: 'tree' as const }]].map((root) =>
-      componentFiles({}, { root }, holding({ commands: ['go.md'] })),
-    ),
-  ).toEqual([['commands/go.md', 'plugin.json'], ['commands/go.md']]));
+  ).toEqual([['skills', '.antigravity-plugin'], ['skills']]));

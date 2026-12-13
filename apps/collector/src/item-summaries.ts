@@ -60,14 +60,15 @@ const maxSourceBytes = 8000;
 const maxOutputTokens = 500;
 const noSummary = 'NONE';
 // Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
-const promptVersion = 6;
+const promptVersion = 7;
 // Summaries of this prompt version or later are reused while they pass today's checks; raise promptVersion and set this to it when every summary should be redone.
 const firstReusable = 1;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.
 const firstWithDescription = 3;
 
 const summaryRules = [
-  'You write the summary line of an item page in the CedarLoom Directory, a list of Claude Code extensions.',
+  'You write the summary line of an item page in the CedarLoom Directory, a list of plugins and skills for coding',
+  'agents such as Claude Code and Codex.',
   'The user message names the item and holds a text from its repository between <source> and </source>, the',
   'description of the repository between <description> and </description>, or both. A repository may hold more items',
   'than this one, so its description may say more than what the item does.',

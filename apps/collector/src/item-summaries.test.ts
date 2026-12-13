@@ -195,7 +195,7 @@ it('keeps the summary of the last run for the same texts beside a dropped answer
     // The signals no longer set may-conflict, so the summary is not reused and would go to the model again.
     previous: previousRun([['lint', { summary: earlier, cedarloomFit: { label: 'may-conflict', tags: [] } }]]),
     summariesFrom: previousRun([
-      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 6, sourceHash } }],
+      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash } }],
     ]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
@@ -428,7 +428,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 6, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -446,9 +446,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'claude-haiku-5-5', promptVersion: 6, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 7, sourceHash }],
     second: [
-      [undefined, { model: 'claude-haiku-5-5', promptVersion: 6, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -863,7 +863,7 @@ it('stores the review of a skill from its check lines with the model and date, a
 });
 
 it('keeps the summary and review of another model when the chosen model drops its answer for the same texts', async () => {
-  const dropped = { model: 'gemini-3.1-flash-lite', promptVersion: 6, sourceHash };
+  const dropped = { model: 'gemini-3.1-flash-lite', promptVersion: 7, sourceHash };
   const first = await reviewRun(
     [],
     { summary: earlier, review, cedarloomFit: conflict },

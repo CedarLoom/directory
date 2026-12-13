@@ -93,6 +93,7 @@ const sourceOrder: readonly SourceId[] = [
   'official-marketplace',
   'community-marketplace',
   'anthropic-marketplaces',
+  'codex-marketplace',
   'github',
   'skills-sh',
   'seeds',
@@ -202,7 +203,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         { ...assessment, version: facts.version },
         { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 9,
+      schemaVersion: 10,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -265,7 +266,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 14,
+      schemaVersion: 15,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {

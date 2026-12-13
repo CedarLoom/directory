@@ -3,7 +3,7 @@ import { ZodError } from 'zod';
 import type { Candidate } from './candidate.ts';
 import { type GitHubLocation, joinPath, locationId, locationLink, repositoryId } from './github-location.ts';
 import { jsonText } from './json-text.ts';
-import { entryCandidates } from './marketplace-adapter.ts';
+import { claudeCodeFormat, entryCandidates } from './marketplace-adapter.ts';
 import type { ComponentItems } from './plugin-analyzer.ts';
 import { type DirectoryKey, directoryPaths, type Inspection } from './repository-tree.ts';
 
@@ -126,7 +126,13 @@ function marketplaceCandidates(place: InspectedPlace, text: string, refuse: Refu
   };
   const [entry, ...others] = file.plugins;
   if (entry === undefined || others.length > 0) return [marketplace];
-  const listing = { source: 'github' as const, marketplace: place.location, marketplaceId: id, name: file.name };
+  const listing = {
+    source: 'github' as const,
+    marketplace: place.location,
+    marketplaceId: id,
+    name: file.name,
+    format: claudeCodeFormat,
+  };
   // An entry the contracts refuse refuses only its plugin; the marketplace stays a candidate.
   return [marketplace, ...attempt(`${id} plugins[0]`, refuse, () => entryCandidates(entry, listing)).flat()];
 }

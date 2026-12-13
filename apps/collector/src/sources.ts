@@ -1,8 +1,11 @@
 import { makersAdapter } from './makers.ts';
-import { marketplaceAdapter } from './marketplace-adapter.ts';
+import { codexFormat, marketplaceAdapter } from './marketplace-adapter.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 
-/** The official, community and Anthropic topic marketplaces and the makers' own, read through the GitHub contents API. */
+/**
+ * The official, community and Anthropic topic marketplaces of Claude Code, the official one of Codex and the makers'
+ * own, read through the GitHub contents API.
+ */
 export const sourceAdapters: readonly SourceAdapter[] = [
   marketplaceAdapter('official-marketplace', [{ owner: 'anthropics', repo: 'claude-plugins-official' }]),
   marketplaceAdapter('community-marketplace', [
@@ -16,5 +19,6 @@ export const sourceAdapters: readonly SourceAdapter[] = [
     { owner: 'anthropics', repo: 'claude-for-legal' },
     { owner: 'anthropics', repo: 'financial-services' },
   ]),
+  marketplaceAdapter('codex-marketplace', [{ owner: 'openai', repo: 'plugins' }], codexFormat),
   makersAdapter,
 ];

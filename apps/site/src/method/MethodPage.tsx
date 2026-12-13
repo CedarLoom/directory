@@ -21,6 +21,7 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
     id: 'source.anthropic-marketplaces',
     message: 'The catalogs of five more official Anthropic repositories',
   }),
+  'codex-marketplace': msg({ id: 'source.codex-marketplace', message: 'The official Codex plugin catalog' }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
   'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time, Trending and Hot skill lists' }),
   seeds: msg({ id: 'source.seeds', message: 'A curated list of repositories' }),
@@ -37,6 +38,7 @@ const sourceRepositories: Readonly<Record<string, readonly string[]>> = {
     'anthropics/claude-for-legal',
     'anthropics/financial-services',
   ],
+  'codex-marketplace': ['openai/plugins'],
 };
 
 function RepositoryLinks({ repositories }: { repositories: readonly string[] }) {
@@ -81,7 +83,10 @@ function Sources({ meta }: { meta: MetaFile }) {
         <Trans id="method.catalogs">
           Plugin catalogs are Claude Code plugin marketplaces: the marketplace files that /plugin marketplace add reads.
           The collector reads them to find plugins, and each plugin's page names the catalogs that list it with their
-          install commands. A marketplace of one plugin lists that plugin regardless of star rank.
+          install commands. A marketplace of one plugin lists that plugin regardless of star rank. The official Codex
+          catalog, .agents/plugins/marketplace.json of openai/plugins, adds its plugins without a Claude Code install
+          command. A plugin without .claude-plugin/plugin.json is read by its Codex manifest, .codex-plugin/plugin.json,
+          else by a plugin.json at its root with the Agent Plugins schema, whose MCP servers are in mcp.json.
         </Trans>
       </Text>
       <Text>

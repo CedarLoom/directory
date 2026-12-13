@@ -109,9 +109,11 @@ const v1SourceIds = [
 ] as const;
 export const v1SourceId = z.enum(v1SourceIds);
 
-const sourceIds = [...v1SourceIds, 'skills-sh'] as const;
+const sourceIds = [...v1SourceIds, 'skills-sh', 'codex-marketplace'] as const;
 export const sourceId = z.enum(sourceIds);
 export type SourceId = z.infer<typeof sourceId>;
+/** The sources of `meta.json` version 2 and 3, before the Codex marketplace. */
+export const metaV2SourceId = sourceId.exclude(['codex-marketplace']);
 
 const flags = [
   'hook-shell-command',

@@ -491,6 +491,30 @@ it('takes agents in place of codexSupport from skillRecord v14 and pluginRecord 
   ]).toEqual([[['agents']], true, [['agents']], [['codexSupport']], [['agents']], true, [['codexSupport']]]);
 });
 
+it('takes codex-marketplace provenance from skillRecord v15, pluginRecord v10 and meta v4 on', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const { codexSupport: _skillCodex, ...skillWithout } = { ...skill, ...unassessed, agents: ['claude-code'] };
+  const { codexSupport: _pluginCodex, ...pluginWithout } = { ...plugin, ...unassessed, agents: ['codex'] };
+  const provenance = ['codex-marketplace', 'github'];
+  const { schemaVersions, rubricVersions, stats } = metaFixture;
+  const meta = {
+    ...metaFixture,
+    schemaVersions: pick(schemaVersions),
+    rubricVersions: pick(rubricVersions),
+    stats: { ...stats, itemsByKind: pick(stats.itemsByKind) },
+    sources: [{ id: 'codex-marketplace', readAt: '2026-11-16T06:00:00Z' }],
+  };
+  expect([
+    issuePaths(skillRecord.safeParse({ ...skillWithout, schemaVersion: 14, provenance })),
+    skillRecord.safeParse({ ...skillWithout, schemaVersion: 15, provenance }).success,
+    issuePaths(pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 9, provenance })),
+    pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 10, provenance }).success,
+    pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 10, provenance: ['skills-sh'] }).success,
+    metaFile.safeParse({ ...meta, schemaVersion: 3 }).success,
+    metaFile.safeParse({ ...meta, schemaVersion: 4 }).success,
+  ]).toEqual([[['provenance', 0]], true, [['provenance', 0]], true, false, false, true]);
+});
+
 it('carries agents on the skill and plugin rows of index v4 only', () => {
   const pluginRow = indexFixture.items.find((item) => item.kind === 'plugin');
   const skillRow = { ...pluginRow, kind: 'skill' };
