@@ -63,8 +63,9 @@ function previousRun(entries: readonly [string, object][]): Map<string, string> 
   );
 }
 
-// The summary of the source text of `lint` by an earlier prompt, which the run neither reuses nor drops.
-const byEarlierPrompt = { summary: { ...earlier, promptVersion: 2 } };
+const conflict = { label: 'may-conflict', tags: [], reason: 'Hooks that always run on SessionStart.' };
+// The summary of the source text of `lint` beside a `may-conflict` the signals no longer set, which the run neither reuses nor drops.
+const besideConflict = { summary: earlier, cedarloomFit: conflict };
 
 /** A model that answers every request with `answer` and keeps the requests. */
 function model(answer: SummaryAnswer): SummaryModel & { requests: SummaryRequest[] } {
@@ -154,7 +155,7 @@ it('reuses a summary of another model when the source text and prompt match, and
 it('reuses a summary of another run where the last run has none current, and counts it as reused', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),
-    previous: previousRun([['lint', byEarlierPrompt]]),
+    previous: previousRun([['lint', besideConflict]]),
     summariesFrom: previousRun([['lint', { summary: earlier }]]),
   });
   expect(result).toEqual({
@@ -175,7 +176,7 @@ it('reuses a summary of another run where the last run has none current, and cou
 
 it.each([
   ['another source hash', { summary: { ...earlier, sourceHash: 'b'.repeat(64) } }],
-  ['an earlier prompt version', byEarlierPrompt],
+  ['a may-conflict the signals no longer set', besideConflict],
   [
     'a dropped answer of an earlier prompt version',
     { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } },
@@ -200,7 +201,7 @@ it('keeps the summary of the last run for the same texts beside a dropped answer
   expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
 });
 
-it('reuses the summary of another run by the chosen model where the last run holds one of another model', async () => {
+it('reuses the summary of a skill by another model over that of another run by the chosen model', async () => {
   const skill: ItemRecord = { ...record('lint'), kind: 'skill' };
   const skillRun = (summary: object) =>
     new Map([[`records/skill/${skill.id}.json`, JSON.stringify({ ...skill.value, summary })]]);
@@ -214,8 +215,11 @@ it('reuses the summary of another run by the chosen model where the last run hol
     readCapabilities,
     log: () => undefined,
   });
-  expect(result.records.map(({ value }) => value.summary?.model)).toEqual(['claude-haiku-5-5']);
-  expect(result.run.reused).toBe(1);
+  expect([result.records.map(({ value }) => value.summary?.model), result.run.calls, result.run.reused]).toEqual([
+    ['gemini-3.1-flash-lite'],
+    0,
+    1,
+  ]);
 });
 
 it('keeps the summary of the last run over that of another run', async () => {
@@ -242,7 +246,7 @@ it('sends no request past the call cap and keeps only the summaries of an unchan
     generate,
     maxCalls: 1,
     previous: previousRun([
-      ['lint', byEarlierPrompt],
+      ['lint', besideConflict],
       ['test', { summary: earlier }],
     ]),
   });
@@ -274,7 +278,7 @@ it('starts no request once the time budget is spent and keeps what it generated'
     generate: slow,
     maxMinutes: 3,
     now: () => clock.time,
-    previous: previousRun([['lint', byEarlierPrompt]]),
+    previous: previousRun([['lint', besideConflict]]),
   });
   expect(result).toEqual({
     summaries: ['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.', earlier.text],
@@ -388,7 +392,7 @@ it.each([
     {
       generate,
       previous: previousRun([
-        ['test', byEarlierPrompt],
+        ['test', besideConflict],
         ['check', { summary: earlier }],
       ]),
     },
@@ -465,30 +469,41 @@ it('asks again for a dropped answer of another model though the source text and 
   });
 });
 
-it('asks again for a summary or a dropped answer of an earlier prompt, though the source text and model are unchanged', async () => {
+it("reuses a summary of an earlier prompt that passes today's checks and asks again for a dropped answer of one", async () => {
+  const generate = model(written);
   const result = await run([record('lint'), record('format')], [source, source], {
-    generate: model(written),
+    generate,
     previous: previousRun([
       ['lint', { summary: { ...earlier, promptVersion: 1 } }],
       ['format', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 1, sourceHash } }],
     ]),
   });
-  expect(result.summaries).toEqual(['Runs ESLint on each edited file.', 'Runs ESLint on each edited file.']);
-});
-
-it('asks again for a dropped answer of an earlier prompt and reuses a summary of a reusable one', async () => {
-  const generate = model(written);
-  const result = await run([record('lint'), record('format')], [source, source], {
-    generate,
-    previous: previousRun([
-      ['lint', { summary: { ...earlier, promptVersion: 5 } }],
-      ['format', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } }],
-    ]),
-  });
-  expect({ summaries: result.summaries, calls: generate.requests.length }).toEqual({
+  expect({ summaries: result.summaries, calls: generate.requests.length, reused: result.run.reused }).toEqual({
     summaries: ['Runs ESLint on each file Claude edits.', 'Runs ESLint on each edited file.'],
     calls: 1,
+    reused: 1,
   });
+});
+
+it.each([
+  ['fails the summary contract', { ...earlier, text: 'The best linter for Claude.' }, undefined],
+  ['copies the repository description', { ...earlier, promptVersion: 2 }, earlier.text],
+])('asks again for an unchanged summary that %s today', async (_, summary, description) => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    previous: previousRun([['lint', { summary }]]),
+    descriptions: description === undefined ? {} : { lint: description },
+  });
+  expect([result.summaries, result.run.calls]).toEqual([['Runs ESLint on each edited file.'], 1]);
+});
+
+it('keeps no summary that copies the repository description beside a dropped answer', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model({ text: 'NONE' }),
+    previous: previousRun([['lint', { summary: { ...earlier, promptVersion: 2 } }]]),
+    descriptions: { lint: earlier.text },
+  });
+  expect([result.summaries, result.run.dropped]).toEqual([[undefined], 1]);
 });
 
 it('writes a summary from the repository description alone and counts it as gained', async () => {
@@ -520,14 +535,14 @@ it('writes a new summary when the repository description changed', async () => {
   expect([result.summaries, result.run.gained]).toEqual([['Runs ESLint on each edited file.'], 0]);
 });
 
-it('keeps past the call cap a summary of an earlier prompt whose README is unchanged, though a description joined it', async () => {
+it('reuses a summary of an earlier prompt whose README is unchanged, though a description joined it', async () => {
   const result = await run([record('format'), record('lint')], ['Format.', source], {
     generate: model(written),
     maxCalls: 1,
     descriptions: { lint: 'ESLint for Claude edits.' },
     previous: previousRun([['lint', { summary: { ...earlier, promptVersion: 2 } }]]),
   });
-  expect([result.summaries, result.run.kept]).toEqual([['Runs ESLint on each edited file.', earlier.text], 1]);
+  expect([result.summaries, result.run.reused]).toEqual([['Runs ESLint on each edited file.', earlier.text], 1]);
 });
 
 it('keeps past the call cap no summary of an earlier prompt whose empty README is gone', async () => {
@@ -762,7 +777,6 @@ it('places no item of the makers beside CedarLoom', async () => {
 });
 
 it('asks again for an unchanged summary once the may-conflict of the signals is gone', async () => {
-  const conflict = { label: 'may-conflict', tags: [], reason: 'Hooks that always run on SessionStart.' };
   const result = await fitRun(`Runs ESLint on each edited file.\noverlaps: ${overlapReason}`, {
     summary: earlier,
     cedarloomFit: conflict,
@@ -850,18 +864,24 @@ it('stores the review of a skill from its check lines with the model and date, a
 
 it('keeps the summary and review of another model when the chosen model drops its answer for the same texts', async () => {
   const dropped = { model: 'gemini-3.1-flash-lite', promptVersion: 6, sourceHash };
-  const first = await reviewRun([], { summary: earlier, review }, 'gemini-3.1-flash-lite', 'NONE');
+  const first = await reviewRun(
+    [],
+    { summary: earlier, review, cedarloomFit: conflict },
+    'gemini-3.1-flash-lite',
+    'NONE',
+  );
   expect(first).toMatchObject({ calls: 1, summary: earlier.text, review, dropped });
-  const next = await reviewRun([], { summary: earlier, review, droppedSummary: dropped }, 'gemini-3.1-flash-lite');
+  const besideDropped = { summary: earlier, review, cedarloomFit: conflict, droppedSummary: dropped };
+  const next = await reviewRun([], besideDropped, 'gemini-3.1-flash-lite');
   expect(next).toMatchObject({ calls: 0, summary: earlier.text, review, dropped });
 });
 
-it('reuses the review of the same model with its summary and asks again once the model changes', async () => {
+it('reuses the review with its summary, whatever model wrote them', async () => {
   const previous = { summary: earlier, review };
-  expect(await reviewRun([], previous)).toMatchObject({ calls: 0, summary: earlier.text, review });
   expect(await reviewRun(checkLines, previous, 'gemini-3.1-flash-lite')).toMatchObject({
-    calls: 1,
-    review: { ...review, model: 'gemini-3.1-flash-lite' },
+    calls: 0,
+    summary: earlier.text,
+    review,
   });
 });
 
