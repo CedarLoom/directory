@@ -107,6 +107,17 @@ it('rides out four server errors with waits of more than a minute', async () => 
   });
 });
 
+it('ends a request its caller aborts while it is sent, without a retry', async () => {
+  const caller = new AbortController();
+  const fetch = async (_input: string | URL | Request, init?: RequestInit) => {
+    caller.abort();
+    init?.signal?.throwIfAborted();
+    return new Response('late');
+  };
+  const { http } = client([], { fetch });
+  await expect(http.getText('https://a.test/1', { ...request, signal: caller.signal })).rejects.toThrow(RequestError);
+});
+
 it('stops after the last retry', async () => {
   const { http } = client([503, 503, 502, 500].map((status) => new Response(null, { status })));
   await expect(http.getText('https://a.test/1', request)).rejects.toThrow(/answered 500/);

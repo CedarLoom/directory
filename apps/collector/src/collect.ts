@@ -30,7 +30,15 @@ import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput, withInstalls } from './records.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
-import { currentId, currentNames, currentRepository, type Renames, withEarlierNames } from './repository-renames.ts';
+import {
+  currentId,
+  currentNames,
+  currentRepository,
+  earlierNames,
+  idsUnderEveryName,
+  type Renames,
+  withEarlierNames,
+} from './repository-renames.ts';
 import { type Inspection, manifestPaths } from './repository-tree.ts';
 import { internalSkill } from './skill-analyzer.ts';
 import { lineFlags } from './skill-safety.ts';
@@ -1219,9 +1227,12 @@ async function inspectAndSelect(
 
 const previousSignals = z.looseObject({ signals: z.looseObject({ installs: count.optional() }) });
 
-/** The installs of the skill's published record, kept while its skills.sh page could not be read. */
-function previousInstalls(previous: DataFiles, id: string): number | undefined {
-  const text = previous.get(`records/skill/${id}.json`);
+/**
+ * The installs of the skill's published record, under its id or else an earlier name of its repository, kept while its
+ * skills.sh page could not be read.
+ */
+function previousInstalls(previous: DataFiles, ids: readonly string[]): number | undefined {
+  const text = ids.map((id) => previous.get(`records/skill/${id}.json`)).find((found) => found !== undefined);
   return text === undefined ? undefined : previousSignals.parse(JSON.parse(text)).signals.installs;
 }
 
@@ -1261,7 +1272,7 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { board, facts, containers } = discovered;
+  const { board, facts, containers, renames } = discovered;
   const reading: Reading = {
     client,
     refuse,
@@ -1271,9 +1282,11 @@ export async function collect(
   };
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
   const { summarized, summaries, installs } = await summarizedWithInstalls(reading, built, discovered, options);
+  const earlier = earlierNames(renames);
   const records = summarized.map((record) => {
     if (record.kind !== 'skill') return record;
-    const shown = installs.get(record.id) ?? previousInstalls(previous, record.id);
+    const shown =
+      installs.get(record.id) ?? previousInstalls(previous, idsUnderEveryName(record.id, record.repository, earlier));
     return shown === undefined ? record : withInstalls(record, shown, runDate);
   });
   const report = buildReport(options, {

@@ -63,6 +63,8 @@ interface TextRequest {
   label?: string;
   /** True for an answer that is always JSON: a body that is not, such as an empty one, is retried like a server error. */
   json?: boolean;
+  /** Stops the request, its retry waits and its later attempts, besides the timeout of each attempt. */
+  signal?: AbortSignal;
 }
 
 export interface HttpClient {
@@ -98,10 +100,18 @@ interface Call {
   url: string;
   label: string;
   body?: string;
+  /** Stops the request, its retry waits and its later attempts. */
+  signal?: AbortSignal | undefined;
 }
 
 function textCall(method: Call['method'], url: string, textRequest: TextRequest, body?: string): Call {
-  return { method, url, label: textRequest.label ?? url, ...(body === undefined ? {} : { body }) };
+  return {
+    method,
+    url,
+    label: textRequest.label ?? url,
+    signal: textRequest.signal,
+    ...(body === undefined ? {} : { body }),
+  };
 }
 
 /** The request as the log and the errors name it. */
@@ -164,9 +174,12 @@ interface ThrownFailure {
   delay: number | undefined;
 }
 
-/** A RequestError, such as a body over its cap, is final; any other, such as a timeout, waits as a bad gateway would. */
+/**
+ * A RequestError, such as a body over its cap, and an abort by the caller are final; any other, such as a timeout of the
+ * attempt, waits as a bad gateway would.
+ */
 function thrownFailure(error: unknown, call: Call, retry: number, options: HttpClientOptions): ThrownFailure {
-  if (error instanceof RequestError) throw error;
+  if (error instanceof RequestError || call.signal?.aborted === true) throw error;
   options.log(`${callLine(call)} failed: ${failureReason(error)}`);
   const badGateway = { status: 502, headers: new Headers() };
   return { error, delay: retry < options.maxRetries ? retryDelay(badGateway, retry, options.clock.now()) : undefined };
@@ -188,7 +201,7 @@ function retryWaits(options: HttpClientOptions, limiter: ReturnType<typeof creat
     waitedMs += added;
     heldUntil = Math.max(heldUntil, now + delay);
     limiter.hold(delay);
-    await options.clock.sleep(delay);
+    await options.clock.sleep(delay, call.signal);
     return true;
   };
 }
@@ -197,8 +210,14 @@ function retryWaits(options: HttpClientOptions, limiter: ReturnType<typeof creat
 function requestInit(call: Call, accept: string, { headers, timeoutMs }: HttpClientOptions): RequestInit {
   const json = call.body === undefined ? {} : { 'content-type': 'application/json' };
   const body = call.body === undefined ? {} : { body: call.body };
-  const signal = AbortSignal.timeout(timeoutMs);
-  return { method: call.method, headers: { ...headers, accept, ...json }, ...body, redirect: 'manual', signal };
+  const timeout = AbortSignal.timeout(timeoutMs);
+  return {
+    method: call.method,
+    headers: { ...headers, accept, ...json },
+    ...body,
+    redirect: 'manual',
+    signal: call.signal === undefined ? timeout : AbortSignal.any([timeout, call.signal]),
+  };
 }
 
 /** The failure as a RequestError: a network error, a cut connection or invalid UTF-8 stops the run after its retries. */

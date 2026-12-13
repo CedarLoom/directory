@@ -6,7 +6,7 @@ import type { HttpClient } from './http-client.ts';
 import { instructionChanges } from './instruction-changes.ts';
 import { itemFile, itemFilesQuery } from './item-files.ts';
 import type { ItemRecord } from './records.ts';
-import { earlierNames, type Renames } from './repository-renames.ts';
+import { earlierNames, idsUnderEveryName, type Renames } from './repository-renames.ts';
 
 const contracts = { skill: skillRecord, plugin: pluginRecord } as const;
 
@@ -34,10 +34,7 @@ function ownerChanged(published: { popularity: readonly ({ ref: string } | objec
 function earlierRatings(records: readonly ItemRecord[], previous: DataFiles, renames: Renames): Earlier[] {
   const earlier = earlierNames(renames);
   return records.flatMap((record) => {
-    const names = earlier.get(record.repository) ?? [];
-    // An id starts with its repository's, so an earlier name of the repository gives the earlier id.
-    const ids = [record.id, ...names.map((name) => `${name}${record.id.slice(record.repository.length)}`)];
-    const text = ids
+    const text = idsUnderEveryName(record.id, record.repository, earlier)
       .map((id) => previous.get(`records/${record.kind}/${id}.json`))
       .find((found) => found !== undefined);
     const current = record.value.ratedCommit;

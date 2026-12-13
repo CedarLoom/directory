@@ -370,7 +370,11 @@ function pageInstalls(html: string, repositoryPath: string, label: string): Map<
 const notListed = (failure: unknown) => failure instanceof AnswerStatusError && failure.status === 404;
 
 /** The install counts of one repository's skills.sh page; empty when skills.sh has no page for the repository. */
-async function readRepositoryPage(client: HttpClient, { owner, repo }: Repository): Promise<Map<string, number>> {
+async function readRepositoryPage(
+  client: HttpClient,
+  { owner, repo }: Repository,
+  signal: AbortSignal,
+): Promise<Map<string, number>> {
   // skills.sh redirects any other case to the lowercase path, and the client answers rather than follows a redirect.
   const path = `/${owner}/${repo}`.toLowerCase();
   const label = `skills.sh ${path}`;
@@ -380,6 +384,7 @@ async function readRepositoryPage(client: HttpClient, { owner, repo }: Repositor
       maxBytes: maxPageBytes,
       label,
       handled: notListed,
+      signal,
     });
     return pageInstalls(html, path, label);
   } catch (error) {
@@ -421,7 +426,7 @@ export async function readSkillInstalls(
     const failed = await earlier;
     signal.throwIfAborted();
     try {
-      pages.set(id, await readRepositoryPage(client, location));
+      pages.set(id, await readRepositoryPage(client, location, signal));
     } catch (error) {
       if (!(error instanceof RequestError)) throw error;
       failed.push(error);

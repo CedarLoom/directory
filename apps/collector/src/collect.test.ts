@@ -2595,12 +2595,13 @@ function skillsShRunOptions(installs: number, installs24h: number, change: numbe
   };
 }
 
-it('writes signals.installs from the skill repository page of skills.sh and keeps the last count when the page read fails', async () => {
+it('writes signals.installs from the skill repository page of skills.sh and keeps the last count when the page read fails, also after a rename', async () => {
   const world = fakeWorld();
-  world.set('example-org/sh-pages', {
+  const repository: FakeRepository = {
     stars: 50,
     files: { 'skills/alpha/SKILL.md': skill('alpha'), 'skills/beta/SKILL.md': skill('beta') },
-  });
+  };
+  world.set('example-org/sh-pages', repository);
   const boards = {
     allTime: ['alpha', 'beta'].map((skillId) => ({ source: 'example-org/sh-pages', skillId, installs: 10 })),
   };
@@ -2611,16 +2612,29 @@ it('writes signals.installs from the skill repository page of skills.sh and keep
   const dayTwo = await run(world, '2026-11-17', dayOne.files, {
     skillsSh: { ...boards, repositories: { '/example-org/sh-pages': 500 } },
   });
+  const renamed = fakeWorld();
+  renamed.set('example-org/sh-moved', repository);
+  renamed.set('example-org/sh-pages', { ...repository, renamedTo: 'example-org/sh-moved' });
+  const dayThree = await run(renamed, '2026-11-18', dayTwo.files, {
+    skillsSh: { ...boards, repositories: { '/example-org/sh-moved': 500 } },
+  });
   const installs = z.object({ signals: z.object({ installs: z.number() }) });
   expect(
-    [dayOne, dayTwo].map(({ files }) =>
+    (
+      [
+        [dayOne, 'sh-pages'],
+        [dayTwo, 'sh-pages'],
+        [dayThree, 'sh-moved'],
+      ] as const
+    ).map(([{ files }, repo]) =>
       ['alpha', 'beta'].map(
         (name) =>
-          installs.parse(JSON.parse(files.get(`records/skill/gh.example-org.sh-pages.skills.${name}.json`) ?? '{}'))
+          installs.parse(JSON.parse(files.get(`records/skill/gh.example-org.${repo}.skills.${name}.json`) ?? '{}'))
             .signals.installs,
       ),
     ),
   ).toEqual([
+    [1_200_000, 0],
     [1_200_000, 0],
     [1_200_000, 0],
   ]);
