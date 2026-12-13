@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   authorKeys,
+  codingAgent,
   commonFlag,
   instructionFlag,
   count,
@@ -138,7 +139,7 @@ const common = {
 // Version 2 adds the rule, so a version 1 record stays as its contract accepted it.
 function closedGatesScoreNothing(
   record: {
-    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+    schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
     score?: { parts: { points: number; closedGate?: string | undefined }[] } | undefined;
   },
   context: z.RefinementCtx,
@@ -155,7 +156,7 @@ function closedGatesScoreNothing(
 
 // Version 3 adds `skills-sh` to skill provenance, so version 1 and 2 records stay as their contracts accepted them.
 function skillsShSourceRequiresV3(
-  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13; provenance: readonly string[] },
+  record: { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14; provenance: readonly string[] },
   context: z.RefinementCtx,
 ): void {
   if (record.schemaVersion >= 3) return;
@@ -239,6 +240,32 @@ function fieldsFrom(version: number, keys: readonly string[]) {
         context.addIssue({ code: 'custom', message: `\`${key}\` requires schemaVersion ${version}.`, path: [key] });
   };
 }
+
+/** From `version` on, a record holds `agents` and no `codexSupport`, which the list replaces; before it, no `agents`. */
+function agentsFrom(version: number) {
+  return (
+    record: { schemaVersion: number; agents?: readonly string[] | undefined; codexSupport?: boolean | undefined },
+    context: z.RefinementCtx,
+  ): void => {
+    const current = record.schemaVersion >= version;
+    if (current === (record.agents !== undefined) && !(current && record.codexSupport !== undefined)) return;
+    context.addIssue({
+      code: 'custom',
+      message: current
+        ? `From schemaVersion ${version} on, a record has \`agents\` and no \`codexSupport\`.`
+        : `\`agents\` requires schemaVersion ${version}.`,
+      path: [current && record.agents !== undefined ? 'codexSupport' : 'agents'],
+    });
+  };
+}
+
+const agents = (version: number, rule: string) =>
+  z
+    .array(codingAgent)
+    .optional()
+    .describe(
+      `The coding agents the item works in, in the order of the list of values, by its files without installing or running it: ${rule} Present from schemaVersion ${version} on.`,
+    );
 
 // Ten files of ten flagged lines keep a record far below the size cap of a data file, whatever a repository adds.
 export const maxChangeEntries = 10;
@@ -349,9 +376,9 @@ export const pluginRecord = z
     ...common,
     flags: z.array(pluginFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; the collector writes 8.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; the collector writes 9.',
       ),
     ...rating,
     flagLines,
@@ -402,11 +429,15 @@ export const pluginRecord = z
       .describe(
         'The tool classes the `allowed-tools` of the plugin skills and the `tools` of its agents name, together; absent when a SKILL.md or agent file of the plugin could not be read.',
       ),
+    agents: agents(
+      9,
+      '`claude-code` where a Claude Code marketplace lists the plugin; `codex` where its folder holds `.codex-plugin/plugin.json` or a root `plugin.json` whose `$schema` is the Agent Plugins schema (https://developers.openai.com/codex/plugins/build/); `antigravity` where it holds `.antigravity-plugin/plugin.json` (https://antigravity.google/docs/build-plugins/). An agent left out may still run the plugin.',
+    ),
     codexSupport: z
       .boolean()
       .optional()
       .describe(
-        'The plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest (https://developers.openai.com/plugins/build/plugins); false means only that this was not shown, as the portable root `plugin.json` that Codex also reads is not counted.',
+        'Before schemaVersion 9: the plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest; false means only that this was not shown.',
       ),
     dependencies: z.array(itemId),
     hasEvals: z.boolean(),
@@ -433,16 +464,17 @@ export const pluginRecord = z
   .superRefine(flagsFrom(6, ['telemetry', 'paid-promotion']))
   .superRefine(flagsFrom(7, ['weakens-guardrails']))
   .superRefine(fieldsFrom(7, ['flagLines']))
-  .superRefine(flagsFrom(8, ['unknown-frontmatter-field', 'unknown-manifest-key']));
+  .superRefine(flagsFrom(8, ['unknown-frontmatter-field', 'unknown-manifest-key']))
+  .superRefine(agentsFrom(9));
 
 export const skillRecord = z
   .strictObject({
     ...common,
     flags: z.array(skillFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; the collector writes 13.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; the collector writes 14.',
       ),
     ...rating,
     instructionHash: z
@@ -464,11 +496,15 @@ export const skillRecord = z
     instructions: instructions.optional(),
     tokens,
     allowedTools: z.array(toolClass),
+    agents: agents(
+      14,
+      '`claude-code` always; `codex` where the SKILL.md frontmatter has a `name` and a `description`, the fields Codex asks for (https://developers.openai.com/plugins/build/skills); `antigravity` and `opencode` where it has a `description`, by which both offer the skill to the model (https://antigravity.google/docs/build-plugins/, https://opencode.ai/docs/skills). An agent left out may still run the skill.',
+    ),
     codexSupport: z
       .boolean()
       .optional()
       .describe(
-        'The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.',
+        'Before schemaVersion 14: the SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires; false means only that this was not shown.',
       ),
     files: z.strictObject({ scripts: count, references: count, assets: count }),
     copyFrom: z
@@ -504,7 +540,8 @@ export const skillRecord = z
   .superRefine(flagsFrom(10, ['high-stakes']))
   .superRefine(flagsFrom(11, ['unknown-frontmatter-field', 'missing-file']))
   .superRefine(fieldsFrom(12, ['words', 'scriptLines', 'instructions']))
-  .superRefine(fieldsFrom(13, ['review']));
+  .superRefine(fieldsFrom(13, ['review']))
+  .superRefine(agentsFrom(14));
 
 /** A record of any kind. */
 export type ItemRecord = z.infer<typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord>;

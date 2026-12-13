@@ -17,9 +17,10 @@
         10,
         11,
         12,
-        13
+        13,
+        14
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; the collector writes 13."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; the collector writes 14."
     },
     "id": {
       "type": "string",
@@ -807,8 +808,21 @@
         ]
       }
     },
+    "agents": {
+      "description": "The coding agents the item works in, in the order of the list of values, by its files without installing or running it: `claude-code` always; `codex` where the SKILL.md frontmatter has a `name` and a `description`, the fields Codex asks for (https://developers.openai.com/plugins/build/skills); `antigravity` and `opencode` where it has a `description`, by which both offer the skill to the model (https://antigravity.google/docs/build-plugins/, https://opencode.ai/docs/skills). An agent left out may still run the skill. Present from schemaVersion 14 on.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "claude-code",
+          "codex",
+          "antigravity",
+          "opencode"
+        ]
+      }
+    },
     "codexSupport": {
-      "description": "The SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires (https://learn.chatgpt.com/docs/build-skills); false means only that this was not shown.",
+      "description": "Before schemaVersion 14: the SKILL.md frontmatter has a `name` and a `description`, the fields Codex requires; false means only that this was not shown.",
       "type": "boolean"
     },
     "files": {

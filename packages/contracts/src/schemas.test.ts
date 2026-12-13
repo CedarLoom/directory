@@ -472,6 +472,42 @@ it('keeps missing-file to skill records, unknown-manifest-key to plugin records 
   ]).toEqual([false, false, false, false]);
 });
 
+const issuePaths = (result: { error?: { issues: { path: PropertyKey[] }[] } | undefined }) =>
+  result.error?.issues.map(({ path }) => path);
+
+it('takes agents in place of codexSupport from skillRecord v14 and pluginRecord v9 on', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const { codexSupport: _skillCodex, ...skillWithout } = { ...skill, ...unassessed };
+  const { codexSupport: _pluginCodex, ...pluginWithout } = { ...plugin, ...unassessed };
+  const agents = ['claude-code', 'codex'];
+  expect([
+    issuePaths(skillRecord.safeParse({ ...skillWithout, schemaVersion: 13, agents })),
+    skillRecord.safeParse({ ...skillWithout, schemaVersion: 14, agents }).success,
+    issuePaths(skillRecord.safeParse({ ...skillWithout, schemaVersion: 14 })),
+    issuePaths(skillRecord.safeParse({ ...skillWithout, schemaVersion: 14, agents, codexSupport: true })),
+    issuePaths(pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 8, agents })),
+    pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 9, agents }).success,
+    issuePaths(pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 9, agents, codexSupport: false })),
+  ]).toEqual([[['agents']], true, [['agents']], [['codexSupport']], [['agents']], true, [['codexSupport']]]);
+});
+
+it('carries agents on the skill and plugin rows of index v4 only', () => {
+  const pluginRow = indexFixture.items.find((item) => item.kind === 'plugin');
+  const skillRow = { ...pluginRow, kind: 'skill' };
+  const agents = ['claude-code'];
+  expect([
+    indexFile.safeParse({ schemaVersion: 3, items: [{ ...skillRow, agents }] }).success,
+    indexFile.safeParse({
+      schemaVersion: 4,
+      items: [
+        { ...skillRow, agents },
+        { ...pluginRow, agents },
+      ],
+    }).success,
+    indexFile.safeParse({ schemaVersion: 4, items: [pluginRow] }).success,
+  ]).toEqual([false, true, false]);
+});
+
 const pick = (values: Record<string, unknown>) =>
   Object.fromEntries(['marketplace', 'plugin', 'skill'].map((name) => [name, values[name]]));
 

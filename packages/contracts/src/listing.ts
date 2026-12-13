@@ -1,5 +1,16 @@
 import { z } from 'zod';
-import { count, dateTime, fitLabel, itemId, itemName, licenseClass, registryName, tag, v1Kind } from './fields.ts';
+import {
+  codingAgent,
+  count,
+  dateTime,
+  fitLabel,
+  itemId,
+  itemName,
+  licenseClass,
+  registryName,
+  tag,
+  v1Kind,
+} from './fields.ts';
 import { fitReason, summaryText } from './summary.ts';
 
 const row = z.strictObject({
@@ -61,6 +72,12 @@ const v3Fields = {
     .describe(`The reason of \`fit\`; absent for \`not-assessed\`. ${fitReason.description}`),
 };
 
+// Version 4 adds the agents of skills and plugins, so a reader of an earlier index never meets them.
+const v4Fields = {
+  ...v3Fields,
+  agents: z.array(codingAgent).describe("The `agents` of the item's record: the coding agents it works in."),
+};
+
 /** `index.json`: one compact row per item for the list page. */
 export const indexFile = z.discriminatedUnion('schemaVersion', [
   z.strictObject({
@@ -87,6 +104,17 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
         mcpServerRow.extend(v3Fields),
         v2SkillRow.extend(v3Fields),
         row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill']), ...v3Fields }),
+      ]),
+    ),
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(4),
+    items: z.array(
+      z.discriminatedUnion('kind', [
+        mcpServerRow.extend(v3Fields),
+        v2SkillRow.extend(v4Fields),
+        row.extend({ kind: z.literal('plugin'), ...v4Fields }),
+        row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']), ...v3Fields }),
       ]),
     ),
   }),

@@ -11,7 +11,7 @@ import type { HttpClient } from './http-client.ts';
 import { type InspectedPlace, inspectionCandidates, skillCandidates } from './inspection-candidates.ts';
 import {
   type ComponentItems,
-  componentDocuments,
+  componentFiles,
   componentItems,
   componentTargets,
   manifestLicense,
@@ -402,7 +402,7 @@ function unshare(
 
 /**
  * Reads the component locations of each plugin with a manifest and then the files of its skills, agents and commands,
- * which give its requested tools and the flags of their text, where the locations were read.
+ * which give its requested tools and the flags of their text, and its portable plugin.json, where the locations were read.
  */
 async function readPluginComponents(
   client: HttpClient,
@@ -428,7 +428,7 @@ async function readPluginComponents(
         manifest !== undefined &&
         typeof read === 'object' &&
         !(read instanceof Error);
-      return { location, paths: located ? componentDocuments(manifest, inspection.directories, read) : [] };
+      return { location, paths: located ? componentFiles(manifest, inspection.directories, read) : [] };
     }),
   );
 }

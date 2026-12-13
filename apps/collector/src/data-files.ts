@@ -104,6 +104,7 @@ function indexRow(
     flagCount: safetyFlags(value.flags, currentRubric(value.kind)).length,
     tags: value.tags,
     ...(value.summary === undefined ? {} : { summary: value.summary.text }),
+    ...('agents' in value ? { agents: value.agents } : {}),
   };
 }
 
@@ -145,7 +146,7 @@ export function dataFiles(
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 3,
+    schemaVersion: 4,
     items: sorted.map((record) =>
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),
