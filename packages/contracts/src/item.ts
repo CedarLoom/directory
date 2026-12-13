@@ -498,7 +498,7 @@ export const skillRecord = z
     allowedTools: z.array(toolClass),
     agents: agents(
       14,
-      '`claude-code` always; `codex` where the SKILL.md frontmatter has a `name` and a `description`, the fields Codex asks for (https://developers.openai.com/plugins/build/skills); `antigravity` and `opencode` where it has a `description`, which both need to offer the skill to the model (https://antigravity.google/docs/build-plugins/, https://opencode.ai/docs/skills).',
+      '`claude-code` always; `codex` where the SKILL.md frontmatter has a `name` and a `description`, the fields Codex asks for (https://developers.openai.com/plugins/build/skills); `antigravity` and `opencode` where it has a `description`, by which both offer the skill to the model (https://antigravity.google/docs/build-plugins/, https://opencode.ai/docs/skills). An agent left out may still run the skill.',
     ),
     codexSupport: z
       .boolean()
