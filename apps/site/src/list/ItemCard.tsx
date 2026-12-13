@@ -2,7 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { Row } from '../data-types.ts';
-import { GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
+import { AgentChips, GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { fitLabels, flagLabels, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kindPaths } from '../vocabulary.ts';
@@ -30,6 +30,16 @@ function SkillInstallFacts({ row }: { row: Row }) {
         </GlanceFact>
       )}
     </>
+  );
+}
+
+/** The coding agents the item works in; nothing for a row that names none. */
+function WorksIn({ row }: { row: Row }) {
+  if (row.agents === undefined || row.agents.length === 0) return null;
+  return (
+    <GlanceFact label={<Trans id="card.worksIn">Works in</Trans>}>
+      <AgentChips agents={row.agents} />
+    </GlanceFact>
   );
 }
 
@@ -92,6 +102,7 @@ export function ItemCard({ row }: { row: Row }) {
             <ScoreBadge score={row.score} />
           </GlanceFact>
         )}
+        <WorksIn row={row} />
         <SkillInstallFacts row={row} />
         {row.stars !== undefined && <GlanceFact label={i18n._(sortLabels.stars)}>{i18n.number(row.stars)}</GlanceFact>}
         {row.pushedAt !== undefined && (

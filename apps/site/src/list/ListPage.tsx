@@ -43,14 +43,15 @@ const pageControlLabels = {
 
 /** The filter fields of the search, as an object that a sort or page change leaves as it is. */
 function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
-  const { q, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official } =
-    search;
+  const { q, tag, agent, license, maintenance, code, noFlags, official } = search;
+  const { scoreMin, scoreMax, starsMin, starsMax, gainMin } = search;
   const board: SkillBoard = kind === 'skill' ? search.board : 'all';
   return useMemo(
     () => ({
       q,
       board,
       tag,
+      agent,
       license,
       maintenance,
       code,
@@ -62,7 +63,22 @@ function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
       noFlags,
       official,
     }),
-    [q, board, tag, license, maintenance, code, scoreMin, scoreMax, starsMin, starsMax, gainMin, noFlags, official],
+    [
+      q,
+      board,
+      tag,
+      agent,
+      license,
+      maintenance,
+      code,
+      scoreMin,
+      scoreMax,
+      starsMin,
+      starsMax,
+      gainMin,
+      noFlags,
+      official,
+    ],
   );
 }
 

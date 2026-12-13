@@ -17,7 +17,8 @@ interface Props {
 function Choices<T extends string>(props: {
   label: ReactNode;
   options: readonly T[];
-  labels: Record<T, MessageDescriptor>;
+  /** A message to translate, or a product name shown as it is. */
+  labels: Readonly<Record<T, MessageDescriptor | string>>;
   value: readonly T[];
   onChange: (value: T[]) => void;
 }) {
@@ -29,9 +30,10 @@ function Choices<T extends string>(props: {
       onChange={(value) => props.onChange(props.options.filter((option) => value.includes(option)))}
     >
       <Stack gap="xs" mt="xs">
-        {props.options.map((option) => (
-          <Checkbox key={option} value={option} label={i18n._(props.labels[option])} />
-        ))}
+        {props.options.map((option) => {
+          const label = props.labels[option];
+          return <Checkbox key={option} value={option} label={typeof label === 'string' ? label : i18n._(label)} />;
+        })}
       </Stack>
     </Checkbox.Group>
   );
@@ -118,6 +120,13 @@ export function ListFilters({ filters, tags, onChange }: Props) {
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
       <TagAndToggles filters={filters} tags={tags} onChange={onChange} />
       <Bounds filters={filters} onChange={onChange} />
+      <Choices
+        label={<Trans id="filter.agent">Works in</Trans>}
+        options={vocabulary.codingAgents}
+        labels={vocabulary.agentNames}
+        value={filters.agent}
+        onChange={(agent) => onChange({ agent })}
+      />
       <Choices
         label={<Trans id="filter.license">License</Trans>}
         options={vocabulary.licenseClasses}

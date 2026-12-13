@@ -16,6 +16,7 @@ const agents = [
   { name: 'Claude Code', agent: 'claude-code' },
   { name: 'Gemini (Antigravity CLI)', agent: 'antigravity-cli' },
   { name: 'ChatGPT (Codex)', agent: 'codex' },
+  { name: 'OpenCode', agent: 'opencode' },
 ] as const;
 
 /** The skills CLI command that installs the skill at the rated commit for each agent. */
