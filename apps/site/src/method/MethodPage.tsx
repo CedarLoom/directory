@@ -637,10 +637,7 @@ function FlagsAndLabels() {
       </Text>
       <FileLabels />
       <Text>
-        <Trans id="method.rubricChange">
-          The score history marks each new rubric version beside its first total, so a change there is no measurement
-          error.
-        </Trans>
+        <Trans id="method.rubricChange">The score history marks each new rubric version beside its first total.</Trans>
       </Text>
     </>
   );
