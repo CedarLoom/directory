@@ -552,7 +552,7 @@ it('reads the agents of a plugin from its Claude Code listing and the manifests 
   ]);
 });
 
-it('reads the manifest of Codex, else the portable one, where Claude Code has none', () => {
+it('reads the manifest of Codex, else the portable one, where Claude Code has none and it reads as one', () => {
   const hooks = './hooks/audit.json';
   const extended = JSON.stringify({ $schema: portableSchema, name: 'lint', extensions: { 'com.openai': { hooks } } });
   expect([
@@ -560,11 +560,13 @@ it('reads the manifest of Codex, else the portable one, where Claude Code has no
     manifestKeys({ codexManifest: '{"name":"codex","version":"1.0.0"}', portableManifest: extended }),
     manifestKeys({ portableManifest: extended }),
     manifestKeys({ portableManifest: '{"name":"other"}' }),
+    manifestKeys({ codexManifest: '{"userConfig":{"token":"text"}}', portableManifest: extended }),
   ]).toEqual([
     { name: 'claude', version: undefined, hooks: undefined, mcpServers: undefined },
     { name: 'codex', version: '1.0.0', hooks: undefined, mcpServers: undefined },
     { name: 'lint', version: undefined, hooks, mcpServers: 'mcp.json' },
     { name: undefined, version: undefined, hooks: undefined, mcpServers: undefined },
+    { name: 'lint', version: undefined, hooks, mcpServers: 'mcp.json' },
   ]);
 });
 

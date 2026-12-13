@@ -417,9 +417,16 @@ type ManifestFiles = Pick<Inspection['files'], keyof typeof manifestPaths>;
 /** The portable manifest of a root plugin.json that names the Agent Plugins schema. */
 const portableOf = (files: ManifestFiles) => portableManifest.safeParse(files.portableManifest).data;
 
+/** The text of a manifest of another agent that reads as a plugin manifest; one that does not counts as none. */
+const readable = (file: string | undefined) =>
+  file !== undefined && jsonText.pipe(manifest).safeParse(file).success ? file : undefined;
+
+/** The text of Claude Code's manifest, else Codex's. */
+const ownText = (files: ManifestFiles): string | undefined => files.manifest ?? readable(files.codexManifest);
+
 /** The text of the manifest the plugin is read by: Claude Code's, else Codex's, else the portable one. */
 const manifestText = (files: ManifestFiles): string | undefined =>
-  files.manifest ?? files.codexManifest ?? (portableOf(files) === undefined ? undefined : files.portableManifest);
+  ownText(files) ?? (portableOf(files) === undefined ? undefined : files.portableManifest);
 
 /** The license field of plugin.json, else that of the plugin's marketplace entry. */
 const pluginLicense = (field: unknown, entryLicense: string | undefined): string | undefined =>
@@ -445,7 +452,7 @@ export function manifestLicense(
 export function readManifest(files: ManifestFiles) {
   const file = manifestText(files);
   const read = (file === undefined ? manifest : jsonText.pipe(manifest)).safeParse(file ?? {});
-  const portable = (files.manifest ?? files.codexManifest) ? undefined : portableOf(files);
+  const portable = ownText(files) === undefined ? portableOf(files) : undefined;
   if (!read.success || portable === undefined) return read;
   return {
     ...read,

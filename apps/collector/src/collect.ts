@@ -580,7 +580,8 @@ async function readManifestLicenses({ client, containers }: Reading, batch: read
     const texts = files.flatMap(({ key, file }) =>
       file === undefined || file === 'too-large' || file.text === undefined ? [] : [[key, file.text]],
     );
-    const cut = files.some(({ file }) => file === 'too-large');
+    // As in an inspection, only a cut Claude Code manifest refuses the plugin's items.
+    const cut = files.some(({ key, file }) => key === 'manifest' && file === 'too-large');
     licenses.set(id, cut ? 'too-large' : manifestLicense(Object.fromEntries(texts), entryLicenses.get(id)));
   }
 }
