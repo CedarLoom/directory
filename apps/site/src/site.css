@@ -658,20 +658,23 @@ body {
 }
 
 @media (width >= 62em) {
+  /* A wrapping row whose cards grow, so a row with fewer cards, as when an empty tile hides, leaves no empty slot.
+     The bases stay 1px short, so rounding never pushes the last card of a full row onto the next. */
   .tiles {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
   }
 
   .tile {
-    grid-column: span 4;
+    flex: 1 1 calc((100% - 2 * var(--cl-space-md)) / 3 - 1px);
   }
 
   .tile[data-span="8"] {
-    grid-column: span 8;
+    flex: 2 1 calc((100% - 2 * var(--cl-space-md)) * 2 / 3 + var(--cl-space-md) - 1px);
   }
 
   .tile[data-span="12"] {
-    grid-column: span 12;
+    flex-basis: 100%;
   }
 
   .tile[data-span="12"] .tile-list {
