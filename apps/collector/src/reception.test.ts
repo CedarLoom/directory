@@ -35,11 +35,12 @@ it('builds quantized reception signals from repository facts, catalog listings, 
         topics: [],
       },
       2,
-      -0.05,
+      { starTrend: -0.05, starsGained30d: -12 },
     ),
   ).toEqual({
     stars: 5000,
     starTrend: -0.05,
+    starsGained30d: 0,
     adoption: 140,
     sentiment: 0.9,
   });

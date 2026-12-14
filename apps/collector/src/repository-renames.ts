@@ -29,6 +29,16 @@ export function earlierNames(renames: Renames): Map<string, string[]> {
   return earlier;
 }
 
+/** The item's id, then its id under each earlier name of its repository the run saw, as published data may name it. */
+export function idsUnderEveryName(
+  id: string,
+  repository: string,
+  earlier: ReadonlyMap<string, readonly string[]>,
+): string[] {
+  // An id starts with its repository's, so an earlier name of the repository gives the earlier id.
+  return [id, ...(earlier.get(repository) ?? []).map((name) => `${name}${id.slice(repository.length)}`)];
+}
+
 /** The exclusions matched under an id's current name and each earlier name of its repository the run saw. */
 export function withEarlierNames(excluded: Exclusions, renames: Renames): Exclusions {
   const earlier = earlierNames(renames);

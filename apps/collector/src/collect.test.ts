@@ -267,6 +267,8 @@ interface FakeSkillsSh {
   allTime?: readonly unknown[];
   trending?: readonly unknown[];
   hot?: readonly unknown[];
+  /** Repository pages by path, as their HTML or an error status; any other path answers 404. */
+  repositories?: Readonly<Record<string, string | number>>;
 }
 
 function skillsShHtml(entries: readonly unknown[]): string {
@@ -274,12 +276,24 @@ function skillsShHtml(entries: readonly unknown[]): string {
   return `<!doctype html><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script>`;
 }
 
-function skillsShFetch({ allTime = [], trending = [], hot = [] }: FakeSkillsSh = {}) {
+function skillsShFetch({ allTime = [], trending = [], hot = [], repositories = {} }: FakeSkillsSh = {}) {
   const pages: Readonly<Record<string, readonly unknown[]>> = { '/': allTime, '/trending': trending, '/hot': hot };
   return async (input: string | URL | Request): Promise<Response> => {
-    const entries = pages[new URL(new Request(input).url).pathname];
-    return entries === undefined ? new Response(null, { status: 404 }) : new Response(skillsShHtml(entries));
+    const path = new URL(new Request(input).url).pathname;
+    const entries = pages[path];
+    if (entries !== undefined) return new Response(skillsShHtml(entries));
+    const page = repositories[path] ?? 404;
+    return typeof page === 'string' ? new Response(page) : new Response(null, { status: page });
   };
+}
+
+/** A skills.sh repository page as it lists each skill: a link row that ends with the shown install count. */
+function repositoryPage(path: string, rows: Readonly<Record<string, string>>): string {
+  const links = Object.entries(rows).map(
+    ([skillId, shown]) =>
+      `<a class="group grid" href="${path}/${skillId}"><div><h3>${skillId}</h3></div><div><span class="font-mono">${shown}</span></div></a>`,
+  );
+  return `<!doctype html><main><a href="/">Skills</a>${links.join('')}</main>`;
 }
 
 interface RunOptions {
@@ -348,7 +362,7 @@ async function run(
     ),
     600,
   );
-  const skillsShClient = fakeClient(skillsShFetch(skillsSh), 10);
+  const skillsShClient = fakeClient(skillsShFetch(skillsSh), 100);
   return collect(client, {
     adapters: [
       marketplaceAdapter('official-marketplace', [{ owner: 'anthropics', repo: 'claude-plugins-official' }]),
@@ -1764,6 +1778,33 @@ it('rewrites the popularity file, the index and the slices of its kinds, but no 
   });
 });
 
+it('writes signals.starsGained30d onto skill and plugin records: the gain over the newest snapshot 30 days old, 0 on a loss or without one', async () => {
+  const first = await run(fakeWorld(), '2026-11-16');
+  const withStars = (stars: number) => {
+    const world = fakeWorld();
+    const repository = world.get('example-org/plugin-0');
+    if (repository !== undefined) repository.stars = stars;
+    return world;
+  };
+  const runs = await Promise.all([
+    run(withStars(5480), '2026-12-20', first.files),
+    run(withStars(4990), '2026-12-20', first.files),
+    run(withStars(5480), '2026-12-07', first.files),
+  ]);
+  const gained = z.object({ signals: z.object({ starsGained30d: z.number() }) });
+  expect(
+    runs.map(({ files }) =>
+      ['records/plugin/gh.example-org.plugin-0.json', 'records/skill/gh.example-org.plugin-0.skills.skill-0.json'].map(
+        (path) => gained.parse(JSON.parse(files.get(path) ?? '{}')).signals.starsGained30d,
+      ),
+    ),
+  ).toEqual([
+    [480, 480],
+    [0, 0],
+    [0, 0],
+  ]);
+});
+
 const indexScoreOf = (files: ReadonlyMap<string, string>, id: string) =>
   indexFile.parse(JSON.parse(files.get('index.json') ?? '{}')).items.find((row) => row.id === id)?.score ?? 0;
 
@@ -1921,6 +1962,7 @@ const expectedScores = [
     signals: {
       stars: 5000,
       starTrend: 0,
+      starsGained30d: 0,
       adoption: 20,
       sentiment: 0.5,
       release: true,
@@ -1949,6 +1991,7 @@ const expectedScores = [
     signals: {
       stars: 5000,
       starTrend: 0,
+      starsGained30d: 0,
       adoption: 0,
       sentiment: 0.5,
       release: true,
@@ -1961,6 +2004,8 @@ const expectedScores = [
       testsShipped: false,
       readMinutes: 1,
       toolClasses: 2,
+      // skills.sh has no page for the repository.
+      installs: 0,
     },
     flags: ['scripts-present', 'pipe-to-shell', 'injection-phrase'],
     total: 53.65,
@@ -2549,6 +2594,51 @@ function skillsShRunOptions(installs: number, installs24h: number, change: numbe
     },
   };
 }
+
+it('writes signals.installs from the skill repository page of skills.sh and keeps the last count when the page read fails, also after a rename', async () => {
+  const world = fakeWorld();
+  const repository: FakeRepository = {
+    stars: 50,
+    files: { 'skills/alpha/SKILL.md': skill('alpha'), 'skills/beta/SKILL.md': skill('beta') },
+  };
+  world.set('example-org/sh-pages', repository);
+  const boards = {
+    allTime: ['alpha', 'beta'].map((skillId) => ({ source: 'example-org/sh-pages', skillId, installs: 10 })),
+  };
+  const page = repositoryPage('/example-org/sh-pages', { alpha: '1.2M', other: '534' });
+  const dayOne = await run(world, '2026-11-16', new Map(), {
+    skillsSh: { ...boards, repositories: { '/example-org/sh-pages': page } },
+  });
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, {
+    skillsSh: { ...boards, repositories: { '/example-org/sh-pages': 500 } },
+  });
+  const renamed = fakeWorld();
+  renamed.set('example-org/sh-moved', repository);
+  renamed.set('example-org/sh-pages', { ...repository, renamedTo: 'example-org/sh-moved' });
+  const dayThree = await run(renamed, '2026-11-18', dayTwo.files, {
+    skillsSh: { ...boards, repositories: { '/example-org/sh-moved': 500 } },
+  });
+  const installs = z.object({ signals: z.object({ installs: z.number() }) });
+  expect(
+    (
+      [
+        [dayOne, 'sh-pages'],
+        [dayTwo, 'sh-pages'],
+        [dayThree, 'sh-moved'],
+      ] as const
+    ).map(([{ files }, repo]) =>
+      ['alpha', 'beta'].map(
+        (name) =>
+          installs.parse(JSON.parse(files.get(`records/skill/gh.example-org.${repo}.skills.${name}.json`) ?? '{}'))
+            .signals.installs,
+      ),
+    ),
+  ).toEqual([
+    [1_200_000, 0],
+    [1_200_000, 0],
+    [1_200_000, 0],
+  ]);
+});
 
 it('writes skills.sh metrics to index v4 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
