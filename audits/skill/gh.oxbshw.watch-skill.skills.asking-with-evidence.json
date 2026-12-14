@@ -4,23 +4,24 @@
   "id": "gh.oxbshw.watch-skill.skills.asking-with-evidence",
   "inputHash": "2d02053dfa3cbcfabdf25109f6907a59bb6c5e65ac3d1f7f493a5468876ba4c6",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:55:08.835Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:42:10.635Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain procedural instructions with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It reads as written for current models."
+      "reason": "Instructions are plain and direct without capitals, repeated MUST or NEVER, threats or role-play. It has no step-by-step crutches or workarounds for old model limits."
     },
     "consistent": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The search section tells the agent to follow a hit with a moment command, but the moment command is never defined in the usage section. The guidance on moment questions also points to a separate tool for MCP agents."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The core ask, search and evidence rules are compact and useful. The MCP aside, the multilingual search detail and the version and license header add material the agent may not need in context."
+      "answer": "yes",
+      "reason": "The text is short and each section covers a distinct task. It has no long tables, reference dumps or repeated material."
     },
     "distinctUse": {
-      "answer": "yes",
-      "reason": "The description lists concrete question phrasings a user would type about an indexed video. It supplies the specific ask and search commands and the rule to avoid re-watching, which an agent would not know otherwise."
+      "answer": "partly",
+      "reason": "The description names concrete question phrasings a task would match. Much of the body is general advice about citing evidence and accepting refusals, which an agent would largely apply anyway."
     }
   }
 }

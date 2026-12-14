@@ -4,23 +4,24 @@
   "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
   "inputHash": "f70a20c1c155ce34cb989cf805868c20ab8cde885a47374869f19200b8b1c0d2",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:50:40.581Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:39:44.740Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain procedural wording with no capitalised shouting, threats, role-play preamble or step-by-step crutches. Its only firm rule is a single Never line about overwriting settings."
+      "reason": "The skill uses plain imperative steps without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It reads as written for current models."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Step 2 says to use the project's configured runner, yet it hardcodes ruff, mypy and tsc for every project. Step 4 writes settings directly while the Rules say never overwrite without asking and the description promises hooks that no step configures."
+      "reason": "Step 2 says to use the project's configured runner, yet it hardcodes commands. The rule to never overwrite settings without asking conflicts with Step 4 and the output template, which write the file directly."
     },
     "earnsContext": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The per-language JSON blocks and the full output template are long reference material that could live in a separate file. Some of the content is generic tool listing."
     },
     "distinctUse": {
       "answer": "partly",
-      "reason": "The trigger wording about starting a new project or onboarding a codebase is specific enough for an agent to match. Much of the body, such as checking tool versions and listing detected files, is generic practice the agent would likely do anyway."
+      "reason": "The description names onboarding a new codebase, which a task would match. Much of the procedure, such as running lint, test and format tools per language, is general practice the agent would apply anyway."
     }
   }
 }

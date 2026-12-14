@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill",
+  "id": "gh.lsegal.aviary._2eagents.skills.gh-discuss",
+  "inputHash": "22b0e0d1865b6c5bc9fe9887d69d6fe19ddee5154e04c26171c2b3b4d5ef0111",
+  "model": "claude-haiku-5-5",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:45:25.011Z",
+  "answers": {
+    "currentPractice": {
+      "answer": "partly",
+      "reason": "The wording is mostly plain procedure, but it leans on repeated Never and Do not prohibitions and a heavy stop-everything tone that current models do not need. A lighter statement of the rules would do."
+    },
+    "consistent": {
+      "answer": "partly",
+      "reason": "The fetch query still pulls comment ids even though only the top-level thread is in scope, and the research step allows cloning a copy despite the rule to read only the repository. The read-only rules also call gh api GET-style queries, yet the workflow relies on GraphQL calls."
+    },
+    "earnsContext": {
+      "answer": "partly",
+      "reason": "The read-only and no-writes rule is restated in the intro, the research section and the reply section. Much of the length could move to a separate reference file that is read only when needed."
+    },
+    "distinctUse": {
+      "answer": "yes",
+      "reason": "The description names the invocation form and plain task phrasing about answering a Discussions thread. The skill adds a gated procedure with exact gh calls and stop conditions that an agent would not apply as reliably unaided."
+    }
+  }
+}

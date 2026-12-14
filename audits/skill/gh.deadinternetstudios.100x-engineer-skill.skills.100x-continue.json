@@ -4,23 +4,24 @@
   "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-continue",
   "inputHash": "36bfc690843eb4d482ed119af0173e889dc55bd62962d7916c8831a2cdaaf349",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:45:10.149Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:36:23.900Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "It gives plain procedural steps without role-play, capitals, threats or step-by-step crutches. Its few hard limits are stated as ordinary sentences about the tool's behaviour."
+      "reason": "The skill gives plain procedural steps without capitals, repeated MUST rules, role-play, or step by step crutches. It reads as written for current models."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The mockup exception in step 4 matches the opening note and the Next line rule in step 5. The FINISHED and NOT FINISHED branches in step 2 keep the init and log rules in step 3 from clashing."
+      "answer": "partly",
+      "reason": "Step 3 says never run init, yet the FINISHED branch in step 2 tells the agent to run init --fresh for a new ask. The mockup rule also sits awkwardly with the separate note that a retried mockup never calls this skill."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Step 4 packs many mode-specific branches and cross-references into one long paragraph that could sit in separate files. The voice rule and the reply format add some reference weight the agent reads on every run."
+      "reason": "The mode branches in step 4 are long and dense, and mode specific handling could live in the matching skill files. Some of the detail repeats what those skills already cover."
     },
     "distinctUse": {
-      "answer": "yes"
+      "answer": "yes",
+      "reason": "The description names the phrases a user or watchdog would say, such as continue the run or resume the 100x run. The steps add 100x specific recovery logic the agent would not infer alone."
     }
   }
 }

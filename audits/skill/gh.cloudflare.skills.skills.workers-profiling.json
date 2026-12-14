@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.cloudflare.skills.skills.workers-profiling",
-  "inputHash": "9498b3abeec83093358e2af9db097338e372076412042c9984491e5d5a6edecf",
+  "inputHash": "e8d473930b0cc6c5f3ab8be197fb197cb87ddff34642511997a73ef02d3fd1d4",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:49:17.214Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:38:31.110Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The text uses plain imperative steps with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for past model weaknesses."
+      "reason": "The text uses plain procedural steps with no capitals, repeated MUST or NEVER, role-play preamble, or references to older model generations. It reads as written for current models."
     },
     "consistent": {
       "answer": "yes",
-      "reason": "The steps, the optional cf CLI guidance, and the description all describe the same profiling workflow without conflicting instructions."
+      "reason": "The steps, the cf CLI fallback and the report requirements do not conflict with each other or with the description. Pointing to the current guide for supported profile types is consistent throughout."
     },
     "earnsContext": {
-      "answer": "yes",
-      "reason": "The skill is short and defers detailed profiling types and API specifics to the linked guide and a separate feedback reference rather than inlining them."
+      "answer": "partly",
+      "reason": "The file is short and mostly non-repetitive. Several steps are generic debugging advice that a capable agent would apply anyway, so they add little context."
     },
     "distinctUse": {
       "answer": "partly",
-      "reason": "The description names concrete triggers like CPU usage and memory allocation on Workers, but much of the procedure is generic and it mostly points to external docs for the actual know-how."
+      "reason": "The description names a specific task, profiling deployed Workers and Durable Objects, that a matching request would use. Much of the body is general pprof analysis and reporting practice rather than Cloudflare-specific knowledge."
     }
   }
 }

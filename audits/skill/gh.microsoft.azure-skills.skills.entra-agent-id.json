@@ -4,23 +4,24 @@
   "id": "gh.microsoft.azure-skills.skills.entra-agent-id",
   "inputHash": "3f3ac7340547ae4a74c54f080e5245ac4eaed6b88c8121fc80ea44e930399024",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:52:09.861Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:40:34.067Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Relies on emphatic MUST and NEVER wording, bold warnings and a Mandatory label, though it has no role-play preamble or step-by-step crutches. Most content is API facts that current models need."
+      "reason": "It leans on emphatic MUST, NEVER and Mandatory markers and bold warnings. The content is otherwise mostly procedural, with no persona preamble or step by step crutches."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "It says Azure CLI tokens are hard rejected and never to use them, yet the workflow calls az for the user id and az for admin consent. The auth section also says Connect-MgGraph while the code uses client credentials, which is confusing."
+      "reason": "The sponsor lookup shells out to az CLI for a user id, which clashes with the client credentials setup and the rule against Azure CLI for Agent Identity APIs. A service principal login also has no signed in user to query."
     },
     "earnsContext": {
-      "answer": "partly"
+      "answer": "no",
+      "reason": "The MCP search advice is repeated across sections and several rules restate earlier text. Long tables and reference link lists could move to separate files the agent reads only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as Agent Identity Blueprint, fmi path token exchange and agent OBO. It adds non-obvious procedure, including the mandatory BlueprintPrincipal step, sponsor rules and the two-step token exchange."
+      "reason": "The description lists concrete trigger terms and explicit exclusions. The body gives non-obvious gotchas, such as the mandatory BlueprintPrincipal and the RFC 8693 grant type failure, that a general agent would likely miss."
     }
   }
 }
