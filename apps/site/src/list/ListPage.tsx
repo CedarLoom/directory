@@ -11,8 +11,10 @@ import {
   type ListFilters as Filters,
   type ListSearch,
   type SkillBoard,
+  type SortId,
   skillBoards,
   skillSortIds,
+  sortField,
   sortIds,
 } from '../list-search.ts';
 import { activePanelFilterCount, clearedPanelFilters } from '../panel-filters.ts';
@@ -145,7 +147,7 @@ function SortSelect({
 }
 
 /** One page of the filtered and sorted items as cards. */
-function ItemCards({ rows }: { rows: readonly Row[] }) {
+function ItemCards({ rows, sortBy }: { rows: readonly Row[]; sortBy: SortId }) {
   const { t } = useLingui();
   if (rows.length === 0)
     return (
@@ -158,7 +160,7 @@ function ItemCards({ rows }: { rows: readonly Row[] }) {
       {rows.map((row) => (
         // An id is unique within its kind only: a plugin and a root skill of one folder can share it.
         <li key={`${row.kind}/${row.id}`}>
-          <ItemCard row={row} />
+          <ItemCard row={row} sortBy={sortBy} />
         </li>
       ))}
     </ul>
@@ -257,8 +259,7 @@ function FilterControls({
 
 /** Falls back to score descending when a non-skill URL carries a skills.sh-only sort. */
 function effectiveSort(sort: string, kind: Kind | undefined): string {
-  const field = sort.slice(0, sort.lastIndexOf('.'));
-  return kind !== 'skill' && skillSortSet.has(field) ? 'score.desc' : sort;
+  return kind !== 'skill' && skillSortSet.has(sortField(sort)) ? 'score.desc' : sort;
 }
 
 /** Page controls shown when the filtered list spans more than one page. */
@@ -311,7 +312,7 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
         onChange={onFilterChange}
       />
       <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />
-      <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} />
+      <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} sortBy={sortField(sort)} />
       <ListPagination pages={pages} page={page} onChange={(next) => onSearchChange({ page: next }, false)} />
     </Stack>
   );

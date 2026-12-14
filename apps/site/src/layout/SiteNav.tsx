@@ -33,6 +33,9 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
         <NavLink to="/check/">
           <Trans id="nav.check">Check a file</Trans>
         </NavLink>
+        <NavLink to="/for-agents/">
+          <Trans id="nav.agents">Data for agents</Trans>
+        </NavLink>
       </Stack>
       <Stack
         component="nav"

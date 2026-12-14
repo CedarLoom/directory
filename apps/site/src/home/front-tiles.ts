@@ -11,16 +11,13 @@ export interface TileItem {
   score: number | undefined;
   stars: number | undefined;
   starsGained30d: number | undefined;
-  /** How the summary model placed the item beside CedarLoom. */
-  fit: Row['fit'];
   archived: boolean;
   fromMakers: boolean;
   flagCount: number;
   /** The most serious of the counted flags; undefined without them. */
   top: TopSeverity | undefined;
-  /** The score history, oldest first: one entry per change of the total or the rubric version. */
-  history: readonly { date: string; rubric: string; total: number; measurementError?: true }[];
-  latestRelease: { tag: string; date: string } | undefined;
+  /** The dates of the score history, oldest first: one entry per change of the total or the rubric version. */
+  history: readonly { date: string }[];
 }
 
 /** An item as a tile row names it. */
@@ -34,14 +31,9 @@ export interface TileRow {
 export interface FrontTiles {
   fromMakers: TileRow[];
   top: (TileRow & { score: number })[];
-  stars: (TileRow & { stars: number })[];
   new: (TileRow & { listed: string; score?: number })[];
-  complements: (TileRow & { score: number })[];
   rising: (TileRow & { gain: number })[];
   safety: (TileRow & { flagCount: number; top: TopSeverity })[];
-  gainers: (TileRow & { change: number })[];
-  losers: (TileRow & { change: number })[];
-  releases: (TileRow & { tag: string; date: string })[];
 }
 
 const maxRows = 6;
@@ -70,13 +62,11 @@ export function tileItem(
     score: row.score,
     stars: row.stars,
     starsGained30d: row.starsGained30d,
-    fit: row.fit,
     archived: row.archived,
     fromMakers: row.fromMakers === true,
     flagCount: row.flagCount,
     top: flags,
     history: history?.entries ?? [],
-    latestRelease: record.maintenance?.latestRelease,
   };
 }
 
@@ -155,56 +145,6 @@ function newItems(items: readonly TileItem[], runDate: string): FrontTiles['new'
   );
 }
 
-/** The score change over 30 days under one rubric version, so a new rubric moves no item; undefined without it. */
-function scoreChange(item: TileItem, runDate: string): number | undefined {
-  const from = daysBefore(runDate, 30);
-  const entries = item.history.filter((entry) => entry.measurementError !== true);
-  const now = entries.at(-1);
-  // The history writes an entry only on a change, so the total in effect at the window start is the last entry before it.
-  const before = entries.findLast((entry) => entry.date <= from);
-  if (now === undefined || before === undefined || before.rubric !== now.rubric) return undefined;
-  return now.total - before.total;
-}
-
-function scoreChanges(items: readonly TileItem[], runDate: string, sign: 1 | -1): (TileRow & { change: number })[] {
-  return tileRows(
-    items.flatMap((item) => {
-      const change = scoreChange(item, runDate);
-      if (change === undefined || change * sign < 5) return [];
-      return [{ item, key: change * sign, row: { ...ref(item), change } }];
-    }),
-  );
-}
-
-function releases(items: readonly TileItem[], runDate: string): FrontTiles['releases'] {
-  const since = daysBefore(runDate, 14);
-  return tileRows(
-    items.flatMap((item) => {
-      const release = item.latestRelease;
-      if (release === undefined || release.date <= since) return [];
-      return [{ item, key: Date.parse(release.date), row: { ...ref(item), ...release } }];
-    }),
-  );
-}
-
-function mostStarred(items: readonly TileItem[]): FrontTiles['stars'] {
-  return tileRows(
-    items.flatMap((item) =>
-      item.stars === undefined ? [] : [{ item, key: item.stars, row: { ...ref(item), stars: item.stars } }],
-    ),
-  );
-}
-
-function complements(items: readonly TileItem[]): FrontTiles['complements'] {
-  return tileRows(
-    items.flatMap((item) =>
-      item.fit !== 'complements' || item.score === undefined
-        ? []
-        : [{ item, key: item.score, row: { ...ref(item), score: item.score } }],
-    ),
-  );
-}
-
 function top(items: readonly TileItem[]): FrontTiles['top'] {
   return tileRows(
     items.flatMap((item) => {
@@ -221,13 +161,8 @@ export function frontTiles(items: readonly TileItem[], runAt: string): FrontTile
   return {
     fromMakers: fromMakers(listed),
     top: top(listed),
-    stars: mostStarred(listed),
     new: newItems(listed, runDate),
-    complements: complements(listed),
     rising: rising(listed),
     safety: safety(listed),
-    gainers: scoreChanges(listed, runDate, 1),
-    losers: scoreChanges(listed, runDate, -1),
-    releases: releases(listed, runDate),
   };
 }

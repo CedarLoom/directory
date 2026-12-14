@@ -1,8 +1,8 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Container, Text } from '@mantine/core';
+import { Anchor, Container, Text } from '@mantine/core';
 import { runMeta } from '../meta-data.ts';
 
-/** The data date and the independence statement on every page. */
+/** The data date, the link to the data for agents and the independence statement on every page. */
 export function SiteFooter() {
   const { i18n } = useLingui();
   const runDate = i18n.date(runMeta.runAt, { dateStyle: 'long', timeZone: 'UTC' });
@@ -11,6 +11,10 @@ export function SiteFooter() {
       <Container size="xl" py="lg">
         <Text size="sm" c="dimmed">
           <Trans id="footer.run">Data collected on {runDate}.</Trans>{' '}
+          <Anchor href={`${import.meta.env.BASE_URL}for-agents/`} underline="always">
+            <Trans id="footer.agents">Data for agents</Trans>
+          </Anchor>
+          .{' '}
           <Trans id="footer.affiliation">
             The CedarLoom Directory is not affiliated with or endorsed by Anthropic.
           </Trans>
