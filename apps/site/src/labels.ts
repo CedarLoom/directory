@@ -233,6 +233,18 @@ export const flagLabels = {
     message: 'Has a plugin.json key that Claude Code drops when it loads the plugin.',
   }),
   'missing-file': msg({ id: 'flag.missing-file', message: 'Names a file or script that its folder does not ship.' }),
+  'unknown-tool': msg({
+    id: 'flag.unknown-tool',
+    message: 'Allows a tool that no coding agent the Directory checks defines, such as a misspelled one.',
+  }),
+  'duplicate-instruction': msg({
+    id: 'flag.duplicate-instruction',
+    message: 'Gives a frontmatter field or an instruction line twice.',
+  }),
+  'retired-model': msg({
+    id: 'flag.retired-model',
+    message: 'Names a model ID that its provider no longer serves.',
+  }),
 } satisfies Record<Flag, MessageDescriptor>;
 
 export const highStakesTopicLabels = {

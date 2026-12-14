@@ -547,6 +547,47 @@ it('labels the unknown plugin.json keys of a plugin and the unknown front matter
   ]);
 });
 
+it('counts the files a skill links that its folder ships toward progressive disclosure, not those it lacks', async () => {
+  const long = `${'Line.\n'.repeat(201)}Read [a](references/a.md) and [b](references/b.md).`;
+  const { files } = await runWithTop({
+    'skills/short/SKILL.md': skillText('Fills forms.'),
+    'skills/shipped/SKILL.md': skillText(long),
+    'skills/shipped/references/a.md': 'A.',
+    'skills/shipped/references/b.md': 'B.',
+    'skills/missing/SKILL.md': skillText(long),
+    'skills/missing/references/a.md': 'A.',
+  });
+  const record = z.object({ signals: z.object({ progressiveDisclosure: z.boolean() }) });
+  const disclosed = (name: string) =>
+    record.parse(JSON.parse(files.get(`records/skill/gh.example-org.top.skills.${name}.json`) ?? '')).signals
+      .progressiveDisclosure;
+  expect([disclosed('short'), disclosed('shipped'), disclosed('missing')]).toEqual([true, true, false]);
+});
+
+it("reads a plugin's README in its folder, else the repository root's, without a summary model", async () => {
+  const world = fakeWorld();
+  listInMarket(world, { name: 'own', source: './plugins/own' });
+  const market = listInMarket(world, { name: 'bare', source: './plugins/bare' });
+  market.stars = 99_999;
+  Object.assign(market.files, {
+    'README.md': '# Market\n\n## Installation\n\nAdd the marketplace.\n',
+    'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own' }),
+    'plugins/own/readme.md': '# Own\n\n## Usage\n\nRun it.\n',
+    'plugins/own/commands/go.md': '---\ndescription: Starts the build and reports its result.\n---\nGo.\n',
+    'plugins/bare/.claude-plugin/plugin.json': JSON.stringify({ name: 'bare' }),
+  });
+  const { files } = await run(world, '2026-11-16');
+  const record = z.object({
+    signals: z.object({ readmeInstall: z.boolean(), readmeUsage: z.boolean(), componentWhenShare: z.number() }),
+  });
+  const signals = (name: string) =>
+    record.parse(JSON.parse(files.get(`records/plugin/gh.example-org.market.plugins.${name}.json`) ?? '')).signals;
+  expect([signals('own'), signals('bare')]).toEqual([
+    { readmeInstall: false, readmeUsage: true, componentWhenShare: 1 },
+    { readmeInstall: true, readmeUsage: false, componentWhenShare: 0 },
+  ]);
+});
+
 it('refuses a topic repository whose name is too long for an id and finishes the run', async () => {
   const lines: string[] = [];
   const { report } = await run(fakeWorld(), '2026-11-16', new Map(), {
@@ -2057,6 +2098,10 @@ const expectedScores = [
       instructionsRead: true,
       alwaysOnComponents: 3,
       listingTokens: 34,
+      readmeInstall: false,
+      readmeUsage: false,
+      componentWhenShare: 0,
+      componentExampleShare: 0,
       hasComponents: true,
       hasEvals: true,
       listedOfficialMarketplace: true,
@@ -2092,6 +2137,11 @@ const expectedScores = [
       testsShipped: false,
       readMinutes: 1,
       toolClasses: 2,
+      whenToUse: false,
+      exampleBlocks: 0,
+      stepCount: 0,
+      limits: false,
+      progressiveDisclosure: true,
       // skills.sh has no page for the repository.
       installs: 0,
     },
@@ -2243,7 +2293,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 4,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 11, skill: 16 },
+    schemaVersions: { marketplace: 2, plugin: 12, skill: 17 },
     rubricVersions: { marketplace: '1.1.0', plugin: '4.1.0', skill: '4.1.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },

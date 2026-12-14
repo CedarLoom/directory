@@ -89,14 +89,27 @@ function namedPaths(body: string): { linked: string[]; inCode: string[] } {
   };
 }
 
+/** The paths a SKILL.md names within its folder, each as its segments, and the folder's listing. */
+function namedInFolder(text: string, entries: readonly FolderEntry[]) {
+  const listing = new Map(entries.map(({ path, type }) => [path, type]));
+  const { linked, inCode } = namedPaths(readFrontmatter(text).body);
+  const shipsFolder = (parts: readonly string[]) => listing.get(parts[0] ?? '') === 'tree';
+  return { listing, found: [...linked.map(segments), ...inCode.map(segments).filter(shipsFolder)] };
+}
+
+const unique = (found: readonly (readonly string[])[]): string[] => [...new Set(found.map((parts) => parts.join('/')))];
+
 /**
  * The paths a SKILL.md names that its folder does not ship, by the folder's listing: relative link targets and
  * `CLAUDE_SKILL_DIR` paths, and paths in code into a scripts, references or assets folder the skill ships.
  */
 export function missingFiles(text: string, entries: readonly FolderEntry[]): string[] {
-  const listing = new Map(entries.map(({ path, type }) => [path, type]));
-  const { linked, inCode } = namedPaths(readFrontmatter(text).body);
-  const shipsFolder = (parts: readonly string[]) => listing.get(parts[0] ?? '') === 'tree';
-  const found = [...linked.map(segments), ...inCode.map(segments).filter(shipsFolder)];
-  return [...new Set(found.filter((parts) => missing(parts, listing)).map((parts) => parts.join('/')))];
+  const { listing, found } = namedInFolder(text, entries);
+  return unique(found.filter((parts) => missing(parts, listing)));
+}
+
+/** The paths a SKILL.md names, as `missingFiles` reads them, that its folder ships. */
+export function shippedFiles(text: string, entries: readonly FolderEntry[]): string[] {
+  const { listing, found } = namedInFolder(text, entries);
+  return unique(found.filter((parts) => parts.length > 0 && !missing(parts, listing)));
 }

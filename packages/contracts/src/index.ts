@@ -41,6 +41,7 @@ export { indexFile } from './listing.ts';
 export { gitSourceLocation, marketplaceEntry, marketplaceFile, relativePath } from './marketplace-file.ts';
 export { metaFile } from './meta.ts';
 export { officialMarketplace } from './official-marketplace.ts';
+export { retiredModels } from './retired-models.ts';
 export { type PopularityFile, popularityFile } from './popularity.ts';
 export { classifySource, npmExactSpec, type Pin, type SourceKind, sourceKind } from './plugin-source.ts';
 export { type JudgedCriteria, type Rubric, rubricFile } from './rubric.ts';

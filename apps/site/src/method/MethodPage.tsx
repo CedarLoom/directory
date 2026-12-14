@@ -636,15 +636,25 @@ function FileLabels() {
   return (
     <Text>
       <Trans id="method.fileLabels">
-        Three more information labels show what Claude Code ignores without a word. An unknown frontmatter field: a
-        skill's SKILL.md, or a skill, agent or command file of a plugin, has a field that neither Claude Code nor the
-        Agent Skills format reads, such as a misspelled allowed_tools. An unknown plugin.json key: plugin.json has a
-        top-level key that Claude Code drops when it loads the plugin. A missing file: a skill's SKILL.md links a file,
-        or names one through the CLAUDE_SKILL_DIR variable, that its folder does not hold, or names a path in code into
-        a scripts, references or assets folder that ships with the skill but not that file. A link to a web address, an
-        absolute or home path, a path outside the folder or a pattern such as *.md names no file. The folder is read two
-        levels deep, so a deeper path counts as shipped once its first two levels are there, and a path through a listed
-        file, such as a symbolic link, once that file is there.
+        More information labels show what Claude Code ignores, reads two ways or cannot run. An unknown frontmatter
+        field: a skill's SKILL.md, or a skill, agent or command file of a plugin, has a field that neither Claude Code
+        nor the Agent Skills format reads, such as a misspelled allowed_tools. An unknown plugin.json key: plugin.json
+        has a top-level key that Claude Code drops when it loads the plugin. A missing file: a skill's SKILL.md links a
+        file, or names one through the CLAUDE_SKILL_DIR variable, that its folder does not hold, or names a path in code
+        into a scripts, references or assets folder that ships with the skill but not that file. A link to a web
+        address, an absolute or home path, a path outside the folder or a pattern such as *.md names no file. The folder
+        is read two levels deep, so a deeper path counts as shipped once its first two levels are there, and a path
+        through a listed file, such as a symbolic link, once that file is there. A skill, agent or command file of a
+        plugin is checked the same way against its own folder, three levels below the plugin's component folder; a link
+        whose first part the plugin folder holds counts as shipped, as its author may mean that folder. An unknown tool:
+        allowed-tools or an agent's tools names a tool that neither Claude Code, OpenCode, Gemini CLI nor Antigravity
+        defines, under its current or an earlier name, Antigravity by the tools its documentation names; an MCP tool
+        counts as defined. A duplicate instruction: a frontmatter key is given twice, so a host may read either value,
+        or an instruction sentence of eight words or more, ending in a full stop or an exclamation mark, appears twice
+        outside code, list markers aside; headings, table rows, quotes and lines that start with emphasis or a bracket
+        do not count. A retired model: a file names, in its exact lowercase form, a model ID that Anthropic, OpenAI or
+        Google no longer serves, by their deprecation pages, other than a family name that also names newer models or a
+        variable, such as gpt-5 or o3; a plugin's skill, agent and command files and a skill's scripts count too.
       </Trans>
     </Text>
   );

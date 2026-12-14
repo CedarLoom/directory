@@ -13,6 +13,7 @@ import {
   currentRubric,
   type FolderEntry,
   isHighStakes,
+  namesRetiredModel,
   pluginFileSignals,
   readFrontmatter,
   type Scorable,
@@ -82,6 +83,8 @@ export type RecordInput = {
       manifest: PluginManifest;
       components: ComponentReads;
       source: { kind: SourceKind; pin: Pin };
+      /** The README of the plugin's folder, else of its repository's root. */
+      readme?: string | undefined;
     }
   | {
       kind: 'skill';
@@ -201,7 +204,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
   } = analyzed;
   const folderLicenseFile = licenseFileNames(input.inspection.directories.root).length > 0;
   const assessment = pluginAssessment(
-    { ...analyzed, source: input.source, listedIn: input.candidate.listedIn },
+    { ...analyzed, source: input.source, listedIn: input.candidate.listedIn, readme: input.readme },
     pluginFileSignals(input.manifest, input.candidate.name),
   );
   const value = scored(
@@ -213,7 +216,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         { ...assessment, version: facts.version },
         { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 11,
+      schemaVersion: 12,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -244,6 +247,42 @@ function copyFrom({ owner, repo, path, ref }: GitHubLocation, headSha: string | 
   return commit === undefined ? {} : { copyFrom: { repository: `${owner}/${repo}`, path, commit } };
 }
 
+/** Whether the skill's name, description, body or, for a skill that is its repository, topics name a high-stakes topic. */
+function skillHighStakes(input: InputOf<'skill'>, name: string | undefined): boolean {
+  const frontmatter = readFrontmatter(input.text);
+  return isHighStakes({
+    name: name ?? input.candidate.name,
+    description: textField(frontmatter, 'description'),
+    // The tags are the repository's topics, so they speak for a skill only where the repository is the skill.
+    tags: input.candidate.location.path === '' ? input.facts.topics : [],
+    body: frontmatter.body,
+  });
+}
+
+/** The signals and flags of a skill from its analysis, size and line findings. */
+function assessSkill(
+  input: InputOf<'skill'>,
+  analysis: ReturnType<typeof analyzeSkill> & ReturnType<typeof readSize>,
+  findings: readonly Flagged[],
+) {
+  return skillAssessment(
+    {
+      ...analysis,
+      scripts: input.folders.scripts,
+      tests: input.tests,
+      findings,
+      highStakes: skillHighStakes(input, analysis.name),
+      retiredModel: [input.text, ...input.scripts.map(({ text }) => text)].some(namesRetiredModel),
+    },
+    // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
+    skillFileSignals(
+      input.text,
+      input.candidate.location.path === '' ? undefined : input.candidate.name,
+      input.entries,
+    ),
+  );
+}
+
 function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flagged[], instructions: SkillFile[]) {
   const analysis = analyzeSkill(input.text, input.entries);
   // The scoring-only facts stay out of the record.
@@ -256,27 +295,17 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     permissionBypass: _permissionBypass,
     unknownFields: _unknownFields,
     missingFiles: _missingFiles,
+    unknownTools: _unknownTools,
+    duplicateInstructions: _duplicateInstructions,
     ...facts
   } = analysis;
-  const frontmatter = readFrontmatter(input.text);
-  const highStakes = isHighStakes({
-    name: name ?? input.candidate.name,
-    description: textField(frontmatter, 'description'),
-    // The tags are the repository's topics, so they speak for a skill only where the repository is the skill.
-    tags: input.candidate.location.path === '' ? input.facts.topics : [],
-    body: frontmatter.body,
-  });
   const size = readSize(input.text, input.scripts);
-  const assessment = skillAssessment(
-    { ...analysis, ...size, scripts: input.folders.scripts, tests: input.tests, findings, highStakes },
-    // A repository that is one skill has no skill folder; its clone folder is named by whoever clones it.
-    skillFileSignals(input.text, input.candidate.location.path === '' ? undefined : input.candidate.name),
-  );
+  const assessment = assessSkill(input, { ...analysis, ...size }, findings);
   return scored(
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 16,
+      schemaVersion: 17,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {

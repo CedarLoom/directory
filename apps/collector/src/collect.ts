@@ -453,6 +453,33 @@ async function readPluginComponents(
   );
 }
 
+const readmeName = /^readme(?:\.md|\.markdown)?$/i;
+
+/**
+ * The README of each inspected plugin: the one in its folder, else the repository root's README.md; a file that is
+ * missing, binary or too large gives none.
+ */
+async function readReadmes(
+  client: HttpClient,
+  batch: readonly Ranked[],
+  inspections: Inspected,
+): Promise<(string | undefined)[]> {
+  const targets = batch.map(({ candidate: { location } }, index) => {
+    const inspection = inspections[index];
+    if (typeof inspection !== 'object') return undefined;
+    const own = inspection.directories.root?.find(({ name, type }) => type === 'blob' && readmeName.test(name));
+    if (own !== undefined) return { location, file: own.name };
+    return location.path === '' ? undefined : { location: { ...location, path: '' }, file: 'README.md' };
+  });
+  const wanted = targets.filter((target) => target !== undefined);
+  const reads = await readItemFiles(client, wanted, 'file');
+  const texts = new Map(wanted.map((target, index) => [target, reads[index]?.file]));
+  return targets.map((target) => {
+    const file = target === undefined ? undefined : texts.get(target);
+    return typeof file === 'object' ? file.text : undefined;
+  });
+}
+
 /**
  * Inspects a batch of plugins and adds the items they hold to `found` and their manifest licenses to the containers,
  * also those of a plugin refused for its own facts.
@@ -478,7 +505,10 @@ function pluginReader(reading: Reading, found: Candidate[], inspectedRoots: Set<
       const manifest = manifests[index];
       return candidate.source !== undefined && manifest?.success === true ? manifest.data : undefined;
     });
-    const components = await readPluginComponents(client, batch, inspections, readable);
+    const [components, readmes] = await Promise.all([
+      readPluginComponents(client, batch, inspections, readable),
+      readReadmes(client, batch, inspections),
+    ]);
     const items = readable.map((manifest, index) => {
       const read = components[index];
       return manifest !== undefined && typeof read === 'object' && !(read instanceof Error)
@@ -496,7 +526,7 @@ function pluginReader(reading: Reading, found: Candidate[], inspectedRoots: Set<
     const unbuilt = batch.map((plugin, index) =>
       pluginInput(
         plugin,
-        { inspection: inspections[index], manifest: manifests[index], read: components[index] },
+        { inspection: inspections[index], manifest: manifests[index], read: components[index], readme: readmes[index] },
         reading,
       ),
     );
@@ -511,10 +541,12 @@ function pluginInput(
     inspection,
     manifest,
     read,
+    readme,
   }: {
     inspection: Inspected[number];
     manifest: ReturnType<typeof readManifest> | undefined;
     read: ComponentRead | undefined;
+    readme: string | undefined;
   },
   { refuse, containers }: Reading,
 ): Unbuilt | 'refused' | undefined {
@@ -537,7 +569,7 @@ function pluginInput(
     return 'refused';
   }
   return {
-    input: { kind: 'plugin', candidate, facts, inspection, manifest: manifest.data, components: read, source },
+    input: { kind: 'plugin', candidate, facts, inspection, manifest: manifest.data, components: read, source, readme },
     location: candidate.location,
     licenseFiles: licenseFileNames(inspection.directories.root),
   };

@@ -27,6 +27,10 @@ const emptyPlugin: PluginFacts = {
     pipeToShell: false,
     permissionBypass: false,
     unknownFields: false,
+    missingFiles: false,
+    unknownTools: false,
+    duplicateInstructions: false,
+    retiredModel: false,
     findings: [],
   },
   unknownManifestKeys: false,
@@ -87,6 +91,9 @@ const skillFacts = {
   highStakes: false,
   unknownFields: false,
   missingFiles: false,
+  unknownTools: false,
+  duplicateInstructions: false,
+  retiredModel: false,
   words: 500,
   scriptLines: 50,
   allowedTools: [],
@@ -100,6 +107,11 @@ const skillFile = {
   noDatedModels: true,
   listingTokens: 30,
   bodyTokens: 100,
+  whenToUse: true,
+  exampleBlocks: 2,
+  stepCount: 3,
+  limits: true,
+  progressiveDisclosure: true,
 };
 
 it('flags hidden Unicode, a pipe to a shell and a permission bypass in a skill', () =>

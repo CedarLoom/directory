@@ -1,10 +1,14 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
 import {
+  componentShares,
+  type ComponentText,
   listingTokens,
   namesDatedModel,
   type pluginFileSignals,
   readFrontmatter,
+  pickingText,
   readMinutes,
+  readmeSignals,
   type Scorable,
   type skillFileSignals,
 } from '@directory/scoring';
@@ -26,8 +30,11 @@ function raised(checks: readonly (readonly [Flag, boolean])[]): Flag[] {
 /** The flags the checks of a skill's instruction text raise, which a plugin's skill, agent and command files raise too. */
 export const instructionFlags = ['hidden-unicode', 'pipe-to-shell', 'permission-bypass', ...lineFlags] as const;
 
-/** An instruction file with the front matter format of a skill or command file or of an agent file; a command given inline has none. */
-export type InstructionFile = SkillFile & { format?: 'skill' | 'agent' };
+/**
+ * An instruction file with the front matter format of a skill or command file or of an agent file; a command given inline
+ * has none. A command entry of the manifest may give the command's description.
+ */
+export type InstructionFile = SkillFile & { format?: 'skill' | 'agent'; description?: string | undefined };
 
 /** What the checks of instruction text found: the text checks of the whole text and the first line of each line check. */
 export interface InstructionChecks {
@@ -36,7 +43,25 @@ export interface InstructionChecks {
   permissionBypass: boolean;
   /** A front matter field that Claude Code does not read. */
   unknownFields: boolean;
+  /** A link to a file that the file's folder does not ship. */
+  missingFiles: boolean;
+  /** A tool in `allowed-tools` or `tools` that no host defines. */
+  unknownTools: boolean;
+  /** A front matter key or an instruction line given twice. */
+  duplicateInstructions: boolean;
+  /** A model id that its provider no longer serves. */
+  retiredModel: boolean;
   findings: readonly Flagged[];
+}
+
+/** The labels of a file's references, tools and instructions, in the order of the flag list. */
+function fileLabels(checks: InstructionChecks) {
+  return [
+    ['missing-file', checks.missingFiles],
+    ['unknown-tool', checks.unknownTools],
+    ['duplicate-instruction', checks.duplicateInstructions],
+    ['retired-model', checks.retiredModel],
+  ] as const;
 }
 
 function instructionChecks(checks: InstructionChecks) {
@@ -54,7 +79,6 @@ export function skillAssessment(
     tests: boolean;
     unrestrictedBash: boolean;
     highStakes: boolean;
-    missingFiles: boolean;
     words: number;
     scriptLines: number;
     allowedTools: readonly string[];
@@ -74,7 +98,7 @@ export function skillAssessment(
       ...instructionChecks(facts),
       ['high-stakes', facts.highStakes],
       ['unknown-frontmatter-field', facts.unknownFields],
-      ['missing-file', facts.missingFiles],
+      ...fileLabels(facts),
     ]),
   };
 }
@@ -123,6 +147,8 @@ export interface PluginFacts {
   instructions: { files: readonly InstructionFile[]; complete: boolean };
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
+  /** The README of the plugin's folder, else of its repository's root. */
+  readme?: string | undefined;
 }
 
 const sum = (counts: Readonly<Record<string, number>>): number =>
@@ -132,13 +158,26 @@ const sum = (counts: Readonly<Record<string, number>>): number =>
 const pluginListingTokens = (files: readonly InstructionFile[]): number =>
   files.reduce((total, { text, format }) => total + listingTokens(readFrontmatter(text), format ?? 'skill'), 0);
 
-export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typeof pluginFileSignals>): Assessment {
-  const { components, hooks } = facts;
-  const { http = 0, sse = 0 } = components.mcpServersByTransport;
-  const { files } = facts.instructions;
-  // A plugin without a counted component, a mod module, a theme or a workflow is empty.
-  const hasComponents =
-    facts.themesOrWorkflows ||
+/** Each skill, agent and command file of a plugin as the content signals read it. */
+const componentTexts = (files: readonly InstructionFile[]): ComponentText[] =>
+  files.map(({ path, text, format, description }) => {
+    const frontmatter = readFrontmatter(text);
+    return {
+      component: componentOf(path, format),
+      description: description ?? pickingText(frontmatter),
+      body: frontmatter.body,
+    };
+  });
+
+function componentOf(path: string, format: InstructionFile['format']): ComponentText['component'] {
+  if (format === 'agent') return 'agent';
+  return /(?:^|\/)SKILL\.md$/.test(path) ? 'skill' : 'command';
+}
+
+/** A plugin without a counted component, a mod module, a theme or a workflow is empty. */
+function holdsComponents({ components, themesOrWorkflows, modules }: PluginFacts): boolean {
+  return (
+    themesOrWorkflows ||
     [
       components.skills,
       components.agents,
@@ -149,8 +188,16 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       components.outputStyles,
       components.monitors,
       components.binFiles,
-      facts.modules,
-    ].some((count) => count > 0);
+      modules,
+    ].some((count) => count > 0)
+  );
+}
+
+export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typeof pluginFileSignals>): Assessment {
+  const { components, hooks } = facts;
+  const { http = 0, sse = 0 } = components.mcpServersByTransport;
+  const { files } = facts.instructions;
+  const hasComponents = holdsComponents(facts);
   return {
     signals: {
       ...fileSignals,
@@ -163,6 +210,8 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       hasComponents,
       hasEvals: facts.hasEvals,
       listedOfficialMarketplace: facts.listedIn.includes(officialMarketplace),
+      ...readmeSignals(facts.readme),
+      ...componentShares(componentTexts(files), facts.readme),
     },
     flags: raised([
       ...hookFlags(hooks),
@@ -181,6 +230,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       ['unpinned-source', facts.source.pin === 'none'],
       ['unknown-frontmatter-field', facts.instructionChecks.unknownFields],
       ['unknown-manifest-key', facts.unknownManifestKeys],
+      ...fileLabels(facts.instructionChecks),
     ]),
   };
 }
