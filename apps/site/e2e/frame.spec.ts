@@ -61,3 +61,16 @@ test('on a phone an item page shows its install commands before its facts', asyn
   const facts = await page.getByRole('complementary', { name: 'Facts' }).boundingBox();
   expect(install?.y).toBeLessThan(facts?.y ?? 0);
 });
+
+test('the phone menu closes when the window widens to show the sidebar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await hydrated(page);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await expect(menu).toBeHidden();
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+});

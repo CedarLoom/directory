@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { AppShell, Container, Text } from '@mantine/core';
+import { AppShell, Container, Text, useMantineTheme } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { useRouterState } from '@tanstack/react-router';
 import { lazy, type ReactNode, Suspense, useState } from 'react';
 import { SiteFooter } from './SiteFooter.tsx';
@@ -25,6 +26,10 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     setNavPath(pathname);
     setNavOpened(false);
   }
+  // The sidebar takes over from the phone menu at `sm`, so a widened window closes it.
+  const { breakpoints } = useMantineTheme();
+  const sidebarShown = useMediaQuery(`(min-width: ${breakpoints.sm})`);
+  if (navOpened && sidebarShown) setNavOpened(false);
   const navLabel = t({ id: 'nav.label', message: 'Main' });
   const closeNav = () => setNavOpened(false);
   return (
