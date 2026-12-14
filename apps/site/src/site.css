@@ -126,6 +126,8 @@ body {
 .site-header a,
 .site-nav a,
 .card-aside a,
+.card-tags a,
+.method-contents a,
 .facts-list a,
 .copy-button,
 .link-row a,
@@ -215,6 +217,28 @@ body {
 
 .list-search {
   max-inline-size: 36rem;
+}
+
+/* The method's prose keeps a readable line length; its tables keep the page's width. */
+.method-page :is(p, ul, ol, details) {
+  max-inline-size: 38rem;
+}
+
+/* The front page search: the field, the kind and the button in one row that wraps on a phone. */
+.home-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--cl-space-sm);
+  max-inline-size: 48rem;
+}
+
+.home-search-text {
+  flex: 1 1 18rem;
+}
+
+.home-search button {
+  min-block-size: var(--size-target);
 }
 
 .toggle-buttons {
@@ -357,7 +381,10 @@ body {
   font-size: var(--cl-type-ui-small-font-size);
 }
 
+/* Above the item link's cover, so each tag stays a link to the list of its tag. */
 .card-tags {
+  position: relative;
+  z-index: 1;
   margin-block-start: auto;
 }
 
@@ -673,10 +700,6 @@ body {
 
   .tile {
     flex: 1 1 calc((100% - 2 * var(--cl-space-md)) / 3 - 1px);
-  }
-
-  .tile[data-span="8"] {
-    flex: 2 1 calc((100% - 2 * var(--cl-space-md)) * 2 / 3 + var(--cl-space-md) - 1px);
   }
 
   .tile[data-span="12"] {

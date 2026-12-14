@@ -12,13 +12,11 @@ function item(id: string, fields: Partial<TileItem> = {}): TileItem {
     score: undefined,
     stars: undefined,
     starsGained30d: undefined,
-    fit: 'not-assessed',
     archived: false,
     fromMakers: false,
     flagCount: 0,
     top: undefined,
     history: [],
-    latestRelease: undefined,
     ...fields,
   };
 }
@@ -93,85 +91,12 @@ test('orders Safety watch by severity, then its count, then all flags, and leave
   ]);
 });
 
-function history(rubric: string, ...points: [string, number][]): TileItem['history'] {
-  return points.map(([date, total]) => ({ date, rubric, total }));
-}
-
-test('splits score changes of 5 points or more over 30 days into gainers and losers under one rubric version', () => {
-  const tiles = frontTiles(
-    [
-      item('up', { history: history('3.0.0', ['2026-11-20', 70], ['2026-12-10', 77]) }),
-      item('up-more', { history: history('3.0.0', ['2026-11-01', 60], ['2026-12-30', 72]) }),
-      item('even', { history: history('3.0.0', ['2026-11-01', 60], ['2026-12-30', 65]) }),
-      item('small', { history: history('3.0.0', ['2026-11-01', 60], ['2026-12-30', 64]) }),
-      item('down', { history: history('3.0.0', ['2026-11-01', 80], ['2026-12-20', 74]) }),
-      item('down-more', { history: history('3.0.0', ['2026-10-01', 90], ['2026-12-20', 70]) }),
-      item('down-even', { history: history('3.0.0', ['2026-11-30', 50], ['2026-12-29', 45]) }),
-      item('short', { history: history('3.0.0', ['2026-12-02', 40], ['2026-12-30', 90]) }),
-      item('new-rubric', {
-        history: [...history('2.0.0', ['2026-11-01', 40]), ...history('3.0.0', ['2026-12-20', 90])],
-      }),
-      item('error', {
-        history: [
-          ...history('3.0.0', ['2026-11-01', 60]),
-          { date: '2026-12-30', rubric: '3.0.0', total: 95, measurementError: true },
-        ],
-      }),
-    ],
-    runAt,
-  );
-  expect({
-    gainers: tiles.gainers.map((row) => [row.id, row.change]),
-    losers: tiles.losers.map((row) => [row.id, row.change]),
-  }).toEqual({
-    gainers: [
-      ['up-more', 12],
-      ['up', 7],
-      ['even', 5],
-    ],
-    losers: [
-      ['down-more', -20],
-      ['down', -6],
-      ['down-even', -5],
-    ],
-  });
-});
-
-test('ranks Most starred by stars and Pairs well with CedarLoom by score among complementing items only', () => {
-  const tiles = frontTiles(
-    [
-      item('a', { stars: 900, score: 50, fit: 'complements' }),
-      item('b', { stars: 12_000, score: 90, fit: 'overlaps' }),
-      item('c', { stars: 40, score: 80, fit: 'complements' }),
-      item('d', { stars: 3000, score: 70, fit: 'complements' }),
-      item('e', { score: 99, fit: 'may-conflict' }),
-    ],
-    runAt,
-  );
-  expect({
-    stars: tiles.stars.map((row) => [row.id, row.stars]),
-    complements: tiles.complements.map((row) => [row.id, row.score]),
-  }).toEqual({
-    stars: [
-      ['b', 12_000],
-      ['d', 3000],
-      ['a', 900],
-      ['c', 40],
-    ],
-    complements: [
-      ['c', 80],
-      ['d', 70],
-      ['a', 50],
-    ],
-  });
-});
-
 test('lists as new the items first listed in the last 7 days once the history reaches past that window', () => {
   const items = [
-    item('old', { history: [{ date: '2026-12-24', rubric: '3.0.0', total: 50 }] }),
-    item('a', { score: 60, history: [{ date: '2026-12-25', rubric: '3.0.0', total: 60 }] }),
-    item('b', { score: 80, history: [{ date: '2026-12-31', rubric: '3.0.0', total: 80 }] }),
-    item('c', { score: 70, history: [{ date: '2026-12-28', rubric: '3.0.0', total: 70 }] }),
+    item('old', { history: [{ date: '2026-12-24' }] }),
+    item('a', { score: 60, history: [{ date: '2026-12-25' }] }),
+    item('b', { score: 80, history: [{ date: '2026-12-31' }] }),
+    item('c', { score: 70, history: [{ date: '2026-12-28' }] }),
   ];
   expect(frontTiles(items, runAt).new.map((row) => [row.id, row.listed])).toEqual([
     ['b', '2026-12-31'],
@@ -179,23 +104,6 @@ test('lists as new the items first listed in the last 7 days once the history re
     ['a', '2026-12-25'],
   ]);
   expect(frontTiles(items.slice(1), runAt).new).toEqual([]);
-});
-
-test('lists releases of the last 14 days, newest first', () => {
-  const tiles = frontTiles(
-    [
-      item('a', { latestRelease: { tag: 'v1.0.0', date: '2026-12-18' } }),
-      item('b', { latestRelease: { tag: 'v2.0.0', date: '2026-12-17' } }),
-      item('c', { latestRelease: { tag: 'v0.3.0', date: '2026-12-30' } }),
-      item('d', { latestRelease: { tag: 'v0.1.0', date: '2026-12-20' } }),
-    ],
-    runAt,
-  );
-  expect(tiles.releases.map((row) => [row.id, row.tag])).toEqual([
-    ['c', 'v0.3.0'],
-    ['d', 'v0.1.0'],
-    ['a', 'v1.0.0'],
-  ]);
 });
 
 test('lists every makers item, plugins first, then by name, whether it ranks or not', () => {

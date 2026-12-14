@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 import { hydrated } from './site-pages.ts';
 
 // The column spans of the front page tiles in page order; a tile without rows is left out of the page.
-const spans = ['12', '4', '4', '4', '8', '4', '4', '4', '4'];
+const spans = ['12', '4', '4', '4'];
 
 for (const width of [1024, 1280, 1440]) {
-  for (let count = 4; count <= 9; count++) {
+  for (let count = 1; count <= spans.length; count++) {
     test(`every row of ${count} front page tiles ends at the grid's edge at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');

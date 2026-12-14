@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, List, Stack, Text, Title } from '@mantine/core';
+import type { ReactNode } from 'react';
 import type { MetaFile, Rubric } from '../data-types.ts';
 import { highPenalty } from '../flag-severity.ts';
 import { scoreBandLabels } from '../labels.ts';
@@ -41,6 +42,76 @@ const sourceRepositories: Readonly<Record<string, readonly string[]>> = {
   'codex-marketplace': ['openai/plugins'],
 };
 
+/** A section of the page: the id of its heading, which links point at, and the heading. */
+interface Section {
+  id: string;
+  title: MessageDescriptor;
+}
+
+/** The sections in page order, which the table of contents follows. */
+const sections = {
+  sources: { id: 'sources-heading', title: msg({ id: 'method.sourcesHeading', message: 'Sources' }) },
+  rubrics: { id: 'rubrics-heading', title: msg({ id: 'method.rubricsHeading', message: 'Rubrics' }) },
+  contentFacts: {
+    id: 'content-facts-heading',
+    title: msg({ id: 'method.contentFactsHeading', message: 'What a plugin holds and whether it runs code' }),
+  },
+  worksIn: {
+    id: 'works-in-heading',
+    title: msg({ id: 'method.worksInHeading', message: 'Works in: the coding agents' }),
+  },
+  readTime: {
+    id: 'read-time-heading',
+    title: msg({ id: 'method.readTimeHeading', message: 'Read time and instructions of a skill' }),
+  },
+  notMeasured: {
+    id: 'not-measured-heading',
+    title: msg({ id: 'method.notMeasuredHeading', message: 'What the score does not measure' }),
+  },
+  ownInterest: {
+    id: 'own-interest-heading',
+    title: msg({ id: 'method.ownInterestHeading', message: 'Who runs the Directory' }),
+  },
+  summaries: { id: 'summaries-heading', title: msg({ id: 'method.summariesHeading', message: 'Item summaries' }) },
+  reviews: { id: 'reviews-heading', title: msg({ id: 'method.reviewsHeading', message: 'AI reviews of skills' }) },
+  promptAudits: {
+    id: 'prompt-audits-heading',
+    title: msg({ id: 'method.promptAuditsHeading', message: 'Prompt audit, model-judged' }),
+  },
+  policies: {
+    id: 'policies-heading',
+    title: msg({ id: 'method.policiesHeading', message: 'License, corrections and removal' }),
+  },
+} satisfies Record<string, Section>;
+
+function MethodSection({ section, children }: { section: Section; children: ReactNode }) {
+  const { i18n } = useLingui();
+  return (
+    <section aria-labelledby={section.id}>
+      <Title order={2} id={section.id}>
+        {i18n._(section.title)}
+      </Title>
+      {children}
+    </section>
+  );
+}
+
+/** The table of contents: a link to each section. */
+function Contents() {
+  const { t, i18n } = useLingui();
+  return (
+    <nav aria-label={t({ id: 'method.contents', message: 'On this page' })} className="method-contents">
+      <List>
+        {Object.values(sections).map((section) => (
+          <List.Item key={section.id}>
+            <Anchor href={`#${section.id}`}>{i18n._(section.title)}</Anchor>
+          </List.Item>
+        ))}
+      </List>
+    </nav>
+  );
+}
+
 function RepositoryLinks({ repositories }: { repositories: readonly string[] }) {
   return (
     <>
@@ -59,10 +130,7 @@ function RepositoryLinks({ repositories }: { repositories: readonly string[] }) 
 function Sources({ meta }: { meta: MetaFile }) {
   const { i18n } = useLingui();
   return (
-    <section aria-labelledby="sources-heading">
-      <Title order={2} id="sources-heading">
-        <Trans id="method.sourcesHeading">Sources</Trans>
-      </Title>
+    <MethodSection section={sections.sources}>
       <List>
         {meta.sources.map((source) => {
           const label = sourceLabels[source.id];
@@ -99,7 +167,7 @@ function Sources({ meta }: { meta: MetaFile }) {
         </Trans>
       </Text>
       <Places />
-    </section>
+    </MethodSection>
   );
 }
 
@@ -164,10 +232,7 @@ function InShort() {
 
 function NotMeasured() {
   return (
-    <section aria-labelledby="not-measured-heading">
-      <Title order={2} id="not-measured-heading">
-        <Trans id="method.notMeasuredHeading">What the score does not measure</Trans>
-      </Title>
+    <MethodSection section={sections.notMeasured}>
       <List>
         <List.Item>
           <Trans id="method.notMeasured.works">
@@ -199,16 +264,13 @@ function NotMeasured() {
           </Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function ContentFacts() {
   return (
-    <section aria-labelledby="content-facts-heading">
-      <Title order={2} id="content-facts-heading">
-        <Trans id="method.contentFactsHeading">What a plugin holds and whether it runs code</Trans>
-      </Title>
+    <MethodSection section={sections.contentFacts}>
       <List>
         <List.Item>
           <Trans id="method.contentFacts.names">
@@ -235,17 +297,14 @@ function ContentFacts() {
           </Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 /** The rule by which each coding agent is named under Works in, with the agent's docs. */
 function WorksIn() {
   return (
-    <section aria-labelledby="works-in-heading">
-      <Title order={2} id="works-in-heading">
-        <Trans id="method.worksInHeading">Works in: the coding agents</Trans>
-      </Title>
+    <MethodSection section={sections.worksIn}>
       <Text>
         <Trans id="method.worksIn.intro">
           Each skill and plugin names the coding agents it works in, read from the files it ships and, for a plugin in
@@ -282,16 +341,13 @@ function WorksIn() {
           </Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function ReadTimeAndInstructions() {
   return (
-    <section aria-labelledby="read-time-heading">
-      <Title order={2} id="read-time-heading">
-        <Trans id="method.readTimeHeading">Read time and instructions of a skill</Trans>
-      </Title>
+    <MethodSection section={sections.readTime}>
       <List>
         <List.Item>
           <Trans id="method.readTime.minutes">
@@ -329,16 +385,13 @@ function ReadTimeAndInstructions() {
           </Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function OwnInterest() {
   return (
-    <section aria-labelledby="own-interest-heading">
-      <Title order={2} id="own-interest-heading">
-        <Trans id="method.ownInterestHeading">Who runs the Directory</Trans>
-      </Title>
+    <MethodSection section={sections.ownInterest}>
       <List>
         <List.Item>
           <Trans id="method.ownInterest.maker">
@@ -369,16 +422,13 @@ function OwnInterest() {
           </Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function Summaries() {
   return (
-    <section aria-labelledby="summaries-heading">
-      <Title order={2} id="summaries-heading">
-        <Trans id="method.summariesHeading">Item summaries</Trans>
-      </Title>
+    <MethodSection section={sections.summaries}>
       <List>
         <List.Item>
           <Trans id="method.summaries.made">
@@ -418,16 +468,13 @@ function Summaries() {
           </ExternalLink>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function Reviews() {
   return (
-    <section aria-labelledby="reviews-heading">
-      <Title order={2} id="reviews-heading">
-        <Trans id="method.reviewsHeading">AI reviews of skills</Trans>
-      </Title>
+    <MethodSection section={sections.reviews}>
       <List>
         <List.Item>
           <Trans id="method.reviews.made">
@@ -450,16 +497,13 @@ function Reviews() {
           <Trans id="method.reviews.apart">A review is not part of the score and changes no flag or label.</Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function PromptAudits() {
   return (
-    <section aria-labelledby="prompt-audits-heading">
-      <Title order={2} id="prompt-audits-heading">
-        <Trans id="method.promptAuditsHeading">Prompt audit, model-judged</Trans>
-      </Title>
+    <MethodSection section={sections.promptAudits}>
       <List>
         <List.Item>
           <Trans id="method.promptAudits.checked">
@@ -495,16 +539,13 @@ function PromptAudits() {
           </Trans>
         </List.Item>
       </List>
-    </section>
+    </MethodSection>
   );
 }
 
 function Policies() {
   return (
-    <section aria-labelledby="policies-heading">
-      <Title order={2} id="policies-heading">
-        <Trans id="method.policiesHeading">License, corrections and removal</Trans>
-      </Title>
+    <MethodSection section={sections.policies}>
       <Text>
         <Trans id="method.license">
           The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items
@@ -538,7 +579,7 @@ function Policies() {
           <Trans id="method.openIssue">Open an issue</Trans>
         </ExternalLink>
       </Text>
-    </section>
+    </MethodSection>
   );
 }
 
@@ -690,10 +731,7 @@ function FlagsAndLabels() {
 
 function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
   return (
-    <section aria-labelledby="rubrics-heading">
-      <Title order={2} id="rubrics-heading">
-        <Trans id="method.rubricsHeading">Rubrics</Trans>
-      </Title>
+    <MethodSection section={sections.rubrics}>
       <Text>
         <Trans id="method.rubricsIntro">
           Each table below is the rubric of one kind: what is measured and the most points each measurement can give.
@@ -729,7 +767,7 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
           <ContainerLicenseFacts />
         </Text>
       </details>
-    </section>
+    </MethodSection>
   );
 }
 
@@ -738,7 +776,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
   const { i18n } = useLingui();
   const runDate = i18n.date(meta.runAt, { dateStyle: 'long', timeZone: 'UTC' });
   return (
-    <Stack gap="lg">
+    <Stack gap="lg" className="method-page">
       <Title order={1}>
         <Trans id="method.heading">Method</Trans>
       </Title>
@@ -750,6 +788,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
           not affiliated with or endorsed by Anthropic.
         </Trans>
       </Text>
+      <Contents />
       <Sources meta={meta} />
       <Rubrics rubrics={rubrics} />
       <ContentFacts />

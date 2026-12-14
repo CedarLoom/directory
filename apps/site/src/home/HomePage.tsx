@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Stack, Text, Title } from '@mantine/core';
-import { createLink } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
+import { Anchor, Button, NativeSelect, Stack, Text, TextInput, Title } from '@mantine/core';
+import { createLink, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
 import type { MetaFile } from '../data-types.ts';
 import { SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { kindPluralLabels } from '../labels.ts';
@@ -16,7 +16,6 @@ function useFormats() {
   const { i18n } = useLingui();
   return {
     day: (date: string) => i18n.date(date, { dateStyle: 'medium', timeZone: 'UTC' }),
-    count: (value: number) => i18n.number(value),
     signed: (value: number) => i18n.number(value, { maximumFractionDigits: 1, signDisplay: 'always' }),
   };
 }
@@ -57,6 +56,7 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
           </li>
         ))}
       </ul>
+      <HomeSearch />
       {hasTiles && (
         <Text size="sm" c="dimmed">
           <Trans id="home.tiles.rules">
@@ -65,6 +65,41 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
         </Text>
       )}
     </Stack>
+  );
+}
+
+/** A search over one kind's list: submitting it opens that list filtered by the text. */
+function HomeSearch() {
+  const { i18n } = useLingui();
+  const navigate = useNavigate();
+  const [text, setText] = useState('');
+  const [path, setPath] = useState(kindPaths.skill);
+  return (
+    <form
+      role="search"
+      className="home-search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void navigate({ to: '/$kind/', params: { kind: path }, search: { q: text.trim() } });
+      }}
+    >
+      <TextInput
+        type="search"
+        className="home-search-text"
+        label={<Trans id="home.search.text">Search names, repositories, tags and summaries</Trans>}
+        value={text}
+        onChange={(event) => setText(event.currentTarget.value)}
+      />
+      <NativeSelect
+        label={<Trans id="home.search.kind">In</Trans>}
+        data={kinds.map((kind) => ({ value: kindPaths[kind], label: i18n._(kindPluralLabels[kind]) }))}
+        value={path}
+        onChange={(event) => setPath(event.currentTarget.value)}
+      />
+      <Button type="submit">
+        <Trans id="home.search.submit">Search</Trans>
+      </Button>
+    </form>
   );
 }
 
@@ -113,7 +148,6 @@ function RisingTile({ rows, dataDate }: { rows: FrontTiles['rising']; dataDate: 
         const gain = signed(row.gain);
         return { row, figure: <Trans id="home.rising.gain">{gain} stars</Trans> };
       })}
-      span={8}
     />
   );
 }
@@ -158,80 +192,6 @@ function NewTile({ rows, dataDate }: { rows: FrontTiles['new']; dataDate: string
   );
 }
 
-function ScoreChangeTile({
-  id,
-  title,
-  rows,
-  dataDate,
-}: {
-  id: string;
-  title: ReactNode;
-  rows: FrontTiles['gainers'];
-  dataDate: string;
-}) {
-  const { signed } = useFormats();
-  return (
-    <Tile
-      id={id}
-      title={title}
-      scope={
-        <Trans id="home.scoreChange.window">
-          Score changed by 5 points or more in the 30 days to {dataDate}, under the same rubric version.
-        </Trans>
-      }
-      rows={rows.map((row) => {
-        const change = signed(row.change);
-        return { row, figure: <Trans id="home.scoreChange.change">{change} points</Trans> };
-      })}
-    />
-  );
-}
-
-function StarsTile({ rows, dataDate }: { rows: FrontTiles['stars']; dataDate: string }) {
-  const { count } = useFormats();
-  return (
-    <Tile
-      id="stars"
-      title={<Trans id="home.stars.title">Most starred</Trans>}
-      scope={<Trans id="home.stars.window">GitHub stars of the item's repository on {dataDate}.</Trans>}
-      rows={rows.map((row) => {
-        const stars = count(row.stars);
-        return { row, figure: <Trans id="home.stars.count">{stars} stars</Trans> };
-      })}
-    />
-  );
-}
-
-function ComplementsTile({ rows, dataDate }: { rows: FrontTiles['complements']; dataDate: string }) {
-  return (
-    <Tile
-      id="complements"
-      title={<Trans id="home.complements.title">Pairs well with CedarLoom</Trans>}
-      scope={
-        <Trans id="home.complements.window">
-          Items the summary model labeled as complementing CedarLoom on {dataDate}, by score.
-        </Trans>
-      }
-      rows={rows.map((row) => ({ row, figure: <ScoreBadge score={row.score} /> }))}
-    />
-  );
-}
-
-function ReleasesTile({ rows, dataDate }: { rows: FrontTiles['releases']; dataDate: string }) {
-  const { day } = useFormats();
-  return (
-    <Tile
-      id="releases"
-      title={<Trans id="home.releases.title">Fresh releases</Trans>}
-      scope={<Trans id="home.releases.window">GitHub releases in the 14 days to {dataDate}.</Trans>}
-      rows={rows.map((row) => {
-        const released = day(row.date);
-        return { row, figure: row.tag, detail: <Trans id="home.releases.date">released {released}</Trans> };
-      })}
-    />
-  );
-}
-
 function TopTile({ rows, dataDate }: { rows: FrontTiles['top']; dataDate: string }) {
   return (
     <Tile
@@ -258,24 +218,9 @@ export function HomePage({ meta, tiles }: { meta: MetaFile; tiles: FrontTiles })
       </div>
       <div className="tiles">
         <TopTile rows={tiles.top} dataDate={dataDate} />
-        <StarsTile rows={tiles.stars} dataDate={dataDate} />
         <NewTile rows={tiles.new} dataDate={dataDate} />
-        <ComplementsTile rows={tiles.complements} dataDate={dataDate} />
         <RisingTile rows={tiles.rising} dataDate={dataDate} />
         <SafetyTile rows={tiles.safety} dataDate={dataDate} />
-        <ScoreChangeTile
-          id="gainers"
-          title={<Trans id="home.gainers.title">Score gainers</Trans>}
-          rows={tiles.gainers}
-          dataDate={dataDate}
-        />
-        <ScoreChangeTile
-          id="losers"
-          title={<Trans id="home.losers.title">Score losers</Trans>}
-          rows={tiles.losers}
-          dataDate={dataDate}
-        />
-        <ReleasesTile rows={tiles.releases} dataDate={dataDate} />
       </div>
     </Stack>
   );
