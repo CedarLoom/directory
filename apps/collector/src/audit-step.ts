@@ -93,7 +93,7 @@ export async function auditRecords(
       const judged = auditOf(record, contentHash(record.auditText), answer, now());
       result.set(key, judged.audit);
       run.droppedReasons += judged.droppedReasons;
-      if (judged.audit.unjudged === true) run.unjudged += 1;
+      if ('unjudged' in judged.audit) run.unjudged += 1;
       else run.judged += 1;
       failuresInRow = 0;
     } catch (error) {

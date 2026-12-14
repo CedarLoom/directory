@@ -53,7 +53,8 @@ it('keeps a current audit, asks for the others and leaves out a reason that brea
     [`skill/${record('kept').id}`, `skill/${record('new').id}`],
     { asked: 1, judged: 1, unjudged: 0, failed: 0, reused: 1, droppedReasons: 1 },
   ]);
-  expect(audits.get(`skill/${record('new').id}`)?.answers?.[ids[0] ?? '']).toEqual({ answer: 'no' });
+  const added = audits.get(`skill/${record('new').id}`);
+  expect(added !== undefined && 'answers' in added ? added.answers[ids[0] ?? ''] : undefined).toEqual({ answer: 'no' });
 });
 
 const capped: Auditor = () => Promise.reject(new UsageLimitError('claude answered an error 429'));
