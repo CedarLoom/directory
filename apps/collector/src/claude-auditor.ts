@@ -1,11 +1,15 @@
 import type { JudgedCriteria } from '@directory/contracts';
 import { z } from 'zod';
 
-/** What the auditor asks the model: the rubric's judged criteria and the item's text, cut to the rubric's input cap. */
+/**
+ * What the auditor asks the model: the rubric's judged criteria and the item's text, cut to the rubric's input cap, and
+ * on a second request the rules the reasons of the first answer broke.
+ */
 interface AuditRequest {
   kind: 'skill' | 'plugin';
   judged: JudgedCriteria;
   text: string;
+  note?: string;
 }
 
 export type AuditAnswer =
@@ -77,7 +81,7 @@ function checkOutput(output: z.infer<typeof result>, model: string): void {
  * no customizations and no saved session, at the rubric's model and effort.
  */
 export function claudeAuditor(run: RunClaude): Auditor {
-  return async ({ kind, judged, text }) => {
+  return async ({ kind, judged, text, note }) => {
     const args = [
       '-p',
       '--model',
@@ -95,7 +99,9 @@ export function claudeAuditor(run: RunClaude): Auditor {
       '--system-prompt',
       auditSystemPrompt(judged),
     ];
-    const output = result.parse(JSON.parse(await run(args, `<item kind="${kind}">\n${text}\n</item>`)));
+    const output = result.parse(
+      JSON.parse(await run(args, `<item kind="${kind}">\n${text}\n</item>${note === undefined ? '' : `\n${note}`}`)),
+    );
     checkOutput(output, judged.model);
     const answer = z
       .object({
