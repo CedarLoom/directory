@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.sneg55.agent-starter.skills.commit",
   "name": "commit",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "f9c1707c9bec60fa5c8220f3b7c520adb92b2600"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7769371?u=4e7f6ba1a18d0ff8612adff04d5b330554aaadd4&v=4",
+  "itemLastCommit": "2026-03-31",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 77,
     "starTrend": 0.02,
+    "starsGained30d": 0,
     "adoption": 5,
     "sentiment": 0.5,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 150,
     "bodyLines": 39,
     "licenseField": false,
-    "metadataTokens": 70,
+    "noDatedModels": true,
+    "listingTokens": 39,
     "bodyTokens": 429,
+    "whenToUse": false,
+    "exampleBlocks": 1,
+    "stepCount": 2,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 9,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 1
@@ -67,45 +76,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a standalone commit step, while CedarLoom handles commits only inside its wider build and pull request flow.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a standalone commit step, while CedarLoom handles commits only inside its wider build and pull request flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 79.87,
+    "total": 65.21,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 2.88,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.8,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 1.19,
-        "max": 6
-      },
-      {
-        "signal": "sentiment",
+        "signal": "itemAge",
         "points": 3,
         "max": 6
       },
       {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -119,38 +123,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -161,13 +160,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 3.33,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 37.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Creates a single git commit from the current changes by reading the status, diff, branch and recent commits, then writing a short message that explains why, in the repository's usual style.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "0013ed152348433bb4f1dd37da734e8bc0dd790a04439637a539e26bccf5e708",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "f9c1707c9bec60fa5c8220f3b7c520adb92b2600",
   "instructionHash": "de170d554f9b99beff312d767c70f29559046180796969bb48e5984257b706a3",
   "kind": "skill",
@@ -212,7 +269,12 @@
   "allowedTools": [
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -224,14 +286,6 @@
     "commit": "f9c1707c9bec60fa5c8220f3b7c520adb92b2600"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-03-31",
-  "summary": {
-    "text": "Creates a single git commit from the current changes by reading the status, diff, branch and recent commits, then writing a short message that explains why, in the repository's usual style.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "0013ed152348433bb4f1dd37da734e8bc0dd790a04439637a539e26bccf5e708",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
-  },
   "review": {
     "model": "claude-sonnet-5-5",
     "generatedAt": "2026-12-12T21:30:16.000Z",
@@ -255,6 +309,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It limits shell access to git add, git status and git commit."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:59:39.489Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "It leans on capitalised NEVER, ALWAYS and CRITICAL rules, the dated emphasis style that current models do not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "It says to analyze all staged changes but the context diffs staged and unstaged work, and the allowed tools omit the diff, log and branch commands it runs."
+      },
+      "earnsContext": {
+        "answer": "partly"
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description matches commit requests well, but most of the body restates standard commit conventions an agent would already apply."
       }
     }
   }

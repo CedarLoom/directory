@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mattpocock.skills.skills.engineering.to-tickets",
   "name": "to-tickets",
   "links": {
@@ -13,16 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:10:56Z",
+    "pushedAt": "2026-12-14T16:37:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "7dd7987c1ed67ba8703b93955830fc755546ec21"
+    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
+  "itemLastCommit": "2026-10-06",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 350000,
     "starTrend": 0.05,
+    "starsGained30d": 0,
     "adoption": 29000,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 247,
     "bodyLines": 100,
     "licenseField": false,
-    "metadataTokens": 78,
+    "noDatedModels": true,
+    "listingTokens": 0,
     "bodyTokens": 1372,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 5,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It turns planned work into dependency ordered tickets, which the worker and watcher capabilities could then pick up beside it.",
-    "tags": []
+    "tags": [],
+    "reason": "It turns planned work into dependency ordered tickets, which the worker and watcher capabilities could then pick up beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 95.4,
+    "total": 81,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,8 +150,59 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
@@ -160,7 +210,14 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Breaks a plan, spec or conversation into tracer bullet tickets that each declare their blocking edges, then publishes them to the configured tracker as local files or native issues. Use it when work needs splitting into ordered slices.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "62b2ec85d9020b62a91860fd2a4c2d291889372f3f9e1f0edfba60d9f43cf9e7",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "d8405d55ed1ba7f9b2b09eea93409a690218f29eb1938993781608e5a0a14dc4",
   "kind": "skill",
@@ -186,7 +243,12 @@
     "body": 1372
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -198,12 +260,27 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-06",
-  "summary": {
-    "text": "Breaks a plan, spec or conversation into tracer bullet tickets that each declare their blocking edges, then publishes them to the configured tracker as local files or native issues. Use it when work needs splitting into ordered slices.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "62b2ec85d9020b62a91860fd2a4c2d291889372f3f9e1f0edfba60d9f43cf9e7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:30:13.192Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The skill mostly reads as a clear procedure for current models. It still leans on capitalised emphasis such as NOT and COMPLETE and Do NOT, which is a dated habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The local file and tracker paths, the templates and the wide refactor exception agree with one another and with the description. Blocking edges are handled the same way throughout."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The process is tight, but the long wide refactor expand and contract section and the full templates could move to a separate file read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as a plan, spec or conversation to split into tickets. The tracer bullet and blocking edge procedure, with tracker specific publishing, adds guidance an agent would not apply as well unaided."
+      }
+    }
   }
 }

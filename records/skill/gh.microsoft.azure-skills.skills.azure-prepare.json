@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.microsoft.azure-skills.skills.azure-prepare",
   "name": "azure-prepare",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "itemLastCommit": "2026-12-08",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 1700,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 728,
     "bodyLines": 147,
     "licenseField": true,
-    "metadataTokens": 207,
+    "noDatedModels": true,
+    "listingTokens": 186,
     "bodyTokens": 2978,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 11,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 890000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds azd deployment preparation with a plan-first workflow and routes specialized Azure scenarios to other skills, which the session rules alone do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds azd deployment preparation with a plan-first workflow and routes specialized Azure scenarios to other skills, which the session rules alone do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 7.4,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.41,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.93,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.71,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.68,
-        "max": 2
+        "points": 0.84,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 12.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Prepares Azure projects for deployment with the Azure Developer CLI by generating deployment configuration, infrastructure code in Bicep or Terraform, and Dockerfiles. It applies only when the user wants azd or the project already has an azd configuration file.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "0158f2e43e0535766e5d8abef707a95a2c5c19b1e5dab458ce485f957d3e2aba",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
   "instructionHash": "e41e06dde2841ab5997ceac04eaaaf83473dbf128f3f767b6f89c66b8b6c9ea1",
   "kind": "skill",
@@ -215,7 +272,12 @@
     "body": 2978
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 18,
@@ -227,14 +289,6 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-08",
-  "summary": {
-    "text": "Prepares Azure projects for deployment with the Azure Developer CLI by generating deployment configuration, infrastructure code in Bicep or Terraform, and Dockerfiles. It applies only when the user wants azd or the project already has an azd configuration file.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "0158f2e43e0535766e5d8abef707a95a2c5c19b1e5dab458ce485f957d3e2aba",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -258,6 +312,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs file writes and calls to other skills, which fit preparation work, but the visible text declares no explicit tool list to check against."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:51:53.364Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "The text relies on capitalised warnings, repeated MUST and NEVER, and mandatory banners such as STOP and Do not improvise. These are dated habits that current models do not need."
+      },
+      "consistent": {
+        "answer": "no",
+        "reason": "The description limits use to azd projects, but the recipe step offers AZCLI, Bicep and Terraform and the triggers mention Terraform-based deployment. Rule 11 also sits awkwardly against the rule forbidding deletion within the user's project."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The plan-first and next-step warnings are repeated several times, and the routing tables and reference lists add bulk. Much of this could move to separate files read only when needed."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description gives concrete trigger phrases and the azd-specific plan file and hand-off steps add some value. Many triggers, such as creating a new application, are generic and overlap with other skills."
       }
     }
   }

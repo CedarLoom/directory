@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
   "name": "janitor-discover",
   "links": {
@@ -25,6 +25,7 @@
     "headSha": "4b42f391fd537b791d1c09c7825be0bc641fd41c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/79056193?u=89b7d90b67d6dd7b3937d26524d5fd80b533b442&v=4",
+  "itemLastCommit": "2026-08-02",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +42,8 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0.16,
+    "starTrend": 0.17,
+    "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
     "release": true,
@@ -49,8 +51,15 @@
     "descriptionLength": 270,
     "bodyLines": 106,
     "licenseField": true,
-    "metadataTokens": 188,
+    "noDatedModels": true,
+    "listingTokens": 72,
     "bodyTokens": 1457,
+    "whenToUse": true,
+    "exampleBlocks": 6,
+    "stepCount": 6,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 76,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 2
@@ -74,45 +83,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them.",
-    "tags": []
+    "tags": [],
+    "reason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 84.43,
+    "total": 73.61,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 3.94,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 8,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.7,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 2,
-        "max": 4
+        "points": 1.5,
+        "max": 3
       },
       {
         "signal": "release",
@@ -126,38 +130,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.12,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -168,13 +167,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "80555bc886ec112fba28bc070c75c7ec5ca9487b2c69c8727ddbdcaf866a88b7",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "4b42f391fd537b791d1c09c7825be0bc641fd41c",
   "instructionHash": "d0042e3360ffea3f52b07f4a66ceea0bdf397062e036f55aa4ff0a2a8048dc01",
   "kind": "skill",
@@ -240,7 +297,12 @@
     "read",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -252,14 +314,6 @@
     "commit": "4b42f391fd537b791d1c09c7825be0bc641fd41c"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-02",
-  "summary": {
-    "text": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "80555bc886ec112fba28bc070c75c7ec5ca9487b2c69c8727ddbdcaf866a88b7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -283,6 +337,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It requests only Read and bash execution for its own script, which fits a lookup task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:24.545Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The instructions are written in plain procedural prose without shouting, role-play preambles, or step-by-step crutches. The version history note is minor and does not reflect model-era workarounds."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The modes, security scope rules, verdict labels and error handling agree with each other and with the description. The script path is written two different ways, but both point to the same plugin."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The mode table, the examples and the resources list partly repeat the step instructions. The error handling and examples sections could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes"
       }
     }
   }

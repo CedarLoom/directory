@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.durable-objects",
   "name": "durable-objects",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-10-30",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 94,
     "bodyLines": 180,
     "licenseField": false,
-    "metadataTokens": 33,
+    "noDatedModels": true,
+    "listingTokens": 28,
     "bodyTokens": 1530,
+    "whenToUse": false,
+    "exampleBlocks": 5,
+    "stepCount": 7,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 160000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -60,45 +69,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Cloudflare Durable Objects guidance that the CedarLoom session rules and review flow do not cover, and works alongside them when writing stateful code.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Cloudflare Durable Objects guidance that the CedarLoom session rules and review flow do not cover, and works alongside them when writing stateful code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -112,38 +116,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -154,15 +153,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+  "summary": {
+    "text": "Teaches agents to build, debug and review Cloudflare Durable Objects for persistent state and coordination, covering wrangler setup, SQL storage, RPC methods, alarms and testing with Vitest.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "eebdf588d4cd7b5248b7a48b2ac4063a5746437cae24456beb5308fce6d2b1c5",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
   "instructionHash": "ce3ef802885a206a78b4e4616db68836912eaca69d8ad819ac9633156df7407d",
   "kind": "skill",
   "frontmatterFields": [
@@ -217,7 +274,12 @@
     "body": 1530
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 4,
@@ -226,17 +288,9 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/durable-objects",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-30",
-  "summary": {
-    "text": "Teaches agents to build, debug and review Cloudflare Durable Objects for persistent state and coordination, covering wrangler setup, SQL storage, RPC methods, alarms and testing with Vitest.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "eebdf588d4cd7b5248b7a48b2ac4063a5746437cae24456beb5308fce6d2b1c5",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -260,6 +314,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "Asks for no tool access of its own and only points to documentation pages to fetch when implementing features."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:52.586Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with retrieval-first guidance. It still leans on all-caps NEVER and NOT framing in the anti-pattern and do-not-use headings."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The rules, anti-patterns, examples and description agree with each other. The blockConcurrencyWhile guidance is applied the same way throughout."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The file is fairly compact but repeats its points across Core Principles, Critical Rules and Anti-Patterns. Some quick-reference material could move to the linked reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as writing DO classes, alarms, RPC and Vitest tests. It adds specific pitfalls like one alarm per DO and atomicity limits that an agent would not reliably apply unaided."
       }
     }
   }

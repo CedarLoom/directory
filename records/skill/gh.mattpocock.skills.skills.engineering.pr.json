@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mattpocock.skills.skills.engineering.pr",
   "name": "pr",
   "links": {
@@ -13,16 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:10:56Z",
+    "pushedAt": "2026-12-14T16:37:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "7dd7987c1ed67ba8703b93955830fc755546ec21"
+    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
+  "itemLastCommit": "2026-09-24",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 350000,
     "starTrend": 0.05,
+    "starsGained30d": 0,
     "adoption": 29000,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 27,
     "bodyLines": 160,
     "licenseField": false,
-    "metadataTokens": 61,
+    "noDatedModels": true,
+    "listingTokens": 8,
     "bodyTokens": 965,
+    "whenToUse": true,
+    "exampleBlocks": 11,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 350000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the pull request step of opening GitHub pull requests, and adds a fixed body template with a one-way or two-way door risk section.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the pull request step of opening GitHub pull requests, and adds a fixed body template with a one-way or two-way door risk section."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 90.4,
+    "total": 86,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,8 +150,59 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
@@ -160,7 +210,14 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Writes a pull request body from a fixed template with a visual summary, before and after evidence, and a merge risk section on reversibility and blast radius.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "de48dd8d11e2a87899f169f7468ae1129bf11f7bb47d96d6dbb42aa3c7fa5896",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "90620ea934dd38966d88fb49984c7f0a66dff4f5497ce14ed29bf241df640b0b",
   "kind": "skill",
@@ -192,7 +249,12 @@
     "body": 965
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -204,14 +266,6 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-24",
-  "summary": {
-    "text": "Writes a pull request body from a fixed template with a visual summary, before and after evidence, and a merge risk section on reversibility and blast radius.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "de48dd8d11e2a87899f169f7468ae1129bf11f7bb47d96d6dbb42aa3c7fa5896",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -235,6 +289,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It declares no tool access, and its task only needs writing text."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:30:03.010Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain direct instructions without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It also leaves room for judgement."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core template and merge danger guidance are lean and useful. The long Summary section with many diagram examples is reference material that could move to a separate file."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The door and blast radius framing and the evidence tiers add specific know-how beyond general practice. The description is very terse and lacks wording that a task would naturally match."
       }
     }
   }

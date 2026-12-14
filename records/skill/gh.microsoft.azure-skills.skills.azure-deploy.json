@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.microsoft.azure-skills.skills.azure-deploy",
   "name": "azure-deploy",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "itemLastCommit": "2026-10-02",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 1700,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 840,
     "bodyLines": 89,
     "licenseField": true,
-    "metadataTokens": 235,
+    "noDatedModels": true,
+    "listingTokens": 213,
     "bodyTokens": 1406,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 5,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 890000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Azure deployment execution with prerequisite gates and error recovery, which the listed capabilities do not cover beside their own build, review and release flow.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Azure deployment execution with prerequisite gates and error recovery, which the listed capabilities do not cover beside their own build, review and release flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 7.4,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.41,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.65,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.62,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Runs Azure deployments such as azd up, azd deploy, terraform apply and az deployment for an app that is already prepared and validated, with error recovery and checks before and after. It does not create new applications or infrastructure code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "47827ed4c902eff702be7e362010cc7ed28ce9c0047d099eab66a86b3f472fb1",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
   "instructionHash": "5f2aa29b180805553bc8fbd50e00590e8b8ee575d588530404465fdef70784e5",
   "kind": "skill",
@@ -205,7 +262,12 @@
     "body": 1406
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 6,
@@ -217,14 +279,6 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-02",
-  "summary": {
-    "text": "Runs Azure deployments such as azd up, azd deploy, terraform apply and az deployment for an app that is already prepared and validated, with error recovery and checks before and after. It does not create new applications or infrastructure code.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "47827ed4c902eff702be7e362010cc7ed28ce9c0047d099eab66a86b3f472fb1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -248,6 +302,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "The deployment commands and MCP tools fit the task, but subscription listing and role queries reach beyond what deployment strictly needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:51:41.256Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "The text relies on capitalized warnings, repeated MUST and NEVER style rules, STOP banners and FORBIDDEN language, which are dated habits for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The prerequisite chain, status rules, scope and step order agree with each other and with the description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The prerequisite requirement is repeated in several places and the description and trigger lists are long, though the core procedure is useful."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description gives concrete trigger phrases and the skill adds a specific Azure deployment procedure with prerequisite gating, RBAC checks and error recovery."
       }
     }
   }

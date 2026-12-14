@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.oxbshw.watch-skill.skills.recovering-from-errors",
   "name": "recovering-from-errors",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/212214682?u=c6fcf0f9615d9d424c8571ba29c27a0b3da07776&v=4",
+  "itemLastCommit": "2026-09-08",
   "popularity": [
     {
       "signal": "stars",
@@ -39,16 +40,24 @@
   ],
   "signals": {
     "stars": 670,
-    "starTrend": 0,
-    "adoption": 97,
+    "starTrend": 0.02,
+    "starsGained30d": 0,
+    "adoption": 98,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 296,
     "bodyLines": 33,
     "licenseField": true,
-    "metadataTokens": 104,
+    "noDatedModels": true,
+    "listingTokens": 80,
     "bodyTokens": 349,
+    "whenToUse": false,
+    "exampleBlocks": 1,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 1100,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 2
@@ -81,45 +90,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds error recovery for a video watching tool, while CedarLoom covers its own workflow, mishap log and maintenance rather than this tool's failures.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds error recovery for a video watching tool, while CedarLoom covers its own workflow, mishap log and maintenance rather than this tool's failures."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 83.49,
+    "total": 63.35,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 3.15,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 6.03,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 4.23,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -133,38 +137,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.96,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -175,13 +174,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Diagnoses and recovers from Watch Skill failures by running its doctor check, applying the stated fixes, and retrying the original operation once. It keeps security and cost limits in place during recovery.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "be1f0913f46720ae970de1b816aabca8d48c1a1a077b3d267d89667b5713dafc",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "3dc5ea03033d693ef8ee586d11c75435b5e5d1decc2510d1a516d4699b15b366",
   "kind": "skill",
@@ -224,7 +281,12 @@
     "read",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -236,14 +298,6 @@
     "commit": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-08",
-  "summary": {
-    "text": "Diagnoses and recovers from Watch Skill failures by running its doctor check, applying the stated fixes, and retrying the original operation once. It keeps security and cost limits in place during recovery.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "be1f0913f46720ae970de1b816aabca8d48c1a1a077b3d267d89667b5713dafc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -267,6 +321,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It asks only for Bash to run the doctor and retry commands and Read to inspect the results, which matches its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:55:13.533Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural instructions without capitals, role-play, or dated model crutches. It only repeats a single retry limit, which is a deliberate guardrail rather than a model-era habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The diagnose, retry once, and route steps agree with each other and with the description. The security and cost rules do not conflict with the fix routes."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The text is short and focused, but the listed routes restate a fair amount of obvious guidance. The common-routes list could be trimmed or moved to a reference file."
+      },
+      "distinctUse": {
+        "answer": "yes"
       }
     }
   }

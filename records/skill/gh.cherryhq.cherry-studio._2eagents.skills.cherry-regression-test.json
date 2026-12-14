@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cherryhq.cherry-studio._2eagents.skills.cherry-regression-test",
   "name": "cherry-regression-test",
   "links": {
@@ -12,16 +12,17 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T17:05:28Z",
+    "pushedAt": "2026-12-14T19:28:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "1fa4611dbb5ad63a71de45b3086f9963d8ec29a0"
+    "headSha": "b16ccf0464fc91565ba7b3a90f1373bbb000c4b6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
+  "itemLastCommit": "2026-11-16",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 54000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 5400,
     "sentiment": 0.9,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 275,
     "bodyLines": 85,
     "licenseField": false,
-    "metadataTokens": 80,
+    "noDatedModels": true,
+    "listingTokens": 75,
     "bodyTokens": 871,
+    "whenToUse": true,
+    "exampleBlocks": 4,
+    "stepCount": 8,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 19,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -70,45 +79,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It runs deterministic system tests for one product in CI, which the plugin's classification, build and review flow does not provide, and it does not add any agent loop.",
-    "tags": []
+    "tags": [],
+    "reason": "It runs deterministic system tests for one product in CI, which the plugin's classification, build and review flow does not provide, and it does not add any agent loop."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 93.4,
+    "total": 83,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -122,38 +126,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -164,14 +163,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "1fa4611dbb5ad63a71de45b3086f9963d8ec29a0",
+  "summary": {
+    "text": "Runs Cherry Studio end-to-end regression tests through a repository-owned Playwright workflow on GitHub-hosted macOS and Windows runners. It covers critical product paths such as chat, agents, MCP, knowledge bases and code tools, using one driver-owned Electron process per platform.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "daf0c40e5b4a48514a9fbcca33fffbefbb00e64f7355c42ed7b93c8bbcb6c2f5",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "b16ccf0464fc91565ba7b3a90f1373bbb000c4b6",
   "instructionHash": "5bdc85d6e3f6334ebf75477beff351412e3ba8a7aef8df852b16ab99414241d2",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,7 +283,12 @@
     "body": 871
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -235,17 +297,9 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/cherry-regression-test",
-    "commit": "1fa4611dbb5ad63a71de45b3086f9963d8ec29a0"
+    "commit": "b16ccf0464fc91565ba7b3a90f1373bbb000c4b6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-16",
-  "summary": {
-    "text": "Runs Cherry Studio end-to-end regression tests through a repository-owned Playwright workflow on GitHub-hosted macOS and Windows runners. It covers critical product paths such as chat, agents, MCP, knowledge bases and code tools, using one driver-owned Electron process per platform.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "daf0c40e5b4a48514a9fbcca33fffbefbb00e64f7355c42ed7b93c8bbcb6c2f5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -269,6 +323,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs a shell to run pnpm, Electron and cleanup commands, which fits its test task but is broader than reading files alone."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:37:35.746Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain declarative instructions with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The continue-after-failure rule agrees with the rule that executor errors block a passing verdict. The enumeration note about the run directory is consistent with the focused execution steps."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The CI contract list and the verification commands are useful procedure. The long organization and workflow detail could be moved into a separate reference file that is read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as full regression, release acceptance, and development-branch validation. The body adds repository-specific steps like the run-phase command and the list-only enumeration that an agent would not know otherwise."
       }
     }
   }

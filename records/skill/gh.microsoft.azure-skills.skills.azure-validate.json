@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.microsoft.azure-skills.skills.azure-validate",
   "name": "azure-validate",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "itemLastCommit": "2026-11-09",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 1700,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 634,
     "bodyLines": 59,
     "licenseField": true,
-    "metadataTokens": 184,
+    "noDatedModels": true,
+    "listingTokens": 162,
     "bodyTokens": 703,
+    "whenToUse": false,
+    "exampleBlocks": 1,
+    "stepCount": 3,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 890000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the staged check-and-fix flow of pre-deployment review, while adding Azure-specific checks on infrastructure templates, role assignments and managed identities.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the staged check-and-fix flow of pre-deployment review, while adding Azure-specific checks on infrastructure templates, role assignments and managed identities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 7.4,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.41,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.16,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.79,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Runs pre-deployment checks on an Azure app's configuration, Bicep or Terraform infrastructure, role assignments and managed identity permissions, guided one step at a time by a script that records progress.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "1e4244896e016a5bb3398d7757dca04d9cb04fa6a8a71ea93efe27bc61404ae1",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
   "instructionHash": "15216afe09c0b25291927e17aae867d38dd730df4d75b135fe4384bdffcbe34d",
   "kind": "skill",
@@ -195,7 +252,12 @@
     "body": 703
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 5,
@@ -207,14 +269,6 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-09",
-  "summary": {
-    "text": "Runs pre-deployment checks on an Azure app's configuration, Bicep or Terraform infrastructure, role assignments and managed identity permissions, guided one step at a time by a script that records progress.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "1e4244896e016a5bb3398d7757dca04d9cb04fa6a8a71ea93efe27bc61404ae1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -238,6 +292,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "Running the validation script, reading the recipe and role references and writing progress records fits the validation task, and deployment is left to a separate skill."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:52:04.614Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "It leans on capitalised warnings, a STOP banner, and repeated MUST and Do NOT phrasing that older model generations needed. Current models follow plain statements of the rule."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The prerequisite order, the rule that all checks must pass, and the next-step branching agree with each other and with the description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The workflow is delegated to scripts, which keeps it lean, but the prerequisite and validation-authority blocks repeat the same gating message several times."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases such as validate Bicep and check role assignments, and it adds a scripted multi-step preflight procedure the agent would not apply on its own."
       }
     }
   }

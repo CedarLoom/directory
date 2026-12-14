@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.coderabbitai.skills.skills.coderabbit-autofix",
   "name": "coderabbit-autofix",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "218590c03ecb1eee32e457870d90234656d591e4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132028505?v=4",
+  "itemLastCommit": "2026-12-03",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +40,8 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0.15,
+    "starTrend": 0.16,
+    "starsGained30d": 0,
     "adoption": 32,
     "sentiment": 0.45,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 206,
     "bodyLines": 37,
     "licenseField": false,
-    "metadataTokens": 69,
+    "noDatedModels": true,
+    "listingTokens": 56,
     "bodyTokens": 484,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 1500,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,39 +71,34 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 86.34,
+    "total": 70.15,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 3.56,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 4.59,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 8,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 3.05,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 2.7,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -108,38 +112,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -150,13 +149,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Applies fixes from existing CodeRabbit pull request feedback or saved review findings in the local checkout, without starting a new review. Each finding is checked against the current code before editing, and the skill reports applied, skipped and remaining items.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "ac573f4ee13dab31d4cede96d8386655b0745d24f28bc818c3ca80ca8a5a97ef",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "218590c03ecb1eee32e457870d90234656d591e4",
   "instructionHash": "8a7735f48ca9a5a7172862d6a68f1bd352caf56fa2cab0b79db4f3a153ec2f3b",
   "kind": "skill",
@@ -182,7 +239,12 @@
     "body": 484
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 5,
@@ -194,14 +256,6 @@
     "commit": "218590c03ecb1eee32e457870d90234656d591e4"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03",
-  "summary": {
-    "text": "Applies fixes from existing CodeRabbit pull request feedback or saved review findings in the local checkout, without starting a new review. Each finding is checked against the current code before editing, and the skill reports applied, skipped and remaining items.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "ac573f4ee13dab31d4cede96d8386655b0745d24f28bc818c3ca80ca8a5a97ef",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -225,6 +279,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "it reaches GitHub comments, MCP review retrieval and git actions, though commits, pushes and comments are limited to the requested scope."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:57:31.904Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain procedural language with no capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It has no workarounds for old model limits."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description routes new reviews to coderabbit-review, which matches the body. The rule to ask only when a source is unresolved does not conflict with the rule to ask per finding only on request."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The skill is short and pushes source-specific detail into referenced files that load only when needed. Nothing is filler or repeated."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases such as autofix or address CodeRabbit findings. The body adds specific rules on preserving review IDs, pagination and not starting replacement runs."
       }
     }
   }

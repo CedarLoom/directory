@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-analyze",
   "name": "sonar-analyze",
   "links": {
@@ -22,6 +22,7 @@
     "headSha": "dd029146e280247526089c5e4150415211974332"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/545988?v=4",
+  "itemLastCommit": "2026-11-05",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 120,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 8,
     "sentiment": 0.5,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 62,
     "bodyLines": 139,
     "licenseField": false,
-    "metadataTokens": 61,
+    "noDatedModels": true,
+    "listingTokens": 19,
     "bodyTokens": 2200,
+    "whenToUse": false,
+    "exampleBlocks": 4,
+    "stepCount": 7,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 3600,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 2
@@ -60,45 +69,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Runs a quality and security check on code, similar to the CedarLoom review step, but it uses an external SonarQube analysis instead of a fresh subagent review.",
-    "tags": []
+    "tags": [],
+    "reason": "Runs a quality and security check on code, similar to the CedarLoom review step, but it uses an external SonarQube analysis instead of a fresh subagent review."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 72.16,
+    "total": 70.32,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 4.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 3.52,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 1.63,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -112,38 +116,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.84,
-        "max": 2
+        "points": 0.92,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -154,13 +153,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 25,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "sonar-analyze runs a SonarQube code analysis on one file, using the SonarQube MCP Server tools or a sonar CLI fallback, and reports quality and security issues. It asks for setup help when the server is missing.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "75b9d47846b761c3be6cc3029e3312ffa8970353ad6f5d88e9b58b2120762dfa",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "dd029146e280247526089c5e4150415211974332",
   "instructionHash": "cf18d8de230c5dd3331af94e9dbee495b1afcf28123d843b1e8afcbcf5497fed",
   "kind": "skill",
@@ -226,7 +283,12 @@
     "read",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -238,12 +300,26 @@
     "commit": "dd029146e280247526089c5e4150415211974332"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-05",
-  "summary": {
-    "text": "sonar-analyze runs a SonarQube code analysis on one file, using the SonarQube MCP Server tools or a sonar CLI fallback, and reports quality and security issues. It asks for setup help when the server is missing.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "75b9d47846b761c3be6cc3029e3312ffa8970353ad6f5d88e9b58b2120762dfa",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:41.816Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "It avoids shouting and threats but relies on long defensive fallback chains and bold warnings that look like workarounds for tool availability problems."
+      },
+      "consistent": {
+        "answer": "no"
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Vortex and setup guidance is repeated across several sections and the standard error message is reproduced in full. Much of this long reference text could sit in a separate file read only when needed."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description is generic and lacks phrases a user would naturally say when asking for a code quality check. The routing across several SonarQube tools is knowledge the agent would not otherwise have."
+      }
+    }
   }
 }

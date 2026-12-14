@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.paperclipai.paperclip._2eagents.skills.add-runner-eval",
   "name": "add-runner-eval",
   "links": {
@@ -12,16 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T17:18:34Z",
+    "pushedAt": "2026-12-14T19:28:35Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.1207.0",
       "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "53f8bc13a5edc587f26faf97df1e607cc76b8a30"
+    "headSha": "2593d6614e947372bbd6f2449b9b8f341e9a1c3d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
+  "itemLastCommit": "2026-09-16",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 120000,
     "starTrend": 0.05,
+    "starsGained30d": 0,
     "adoption": 20000,
     "sentiment": 0.65,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 140,
     "bodyLines": 68,
     "licenseField": false,
-    "metadataTokens": 44,
+    "noDatedModels": true,
+    "listingTokens": 39,
     "bodyTokens": 991,
+    "whenToUse": false,
+    "exampleBlocks": 1,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 140,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -77,45 +86,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a domain-specific procedure for authoring Runner evaluation cases and validating them, which none of the listed capabilities covers.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a domain-specific procedure for authoring Runner evaluation cases and validating them, which none of the listed capabilities covers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 93.9,
+    "total": 69.44,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0.44,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -129,38 +133,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -171,14 +170,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "53f8bc13a5edc587f26faf97df1e607cc76b8a30",
+  "summary": {
+    "text": "Guides an agent through adding or extending a Paperclip Runner protocol evaluation case, roster, assertion or report fixture, with provenance records and narrow validation that runs without provider calls. It keeps the control plane boundary explicit and public reports sanitized.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "4de57353beb96c0cba209af04792c57a7d489576a256a658961a33a5e10b7882",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "2593d6614e947372bbd6f2449b9b8f341e9a1c3d",
   "instructionHash": "d391e10153e6f57a27ef4188fbfd971a3887c525d2123d0aa8dd7cd12f992105",
   "kind": "skill",
   "frontmatterFields": [
@@ -223,7 +280,12 @@
     "body": 991
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -232,17 +294,9 @@
   "copyFrom": {
     "repository": "paperclipai/paperclip",
     "path": ".agents/skills/add-runner-eval",
-    "commit": "53f8bc13a5edc587f26faf97df1e607cc76b8a30"
+    "commit": "2593d6614e947372bbd6f2449b9b8f341e9a1c3d"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-16",
-  "summary": {
-    "text": "Guides an agent through adding or extending a Paperclip Runner protocol evaluation case, roster, assertion or report fixture, with provenance records and narrow validation that runs without provider calls. It keeps the control plane boundary explicit and public reports sanitized.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "4de57353beb96c0cba209af04792c57a7d489576a256a658961a33a5e10b7882",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -266,6 +320,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It runs shell validation commands and may start live provider sessions when the owner authorizes them, which goes beyond read-only checks."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:33:08.578Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural language with no shouted rules, role-play preamble, step-by-step crutches or references to past model generations. Its repeated must-style rules are scoped to data handling rather than emphasis."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The validation commands, campaign membership rule and public output rules agree with each other and with the description. The only overlap is the reviewed projection rule, which is restated without contradiction."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The public output and reviewed projection rule appears twice, once in the body and again near the end. The long command block and README map are useful but could be partly moved to the linked docs."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as adding a case, roster, assertion or report fixture, which a matching task would use. It adds specific knowledge a generic agent would lack, such as the sibling repository layout and the fact that a new file does not join the maintained campaign."
       }
     }
   }

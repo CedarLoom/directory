@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mattpocock.skills.skills.engineering.wizard",
   "name": "wizard",
   "links": {
@@ -13,16 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:10:56Z",
+    "pushedAt": "2026-12-14T16:37:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "7dd7987c1ed67ba8703b93955830fc755546ec21"
+    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
+  "itemLastCommit": "2026-10-09",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 350000,
     "starTrend": 0.05,
+    "starsGained30d": 0,
     "adoption": 29000,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 313,
     "bodyLines": 40,
     "licenseField": false,
-    "metadataTokens": 85,
+    "noDatedModels": true,
+    "listingTokens": 80,
     "bodyTokens": 942,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 730000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -59,45 +68,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds guided scripts for steps only a human can perform, which the Directory's setup and GitHub watcher flows leave to the owner.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds guided scripts for steps only a human can perform, which the Directory's setup and GitHub watcher flows leave to the owner."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -111,38 +115,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -153,8 +152,59 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
@@ -162,7 +212,14 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Generates an interactive bash wizard that walks a human through manual steps such as credential setup or a migration, capturing values into the env file or GitHub secrets. The agent scopes the steps and writes the stages on top of a fixed template.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "6b816e86d67b4b25cd14f2455ff3acda44f5dc4365fd30227b62a3f75ae0d08f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "f9a61a156a6455a44fbb4545e4732ef30e732529dfba303fbac3fdfb9451d6f2",
   "kind": "skill",
@@ -187,7 +244,12 @@
     "body": 942
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -199,14 +261,6 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-09",
-  "summary": {
-    "text": "Generates an interactive bash wizard that walks a human through manual steps such as credential setup or a migration, capturing values into the env file or GitHub secrets. The agent scopes the steps and writes the stages on top of a fixed template.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "6b816e86d67b4b25cd14f2455ff3acda44f5dc4365fd30227b62a3f75ae0d08f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -230,6 +284,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "no tools are declared, and the work needs only file edits and shell syntax checks, though nothing restricts it."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:30:15.757Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text gives plain procedural guidance with no capitalized commands, repeated MUST or NEVER, role-play preamble, or workarounds for old model limits. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The ephemeral default and the commit-only-when-wanted rule agree with the final handoff step. The description matches the body's scope of manual, human-only steps."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body is lean and each section sets up the procedure with no long tables or reference dumps. The helper list is brief and the closing guidance is needed for the handoff."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like provisioning, CI secrets, unfamiliar dashboards and cutovers that a task would match. The body adds a specific library and verification method an agent would not apply on its own."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
   "name": "accessibility-audit",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T06:38:13Z",
+    "pushedAt": "2026-12-14T09:59:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v6.1.0",
@@ -22,6 +22,7 @@
     "headSha": "3fcea212c12cb132778f8602022c815a690919f1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/23076?u=6e95026a246a1264428855c4a4545df9cac7f5f9&v=4",
+  "itemLastCommit": "2026-12-09",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 560,
     "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 340,
     "sentiment": 0.75,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 124,
     "bodyLines": 125,
     "licenseField": false,
-    "metadataTokens": 61,
+    "noDatedModels": true,
+    "listingTokens": 36,
     "bodyTokens": 1438,
+    "whenToUse": false,
+    "exampleBlocks": 4,
+    "stepCount": 9,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 4,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -68,45 +77,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 88.25,
+    "total": 72.77,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 5.77,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.58,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 4.5,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -120,38 +124,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -162,13 +161,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "190fe841730bd1df9292f4b6c2cc1993d9f2f81670ad7b230676155fc4af7155",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "3fcea212c12cb132778f8602022c815a690919f1",
   "instructionHash": "4cd77c0f7ae88cf3fdc0dc30af951a9b7d7da20ec27268ae6dc0cc4486be7833",
   "kind": "skill",
@@ -327,7 +384,12 @@
     "body": 1438
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -339,14 +401,6 @@
     "commit": "3fcea212c12cb132778f8602022c815a690919f1"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-09",
-  "summary": {
-    "text": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "190fe841730bd1df9292f4b6c2cc1993d9f2f81670ad7b230676155fc4af7155",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -370,6 +424,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs search, file reads and the audit history script, which fit its task, but it declares no tool list to confirm that scope."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:55:27.332Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Instructions are plain and direct with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It does not lean on outdated model workarounds."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The persist example hardcodes a score of 60 with verdict fail, but the stated formula gives 77 for its own three sample findings. The findings table uses uppercase severities while rule 6 requires lowercase in the JSON only, which is acknowledged."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The POUR table restates general WCAG knowledge the agent already has, and the long bash persist block with sample JSON and body placeholders could sit in a separate file. The grep checklist itself is useful."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description ties use to the launch-check accessibility row but lacks everyday task words like a11y, screen reader or keyboard navigation. The grep checklist and project-specific persistence add value, while much of the WCAG criteria list is general practice."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
   "name": "auto-setup",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "489c5ed6b14264380a767b550bad2664ad864014"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/48523873?u=8134ac52f936baee23bd0a46b1b4510d8ecb6948&v=4",
+  "itemLastCommit": "2026-12-11",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 3000,
     "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 300,
     "sentiment": 0.45,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 158,
     "bodyLines": 100,
     "licenseField": false,
-    "metadataTokens": 53,
+    "noDatedModels": true,
+    "listingTokens": 42,
     "bodyTokens": 525,
+    "whenToUse": true,
+    "exampleBlocks": 6,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 210,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -77,45 +86,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 88.78,
+    "total": 82.2,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0.97,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.23,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.45,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 2.7,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -129,38 +133,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -171,14 +170,83 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "7c2701c77c2d93bd0994f4d8e77561e37c1b6f5487213656d84af885465bc696",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "489c5ed6b14264380a767b550bad2664ad864014",
+  "sinceLastRating": {
+    "commit": "86d5f2770bd8e1695e40888e4242841eb7cbad4f",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
   "instructionHash": "20c39edea8cb416ed1a5fd28a7656ff7e5957ffe83989be35172b1ff4504ca0a",
   "kind": "skill",
   "frontmatterFields": [
@@ -209,7 +277,12 @@
     "body": 525
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -221,25 +294,6 @@
     "commit": "489c5ed6b14264380a767b550bad2664ad864014"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11",
-  "sinceLastRating": {
-    "commit": "86d5f2770bd8e1695e40888e4242841eb7cbad4f",
-    "files": [
-      {
-        "path": "SKILL.md",
-        "added": 3,
-        "removed": 1,
-        "flagged": []
-      }
-    ]
-  },
-  "summary": {
-    "text": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "7c2701c77c2d93bd0994f4d8e77561e37c1b6f5487213656d84af885465bc696",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -263,6 +317,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs shell commands to list files and run version checks, which fits the task, though it also writes settings files and the text does not limit its scope."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:50:40.581Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural wording with no capitalised shouting, threats, role-play preamble or step-by-step crutches. Its only firm rule is a single Never line about overwriting settings."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Step 2 says to use the project's configured runner, yet it hardcodes ruff, mypy and tsc for every project. Step 4 writes settings directly while the Rules say never overwrite without asking and the description promises hooks that no step configures."
+      },
+      "earnsContext": {
+        "answer": "partly"
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The trigger wording about starting a new project or onboarding a codebase is specific enough for an agent to match. Much of the body, such as checking tool versions and listing detected files, is generic practice the agent would likely do anyway."
       }
     }
   }

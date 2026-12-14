@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
   "name": "analyze-codebase",
   "links": {
@@ -19,6 +19,7 @@
     "headSha": "bd3aba71a0c57aa43aef4020917989efc4507db3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/66144598?v=4",
+  "itemLastCommit": "2026-07-21",
   "popularity": [
     {
       "signal": "stars",
@@ -36,6 +37,7 @@
   "signals": {
     "stars": 770,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 81,
     "sentiment": 0.65,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 523,
     "bodyLines": 40,
     "licenseField": false,
-    "metadataTokens": 140,
+    "noDatedModels": true,
+    "listingTokens": 135,
     "bodyTokens": 757,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 6,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 5,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -66,45 +75,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 76.77,
+    "total": 65.62,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 6.24,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 4.03,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 6,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -118,38 +122,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.6,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.88,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -160,13 +159,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "a67d6e18bc62b0f7efe5880af389a63d76fa2e6172adc3aedd5975a9a88431c5",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "bd3aba71a0c57aa43aef4020917989efc4507db3",
   "instructionHash": "ec0d3a35c110554aa5b8dff47cae82c60abf1eed09412977ee1062b7fb80d9eb",
   "kind": "skill",
@@ -191,7 +248,12 @@
     "body": 757
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 5,
@@ -203,14 +265,6 @@
     "commit": "bd3aba71a0c57aa43aef4020917989efc4507db3"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-21",
-  "summary": {
-    "text": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "a67d6e18bc62b0f7efe5880af389a63d76fa2e6172adc3aedd5975a9a88431c5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -234,6 +288,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It declares no explicit tool list, but its task needs only file reading, file writing and spawning subagents, which it describes."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:54:42.833Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The instructions are plain procedural steps with no all caps commands, repeated MUST or NEVER, role-play preamble or step-by-step crutches. Bold emphasis on a few phrases is minor."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The five analyzers, output files, default scope and optional skipping of API and request-flow analyzers agree across the table, workflow and notes. The description matches the workflow."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body is compact, with one short mapping table and no long reference material. Each step covers scope, orchestration, verification and reporting."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases such as analyze a repository and ai analysis. The skill adds specific orchestration details, such as exact output names and parallel subagent prompts, that an agent would not reproduce unaided."
       }
     }
   }

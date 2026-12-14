@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
   "name": "open-code-review-delegate",
   "links": {
@@ -12,16 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T05:25:26Z",
+    "pushedAt": "2026-12-14T16:24:34Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.12",
-      "date": "2026-12-12"
+      "tag": "v1.14.13",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "d924178d2637413fbf924d138922a59a778c2c5a"
+    "headSha": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
+  "itemLastCommit": "2026-11-22",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 59000,
     "starTrend": 0.06,
+    "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.9,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 428,
     "bodyLines": 203,
     "licenseField": true,
-    "metadataTokens": 210,
+    "noDatedModels": true,
+    "listingTokens": 114,
     "bodyTokens": 2610,
+    "whenToUse": true,
+    "exampleBlocks": 8,
+    "stepCount": 15,
+    "limits": true,
+    "progressiveDisclosure": false,
+    "installs": 8000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -71,39 +80,34 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 5.76,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -117,38 +121,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.9,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.95,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.68,
-        "max": 2
+        "points": 0.84,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -159,14 +158,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "d924178d2637413fbf924d138922a59a778c2c5a",
+  "summary": {
+    "text": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "6a418bfbddcb5b87378a7a3839dc80887368017f79440cf399fae50c586b47f3",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "868682e1f1e2203a330e5f1b1ea10741ecfec850",
   "instructionHash": "7182cdd590eb1e1fd6164d73665950e9db92d0b2ddc2f6b396c27634b6665b07",
   "kind": "skill",
   "frontmatterFields": [
@@ -304,7 +362,12 @@
     "body": 2610
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -313,17 +376,9 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review-delegate",
-    "commit": "d924178d2637413fbf924d138922a59a778c2c5a"
+    "commit": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-22",
-  "summary": {
-    "text": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "6a418bfbddcb5b87378a7a3839dc80887368017f79440cf399fae50c586b47f3",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -347,6 +402,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs git, the ocr CLI and file reads for its task, but it also writes diff files outside the repository and deletes them, which goes beyond reviewing."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:37:26.448Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural wording without capitalized commands, repeated MUST or NEVER, role-play preambles or step by step crutches. It targets current tooling throughout."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The mode rules, default refs, flag exclusivity and coverage requirements agree across the steps, gotchas and description. No instruction conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core workflow is tight, but the flag table, the oversized background recovery section and the CLI version troubleshooting are edge-case reference material that could live in a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as reviewing PRs, commits or branch comparisons without an OCR API key. It adds a coverage checklist and behavior-change reporting that an agent would not apply by default."
       }
     }
   }

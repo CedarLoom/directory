@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.gmgnai.gmgn-skills.skills.gmgn-holder-analysis",
   "name": "gmgn-holder-analysis",
   "links": {
@@ -19,6 +19,7 @@
     "headSha": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/141223802?u=dbe1a4a28fc7d0aa11f1a694f59ba9da759a8754&v=4",
+  "itemLastCommit": "2026-12-03",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 780,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 415,
     "bodyLines": 258,
     "licenseField": false,
-    "metadataTokens": 166,
+    "noDatedModels": true,
+    "listingTokens": 109,
     "bodyTokens": 4215,
+    "whenToUse": true,
+    "exampleBlocks": 2,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": false,
+    "installs": 14000,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds on-chain token holder analysis from GMGN data, which none of the plugin's session, review, pull request, or repository maintenance capabilities cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds on-chain token holder analysis from GMGN data, which none of the plugin's session, review, pull request, or repository maintenance capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 81.57,
+    "total": 74.33,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.5,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 6.26,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 4.77,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.34,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.97,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.2,
-        "max": 2
+        "points": 0.6,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,13 +154,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 37.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Analyzes a token's holder structure on Solana and EVM chains through gmgn-cli and a Python script. It reports chip distribution, entry cost, whale and risk wallet behavior, and gives a rating based only on token structure.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "0d95e38ebcc9148e9ba963f50bf127da9d0584d0a0d2c8f2439e8f6a5cbd6917",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
   "instructionHash": "e53c9c41d47ac7aa64d016e3bf1d71053f9ebdefc35461f1e2926c6d0326775b",
   "kind": "skill",
@@ -199,7 +256,12 @@
     "body": 4215
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -211,14 +273,6 @@
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03",
-  "summary": {
-    "text": "Analyzes a token's holder structure on Solana and EVM chains through gmgn-cli and a Python script. It reports chip distribution, entry cost, whale and risk wallet behavior, and gives a rating based only on token structure.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "0d95e38ebcc9148e9ba963f50bf127da9d0584d0a0d2c8f2439e8f6a5cbd6917",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -242,6 +296,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "it confines itself to gmgn-cli and one local script and forbids curl, web fetching, and passing API keys as arguments."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:54:15.179Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "Relies heavily on capitalised emphasis such as IMPORTANT, NOT and Do NOT, plus many absolute NEVER-style rules. It also carries long workarounds for upstream data gaps that may no longer apply."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The core rating rules agree with each other and with the description. Some framing is muddled, though, such as the Cannot Assess condition versus the chip-quality headline override and the dev-gate fallback wording."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Much of the text is changelog-style history with measured anecdotes from specific tokens, plus long rationale paragraphs and field tables. These belong in a separate reference file rather than the always-loaded skill."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers a user would type, such as holder analysis and chip structure in Chinese and English. The script-driven procedure and calibrated risk thresholds add value an agent would not reproduce unaided."
       }
     }
   }

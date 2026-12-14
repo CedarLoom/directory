@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.teng-lin.notebooklm-py",
   "name": "notebooklm",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-08T15:23:45Z",
+    "pushedAt": "2026-12-13T22:04:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.8.7",
@@ -22,6 +22,7 @@
     "headSha": "f72b808af26004b34bf2e350470bdb48450c4535"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/737447?u=36b051aaf4ed45a5266081be7aea4681d3ae5f89&v=4",
+  "itemLastCommit": "2026-12-08",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 21000,
     "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 2700,
     "sentiment": 0.75,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 388,
     "bodyLines": 311,
     "licenseField": false,
-    "metadataTokens": 105,
+    "noDatedModels": true,
+    "listingTokens": 100,
     "bodyTokens": 3988,
+    "whenToUse": true,
+    "exampleBlocks": 8,
+    "stepCount": 12,
+    "limits": false,
+    "progressiveDisclosure": false,
+    "installs": 11000,
     "testsShipped": true,
     "readMinutes": 1108,
     "toolClasses": 0
@@ -75,45 +84,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Gemini Notebook command rules and credential handling that CedarLoom does not cover, sharing only its approval gates for destructive actions.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Gemini Notebook command rules and credential handling that CedarLoom does not cover, sharing only its approval gates for destructive actions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 80.85,
+    "total": 75.18,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.18,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 4.5,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -127,38 +131,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.95,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -169,13 +168,71 @@
         "signal": "safety",
         "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Operates Gemini Notebook through the notebooklm-py CLI or Python API, covering setup, authentication, notebook and source management, grounded chat, research, and artifact generation or download. It requires confirmation before destructive, costly or account-wide actions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "ba95373d360650c8935ecba26c28a5e6680a857770e777f70cf2d6876d54866b",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "f72b808af26004b34bf2e350470bdb48450c4535",
   "instructionHash": "d45334c5cfcf679744897f2072fe796d3f1e2f2f901de028a7dcdff9069f3abd",
   "kind": "skill",
@@ -666,7 +723,12 @@
     "body": 3988
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 49,
     "references": 0,
@@ -684,14 +746,6 @@
       "line": 6
     }
   ],
-  "itemLastCommit": "2026-12-08",
-  "summary": {
-    "text": "Operates Gemini Notebook through the notebooklm-py CLI or Python API, covering setup, authentication, notebook and source management, grounded chat, research, and artifact generation or download. It requires confirmation before destructive, costly or account-wide actions.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "ba95373d360650c8935ecba26c28a5e6680a857770e777f70cf2d6876d54866b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -715,6 +769,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "Shell access is needed to run the CLI, but the skill also directs package installs and handling of credential files beyond inspection tasks."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:40:15.112Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text is written as a plain operational procedure with no role-play, step-by-step crutches, or model-generation references. Its prohibitions are lowercase and tied to concrete failure risks."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The workflow says an explicit request authorizes its prerequisite waits, but later steps say each wait needs foreground authorization. The rules on authorization and when to wait could be stated more uniformly."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The skill is long and dense, with a full Python example, a command table, and generator details that could move to a reference file. Some content, such as the detailed credential mechanics, is needed up front, so the rest is only partly lean."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as Gemini Notebook, notebooklm-py, and the notebooklm CLI. It adds non-obvious procedure, including ID pinning, readiness gates, and authorization boundaries that an agent would not apply by default."
       }
     }
   }

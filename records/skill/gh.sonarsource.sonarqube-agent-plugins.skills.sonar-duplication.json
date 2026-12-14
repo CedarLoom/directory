@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-duplication",
   "name": "sonar-duplication",
   "links": {
@@ -22,6 +22,7 @@
     "headSha": "dd029146e280247526089c5e4150415211974332"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/545988?v=4",
+  "itemLastCommit": "2026-07-13",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 120,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 8,
     "sentiment": 0.5,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 178,
     "bodyLines": 158,
     "licenseField": false,
-    "metadataTokens": 100,
+    "noDatedModels": true,
+    "listingTokens": 49,
     "bodyTokens": 2333,
+    "whenToUse": false,
+    "exampleBlocks": 8,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 3600,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 2
@@ -60,45 +69,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares its SonarQube reach with the sonar-integrate and sonar-list-projects skills, and adds a focused duplication report beside the Directory's audit and maintenance passes.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares its SonarQube reach with the sonar-integrate and sonar-list-projects skills, and adds a focused duplication report beside the Directory's audit and maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 77.16,
+    "total": 70.82,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 4.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 3.52,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 1.63,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -112,38 +116,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.84,
-        "max": 2
+        "points": 0.92,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -154,13 +153,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "sonar-duplication lists files with duplicated code in a SonarQube project and inspects the duplication blocks of a chosen file. It uses the SonarQube MCP tools, with a sonar api CLI fallback, and offers optional pull request and pagination filters.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "aa061d44ab433c74178c3a753cef779b59bb4a904d317124207dc1ca41d33f2c",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "dd029146e280247526089c5e4150415211974332",
   "instructionHash": "56ba5d63e1534e6ad2d44db689610a61f9839ca9cd3e3ddaf981f6bf9a4bb0e6",
   "kind": "skill",
@@ -241,7 +298,12 @@
     "read",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -253,14 +315,6 @@
     "commit": "dd029146e280247526089c5e4150415211974332"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-13",
-  "summary": {
-    "text": "sonar-duplication lists files with duplicated code in a SonarQube project and inspects the duplication blocks of a chosen file. It uses the SonarQube MCP tools, with a sonar api CLI fallback, and offers optional pull request and pagination filters.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "aa061d44ab433c74178c3a753cef779b59bb4a904d317124207dc1ca41d33f2c",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -284,6 +338,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "Allowed tools are limited to Read, Grep, container status checks and the sonar CLI, which fit the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:43.575Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses no all caps mandates, threats or role-play preamble and reads as plain procedure for current models. Its fallback scaffolding is heavy but not a dated habit."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Flow A says the fallback needs an explicit project key, while Step 1 says to omit the key and rely on the integration default. Several file key and command lines are also malformed, with missing brackets and placeholder typos."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The skill is long and repeats points such as omitting pullRequest and the setup failure message. The sonar-integrate explanation and the multiple fallback chains could be moved to separate reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as finding duplicated files and inspecting duplication blocks for a file. It adds specific knowledge such as the file key format and the Browse permission requirement."
       }
     }
   }

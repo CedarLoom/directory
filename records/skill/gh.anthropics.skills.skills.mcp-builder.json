@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.anthropics.skills.skills.mcp-builder",
   "name": "mcp-builder",
   "links": {
@@ -20,6 +20,7 @@
     "headSha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
+  "itemLastCommit": "2026-10-28",
   "popularity": [
     {
       "signal": "stars",
@@ -37,6 +38,7 @@
   "signals": {
     "stars": 210000,
     "starTrend": 0.04,
+    "starsGained30d": 0,
     "adoption": 24000,
     "sentiment": 0.35,
     "release": false,
@@ -44,8 +46,15 @@
     "descriptionLength": 277,
     "bodyLines": 247,
     "licenseField": true,
-    "metadataTokens": 87,
+    "noDatedModels": true,
+    "listingTokens": 72,
     "bodyTokens": 2686,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 160000,
     "testsShipped": false,
     "readMinutes": 29,
     "toolClasses": 0
@@ -53,52 +62,48 @@
   "flags": [
     "scripts-present",
     "remote-instruction",
-    "high-stakes"
+    "high-stakes",
+    "retired-model"
   ],
   "tags": [
     "agent-skills"
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds no overlap with the session rules, workflow or review capabilities, and instead supplies domain guidance for building MCP servers.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds no overlap with the session rules, workflow or review capabilities, and instead supplies domain guidance for building MCP servers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 74,
+    "total": 68.25,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 5.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 2.1,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -112,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 0.08,
-        "max": 2
+        "points": 0.04,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,17 +152,75 @@
       },
       {
         "signal": "safety",
-        "points": 15,
+        "points": 10,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "anthropic-marketplaces",
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Guide for building MCP servers that let LLMs call external APIs through well designed tools, covering planning, TypeScript or Python implementation, build and inspector testing, and evaluation questions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "4ab6f1e043d75434b5ad201b3fed04f539086c67795c3d21752363df63153d53",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "58882807f2b9bd0e746a5b3ca47200fa009bc209cb75a24719dd24208f3ce00e",
   "kind": "skill",
@@ -249,7 +307,12 @@
     "body": 2686
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 4,
     "references": 0,
@@ -267,14 +330,6 @@
       "line": 64
     }
   ],
-  "itemLastCommit": "2026-10-28",
-  "summary": {
-    "text": "Guide for building MCP servers that let LLMs call external APIs through well designed tools, covering planning, TypeScript or Python implementation, build and inspector testing, and evaluation questions.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "4ab6f1e043d75434b5ad201b3fed04f539086c67795c3d21752363df63153d53",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -298,6 +353,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It asks for web fetches, web searches and npx runs of a migration tool, which goes beyond authoring code and deserves a check before use."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:31:52.900Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses a plain instructional style with no shouting, threats, role-play preamble or past model limit workarounds. Its SDK version guidance reflects current releases."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, language and transport choices, and the Zod or Pydantic guidance line up. No conflicting steps were found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The documentation link list and the v1 and v2 notes are repeated across several sections. The sample evaluation XML and long reference lists could move to separate files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as building servers that integrate external APIs in Python or TypeScript. The SDK version rules and evaluation format add specifics beyond general practice."
       }
     }
   }

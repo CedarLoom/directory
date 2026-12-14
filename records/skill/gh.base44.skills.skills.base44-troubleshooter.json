@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.base44.skills.skills.base44-troubleshooter",
   "name": "base44-troubleshooter",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T17:02:08Z",
+    "pushedAt": "2026-12-14T07:19:13Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "0af32eb49b7bb1bb40ec38c996ffaf14c61d15a8"
+    "headSha": "d16ced679424db316e397812b3bb6d6586456508"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/234699998?v=4",
+  "itemLastCommit": "2026-08-31",
   "popularity": [
     {
       "signal": "stars",
@@ -36,6 +37,7 @@
   "signals": {
     "stars": 99,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 26,
     "sentiment": 0.55,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 248,
     "bodyLines": 156,
     "licenseField": false,
-    "metadataTokens": 73,
+    "noDatedModels": true,
+    "listingTokens": 68,
     "bodyTokens": 1561,
+    "whenToUse": true,
+    "exampleBlocks": 8,
+    "stepCount": 6,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 16000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -53,45 +62,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It diagnoses failing runs and reads logs, similar to the Directory's mishap log and maintenance passes, but targets Base44 apps rather than CedarLoom's own repository work.",
-    "tags": []
+    "tags": [],
+    "reason": "It diagnoses failing runs and reads logs, similar to the Directory's mishap log and maintenance passes, but targets Base44 apps rather than CedarLoom's own repository work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 78.29,
+    "total": 81.37,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.67,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 3.24,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.83,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -105,38 +109,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.92,
-        "max": 2
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -147,14 +146,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "0af32eb49b7bb1bb40ec38c996ffaf14c61d15a8",
+  "summary": {
+    "text": "base44-troubleshooter is a skill for diagnosing production problems in Base44 apps. It reads backend function logs with live follow or one-shot fetches, and checks workflow run history to find failed scheduled jobs and automations.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "e03a3e43fa9401296395adddbeb13b6c5b7c861a61ba1b30d4704e04b3a239b7",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "d16ced679424db316e397812b3bb6d6586456508",
   "instructionHash": "112320fa248bb18de30fbb3b97777f5416c923f38a0a2279974882b90431437e",
   "kind": "skill",
   "frontmatterFields": [
@@ -249,7 +306,12 @@
     "body": 1561
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -258,17 +320,9 @@
   "copyFrom": {
     "repository": "base44/skills",
     "path": "skills/base44-troubleshooter",
-    "commit": "0af32eb49b7bb1bb40ec38c996ffaf14c61d15a8"
+    "commit": "d16ced679424db316e397812b3bb6d6586456508"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-31",
-  "summary": {
-    "text": "base44-troubleshooter is a skill for diagnosing production problems in Base44 apps. It reads backend function logs with live follow or one-shot fetches, and checks workflow run history to find failed scheduled jobs and automations.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "e03a3e43fa9401296395adddbeb13b6c5b7c861a61ba1b30d4704e04b3a239b7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -292,6 +346,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "it runs only the Base44 CLI for logs and workflows, though it asks for login and app-id resolution that go beyond reading logs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:59:04.240Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural guidance with no capital-letter commands, repeated MUST or NEVER, role-play preamble or outdated model-era workarounds."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The empty-result advice points to step 3 for the legacy filter caveat, but that caveat actually sits in step 4. Otherwise the steps agree with each other and with the description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The advice that empty output just means wait and re-run is repeated across several sections. Some of that repetition could be trimmed to make room for the rest."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like failed scheduled jobs, function errors and production issues. The skill adds non-obvious knowledge such as separating workflow runs from function logs and how the follow stream behaves."
       }
     }
   }

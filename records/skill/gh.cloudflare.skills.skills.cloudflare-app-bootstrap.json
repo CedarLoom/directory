@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.cloudflare-app-bootstrap",
   "name": "cloudflare-app-bootstrap",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-11-06",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 331,
     "bodyLines": 43,
     "licenseField": false,
-    "metadataTokens": 94,
+    "noDatedModels": true,
+    "listingTokens": 89,
     "bodyTokens": 1443,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 33000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -60,45 +69,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Sets up a project's agent instructions and checks, much like CedarLoom's repository setup, but focuses on Cloudflare bindings, secrets and local dev verification.",
-    "tags": []
+    "tags": [],
+    "reason": "Sets up a project's agent instructions and checks, much like CedarLoom's repository setup, but focuses on Cloudflare bindings, secrets and local dev verification."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 7.63,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -112,38 +116,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -154,15 +153,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+  "summary": {
+    "text": "Sets up a Cloudflare Workers app with its bindings, secrets and initial data, then checks a real local request works. It defers project creation to other skills and reports what stays unverified.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "0ee012e7b000f96249d14d56c97a60218de53475daa717bb03d5d80b6edc6015",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
   "instructionHash": "1bd3e9c46c9f446324d0f4191b2b21c4304c0097fa96c9debbef2414116b5622",
   "kind": "skill",
   "frontmatterFields": [
@@ -222,7 +279,12 @@
     "body": 1443
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -231,17 +293,9 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare-app-bootstrap",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-06",
-  "summary": {
-    "text": "Sets up a Cloudflare Workers app with its bindings, secrets and initial data, then checks a real local request works. It defers project creation to other skills and reports what stays unverified.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "0ee012e7b000f96249d14d56c97a60218de53475daa717bb03d5d80b6edc6015",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -265,6 +319,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs shell and Wrangler or cf commands plus Git ignore edits, which fit the task, though the scope of remote commands is broad."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:46.500Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain directive prose with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It points to current docs and tooling rather than past model habits."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Provisioning behavior, identifier handling and the Wrangler versus cf split agree across sections and with the description. No conflicting steps were found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The procedure is dense and useful, but the D1 and Durable Objects detail and the long run of documentation links could move to a separate reference file. Advice to read current docs is repeated across sections."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names app setup and onboarding after project creation, which a task would match. It adds Wrangler versus cf provisioning differences and local versus remote binding checks that an agent would not reliably apply on its own."
       }
     }
   }

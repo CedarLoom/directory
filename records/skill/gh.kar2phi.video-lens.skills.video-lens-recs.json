@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.kar2phi.video-lens.skills.video-lens-recs",
   "name": "video-lens-recs",
   "links": {
@@ -22,6 +22,7 @@
     "headSha": "d89286fb2d7db49b307d2ab3b015f4f1054370d4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/206356039?u=d838f24872159a52f2864bf840a2f24f33f36f5d&v=4",
+  "itemLastCommit": "2026-11-27",
   "popularity": [
     {
       "signal": "stars",
@@ -38,7 +39,8 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0,
+    "starTrend": 0.03,
+    "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 522,
     "bodyLines": 120,
     "licenseField": true,
-    "metadataTokens": 272,
+    "noDatedModels": true,
+    "listingTokens": 135,
     "bodyTokens": 2291,
+    "whenToUse": false,
+    "exampleBlocks": 3,
+    "stepCount": 7,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 630,
     "testsShipped": false,
     "readMinutes": 168,
     "toolClasses": 3
@@ -70,45 +79,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds topic-based YouTube video suggestions with ranked reasons and feedback, a area the listed capabilities do not cover, and hands chosen picks to a separate video summary skill.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds topic-based YouTube video suggestions with ranked reasons and feedback, a area the listed capabilities do not cover, and hands chosen picks to a separate video summary skill."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 70.02,
+    "total": 61.56,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 2.41,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 3.94,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.87,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -122,38 +126,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.28,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.88,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -164,13 +163,71 @@
         "signal": "safety",
         "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Suggests YouTube videos on a topic you choose, drawn from your subscribed channels and beyond, ranked with a reason for each and skipping videos you have already watched or summarised. Works alongside the video-lens skill, which summarises the picks you select.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "4792d9e0c14bd34e2689c685892cae2722ccb7e66930a4f4cd490b6b9925a2e8",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
   "instructionHash": "473acc0a22a32a9a1a462e3bcd5c9ef3012533aa3528197ecdc1151e52a28f85",
   "kind": "skill",
@@ -404,7 +461,12 @@
     "write",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 7,
     "references": 1,
@@ -422,12 +484,26 @@
       "line": 694
     }
   ],
-  "itemLastCommit": "2026-11-27",
-  "summary": {
-    "text": "Suggests YouTube videos on a topic you choose, drawn from your subscribed channels and beyond, ranked with a reason for each and skipping videos you have already watched or summarised. Works alongside the video-lens skill, which summarises the picks you select.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "4792d9e0c14bd34e2689c685892cae2722ccb7e66930a4f4cd490b6b9925a2e8",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:31.267Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written in plain terms, but it leans on bold labels and repeated Never and Hold these emphasis that older model habits would call for."
+      },
+      "consistent": {
+        "answer": "yes"
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The pipeline, error table and privacy notes earn their place. The full topics command list and the sample JSON could sit in a separate file read on demand."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists many concrete phrasings a user would type. The skill adds a specific pipeline with judging, rendering and feedback that a generic agent would not follow as closely."
+      }
+    }
   }
 }

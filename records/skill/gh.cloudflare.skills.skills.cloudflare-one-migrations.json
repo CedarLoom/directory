@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.cloudflare-one-migrations",
   "name": "cloudflare-one-migrations",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-10-27",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 139,
     "bodyLines": 110,
     "licenseField": false,
-    "metadataTokens": 47,
+    "noDatedModels": true,
+    "listingTokens": 41,
     "bodyTokens": 3123,
+    "whenToUse": false,
+    "exampleBlocks": 1,
+    "stepCount": 7,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 130000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -60,45 +69,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a playbook for moving from VPN, SWG or SASE products to Cloudflare One, a domain the plugin's own capabilities do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a playbook for moving from VPN, SWG or SASE products to Cloudflare One, a domain the plugin's own capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.43,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -112,38 +116,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.76,
-        "max": 2
+        "points": 0.88,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -154,15 +153,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+  "summary": {
+    "text": "Plans migrations from existing VPN, SWG or SASE platforms such as Zscaler and Palo Alto to Cloudflare One. It covers inventory, policy mapping, parity gaps, staged rollout and source-specific pitfalls.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "0f0e70fd45f0a97841d9f3bb2354e311f55f6b7995e1e372f80c9a1750a1ee40",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
   "instructionHash": "013b48e88fb25ff7636c55363b5f2a9fe5f1e7cc79a20db1878b3d31d46dd7dc",
   "kind": "skill",
   "frontmatterFields": [
@@ -247,7 +304,12 @@
     "body": 3123
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -256,17 +318,9 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare-one-migrations",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27",
-  "summary": {
-    "text": "Plans migrations from existing VPN, SWG or SASE platforms such as Zscaler and Palo Alto to Cloudflare One. It covers inventory, policy mapping, parity gaps, staged rollout and source-specific pitfalls.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "0f0e70fd45f0a97841d9f3bb2354e311f55f6b7995e1e372f80c9a1750a1ee40",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -290,6 +344,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It names no tools or permissions and only asks for exports and current documentation, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:53.609Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill has no role-play preamble, step-by-step crutches or model-generation references. Its firm rules are tied to product behaviour and migration risk rather than to weaknesses of older models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The tunnel, rule-accounting, catchall and rollout guidance agree with one another and with the description. The Gateway allow rule is placed before broad blocks consistently across sections."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core workflow and traps earn their place. However the long export lists, detailed ZPA numeric limits, assessment prompts and template could move to separate reference files read on demand."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like VPN, SWG or SASE migration to Cloudflare One. The body adds vendor-specific mapping traps an agent would not reliably apply without it."
       }
     }
   }

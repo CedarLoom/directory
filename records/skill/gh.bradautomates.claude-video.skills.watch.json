@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.bradautomates.claude-video.skills.watch",
   "name": "watch",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "03ceb42f7fa2c4439aca01752118044baabffb8f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/186665980?u=d57af0b054f744003852693ab0c2a5a749491cb9&v=4",
+  "itemLastCommit": "2026-09-25",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +40,8 @@
   ],
   "signals": {
     "stars": 24000,
-    "starTrend": 0,
+    "starTrend": 0.02,
+    "starsGained30d": 0,
     "adoption": 2600,
     "sentiment": 0.55,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 351,
     "bodyLines": 160,
     "licenseField": true,
-    "metadataTokens": 116,
+    "noDatedModels": true,
+    "listingTokens": 89,
     "bodyTokens": 4165,
+    "whenToUse": false,
+    "exampleBlocks": 5,
+    "stepCount": 11,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 26000,
     "testsShipped": false,
     "readMinutes": 136,
     "toolClasses": 3
@@ -62,45 +71,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds video watching and transcription, a capability none of the listed items cover, though it shares the plugin's setup questions and config files.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds video watching and transcription, a capability none of the listed items cover, though it shares the plugin's setup questions and config files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 74,
+    "total": 72.64,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 7.31,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 3.3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -114,38 +118,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.84,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -156,13 +155,72 @@
         "signal": "safety",
         "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Lets the agent watch a video from a URL or local file by downloading it, extracting timestamped frames and transcribing speech, or by sending it to Google's Gemini model, which answers questions about the content.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "c358adc77b761e586ec3d5ee8fc539dd4761f8bd9c894a3ca419c544ed4df222",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
   "instructionHash": "5504b94548f90714aa950f8cb2fc913cb53b908a16472a9a3bd10a2e2cc112e4",
   "kind": "skill",
@@ -445,7 +503,12 @@
     "bash",
     "other"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 11,
     "references": 0,
@@ -463,14 +526,6 @@
       "line": 12
     }
   ],
-  "itemLastCommit": "2026-09-25",
-  "summary": {
-    "text": "Lets the agent watch a video from a URL or local file by downloading it, extracting timestamped frames and transcribing speech, or by sending it to Google's Gemini model, which answers questions about the content.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "c358adc77b761e586ec3d5ee8fc539dd4761f8bd9c894a3ca419c544ed4df222",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -494,6 +549,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "Bash is broad, though the work is running bundled scripts and editing a config file, so Read and AskUserQuestion fit the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:40:07.452Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models, but it leans on bold emphasis, many Do not and never rules, and pinned model and version names that will age."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The setup steps, engine choice, defaults and fallback rules agree with each other and with the description, with no conflicting instructions found."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The long option table, installation details, security notes and memory figures add bulk that could move to separate reference files read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names clear triggers like watching a video or answering questions about its content, and the multi-step pipeline with engine and caption fallback logic is knowledge an agent would not apply unaided."
       }
     }
   }

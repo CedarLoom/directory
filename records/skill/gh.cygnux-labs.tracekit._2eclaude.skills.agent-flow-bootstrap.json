@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
   "name": "agent-flow-bootstrap",
   "links": {
@@ -22,6 +22,7 @@
     "headSha": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/264321281?v=4",
+  "itemLastCommit": "2026-10-08",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 1000,
     "starTrend": -0.01,
+    "starsGained30d": 0,
     "adoption": 180,
     "sentiment": 0.65,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 398,
     "bodyLines": 112,
     "licenseField": false,
-    "metadataTokens": 180,
+    "noDatedModels": true,
+    "listingTokens": 105,
     "bodyTokens": 3523,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 17,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 0,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -80,45 +89,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 80.65,
+    "total": 74.32,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 6.62,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 3.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 4.89,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -132,38 +136,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.2,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.98,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.44,
-        "max": 2
+        "points": 0.72,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -174,13 +173,71 @@
         "signal": "safety",
         "points": 20,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "a77eddecedfe21e8b8e4561372d21d65a184374b80db69812e6ec053549d62c9",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856",
   "instructionHash": "7e5a0c192c30113504e693e4bc494975aae7d124dfc50a4a8407e2be0443df04",
   "kind": "skill",
@@ -218,7 +275,12 @@
     "body": 3523
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -236,14 +298,6 @@
       "line": 48
     }
   ],
-  "itemLastCommit": "2026-10-08",
-  "summary": {
-    "text": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "a77eddecedfe21e8b8e4561372d21d65a184374b80db69812e6ec053549d62c9",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -267,6 +321,27 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "The scan is read-only and file writes happen only after the user approves each one, though it does run the agent-flow command line tool."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:53:19.456Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly"
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The phases agree on what bootstrap writes, what stays a human decision and how protected paths, review paths and CI fit together. No conflicting instructions turned up."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core steps earn their place, but the edge case table, legacy migration notes and long CODEOWNERS and harness detail could move to separate reference files. The length is heavy for every run."
+      },
+      "distinctUse": {
+        "answer": "yes"
       }
     }
   }

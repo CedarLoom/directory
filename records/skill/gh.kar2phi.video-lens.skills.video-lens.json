@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.kar2phi.video-lens.skills.video-lens",
   "name": "video-lens",
   "links": {
@@ -22,6 +22,7 @@
     "headSha": "d89286fb2d7db49b307d2ab3b015f4f1054370d4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/206356039?u=d838f24872159a52f2864bf840a2f24f33f36f5d&v=4",
+  "itemLastCommit": "2026-11-27",
   "popularity": [
     {
       "signal": "stars",
@@ -38,7 +39,8 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0,
+    "starTrend": 0.03,
+    "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 704,
     "bodyLines": 280,
     "licenseField": true,
-    "metadataTokens": 335,
+    "noDatedModels": true,
+    "listingTokens": 179,
     "bodyTokens": 7493,
+    "whenToUse": false,
+    "exampleBlocks": 6,
+    "stepCount": 25,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 3600,
     "testsShipped": false,
     "readMinutes": 184,
     "toolClasses": 3
@@ -69,45 +78,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the report and summary handling of the Directory's capabilities, and adds YouTube transcript fetching and local Whisper transcription that the listed capabilities do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the report and summary handling of the Directory's capabilities, and adds YouTube transcript fetching and local Whisper transcription that the listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 68.73,
+    "total": 63.39,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 4.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 3.94,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.87,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -121,38 +125,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 0.65,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.74,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 3.34,
-        "max": 4
+        "points": 1.67,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -163,13 +162,71 @@
         "signal": "safety",
         "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "video-lens fetches a YouTube transcript and writes an executive summary, key points and a timestamped outline as an HTML report. It can fall back to local Whisper transcription and create an unlisted share link on request.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "6044578d2041b5b4469007b1986cb3ff72bc22a661d3488d288d28b9d563ee94",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
   "instructionHash": "a7a4b1f46d4737002586fff48f906ee62f26fca3e6e87f5915c3728cbc2af459",
   "kind": "skill",
@@ -458,7 +515,12 @@
     "write",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 12,
     "references": 2,
@@ -476,14 +538,6 @@
       "line": 290
     }
   ],
-  "itemLastCommit": "2026-11-27",
-  "summary": {
-    "text": "video-lens fetches a YouTube transcript and writes an executive summary, key points and a timestamped outline as an HTML report. It can fall back to local Whisper transcription and create an unlisted share link on request.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "6044578d2041b5b4469007b1986cb3ff72bc22a661d3488d288d28b9d563ee94",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -507,6 +561,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It asks for Bash, Read and Write, which the pipeline needs, though Bash is broad for installing packages."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:29.020Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Heavy use of capitals such as CRITICAL and Do NOT plus many Never rules and hold these lines, which current models do not need. Plainer wording would do."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, length table, payload rules, error table and sharing rules agree with each other and with the description. No clear conflicts found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The payload field table, the full error table and the sharing rules are long reference material that could sit in separate files. Some of the step prose also repeats rules stated elsewhere."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases such as summarize this video and share this report. The skill adds a specific pipeline with renderer, index and sharing steps the agent would not know otherwise."
       }
     }
   }

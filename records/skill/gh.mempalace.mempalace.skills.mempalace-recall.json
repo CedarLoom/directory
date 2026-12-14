@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mempalace.mempalace.skills.mempalace-recall",
   "name": "mempalace-recall",
   "links": {
@@ -13,16 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T09:50:29Z",
+    "pushedAt": "2026-12-14T08:43:48Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v3.12.0",
       "date": "2026-11-12"
     },
     "archived": false,
-    "headSha": "41f7f068b83d2c922f55d7a36b4c5e44ebeb04c4"
+    "headSha": "bcfca4e6cfe6f060912d5cd87ca771d5e7babe7a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/275135684?v=4",
+  "itemLastCommit": "2026-10-03",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 61000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 7700,
     "sentiment": 0.8,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 408,
     "bodyLines": 137,
     "licenseField": false,
-    "metadataTokens": 112,
+    "noDatedModels": true,
+    "listingTokens": 106,
     "bodyTokens": 1599,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 7,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 2400,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -64,45 +73,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds memory search and recall of past decisions, which the CedarLoom session rules and workflow do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds memory search and recall of past decisions, which the CedarLoom session rules and workflow do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 92.68,
+    "total": 87.15,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 4.17,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 4.8,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -116,38 +120,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.88,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.98,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -158,14 +157,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "41f7f068b83d2c922f55d7a36b4c5e44ebeb04c4",
+  "summary": {
+    "text": "Recall protocol for the MemPalace memory system that has the agent search the user's palace before answering about past work, people or decisions. It quotes stored text verbatim and needs the MemPalace server connected.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "6425cf4f683206963b7a6ec2541bc3bf3a370e007e94bcf63cb2eb391f9b36a8",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "bcfca4e6cfe6f060912d5cd87ca771d5e7babe7a",
   "instructionHash": "3932d19558d36385120c7cdd9882464850f9e33b89d62b1facb65521fc77749e",
   "kind": "skill",
   "frontmatterFields": [
@@ -240,7 +297,12 @@
     "body": 1599
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -249,17 +311,9 @@
   "copyFrom": {
     "repository": "mempalace/mempalace",
     "path": "skills/mempalace-recall",
-    "commit": "41f7f068b83d2c922f55d7a36b4c5e44ebeb04c4"
+    "commit": "bcfca4e6cfe6f060912d5cd87ca771d5e7babe7a"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-03",
-  "summary": {
-    "text": "Recall protocol for the MemPalace memory system that has the agent search the user's palace before answering about past work, people or decisions. It quotes stored text verbatim and needs the MemPalace server connected.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "6425cf4f683206963b7a6ec2541bc3bf3a370e007e94bcf63cb2eb391f9b36a8",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -283,6 +337,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It covers reading and writing memory plus a shell repair command, which is wider than recall alone needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:37:15.664Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "It opens with a role-play persona claiming decades of experience as a senior engineer. It also repeats hard Never and Do not rules in the anti-patterns list."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The recall triggers, the search-before-answer steps, the unhappy-path handling and the anti-patterns agree with one another. The description matches the body."
+      },
+      "earnsContext": {
+        "answer": "partly"
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete recall triggers such as what was decided or who someone is. The MemPalace tool routing and the KG supersede and invalidate rules add knowledge an agent would not apply on its own."
       }
     }
   }

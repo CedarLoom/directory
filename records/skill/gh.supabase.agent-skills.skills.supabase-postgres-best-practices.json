@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.supabase.agent-skills.skills.supabase-postgres-best-practices",
   "name": "supabase-postgres-best-practices",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-02T10:57:03Z",
+    "pushedAt": "2026-12-13T21:12:04Z",
     "recentCommits": "1-4",
     "latestRelease": {
       "tag": "v0.1.9",
@@ -22,6 +22,7 @@
     "headSha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/54469796?v=4",
+  "itemLastCommit": "2026-07-30",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 3200,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 300,
     "sentiment": 0.25,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 834,
     "bodyLines": 53,
     "licenseField": true,
-    "metadataTokens": 364,
+    "noDatedModels": true,
+    "listingTokens": 217,
     "bodyTokens": 442,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 520000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -63,45 +72,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Supplies Postgres domain rules that the plugin's risk classes and review flow can apply to database changes, adding guidance the plugin does not provide itself.",
-    "tags": []
+    "tags": [],
+    "reason": "Supplies Postgres domain rules that the plugin's risk classes and review flow can apply to database changes, adding guidance the plugin does not provide itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.33,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.45,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 1.5,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 2,
-        "max": 4
+        "points": 1.5,
+        "max": 3
       },
       {
         "signal": "release",
@@ -115,38 +119,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 0.36,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.61,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -157,14 +156,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Postgres guidance from Supabase covering queries, indexes, schema design, migrations, row-level security and connections. Loaded before changing a Postgres database or diagnosing slow queries.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "5b0d809138a8225634414c7098248ef2456e29a13fab5ba8badd86240d0b58a9",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
   "instructionHash": "f469e3310655d116446c9e9c9c22253214b0a6831e1facfe02256a686b965315",
   "kind": "skill",
@@ -217,7 +274,12 @@
     "body": 442
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 34,
@@ -229,14 +291,6 @@
     "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-30",
-  "summary": {
-    "text": "Postgres guidance from Supabase covering queries, indexes, schema design, migrations, row-level security and connections. Loaded before changing a Postgres database or diagnosing slow queries.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "5b0d809138a8225634414c7098248ef2456e29a13fab5ba8badd86240d0b58a9",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -260,6 +314,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "it asks for no tool access and only refers to reference files it reads."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:50:12.051Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain instructions with no role-play, threats or step-by-step crutches. Its only emphasis is one capitalised word, BEFORE, in the description."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description presents the skill as covering schema, migrations, RLS and data import, but the body and abstract frame it as a performance guide. The 'When to Apply' list also mostly names performance tasks."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body is short and mainly points to separate rule files for detail. The category table is brief and the description's topic list is needed for matching."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete task triggers such as writing migrations, RLS policies, slow queries and restoring dumps. It supplies Postgres and Supabase specific rules an agent would not reliably apply on its own."
       }
     }
   }

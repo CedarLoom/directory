@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "items": [
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -7,7 +7,7 @@
       "name": "ai-doc-gen",
       "owner": "divar-ir",
       "repo": "ai-doc-gen",
-      "score": 75.17,
+      "score": 74.99,
       "stars": 774,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -30,7 +30,10 @@
         "skiils"
       ],
       "summary": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process."
+      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -38,7 +41,7 @@
       "name": "analyze-codebase",
       "owner": "divar-ir",
       "repo": "ai-doc-gen",
-      "score": 76.77,
+      "score": 65.62,
       "stars": 774,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -61,7 +64,13 @@
         "skiils"
       ],
       "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -69,7 +78,7 @@
       "name": "generate-ai-rules",
       "owner": "divar-ir",
       "repo": "ai-doc-gen",
-      "score": 77.16,
+      "score": 68.74,
       "stars": 774,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -92,7 +101,13 @@
         "skiils"
       ],
       "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     }
   ]
 }

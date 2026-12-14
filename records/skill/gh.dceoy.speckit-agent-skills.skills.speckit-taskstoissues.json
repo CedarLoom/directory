@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.dceoy.speckit-agent-skills.skills.speckit-taskstoissues",
   "name": "speckit-taskstoissues",
   "links": {
@@ -22,6 +22,7 @@
     "headSha": "ca4cb5b21b44e633ac90fb4793c056bf0db2651f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1938249?u=f2bad3d6b4406739933ca07da147833b401bd176&v=4",
+  "itemLastCommit": "2026-10-23",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 180,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 28,
     "sentiment": 0.45,
     "release": true,
@@ -46,13 +48,22 @@
     "descriptionLength": 137,
     "bodyLines": 118,
     "licenseField": false,
-    "metadataTokens": 115,
+    "noDatedModels": true,
+    "listingTokens": 40,
     "bodyTokens": 2074,
+    "whenToUse": false,
+    "exampleBlocks": 2,
+    "stepCount": 6,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 1600,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
   },
-  "flags": [],
+  "flags": [
+    "duplicate-instruction"
+  ],
   "tags": [
     "agent-skills",
     "ai-agents",
@@ -68,45 +79,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects.",
-    "tags": []
+    "tags": [],
+    "reason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 81.4,
+    "total": 69.67,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 3.64,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 4.11,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.9,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 2.7,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -120,38 +126,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.85,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.84,
-        "max": 2
+        "points": 0.92,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -160,15 +161,73 @@
       },
       {
         "signal": "safety",
-        "points": 25,
+        "points": 20,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 25,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Deprecated skill that turns each task in the feature task list into a GitHub issue, skipping tasks that already have one, and points users to the bundled github extension instead.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "6c401a9604534433b087651d73cd38992c4cc01e14cc84697f0faa051e992a1f",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "ca4cb5b21b44e633ac90fb4793c056bf0db2651f",
   "instructionHash": "89fe82f80667dbe9cce2dc6949a0cd3683b6488016bb86a5646e25ce02e76e2a",
   "kind": "skill",
@@ -204,7 +263,12 @@
     "body": 2074
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -216,14 +280,6 @@
     "commit": "ca4cb5b21b44e633ac90fb4793c056bf0db2651f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-23",
-  "summary": {
-    "text": "Deprecated skill that turns each task in the feature task list into a GitHub issue, skipping tasks that already have one, and points users to the bundled github extension instead.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "6c401a9604534433b087651d73cd38992c4cc01e14cc84697f0faa051e992a1f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -247,6 +303,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs shell and GitHub issue tools for its task, but it also runs hooks listed in the extensions file, which reaches beyond issue creation."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:15.639Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "It leans on capitalised emphasis such as MUST, ONLY PROCEED and UNDER NO CIRCUMSTANCES, plus heavy repeated caution blocks that current models do not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The deprecation notice says to continue unchanged, yet the hook wording differs between the pre and post sections, and the body keeps the full workflow alive. The regex and title format are otherwise coherent."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The pre and post hook blocks are largely duplicated, and the long inline explanation of the regex and pagination could sit in a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description clearly matches a task to convert tasks into GitHub issues and adds a deduplication step. However, it is marked deprecated and points users to a replacement, which weakens its standing as the go-to skill."
       }
     }
   }

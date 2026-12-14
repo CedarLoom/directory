@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mksglu.context-mode._2eclaude.skills.release",
   "name": "release",
   "links": {
@@ -13,16 +13,17 @@
     "class": "source-available"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T13:53:39Z",
+    "pushedAt": "2026-12-14T19:32:10Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.2.18",
+      "tag": "v2.2.20",
       "date": "2026-12-13"
     },
     "archived": false,
-    "headSha": "227719f888e466f9299dfba807a2e1ec43d83f3e"
+    "headSha": "f9c55474ebf4cd5014856ea2b5ca864f2591cdac"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6067714?u=263fd8c4c1dda349256475eeeeda265ab95c2095&v=4",
+  "itemLastCommit": "2026-11-01",
   "popularity": [
     {
       "signal": "stars",
@@ -38,8 +39,9 @@
     }
   ],
   "signals": {
-    "stars": 39000,
-    "starTrend": 0.18,
+    "stars": 40000,
+    "starTrend": 0.23,
+    "starsGained30d": 0,
     "adoption": 2800,
     "sentiment": 0.95,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 161,
     "bodyLines": 14,
     "licenseField": false,
-    "metadataTokens": 55,
+    "noDatedModels": true,
+    "listingTokens": 0,
     "bodyTokens": 640,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 8,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 250,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -78,45 +87,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal.",
-    "tags": []
+    "tags": [],
+    "reason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 95.2,
+    "total": 69.7,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 1.2,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 8,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 5.7,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -130,38 +134,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -172,14 +171,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "227719f888e466f9299dfba807a2e1ec43d83f3e",
+  "summary": {
+    "text": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "58b2fe78fa015b6c29ede27fe2eada2e3855aaf1f3ac0435216609567c711173",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "f9c55474ebf4cd5014856ea2b5ca864f2591cdac",
   "instructionHash": "f6e240d91e86689927e2cc38b9523a60905ae29d0eef13653b1513a30a18235d",
   "kind": "skill",
   "frontmatterFields": [
@@ -204,7 +261,12 @@
     "body": 640
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -213,17 +275,9 @@
   "copyFrom": {
     "repository": "mksglu/context-mode",
     "path": ".claude/skills/release",
-    "commit": "227719f888e466f9299dfba807a2e1ec43d83f3e"
+    "commit": "f9c55474ebf4cd5014856ea2b5ca864f2591cdac"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-01",
-  "summary": {
-    "text": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "58b2fe78fa015b6c29ede27fe2eada2e3855aaf1f3ac0435216609567c711173",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -247,6 +301,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "Its git, gh and npm commands match what a release needs, and it does not request anything beyond that."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:38:08.798Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain imperative steps with no capitalized shouting, repeated MUST or NEVER, role-play preamble or step by step crutches."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The step order, the streak refusal rule and the skip-live path agree with each other and with the description. The streak commit happens before the dispatch that uses HEAD, so the order holds."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "Every step is a needed action for a release run, with no filler or repeated material. The ADR references are brief pointers rather than long reference text."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names the release task and the v2 branch, which a release request would match. It adds project-specific steps such as the live streak file, the v1 migration checkpoint and the plan script that an agent would not know."
       }
     }
   }

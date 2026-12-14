@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.humanizerai.agent-skills.skills.humanize",
   "name": "humanize",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "307912e3acdc24e61c3c945f6b28b3ed13aba6af"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/258272198?v=4",
+  "itemLastCommit": "2026-02-03",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 61,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 7,
     "sentiment": 0.5,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 165,
     "bodyLines": 84,
     "licenseField": false,
-    "metadataTokens": 79,
+    "noDatedModels": true,
+    "listingTokens": 44,
     "bodyTokens": 470,
+    "whenToUse": false,
+    "exampleBlocks": 2,
+    "stepCount": 8,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 4300,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 1
@@ -65,45 +74,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a text rewriting service beside CedarLoom, which concerns code workflow and has nothing for prose.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a text rewriting service beside CedarLoom, which concerns code workflow and has nothing for prose."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 68.05,
+    "total": 68.48,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 4.94,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 2.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 1.51,
-        "max": 6
-      },
-      {
-        "signal": "sentiment",
+        "signal": "itemAge",
         "points": 3,
         "max": 6
       },
       {
-        "signal": "lastPush",
-        "points": 4,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -117,38 +121,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -159,13 +158,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Rewrites AI-generated text so it reads as human-written and scores lower on AI detectors, by calling the HumanizerAI API with a chosen intensity level. It spends credits by word count and shows scores before and after.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "3f4128b036b9e2fe3cfcac108defb987fae44d95c9eb39484db3a5a41aaf5f89",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "307912e3acdc24e61c3c945f6b28b3ed13aba6af",
   "instructionHash": "27cce9bdce772284ff88f23ff65fb5b57dc88d79f37664af3e220ac88341902d",
   "kind": "skill",
@@ -221,7 +278,12 @@
   "allowedTools": [
     "web"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -233,14 +295,6 @@
     "commit": "307912e3acdc24e61c3c945f6b28b3ed13aba6af"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-02-03",
-  "summary": {
-    "text": "Rewrites AI-generated text so it reads as human-written and scores lower on AI detectors, by calling the HumanizerAI API with a chosen intensity level. It spends credits by word count and shows scores before and after.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "3f4128b036b9e2fe3cfcac108defb987fae44d95c9eb39484db3a5a41aaf5f89",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
-  },
   "review": {
     "model": "claude-sonnet-5-5",
     "generatedAt": "2026-12-12T21:30:16.000Z",
@@ -264,6 +318,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It allows only web fetching, which matches calling one API."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:59:43.627Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural steps without capitals, repeated MUST or NEVER, role-play preambles or step by step crutches. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The API example hardcodes medium intensity instead of the parsed flag value. The allowed tool is WebFetch, which does not fit a POST request with an auth header."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The intensity table, response template and error handling are short and each serves a step. Nothing is padded or repeated at length."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names specific triggers like humanize AI text and AI detectors that a task would match. It supplies the specific endpoint, auth and output format an agent would not know on its own."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.wind-alice.alicemarket.skills.wind-mcp-skill",
   "name": "wind-mcp-skill",
   "links": {
@@ -16,6 +16,7 @@
     "headSha": "ab8fa4cfc7904fa28d2a7297cd293d192eda3b5e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/326295853?v=4",
+  "itemLastCommit": "2026-09-09",
   "popularity": [
     {
       "signal": "stars",
@@ -32,7 +33,8 @@
   ],
   "signals": {
     "stars": 270,
-    "starTrend": 0,
+    "starTrend": 0.03,
+    "starsGained30d": 0,
     "adoption": 32,
     "sentiment": 0.45,
     "release": false,
@@ -40,8 +42,15 @@
     "descriptionLength": 173,
     "bodyLines": 95,
     "licenseField": false,
-    "metadataTokens": 158,
+    "noDatedModels": true,
+    "listingTokens": 47,
     "bodyTokens": 1150,
+    "whenToUse": false,
+    "exampleBlocks": 2,
+    "stepCount": 10,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 280000,
     "testsShipped": false,
     "readMinutes": 83,
     "toolClasses": 0
@@ -75,45 +84,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds market data lookups for stocks, funds, bonds and macro indicators, which CedarLoom's repository and workflow tools do not provide.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds market data lookups for stocks, funds, bonds and macro indicators, which CedarLoom's repository and workflow tools do not provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 64.87,
+    "total": 64.7,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 4.7,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 3.05,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 2.7,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 2,
-        "max": 4
+        "points": 1.5,
+        "max": 3
       },
       {
         "signal": "release",
@@ -127,38 +131,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.42,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -169,14 +168,72 @@
         "signal": "safety",
         "points": 20,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Queries Wind financial market data through a local command line tool and seven data services, covering stocks, funds, indexes, bonds, filings, news, economic indicators and analytics. Answers rely only on the data the service returns.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "74c7d204b3a040e381aa5ef3dd1d95ac19d54c820f71f538b5ba11e91e60bab7",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "ab8fa4cfc7904fa28d2a7297cd293d192eda3b5e",
   "instructionHash": "720eeb9e66d65090f3ab92f7e799c178b1435534b4a520a88fa5bc8bde418306",
   "kind": "skill",
@@ -342,7 +399,12 @@
     "body": 1150
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 4,
     "references": 10,
@@ -360,14 +422,6 @@
       "line": 26
     }
   ],
-  "itemLastCommit": "2026-09-09",
-  "summary": {
-    "text": "Queries Wind financial market data through a local command line tool and seven data services, covering stocks, funds, indexes, bonds, filings, news, economic indicators and analytics. Answers rely only on the data the service returns.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "74c7d204b3a040e381aa5ef3dd1d95ac19d54c820f71f538b5ba11e91e60bab7",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -391,6 +445,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It requests network, file read and write and child process access, and the write access goes beyond what a data query strictly needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:57:29.203Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly"
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The routing, concurrency, batching and fallback rules agree with each other and with the description, with no direct conflicts found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Core routing and CLI rules earn their place, but the analytics and wind-alice prohibitions are restated in several sections and the step-by-step self-check repeats the error rules."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete financial data tasks and the body adds Wind-specific routing, CLI invocation and error handling that an agent would not apply as well unaided."
       }
     }
   }

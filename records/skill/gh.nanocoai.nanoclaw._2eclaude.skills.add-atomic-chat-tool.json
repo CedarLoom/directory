@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-atomic-chat-tool",
   "name": "add-atomic-chat-tool",
   "links": {
@@ -12,16 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:24:40Z",
+    "pushedAt": "2026-12-14T18:27:34Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.11.0",
       "date": "2026-11-20"
     },
     "archived": false,
-    "headSha": "eab515915d922f7d9ae3d9d70af8bb6cdfa45e18"
+    "headSha": "b407698a9e8d7b9a3d10a123bcee8362178e55d7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/255066954?v=4",
+  "itemLastCommit": "2026-08-19",
   "popularity": [
     {
       "signal": "stars",
@@ -39,15 +40,23 @@
   "signals": {
     "stars": 31000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 13000,
-    "sentiment": 0.65,
+    "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 140,
     "bodyLines": 251,
     "licenseField": false,
-    "metadataTokens": 46,
+    "noDatedModels": true,
+    "listingTokens": 40,
     "bodyTokens": 2552,
+    "whenToUse": false,
+    "exampleBlocks": 15,
+    "stepCount": 12,
+    "limits": true,
+    "progressiveDisclosure": false,
+    "installs": 33,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -69,45 +78,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -121,38 +125,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.84,
-        "max": 2
+        "points": 0.92,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -163,14 +162,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "eab515915d922f7d9ae3d9d70af8bb6cdfa45e18",
+  "summary": {
+    "text": "Adds a stdio MCP server that lets the container agent call models served by the Atomic Chat desktop app through its local OpenAI-compatible API. It also wires up registration, env forwarding and log lines in the agent-runner and host code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "a3843446f98bb0aa5bfeb42ab9aa9b74763b855963d0e4ffbdf761413e81dc2c",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "b407698a9e8d7b9a3d10a123bcee8362178e55d7",
   "instructionHash": "fd3a5f00de84dcca6bb20dfdbebe78eb4fd525242f4684ed9986e1635ccfc760",
   "kind": "skill",
   "frontmatterFields": [
@@ -350,7 +407,12 @@
     "body": 2552
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -359,15 +421,30 @@
   "copyFrom": {
     "repository": "nanocoai/nanoclaw",
     "path": ".claude/skills/add-atomic-chat-tool",
-    "commit": "eab515915d922f7d9ae3d9d70af8bb6cdfa45e18"
+    "commit": "b407698a9e8d7b9a3d10a123bcee8362178e55d7"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-19",
-  "summary": {
-    "text": "Adds a stdio MCP server that lets the container agent call models served by the Atomic Chat desktop app through its local OpenAI-compatible API. It also wires up registration, env forwarding and log lines in the agent-runner and host code.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "a3843446f98bb0aa5bfeb42ab9aa9b74763b855963d0e4ffbdf761413e81dc2c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:39:37.211Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural steps without capitalised shouting, threats, role-play preambles or workarounds for old model limitations."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, default host, env var handling, registration steps and troubleshooting all agree with one another. The auth guidance is also the same in every place it appears."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The install and wiring steps earn their place, but the curl reachability check is repeated in Phase 1 and Troubleshooting. The long log and troubleshooting sections could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names the Atomic Chat MCP integration, which a matching task would use. It gives non-obvious wiring details such as the contributed env lane and the allow-pattern derivation that an agent would not reliably infer alone."
+      }
+    }
   }
 }

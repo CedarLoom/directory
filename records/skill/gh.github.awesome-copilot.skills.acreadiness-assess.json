@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.github.awesome-copilot.skills.acreadiness-assess",
   "name": "acreadiness-assess",
   "links": {
@@ -12,12 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T20:42:40Z",
+    "pushedAt": "2026-12-14T04:54:12Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "661f6a79af554bc8dde726805b757a35b3a6224a"
+    "headSha": "1db13942ffcb54ad2ebe87ce36d0683a898050e1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
+  "itemLastCommit": "2026-05-04",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 42000,
     "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 5600,
     "sentiment": 0.7,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 361,
     "bodyLines": 41,
     "licenseField": false,
-    "metadataTokens": 135,
+    "noDatedModels": true,
+    "listingTokens": 95,
     "bodyTokens": 702,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 5,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 160,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce.",
-    "tags": []
+    "tags": [],
+    "reason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 89.25,
+    "total": 74.61,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0.61,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 4.2,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.65,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "661f6a79af554bc8dde726805b757a35b3a6224a",
+  "summary": {
+    "text": "Runs the AgentRC readiness scan on the current repository and hands the results to a custom agent, which writes a static HTML dashboard with maturity level, scores, pillar breakdowns and a prioritised plan of next steps.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "2a71518ca61b48c6edc82ae9d676e19ad0c623495827c0a2fcf01a843a5cd7e1",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "1db13942ffcb54ad2ebe87ce36d0683a898050e1",
   "instructionHash": "b8310823600e0c21fe75748421e9f37c296b963b5328a7937c5dc880dddd89fc",
   "kind": "skill",
   "frontmatterFields": [
@@ -198,7 +255,12 @@
     "body": 702
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -207,17 +269,9 @@
   "copyFrom": {
     "repository": "github/awesome-copilot",
     "path": "skills/acreadiness-assess",
-    "commit": "661f6a79af554bc8dde726805b757a35b3a6224a"
+    "commit": "1db13942ffcb54ad2ebe87ce36d0683a898050e1"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-05-04",
-  "summary": {
-    "text": "Runs the AgentRC readiness scan on the current repository and hands the results to a custom agent, which writes a static HTML dashboard with maturity level, scores, pillar breakdowns and a prioritised plan of next steps.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "2a71518ca61b48c6edc82ae9d676e19ad0c623495827c0a2fcf01a843a5cd7e1",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -241,6 +295,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It needs a shell to run the scan and write access for the single report file, which matches its task without extra permissions."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:37:58.686Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural steps without capitals, repeated MUST or NEVER, role-play, threats or step-by-step crutches. Its only firm wording is a single prerequisite note about Node."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The pillar split of 8 plus 1 matches the nine total and the description, output path and final-file rule agree throughout. No step conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The step 4 bullet list largely restates the reporter agent's own spec and the closing notes repeat the description. That detail could move into the agent file to save context."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names trigger phrases like assess, audit and score AI readiness that a task would match. It supplies a specific command, policy handling and a handoff to a named reporter agent that an agent would not know unaided."
       }
     }
   }

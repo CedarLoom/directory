@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.pegasi-ai.reins.plugin.skills.reins",
   "name": "reins",
   "links": {
@@ -19,6 +19,7 @@
     "headSha": "4bd8a7f6f9261487628b3da80581b4107dbf3a97"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/139900397?v=4",
+  "itemLastCommit": "2026-04-21",
   "popularity": [
     {
       "signal": "stars",
@@ -36,6 +37,7 @@
   "signals": {
     "stars": 390,
     "starTrend": -0.01,
+    "starsGained30d": 0,
     "adoption": 53,
     "sentiment": 0.55,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 315,
     "bodyLines": 118,
     "licenseField": false,
-    "metadataTokens": 83,
+    "noDatedModels": true,
+    "listingTokens": 79,
     "bodyTokens": 1209,
+    "whenToUse": true,
+    "exampleBlocks": 5,
+    "stepCount": 4,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 2,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -70,45 +79,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 74,
+    "total": 73.24,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 5.24,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 3.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 3.58,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -123,37 +127,32 @@
       {
         "signal": "nameValid",
         "points": 0,
-        "max": 4
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -164,13 +163,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "05cc8eea0a408cd688b78859c04e9e71c249358d0830487906c16ba80545bb7d",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "4bd8a7f6f9261487628b3da80581b4107dbf3a97",
   "instructionHash": "a09f09f513573e27ecd590076fe57a7dccd13cf0b9ef0605d1216773cd444ac7",
   "kind": "skill",
@@ -280,7 +337,11 @@
     "body": 1209
   },
   "allowedTools": [],
-  "codexSupport": false,
+  "agents": [
+    "claude-code",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -292,14 +353,6 @@
     "commit": "4bd8a7f6f9261487628b3da80581b4107dbf3a97"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-04-21",
-  "summary": {
-    "text": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "05cc8eea0a408cd688b78859c04e9e71c249358d0830487906c16ba80545bb7d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -323,6 +376,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It installs hooks into settings, installs a global package and reads a cloud API key, which goes beyond advice and needs the owner's consent."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:56:45.844Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain instructions, but it leans on capitalized emphasis such as Do NOT and Always, and repeated hard prohibitions that current models do not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The stated built-in default of writes ASK does not match the file rules, which list writes as blocked only for protected paths and never describe an ask step. The policy layering is otherwise coherent."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core hook behavior and block format are essential, but the CLI reference, audit log sample, and Cloud configuration details are reference material that could sit in a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like blocked commands, deletions and MCP calls, and the skill supplies Reins-specific rules and block handling an agent would not know on its own."
       }
     }
   }

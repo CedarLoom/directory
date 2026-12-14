@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mattpocock.skills.skills.productivity.handoff",
   "name": "handoff",
   "links": {
@@ -13,16 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:10:56Z",
+    "pushedAt": "2026-12-14T16:37:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "7dd7987c1ed67ba8703b93955830fc755546ec21"
+    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
+  "itemLastCommit": "2026-10-06",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 350000,
     "starTrend": 0.05,
+    "starsGained30d": 0,
     "adoption": 29000,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 86,
     "bodyLines": 10,
     "licenseField": false,
-    "metadataTokens": 51,
+    "noDatedModels": true,
+    "listingTokens": 0,
     "bodyTokens": 183,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 1300000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Shares the session-handoff idea with the context-rules capability but adds a standalone document for another agent rather than rules loaded at session start.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the session-handoff idea with the context-rules capability but adds a standalone document for another agent rather than rules loaded at session start."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 95.4,
+    "total": 76,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,8 +150,59 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
@@ -160,7 +210,14 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Compacts the current conversation into a handoff document saved to the OS temporary directory, for a fresh agent to continue the work. It lists suggested skills, references existing artifacts instead of repeating them, and redacts sensitive data.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "70c8242322bfea4bbe540cba50be712c2b1c07a53086e4ca8a59e8b08c3595b0",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "b30df67d82dfcd659bde0fbf28cbc81b29ff33742bccd741934d5bef872b707b",
   "kind": "skill",
@@ -187,7 +244,12 @@
     "body": 183
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -199,14 +261,6 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-06",
-  "summary": {
-    "text": "Compacts the current conversation into a handoff document saved to the OS temporary directory, for a fresh agent to continue the work. It lists suggested skills, references existing artifacts instead of repeating them, and redacts sensitive data.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "70c8242322bfea4bbe540cba50be712c2b1c07a53086e4ca8a59e8b08c3595b0",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -230,6 +284,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It asks only for writing a file and naming skills, with no extra tool access requested."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:30:20.586Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain direct instructions with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The save location, suggested skills section, redaction rule and argument handling do not conflict with each other or with the description."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The skill is short with no filler, repetition or long reference material, and each instruction does distinct work."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names a clear task, but most steps restate general summarising practice, and only the temp directory and suggested skills section add specific value."
       }
     }
   }

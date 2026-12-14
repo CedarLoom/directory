@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "items": [
     {
       "id": "gh.costiash.claude-code-docs.plugin",
@@ -7,12 +7,12 @@
       "name": "claude-docs",
       "owner": "costiash",
       "repo": "claude-code-docs",
-      "score": 76.58,
+      "score": 79.51,
       "stars": 59,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T18:16:24Z",
+      "pushedAt": "2026-12-14T18:17:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -38,7 +38,10 @@
         "prompt-engineering"
       ],
       "summary": "This plugin provides access to documentation and educational courses for the Claude platform directly within the development environment.",
-      "fitReason": "Hooks that always run on SessionStart."
+      "fitReason": "Hooks that always run on SessionStart.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -46,7 +49,7 @@
       "name": "ai-doc-gen",
       "owner": "divar-ir",
       "repo": "ai-doc-gen",
-      "score": 75.17,
+      "score": 74.99,
       "stars": 774,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -69,7 +72,10 @@
         "skiils"
       ],
       "summary": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process."
+      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid._.oh-my-mermaid",
@@ -77,8 +83,8 @@
       "name": "oh-my-mermaid",
       "owner": "oh-my-mermaid",
       "repo": "oh-my-mermaid",
-      "score": 83.83,
-      "stars": 3497,
+      "score": 82.5,
+      "stars": 3502,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -98,7 +104,10 @@
         "mermaid"
       ],
       "summary": "This tool generates architecture documentation and visual diagrams from a codebase.",
-      "fitReason": "It provides a documentation generation feature that is not currently part of the CedarLoom capability set."
+      "fitReason": "It provides a documentation generation feature that is not currently part of the CedarLoom capability set.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.timescale.pg-aiguide._.pg",
@@ -106,8 +115,8 @@
       "name": "pg",
       "owner": "timescale",
       "repo": "pg-aiguide",
-      "score": 75.99,
-      "stars": 1894,
+      "score": 79.1,
+      "stars": 1895,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -133,7 +142,10 @@
         "skills"
       ],
       "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
+      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -141,7 +153,7 @@
       "name": "analyze-codebase",
       "owner": "divar-ir",
       "repo": "ai-doc-gen",
-      "score": 76.77,
+      "score": 65.62,
       "stars": 774,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -164,7 +176,13 @@
         "skiils"
       ],
       "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -172,7 +190,7 @@
       "name": "generate-ai-rules",
       "owner": "divar-ir",
       "repo": "ai-doc-gen",
-      "score": 77.16,
+      "score": 68.74,
       "stars": 774,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -195,7 +213,13 @@
         "skiils"
       ],
       "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-push",
@@ -204,7 +228,7 @@
       "owner": "oh-my-mermaid",
       "repo": "oh-my-mermaid",
       "score": 74,
-      "stars": 3497,
+      "stars": 3502,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -224,7 +248,13 @@
         "mermaid"
       ],
       "summary": "Pushes omm architecture docs to the oh-my-mermaid cloud service after checking login and project link, then reports the result. Use it when asked to push or share architecture docs.",
-      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features."
+      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-scan",
@@ -232,8 +262,8 @@
       "name": "omm-scan",
       "owner": "oh-my-mermaid",
       "repo": "oh-my-mermaid",
-      "score": 88.75,
-      "stars": 3497,
+      "score": 81.42,
+      "stars": 3502,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -253,7 +283,13 @@
         "mermaid"
       ],
       "summary": "Scans a codebase and writes architecture diagrams and element notes into an omm documentation folder, recursing into subcomponents that have their own structure.",
-      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features."
+      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -261,8 +297,8 @@
       "name": "design-postgis-tables",
       "owner": "timescale",
       "repo": "pg-aiguide",
-      "score": 88.84,
-      "stars": 1894,
+      "score": 73.26,
+      "stars": 1895,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -288,7 +324,13 @@
         "skills"
       ],
       "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
+      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -297,7 +339,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 74,
-      "stars": 1894,
+      "stars": 1895,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -323,7 +365,13 @@
         "skills"
       ],
       "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
+      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
@@ -331,8 +379,8 @@
       "name": "skill-builder",
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
-      "score": 88.3,
-      "stars": 15503,
+      "score": 74.28,
+      "stars": 15506,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -360,7 +408,13 @@
         "web-scraping"
       ],
       "summary": "Converts documentation sites, GitHub repos, PDFs and other sources into AI skills by detecting the source type and running the matching Skill Seekers MCP tools.",
-      "fitReason": "Shares the skill-building focus of the Directory's skill-creation tooling but adds source type detection and scraping through Skill Seekers MCP tools, which the listed capabilities do not cover."
+      "fitReason": "Shares the skill-building focus of the Directory's skill-creation tooling but adds source type detection and scraping through Skill Seekers MCP tools, which the listed capabilities do not cover.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     }
   ]
 }

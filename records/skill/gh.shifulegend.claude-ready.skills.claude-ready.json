@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.shifulegend.claude-ready.skills.claude-ready",
   "name": "claude-ready",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "ad4ff203d9e7d09108e1891d6a77a39a87dd2d25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/41514916?u=17509d0a4bfb6d10baeed599c47fb5ccc4f3fd10&v=4",
+  "itemLastCommit": "2026-11-29",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 180,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 20,
     "sentiment": 0.5,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 154,
     "bodyLines": 49,
     "licenseField": false,
-    "metadataTokens": 55,
+    "noDatedModels": true,
+    "listingTokens": 0,
     "bodyTokens": 1397,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 14,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 3,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -67,45 +76,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
-    "tags": []
+    "tags": [],
+    "reason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 78.66,
+    "total": 62.11,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 4.11,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.55,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -119,38 +123,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -161,13 +160,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "b1c4eb78a75964b16ab7a3513c9a71aecde69372966c6c0afb8c1cb0b2eef868",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "ad4ff203d9e7d09108e1891d6a77a39a87dd2d25",
   "instructionHash": "a0c9dc0b5d568d204edc7f116d2df8ed1247c91e17593b6ad6691cc141674afa",
   "kind": "skill",
@@ -209,7 +266,12 @@
     "body": 1397
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -221,14 +283,6 @@
     "commit": "ad4ff203d9e7d09108e1891d6a77a39a87dd2d25"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-29",
-  "summary": {
-    "text": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "b1c4eb78a75964b16ab7a3513c9a71aecde69372966c6c0afb8c1cb0b2eef868",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -252,6 +306,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It runs shell commands for discovery and writes files on approval, which fits the task, but it declares no explicit tool list to limit that access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:58:17.201Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "It leans on capitals and repeated NEVER and ONLY emphasis plus a STOP instruction. Most of the guidance is plain procedure, though, and it avoids role-play and step-by-step crutches."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The phases, the approval gate, and the rules line up with each other and with the description. No clear conflicts were found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Most of the text is dense procedure that earns its place. The long hook details and option lists could move to a separate reference file that is read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names a repository setup audit task that a user would match. The gated gap report and scaffolding steps give procedure an agent would not apply by default."
       }
     }
   }

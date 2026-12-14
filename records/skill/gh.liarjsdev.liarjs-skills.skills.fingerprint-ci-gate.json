@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-ci-gate",
   "name": "fingerprint-ci-gate",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "4068c79209753c74f895a4a5a6d117fcde8d94d1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/299797865?v=4",
+  "itemLastCommit": "2026-08-04",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 6,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 437,
     "bodyLines": 84,
     "licenseField": true,
-    "metadataTokens": 133,
+    "noDatedModels": true,
+    "listingTokens": 114,
     "bodyTokens": 852,
+    "whenToUse": true,
+    "exampleBlocks": 3,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 160000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 3
@@ -72,45 +81,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 67,
+    "total": 69.49,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 0,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
-      },
-      {
-        "signal": "adoption",
+        "signal": "starsGained30d",
         "points": 0,
-        "max": 6
+        "max": 4
       },
       {
-        "signal": "sentiment",
-        "points": 3,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 6,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -124,38 +128,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.67,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.95,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -166,14 +165,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "dff1cf76b8b2da596749873c97684a8a262fc5c4386c30f58ccbf1cb5af80699",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "4068c79209753c74f895a4a5a6d117fcde8d94d1",
   "instructionHash": "acf551bf12ffc1cfc3ecb051d78e81293aec335489d5736e16ef1b2897230f83",
   "kind": "skill",
@@ -230,7 +287,12 @@
     "write",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -242,14 +304,6 @@
     "commit": "4068c79209753c74f895a4a5a6d117fcde8d94d1"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-04",
-  "summary": {
-    "text": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "dff1cf76b8b2da596749873c97684a8a262fc5c4386c30f58ccbf1cb5af80699",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -273,6 +327,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It asks for Bash, Read, Edit and Write, which cover running scans and editing pipeline files, with no network or account access requested."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T12:00:52.637Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain direct instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation caveats. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The body says an absolute floor fails every run where some checks can never pass, yet the GitHub example applies a fixed min-score floor in the same CI job. The description also leads with a floor while the body prefers the diff."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The content is compact and each section covers a distinct need such as the two gating mechanisms, runner setup, network behaviour and pinning. Longer recipes are already moved to a reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as adding a fingerprint check to GitHub Actions or GitLab CI and tracking score changes across commits. It adds specific know-how like diffing baselines, pinning versions and refreshing baselines in their own commit."
       }
     }
   }

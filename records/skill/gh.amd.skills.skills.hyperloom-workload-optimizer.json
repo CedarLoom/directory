@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.amd.skills.skills.hyperloom-workload-optimizer",
   "name": "hyperloom-workload-optimizer",
   "links": {
@@ -15,12 +15,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T06:37:02Z",
+    "pushedAt": "2026-12-14T16:16:22Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "54e0a3dd3a4376cb0ade00079a0bc076753823b1"
+    "headSha": "4a2db88c434c4698c14c915fb70f260af4fd4963"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/430818?v=4",
+  "itemLastCommit": "2026-09-25",
   "popularity": [
     {
       "signal": "stars",
@@ -36,8 +37,9 @@
     }
   ],
   "signals": {
-    "stars": 530,
-    "starTrend": 0,
+    "stars": 540,
+    "starTrend": 0.02,
+    "starsGained30d": 0,
     "adoption": 62,
     "sentiment": 0.5,
     "release": false,
@@ -45,8 +47,15 @@
     "descriptionLength": 943,
     "bodyLines": 125,
     "licenseField": false,
-    "metadataTokens": 255,
+    "noDatedModels": true,
+    "listingTokens": 243,
     "bodyTokens": 1432,
+    "whenToUse": true,
+    "exampleBlocks": 2,
+    "stepCount": 4,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 1800,
     "testsShipped": true,
     "readMinutes": 6,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds an outside GPU inference optimizer and its setup steps, which CedarLoom does not cover, beside its repository and change-review flows.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds an outside GPU inference optimizer and its setup steps, which CedarLoom does not cover, beside its repository and change-review flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 74.81,
+    "total": 77,
     "parts": [
       {
-        "signal": "stars",
-        "points": 5.69,
+        "signal": "installs",
+        "points": 3.8,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "stars",
+        "points": 5.72,
+        "max": 10
       },
       {
-        "signal": "adoption",
-        "points": 3.75,
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
+      },
+      {
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.45,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.52,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.92,
-        "max": 2
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,14 +150,72 @@
         "signal": "safety",
         "points": 20,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Bootstraps the Hyperloom multi-agent optimizer on AMD Instinct GPUs by installing its wheel and running its setup, then hands off to a run skill that tunes LLM inference throughput and reports a measured gain. It does not stand up plain serving or run one-off benchmarks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "077df46745b5349410e61845ec80195cdc8bcb62d682fc8cb2b863d03956de51",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "d4417422312c82d4761d3255b69bfcd411147cf3",
   "instructionHash": "8b6021f001c2b3cc59eb70efceb6490fc22f34b95458b9b3bf7584f95d88ae90",
   "kind": "skill",
@@ -189,7 +246,12 @@
     "body": 1432
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -207,12 +269,27 @@
       "line": 18
     }
   ],
-  "itemLastCommit": "2026-09-25",
-  "summary": {
-    "text": "Bootstraps the Hyperloom multi-agent optimizer on AMD Instinct GPUs by installing its wheel and running its setup, then hands off to a run skill that tunes LLM inference throughput and reports a measured gain. It does not stand up plain serving or run one-off benchmarks.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "077df46745b5349410e61845ec80195cdc8bcb62d682fc8cb2b863d03956de51",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:55:42.910Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "It is written as plain procedure with no capitals, threats, role-play preamble or step-by-step crutches. Its few hard limits read as ordinary scope notes."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The install, setup, hand-off and run-plan steps agree with each other and with the description's scope. The description promises optimization work that this bootstrap delegates to the run skills, which is a framing difference rather than a conflict."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core bootstrap steps are needed. The out-of-scope list repeats the hand-off rules, and the troubleshooting section and preset list could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases such as Hyperloom, vLLM tuning on MI300X and resume a session. The skill supplies a Hyperloom-specific install and setup sequence an agent would not know on its own."
+      }
+    }
   }
 }

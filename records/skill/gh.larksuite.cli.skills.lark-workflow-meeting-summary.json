@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.larksuite.cli.skills.lark-workflow-meeting-summary",
   "name": "lark-workflow-meeting-summary",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T17:51:33Z",
+    "pushedAt": "2026-12-14T07:32:09Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -22,6 +22,7 @@
     "headSha": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/54944174?v=4",
+  "itemLastCommit": "2026-08-21",
   "popularity": [
     {
       "signal": "stars",
@@ -39,15 +40,23 @@
   "signals": {
     "stars": 18000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 1400,
-    "sentiment": 0.7,
+    "sentiment": 0.75,
     "release": true,
     "nameValid": true,
     "descriptionLength": 68,
     "bodyLines": 120,
     "licenseField": false,
-    "metadataTokens": 53,
+    "noDatedModels": true,
+    "listingTokens": 25,
     "bodyTokens": 1141,
+    "whenToUse": true,
+    "exampleBlocks": 6,
+    "stepCount": 7,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 510000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -58,45 +67,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a Lark meeting digest flow that none of the listed workflow, review, repository or session capabilities cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a Lark meeting digest flow that none of the listed workflow, review, repository or session capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 87.2,
+    "total": 89.5,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 4.2,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +114,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,14 +151,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Summarizes Lark meetings and their notes from a chosen date range into a structured weekly or daily report, and can optionally write it to a Lark document. It runs under user identity through the Lark CLI.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "39f32a79b03bed050ad293f94641b69dccd147030dc641e3729e6caf81381309",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "8467268fe7496011a4f6771637f0fcb8450047174c2dc33f0156fcc35e1c6cf3",
   "kind": "skill",
@@ -257,7 +314,12 @@
     "body": 1141
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -269,14 +331,6 @@
     "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-21",
-  "summary": {
-    "text": "Summarizes Lark meetings and their notes from a chosen date range into a structured weekly or daily report, and can optionally write it to a Lark document. It runs under user identity through the Lark CLI.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "39f32a79b03bed050ad293f94641b69dccd147030dc641e3729e6caf81381309",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -300,6 +354,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "it asks for several Lark domains including drive and minutes, and document creation writes content, which goes beyond a read-only summary even though the write step is optional."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:41:31.136Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Heavy use of capitals and repeated MUST and CRITICAL emphasis, plus a note that the model is better at parsing JSON, which are dated habits. The core steps are otherwise plain procedure."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The batch limits, date range rules, note display type routing and link rules agree with each other and with the description. No step contradicts another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The command details, fallback paths and reference lists are long and repeat content from lark-meeting and lark-shared. Much of this could move to separate files loaded only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names tasks a user would phrase, such as meeting summaries, weekly meeting reports and reviewing meetings over a period. The minute token fallback and note display type routing add procedure an agent would not infer on its own."
       }
     }
   }

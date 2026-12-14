@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.oxbshw.watch-skill.skills.watch",
   "name": "watch",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/212214682?u=c6fcf0f9615d9d424c8571ba29c27a0b3da07776&v=4",
+  "itemLastCommit": "2026-09-08",
   "popularity": [
     {
       "signal": "stars",
@@ -39,16 +40,24 @@
   ],
   "signals": {
     "stars": 670,
-    "starTrend": 0,
-    "adoption": 97,
+    "starTrend": 0.02,
+    "starsGained30d": 0,
+    "adoption": 98,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 328,
     "bodyLines": 115,
     "licenseField": true,
-    "metadataTokens": 124,
+    "noDatedModels": true,
+    "listingTokens": 84,
     "bodyTokens": 1208,
+    "whenToUse": false,
+    "exampleBlocks": 5,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 1600,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 3
@@ -81,45 +90,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds video and audio acquisition, frame extraction, OCR and local transcription beside the repository setup, review and release capabilities, and shares only the idea of a persistent index.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds video and audio acquisition, frame extraction, OCR and local transcription beside the repository setup, review and release capabilities, and shares only the idea of a persistent index."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 82.95,
+    "total": 71.5,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 3.64,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 6.03,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 4.23,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -133,38 +137,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.76,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -175,13 +174,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Lets an agent watch a video from a URL, stream or local file by downloading it, extracting deduplicated frames, running OCR and transcription, and indexing the result for timestamped follow-up questions. It also includes a loop that critiques and re-captures visual output.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "57af587cb5d6488c125ed2b3fd8b4e55d1f129ec21722d9352b111cae6bc2c1e",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "5afd41ce4afd60434551b4f828f9a617fabee0e481569ac952b86a8f89aa68c4",
   "kind": "skill",
@@ -281,7 +338,12 @@
     "bash",
     "other"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -293,14 +355,6 @@
     "commit": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-08",
-  "summary": {
-    "text": "Lets an agent watch a video from a URL, stream or local file by downloading it, extracting deduplicated frames, running OCR and transcription, and indexing the result for timestamped follow-up questions. It also includes a loop that critiques and re-captures visual output.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "57af587cb5d6488c125ed2b3fd8b4e55d1f129ec21722d9352b111cae6bc2c1e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -324,6 +378,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It requests Bash, which is broad, plus Read and AskUserQuestion, and Bash is needed to run the CLI."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:55:20.479Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Much of the text is well suited to current models, but it leans on capitalised emphasis such as NEVER and Do NOT and repeated absolute rules. Several of these could be stated plainly."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The preflight, watch, read, answer and follow-up steps agree with each other and with the description. The offline by default and opt-in cloud speech rules are stated the same way throughout."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core procedure is compact and useful. Marketing lines about being a drop-in upgrade and working on every harness, plus the full flag list and security notes, add context that a leaner file could move elsewhere."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as video URLs, local paths and follow-up questions that a task would match. It adds a persistent index, targeted sampling and a critique loop that the agent would not apply on its own."
       }
     }
   }

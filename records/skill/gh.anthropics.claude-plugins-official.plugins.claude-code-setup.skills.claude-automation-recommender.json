@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.anthropics.claude-plugins-official.plugins.claude-code-setup.skills.claude-automation-recommender",
   "name": "claude-automation-recommender",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T01:58:58Z",
+    "pushedAt": "2026-12-14T19:13:27Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "c976f697a0dd0ea98e9836908c6954f490674239"
+    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
+  "itemLastCommit": "2026-12-03",
   "popularity": [
     {
       "signal": "stars",
@@ -36,15 +37,23 @@
   "signals": {
     "stars": 50000,
     "starTrend": 0.04,
+    "starsGained30d": 0,
     "adoption": 5300,
-    "sentiment": 0.35,
+    "sentiment": 0.55,
     "release": false,
     "nameValid": true,
     "descriptionLength": 354,
     "bodyLines": 285,
     "licenseField": false,
-    "metadataTokens": 109,
+    "noDatedModels": true,
+    "listingTokens": 96,
     "bodyTokens": 2679,
+    "whenToUse": true,
+    "exampleBlocks": 4,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 14000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -59,45 +68,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Both look at a repository to propose agent setup, though this one only reports and CedarLoom setup also applies the parts the owner picks.",
-    "tags": []
+    "tags": [],
+    "reason": "Both look at a repository to propose agent setup, though this one only reports and CedarLoom setup also applies the parts the owner picks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 88.37,
+    "total": 81.38,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.5,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 5.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 2.1,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -111,38 +115,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.91,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.76,
-        "max": 2
+        "points": 0.88,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -153,15 +152,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "c976f697a0dd0ea98e9836908c6954f490674239",
+  "summary": {
+    "text": "Reads a codebase and suggests tailored Claude Code automations such as hooks, subagents, skills, plugins and MCP servers, then prints a short report without changing any file.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "d9e48e5d1158f8eda927c6d178d47819f50ca0642d3c5b32bdb1c9085ae56d0b",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
   "instructionHash": "467a0166d5c56e91454f2da2c2e13cda6ef95bdceac209dd67f52278eb5f872d",
   "kind": "skill",
   "frontmatterFields": [
@@ -217,7 +274,12 @@
     "body": 2679
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 5,
@@ -226,17 +288,9 @@
   "copyFrom": {
     "repository": "anthropics/claude-plugins-official",
     "path": "plugins/claude-code-setup/skills/claude-automation-recommender",
-    "commit": "c976f697a0dd0ea98e9836908c6954f490674239"
+    "commit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-03",
-  "summary": {
-    "text": "Reads a codebase and suggests tailored Claude Code automations such as hooks, subagents, skills, plugins and MCP servers, then prints a short report without changing any file.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "d9e48e5d1158f8eda927c6d178d47819f50ca0642d3c5b32bdb1c9085ae56d0b",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
-  },
   "review": {
     "model": "claude-sonnet-5-5",
     "generatedAt": "2026-12-12T21:30:16.000Z",
@@ -260,6 +314,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It lists Read, Glob, Grep and Bash only, and says it creates or changes no file."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:37:51.740Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The wording is mostly plain and suited to current models. A few capitalised emphasis words such as NOT appear, though no repeated MUST or NEVER rules or role-play preamble are present."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The workflow tells the agent to use web search for codebase specific suggestions, but the tools list in the header omits any search tool. The other rules and limits line up with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The decision framework and output template repeat rules already stated earlier. Long mapping tables could move to the reference files the skill already links to."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases such as optimize my Claude Code setup. The codebase signal mappings give a procedure an agent would not apply as consistently without it."
       }
     }
   }

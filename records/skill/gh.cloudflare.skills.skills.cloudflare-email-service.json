@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.cloudflare-email-service",
   "name": "cloudflare-email-service",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-10-27",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 115,
     "bodyLines": 73,
     "licenseField": false,
-    "metadataTokens": 40,
+    "noDatedModels": true,
+    "listingTokens": 35,
     "bodyTokens": 1656,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 3,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 150000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -58,45 +67,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Covers building on one email platform, which CedarLoom's workflow capabilities do not address.",
-    "tags": []
+    "tags": [],
+    "reason": "Covers building on one email platform, which CedarLoom's workflow capabilities do not address."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 86.27,
+    "total": 76.16,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.62,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +114,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,15 +151,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+  "summary": {
+    "text": "Helps implement and troubleshoot Cloudflare email sending and routing, including Workers bindings, the REST API, incoming mail handling and delivery settings. It tells the agent to check current documentation before coding.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "9ac0078106fe2a8215fd1b7ce1114357a4ce3edebc5bfc0d73afde8492a12728",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
   "instructionHash": "3214a08dc7af068e43ce4bb9274d91cf2b8f13e2ac6ecf57056ab538e9ee13c7",
   "kind": "skill",
   "frontmatterFields": [
@@ -210,7 +267,12 @@
     "body": 1656
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 6,
@@ -219,17 +281,9 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare-email-service",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27",
-  "summary": {
-    "text": "Helps implement and troubleshoot Cloudflare email sending and routing, including Workers bindings, the REST API, incoming mail handling and delivery settings. It tells the agent to check current documentation before coding.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "9ac0078106fe2a8215fd1b7ce1114357a4ce3edebc5bfc0d73afde8492a12728",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
-  },
   "review": {
     "model": "claude-sonnet-5-5",
     "generatedAt": "2026-12-12T21:30:16.000Z",
@@ -253,6 +307,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It uses wrangler commands and documentation lookup that match the email task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:46.152Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain instructions for current models, but it repeats the retrieval and outdated knowledge warnings with heavy bold emphasis and a capitalised FIRST heading."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, binding names, and REST versus Workers field names agree with each other and with the description. No conflicting rules were found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The Common Mistakes table adds useful product specific pitfalls. However, the retrieval advice is stated three times and the reference map repeats what the table of paths already says."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks like sending from Workers and setting up Email Routing that an agent would match. The pitfalls, such as the from key differences and the single read raw stream, add knowledge an agent would not reliably apply on its own."
       }
     }
   }

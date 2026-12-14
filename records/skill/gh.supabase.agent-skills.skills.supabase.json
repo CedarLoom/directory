@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.supabase.agent-skills.skills.supabase",
   "name": "supabase",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-02T10:57:03Z",
+    "pushedAt": "2026-12-13T21:12:04Z",
     "recentCommits": "1-4",
     "latestRelease": {
       "tag": "v0.1.9",
@@ -22,6 +22,7 @@
     "headSha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/54469796?v=4",
+  "itemLastCommit": "2026-10-02",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 3200,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 300,
     "sentiment": 0.25,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 788,
     "bodyLines": 148,
     "licenseField": false,
-    "metadataTokens": 217,
+    "noDatedModels": true,
+    "listingTokens": 199,
     "bodyTokens": 3349,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 11,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 390000,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -64,45 +73,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Supabase specific domain guidance on auth, RLS, migrations and logs, which sits beside the general working rules, review flow and session handling.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Supabase specific domain guidance on auth, RLS, migrations and logs, which sits beside the general working rules, review flow and session handling."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 73.71,
+    "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.33,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.45,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 1.5,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 2,
-        "max": 4
+        "points": 1.5,
+        "max": 3
       },
       {
         "signal": "release",
@@ -116,38 +120,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.83,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.67,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.6,
-        "max": 2
+        "points": 0.8,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -158,14 +157,72 @@
         "signal": "safety",
         "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Guides AI agents through any Supabase task, covering products, client libraries, auth and row level security, CLI and MCP use, migrations and troubleshooting. It adds checklists of Supabase specific pitfalls and a rule to verify each fix.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "93d60a935149dc265513f029c4dbe4b8ed0a4faedb66815ccfa5335649f9344e",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
   "instructionHash": "bdc5ffa88c6186f237ff9a6a5b06b004cbfdc4204ef04e7225ccb0c95a6849bd",
   "kind": "skill",
@@ -287,7 +344,12 @@
     "body": 3349
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -305,14 +367,6 @@
       "line": 46
     }
   ],
-  "itemLastCommit": "2026-10-02",
-  "summary": {
-    "text": "Guides AI agents through any Supabase task, covering products, client libraries, auth and row level security, CLI and MCP use, migrations and troubleshooting. It adds checklists of Supabase specific pitfalls and a rule to verify each fix.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "93d60a935149dc265513f029c4dbe4b8ed0a4faedb66815ccfa5335649f9344e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -336,6 +390,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "the frontmatter declares no tool list, and it advises scoped tokens for CLI and MCP use."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:50:11.862Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Much of the text is written for current models, but it leans on capitalised and repeated Never and Do NOT warnings plus a few must rules. Some fixed retry limits also read as workarounds for older model habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The advice to create migration files with migration new conflicts with the imperative workflow that says to generate the migration with db pull. Otherwise the rules and examples agree with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The security checklist and the long SQL examples carry a lot of reference material that could sit in separate files loaded only when needed. The core workflow rules are concise and useful."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete Supabase triggers such as RLS, permission denied and Edge Function crashes. The body adds Supabase-specific traps like Data API exposure and security definer pitfalls that an agent would not apply by default."
       }
     }
   }

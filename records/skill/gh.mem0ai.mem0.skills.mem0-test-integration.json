@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mem0ai.mem0.skills.mem0-test-integration",
   "name": "mem0-test-integration",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "50d6f4435b39a94fcc410fc25b45e237849d3bc5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/137054526?v=4",
+  "itemLastCommit": "2026-05-05",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 70000,
     "starTrend": 0.02,
+    "starsGained30d": 0,
     "adoption": 8400,
     "sentiment": 0.6,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 886,
     "bodyLines": 342,
     "licenseField": true,
-    "metadataTokens": 302,
+    "noDatedModels": true,
+    "listingTokens": 227,
     "bodyTokens": 4008,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 18,
+    "limits": false,
+    "progressiveDisclosure": false,
+    "installs": 390,
     "testsShipped": false,
     "readMinutes": 13,
     "toolClasses": 0
@@ -74,45 +83,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output.",
-    "tags": []
+    "tags": [],
+    "reason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 74,
+    "total": 72.04,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 1.78,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.8,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -126,38 +130,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 0.98,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.58,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.36,
-        "max": 2
+        "points": 0.68,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -168,14 +167,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "mem0-test-integration is a skill that verifies a Mem0 integration made by a companion integrate skill. It installs dependencies, runs static checks and the repo's test suite in two passes, then runs a real smoke test against an API key and produces a scorecard.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "0bfe4dba93ecc7c7021ded8b82ea90a147e9fdacf89fb5978d6f64fca9619f2b",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "54a03cc7217c22afdc6153a9e61cc6413416001f",
   "instructionHash": "9fc5d5a57e49d7c5031e970426d5059e3daf0db13f9ccd86957a9c1ae3eaeb16",
   "kind": "skill",
@@ -248,7 +305,12 @@
     "body": 4008
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -260,14 +322,6 @@
     "commit": "54a03cc7217c22afdc6153a9e61cc6413416001f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-05-05",
-  "summary": {
-    "text": "mem0-test-integration is a skill that verifies a Mem0 integration made by a companion integrate skill. It installs dependencies, runs static checks and the repo's test suite in two passes, then runs a real smoke test against an API key and produces a scorecard.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "0bfe4dba93ecc7c7021ded8b82ea90a147e9fdacf89fb5978d6f64fca9619f2b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -291,6 +345,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs shell, git and web fetch for canonical sources and an API key, which fits its task, though the broad access is not fully justified in the visible text."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:34:57.079Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain procedural prose, but it leans on bold emphasis, capitalised DO NOT and NEVER, and absolute hard fail rules where plain reasoning would do."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core pipeline earns its place, but the full sample scorecard JSON, exit code table and artifacts table are reference material that could live in a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases like verify and test the integration. The two-pass feature-flag check and eager-init scan add Mem0-specific procedure an agent would not apply by default."
       }
     }
   }

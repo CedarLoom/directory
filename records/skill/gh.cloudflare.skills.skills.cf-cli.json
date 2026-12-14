@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.cf-cli",
   "name": "cf-cli",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-12-09",
   "popularity": [
     {
       "signal": "stars",
@@ -35,21 +36,31 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
-    "descriptionLength": 330,
+    "descriptionLength": 440,
     "bodyLines": 92,
     "licenseField": false,
-    "metadataTokens": 90,
-    "bodyTokens": 1805,
+    "noDatedModels": true,
+    "listingTokens": 112,
+    "bodyTokens": 1988,
+    "whenToUse": true,
+    "exampleBlocks": 3,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
   },
-  "flags": [],
+  "flags": [
+    "remote-instruction"
+  ],
   "tags": [
     "agents",
     "cloudflare",
@@ -58,45 +69,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds Cloudflare command guidance and a cf versus Wrangler choice that the plugin's session rules and repository setup do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "It provides a specific command line tool for interacting with Cloudflare services, which can be used alongside the automated workflows of the base system."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 86.19,
+    "total": 76.76,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 8.3,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +116,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.92,
-        "max": 2
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -150,8 +151,33 @@
       },
       {
         "signal": "safety",
-        "points": 25,
+        "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
     ]
   },
@@ -159,21 +185,46 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
-  "instructionHash": "ea41b80dc4b3c8f7c8312183f063d606fd4470ec8d639b6dbeac0078e4d8a9d3",
+  "summary": {
+    "text": "The cf-cli skill enables coding agents to manage Cloudflare projects, resources, and deployments through a centralized command line interface.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 7,
+    "sourceHash": "ebbd70a1b1d7dc8a70e50853ce4f0c9104d5762f2bfe91b40ef1e96a4d892187",
+    "generatedAt": "2026-12-14T19:27:43.722Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "sinceLastRating": {
+    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 18,
+        "removed": 18,
+        "flagged": [
+          {
+            "line": 40,
+            "flags": [
+              "remote-instruction"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "instructionHash": "27ac5fd2f4ef9b8601e23813e687b4c24069f741a44cc15d43c9254a319f30c8",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 92,
-  "words": 1015,
+  "words": 1134,
   "scriptLines": 0,
   "instructions": {
     "counts": {
-      "command": 6,
-      "url": 19,
+      "command": 7,
+      "url": 17,
       "file-write": 1,
       "tool-request": 0
     },
@@ -261,12 +312,7 @@
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 43
-      },
-      {
-        "type": "command",
-        "path": "SKILL.md",
-        "line": 55
+        "line": 44
       },
       {
         "type": "command",
@@ -279,19 +325,19 @@
         "line": 57
       },
       {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 58
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 59
+      },
+      {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 57
-      },
-      {
-        "type": "url",
-        "path": "SKILL.md",
-        "line": 78
-      },
-      {
-        "type": "url",
-        "path": "SKILL.md",
-        "line": 79
+        "line": 59
       },
       {
         "type": "url",
@@ -301,7 +347,7 @@
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 83
+        "line": 85
       },
       {
         "type": "url",
@@ -311,11 +357,16 @@
     ]
   },
   "tokens": {
-    "metadata": 90,
-    "body": 1805
+    "metadata": 117,
+    "body": 1988
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -324,40 +375,38 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cf-cli",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
-  "flagLines": [],
-  "itemLastCommit": "2026-12-02",
-  "summary": {
-    "text": "Teaches agents to use Cloudflare's cf command line tool for the public Cloudflare API and Workers projects, covering sign in, command search, dry-run previews, DNS, zones, D1, KV and R2, and when to pick cf or Wrangler.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "bccbfee292225f98a771ba81bd462707b2170097b3ff11705ca2b73cfbf83490",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
+  "flagLines": [
+    {
+      "flag": "remote-instruction",
+      "file": "SKILL.md",
+      "line": 40
+    }
+  ],
   "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-14T19:27:43.722Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the tasks that trigger it, such as finding commands, signing in and choosing between cf and Wrangler."
+        "reason": "The skill specifies using this CLI for all new Cloudflare projects and migrating existing Wrangler-based projects."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps from installing and signing in through searching, previewing and running commands."
+        "reason": "It outlines the installation, authentication, command discovery, and project migration procedures."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It shows concrete command lines for search, schema lookups, dry runs and resource commands."
+        "reason": "It includes examples for searching commands, viewing schema, dry running actions, and initializing projects."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the beta status, the exit code quirk on aborted deletes, the limits of --local and the Wrangler commands cf does not yet support."
+        "reason": "It mentions constraints like Node version requirements, limitations of local mode, and the need for API tokens in non-interactive sessions."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It asks the agent to run installs, logins, deletes and edits to agent instruction files, which is more than a reference task strictly needs."
+        "answer": "yes",
+        "reason": "It uses standard terminal access to execute CLI commands and does not request excessive permissions."
       }
     }
   }

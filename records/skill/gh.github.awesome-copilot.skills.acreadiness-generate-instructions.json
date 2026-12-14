@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.github.awesome-copilot.skills.acreadiness-generate-instructions",
   "name": "acreadiness-generate-instructions",
   "links": {
@@ -12,12 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T20:42:40Z",
+    "pushedAt": "2026-12-14T04:54:12Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "661f6a79af554bc8dde726805b757a35b3a6224a"
+    "headSha": "1db13942ffcb54ad2ebe87ce36d0683a898050e1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
+  "itemLastCommit": "2026-05-04",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 42000,
     "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 5600,
     "sentiment": 0.7,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 323,
     "bodyLines": 102,
     "licenseField": false,
-    "metadataTokens": 137,
+    "noDatedModels": true,
+    "listingTokens": 89,
     "bodyTokens": 1965,
+    "whenToUse": false,
+    "exampleBlocks": 2,
+    "stepCount": 13,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 160,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files.",
-    "tags": []
+    "tags": [],
+    "reason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 89.15,
+    "total": 71.57,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0.61,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 4.2,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.63,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.92,
-        "max": 2
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "661f6a79af554bc8dde726805b757a35b3a6224a",
+  "summary": {
+    "text": "Generates tailored AI agent instruction files for a repository through the AgentRC instructions command, with flat or nested layouts and optional per-area rules for monorepos. It is meant to run after an assessment to close gaps in AI tooling setup.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "faf113d5e594e611f3aa4b29309b0f71304c9872a871776bd9382c59f2ee3f0c",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "1db13942ffcb54ad2ebe87ce36d0683a898050e1",
   "instructionHash": "3bf0d54fd3c41e8b9d6bed3e9c44610e9e0731cb12efe585755a17fe0ea57915",
   "kind": "skill",
   "frontmatterFields": [
@@ -203,7 +260,12 @@
     "body": 1965
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -212,17 +274,9 @@
   "copyFrom": {
     "repository": "github/awesome-copilot",
     "path": "skills/acreadiness-generate-instructions",
-    "commit": "661f6a79af554bc8dde726805b757a35b3a6224a"
+    "commit": "1db13942ffcb54ad2ebe87ce36d0683a898050e1"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-05-04",
-  "summary": {
-    "text": "Generates tailored AI agent instruction files for a repository through the AgentRC instructions command, with flat or nested layouts and optional per-area rules for monorepos. It is meant to run after an assessment to close gaps in AI tooling setup.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "faf113d5e594e611f3aa4b29309b0f71304c9872a871776bd9382c59f2ee3f0c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -246,6 +300,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "Reading the config, running the AgentRC command and writing instruction files fits the task without requesting broader access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:38:00.972Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain procedural wording, but it still leans on emphasis such as a MUST rule and bold Always and Never directives that current models do not need."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Strategy trade-offs are repeated in the strategies section and again in step 2. The topic applyTo table and output options table are reference material that could sit in a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like generating or refreshing copilot instructions after an assess run. It adds specific layout rules such as the VS Code native instructions folder and default applyTo globs that an agent would not know by default."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.superagent-ai.skills.skills.skill-security",
   "name": "skill-security",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "0da315b873ed141025fa601ed6e0ebe0c878d5af"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/152537519?v=4",
+  "itemLastCommit": "2026-06-01",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 82,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 15,
     "sentiment": 0.5,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 659,
     "bodyLines": 94,
     "licenseField": false,
-    "metadataTokens": 174,
+    "noDatedModels": true,
+    "listingTokens": 169,
     "bodyTokens": 1761,
+    "whenToUse": true,
+    "exampleBlocks": 2,
+    "stepCount": 5,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 29000,
     "testsShipped": false,
     "readMinutes": 57,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds a security audit of third-party agent skills, which CedarLoom does not offer, and does not cover reviewing the owner's own branch diffs or GitHub operations.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds a security audit of third-party agent skills, which CedarLoom does not offer, and does not cover reviewing the owner's own branch diffs or GitHub operations."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 43.49,
+    "total": 51.2,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 7.46,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 2.97,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.26,
-        "max": 6
-      },
-      {
-        "signal": "sentiment",
+        "signal": "itemAge",
         "points": 3,
         "max": 6
       },
       {
-        "signal": "lastPush",
-        "points": 6,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.26,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.77,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,14 +150,72 @@
         "signal": "safety",
         "points": 0,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Audits an agent skill for security risks before installation, combining a deterministic scanner with judgment about intent such as prompt injection, credential theft and mismatch between stated purpose and actual behavior. It ends with a verdict and cited file lines.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "7b98d1e815cc875c3556313fabce005d95a90ba9030bc2e1ea499b064ccdb7f5",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "0da315b873ed141025fa601ed6e0ebe0c878d5af",
   "instructionHash": "427908202d3c98a1373864ea4559d53c04a7f51725a6e849f70b9a9b2e0f6470",
   "kind": "skill",
@@ -204,7 +261,12 @@
     "body": 1761
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 3,
     "references": 1,
@@ -227,12 +289,26 @@
       "line": 157
     }
   ],
-  "itemLastCommit": "2026-06-01",
-  "summary": {
-    "text": "Audits an agent skill for security risks before installation, combining a deterministic scanner with judgment about intent such as prompt injection, credential theft and mismatch between stated purpose and actual behavior. It ends with a verdict and cited file lines.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "7b98d1e815cc875c3556313fabce005d95a90ba9030bc2e1ea499b064ccdb7f5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:59:23.177Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with clear procedures. It still leans on capitalised CRITICAL and NEVER style emphasis and some all-caps framing that older model habits would call for."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The scanner description, the score bands, the verdict rules and the workflow steps agree with each other. The override rule is stated as a deliberate exception rather than a contradiction."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The workflow, report template and references to a separate taxonomy file earn their place. The opening statistics and the closing notes add some filler that does not change how the agent acts."
+      },
+      "distinctUse": {
+        "answer": "yes"
+      }
+    }
   }
 }

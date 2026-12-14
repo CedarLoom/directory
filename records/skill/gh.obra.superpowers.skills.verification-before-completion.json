@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.obra.superpowers.skills.verification-before-completion",
   "name": "verification-before-completion",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/45416?u=37d9e6e1ec50898b8c0b4005613538db1f7a4167&v=4",
+  "itemLastCommit": "2026-07-24",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 340000,
     "starTrend": 0.04,
+    "starsGained30d": 0,
     "adoption": 30000,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 225,
     "bodyLines": 116,
     "licenseField": false,
-    "metadataTokens": 69,
+    "noDatedModels": true,
+    "listingTokens": 64,
     "bodyTokens": 829,
+    "whenToUse": true,
+    "exampleBlocks": 7,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 320000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -66,45 +75,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It shares CedarLoom's build, review and fix flow by requiring checks to pass before any success claim, a step CedarLoom runs through its own gates.",
-    "tags": []
+    "tags": [],
+    "reason": "It shares CedarLoom's build, review and fix flow by requiring checks to pass before any success claim, a step CedarLoom runs through its own gates."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 95,
+    "total": 86.5,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 5.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -118,38 +122,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -160,8 +159,59 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 37.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
@@ -169,7 +219,14 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "This skill requires running the relevant verification commands and reading their full output before claiming that work is complete, fixed or passing. It also lists common failures, red flags and excuses to reject.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "dff6cc5edaf5bd0d7cc1c8b71d0bf9e28657d01356a41d70a1df211f54db2e31",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "4fd5ca441c55d6c07f47f6e0e307aff88513f0f163a32f83e4ef398fb773a7e0",
   "kind": "skill",
@@ -194,7 +251,12 @@
     "body": 829
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -206,14 +268,6 @@
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-24",
-  "summary": {
-    "text": "This skill requires running the relevant verification commands and reading their full output before claiming that work is complete, fixed or passing. It also lists common failures, red flags and excuses to reject.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "dff6cc5edaf5bd0d7cc1c8b71d0bf9e28657d01356a41d70a1df211f54db2e31",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -237,6 +291,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It needs only the ability to run verification commands and read their output, and names no extra tool access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:30:54.017Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no"
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The gate, common failures, patterns and red flags all point the same way without direct conflicts. The description matches the body's scope of completion claims and commits or PRs."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The same rule is restated across the iron law, gate function, red flags, rationalization table and key patterns. That repetition and the long tables spend context a short checklist would cover."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names concrete triggers like claiming fixed or passing and before PRs, so an agent would match it. The body mostly restates general good practice an agent would already apply."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand-dashboard",
   "name": "understand-dashboard",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T11:03:44Z",
+    "pushedAt": "2026-12-13T19:53:50Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.9.8",
@@ -23,6 +23,7 @@
     "headSha": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
+  "itemLastCommit": "2026-10-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 96000,
     "starTrend": 0.02,
+    "starsGained30d": 0,
     "adoption": 8200,
     "sentiment": 0.75,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 78,
     "bodyLines": 157,
     "licenseField": false,
-    "metadataTokens": 38,
+    "noDatedModels": true,
+    "listingTokens": 25,
     "bodyTokens": 1982,
+    "whenToUse": false,
+    "exampleBlocks": 10,
+    "stepCount": 8,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 5100,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -75,45 +84,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds a visual dashboard of the knowledge graph, which none of the session, review, repository or maintenance capabilities provide.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds a visual dashboard of the knowledge graph, which none of the session, review, repository or maintenance capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 88.3,
+    "total": 80.17,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 5.17,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4.8,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 4.5,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -127,38 +131,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -169,13 +168,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Launches an interactive web dashboard that visualizes the knowledge graph of the current project or a given project path. It runs a prebuilt viewer for the installed plugin version, or falls back to building and starting a local dev server, then reports a tokenized local URL.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "dc0839ec14506f19f2d83f1efd0e9a3e7725e6294348842dac7e191c16da4923",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
   "instructionHash": "69560cde006bf94464e4955e01586f0098b8edcb6809c4fd63701d19caa49ea2",
   "kind": "skill",
@@ -562,7 +619,12 @@
     "body": 1982
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -574,14 +636,6 @@
     "commit": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-14",
-  "summary": {
-    "text": "Launches an interactive web dashboard that visualizes the knowledge graph of the current project or a given project path. It runs a prebuilt viewer for the installed plugin version, or falls back to building and starting a local dev server, then reports a tokenized local URL.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "dc0839ec14506f19f2d83f1efd0e9a3e7725e6294348842dac7e191c16da4923",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -605,6 +659,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It needs the shell to run the viewer or dev server, and it names no tools beyond that."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:34:09.966Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain procedural steps without shouting or role-play. Still uses emphasis like Important and Always include, and the placeholder style reads as older prompt habit."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The eight-plus install root candidate list is repeated in full again inside the error echo block. Much of this platform path enumeration is reference material that could sit in a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names the dashboard and knowledge graph in words a request to visualize a project would match. It adds project-specific procedure, such as the prebuilt viewer fast path and the data directory preference, that an agent would not know on its own."
       }
     }
   }

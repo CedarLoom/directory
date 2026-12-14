@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.dvcdsys.code-index.skills.cix-workspace",
   "name": "cix-workspace",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-07T14:55:03Z",
+    "pushedAt": "2026-12-14T14:56:35Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "server/v0.15.1",
@@ -22,6 +22,7 @@
     "headSha": "87b6bfff8bca24cb29d9b4439f9ada92188e539f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/8819202?u=dcbca0bdf27382805615a0ffae145149f91b12ae&v=4",
+  "itemLastCommit": "2026-09-07",
   "popularity": [
     {
       "signal": "stars",
@@ -39,6 +40,7 @@
   "signals": {
     "stars": 31,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 3,
     "sentiment": 0.6,
     "release": true,
@@ -46,8 +48,15 @@
     "descriptionLength": 376,
     "bodyLines": 728,
     "licenseField": false,
-    "metadataTokens": 117,
+    "noDatedModels": true,
+    "listingTokens": 98,
     "bodyTokens": 7920,
+    "whenToUse": false,
+    "exampleBlocks": 11,
+    "stepCount": 26,
+    "limits": true,
+    "progressiveDisclosure": false,
+    "installs": 0,
     "testsShipped": false,
     "readMinutes": 26,
     "toolClasses": 2
@@ -77,45 +86,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 70.96,
+    "total": 63.51,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 1.57,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 0.75,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -129,38 +133,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
         "points": 0,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.83,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 3.22,
-        "max": 4
+        "points": 1.61,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 0.32,
-        "max": 2
+        "points": 0.16,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -171,13 +170,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "b699786ace354a6e4d95cd3f90fed0844520c3a8cfcb091331ee291df73fd8ea",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "87b6bfff8bca24cb29d9b4439f9ada92188e539f",
   "instructionHash": "6cfc7b5adbf3f4a05a3a627a71c241d4de6c46aa32d03580e6a189a2d9dfac24",
   "kind": "skill",
@@ -353,7 +410,12 @@
     "bash",
     "agent"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -365,14 +427,6 @@
     "commit": "87b6bfff8bca24cb29d9b4439f9ada92188e539f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-07",
-  "summary": {
-    "text": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "b699786ace354a6e4d95cd3f90fed0844520c3a8cfcb091331ee291df73fd8ea",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -396,6 +450,27 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "it allows only the cix command line and the Agent tool, which match the search and fan-out tasks."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T12:00:17.662Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Heavy bold emphasis, all-caps labels like GOOD and BAD, and many absolute rules like Never and Always and REQUIRED. Older model habits show in the rule-heavy scaffolding."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "no"
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names a clear trigger about requests spanning several repos. It adds workspace-specific search tooling, server threading and fan-out procedure that an agent would not apply well unaided."
       }
     }
   }

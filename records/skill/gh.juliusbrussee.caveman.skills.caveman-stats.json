@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.juliusbrussee.caveman.skills.caveman-stats",
   "name": "caveman-stats",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/104168679?u=54b2493b3221267dc64b709b068565bc757633ba&v=4",
+  "itemLastCommit": "2026-07-21",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 130000,
     "starTrend": 0.04,
+    "starsGained30d": 0,
     "adoption": 7400,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 256,
     "bodyLines": 4,
     "licenseField": false,
-    "metadataTokens": 75,
+    "noDatedModels": true,
+    "listingTokens": 68,
     "bodyTokens": 210,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 410000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -68,45 +77,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Reports token usage and session statistics, which overlaps with the session monitoring and the usage tracking that the Directory's watcher and mishap log provide.",
-    "tags": []
+    "tags": [],
+    "reason": "Reports token usage and session statistics, which overlaps with the session monitoring and the usage tracking that the Directory's watcher and mishap log provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 95,
+    "total": 74.5,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 5.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -120,38 +124,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -162,15 +161,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "caveman-stats shows real token usage and estimated savings for the current session, read from the Claude Code session log rather than estimated by the model. It also reports the rule overhead and net savings, and flags when caveman costs more than it saves.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "3dd2f46f3153931f7695156055ed71d6ab3df7216259f3b1b4fa60efed212bdd",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "48be0b6600919ef813cd18fa7d7232228d6ea4a9420dcd070fcee5ea5e78116d",
   "kind": "skill",
@@ -195,7 +252,12 @@
     "body": 210
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -207,12 +269,27 @@
     "commit": "309834233183478e6fd7800d26e1fbaa6210274e"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-21",
-  "summary": {
-    "text": "caveman-stats shows real token usage and estimated savings for the current session, read from the Claude Code session log rather than estimated by the model. It also reports the rule overhead and net savings, and flags when caveman costs more than it saves.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "3dd2f46f3153931f7695156055ed71d6ab3df7216259f3b1b4fa60efed212bdd",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:32:51.628Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text has no capitalised commands, repeated MUST or NEVER, role-play preamble or model-generation caveats. It mainly describes what a hook does."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, the claim that the model does nothing, and the hook-based output flow all agree with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Since the model computes nothing, the hook internals, env var override and overhead arithmetic are mostly background the agent never acts on. That spends context without changing behaviour."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The trigger on the stats command is clear and specific. However, the agent gains no procedure or knowledge to apply, because the hook produces the whole output."
+      }
+    }
   }
 }

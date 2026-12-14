@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.artifacts",
   "name": "artifacts",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-11-24",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 274,
     "bodyLines": 44,
     "licenseField": false,
-    "metadataTokens": 76,
+    "noDatedModels": true,
+    "listingTokens": 71,
     "bodyTokens": 1838,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 18000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -58,45 +67,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Gives agents Cloudflare Artifacts API knowledge and push guidance, which sits beside the plugin's repository setup and pull request flow rather than repeating them.",
-    "tags": []
+    "tags": [],
+    "reason": "Gives agents Cloudflare Artifacts API knowledge and push guidance, which sits beside the plugin's repository setup and pull request flow rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 86.27,
+    "total": 77.37,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.83,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +114,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,15 +151,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+  "summary": {
+    "text": "Teaches agents how to build, debug and review code that uses Cloudflare Artifacts, a Git-compatible versioned storage service, from Workers, the REST API or Git clients.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "2e86c98e613122898008f73855dbec72e59e53f13e718a2037263b9939ee2038",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
   "instructionHash": "8c499337b5f31565493c124787af2ef7e8d6a26c84453ffd1b98c91c5d26f87f",
   "kind": "skill",
   "frontmatterFields": [
@@ -255,7 +312,12 @@
     "body": 1838
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -264,15 +326,30 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/artifacts",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-24",
-  "summary": {
-    "text": "Teaches agents how to build, debug and review code that uses Cloudflare Artifacts, a Git-compatible versioned storage service, from Workers, the REST API or Git clients.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "2e86c98e613122898008f73855dbec72e59e53f13e718a2037263b9939ee2038",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:39.289Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "It points the agent to current docs and generated types rather than old model habits. It uses no capitals-shouting, repeated MUST, role-play preamble or step-by-step crutch."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Guidance on module-scope caching, short token TTLs, error handling and creating repositories agrees throughout. The description matches the body's scope."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The docs table and Gotchas are mostly specific and useful. The generic Git concurrency and application caching bullets and the Verify section repeat general practice the agent already knows."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like the Artifacts binding, repo tokens and pushing commits from a Worker. The body adds Artifacts-specific steps such as reading the generated binding types and minting a write token before pushing."
+      }
+    }
   }
 }

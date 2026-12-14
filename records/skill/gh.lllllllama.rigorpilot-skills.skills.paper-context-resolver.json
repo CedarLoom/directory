@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.lllllllama.rigorpilot-skills.skills.paper-context-resolver",
   "name": "paper-context-resolver",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "47036640f38e06095a97fa35ffefb699df76288b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/150129845?u=c3e2fa087f0080a2f4cafe67d9ec7dd8e9ecfcee&v=4",
+  "itemLastCommit": "2026-05-18",
   "popularity": [
     {
       "signal": "stars",
@@ -34,7 +35,8 @@
   ],
   "signals": {
     "stars": 490,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 526,
     "bodyLines": 45,
     "licenseField": false,
-    "metadataTokens": 143,
+    "noDatedModels": true,
+    "listingTokens": 137,
     "bodyTokens": 373,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 520000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -58,45 +67,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds paper-source lookup for reproduction gaps, which the Directory's repository setup, audit and maintenance capabilities do not cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds paper-source lookup for reproduction gaps, which the Directory's repository setup, audit and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 79.85,
+    "total": 71.46,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 5.58,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.7,
-        "max": 6
-      },
-      {
-        "signal": "sentiment",
+        "signal": "itemAge",
         "points": 3,
         "max": 6
       },
       {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +114,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.57,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.88,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,14 +151,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Resolves one narrow reproduction-critical paper detail, such as dataset split or evaluation protocol, from primary paper sources and records any conflict with the README. It does not summarize whole papers or scan repositories.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "a332ca8c8027555e86dca7ddccee1a0485199d26f140b836f0b38a8065f040d2",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "868b5080e8397b21114c4efe5c3e2fa592109a1b88bf04dec56b11cba615216b",
   "kind": "skill",
@@ -184,7 +241,12 @@
     "body": 373
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -196,14 +258,6 @@
     "commit": "47036640f38e06095a97fa35ffefb699df76288b"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-05-18",
-  "summary": {
-    "text": "Resolves one narrow reproduction-critical paper detail, such as dataset split or evaluation protocol, from primary paper sources and records any conflict with the README. It does not summarize whole papers or scan repositories.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "a332ca8c8027555e86dca7ddccee1a0485199d26f140b836f0b38a8065f040d2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -227,6 +281,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "The text names no tools, so it cannot be confirmed that access is limited to what the task needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:56:14.853Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain scoping rules with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for past model weaknesses. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, when-to-apply and when-not-to-apply sections agree on narrow reproduction gaps and excluding title-only lookups and general summaries. No instruction conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The body is short, but the Clear boundaries section repeats the when-not-to-apply points and the description overlaps both lists. The actual procedure lives in a reference file, so little of the body is substantive."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names concrete triggers like dataset split, checkpoint mapping and preprocessing, so an agent would match it. The body mainly lists scope and output expectations, adding little procedure beyond what an agent would already do."
       }
     }
   }

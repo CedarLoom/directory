@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.microsoft.azure-skills.skills.azure-app-onboard-prereq",
   "name": "azure-app-onboard-prereq",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "itemLastCommit": "2026-12-01",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 1700,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 962,
     "bodyLines": 112,
     "licenseField": true,
-    "metadataTokens": 268,
+    "noDatedModels": true,
+    "listingTokens": 247,
     "bodyTokens": 2253,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 11,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 480000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds an Azure deployment readiness check that none of the listed capabilities covers, while the Directory audits code and sets up repositories.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds an Azure deployment readiness check that none of the listed capabilities covers, while the Directory audits code and sets up repositories."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 7.4,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.41,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.32,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.51,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.84,
-        "max": 2
+        "points": 0.92,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 37.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Assesses whether a code repository is ready to deploy to Azure before infrastructure work begins, rating build health, app completeness, dependencies, stack compatibility and deployment blockers as pass, warn or fail.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "2956b2d2f2361f9c35d1d1d998ddd5f64533e570138828261a735aa513575965",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
   "instructionHash": "6c96f03e142a3d7723c1fa62e7fb36db92896846618380c6de7adb554bca3b1c",
   "kind": "skill",
@@ -200,7 +257,12 @@
     "body": 2253
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 15,
@@ -212,12 +274,27 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-01",
-  "summary": {
-    "text": "Assesses whether a code repository is ready to deploy to Azure before infrastructure work begins, rating build health, app completeness, dependencies, stack compatibility and deployment blockers as pass, warn or fail.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "2956b2d2f2361f9c35d1d1d998ddd5f64533e570138828261a735aa513575965",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:51:35.610Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "It relies on capitalised prohibitions, stop markers on nearly every step, and repeated MUST and NEVER wording. Those are habits from older model generations that current models do not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Direct entry in Step 8 invokes azure-prepare directly, which conflicts with the orchestrator note saying downstream phases must not be invoked directly. The rest of the steps agree with each other."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The file is very long and repeats the same stop markers and prohibitions many times. Large tables and the routing matrix could move to reference files that load only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases for checking whether an app is ready to deploy to Azure. The skill adds a specific Azure-oriented procedure with verdict tiers that an agent would not apply as well unaided."
+      }
+    }
   }
 }

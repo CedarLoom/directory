@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.dboeckli.ai-agent-skills._2eagents.skills.cron-schedule-planner",
   "name": "cron-schedule-planner",
   "links": {
@@ -19,6 +19,7 @@
     "headSha": "da1a3bacb555a1ebabf1447287bf9b582b1a2028"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4686788?u=cc37ceb94f4da987dd9fb3fdfe02bc7c5b6cb317&v=4",
+  "itemLastCommit": "2026-11-26",
   "popularity": [
     {
       "signal": "stars",
@@ -36,6 +37,7 @@
   "signals": {
     "stars": 1,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 654,
     "bodyLines": 149,
     "licenseField": false,
-    "metadataTokens": 175,
+    "noDatedModels": true,
+    "listingTokens": 169,
     "bodyTokens": 1429,
+    "whenToUse": true,
+    "exampleBlocks": 5,
+    "stepCount": 10,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 11000,
     "testsShipped": false,
     "readMinutes": 27,
     "toolClasses": 0
@@ -70,39 +79,34 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 69.49,
+    "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.18,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 0,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
-      },
-      {
-        "signal": "adoption",
+        "signal": "starsGained30d",
         "points": 0,
-        "max": 6
+        "max": 4
       },
       {
-        "signal": "sentiment",
-        "points": 3,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -116,38 +120,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.25,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.77,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 0.24,
-        "max": 2
+        "points": 0.12,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -158,13 +157,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "cron-schedule-planner scans GitHub Actions schedule cron entries across repositories, converts UTC times to a local timezone and reports hourly collisions with redistribution suggestions for CPU-heavy jobs. It is read-only and changes workflows only after confirmation.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "7c10364ae06cf4502c789a6808d36a71ba1a5e698fd30b67095253529962084e",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "c0aca1c32290f25fc64b77d9edf25a9d069201391a015d7305a901de61fbebd3",
   "kind": "skill",
@@ -255,7 +312,12 @@
     "body": 1429
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 1,
     "references": 1,
@@ -267,14 +329,6 @@
     "commit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-26",
-  "summary": {
-    "text": "cron-schedule-planner scans GitHub Actions schedule cron entries across repositories, converts UTC times to a local timezone and reports hourly collisions with redistribution suggestions for CPU-heavy jobs. It is read-only and changes workflows only after confirmation.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "7c10364ae06cf4502c789a6808d36a71ba1a5e698fd30b67095253529962084e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -298,6 +352,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs gh and a bash script to read repositories, and it states it never edits workflows, but the script itself is not fully reviewed here."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T12:02:08.710Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes"
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The options table has a garbled out flag entry with a broken bracket that does not match the stated report path. Otherwise the steps, examples and description agree with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The output section largely restates the options and script report, and the examples repeat the steps. The classification detail is correctly moved to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases, and the script finds cron collisions across many repos with timezone conversion, which an agent would not do as reliably unaided."
       }
     }
   }

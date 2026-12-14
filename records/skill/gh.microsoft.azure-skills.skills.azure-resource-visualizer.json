@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.microsoft.azure-skills.skills.azure-resource-visualizer",
   "name": "azure-resource-visualizer",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "itemLastCommit": "2026-10-02",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 1700,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 373,
     "bodyLines": 175,
     "licenseField": true,
-    "metadataTokens": 121,
+    "noDatedModels": true,
+    "listingTokens": 100,
     "bodyTokens": 1997,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 25,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 890000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Mermaid architecture diagrams of Azure resource groups, which CedarLoom does not cover, and works read-only like its audit passes.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Mermaid architecture diagrams of Azure resource groups, which CedarLoom does not cover, and works read-only like its audit passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 7.4,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.41,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.79,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.92,
-        "max": 2
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Analyzes an Azure resource group and writes a Mermaid architecture diagram in a markdown file that describes each resource and how they connect. It reads resources through Azure tools or the az command line and is meant to leave them unchanged.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "a5e56e2a0bcca86a2fda530781333a73a82a3e353a1d592064a99113bb50ef02",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
   "instructionHash": "162174f40a912d8c388b53b74c5ed015e532a36b8064df7c71e08da43f10b85b",
   "kind": "skill",
@@ -195,7 +252,12 @@
     "body": 1997
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -207,14 +269,6 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-02",
-  "summary": {
-    "text": "Analyzes an Azure resource group and writes a Mermaid architecture diagram in a markdown file that describes each resource and how they connect. It reads resources through Azure tools or the az command line and is meant to leave them unchanged.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "a5e56e2a0bcca86a2fda530781333a73a82a3e353a1d592064a99113bb50ef02",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -238,6 +292,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It relies on read-only Azure queries and creating one markdown file, which fits the task and it is told not to modify resources."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:52:00.529Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Much of the text leans on capitalised emphasis and repeated Always Do and Never Do lists with words like ALL and Never. Current models need far less of this shouting."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The rule to never skip resources and to include everything clashes with the edge case that splits 50 plus resource groups into several diagrams. The rule against placeholder diagrams also sits awkwardly with that split."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The Success Criteria, Quality Standards and Always Do sections repeat points already made in the workflow. Generic markdown and Mermaid formatting rules could be trimmed or moved to a separate file."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description has clear trigger phrases a user would plausibly say. Much of the procedure, however, is general practice like listing resources and drawing a diagram, and only the file template and secret placeholder rule add real value."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.vercel-labs.agent-skills.skills.deploy-to-vercel",
   "name": "deploy-to-vercel",
   "links": {
@@ -20,6 +20,7 @@
     "headSha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
+  "itemLastCommit": "2026-10-27",
   "popularity": [
     {
       "signal": "stars",
@@ -37,15 +38,23 @@
   "signals": {
     "stars": 36000,
     "starTrend": 0,
-    "adoption": 3100,
+    "starsGained30d": 0,
+    "adoption": 3200,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 194,
     "bodyLines": 223,
     "licenseField": false,
-    "metadataTokens": 70,
+    "noDatedModels": true,
+    "listingTokens": 53,
     "bodyTokens": 2351,
+    "whenToUse": true,
+    "exampleBlocks": 18,
+    "stepCount": 14,
+    "limits": true,
+    "progressiveDisclosure": false,
+    "installs": 230000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Covers the git push and link steps that the repository setup capability also handles, but adds Vercel preview deploys and a no-login temporary deploy path.",
-    "tags": []
+    "tags": [],
+    "reason": "Covers the git push and link steps that the repository setup capability also handles, but adds Vercel preview deploys and a no-login temporary deploy path."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.76,
-        "max": 2
+        "points": 0.88,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,14 +150,72 @@
         "signal": "safety",
         "points": 15,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Deploys a project to Vercel as a preview by default, choosing between git push, direct CLI deploy, linking first or a temporary no-login deploy depending on the repository and CLI state.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "eb8b4488348ec8309cf236cc73fa334cd0d4f89753f70d94a8ed16bf173c5951",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "6e804164e2218904491c4f3823d84d4a3fae1d5452a916b6c48822f485f7b3d5",
   "kind": "skill",
@@ -320,7 +377,12 @@
     "body": 2351
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -338,14 +400,6 @@
       "line": 167
     }
   ],
-  "itemLastCommit": "2026-10-27",
-  "summary": {
-    "text": "Deploys a project to Vercel as a preview by default, choosing between git push, direct CLI deploy, linking first or a temporary no-login deploy depending on the repository and CLI state.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "eb8b4488348ec8309cf236cc73fa334cd0d4f89753f70d94a8ed16bf173c5951",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -369,6 +423,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs a shell, global npm install, browser login and possibly escalated network access, which goes beyond a plain deploy."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:38:24.134Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain procedural steps, but it leans on heavy emphasis such as bolded Do NOT and Never lines and repeated always rules. It also carries Codex-specific sandbox escalation notes that read as older workaround habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description and Always deploy as preview rule conflict with the temporary deploy step, which goes to a production URL, and with git pushes to the production branch. Team selection is otherwise handled consistently."
+      },
+      "earnsContext": {
+        "answer": "partly"
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases like deploy my app and create a preview deployment. The body adds specific Vercel CLI linking and fallback procedures an agent would not reliably apply unaided."
       }
     }
   }

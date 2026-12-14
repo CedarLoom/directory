@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.amelnagdy.delegate-skills.skills.aider-delegate",
   "name": "aider-delegate",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7650147?u=321ba9f301c4e47270a101bf729434ca1ea020fa&v=4",
+  "itemLastCommit": "2026-12-02",
   "popularity": [
     {
       "signal": "stars",
@@ -34,16 +35,24 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0,
-    "adoption": 240,
+    "starTrend": 0.04,
+    "starsGained30d": 0,
+    "adoption": 260,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
     "descriptionLength": 788,
     "bodyLines": 194,
     "licenseField": true,
-    "metadataTokens": 346,
+    "noDatedModels": true,
+    "listingTokens": 201,
     "bodyTokens": 2683,
+    "whenToUse": true,
+    "exampleBlocks": 2,
+    "stepCount": 9,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 3600,
     "testsShipped": false,
     "readMinutes": 46,
     "toolClasses": 0
@@ -71,45 +80,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 4.71,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.13,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.21,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -123,38 +127,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 0.54,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.66,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -165,13 +164,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "da86e4b23087d83e88f29f3eed580cd0e967fa0a56fd114bceed8c5013295f9d",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "462ef39f02c4f7c4af3dc949d90faa91ccbc7d44815db26ea497387a9bd21a30",
   "kind": "skill",
@@ -295,7 +353,12 @@
     "body": 2683
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 1,
     "references": 4,
@@ -307,14 +370,6 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-02",
-  "summary": {
-    "text": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "da86e4b23087d83e88f29f3eed580cd0e967fa0a56fd114bceed8c5013295f9d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -338,6 +393,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It needs a shell to run the Aider CLI and git and file reading to review the diff, which its task requires."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:50:53.059Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with no role-play or step crutches. The local-model advice to switch to a whole-file edit format treats a weakness that may be dated, and some capitalised DO NOT USE phrasing remains."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, the relay defaults, the commit boundary and the resume rules agree with one another. No step contradicts another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The reference files are split out well. The main file still repeats points such as auto-lint and the file scope not being a security boundary, and the offline and autonomy sections are long."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrasings and the local endpoint case. The body adds Aider-specific knowledge, such as disabling auto-commits and dirty-commits, that an agent would not apply unaided."
       }
     }
   }

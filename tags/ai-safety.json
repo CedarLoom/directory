@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "items": [
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -7,7 +7,7 @@
       "name": "reins",
       "owner": "pegasi-ai",
       "repo": "reins",
-      "score": 80.72,
+      "score": 78.29,
       "stars": 392,
       "licenseClass": "permissive",
       "fit": "may-conflict",
@@ -32,7 +32,10 @@
         "openclaw-security"
       ],
       "summary": "This plugin monitors and controls agent actions by blocking dangerous commands and requiring human approval for high impact operations.",
-      "fitReason": "Hooks that always run on PreToolUse."
+      "fitReason": "Hooks that always run on PreToolUse.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
@@ -40,7 +43,7 @@
       "name": "agent-flow-bootstrap",
       "owner": "Cygnux-Labs",
       "repo": "Tracekit",
-      "score": 80.65,
+      "score": 74.32,
       "stars": 1013,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -71,7 +74,13 @@
         "transparency-log"
       ],
       "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
-      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -79,7 +88,7 @@
       "name": "agent-flow-gardener",
       "owner": "Cygnux-Labs",
       "repo": "Tracekit",
-      "score": 86.75,
+      "score": 67.58,
       "stars": 1013,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -110,7 +119,13 @@
         "transparency-log"
       ],
       "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
-      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -118,7 +133,7 @@
       "name": "reins-purple-review",
       "owner": "pegasi-ai",
       "repo": "reins",
-      "score": 80.72,
+      "score": 61.24,
       "stars": 392,
       "licenseClass": "permissive",
       "fit": "may-conflict",
@@ -143,7 +158,13 @@
         "openclaw-security"
       ],
       "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
-      "fitReason": "A skill for review."
+      "fitReason": "A skill for review.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.pegasi-ai.reins.plugin.skills.reins",
@@ -151,7 +172,7 @@
       "name": "reins",
       "owner": "pegasi-ai",
       "repo": "reins",
-      "score": 74,
+      "score": 73.24,
       "stars": 392,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -176,7 +197,12 @@
         "openclaw-security"
       ],
       "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
+      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
+      "agents": [
+        "claude-code",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.shifulegend.claude-ready.skills.claude-ready",
@@ -184,7 +210,7 @@
       "name": "claude-ready",
       "owner": "shifulegend",
       "repo": "claude-ready",
-      "score": 78.66,
+      "score": 62.11,
       "stars": 179,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -209,7 +235,13 @@
         "developer-tools"
       ],
       "summary": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
-      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
+      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
   "name": "agent-context-isolation",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "d07ff4b06b62f43771bc0c927d0211b734d6149e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/227596144?u=45831a4aeddab2e0b1f0ecf93caa395cfc549f5b&v=4",
+  "itemLastCommit": "2026-01-10",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 4000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 310,
     "sentiment": 0.55,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 23,
     "bodyLines": 76,
     "licenseField": false,
-    "metadataTokens": 23,
+    "noDatedModels": true,
+    "listingTokens": 12,
     "bodyTokens": 655,
+    "whenToUse": false,
+    "exampleBlocks": 4,
+    "stepCount": 11,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 530,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,45 +71,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 77.44,
+    "total": 66.85,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 2.19,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.66,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.48,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -114,38 +118,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -156,13 +155,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "e3789d1cc6ba16cebb554fe7da16a413616a1a64cc6047a73037a0d72356e3a2",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
   "instructionHash": "5fd13adde1d1f3475aa50d03905065029afdf90b9d6ccdfa5a916b40bcfe07bd",
   "kind": "skill",
@@ -188,7 +245,12 @@
     "body": 655
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -200,14 +262,6 @@
     "commit": "d07ff4b06b62f43771bc0c927d0211b734d6149e"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-01-10",
-  "summary": {
-    "text": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "e3789d1cc6ba16cebb554fe7da16a413616a1a64cc6047a73037a0d72356e3a2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -231,6 +285,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It uses Task and Bash for listing files and running tests, which fits its task, though Bash is broad."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:05.062Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The rules are mostly plain procedure without model-era hacks. But the heavy RIGHT and WRONG framing and the all-caps Never heading lean on emphatic style that current models do not need."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The file-based coordination, no TaskOutput, and test verification steps agree with one another. The rules do not conflict with each other or with the description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The Why This Matters and Source sections are background filler about past sessions. Some pipeline and monitoring detail could be trimmed or moved to a separate file."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description is only a title and does not say when to use it in task-matching words. The TaskOutput avoidance and file handoff pattern are specific enough to add value beyond general practice."
       }
     }
   }

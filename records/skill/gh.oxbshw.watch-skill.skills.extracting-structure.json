@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.oxbshw.watch-skill.skills.extracting-structure",
   "name": "extracting-structure",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/212214682?u=c6fcf0f9615d9d424c8571ba29c27a0b3da07776&v=4",
+  "itemLastCommit": "2026-09-08",
   "popularity": [
     {
       "signal": "stars",
@@ -39,16 +40,24 @@
   ],
   "signals": {
     "stars": 670,
-    "starTrend": 0,
-    "adoption": 97,
+    "starTrend": 0.02,
+    "starsGained30d": 0,
+    "adoption": 98,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 366,
     "bodyLines": 42,
     "licenseField": true,
-    "metadataTokens": 121,
+    "noDatedModels": true,
+    "listingTokens": 97,
     "bodyTokens": 367,
+    "whenToUse": true,
+    "exampleBlocks": 3,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 2
@@ -81,45 +90,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds deterministic extraction of chapters, bug reports and hook scores from watched videos, which none of the listed capabilities cover.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds deterministic extraction of chapters, bug reports and hook scores from watched videos, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 83.32,
+    "total": 72.46,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 3.26,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 6.03,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 4.23,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -133,38 +137,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.79,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -175,13 +174,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Pulls chapters with timestamps, bug reports with the exact error frame, and scored hook analyses from an already watched video. It answers from the stored index with no extra model calls, so the video must be watched first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "e543ee3b9aa8dd00adbdc25720192e1ff9e1d6c797456de1c47bdffa569d82db",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "d54561bf01887cd8746dd7024abcd272b59f1e680dca9a7105a5ffe261b013bd",
   "kind": "skill",
@@ -239,7 +296,12 @@
     "read",
     "bash"
   ],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -251,14 +313,6 @@
     "commit": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-08",
-  "summary": {
-    "text": "Pulls chapters with timestamps, bug reports with the exact error frame, and scored hook analyses from an already watched video. It answers from the stored index with no extra model calls, so the video must be watched first.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "e543ee3b9aa8dd00adbdc25720192e1ff9e1d6c797456de1c47bdffa569d82db",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -282,6 +336,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "Bash is needed to run the extractor commands, while Read has no clear use in the described tasks."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:55:10.459Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain direct instructions with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The three extractors, their outputs and the watch-first prerequisite agree with each other and with the description. The found false case is handled consistently with the bug report guidance."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The file is short, with no filler, tables or long examples. Each section gives only the command, what it returns and how to present it."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists task-matching phrases such as make chapters and turn this screen recording into a bug report. The body adds tool-specific commands and presentation rules, such as reporting found false as no error and giving per-axis critiques."
       }
     }
   }

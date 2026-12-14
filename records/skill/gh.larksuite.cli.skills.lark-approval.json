@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.larksuite.cli.skills.lark-approval",
   "name": "lark-approval",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T17:51:33Z",
+    "pushedAt": "2026-12-14T07:32:09Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -22,6 +22,7 @@
     "headSha": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/54944174?v=4",
+  "itemLastCommit": "2026-08-27",
   "popularity": [
     {
       "signal": "stars",
@@ -39,15 +40,23 @@
   "signals": {
     "stars": 18000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 1400,
-    "sentiment": 0.7,
+    "sentiment": 0.75,
     "release": true,
     "nameValid": true,
     "descriptionLength": 128,
     "bodyLines": 90,
     "licenseField": false,
-    "metadataTokens": 66,
+    "noDatedModels": true,
+    "listingTokens": 36,
     "bodyTokens": 1069,
+    "whenToUse": true,
+    "exampleBlocks": 1,
+    "stepCount": 7,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 480000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -58,45 +67,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds Lark approval actions beside the GitHub pull request and issue flows, and does not overlap with CedarLoom's repository or review capabilities.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds Lark approval actions beside the GitHub pull request and issue flows, and does not overlap with CedarLoom's repository or review capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 92.2,
+    "total": 88.5,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 4.2,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +114,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,14 +151,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Handles Lark approval workflows, letting an agent list and act on approval tasks, look up instance details, search approval definitions and start native approval instances. It does not create approval definitions or submit third-party approvals.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "8e6260459241684170462e78232d231205b355b84dcda05852d065eacc72d626",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "bbd11ae8f4bffd621f85cb0aaafb9ce0b75d0f7503875a96ddb43b11c53c8c9d",
   "kind": "skill",
@@ -227,7 +284,12 @@
     "body": 1069
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 16,
@@ -239,12 +301,27 @@
     "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-08-27",
-  "summary": {
-    "text": "Handles Lark approval workflows, letting an agent list and act on approval tasks, look up instance details, search approval definitions and start native approval instances. It does not create approval definitions or submit third-party approvals.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "8e6260459241684170462e78232d231205b355b84dcda05852d065eacc72d626",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:40:51.517Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "It relies on a CRITICAL label and repeated MUST and emphatic do not rules, though it has no role play or outdated model workarounds."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The routing rules, retry limits and the lark-task boundary agree with each other and with the description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The procedure is mostly useful, but the retry guidance is repeated across sections and the command table partly duplicates the reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as handling approvals, viewing instances and initiating approvals, and the routing and error handling add knowledge beyond general practice."
+      }
+    }
   }
 }

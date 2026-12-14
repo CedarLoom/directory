@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "items": [
     {
       "id": "gh.alibaba.open-code-review.plugins.open-code-review.claude-code",
@@ -7,12 +7,12 @@
       "name": "open-code-review",
       "owner": "alibaba",
       "repo": "open-code-review",
-      "score": 89.2,
-      "stars": 59346,
+      "score": 86.1,
+      "stars": 59416,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T05:25:26Z",
+      "pushedAt": "2026-12-14T16:24:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -24,7 +24,10 @@
         "repository-level-context"
       ],
       "summary": "This tool performs automated code reviews using a combination of deterministic pipelines and artificial intelligence to provide line level feedback. It evaluates code across multiple programming languages for potential security and logic issues.",
-      "fitReason": "Skills or commands for review."
+      "fitReason": "Skills or commands for review.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.revfactory.harness._.harness",
@@ -32,8 +35,8 @@
       "name": "harness",
       "owner": "revfactory",
       "repo": "harness",
-      "score": 88.12,
-      "stars": 9461,
+      "score": 82.41,
+      "stars": 9464,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -47,7 +50,10 @@
         "harness-engineering"
       ],
       "summary": "Harness generates custom agent teams and domain specific skills for Claude Code projects. It orchestrates complex agent workflows and allows users to evolve their team architecture through feedback.",
-      "fitReason": "It creates and manages agent configurations and workflows to extend the core project automation capabilities."
+      "fitReason": "It creates and manages agent configurations and workflows to extend the core project automation capabilities.",
+      "agents": [
+        "claude-code"
+      ]
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review",
@@ -56,11 +62,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59346,
+      "stars": 59416,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T05:25:26Z",
+      "pushedAt": "2026-12-14T16:24:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -71,8 +77,16 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
-      "fitReason": "A skill for review."
+      "summary": "This skill provides a code review pipeline that analyzes workspace changes, commits, and pull requests to produce line-level findings and impact explanations.",
+      "hotChange24h": 2,
+      "hotRank": 127,
+      "fitReason": "A skill for review.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
@@ -81,11 +95,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59346,
+      "stars": 59416,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T05:25:26Z",
+      "pushedAt": "2026-12-14T16:24:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -97,7 +111,15 @@
         "repository-level-context"
       ],
       "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
-      "fitReason": "A skill for review."
+      "hotChange24h": 1,
+      "hotRank": 409,
+      "fitReason": "A skill for review.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.nevamind-ai.memu",
@@ -105,12 +127,12 @@
       "name": "install-memu",
       "owner": "NevaMind-AI",
       "repo": "memU",
-      "score": 79.3,
-      "stars": 14668,
+      "score": 70.3,
+      "stars": 14671,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T07:40:21Z",
+      "pushedAt": "2026-12-14T07:59:26Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -126,7 +148,13 @@
         "skills"
       ],
       "summary": "Installs or removes the memU long-term memory service for the agent running the skill, by adding a helper package and following the host guide it ships with. The guide wires memory recording and retrieval into that agent.",
-      "fitReason": "It adds cross-session personal memory, which CedarLoom does not provide, and it routes the install through a host-specific guide."
+      "fitReason": "It adds cross-session personal memory, which CedarLoom does not provide, and it routes the install through a host-specific guide.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.revfactory.harness.skills.evolve",
@@ -134,8 +162,8 @@
       "name": "evolve",
       "owner": "revfactory",
       "repo": "harness",
-      "score": 88.12,
-      "stars": 9461,
+      "score": 72.42,
+      "stars": 9464,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -149,7 +177,13 @@
         "harness-engineering"
       ],
       "summary": "Evolves an existing agent harness by collecting feedback and run traces, generalizing them into changes for its agents, skills and orchestrator, and recording each change in a history log.",
-      "fitReason": "It adds feedback-driven tuning of existing agent and skill files with a change history, beside the audit and maintenance passes CedarLoom already runs."
+      "fitReason": "It adds feedback-driven tuning of existing agent and skill files with a change history, beside the audit and maintenance passes CedarLoom already runs.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.revfactory.harness.skills.harness",
@@ -157,8 +191,8 @@
       "name": "harness",
       "owner": "revfactory",
       "repo": "harness",
-      "score": 87,
-      "stars": 9461,
+      "score": 72.95,
+      "stars": 9464,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -172,7 +206,13 @@
         "harness-engineering"
       ],
       "summary": "Designs a domain-specific agent harness for a project, defining specialized agents, the skills they use, and the execution mode for each workflow. It also audits, syncs and maintains an existing harness.",
-      "fitReason": "Shares agent and skill design and maintenance work with the Directory's audit and sync capabilities, and adds a method for choosing workflow, persistent or subagent execution modes."
+      "fitReason": "Shares agent and skill design and maintenance work with the Directory's audit and sync capabilities, and adds a method for choosing workflow, persistent or subagent execution modes.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.cloudflare.skills.skills.agents-sdk",
   "name": "agents-sdk",
   "links": {
@@ -13,12 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:57:28Z",
+    "pushedAt": "2026-12-14T13:20:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
+  "itemLastCommit": "2026-10-27",
   "popularity": [
     {
       "signal": "stars",
@@ -35,7 +36,8 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 390,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 84,
     "bodyLines": 202,
     "licenseField": false,
-    "metadataTokens": 29,
+    "noDatedModels": true,
+    "listingTokens": 24,
     "bodyTokens": 3019,
+    "whenToUse": false,
+    "exampleBlocks": 5,
+    "stepCount": 0,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 150000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -58,45 +67,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Adds working rules to sessions, but its task is Cloudflare Agents SDK guidance rather than the CedarLoom change flow.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds working rules to sessions, but its task is Cloudflare Agents SDK guidance rather than the CedarLoom change flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 86.19,
+    "total": 80.12,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.62,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 8.54,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.73,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -110,38 +114,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.92,
-        "max": 2
+        "points": 0.96,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -152,15 +151,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+  "summary": {
+    "text": "agents-sdk is a skill that guides Claude Code through building, debugging or reviewing Cloudflare Agents SDK apps. It tells the session to prefer fresh Cloudflare docs over memory and lists the doc topics, setup steps and Wrangler configuration gotchas.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "317b3a81c48d2c8c995a1615100d232a75ddf139bc814c1a61d54a54cd29ea07",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
   "instructionHash": "6b9b9277204e27f578146502c9293dbf66bf244d1539d147a42a8bb084e9a7e9",
   "kind": "skill",
   "frontmatterFields": [
@@ -370,7 +427,12 @@
     "body": 3019
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 20,
@@ -379,17 +441,9 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/agents-sdk",
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-27",
-  "summary": {
-    "text": "agents-sdk is a skill that guides Claude Code through building, debugging or reviewing Cloudflare Agents SDK apps. It tells the session to prefer fresh Cloudflare docs over memory and lists the doc topics, setup steps and Wrangler configuration gotchas.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "317b3a81c48d2c8c995a1615100d232a75ddf139bc814c1a61d54a54cd29ea07",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -413,6 +467,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "The text asks for no tool access beyond what its guidance and install checks need."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:48:37.139Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models and asks for retrieval over memory. But it leans on capitalized NOT and Never warnings in the gotchas list, a dated emphasis habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, routing examples, API table and client examples agree with each other. No instruction conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core API table and the agent example are useful. The long retrieval URL table, the capabilities list and the reference index repeat each other and could move to separate files."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the agents package and the build, debug and review tasks, so a matching task would trigger it. Much of the body mostly points to docs rather than adding procedure the agent would not already apply."
       }
     }
   }

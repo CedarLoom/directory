@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "items": [
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code",
@@ -7,12 +7,12 @@
       "name": "context-mode",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.8,
-      "stars": 38725,
+      "score": 70.9,
+      "stars": 40164,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,8 +37,12 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "The Context Mode plugin minimizes the memory usage of coding agents by offloading tool output to a local SQLite database and providing only necessary information to the context window.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
+      "summary": "The plugin manages large tool outputs for coding agents by keeping full data in a local database and sending only the relevant portions to the context window.",
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ]
     },
     {
       "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
@@ -47,11 +51,11 @@
       "owner": "mcp-use",
       "repo": "mcp-use",
       "score": 74,
-      "stars": 11072,
+      "stars": 11074,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T21:47:34Z",
+      "pushedAt": "2026-12-14T19:19:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -77,7 +81,13 @@
         "skills"
       ],
       "summary": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
-      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
+      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -85,12 +95,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 95.2,
-      "stars": 38725,
+      "score": 69.7,
+      "stars": 40164,
       "licenseClass": "source-available",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -116,7 +126,13 @@
         "zed-extension"
       ],
       "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
-      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -124,12 +140,12 @@
       "name": "ctx-doctor",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 90.2,
-      "stars": 38725,
+      "score": 65.43,
+      "stars": 40164,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -155,7 +171,13 @@
         "zed-extension"
       ],
       "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
-      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -163,12 +185,12 @@
       "name": "ctx-stats",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 90.2,
-      "stars": 38725,
+      "score": 65.5,
+      "stars": 40164,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -194,7 +216,13 @@
         "zed-extension"
       ],
       "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
-      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.zebbern.claude-code-guide.skills.academic-paper-reviewer",
@@ -202,8 +230,8 @@
       "name": "academic-paper-reviewer",
       "owner": "zebbern",
       "repo": "claude-code-guide",
-      "score": 89.09,
-      "stars": 4743,
+      "score": 69.81,
+      "stars": 4745,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -233,7 +261,13 @@
         "vscode-extension"
       ],
       "summary": "Simulates academic peer review of a paper across originality, methodology, results and writing, giving a major or minor revision verdict with actionable feedback. Triggers when the user asks to review a paper or simulate peer review.",
-      "fitReason": "A skill for review."
+      "fitReason": "A skill for review.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.zebbern.claude-code-guide.skills.active-directory-attacks",
@@ -242,7 +276,7 @@
       "owner": "zebbern",
       "repo": "claude-code-guide",
       "score": 74,
-      "stars": 4743,
+      "stars": 4745,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -272,7 +306,13 @@
         "vscode-extension"
       ],
       "summary": "Explains offensive techniques against Microsoft Active Directory, including BloodHound and PowerView enumeration, Kerberoasting, DCSync, Golden Ticket forgery and NTLM relay, for red team and penetration testing work.",
-      "fitReason": "Shares no capability with the plugin's session rules, checks or repository tools, and adds offensive Windows domain attack techniques that the plugin does not cover."
+      "fitReason": "Shares no capability with the plugin's session rules, checks or repository tools, and adds offensive Windows domain attack techniques that the plugin does not cover.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     }
   ]
 }

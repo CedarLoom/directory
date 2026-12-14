@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.coldteadotai.abide.skills.abide-compile",
   "name": "abide-compile",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "f68770de8af8bb885f94d513c8989e5bb67e6b7f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/271766966?v=4",
+  "itemLastCommit": "2026-09-18",
   "popularity": [
     {
       "signal": "stars",
@@ -34,7 +35,8 @@
   ],
   "signals": {
     "stars": 640,
-    "starTrend": 0,
+    "starTrend": 0.01,
+    "starsGained30d": 0,
     "adoption": 48,
     "sentiment": 0.6,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 129,
     "bodyLines": 169,
     "licenseField": false,
-    "metadataTokens": 41,
+    "noDatedModels": true,
+    "listingTokens": 36,
     "bodyTokens": 3279,
+    "whenToUse": false,
+    "exampleBlocks": 2,
+    "stepCount": 5,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 4,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -64,45 +73,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input.",
-    "tags": []
+    "tags": [],
+    "reason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 81.56,
+    "total": 69.73,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 5.97,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 3.47,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.6,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -116,38 +120,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.52,
-        "max": 2
+        "points": 0.76,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -158,13 +157,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "27a03a7fba20c264cc45a892ae13226d118f49b7cd9cc8f7a224a42b67e19693",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "f68770de8af8bb885f94d513c8989e5bb67e6b7f",
   "instructionHash": "88582a070eeeb3cbca315529f2e35407dd72d6bfbaa4123ae29934150d3b6c7b",
   "kind": "skill",
@@ -195,7 +252,12 @@
     "body": 3279
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -207,14 +269,6 @@
     "commit": "f68770de8af8bb885f94d513c8989e5bb67e6b7f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-18",
-  "summary": {
-    "text": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "27a03a7fba20c264cc45a892ae13226d118f49b7cd9cc8f7a224a42b67e19693",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -238,6 +292,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "The frontmatter names no tools, so the access it needs to read files and write the rubric cannot be confirmed from the shown text."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:55:26.189Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Plain procedural prose with no role-play, threats or step-by-step crutches. It repeats Never and Do not in places but uses no MUST style capitals."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The lint, phase, scope and bucket rules agree with each other and with the description. The validate until clean step and the calibrate once limit cover different scopes and do not clash."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The long JSON example in step 6 is reference material that could sit in a separate file. Some points about buckets and phases are also repeated across steps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names compiling instruction files into an Abide rubric in words a user would match. The CLI steps and bucket and phase rules are knowledge the agent would not apply as well unaided."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
   "name": "mcp-apps-builder",
   "links": {
@@ -12,12 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T21:47:34Z",
+    "pushedAt": "2026-12-14T19:19:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595"
+    "headSha": "316afb62a88130a2f492a8ff061574cc2072544f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/207005519?v=4",
+  "itemLastCommit": "2026-10-26",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 11000,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 1600,
     "sentiment": 0.7,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 221,
     "bodyLines": 39,
     "licenseField": false,
-    "metadataTokens": 65,
+    "noDatedModels": true,
+    "listingTokens": 60,
     "bodyTokens": 865,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 5,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 36000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -75,45 +84,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself.",
-    "tags": []
+    "tags": [],
+    "reason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 7.74,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 4.2,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -127,38 +131,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -169,14 +168,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
-  "ratedCommit": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595",
+  "summary": {
+    "text": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "70d6cc2c0a8a8f5a4b6c800b806ae28881e68e6909f69b6e8a0184f19a8018c0",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "316afb62a88130a2f492a8ff061574cc2072544f",
   "instructionHash": "427764c3f345c6a8b381175cdb4a4b7f9fca0a68e5b04957235059fca4180af3",
   "kind": "skill",
   "frontmatterFields": [
@@ -200,7 +257,12 @@
     "body": 865
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 7,
@@ -209,17 +271,9 @@
   "copyFrom": {
     "repository": "mcp-use/mcp-use",
     "path": "skills/mcp-apps-builder",
-    "commit": "3e92b854a8ddee2b7a0dcaa25345124d0a21a595"
+    "commit": "316afb62a88130a2f492a8ff061574cc2072544f"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-10-26",
-  "summary": {
-    "text": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "70d6cc2c0a8a8f5a4b6c800b806ae28881e68e6909f69b6e8a0184f19a8018c0",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -243,6 +297,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "The text asks for no explicit tool grants, but it assumes scaffolding, editing and running builds, which is reasonable for its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:42:14.950Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill tells the agent to inspect the installed package and prefer current conventions over old examples. It uses no capitalized shouting, threats, role-play preambles or step-by-step crutches."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The core invariants and guardrails agree on outputSchema, structuredContent, tool ref exports and the View binding rules. The deploy restriction matches the workflow steps."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The main file is compact and pushes long material into separate reference files that are read only when the task needs them. Nothing reads as filler or repetition."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete task triggers such as build, debug, migrate, Views and OAuth. It adds mcp-use specific rules, like View file layout and structured result requirements, that an agent would not apply by default."
       }
     }
   }

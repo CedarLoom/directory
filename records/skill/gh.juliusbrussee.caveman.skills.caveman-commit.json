@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.juliusbrussee.caveman.skills.caveman-commit",
   "name": "caveman-commit",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/104168679?u=54b2493b3221267dc64b709b068565bc757633ba&v=4",
+  "itemLastCommit": "2026-06-01",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 130000,
     "starTrend": 0.04,
+    "starsGained30d": 0,
     "adoption": 7400,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 346,
     "bodyLines": 57,
     "licenseField": false,
-    "metadataTokens": 98,
+    "noDatedModels": true,
+    "listingTokens": 90,
     "bodyTokens": 542,
+    "whenToUse": true,
+    "exampleBlocks": 3,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 470000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -68,45 +77,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Writes commit messages, which the Directory's CedarLoom plugin also handles only as part of its branch and pull request flow, so it is a narrower standalone helper beside that flow.",
-    "tags": []
+    "tags": [],
+    "reason": "Writes commit messages, which the Directory's CedarLoom plugin also handles only as part of its branch and pull request flow, so it is a narrower standalone helper beside that flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 95,
+    "total": 85,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 5.6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 6,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -120,38 +124,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -162,15 +161,73 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "caveman-commit is a skill that writes terse Conventional Commits messages, with a subject line of 50 characters where possible and a body only when the reason is not obvious. It only outputs the message as a code block and does not run git commit, stage files or amend.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "adc30faf8ed01cbd87dcc54a477e9011e79140fa174a7493536179f0bb7215d2",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "41d739573ade2d510093012e3ac3b4da16ce3b97b692b7455d287696c992889b",
   "kind": "skill",
@@ -195,7 +252,12 @@
     "body": 542
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -207,12 +269,27 @@
     "commit": "309834233183478e6fd7800d26e1fbaa6210274e"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-06-01",
-  "summary": {
-    "text": "caveman-commit is a skill that writes terse Conventional Commits messages, with a subject line of 50 characters where possible and a body only when the reason is not obvious. It only outputs the message as a code block and does not run git commit, stage files or amend.",
+  "audit": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "adc30faf8ed01cbd87dcc54a477e9011e79140fa174a7493536179f0bb7215d2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:32:45.580Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain instructions, but it leans on capitalised NEVER headings and a Always and Never block, which is a dated habit. The rules themselves are otherwise written for current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description says it auto-triggers when staging changes, while the Boundaries section says it does not stage files and only outputs a message. The body-skipping rule also sits awkwardly beside the always-include-body rule for breaking changes."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The skill is short and focused, with only two small examples and no long reference material. Nearly every line carries a specific rule."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description lists clear trigger phrases a user would say. Much of the content, such as Conventional Commits types and imperative mood, is general git practice that an agent would already apply well."
+      }
+    }
   }
 }

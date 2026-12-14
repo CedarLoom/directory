@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "items": [
     {
       "id": "gh.galleonlabs.hypergrok-trading-desk._.hypergrok",
@@ -7,12 +7,12 @@
       "name": "hypergrok",
       "owner": "galleonlabs",
       "repo": "hypergrok-trading-desk",
-      "score": 77.1,
-      "stars": 702,
+      "score": 68.13,
+      "stars": 720,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T10:01:17Z",
+      "pushedAt": "2026-12-13T19:02:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,8 +37,12 @@
         "trading-bot",
         "trading-desk"
       ],
-      "summary": "HyperGrok turns AI agents into a structured trading desk for the Hyperliquid platform by assigning specific roles to research, risk assessment, execution and review.",
-      "fitReason": "Skills or commands for review."
+      "summary": "HyperGrok provides a multi-role framework for AI agents to conduct market research and execute trades on the Hyperliquid platform using a ticket-based approval process.",
+      "fitReason": "Skills or commands for review.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code",
@@ -46,12 +50,12 @@
       "name": "context-mode",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 89.8,
-      "stars": 38725,
+      "score": 70.9,
+      "stars": 40164,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -76,8 +80,12 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "The Context Mode plugin minimizes the memory usage of coding agents by offloading tool output to a local SQLite database and providing only necessary information to the context window.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
+      "summary": "The plugin manages large tool outputs for coding agents by keeping full data in a local database and sending only the relevant portions to the context window.",
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ]
     },
     {
       "id": "gh.jaksenc.icon-design.skills.icon-design",
@@ -85,8 +93,8 @@
       "name": "icon-design",
       "owner": "jaksenc",
       "repo": "icon-design",
-      "score": 80.54,
-      "stars": 732,
+      "score": 72.36,
+      "stars": 781,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -103,7 +111,13 @@
         "svg"
       ],
       "summary": "icon-design is a skill for working with existing icon systems or drawing custom icon families, covering host-matched SVGs, audits, alignment fixes and Visual passes.",
-      "fitReason": "Shares the review and audit pattern of CedarLoom's codebase audits and maintenance passes, but adds icon-specific design guidance that CedarLoom does not cover."
+      "fitReason": "Shares the review and audit pattern of CedarLoom's codebase audits and maintenance passes, but adds icon-specific design guidance that CedarLoom does not cover.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -111,12 +125,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 95.2,
-      "stars": 38725,
+      "score": 69.7,
+      "stars": 40164,
       "licenseClass": "source-available",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -142,7 +156,13 @@
         "zed-extension"
       ],
       "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
-      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -150,12 +170,12 @@
       "name": "ctx-doctor",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 90.2,
-      "stars": 38725,
+      "score": 65.43,
+      "stars": 40164,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -181,7 +201,13 @@
         "zed-extension"
       ],
       "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
-      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -189,12 +215,12 @@
       "name": "ctx-stats",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 90.2,
-      "stars": 38725,
+      "score": 65.5,
+      "stars": 40164,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T13:53:39Z",
+      "pushedAt": "2026-12-14T19:32:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -220,7 +246,13 @@
         "zed-extension"
       ],
       "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
-      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
     }
   ]
 }

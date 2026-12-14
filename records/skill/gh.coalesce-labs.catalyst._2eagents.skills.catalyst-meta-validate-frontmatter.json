@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
   "name": "validate-frontmatter",
   "links": {
@@ -20,6 +20,7 @@
     "headSha": "155ba81b448f752036407d67181962f43b1c0b2e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/216886590?v=4",
+  "itemLastCommit": "2026-09-27",
   "popularity": [
     {
       "signal": "stars",
@@ -37,6 +38,7 @@
   "signals": {
     "stars": 20,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 2,
     "sentiment": 0.55,
     "release": true,
@@ -44,8 +46,15 @@
     "descriptionLength": 490,
     "bodyLines": 23,
     "licenseField": false,
-    "metadataTokens": 134,
+    "noDatedModels": true,
+    "listingTokens": 128,
     "bodyTokens": 546,
+    "whenToUse": true,
+    "exampleBlocks": 0,
+    "stepCount": 4,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 0,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -65,45 +74,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter.",
-    "tags": []
+    "tags": [],
+    "reason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 52.35,
+    "total": 48.86,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 0.95,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
-      },
-      {
-        "signal": "adoption",
-        "points": 0.44,
-        "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
+        "signal": "starsGained30d",
         "points": 0,
-        "max": 8
+        "max": 4
+      },
+      {
+        "signal": "itemAge",
+        "points": 0,
+        "max": 6
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -118,37 +122,32 @@
       {
         "signal": "nameValid",
         "points": 0,
-        "max": 4
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.66,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.91,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -159,13 +158,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
+    "model": "claude-sonnet-5-5",
+    "promptVersion": 6,
+    "sourceHash": "75e1ea249ca7f59c8986d6c335047abec090ec6166c43bf715e4fc8a5ab8ceb0",
+    "generatedAt": "2026-12-12T21:30:16.000Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "155ba81b448f752036407d67181962f43b1c0b2e",
   "instructionHash": "2c61c461e2fea405a99c598a07131e1b6d60d711646c309837d5d702fe91bee3",
   "kind": "skill",
@@ -190,7 +247,12 @@
     "body": 546
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 1,
@@ -202,14 +264,6 @@
     "commit": "155ba81b448f752036407d67181962f43b1c0b2e"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-27",
-  "summary": {
-    "text": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "75e1ea249ca7f59c8986d6c335047abec090ec6166c43bf715e4fc8a5ab8ceb0",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
-  },
   "review": {
     "model": "claude-sonnet-5-5",
     "generatedAt": "2026-12-12T21:30:16.000Z",
@@ -233,6 +287,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It needs only file search and edits, with confirmation before changes."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T12:00:28.394Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural steps without all-caps commands, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It is written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The model-only and category prohibitions match across the description and process. The polarity rule and the no-auto-fix rule do not conflict with the steps."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body is compact and delegates the field tables and full catalogue to separate reference files. Nothing reads as filler or repeated material."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as editing a skill or agent and before opening a PR. It adds specific knowledge like the inverted polarity trap and the rule against auto-fixing intent-bearing fields."
       }
     }
   }

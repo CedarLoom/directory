@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.el4cteo.blender-skills.skills.blender-asset-qa",
   "name": "blender-asset-qa",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
+  "itemLastCommit": "2026-12-11",
   "popularity": [
     {
       "signal": "stars",
@@ -38,8 +39,9 @@
     }
   ],
   "signals": {
-    "stars": 5800,
-    "starTrend": 0,
+    "stars": 6000,
+    "starTrend": 0.08,
+    "starsGained30d": 0,
     "adoption": 560,
     "sentiment": 0.55,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 202,
     "bodyLines": 46,
     "licenseField": true,
-    "metadataTokens": 78,
+    "noDatedModels": true,
+    "listingTokens": 55,
     "bodyTokens": 1166,
+    "whenToUse": false,
+    "exampleBlocks": 1,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 2800,
     "testsShipped": false,
     "readMinutes": 50,
     "toolClasses": 0
@@ -77,45 +86,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Blender-specific mesh inspection and render-based visual review that the audit capability does not cover, and points to a separate interchange QA skill for exported files.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Blender-specific mesh inspection and render-based visual review that the audit capability does not cover, and points to a separate interchange QA skill for exported files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 90.5,
+    "total": 71.63,
     "parts": [
       {
-        "signal": "stars",
-        "points": 9.2,
+        "signal": "installs",
+        "points": 4.38,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "stars",
+        "points": 9.25,
+        "max": 10
       },
       {
-        "signal": "adoption",
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
+      },
+      {
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 3.3,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -129,38 +133,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
         "points": 0,
-        "max": 2
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -171,13 +170,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 3,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Reviews a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures. It also produces multi-angle visual checks before delivery.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "177775c1ff832237c31cc73e7c051c466528569120c650b4808b132d6f178a55",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
   "instructionHash": "746f212b1b88c4ca62b6da8f9fc04eefc2c9ef20b834f4142c3af1f12e40db33",
   "kind": "skill",
@@ -230,7 +287,12 @@
     "body": 1166
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 3,
     "references": 0,
@@ -242,14 +304,6 @@
     "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11",
-  "summary": {
-    "text": "Reviews a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures. It also produces multi-angle visual checks before delivery.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "177775c1ff832237c31cc73e7c051c466528569120c650b4808b132d6f178a55",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -273,6 +327,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "The skill runs Blender scripts and may edit the asset when repair is requested, which goes beyond pure inspection."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:46:05.087Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill uses plain procedural guidance with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It also names no past model generations."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Rules on editing, auditing only, open boundaries and skipped checks agree with each other and with the description. Conditional wording such as intentional open sheets keeps the exceptions from conflicting."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The command examples and interpretation rules earn their place. The profile and finding tables are fairly long reference material that could move to a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete defect types like z-fighting, normals and UV problems that a matching task would use. The body adds specific tool invocations, exit codes and profile interpretations that an agent would not apply as well unaided."
       }
     }
   }

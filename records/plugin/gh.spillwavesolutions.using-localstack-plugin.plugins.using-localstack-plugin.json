@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 8,
+  "schemaVersion": 12,
   "id": "gh.spillwavesolutions.using-localstack-plugin.plugins.using-localstack-plugin",
   "name": "using-localstack",
   "links": {
@@ -24,6 +24,7 @@
     "headSha": "33f1b5793ee42e22c620c3dfa6e8a692c4aa1647"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/195786054?v=4",
+  "itemLastCommit": "2026-08-22",
   "popularity": [
     {
       "signal": "stars",
@@ -41,16 +42,24 @@
   "signals": {
     "stars": 3,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 1,
     "sentiment": 0.5,
     "release": true,
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": true,
+    "instructionsRead": true,
+    "noDatedModels": true,
+    "listingTokens": 186,
     "alwaysOnComponents": 5,
     "hasComponents": true,
     "hasEvals": false,
-    "listedOfficialMarketplace": false
+    "listedOfficialMarketplace": false,
+    "readmeInstall": false,
+    "readmeUsage": false,
+    "componentWhenShare": 0.4,
+    "componentExampleShare": 0
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -71,39 +80,29 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "3.2.0"
+      "version": "5.0.0"
     },
-    "total": 64.8,
+    "total": 57.5,
     "parts": [
       {
         "signal": "stars",
         "points": 0,
-        "max": 10
+        "max": 12
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
-      },
-      {
-        "signal": "adoption",
+        "signal": "starsGained30d",
         "points": 0,
-        "max": 6
+        "max": 4
       },
       {
-        "signal": "sentiment",
-        "points": 3,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 6,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -117,8 +116,8 @@
       },
       {
         "signal": "manifestFields",
-        "points": 4.8,
-        "max": 6
+        "points": 3.2,
+        "max": 4
       },
       {
         "signal": "nameValid",
@@ -132,8 +131,13 @@
       },
       {
         "signal": "alwaysOnComponents",
-        "points": 10,
-        "max": 10
+        "points": 7,
+        "max": 7
+      },
+      {
+        "signal": "listingTokens",
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "safety",
@@ -144,13 +148,89 @@
         "signal": "listedOfficialMarketplace",
         "points": 0,
         "max": 5
+      },
+      {
+        "signal": "readmeInstall",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "readmeUsage",
+        "points": 0,
+        "max": 4
+      },
+      {
+        "signal": "componentWhenShare",
+        "points": 2.8,
+        "max": 7
+      },
+      {
+        "signal": "componentExampleShare",
+        "points": 0,
+        "max": 5
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctComponents",
+          "points": 0,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "This plugin enables the use of LocalStack and the local AWS command line tool within the development environment.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 5,
+    "sourceHash": "5692d9872a401880cd4989b270008c06b991e0bf097f9d7a14ba29e1f0d2aa28",
+    "generatedAt": "2026-12-12T09:50:51.589Z"
+  },
+  "changedAt": "2026-12-14",
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:29:36.019Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The files use no capitalised commands, repeated MUST or NEVER, role-play preambles, or threats. They read as plain operational guidance suited to current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The smoke command hardcodes localhost 4566 while the skill says to prefer endpoint injection. The skill calls Lambda core while the smoke command says it is only if enabled."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The main skill is long with some repeated overview material, and the keyword watcher repeats the quick start. Detailed material is correctly split into reference files."
+      },
+      "distinctComponents": {
+        "answer": "no",
+        "reason": "The CI signal agent and the CI plan command both produce CI setup recipes and overlap heavily. The keyword watcher also overlaps with the skill and the CI signal agent."
+      }
+    }
+  },
   "ratedCommit": "33f1b5793ee42e22c620c3dfa6e8a692c4aa1647",
   "flagLines": [],
   "kind": "plugin",
@@ -184,7 +264,10 @@
     "toolClasses": [],
     "agentInheritsAllTools": true
   },
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex"
+  ],
   "dependencies": [],
   "hasEvals": false,
   "sourceKind": "path",
@@ -196,13 +279,5 @@
       "name": "using-localstack-plugin",
       "plugin": "using-localstack"
     }
-  ],
-  "itemLastCommit": "2026-08-22",
-  "summary": {
-    "text": "This plugin enables the use of LocalStack and the local AWS command line tool within the development environment.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "5692d9872a401880cd4989b270008c06b991e0bf097f9d7a14ba29e1f0d2aa28",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
-  }
+  ]
 }

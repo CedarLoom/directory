@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.mattpocock.skills.skills.productivity.wait-what",
   "name": "wait-what",
   "links": {
@@ -13,16 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:10:56Z",
+    "pushedAt": "2026-12-14T16:37:47Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "7dd7987c1ed67ba8703b93955830fc755546ec21"
+    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
+  "itemLastCommit": "2026-09-17",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 350000,
     "starTrend": 0.05,
+    "starsGained30d": 0,
     "adoption": 29000,
     "sentiment": 0.9,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 50,
     "bodyLines": 2,
     "licenseField": false,
-    "metadataTokens": 29,
+    "noDatedModels": true,
+    "listingTokens": 0,
     "bodyTokens": 69,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 0,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 630000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It rewrites an earlier reply for clarity and does not match the listed capabilities, though it could sit beside the audit and session features.",
-    "tags": []
+    "tags": [],
+    "reason": "It rewrites an earlier reply for clarity and does not match the listed capabilities, though it could sit beside the audit and session features."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 90.4,
+    "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
         "points": 0,
-        "max": 5
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 3,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 2,
-        "max": 2
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,8 +150,59 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 0,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "official-marketplace",
@@ -160,7 +210,14 @@
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Restates the last message with added context, in controlled plain English, using the repository's glossary terms. It runs only when the owner invokes it.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "d9af322827beb784deb48b2becdb1e5aaf9109f65cf5363f9ab66904f1129c9f",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "1b429b27c40958f61d99d5529c186cd9c3297b6ceb5f501f6145caca7bca835d",
   "kind": "skill",
@@ -186,7 +243,12 @@
     "body": 69
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 0,
@@ -198,14 +260,6 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-09-17",
-  "summary": {
-    "text": "Restates the last message with added context, in controlled plain English, using the repository's glossary terms. It runs only when the owner invokes it.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "d9af322827beb784deb48b2becdb1e5aaf9109f65cf5363f9ab66904f1129c9f",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -229,6 +283,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It asks for no tools, since its task is only to rewrite a reply."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:30:26.869Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill is a short plain instruction with no capitals, repeated MUST or NEVER, threats, role-play preamble or step-by-step crutches. Its style constraint is a deliberate writing choice rather than a dated habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description says to re-pitch the last message and the body says to re-pitch it with context in the same style. No instruction conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The whole file is two sentences of instruction with no filler, repetition, tables or reference material. Every part sets the re-pitch behaviour."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The phrase that the last message did not land could match a real user complaint, and the style and glossary rules add a specific procedure. The description is vague about when to use it, though."
       }
     }
   }

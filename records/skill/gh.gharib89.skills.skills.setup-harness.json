@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.gharib89.skills.skills.setup-harness",
   "name": "setup-harness",
   "links": {
@@ -10,12 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T16:45:09Z",
+    "pushedAt": "2026-12-14T16:10:12Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4569c22cd127703027f217bb94dbc181cd314660"
+    "headSha": "1be051cbe45d9f5014301ec837c3488b48e6ca6a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/159787687?u=df3a44ce07a9fcfd9c198a5f6b1d8a6ebb014853&v=4",
+  "itemLastCommit": "2026-12-08",
   "popularity": [
     {
       "signal": "stars",
@@ -33,6 +34,7 @@
   "signals": {
     "stars": 0,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.75,
     "release": false,
@@ -40,8 +42,15 @@
     "descriptionLength": 641,
     "bodyLines": 84,
     "licenseField": false,
-    "metadataTokens": 189,
+    "noDatedModels": true,
+    "listingTokens": 0,
     "bodyTokens": 3812,
+    "whenToUse": false,
+    "exampleBlocks": 0,
+    "stepCount": 44,
+    "limits": false,
+    "progressiveDisclosure": true,
+    "installs": 51,
     "testsShipped": false,
     "readMinutes": 27,
     "toolClasses": 0
@@ -53,45 +62,40 @@
   "tags": [],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Overlaps with the capability that sets up a repository with agent instructions and checks, but adds hooks, a check script, a pre-commit runner and cloud session setup.",
-    "tags": []
+    "tags": [],
+    "reason": "Overlaps with the capability that sets up a repository with agent instructions and checks, but adds hooks, a check script, a pre-commit runner and cloud session setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 65.85,
+    "total": 47.12,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 0,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 0,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
-      },
-      {
-        "signal": "adoption",
+        "signal": "starsGained30d",
         "points": 0,
-        "max": 6
+        "max": 4
       },
       {
-        "signal": "sentiment",
-        "points": 4.5,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -105,38 +109,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.11,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 0.24,
-        "max": 2
+        "points": 0.12,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -145,16 +144,74 @@
       },
       {
         "signal": "safety",
-        "points": 25,
+        "points": 20,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 0,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 0,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "4569c22cd127703027f217bb94dbc181cd314660",
+  "summary": {
+    "text": "Sets up a repository's Claude Code agent harness with one check script, a pre-commit runner, linters, formatters, typecheckers, tests and hooks that run them after each edit and at each turn end. It also prepares cloud sessions and pins third-party tools.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "fd41bde8da6561ec3f67b2ae109442db352245c39ba8f9cb3d5394143862a161",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "1be051cbe45d9f5014301ec837c3488b48e6ca6a",
   "instructionHash": "4d93a72b38a66dff1cf258ab28184eb670cf01d4e9f8e13f93ffc217b589f278",
   "kind": "skill",
   "frontmatterFields": [
@@ -321,7 +378,12 @@
     "body": 3812
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 3,
     "references": 0,
@@ -330,17 +392,9 @@
   "copyFrom": {
     "repository": "gharib89/skills",
     "path": "skills/setup-harness",
-    "commit": "4569c22cd127703027f217bb94dbc181cd314660"
+    "commit": "1be051cbe45d9f5014301ec837c3488b48e6ca6a"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-08",
-  "summary": {
-    "text": "Sets up a repository's Claude Code agent harness with one check script, a pre-commit runner, linters, formatters, typecheckers, tests and hooks that run them after each edit and at each turn end. It also prepares cloud sessions and pins third-party tools.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "fd41bde8da6561ec3f67b2ae109442db352245c39ba8f9cb3d5394143862a161",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -364,6 +418,29 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It runs git, curl, python3, npx and claude commands and writes hooks and settings, which is broad but tied to setting up the harness."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T12:02:33.724Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill is plain procedural prose with no capitalised commands, role-play preamble, step by step crutches or named past model generations. Its few uses of Never sit on real constraints rather than being repeated emphasis."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, profile rules, confirm batch and report layout agree with each other and with the description. The cross references are dense but do not conflict."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The body is very long and dense, restating rules across explore, present, confirm and report. Much of the detail is already moved to separate reference files, which keeps it from being worse."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as setting up a check entry point, hooks and a cloud setup that a task would match. It adds a specific multi step procedure with pinned tools and proofs that an agent would not apply unprompted."
       }
     }
   }

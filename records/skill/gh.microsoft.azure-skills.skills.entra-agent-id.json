@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.microsoft.azure-skills.skills.entra-agent-id",
   "name": "entra-agent-id",
   "links": {
@@ -23,6 +23,7 @@
     "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "itemLastCommit": "2026-07-28",
   "popularity": [
     {
       "signal": "stars",
@@ -40,6 +41,7 @@
   "signals": {
     "stars": 1700,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
     "release": true,
@@ -47,8 +49,15 @@
     "descriptionLength": 595,
     "bodyLines": 348,
     "licenseField": true,
-    "metadataTokens": 174,
+    "noDatedModels": true,
+    "listingTokens": 153,
     "bodyTokens": 3815,
+    "whenToUse": true,
+    "exampleBlocks": 11,
+    "stepCount": 16,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 660000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -61,45 +70,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "Adds Microsoft Entra agent identity provisioning and token exchange, which the plugin's own capabilities do not cover, while the plugin handles session rules, change review and pull requests.",
-    "tags": []
+    "tags": [],
+    "reason": "Adds Microsoft Entra agent identity provisioning and token exchange, which the plugin's own capabilities do not cover, while the plugin handles session rules, change review and pull requests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 10,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 7.4,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 5.41,
+        "signal": "itemAge",
+        "points": 4.5,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -113,38 +117,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.26,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.82,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.68,
-        "max": 2
+        "points": 0.84,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -155,14 +154,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Skill for creating Microsoft Entra Agent Identity Blueprints, principals and per-instance agent identities through Microsoft Graph, and setting up OAuth token exchange for agents, including the Entra SDK for AgentID sidecar.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "1f92b98ae8f67bffeb3eaaec5c1da8dc36881dab911e993c75e4622923ded85b",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
   "instructionHash": "917fe63e7a08911d951366bdec182fdff74c4fa7252fe44c0dd5fc9e232d89bb",
   "kind": "skill",
@@ -290,7 +347,12 @@
     "body": 3815
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 6,
@@ -302,14 +364,6 @@
     "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-07-28",
-  "summary": {
-    "text": "Skill for creating Microsoft Entra Agent Identity Blueprints, principals and per-instance agent identities through Microsoft Graph, and setting up OAuth token exchange for agents, including the Entra SDK for AgentID sidecar.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "1f92b98ae8f67bffeb3eaaec5c1da8dc36881dab911e993c75e4622923ded85b",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -333,6 +387,28 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "The Graph scopes and the documentation search tool match the provisioning task, and the skill does not ask for broader access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:52:09.861Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Relies on emphatic MUST and NEVER wording, bold warnings and a Mandatory label, though it has no role-play preamble or step-by-step crutches. Most content is API facts that current models need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "It says Azure CLI tokens are hard rejected and never to use them, yet the workflow calls az for the user id and az for admin consent. The auth section also says Connect-MgGraph while the code uses client credentials, which is confusing."
+      },
+      "earnsContext": {
+        "answer": "partly"
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as Agent Identity Blueprint, fmi path token exchange and agent OBO. It adds non-obvious procedure, including the mandatory BlueprintPrincipal step, sponsor rules and the two-step token exchange."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.intellectronica.agent-skills.skills.notion-api",
   "name": "notion-api",
   "links": {
@@ -18,6 +18,7 @@
     "headSha": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/46264?u=a843173bc4b1407395eb556f6bcc4559be54e0d5&v=4",
+  "itemLastCommit": "2026-01-28",
   "popularity": [
     {
       "signal": "stars",
@@ -35,6 +36,7 @@
   "signals": {
     "stars": 310,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.65,
     "release": false,
@@ -42,8 +44,15 @@
     "descriptionLength": 394,
     "bodyLines": 487,
     "licenseField": false,
-    "metadataTokens": 109,
+    "noDatedModels": true,
+    "listingTokens": 101,
     "bodyTokens": 3557,
+    "whenToUse": true,
+    "exampleBlocks": 26,
+    "stepCount": 17,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 120000,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -57,45 +66,40 @@
   ],
   "cedarloomFit": {
     "label": "overlaps",
-    "reason": "Sits beside the owner's repository tooling; it adds Notion access that CedarLoom does not provide, and its confirmation step resembles the owner-approval rule.",
-    "tags": []
+    "tags": [],
+    "reason": "Sits beside the owner's repository tooling; it adds Notion access that CedarLoom does not provide, and its confirmation step resembles the owner-approval rule."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 72.19,
+    "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 9.33,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 4.91,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
-        "points": 2.87,
+        "signal": "itemAge",
+        "points": 3,
         "max": 6
-      },
-      {
-        "signal": "sentiment",
-        "points": 3.9,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 4,
-        "max": 8
       },
       {
         "signal": "recentCommits",
         "points": 0,
-        "max": 4
+        "max": 3
       },
       {
         "signal": "release",
@@ -109,38 +113,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.91,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 1.6,
-        "max": 2
+        "points": 0.8,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -151,14 +150,72 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "changedAt": "2026-12-12",
+  "summary": {
+    "text": "Notion API skill that teaches Claude to read, create, update and delete Notion pages, databases and blocks through direct REST calls with curl and jq. It covers authentication, endpoints, pagination, rate limits and request size limits, and asks for confirmation before changes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 6,
+    "sourceHash": "19645a04926d0f7ee1965a38921d809d1396a3c7d765eea1023701022eeea629",
+    "generatedAt": "2026-12-12T20:26:02.483Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8",
   "instructionHash": "f3d49c0cbd99674bffb22bb3ac749cce27a9f989844230828e9a770101d475e9",
   "kind": "skill",
@@ -684,7 +741,12 @@
     "body": 3557
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 0,
     "references": 4,
@@ -696,14 +758,6 @@
     "commit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-01-28",
-  "summary": {
-    "text": "Notion API skill that teaches Claude to read, create, update and delete Notion pages, databases and blocks through direct REST calls with curl and jq. It covers authentication, endpoints, pagination, rate limits and request size limits, and asks for confirmation before changes.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "19645a04926d0f7ee1965a38921d809d1396a3c7d765eea1023701022eeea629",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T20:26:02.483Z",
@@ -727,6 +781,28 @@
       "toolAccess": {
         "answer": "partly",
         "reason": "It needs Bash with curl and jq plus the Notion token, which fits its task but grants broad write access to the workspace."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:57:02.281Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Uses capitalized IMPORTANT labels and repeated bold emphasis for confirmations, which older models needed. Most content is otherwise plain procedure without role-play or step-by-step crutches."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The error table, request size table and full endpoint examples are long and could move to reference files. Some content such as the rate limit and error code tables is general reference material the agent rarely needs in context."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the task types well, but much of the body restates general REST and Notion API practice. Its Notion-specific details such as version header and data source parents add some value."
       }
     }
   }

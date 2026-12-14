@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.dboeckli.ai-agent-skills._2eagents.skills.project-references",
   "name": "project-references",
   "links": {
@@ -19,6 +19,7 @@
     "headSha": "da1a3bacb555a1ebabf1447287bf9b582b1a2028"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4686788?u=cc37ceb94f4da987dd9fb3fdfe02bc7c5b6cb317&v=4",
+  "itemLastCommit": "2026-11-27",
   "popularity": [
     {
       "signal": "stars",
@@ -36,6 +37,7 @@
   "signals": {
     "stars": 1,
     "starTrend": 0,
+    "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
     "release": false,
@@ -43,8 +45,15 @@
     "descriptionLength": 746,
     "bodyLines": 238,
     "licenseField": false,
-    "metadataTokens": 197,
+    "noDatedModels": true,
+    "listingTokens": 191,
     "bodyTokens": 2113,
+    "whenToUse": true,
+    "exampleBlocks": 10,
+    "stepCount": 26,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 13000,
     "testsShipped": false,
     "readMinutes": 24,
     "toolClasses": 0
@@ -64,45 +73,40 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It searches local reference repositories and lists workflow triggers, which the Directory capabilities do not cover beside repository setup and audits.",
-    "tags": []
+    "tags": [],
+    "reason": "It searches local reference repositories and lists workflow triggers, which the Directory capabilities do not cover beside repository setup and audits."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
-    "total": 69.51,
+    "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.4,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 0,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 4,
-        "max": 8
-      },
-      {
-        "signal": "adoption",
+        "signal": "starsGained30d",
         "points": 0,
-        "max": 6
+        "max": 4
       },
       {
-        "signal": "sentiment",
-        "points": 3,
+        "signal": "itemAge",
+        "points": 6,
         "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
       },
       {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -116,38 +120,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
-        "points": 0,
+        "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 2.03,
-        "max": 3
+        "signal": "listingTokens",
+        "points": 0.7,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 0.48,
-        "max": 2
+        "points": 0.24,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -158,13 +157,71 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-13",
+  "summary": {
+    "text": "Looks up conventions and implementations in locally cloned reference repositories of your own GitHub projects, clones or pulls them through scripts, and lists GitHub Actions triggers across them.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 5,
+    "sourceHash": "fbe90c26322809d05b9cf091e04d10bed85d5947cd5000e892c34f6e5b4b1ecc",
+    "generatedAt": "2026-12-12T16:53:31.190Z"
+  },
+  "changedAt": "2026-12-14",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "74bdad45848ddb6a61b69e27f2378781fd62c163085229646b6e0509417dec71",
   "kind": "skill",
@@ -270,7 +327,12 @@
     "body": 2113
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 3,
     "references": 1,
@@ -282,14 +344,6 @@
     "commit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-11-27",
-  "summary": {
-    "text": "Looks up conventions and implementations in locally cloned reference repositories of your own GitHub projects, clones or pulls them through scripts, and lists GitHub Actions triggers across them.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "fbe90c26322809d05b9cf091e04d10bed85d5947cd5000e892c34f6e5b4b1ecc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
     "model": "claude-haiku-5-5",
     "generatedAt": "2026-12-12T16:53:31.190Z",
@@ -313,6 +367,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It needs shell, git and gh access for cloning, pulling and searching, which matches the reference lookup task without edits to the reference projects."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T12:02:12.369Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain instructions without role-play or step-by-step crutches. However it leans on bold emphasis and repeated Never, Do not and Always phrasing that current models do not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Core rules on read-only reference repos and sync-only-on-request agree across sections. Some inconsistencies remain, such as the description asking to look up proactively while Step 2 asks the user first, and garbled script usage lines."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The skill repeats script usage across Steps, Scripts, and Examples, and carries long script documentation inline. The bulk of script detail could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like Helm charts, Docker Compose, and CI setup that match real tasks. It adds the user's own repo family, cited-source convention, and trigger overview script that an agent would not apply on its own."
       }
     }
   }

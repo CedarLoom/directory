@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 17,
   "id": "gh.alibaba.open-code-review.skills.open-code-review",
   "name": "open-code-review",
   "links": {
@@ -12,16 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T05:25:26Z",
+    "pushedAt": "2026-12-14T16:24:34Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.12",
-      "date": "2026-12-12"
+      "tag": "v1.14.13",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "d924178d2637413fbf924d138922a59a778c2c5a"
+    "headSha": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -39,15 +40,23 @@
   "signals": {
     "stars": 59000,
     "starTrend": 0.06,
+    "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
     "descriptionLength": 462,
-    "bodyLines": 212,
+    "bodyLines": 214,
     "licenseField": true,
-    "metadataTokens": 230,
-    "bodyTokens": 3956,
+    "noDatedModels": true,
+    "listingTokens": 120,
+    "bodyTokens": 4029,
+    "whenToUse": true,
+    "exampleBlocks": 5,
+    "stepCount": 13,
+    "limits": true,
+    "progressiveDisclosure": false,
+    "installs": 11000,
     "testsShipped": false,
     "readMinutes": 25,
     "toolClasses": 0
@@ -72,39 +81,34 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "3.3.0"
+      "version": "5.0.0"
     },
     "total": 74,
     "parts": [
+      {
+        "signal": "installs",
+        "points": 6.18,
+        "max": 10
+      },
       {
         "signal": "stars",
         "points": 10,
         "max": 10
       },
       {
-        "signal": "starTrend",
-        "points": 6.4,
-        "max": 8
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
       },
       {
-        "signal": "adoption",
+        "signal": "itemAge",
         "points": 6,
         "max": 6
       },
       {
-        "signal": "sentiment",
-        "points": 5.4,
-        "max": 6
-      },
-      {
-        "signal": "lastPush",
-        "points": 8,
-        "max": 8
-      },
-      {
         "signal": "recentCommits",
-        "points": 4,
-        "max": 4
+        "points": 3,
+        "max": 3
       },
       {
         "signal": "release",
@@ -118,38 +122,33 @@
       },
       {
         "signal": "nameValid",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "descriptionLength",
-        "points": 5,
-        "max": 5
-      },
-      {
-        "signal": "bodyLines",
-        "points": 4,
-        "max": 4
-      },
-      {
-        "signal": "licenseField",
         "points": 2,
         "max": 2
       },
       {
-        "signal": "metadataTokens",
-        "points": 1.7,
-        "max": 3
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 0.93,
+        "max": 1
       },
       {
         "signal": "bodyTokens",
-        "points": 4,
-        "max": 4
+        "points": 2,
+        "max": 2
       },
       {
         "signal": "readMinutes",
-        "points": 0.4,
-        "max": 2
+        "points": 0.2,
+        "max": 1
       },
       {
         "signal": "toolClasses",
@@ -160,15 +159,85 @@
         "signal": "safety",
         "points": 25,
         "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 0,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
+      }
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
+  },
+  "provenance": [
+    "github",
+    "skills-sh"
+  ],
+  "summary": {
+    "text": "This skill provides a code review pipeline that analyzes workspace changes, commits, and pull requests to produce line-level findings and impact explanations.",
+    "model": "gemini-3.1-flash-lite",
+    "promptVersion": 7,
+    "sourceHash": "b5c93d1b3877432f7c4722437944b610a585828dd2eee590f5bac08e3ca44244",
+    "generatedAt": "2026-12-14T19:27:43.722Z"
+  },
+  "changedAt": "2026-12-14",
+  "ratedCommit": "868682e1f1e2203a330e5f1b1ea10741ecfec850",
+  "sinceLastRating": {
+    "commit": "d924178d2637413fbf924d138922a59a778c2c5a",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 4,
+        "removed": 2,
+        "flagged": []
       }
     ]
   },
-  "provenance": [
-    "github"
-  ],
-  "changedAt": "2026-12-13",
-  "ratedCommit": "d924178d2637413fbf924d138922a59a778c2c5a",
-  "instructionHash": "4e483b6a4293e5038a2a1bc4f17412240b0b68a6dee402eca5459d5f0b71b330",
+  "instructionHash": "6959af537aead48cebc9082bc2f627ea68ec410d31a91f9b330ca7a5669f95ee",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -177,8 +246,8 @@
     "compatibility",
     "metadata"
   ],
-  "bodyLines": 212,
-  "words": 2480,
+  "bodyLines": 214,
+  "words": 2512,
   "scriptLines": 248,
   "instructions": {
     "counts": {
@@ -201,30 +270,20 @@
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 156
+        "line": 158
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 215
+        "line": 217
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 221
+        "line": 223
       },
       {
         "type": "url",
-        "path": "SKILL.md",
-        "line": 221
-      },
-      {
-        "type": "command",
-        "path": "SKILL.md",
-        "line": 222
-      },
-      {
-        "type": "command",
         "path": "SKILL.md",
         "line": 223
       },
@@ -234,19 +293,29 @@
         "line": 224
       },
       {
-        "type": "url",
+        "type": "command",
         "path": "SKILL.md",
-        "line": 231
+        "line": 225
       },
       {
-        "type": "url",
+        "type": "command",
         "path": "SKILL.md",
-        "line": 232
+        "line": 226
       },
       {
         "type": "url",
         "path": "SKILL.md",
         "line": 233
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 234
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 235
       },
       {
         "type": "url",
@@ -292,10 +361,15 @@
   },
   "tokens": {
     "metadata": 230,
-    "body": 3956
+    "body": 4029
   },
   "allowedTools": [],
-  "codexSupport": true,
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
   "files": {
     "scripts": 1,
     "references": 0,
@@ -304,51 +378,55 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review",
-    "commit": "d924178d2637413fbf924d138922a59a778c2c5a"
+    "commit": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
   },
   "flagLines": [],
-  "itemLastCommit": "2026-12-11",
-  "sinceLastRating": {
-    "commit": "6bb0753a002fc6277ddb93be8980cba580362eab",
-    "files": [
-      {
-        "path": "SKILL.md",
-        "added": 11,
-        "removed": 9,
-        "flagged": []
-      }
-    ]
-  },
-  "summary": {
-    "text": "Runs OCR's native code review on workspace changes, commits, branch comparisons or GitHub pull requests, using its own configured model provider. It reports line-level findings and explains the behavior and impact of changes, and fixes code only when asked.",
-    "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "af220e57d1405a87cafbad6000ab7b4e4d0fb74436a4679c3fcc6c3306cab4d7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
-  },
   "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "model": "gemini-3.1-flash-lite",
+    "generatedAt": "2026-12-14T19:27:43.722Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It says to use it for native mode or a configured OCR provider, and names the delegate skill for host model use."
+        "reason": "the skill states it is for reviewing workspace changes, commits, and pull requests when the user wants native review modes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering context gathering, running the review command and verifying and reporting findings."
+        "reason": "the skill gives a detailed procedure for gathering context, running the review, and verifying findings."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A table maps user requests to exact command lines for workspace, branch, commit and preview runs."
+        "reason": "the documentation provides specific command examples for common tasks like reviewing a branch or a commit."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names requirements, policy stops, the no blind retry rule and the snapshot cleanup consent rule."
+        "reason": "it names technical limits such as file size constraints, potential LLM connection errors, and requirements for external tools."
       },
       "toolAccess": {
+        "answer": "yes",
+        "reason": "it requires access to the CLI and configured model providers, which are necessary to perform the requested analysis."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "4.0.0",
+    "judgedAt": "2026-12-14T11:37:24.238Z",
+    "answers": {
+      "currentPractice": {
         "answer": "partly",
-        "reason": "It needs shell, GitHub CLI and Python for PR mode, and code edits when fixes are requested, which exceeds read-only review."
+        "reason": "Mostly plain procedural instructions without role-play or step-by-step crutches. Still uses some capitalized labels and repeated Do not and Never phrasing that current models do not need."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, default analysis behavior, fix-only-on-request rule and timeout arithmetic agree with each other. The troubleshooting install steps do not conflict with the no-probe rule."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core workflow earns its place, but the long PR snapshot and cleanup rules, the rule file format and the advanced options list could move to separate reference files. Some passages repeat the same warnings about truncation and analysis."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as reviewing workspace changes, PRs, commits and branches, and it says when to pick this mode over the delegate skill. It adds OCR-specific procedures and flags that an agent would not know by default."
       }
     }
   }
