@@ -1,7 +1,9 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Code, Stack, Text } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
+import { useState } from 'react';
 import type { ItemRecord } from '../data-types.ts';
+import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import { kindPaths } from '../vocabulary.ts';
 import { CopyableCode } from './CopyableCode.tsx';
 import { InstallSection } from './InstallSection.tsx';
@@ -19,18 +21,31 @@ const agents = [
   { name: 'OpenCode', agent: 'opencode' },
 ] as const;
 
-/** The skills CLI command that installs the skill at the rated commit for each agent. */
-function AgentCommands({ name, repository, commit }: { name: string; repository: string; commit: string }) {
+type Agent = (typeof agents)[number]['agent'];
+
+/** The skills CLI command that installs the skill at the rated commit, for the agent chosen above it. */
+function AgentCommand({ name, repository, commit }: { name: string; repository: string; commit: string }) {
   const { t } = useLingui();
-  return agents.map(({ name: agentName, agent }) => (
-    <Stack key={agent} gap={4}>
-      <Text fw={600}>{agentName}</Text>
-      <CopyableCode
-        code={`npx skills add ${repository}@${commit} --skill ${name} -a ${agent}`}
-        label={t({ id: 'item.skillInstallCommand', message: `Command to install ${name} for ${agentName}` })}
+  const [chosen, setChosen] = useState<Agent>(agents[0].agent);
+  return (
+    <Stack gap="xs">
+      <ToggleButtons
+        label={t({ id: 'item.skillInstallAgent', message: 'Agent' })}
+        options={agents.map(({ name: agentName, agent }) => ({ value: agent, label: agentName }))}
+        value={chosen}
+        onSelect={setChosen}
       />
+      {agents
+        .filter(({ agent }) => agent === chosen)
+        .map(({ name: agentName, agent }) => (
+          <CopyableCode
+            key={agent}
+            code={`npx skills add ${repository}@${commit} --skill ${name} -a ${agent}`}
+            label={t({ id: 'item.skillInstallCommand', message: `Command to install ${name} for ${agentName}` })}
+          />
+        ))}
     </Stack>
-  ));
+  );
 }
 
 /** The skill folder at the commit the collector read, and the skills folders of Claude Code to copy it into. */
@@ -57,8 +72,8 @@ function FolderCopy({ name, copyFrom: { repository, path, commit } }: { name: st
 }
 
 /**
- * The skills CLI command for each agent, the plugin that holds the skill where it has a page, then the skill folder at
- * the commit the collector read to copy by hand.
+ * The skills CLI command for the chosen agent, the plugin that holds the skill where it has a page, then the skill
+ * folder at the commit the collector read to copy by hand.
  */
 export function SkillInstall({
   name,
@@ -75,13 +90,13 @@ export function SkillInstall({
     <InstallSection
       note={
         <Trans id="item.skillInstallNote">
-          Each command installs the skill for one agent in the current project, with the skills CLI and Node.js. Add{' '}
-          {global} to install it for every project.
+          The command installs the skill for the chosen agent in the current project, with the skills CLI and Node.js.
+          Add {global} to install it for every project.
         </Trans>
       }
     >
       <Stack gap="md" mt="xs">
-        <AgentCommands name={name} repository={copyFrom.repository} commit={copyFrom.commit} />
+        <AgentCommand name={name} repository={copyFrom.repository} commit={copyFrom.commit} />
         {plugin !== undefined && (
           <Text size="sm" c="dimmed">
             <Trans id="item.skillPluginNote">
