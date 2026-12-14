@@ -62,7 +62,7 @@ test('on a phone an item page shows its install commands before its facts', asyn
   expect(install?.y).toBeLessThan(facts?.y ?? 0);
 });
 
-test('the phone menu closes when the window widens to show the sidebar', async ({ page }) => {
+test('the phone menu closes when the window widens and hands the focus to the sidebar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');
   await hydrated(page);
@@ -73,4 +73,5 @@ test('the phone menu closes when the window widens to show the sidebar', async (
   await page.setViewportSize({ width: 1440, height: 800 });
   await expect(menu).toBeHidden();
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Overview' })).toBeFocused();
 });

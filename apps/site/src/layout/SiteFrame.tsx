@@ -2,7 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { AppShell, Container, Text, useMantineTheme } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { useRouterState } from '@tanstack/react-router';
-import { lazy, type ReactNode, Suspense, useState } from 'react';
+import { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { SiteFooter } from './SiteFooter.tsx';
 import { SiteHeader } from './SiteHeader.tsx';
 import { SiteNav } from './SiteNav.tsx';
@@ -10,12 +10,8 @@ import { SiteNav } from './SiteNav.tsx';
 // The menu dialog's code loads at its first opening, which keeps it out of the bundle every page loads.
 const SiteMenu = lazy(() => import('./SiteMenu.tsx').then(({ SiteMenu: menu }) => ({ default: menu })));
 
-/**
- * Every page: the shared top bar, the sidebar of the Directory's pages, a menu dialog of them on a phone, the page and
- * the footer.
- */
-export function SiteFrame({ children }: { children: ReactNode }) {
-  const { t } = useLingui();
+/** The phone menu's state: open, loaded, closed by a page change or by the sidebar a widened window shows. */
+function usePhoneMenu() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [navOpened, setNavOpened] = useState(false);
   const [menuLoaded, setMenuLoaded] = useState(false);
@@ -29,9 +25,34 @@ export function SiteFrame({ children }: { children: ReactNode }) {
   // The sidebar takes over from the phone menu at `sm`, so a widened window closes it.
   const { breakpoints } = useMantineTheme();
   const sidebarShown = useMediaQuery(`(min-width: ${breakpoints.sm})`);
-  if (navOpened && sidebarShown) setNavOpened(false);
+  const [closedBySidebar, setClosedBySidebar] = useState(false);
+  if (navOpened && sidebarShown) {
+    setNavOpened(false);
+    setClosedBySidebar(true);
+  }
+  // The menu button that the closed menu would return the focus to is hidden there, so the sidebar's link takes it.
+  const sidebar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!closedBySidebar) return;
+    const link =
+      sidebar.current?.querySelector<HTMLElement>('a[aria-current="page"]') ?? sidebar.current?.querySelector('a');
+    link?.focus();
+  }, [closedBySidebar]);
+  const toggleNav = () => {
+    setNavOpened(!navOpened);
+    setClosedBySidebar(false);
+  };
+  return { navOpened, menuLoaded, sidebar, toggleNav, closeNav: () => setNavOpened(false) };
+}
+
+/**
+ * Every page: the shared top bar, the sidebar of the Directory's pages, a menu dialog of them on a phone, the page and
+ * the footer.
+ */
+export function SiteFrame({ children }: { children: ReactNode }) {
+  const { t } = useLingui();
+  const { navOpened, menuLoaded, sidebar, toggleNav, closeNav } = usePhoneMenu();
   const navLabel = t({ id: 'nav.label', message: 'Main' });
-  const closeNav = () => setNavOpened(false);
   return (
     <AppShell
       className="site-frame"
@@ -39,9 +60,9 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       navbar={{ width: 240, breakpoint: 'sm', collapsed: { mobile: true } }}
     >
       <AppShell.Header className="site-header">
-        <SiteHeader navOpened={navOpened} onToggleNav={() => setNavOpened(!navOpened)} />
+        <SiteHeader navOpened={navOpened} onToggleNav={toggleNav} />
       </AppShell.Header>
-      <AppShell.Navbar aria-label={navLabel} className="site-nav" p="sm" visibleFrom="sm">
+      <AppShell.Navbar ref={sidebar} aria-label={navLabel} className="site-nav" p="sm" visibleFrom="sm">
         <SiteNav onNavigate={closeNav} />
       </AppShell.Navbar>
       {menuLoaded && (
