@@ -130,7 +130,7 @@ const judged = z
           max: z
             .number()
             .positive()
-            .refine((max) => Number.isInteger(Math.round(max * 1e6) / 1e4), 'a maximum in hundredths'),
+            .refine((max) => max === Math.round(max * 100) / 100, 'a maximum in hundredths'),
           question: z.string().min(1).describe('The question the model answers with yes, partly or no.'),
         }),
       )
