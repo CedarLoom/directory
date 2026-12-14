@@ -2,8 +2,12 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Burger, Group } from '@mantine/core';
 import { RepoWidget } from './RepoWidget.tsx';
 import { SiteLinks } from './SiteLinks.tsx';
+import { ThemeToggle } from './ThemeToggle.tsx';
 
-/** The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the sites and the repository link. */
+/**
+ * The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the sites, the theme
+ * toggle and the repository link.
+ */
 export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onToggleNav: () => void }) {
   const { t } = useLingui();
   return (
@@ -19,7 +23,8 @@ export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onT
           className="site-nav-toggle"
           aria-label={t({ id: 'nav.menu', message: 'Menu' })}
           aria-expanded={navOpened}
-          aria-controls="site-nav"
+          aria-haspopup="dialog"
+          aria-controls={navOpened ? 'site-menu' : undefined}
         />
         <Anchor href="https://cedarloom.github.io/" className="site-brand">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} />
@@ -34,7 +39,10 @@ export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onT
           <SiteLinks />
         </Group>
       </Group>
-      <RepoWidget facts={import.meta.env.REPO_FACTS ?? {}} />
+      <Group gap="sm" wrap="nowrap">
+        <ThemeToggle />
+        <RepoWidget facts={import.meta.env.REPO_FACTS ?? {}} />
+      </Group>
     </Group>
   );
 }

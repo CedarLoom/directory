@@ -135,9 +135,10 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
 }
 
 /**
- * One item: its name, kind and generated summary, the facts sidebar, then its links, a plugin's install commands and
- * contents or a skill's install commands and instructions, what changed since its last rating, a skill's AI review, why it has its score, the score
- * breakdown and history, a skill's Adapt it prompt, the badge snippet and its related items. On a narrow screen the sidebar follows the summary.
+ * One item: its name, kind and generated summary, then its links, a plugin's install commands and contents or a skill's
+ * install commands and instructions, what changed since its last rating, a skill's AI review, why it has its score, the
+ * score breakdown and history, a skill's Adapt it prompt, the badge snippet and its related items, and the facts
+ * sidebar, which a wide screen shows beside them and a narrow one after them, so the install commands come first.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -152,7 +153,6 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         {record.fromMakers === true && <MakersMark />}
         {record.summary !== undefined && <GeneratedSummary kind={record.kind} summary={record.summary} />}
       </Stack>
-      <ItemFacts record={record} popularity={popularity} rubric={rubric} />
       <Stack gap="lg" className="item-main">
         <Links links={record.links} />
         <Install item={item} />
@@ -173,6 +173,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
           </ExternalLink>
         </Text>
       </Stack>
+      <ItemFacts record={record} popularity={popularity} rubric={rubric} />
     </div>
   );
 }
