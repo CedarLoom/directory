@@ -2,6 +2,7 @@ import { type AuditFile, contentHash, indexFile } from '@directory/contracts';
 import { GraphQLError, parse } from 'graphql';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
+import type { AuditSettings } from './audit-step.ts';
 import { skillAuditText } from './audit-text.ts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { collect } from './collect.ts';
@@ -310,6 +311,7 @@ interface RunOptions {
   /** Collects the body of each GraphQL request. */
   queries?: string[];
   audits?: ReadonlyMap<string, AuditFile>;
+  audit?: AuditSettings;
 }
 
 function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
@@ -350,6 +352,7 @@ async function run(
     slow,
     queries,
     audits = new Map(),
+    audit,
   }: RunOptions = {},
 ) {
   const client = fakeClient(
@@ -377,6 +380,7 @@ async function run(
     excluded,
     previous,
     audits,
+    audit,
     runAt: `${runDate}T${time}Z`,
     summaries,
     log,
@@ -656,6 +660,31 @@ it('scores the judged criteria of an audit of the same text apart from the total
     },
   ]);
   expect([other.audit, other.score.judged]).toEqual([undefined, undefined]);
+});
+
+it('asks the auditor for each skill and plugin text of a local run and scores its answers', async () => {
+  const asked: string[] = [];
+  const audit: AuditSettings = {
+    auditor: ({ kind, judged }) => {
+      asked.push(kind);
+      return Promise.resolve({
+        answers: Object.fromEntries(judged.criteria.map(({ id }) => [id, { answer: 'yes', reason: 'It is short.' }])),
+      });
+    },
+    concurrency: 4,
+    now: () => '2026-11-16T07:00:00.000Z',
+    log: () => undefined,
+  };
+  const { files, audits, auditRun } = await run(fakeWorld(), '2026-11-16', new Map(), { audit });
+  const record = z
+    .object({ score: z.object({ judged: z.object({ total: z.number() }) }) })
+    .parse(JSON.parse(files.get('records/skill/gh.example-org.plugin-0.skills.skill-0.json') ?? '{}'));
+  expect([
+    new Set(asked),
+    audits.size === asked.length,
+    auditRun?.judged === asked.length,
+    record.score.judged.total,
+  ]).toEqual([new Set(['plugin', 'skill']), true, true, 100]);
 });
 
 // One more than the 64 keys a record holds.

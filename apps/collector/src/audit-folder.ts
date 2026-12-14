@@ -19,14 +19,22 @@ export async function auditSettings(asked: boolean, log: (line: string) => void)
   };
 }
 
-/** Writes the audits into the folder as `<kind>/<id>.json` and removes the files of every other item. */
-export async function writeAudits(folder: string, audits: ReadonlyMap<string, AuditFile>): Promise<void> {
+/**
+ * After a run with the audit step, writes its audits into the folder as `<kind>/<id>.json`, removes the files of every
+ * other item and logs what the step did.
+ */
+export async function saveAudits(
+  folder: string,
+  { audits, auditRun }: { audits: ReadonlyMap<string, AuditFile>; auditRun: AuditRun | undefined },
+  log: (line: string) => void,
+): Promise<void> {
+  if (auditRun === undefined) return;
   const files = new Map([...audits].map(([key, audit]) => [`${key}.json`, `${JSON.stringify(audit, null, 2)}\n`]));
   const removed = [...(await readDataFolder(folder)).keys()].filter((path) => !files.has(path));
   await updateDataFolder(folder, { files, removed, dated: new Set() });
-}
-
-export function auditLine({ asked, judged, unjudged, failed, reused, droppedReasons, stopped }: AuditRun): string {
+  const { asked, judged, unjudged, failed, reused, droppedReasons, stopped } = auditRun;
   const end = stopped === undefined ? '' : `, stopped: ${stopped}`;
-  return `audit: ${asked} asked, ${judged} judged, ${unjudged} unjudged, ${failed} failed, ${reused} reused, ${droppedReasons} reasons dropped${end}`;
+  log(
+    `audit: ${asked} asked, ${judged} judged, ${unjudged} unjudged, ${failed} failed, ${reused} reused, ${droppedReasons} reasons dropped${end}`,
+  );
 }
