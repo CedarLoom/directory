@@ -16,6 +16,7 @@ it.each([
   ['a key given twice', '---\nname: a\ndescription: One.\ndescription: Two.\n---\nBody.\n', true],
   ['a repeated instruction line', `---\nname: a\n---\n- ${repeated}\n\n${repeated}\n`, true],
   ['a repeated line in a code block', `---\nname: a\n---\n${repeated}\n\n\`\`\`\n${repeated}\n\`\`\`\n`, false],
+  ['a line repeated in a quoted list', `---\nname: a\n---\n- ${repeated}\n\n> - ${repeated}\n`, false],
   ['a repeated short line or heading', '---\nname: a\n---\n## Example\n- Yes\n## Example\n- Yes\n', false],
   [
     'a repeated lead-in or form field',

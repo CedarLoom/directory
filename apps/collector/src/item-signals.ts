@@ -176,6 +176,13 @@ function componentOf(path: string, format: InstructionFile['format']): Component
   return /(?:^|\/)SKILL\.md$/.test(path) ? 'skill' : 'command';
 }
 
+/** The shares of described and exemplified component files, none while a file went unread, as it could lower either. */
+function componentSharesOf({ instructions, readme }: PluginFacts) {
+  return instructions.complete
+    ? componentShares(componentTexts(instructions.files), readme)
+    : { componentWhenShare: 0, componentExampleShare: 0 };
+}
+
 /** A plugin without a counted component, a mod module, a theme or a workflow is empty. */
 function holdsComponents({ components, themesOrWorkflows, modules }: PluginFacts): boolean {
   return (
@@ -213,7 +220,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       hasEvals: facts.hasEvals,
       listedOfficialMarketplace: listedOfficially(facts.listedIn),
       ...readmeSignals(facts.readme),
-      ...componentShares(componentTexts(files), facts.readme),
+      ...componentSharesOf(facts),
     },
     flags: raised([
       ...hookFlags(hooks),

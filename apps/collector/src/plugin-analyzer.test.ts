@@ -451,7 +451,12 @@ it('runs the skill checks over the plugin skill, agent and command files, a line
 });
 
 it('labels a missing linked file, an unknown tool, a repeated instruction and a retired model in the plugin files', () => {
-  const files = { skills: ['setup/SKILL.md', 'setup/references/guide.md'], agents: ['scout.md'], commands: ['go.md'] };
+  // The listing names references/api/, a folder at its last level, with a slash.
+  const files = {
+    skills: ['setup/SKILL.md', 'setup/references/guide.md', 'setup/references/api/'],
+    agents: ['scout.md'],
+    commands: ['go.md'],
+  };
   const texts = {
     'skills/setup/SKILL.md': `${skillText('allowed-tools: Read\n')}Read [the guide](references/guide.md).\n`,
     'agents/scout.md': skillText('tools: Read\n'),
@@ -469,7 +474,6 @@ it('labels a missing linked file, an unknown tool, a repeated instruction and a 
   expect([
     checks({}),
     checks({ 'commands/go.md': 'Read [the notes](notes/today.md).\n' }),
-    // The listing ends at the folder holding references/, so a folder below it may ship; a file there must be listed.
     checks({ 'skills/setup/SKILL.md': `${skillText('')}Read [the API](references/api/).\n` }),
     checks({ 'skills/setup/SKILL.md': `${skillText('')}Read [the API](references/gone.md).\n` }),
     checks({ 'skills/setup/SKILL.md': `${skillText('')}Read [the API](reference/api/).\n` }),

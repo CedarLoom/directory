@@ -1276,9 +1276,9 @@ function previousInstalls(previous: DataFiles, ids: readonly string[]): number |
 
 const previousLastCommit = z.looseObject({ itemLastCommit: z.iso.date().optional() });
 
-/** The last commit date of the item's published record, kept while GitHub refuses its read. */
-function publishedLastCommit(previous: DataFiles, path: string): string | undefined {
-  const text = previous.get(path);
+/** The last commit date of the item's published record, under its id or an earlier name, kept while GitHub refuses its read. */
+function publishedLastCommit(previous: DataFiles, paths: readonly string[]): string | undefined {
+  const text = paths.map((path) => previous.get(path)).find((found) => found !== undefined);
   return text === undefined ? undefined : previousLastCommit.parse(JSON.parse(text)).itemLastCommit;
 }
 
@@ -1294,11 +1294,16 @@ async function summarizedWithInstalls(
 ) {
   const { client } = reading;
   const failed = new AbortController();
+  const earlier = earlierNames(renames);
   try {
     const [{ records: summarized, run: summaries }, installs] = await Promise.all([
       withLastCommits(client, built, {
         runDate: options.runAt.slice(0, 10),
-        published: ({ kind, id }) => publishedLastCommit(options.previous, `records/${kind}/${id}.json`),
+        published: ({ kind, id, repository }) =>
+          publishedLastCommit(
+            options.previous,
+            idsUnderEveryName(id, repository, earlier).map((name) => `records/${kind}/${name}.json`),
+          ),
       })
         .then((dated) => withRatingChanges(client, dated, { previous: options.previous, renames }))
         .then((rated) => withSummaries(reading, rated, facts, options)),

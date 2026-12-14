@@ -555,6 +555,26 @@ it('labels the unknown plugin.json keys of a plugin and the unknown front matter
   ]);
 });
 
+const linking = (link: string) =>
+  `---\nname: skill-5\ndescription: ${marker}\nallowed-tools: Read\n---\nRead [the API](${link}).\n`;
+
+it('labels a plugin skill that links a missing file, not one that links a folder below the listed levels', async () => {
+  const world = fakeWorld();
+  // The listing reads three levels below skills/, so api/ is the last folder it names and v1/ goes unread.
+  for (const index of [5, 6]) {
+    const files = repositoryOf(world, `example-org/plugin-${index}`).files;
+    files[`skills/skill-${index}/references/api/v1/guide.md`] = marker;
+    files[`skills/skill-${index}/SKILL.md`] = linking(index === 5 ? 'references/api/' : 'references/gone/');
+  }
+  const { files } = await run(world, '2026-11-16', new Map());
+  const record = z.object({ flags: z.array(z.string()) });
+  const missing = (id: string) =>
+    record
+      .parse(JSON.parse(files.get(`records/plugin/gh.example-org.${id}.json`) ?? ''))
+      .flags.includes('missing-file');
+  expect([missing('plugin-5'), missing('plugin-6')]).toEqual([false, true]);
+});
+
 it('counts the files a skill links that its folder ships toward progressive disclosure, not those it lacks', async () => {
   const long = `${'Line.\n'.repeat(201)}Read [a](references/a.md) and [b](references/b.md).`;
   const { files } = await runWithTop({

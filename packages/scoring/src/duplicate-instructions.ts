@@ -3,7 +3,7 @@ import { frontmatterKeys, readFrontmatter } from './frontmatter.ts';
 
 // Short lines, lead-ins and form fields, such as `Use the Bash tool to resolve:`, repeat on purpose in each step.
 const minWords = 8;
-const listMarker = /^(?:>[ \t]*)*(?:[-*+]|\d{1,9}[.)])[ \t]+/;
+const listMarker = /^(?:[-*+]|\d{1,9}[.)])[ \t]+/;
 const sentenceEnd = /[.!]$/;
 const skipped = /^(?:#|\||<!--|---|\*|_|>|\(|\[)/;
 

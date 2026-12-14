@@ -72,14 +72,18 @@ const entries = [
   { path: 'references', type: 'tree' },
   { path: 'references/a.md', type: 'blob' },
   { path: 'references/b.md', type: 'blob' },
+  { path: 'references/deep', type: 'tree' },
 ];
 
-it('needs two links to shipped files for progressive disclosure past 200 body lines, and leaves it out without a folder', () =>
+it('needs two links to listed files for progressive disclosure past 200 body lines, and leaves it out without a folder', () =>
   expect([
     skillFileSignals(longBody('[a](references/a.md) [b](references/b.md)'), 'a', entries).progressiveDisclosure,
     skillFileSignals(longBody('[a](references/a.md) [c](references/c.md)'), 'a', entries).progressiveDisclosure,
+    // A folder, and a file below the listed levels, is no listed file.
+    skillFileSignals(longBody('[a](references/a.md) [d](references/deep/)'), 'a', entries).progressiveDisclosure,
+    skillFileSignals(longBody('[a](references/a.md) [e](references/deep/e.md)'), 'a', entries).progressiveDisclosure,
     'progressiveDisclosure' in skillFileSignals(longBody(''), 'a'),
-  ]).toEqual([true, false, false]));
+  ]).toEqual([true, false, false, false, false]));
 
 it('reads install and usage headings of a README', () =>
   expect([

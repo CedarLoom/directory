@@ -291,14 +291,7 @@ function linksMissingFile(
   const entries = entriesBelow(reads.files.get(location) ?? [], folder);
   return missingFiles(text, entries).some((missing) => {
     const parts = missing.split('/');
-    const level = depth + parts.length;
-    // The listing leaves out folders at its last level, so a name there without an extension in a listed folder may be one.
-    const parent = parts.slice(0, -1).join('/');
-    const maybeFolder =
-      level === listedDepth &&
-      !(parts.at(-1) ?? '').includes('.') &&
-      entries.some((entry) => entry.type === 'tree' && entry.path === parent);
-    return level <= listedDepth && !maybeFolder && !rootNames.has(parts[0] ?? '');
+    return depth + parts.length <= listedDepth && !rootNames.has(parts[0] ?? '');
   });
 }
 

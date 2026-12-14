@@ -108,8 +108,8 @@ export function missingFiles(text: string, entries: readonly FolderEntry[]): str
   return unique(found.filter((parts) => missing(parts, listing)));
 }
 
-/** The paths a SKILL.md names, as `missingFiles` reads them, that its folder ships. */
+/** The paths a SKILL.md names, as `missingFiles` reads them, that its folder's listing holds as files. */
 export function shippedFiles(text: string, entries: readonly FolderEntry[]): string[] {
   const { listing, found } = namedInFolder(text, entries);
-  return unique(found.filter((parts) => parts.length > 0 && !missing(parts, listing)));
+  return unique(found.filter((parts) => listing.get(parts.join('/')) === 'blob'));
 }

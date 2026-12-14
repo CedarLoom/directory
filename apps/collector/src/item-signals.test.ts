@@ -129,17 +129,22 @@ it('labels a high-stakes skill', () =>
   expect(skillAssessment({ ...skillFacts, highStakes: true }, skillFile).flags).toEqual(['high-stakes']));
 
 it.each([
-  [true, true],
-  [false, false],
-])('measures the instruction files of a plugin only when every one was read (%s)', (complete, read) =>
+  [true, true, 1],
+  [false, false, 0],
+])('measures the instruction files of a plugin only when every one was read (%s)', (complete, read, share) =>
   expect(
     pluginAssessment(
       {
         ...emptyPlugin,
         components: { ...emptyPlugin.components, skills: 1 },
-        instructions: { files: [{ path: 'skills/a/SKILL.md', text: 'Use claude-3-opus.' }], complete },
+        instructions: {
+          files: [
+            { path: 'skills/a/SKILL.md', text: '---\ndescription: Use when you ask claude-3-opus.\n---\nAsk.\n' },
+          ],
+          complete,
+        },
       },
       fileSignals,
     ).signals,
-  ).toMatchObject({ instructionsRead: read, noDatedModels: false }),
+  ).toMatchObject({ instructionsRead: read, noDatedModels: false, componentWhenShare: share }),
 );

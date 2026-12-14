@@ -686,9 +686,11 @@ function ContentSignals() {
           "do not use this". A plugin's README, in its folder or else at the repository root, earns points for a heading
           on install, setup or getting started and one on usage, examples, commands or skills. Its skill, agent and
           command files earn the share of them that say when to use them, a command by a description of 20 characters or
-          more, and the share with 2 examples; a plugin without such files gets half a share where its README does the
-          same. The patterns read English and four Chinese phrases, so a description in another language misses when to
-          use.
+          more, or by the description its manifest entry gives, and the share with 2 examples; a plugin without such
+          files gets half a share where its README does the same, and one with a file left unread, by the cap of 100
+          files or a failed read, gets neither share. Progressive disclosure counts links to files the skill folder's
+          listing holds, two levels deep. The patterns read English and four Chinese phrases, so a description in
+          another language misses when to use.
         </Trans>
       </Text>
     </>
