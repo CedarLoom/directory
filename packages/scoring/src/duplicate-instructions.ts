@@ -7,7 +7,7 @@ const listMarker = /^(?:[-*+]|\d{1,9}[.)])[ \t]+/;
 const sentenceEnd = /[.!]$/;
 const skipped = /^(?:#|\||<!--|---|\*|_|>|\(|\[)/;
 
-/** The text of an instruction sentence, without its list marker and blanks, or undefined for any other line. */
+/** The text of an instruction line, without its list marker and blanks, or undefined for any other line. */
 function instruction(line: string): string | undefined {
   const text = line.trim().replace(listMarker, '').replace(/\s+/g, ' ');
   if (skipped.test(text) || !sentenceEnd.test(text) || text.split(' ').length < minWords) return undefined;
@@ -16,7 +16,7 @@ function instruction(line: string): string | undefined {
 
 /**
  * Whether the frontmatter gives a key twice, of which a host may read either, or the body gives the same instruction
- * sentence twice outside code, which raises the `duplicate-instruction` flag.
+ * line twice outside code, which raises the `duplicate-instruction` flag.
  */
 export function duplicatesInstructions(text: string): boolean {
   const keys = frontmatterKeys(text);

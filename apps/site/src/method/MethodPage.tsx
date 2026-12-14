@@ -653,12 +653,12 @@ function FileLabels() {
         as its author may mean that folder. An unknown tool: allowed-tools or an agent's tools names a tool that neither
         Claude Code, OpenCode, Gemini CLI nor Antigravity defines, under its current or an earlier name, Antigravity by
         the tools its documentation names; an MCP tool counts as defined. A duplicate instruction: a frontmatter key is
-        given twice, so a host may read either value, or an instruction sentence of eight words or more, ending in a
-        full stop or an exclamation mark, appears twice outside code, list markers aside; headings, table rows, quotes
-        and lines that start with emphasis or a bracket do not count. A retired model: a file names, in its exact
-        lowercase form, a model ID that Anthropic, OpenAI or Google no longer serves, by their deprecation pages, other
-        than a family name that also names newer models or a variable, such as gpt-5 or o3; a plugin's skill, agent and
-        command files and a skill's scripts count too.
+        given twice, so a host may read either value, or an instruction line of eight words or more, ending in a full
+        stop or an exclamation mark, appears twice outside code, list markers aside; headings, table rows, quotes and
+        lines that start with emphasis or a bracket do not count. A retired model: a file names, in its exact lowercase
+        form, a model ID that Anthropic, OpenAI or Google no longer serves, by their deprecation pages, other than a
+        family name that also names newer models or a variable, such as gpt-5 or o3; a plugin's skill, agent and command
+        files and a skill's scripts count too.
       </Trans>
     </Text>
   );
