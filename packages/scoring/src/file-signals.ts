@@ -1,7 +1,7 @@
 import { versionLabel } from '@directory/contracts';
 import { z } from 'zod';
 import { namesDatedModel } from './dated-models.ts';
-import { bodyLines, readFrontmatter, textField, tokenEstimate } from './frontmatter.ts';
+import { bodyLines, listingTokens, readFrontmatter, textField, tokenEstimate } from './frontmatter.ts';
 import { isLicenseValue } from './license-value.ts';
 
 const kebabCase = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -16,15 +16,14 @@ export function skillFileSignals(text: string, folderName: string | undefined) {
   const frontmatter = readFrontmatter(text);
   const declaredName = textField(frontmatter, 'name');
   const declaredLicense = textField(frontmatter, 'license');
-  const tokens = tokenEstimate(frontmatter);
   return {
     nameValid: validName(declaredName) && (folderName === undefined || declaredName === folderName),
     descriptionLength: textField(frontmatter, 'description')?.length ?? 0,
     bodyLines: bodyLines(frontmatter),
     licenseField: declaredLicense !== undefined && isLicenseValue(declaredLicense),
     noDatedModels: !namesDatedModel(text),
-    metadataTokens: tokens.metadata,
-    bodyTokens: tokens.body,
+    listingTokens: listingTokens(frontmatter, 'skill'),
+    bodyTokens: tokenEstimate(frontmatter).body,
   };
 }
 

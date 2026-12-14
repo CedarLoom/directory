@@ -2056,7 +2056,7 @@ const expectedScores = [
       noDatedModels: true,
       instructionsRead: true,
       alwaysOnComponents: 3,
-      metadataTokens: 72,
+      listingTokens: 34,
       hasComponents: true,
       hasEvals: true,
       listedOfficialMarketplace: true,
@@ -2087,7 +2087,7 @@ const expectedScores = [
       bodyLines: 3,
       licenseField: true,
       noDatedModels: true,
-      metadataTokens: 38,
+      listingTokens: 17,
       bodyTokens: 18,
       testsShipped: false,
       readMinutes: 1,
@@ -2222,8 +2222,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '4.0.0', total: 55 },
-        { date: '2027-02-10', rubric: '4.0.0', total: 53 },
+        { date: '2026-11-16', rubric: '4.1.0', total: 55 },
+        { date: '2027-02-10', rubric: '4.1.0', total: 53 },
       ],
     },
   });
@@ -2244,7 +2244,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
     schemaVersions: { marketplace: 2, plugin: 11, skill: 16 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '4.0.0', skill: '4.0.0' },
+    rubricVersions: { marketplace: '1.1.0', plugin: '4.1.0', skill: '4.1.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },

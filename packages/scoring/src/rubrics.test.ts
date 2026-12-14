@@ -1,7 +1,10 @@
+import { rubricFile } from '@directory/contracts';
 import { expect, it } from 'vitest';
 import hook from '../../../rubrics/hook/1.0.0.json' with { type: 'json' };
 import lock from '../../../rubrics/lock.json' with { type: 'json' };
-import { lockedRubrics } from './rubrics.ts';
+import plugin410 from '../../../rubrics/plugin/4.1.0.json' with { type: 'json' };
+import skill410 from '../../../rubrics/skill/4.1.0.json' with { type: 'json' };
+import { judgesAlike, lockedRubrics } from './rubrics.ts';
 
 const released = { 'hook/1.0.0.json': hook };
 const hookLock = { 'hook/1.0.0.json': lock['hook/1.0.0.json'] };
@@ -26,3 +29,12 @@ it('refuses a rubric filed under another version', () =>
   expect(() => lockedRubrics({ 'hook/1.1.0.json': hook }, { 'hook/1.1.0.json': hookLock['hook/1.0.0.json'] })).toThrow(
     'rubrics/hook/1.1.0.json holds another kind or version',
   ));
+
+it.each([
+  ['the same version', 'skill', '4.1.0', true],
+  ['a version with the same judged criteria and model', 'skill', '4.0.0', true],
+  ['a version without judged criteria', 'skill', '3.4.0', false],
+  ['a version that is not released', 'plugin', '4.0.1', false],
+] as const)('takes an audit of %s as one of the current rubric', (_case, kind, version, alike) =>
+  expect(judgesAlike(rubricFile.parse(kind === 'skill' ? skill410 : plugin410), version)).toBe(alike),
+);

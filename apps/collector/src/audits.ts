@@ -1,5 +1,5 @@
 import { type AuditFile, auditFile, contentHash, type ItemAudit } from '@directory/contracts';
-import { currentRubric } from '@directory/scoring';
+import { currentRubric, judgesAlike } from '@directory/scoring';
 import type { ItemRecord } from './records.ts';
 
 /**
@@ -19,7 +19,7 @@ export function parseAudits(files: ReadonlyMap<string, string>): Map<string, Aud
   );
 }
 
-/** The audit that judged the record's text under its current rubric with that rubric's model, else undefined. */
+/** The audit that judged the record's text under its current rubric's judged criteria and model, else undefined. */
 export function currentAudit(
   { kind, id, auditText }: Pick<ItemRecord, 'kind' | 'id' | 'auditText'>,
   audits: ReadonlyMap<string, AuditFile>,
@@ -28,7 +28,7 @@ export function currentAudit(
   const rubric = currentRubric(kind);
   if (audit === undefined || rubric.schemaVersion !== 4) return undefined;
   const current =
-    audit.rubricVersion === rubric.version &&
+    judgesAlike(rubric, audit.rubricVersion) &&
     audit.model === rubric.judged.model &&
     audit.inputHash === contentHash(auditText);
   return current ? audit : undefined;

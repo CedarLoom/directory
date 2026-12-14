@@ -71,7 +71,7 @@ it('gives each signal its points', () =>
     { signal: 'bodyLines', points: 4, max: 4 },
     { signal: 'licenseField', points: 2, max: 2 },
     { signal: 'noDatedModels', points: 2, max: 2 },
-    { signal: 'metadataTokens', points: 2.4, max: 3 },
+    { signal: 'listingTokens', points: 2.4, max: 3 },
     { signal: 'bodyTokens', points: 3.68, max: 4 },
     { signal: 'readMinutes', points: 1.84, max: 2 },
     { signal: 'toolClasses', points: 0.67, max: 1 },
@@ -182,9 +182,9 @@ describe('scores the model-judged criteria apart from the total', () => {
     earnsContext: { answer: 'no' },
     distinctUse: { answer: 'yes' },
   } as const;
-  const audit = { model: 'claude-haiku-5-5', rubricVersion: '4.0.0', answers };
+  const audit = { model: 'claude-haiku-5-5', answers };
 
-  it('of an audit of the current rubric and model', () =>
+  it('of an audit by the model of the rubric', () =>
     expect(scored({ ...skill, audit })).toMatchObject({
       total: 85.73,
       judged: {
@@ -199,8 +199,6 @@ describe('scores the model-judged criteria apart from the total', () => {
       },
     }));
 
-  it.each([
-    ['another rubric version', { ...audit, rubricVersion: '3.4.0' }],
-    ['another model', { ...audit, model: 'claude-sonnet-5-5' }],
-  ])('and not of %s', (_case, other) => expect(scored({ ...skill, audit: other }).judged).toBeUndefined());
+  it('and not of another model', () =>
+    expect(scored({ ...skill, audit: { ...audit, model: 'claude-sonnet-5-5' } }).judged).toBeUndefined());
 });
