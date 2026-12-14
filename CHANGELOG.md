@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.14.0](https://github.com/CedarLoom/directory/compare/v0.13.0...v0.14.0) (2026-12-14)
+
+
+### Features
+
+* **scoring:** rubric 4.1.0 scores the per-turn listing of skills and plugins ([#322](https://github.com/CedarLoom/directory/issues/322)) ([f0a2816](https://github.com/CedarLoom/directory/commit/f0a281689f7abf8576f495bcbbe4c27bd64b7d2f))
+* **scoring:** rubric 5.0.0 with content signals and labels for missing files, unknown tools, duplicates and retired models ([#325](https://github.com/CedarLoom/directory/issues/325)) ([fa6ea87](https://github.com/CedarLoom/directory/commit/fa6ea87d9e4775f484ff039056ddd936fa2e8ad2))
+* **site:** add a front page search, link the data for agents, trim the cards and add method contents ([#319](https://github.com/CedarLoom/directory/issues/319)) ([3e74c78](https://github.com/CedarLoom/directory/commit/3e74c787085065266a3b53d1e84e9b615ced0444))
+* **site:** add a theme toggle, a phone menu dialog and install-first item pages ([#318](https://github.com/CedarLoom/directory/issues/318)) ([fd684d1](https://github.com/CedarLoom/directory/commit/fd684d1ad9874dab9e2fa693adfe433778f2c32c))
+
+
+### Bug Fixes
+
+* **collector:** ask once more for an audit whose reasons break the summary rules ([#327](https://github.com/CedarLoom/directory/issues/327)) ([f0b8951](https://github.com/CedarLoom/directory/commit/f0b895120b63fc78751f36c2fb61ffbbf089ead0))
+* **site:** show the active filter count with Clear filters, explain invalid bounds and switch the skill install host ([#323](https://github.com/CedarLoom/directory/issues/323)) ([249a222](https://github.com/CedarLoom/directory/commit/249a22228730e6cd46fe7616188438af18f6cf6b))
+
 ## [0.13.0](https://github.com/CedarLoom/directory/compare/v0.12.0...v0.13.0) (2026-12-14)
 
 
