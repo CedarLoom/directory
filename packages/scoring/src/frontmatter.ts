@@ -160,21 +160,20 @@ export function tokenEstimate({ metadataLength, body }: Frontmatter): { metadata
 
 // The YAML 1.2 core schema's spellings of true.
 const yamlTrue = /^(?:true|True|TRUE)$/;
-// Claude Code cuts the description with `when_to_use` appended at this length: https://code.claude.com/docs/en/skills
+// Claude Code cuts a skill's description with `when_to_use` appended at this length: https://code.claude.com/docs/en/skills
 const listedDescriptionCap = 1536;
 
 /**
- * The tokens of the name and description a host lists in every turn so the model can pick the file, `when_to_use`
- * appended to the description; none for a file with `disable-model-invocation: true`, which only the user starts.
+ * The tokens of the name and description a host lists in every turn so the model can pick the file. A skill or command
+ * file appends `when_to_use` to its description, cut at Claude Code's cap, and lists nothing with
+ * `disable-model-invocation: true`, as only the user starts it; an agent file lists its whole description.
  */
-export function listingTokens(frontmatter: Frontmatter): number {
+export function listingTokens(frontmatter: Frontmatter, format: 'skill' | 'agent'): number {
+  const length = (key: string) => textField(frontmatter, key)?.length ?? 0;
+  if (format === 'agent') return Math.ceil((length('name') + length('description')) / 4);
   if (yamlTrue.test(textField(frontmatter, 'disable-model-invocation') ?? '')) return 0;
-  const described = [textField(frontmatter, 'description'), textField(frontmatter, 'when_to_use')];
-  const description = Math.min(
-    described.reduce((length, text) => length + (text?.length ?? 0), 0),
-    listedDescriptionCap,
-  );
-  return Math.ceil(((textField(frontmatter, 'name')?.length ?? 0) + description) / 4);
+  const description = Math.min(length('description') + length('when_to_use'), listedDescriptionCap);
+  return Math.ceil((length('name') + description) / 4);
 }
 
 /** Lines of the body without trailing blank lines. */

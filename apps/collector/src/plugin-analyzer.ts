@@ -16,12 +16,12 @@ import type { ComponentReads } from './component-reads.ts';
 import { ownedSteps } from './fit-signals.ts';
 import { joinPath } from './github-location.ts';
 import { holdsTests } from './item-files.ts';
-import type { InstructionChecks } from './item-signals.ts';
+import type { InstructionChecks, InstructionFile } from './item-signals.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
 import { type Entry, type Inspection, filePaths, manifestPath, type manifestPaths } from './repository-tree.ts';
 import { skillToolClasses, textChecks } from './skill-analyzer.ts';
-import { lineFlags, type SkillFile, skillFindings } from './skill-safety.ts';
+import { lineFlags, skillFindings } from './skill-safety.ts';
 import { classUnion } from './tool-classes.ts';
 
 const userConfig = z
@@ -261,9 +261,6 @@ function checkInstructions(files: readonly InstructionFile[]): InstructionChecks
     findings: lineFlags.flatMap((flag) => found.find((finding) => finding.flag === flag) ?? []),
   };
 }
-
-/** An instruction file with the front matter format of a skill or command file or of an agent file; a command given inline has none. */
-type InstructionFile = SkillFile & { format?: 'skill' | 'agent' };
 
 /**
  * The text of each skill, agent and command file of the plugin that `reads` holds, and of each valid command an object

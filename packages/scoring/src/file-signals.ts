@@ -22,7 +22,7 @@ export function skillFileSignals(text: string, folderName: string | undefined) {
     bodyLines: bodyLines(frontmatter),
     licenseField: declaredLicense !== undefined && isLicenseValue(declaredLicense),
     noDatedModels: !namesDatedModel(text),
-    listingTokens: listingTokens(frontmatter),
+    listingTokens: listingTokens(frontmatter, 'skill'),
     bodyTokens: tokenEstimate(frontmatter).body,
   };
 }
