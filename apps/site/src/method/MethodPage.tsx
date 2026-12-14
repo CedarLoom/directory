@@ -466,7 +466,8 @@ function PromptAudits() {
             What a program can check stays a check of the score: whether a SKILL.md, or a skill, agent or command file
             of a plugin, names a model of a retired generation (Claude 3.7 or earlier, GPT-3.5, GPT-4 without o or a
             point release, the GPT-3 completion models, Gemini 1), and how many tokens the names and descriptions of a
-            plugin's skills, agents and commands put into every session.
+            skill, or of a plugin's skills, agents and commands, put into every turn, none for a skill or command that
+            only the user starts (disable-model-invocation).
           </Trans>
         </List.Item>
         <List.Item>
@@ -489,9 +490,9 @@ function PromptAudits() {
         <List.Item>
           <Trans id="method.promptAudits.when">
             The maintainers run the audit on their own computer, one request per item, and the Directory publishes its
-            answers with the next refresh. An answer stands while the item's text, the rubric and the model are the
-            same; an item whose text changed has no model-judged total until the next audit. An item whose text holds no
-            instructions to judge has none either.
+            answers with the next refresh. An answer stands while the item's text and the rubric's audit settings (its
+            model, effort, instructions, criteria and input cap) are the same; an item whose text changed has no
+            model-judged total until the next audit. An item whose text holds no instructions to judge has none either.
           </Trans>
         </List.Item>
       </List>

@@ -16,7 +16,7 @@ export interface Scorable {
   maintenance?: { pushedAt: string; recentCommits: 'none' | '1-4' | '5+'; archived: boolean } | undefined;
   signals: Readonly<Record<string, number | boolean>>;
   flags: readonly Flag[];
-  audit?: Pick<ItemAudit, 'model' | 'rubricVersion' | 'answers'> | undefined;
+  audit?: Pick<ItemAudit, 'model' | 'answers'> | undefined;
 }
 
 export interface Score {
@@ -166,11 +166,14 @@ export function highStakesCap(record: Pick<Scorable, 'signals' | 'flags'>, rubri
 
 const answerShares = { yes: 1, partly: 0.5, no: 0 } as const;
 
-/** The points of the rubric's model-judged criteria, from an audit of the same rubric and model that answers each. */
+/**
+ * The points of the rubric's model-judged criteria, from an audit of the rubric's model that answers each; the collector
+ * takes only an audit of the same judged criteria, which a later rubric version may keep.
+ */
 function judgedPart({ audit }: Scorable, rubric: Rubric): Pick<Score, 'judged'> {
   if (rubric.schemaVersion !== 4 || audit === undefined) return {};
   const { model, criteria } = rubric.judged;
-  if (audit.rubricVersion !== rubric.version || audit.model !== model) return {};
+  if (audit.model !== model) return {};
   const parts = criteria.map(({ id, max }) => {
     const answer = audit.answers[id];
     if (answer === undefined) throw new Error(`The audit has no answer to criterion ${id}`);

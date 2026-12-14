@@ -1,12 +1,12 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
 import {
+  listingTokens,
   namesDatedModel,
   type pluginFileSignals,
   readFrontmatter,
   readMinutes,
   type Scorable,
   type skillFileSignals,
-  tokenEstimate,
 } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
 import { type Flagged, lineFlags, type SkillFile } from './skill-safety.ts';
@@ -25,6 +25,9 @@ function raised(checks: readonly (readonly [Flag, boolean])[]): Flag[] {
 
 /** The flags the checks of a skill's instruction text raise, which a plugin's skill, agent and command files raise too. */
 export const instructionFlags = ['hidden-unicode', 'pipe-to-shell', 'permission-bypass', ...lineFlags] as const;
+
+/** An instruction file with the front matter format of a skill or command file or of an agent file; a command given inline has none. */
+export type InstructionFile = SkillFile & { format?: 'skill' | 'agent' };
 
 /** What the checks of instruction text found: the text checks of the whole text and the first line of each line check. */
 export interface InstructionChecks {
@@ -117,13 +120,17 @@ export interface PluginFacts {
   /** plugin.json has a top-level key that Claude Code strips. */
   unknownManifestKeys: boolean;
   /** The plugin's skill, agent and command files, and whether every one was read: none left out by a cap or a failed read. */
-  instructions: { files: readonly SkillFile[]; complete: boolean };
+  instructions: { files: readonly InstructionFile[]; complete: boolean };
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
 }
 
 const sum = (counts: Readonly<Record<string, number>>): number =>
   Object.values(counts).reduce((total, count) => total + count, 0);
+
+/** The tokens of the names and descriptions the host lists in every turn for the plugin's skill, agent and command files. */
+const pluginListingTokens = (files: readonly InstructionFile[]): number =>
+  files.reduce((total, { text, format }) => total + listingTokens(readFrontmatter(text), format ?? 'skill'), 0);
 
 export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typeof pluginFileSignals>): Assessment {
   const { components, hooks } = facts;
@@ -151,8 +158,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       // Measured only from every instruction file of a plugin with components, as an unread file could change either.
       instructionsRead: facts.instructions.complete && hasComponents,
       noDatedModels: !files.some(({ text }) => namesDatedModel(text)),
-      // The name and description of each skill, agent and command stay in the context of every session.
-      metadataTokens: files.reduce((total, { text }) => total + tokenEstimate(readFrontmatter(text)).metadata, 0),
+      listingTokens: pluginListingTokens(files),
       alwaysOnComponents: components.skills + components.agents + components.commands,
       hasComponents,
       hasEvals: facts.hasEvals,

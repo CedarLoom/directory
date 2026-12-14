@@ -5,6 +5,7 @@ export {
   bodyLines,
   type Frontmatter,
   frontmatterFields,
+  listingTokens,
   mapBlock,
   mapValue,
   nameFields,
@@ -17,6 +18,6 @@ export { nextHistory } from './history.ts';
 export { type FolderEntry, missingFiles } from './missing-files.ts';
 export { givenLicense, withholdsLicense } from './license-value.ts';
 export { readMinutes } from './read-time.ts';
-export { currentRubric, lockedRubrics } from './rubrics.ts';
+export { currentRubric, judgesAlike, lockedRubrics } from './rubrics.ts';
 export { informationLabels, type Scorable, type Score, safetyFlags, score } from './score.ts';
 export { unknownFields, unknownManifestKeys } from './unknown-fields.ts';
