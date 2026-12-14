@@ -223,13 +223,22 @@ export function componentDocuments(
   directories: Inspection['directories'],
   reads: ComponentReads,
 ): string[] {
+  return everyDocument(plugin, directories, reads).slice(0, maxDocuments);
+}
+
+function everyDocument(plugin: PluginManifest, directories: Inspection['directories'], reads: ComponentReads) {
   const items = componentItems(plugin, reads);
-  const documents = unique([
+  return unique([
     ...skillFoldersOf(plugin, directories, items).map((folder) => joinPath(folder, skillFile)),
     ...agentFilesOf(items),
     ...commandFiles(plugin, reads, manifestLocations(plugin).folders.commands),
   ]);
-  return documents.slice(0, maxDocuments);
+}
+
+/** Whether `reads` holds the text of every skill, agent and command file, none left out by the cap or a failed read. */
+function everyDocumentRead(plugin: PluginManifest, directories: Inspection['directories'], reads: ComponentReads) {
+  const documents = everyDocument(plugin, directories, reads);
+  return documents.length <= maxDocuments && documents.every((path) => reads.texts.has(path));
 }
 
 /**
@@ -559,11 +568,20 @@ export function analyzePlugin(
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),
-    instructionChecks: checkInstructions(instructionTexts(plugin, directories, reads)),
+    ...instructionFacts(instructionTexts(plugin, directories, reads), everyDocumentRead(plugin, directories, reads)),
     unknownManifestKeys: strippedKeys(files.manifest),
     ...mcpFacts(plugin, serverList),
   };
 }
+
+/**
+ * The checks of the plugin's skill, agent and command files, and the files with whether every one was read, which the
+ * prompt audit and the score read.
+ */
+const instructionFacts = (files: InstructionFile[], complete: boolean) => ({
+  instructionChecks: checkInstructions(files),
+  instructions: { files, complete },
+});
 
 /** The scoring facts of the plugin's MCP servers. */
 function mcpFacts(plugin: PluginManifest, serverList: readonly Server[]) {

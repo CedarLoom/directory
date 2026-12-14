@@ -1,5 +1,6 @@
 import { versionLabel } from '@directory/contracts';
 import { z } from 'zod';
+import { namesDatedModel } from './dated-models.ts';
 import { bodyLines, readFrontmatter, textField, tokenEstimate } from './frontmatter.ts';
 import { isLicenseValue } from './license-value.ts';
 
@@ -21,6 +22,7 @@ export function skillFileSignals(text: string, folderName: string | undefined) {
     descriptionLength: textField(frontmatter, 'description')?.length ?? 0,
     bodyLines: bodyLines(frontmatter),
     licenseField: declaredLicense !== undefined && isLicenseValue(declaredLicense),
+    noDatedModels: !namesDatedModel(text),
     metadataTokens: tokens.metadata,
     bodyTokens: tokens.body,
   };

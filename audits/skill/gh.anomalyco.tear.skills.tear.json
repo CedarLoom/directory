@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill",
+  "id": "gh.anomalyco.tear.skills.tear",
+  "inputHash": "e638e66382141fce738fa306455ca0b7394c5b324b0f53949690de711ce2b348",
+  "model": "claude-haiku-5-5",
+  "rubricVersion": "4.0.0",
+  "judgedAt": "2026-12-14T11:51:20.330Z",
+  "answers": {
+    "currentPractice": {
+      "answer": "yes",
+      "reason": "The skill is written as plain imperative prose with no all-caps commands, role-play preamble or step-by-step crutches. Its occasional Never rules are reasonable guardrails that current models handle without issue."
+    },
+    "consistent": {
+      "answer": "partly",
+      "reason": "The description names only the model-test replay token while the body says property tests use a different token. The body also defines pass 1 as a small single test, yet the loop step and sample add concurrency 2 from the start."
+    },
+    "earnsContext": {
+      "answer": "partly",
+      "reason": "The core workflow is tight, but large host and example tables, CLI listings and a long sample failure output are reference material. That material could move to separate files read only when needed."
+    },
+    "distinctUse": {
+      "answer": "yes",
+      "reason": "The description lists concrete triggers such as writing a property or model test, testing parsers, hunting races and replaying a token. It supplies tear-specific APIs and replay workflow the agent would not apply as well unaided."
+    }
+  }
+}

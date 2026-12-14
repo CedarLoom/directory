@@ -1,7 +1,15 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
-import { type pluginFileSignals, readMinutes, type Scorable, type skillFileSignals } from '@directory/scoring';
+import {
+  namesDatedModel,
+  type pluginFileSignals,
+  readFrontmatter,
+  readMinutes,
+  type Scorable,
+  type skillFileSignals,
+  tokenEstimate,
+} from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
-import { type Flagged, lineFlags } from './skill-safety.ts';
+import { type Flagged, lineFlags, type SkillFile } from './skill-safety.ts';
 
 type Flag = Scorable['flags'][number];
 
@@ -108,6 +116,8 @@ export interface PluginFacts {
   instructionChecks: InstructionChecks;
   /** plugin.json has a top-level key that Claude Code strips. */
   unknownManifestKeys: boolean;
+  /** The plugin's skill, agent and command files, and whether every one was read: none left out by a cap or a failed read. */
+  instructions: { files: readonly SkillFile[]; complete: boolean };
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
 }
@@ -118,26 +128,33 @@ const sum = (counts: Readonly<Record<string, number>>): number =>
 export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typeof pluginFileSignals>): Assessment {
   const { components, hooks } = facts;
   const { http = 0, sse = 0 } = components.mcpServersByTransport;
+  const { files } = facts.instructions;
+  // A plugin without a counted component, a mod module, a theme or a workflow is empty.
+  const hasComponents =
+    facts.themesOrWorkflows ||
+    [
+      components.skills,
+      components.agents,
+      components.commands,
+      sum(components.hooksByEvent),
+      sum(components.mcpServersByTransport),
+      components.lspServers,
+      components.outputStyles,
+      components.monitors,
+      components.binFiles,
+      facts.modules,
+    ].some((count) => count > 0);
   return {
     signals: {
       ...fileSignals,
       noRootClaudeMd: !facts.rootClaudeMd,
+      // Measured only from every instruction file of a plugin with components, as an unread file could change either.
+      instructionsRead: facts.instructions.complete && hasComponents,
+      noDatedModels: !files.some(({ text }) => namesDatedModel(text)),
+      // The name and description of each skill, agent and command stay in the context of every session.
+      metadataTokens: files.reduce((total, { text }) => total + tokenEstimate(readFrontmatter(text)).metadata, 0),
       alwaysOnComponents: components.skills + components.agents + components.commands,
-      // A plugin without a counted component, a mod module, a theme or a workflow is empty.
-      hasComponents:
-        facts.themesOrWorkflows ||
-        [
-          components.skills,
-          components.agents,
-          components.commands,
-          sum(components.hooksByEvent),
-          sum(components.mcpServersByTransport),
-          components.lspServers,
-          components.outputStyles,
-          components.monitors,
-          components.binFiles,
-          facts.modules,
-        ].some((count) => count > 0),
+      hasComponents,
       hasEvals: facts.hasEvals,
       listedOfficialMarketplace: facts.listedIn.includes(officialMarketplace),
     },

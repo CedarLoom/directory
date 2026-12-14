@@ -14,9 +14,10 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; the collector writes 10."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; the collector writes 11."
     },
     "id": {
       "type": "string",
@@ -434,6 +435,54 @@
             ],
             "additionalProperties": false
           }
+        },
+        "judged": {
+          "description": "The points of the rubric's model-judged criteria from `audit`, out of 100 and apart from `total`, which the checked signals alone give; absent while the item's text has no current audit.",
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+              "description": "The model that judged, as its API names it."
+            },
+            "total": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "criterion": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "points": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "criterion",
+                  "points",
+                  "max"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "model",
+            "total",
+            "parts"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -531,6 +580,65 @@
       "type": "string",
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+          "description": "The model that judged, as its API names it."
+        },
+        "rubricVersion": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$",
+          "description": "The rubric whose criteria the model judged."
+        },
+        "judgedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "answers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "partly",
+                  "no"
+                ]
+              },
+              "reason": {
+                "description": "Why the model gave its answer, with the rules of a summary text; absent when its words broke them.",
+                "type": "string",
+                "maxLength": 300,
+                "pattern": "^[A-Za-z0-9,.'()!?;-](?:[A-Za-z0-9 ,.'()!?;-]*[A-Za-z0-9,.'()!?;-])?$"
+              }
+            },
+            "required": [
+              "answer"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The answer to each model-judged criterion of the rubric, by its id."
+        }
+      },
+      "required": [
+        "model",
+        "rubricVersion",
+        "judgedAt",
+        "answers"
+      ],
+      "additionalProperties": false,
+      "description": "The model's answers to the model-judged criteria of the rubric that scored the item, from its text at the rated commit."
     },
     "ratedCommit": {
       "description": "The commit the collector read the item at, which the score rates: the commit the location names, or the head of the default branch; absent when the location names another branch or a tag.",

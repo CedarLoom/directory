@@ -30,6 +30,7 @@ const emptyPlugin: PluginFacts = {
     findings: [],
   },
   unknownManifestKeys: false,
+  instructions: { files: [], complete: true },
   source: { kind: 'github', pin: 'sha' },
   listedIn: [],
 };
@@ -96,6 +97,7 @@ const skillFile = {
   descriptionLength: 40,
   bodyLines: 10,
   licenseField: true,
+  noDatedModels: true,
   metadataTokens: 30,
   bodyTokens: 100,
 };
@@ -113,3 +115,19 @@ it('measures the read time of a skill in minutes and the tool classes it request
 
 it('labels a high-stakes skill', () =>
   expect(skillAssessment({ ...skillFacts, highStakes: true }, skillFile).flags).toEqual(['high-stakes']));
+
+it.each([
+  [true, true],
+  [false, false],
+])('measures the instruction files of a plugin only when every one was read (%s)', (complete, read) =>
+  expect(
+    pluginAssessment(
+      {
+        ...emptyPlugin,
+        components: { ...emptyPlugin.components, skills: 1 },
+        instructions: { files: [{ path: 'skills/a/SKILL.md', text: 'Use claude-3-opus.' }], complete },
+      },
+      fileSignals,
+    ).signals,
+  ).toMatchObject({ instructionsRead: read, noDatedModels: false }),
+);

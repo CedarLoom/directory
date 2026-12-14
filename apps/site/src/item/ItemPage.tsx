@@ -11,6 +11,7 @@ import { newIssueUrl } from '../new-issue-url.ts';
 import { kindPaths } from '../vocabulary.ts';
 import { AdaptIt } from './AdaptIt.tsx';
 import { AiReview } from './AiReview.tsx';
+import { PromptAudit } from './PromptAudit.tsx';
 import { worksInCodex } from './codex-support.ts';
 import { CopyableCode } from './CopyableCode.tsx';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
@@ -102,6 +103,9 @@ function ScoreParts({ item: { record, rubric, history } }: { item: Item }) {
         </Text>
       ) : (
         <ScoreBreakdown record={record} score={record.score} rubric={rubric} />
+      )}
+      {record.audit !== undefined && record.score?.judged !== undefined && (
+        <PromptAudit audit={record.audit} judged={record.score.judged} />
       )}
       {history !== undefined && history.entries.length > 0 && <ScoreHistory history={history} />}
     </>

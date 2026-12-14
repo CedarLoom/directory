@@ -41,6 +41,7 @@ function rated(owner: string, fields: Record<string, unknown>): ItemRecord {
     },
     findings: [],
     instructions: [{ path: 'SKILL.md', text: ratedText }],
+    auditText: ratedText,
   };
 }
 

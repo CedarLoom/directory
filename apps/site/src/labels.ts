@@ -280,6 +280,7 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   hasComponents: msg({ id: 'signal.hasComponents', message: 'Components' }),
   hasEvals: msg({ id: 'signal.hasEvals', message: 'Ships evals' }),
   licenseField: msg({ id: 'signal.licenseField', message: 'Has a license field that is neither blank nor withheld' }),
+  noDatedModels: msg({ id: 'signal.noDatedModels', message: 'Names no retired model generation' }),
   testsShipped: msg({ id: 'signal.testsShipped', message: 'Ships tests' }),
   listedOfficialMarketplace: msg({
     id: 'signal.listedOfficialMarketplace',
@@ -290,6 +291,24 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
 /** The label of a signal, or its id when it has none. */
 export function signalName(i18n: I18n, id: string): string {
   const label = signalLabels[id];
+  return label === undefined ? id : i18n._(label);
+}
+
+/** The model-judged criteria by id; a criterion of a newer rubric without a label shows its id. */
+const criterionLabels: Readonly<Record<string, MessageDescriptor>> = {
+  currentPractice: msg({ id: 'criterion.currentPractice', message: 'Written for current models' }),
+  consistent: msg({ id: 'criterion.consistent', message: 'Free of contradictions' }),
+  earnsContext: msg({ id: 'criterion.earnsContext', message: 'Every part earns its context' }),
+  distinctUse: msg({ id: 'criterion.distinctUse', message: 'An agent would pick it and gain from it' }),
+  distinctComponents: msg({
+    id: 'criterion.distinctComponents',
+    message: 'Distinct components that say when to use them',
+  }),
+};
+
+/** The label of a model-judged criterion, or its id when it has none. */
+export function criterionName(i18n: I18n, id: string): string {
+  const label = criterionLabels[id];
   return label === undefined ? id : i18n._(label);
 }
 

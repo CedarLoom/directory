@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill",
+  "id": "gh.paperclipai.paperclip._2eagents.skills.check-pr",
+  "inputHash": "3d35e0637cc85800fb9d184bb6dd985ae9b8a25e057f80212af6ddd3e3659bfd",
+  "model": "claude-haiku-5-5",
+  "rubricVersion": "4.0.0",
+  "judgedAt": "2026-12-14T11:33:16.011Z",
+  "answers": {
+    "currentPractice": {
+      "answer": "partly",
+      "reason": "Mostly plain procedural language with no role-play or step-by-step crutches. However it leans on repeated hard-gate wording like must block and blocked, and rigid 30 second polling rules that current models do not need."
+    },
+    "consistent": {
+      "answer": "partly",
+      "reason": "Step 0 says it detects Perforce from a p4config file but the code only runs p4 info. The Greptile gate in step 4 hard-blocks completion for every platform, which sits awkwardly with the general analysis flow and the stop-or-continue guidance."
+    },
+    "earnsContext": {
+      "answer": "no",
+      "reason": "Long inline bash gating scripts for GitHub and GitLab Greptile checks, plus GraphQL and GitLab API snippets, are bulky reference material. These could move to separate files read only when needed."
+    },
+    "distinctUse": {
+      "answer": "yes",
+      "reason": "The description names concrete triggers such as inspect, fix, or prepare a change, and PR review comments and failing checks. It adds specific know-how like matching Greptile results to the current head SHA and resolving review threads across three platforms."
+    }
+  }
+}

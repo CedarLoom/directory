@@ -1,4 +1,4 @@
-import { count, popularityFile } from '@directory/contracts';
+import { type AuditFile, count, popularityFile } from '@directory/contracts';
 import { z, ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -28,7 +28,9 @@ import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers
 import { starsGained30d, starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
-import { buildRecord, type ItemKind, type ItemRecord, type RecordInput, withInstalls } from './records.ts';
+import { buildRecord, type ItemKind, type ItemRecord, type RecordInput, withAudit, withInstalls } from './records.ts';
+import { type AuditRun, type AuditSettings, auditRecords } from './audit-step.ts';
+import { currentAudit, recordAudit } from './audits.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import {
   currentId,
@@ -72,6 +74,10 @@ export interface CollectOptions {
   /** The run's start as an ISO date-time; its date is the run date. */
   runAt: string;
   summaries: SummarySettings;
+  /** The model's judgments of item texts by `<kind>/<id>`, from `audits/`. */
+  audits: ReadonlyMap<string, AuditFile>;
+  /** Asks the model for the audits of texts without a current one; a local run sets it, the refresh never does. */
+  audit?: AuditSettings | undefined;
   log: (line: string) => void;
 }
 
@@ -1262,11 +1268,42 @@ async function summarizedWithInstalls(
   }
 }
 
+/** The records whose text has a current audit with answers, scored again with them. */
+function withCurrentAudits(
+  records: readonly ItemRecord[],
+  audits: ReadonlyMap<string, AuditFile>,
+  runDate: string,
+  log: (line: string) => void,
+): ItemRecord[] {
+  const audited = records.map((record) => {
+    const audit = currentAudit(record, audits);
+    const answers = audit === undefined ? undefined : recordAudit(audit);
+    return answers === undefined ? record : withAudit(record, answers, runDate);
+  });
+  const judged = audited.filter(({ value }) => value.audit !== undefined).length;
+  log(`collect: ${judged} of ${records.length} items have a current audit`);
+  return audited;
+}
+
+/** The records with their current audits, after the audit step asked for the missing ones where the run has one. */
+async function auditedRecords(records: readonly ItemRecord[], options: CollectOptions, runDate: string) {
+  const { audits, run: auditRun } =
+    options.audit === undefined
+      ? { audits: options.audits, run: undefined }
+      : await auditRecords(records, options.audits, options.audit);
+  return { audited: withCurrentAudits(records, audits, runDate, options.log), audits, auditRun };
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
   options: CollectOptions,
-): Promise<{ report: RunReport; files: Map<string, string> }> {
+): Promise<{
+  report: RunReport;
+  files: Map<string, string>;
+  audits: ReadonlyMap<string, AuditFile>;
+  auditRun: AuditRun | undefined;
+}> {
   const { log, runAt, previous } = options;
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
@@ -1283,22 +1320,28 @@ export async function collect(
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
   const { summarized, summaries, installs } = await summarizedWithInstalls(reading, built, discovered, options);
   const earlier = earlierNames(renames);
-  const records = summarized.map((record) => {
+  const installed = summarized.map((record) => {
     if (record.kind !== 'skill') return record;
     const shown =
       installs.get(record.id) ?? previousInstalls(previous, idsUnderEveryName(record.id, record.repository, earlier));
     return shown === undefined ? record : withInstalls(record, shown, runDate);
   });
+  const { audited, audits, auditRun } = await auditedRecords(installed, options, runDate);
   const report = buildReport(options, {
     requests: client.requests + options.skillsShClient.requests,
     refused: counter.refused,
     excluded: all.length - kept.length,
     kept,
-    records,
+    records: audited,
     summaries,
   });
-  const metrics = skillsShMetrics(records, board);
-  return { report, files: dataFiles(records, facts, { previous: options.previous, runDate, metrics }) };
+  const metrics = skillsShMetrics(audited, board);
+  return {
+    report,
+    files: dataFiles(audited, facts, { previous: options.previous, runDate, metrics }),
+    audits,
+    auditRun,
+  };
 }
 
 export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {

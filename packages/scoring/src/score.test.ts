@@ -27,7 +27,7 @@ function scored(record: Scorable, at = now) {
 describe('total at a fixed run date', () => {
   it.each([
     ['skill', skill, 85.73],
-    ['plugin', plugin, 80.94],
+    ['plugin', plugin, 81.34],
     ['marketplace', marketplace, 75],
   ])('%s', (_kind, record, total) => expect(scored(record).total).toBe(total));
 });
@@ -37,9 +37,12 @@ describe('no token-cost points without content, so an empty item scores below th
     ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [73.14, 85.73]],
     [
       'plugin',
-      { ...plugin, signals: { ...plugin.signals, alwaysOnComponents: 0, hasComponents: false } },
+      {
+        ...plugin,
+        signals: { ...plugin.signals, alwaysOnComponents: 0, hasComponents: false, instructionsRead: false },
+      },
       plugin,
-      [70.94, 80.94],
+      [69.34, 81.34],
     ],
   ] satisfies [string, Scorable, Scorable, number[]][])('%s', (_kind, empty, full, totals) =>
     expect([scored(empty).total, scored(full).total]).toEqual(totals),
@@ -51,7 +54,7 @@ it('names the gate that gives a signal of an empty item no points', () =>
     scored({ ...plugin, signals: { ...plugin.signals, hasComponents: false } }).parts.find(
       ({ signal }) => signal === 'alwaysOnComponents',
     ),
-  ).toEqual({ signal: 'alwaysOnComponents', points: 0, max: 10, closedGate: 'hasComponents' }));
+  ).toEqual({ signal: 'alwaysOnComponents', points: 0, max: 7, closedGate: 'hasComponents' }));
 
 it('gives each signal its points', () =>
   expect(scored(skill).parts).toEqual([
@@ -63,10 +66,11 @@ it('gives each signal its points', () =>
     { signal: 'recentCommits', points: 4, max: 4 },
     { signal: 'release', points: 3, max: 3 },
     { signal: 'license', points: 5, max: 5 },
-    { signal: 'nameValid', points: 4, max: 4 },
-    { signal: 'descriptionLength', points: 5, max: 5 },
+    { signal: 'nameValid', points: 3, max: 3 },
+    { signal: 'descriptionLength', points: 4, max: 4 },
     { signal: 'bodyLines', points: 4, max: 4 },
     { signal: 'licenseField', points: 2, max: 2 },
+    { signal: 'noDatedModels', points: 2, max: 2 },
     { signal: 'metadataTokens', points: 2.4, max: 3 },
     { signal: 'bodyTokens', points: 3.68, max: 4 },
     { signal: 'readMinutes', points: 1.84, max: 2 },
@@ -119,7 +123,7 @@ it('gives no license points to a license the item withholds', () =>
 
 it('takes points off for a risk flag only, not for a declared capability', () =>
   expect(scored({ ...plugin, flags: ['hook-shell-command', 'hook-session-start', 'unpinned-source'] }).total).toBe(
-    70.94,
+    71.34,
   ));
 
 it('splits the flags into safety flags, which cost points, and information labels, which cost none', () => {
@@ -158,7 +162,7 @@ describe('a high-stakes skill reaches the high band only with shipped tests and 
 });
 
 it('gives the official listing its points as a signal', () =>
-  expect(scored({ ...plugin, signals: { ...plugin.signals, listedOfficialMarketplace: true } }).total).toBe(85.94));
+  expect(scored({ ...plugin, signals: { ...plugin.signals, listedOfficialMarketplace: true } }).total).toBe(86.34));
 
 it('refuses a record that lacks a signal of its rubric', () =>
   expect(() => scored({ ...plugin, signals: { release: true } })).toThrow('The plugin record has no signal stars'));
@@ -170,3 +174,33 @@ it('refuses a number signal that is not finite', () =>
 
 it('refuses a rubric of another kind', () =>
   expect(() => score(skill, currentRubric('plugin'), now)).toThrow('A plugin rubric cannot score a skill record'));
+
+describe('scores the model-judged criteria apart from the total', () => {
+  const answers = {
+    currentPractice: { answer: 'yes' },
+    consistent: { answer: 'partly' },
+    earnsContext: { answer: 'no' },
+    distinctUse: { answer: 'yes' },
+  } as const;
+  const audit = { model: 'claude-haiku-5-5', rubricVersion: '4.0.0', answers };
+
+  it('of an audit of the current rubric and model', () =>
+    expect(scored({ ...skill, audit })).toMatchObject({
+      total: 85.73,
+      judged: {
+        model: 'claude-haiku-5-5',
+        total: 62.5,
+        parts: [
+          { criterion: 'currentPractice', points: 25, max: 25 },
+          { criterion: 'consistent', points: 12.5, max: 25 },
+          { criterion: 'earnsContext', points: 0, max: 25 },
+          { criterion: 'distinctUse', points: 25, max: 25 },
+        ],
+      },
+    }));
+
+  it.each([
+    ['another rubric version', { ...audit, rubricVersion: '3.4.0' }],
+    ['another model', { ...audit, model: 'claude-sonnet-5-5' }],
+  ])('and not of %s', (_case, other) => expect(scored({ ...skill, audit: other }).judged).toBeUndefined());
+});
