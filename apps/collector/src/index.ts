@@ -7,6 +7,7 @@ import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
+import { auditLine, auditSettings, writeAudits } from './audit-folder.ts';
 import { parseAudits } from './audits.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
@@ -144,6 +145,31 @@ program
     process.stdout.write(`${JSON.stringify(entry, null, 2)}\n`);
   });
 
+/** The run's HTTP clients: one for GitHub with the token, and one for skills.sh, so the token never leaves for it. */
+function runClients(token: string) {
+  const limits = {
+    fetch,
+    clock: systemClock,
+    intervalMs: requestIntervalMs,
+    maxRetries: 3,
+    maxDelayMs: 5 * 60_000,
+    maxTotalDelayMs,
+    timeoutMs: requestTimeoutMs,
+    log,
+  };
+  // Four retries of a 5xx wait 75 seconds in all, longer than the bursts of GraphQL server errors refresh runs met.
+  const client = createHttpClient({
+    ...limits,
+    maxRetries: 4,
+    headers: gitHubHeaders(token),
+    cap: requestCap,
+    errorAnswer: graphQlErrorAnswer,
+  });
+  // skills.sh gets its own client, so the GitHub token never leaves for another host.
+  const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
+  return { client, skillsShClient };
+}
+
 program
   .command('collect')
   .description('Reads the sources, skills.sh and GitHub, builds the records of every kind and prints the run report.')
@@ -159,7 +185,12 @@ program
   )
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
   .option('--audits <folder>', "the model's judgments of item texts, by kind and id", defaultAudits)
-  .action(async ({ dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions, audits }) => {
+  .option(
+    '--audit',
+    "asks the local Claude Code, on the user's own subscription, for the audit of each text without a current one in --audits, and writes that folder",
+  )
+  .action(async (options) => {
+    const { dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions, audits } = options;
     if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');
     // Without the published folder, every score history and popularity file would start over.
     if (out !== undefined && previousFolder === undefined) program.error('collect: --out needs --previous <folder>');
@@ -171,27 +202,13 @@ program
     const auditFiles = parseAudits(await readDataFolder(audits));
     const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
     const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
-    const limits = {
-      fetch,
-      clock: systemClock,
-      intervalMs: requestIntervalMs,
-      maxRetries: 3,
-      maxDelayMs: 5 * 60_000,
-      maxTotalDelayMs,
-      timeoutMs: requestTimeoutMs,
-      log,
-    };
-    // Four retries of a 5xx wait 75 seconds in all, longer than the bursts of GraphQL server errors refresh runs met.
-    const client = createHttpClient({
-      ...limits,
-      maxRetries: 4,
-      headers: gitHubHeaders(token),
-      cap: requestCap,
-      errorAnswer: graphQlErrorAnswer,
-    });
-    // skills.sh gets its own client, so the GitHub token never leaves for another host.
-    const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
-    const { report, files } = await collect(client, {
+    const { client, skillsShClient } = runClients(token);
+    const {
+      report,
+      files,
+      audits: judged,
+      auditRun,
+    } = await collect(client, {
       adapters: sourceAdapters,
       skillsShClient,
       topics,
@@ -201,8 +218,13 @@ program
       runAt: new Date(systemClock.now()).toISOString(),
       summaries,
       audits: auditFiles,
+      audit: await auditSettings(options.audit === true, log),
       log,
     });
+    if (auditRun !== undefined) {
+      await writeAudits(audits, judged);
+      log(auditLine(auditRun));
+    }
     if (out !== undefined) {
       await writeDataFolder(out, files);
       log(`collect: wrote ${files.size} files to ${out}`);

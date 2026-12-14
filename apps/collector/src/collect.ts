@@ -29,6 +29,7 @@ import { starsGained30d, starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
 import { buildRecord, type ItemKind, type ItemRecord, type RecordInput, withAudit, withInstalls } from './records.ts';
+import { type AuditRun, type AuditSettings, auditRecords } from './audit-step.ts';
 import { currentAudit, recordAudit } from './audits.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
 import {
@@ -75,6 +76,8 @@ export interface CollectOptions {
   summaries: SummarySettings;
   /** The model's judgments of item texts by `<kind>/<id>`, from `audits/`. */
   audits: ReadonlyMap<string, AuditFile>;
+  /** Asks the model for the audits of texts without a current one; a local run sets it, the refresh never does. */
+  audit?: AuditSettings | undefined;
   log: (line: string) => void;
 }
 
@@ -1282,11 +1285,25 @@ function withCurrentAudits(
   return audited;
 }
 
+/** The records with their current audits, after the audit step asked for the missing ones where the run has one. */
+async function auditedRecords(records: readonly ItemRecord[], options: CollectOptions, runDate: string) {
+  const { audits, run: auditRun } =
+    options.audit === undefined
+      ? { audits: options.audits, run: undefined }
+      : await auditRecords(records, options.audits, options.audit);
+  return { audited: withCurrentAudits(records, audits, runDate, options.log), audits, auditRun };
+}
+
 /** Reads every source, inspects the selected items on GitHub and returns the run report and the data files. */
 export async function collect(
   client: HttpClient,
   options: CollectOptions,
-): Promise<{ report: RunReport; files: Map<string, string> }> {
+): Promise<{
+  report: RunReport;
+  files: Map<string, string>;
+  audits: ReadonlyMap<string, AuditFile>;
+  auditRun: AuditRun | undefined;
+}> {
   const { log, runAt, previous } = options;
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
@@ -1309,7 +1326,7 @@ export async function collect(
       installs.get(record.id) ?? previousInstalls(previous, idsUnderEveryName(record.id, record.repository, earlier));
     return shown === undefined ? record : withInstalls(record, shown, runDate);
   });
-  const audited = withCurrentAudits(installed, options.audits, runDate, log);
+  const { audited, audits, auditRun } = await auditedRecords(installed, options, runDate);
   const report = buildReport(options, {
     requests: client.requests + options.skillsShClient.requests,
     refused: counter.refused,
@@ -1319,7 +1336,12 @@ export async function collect(
     summaries,
   });
   const metrics = skillsShMetrics(audited, board);
-  return { report, files: dataFiles(audited, facts, { previous: options.previous, runDate, metrics }) };
+  return {
+    report,
+    files: dataFiles(audited, facts, { previous: options.previous, runDate, metrics }),
+    audits,
+    auditRun,
+  };
 }
 
 export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {
