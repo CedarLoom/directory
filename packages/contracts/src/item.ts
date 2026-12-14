@@ -410,9 +410,9 @@ export const pluginRecord = z
     ...common,
     flags: z.array(pluginFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; the collector writes 11.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; 12 adds the flags `missing-file`, `unknown-tool`, `duplicate-instruction` and `retired-model`; the collector writes 12.',
       ),
     score: judgedScore.optional().describe(scoreDescription),
     audit: itemAudit.optional(),
@@ -504,16 +504,17 @@ export const pluginRecord = z
   .superRefine(flagsFrom(8, ['unknown-frontmatter-field', 'unknown-manifest-key']))
   .superRefine(agentsFrom(9))
   .superRefine(sourceFrom(10, 'codex-marketplace'))
-  .superRefine(auditFrom(11));
+  .superRefine(auditFrom(11))
+  .superRefine(flagsFrom(12, ['missing-file', 'unknown-tool', 'duplicate-instruction', 'retired-model']));
 
 export const skillRecord = z
   .strictObject({
     ...common,
     flags: z.array(skillFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; the collector writes 16.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; 17 adds the flags `unknown-tool`, `duplicate-instruction` and `retired-model`; the collector writes 17.',
       ),
     score: judgedScore.optional().describe(scoreDescription),
     ...rating,
@@ -584,7 +585,8 @@ export const skillRecord = z
   .superRefine(fieldsFrom(13, ['review']))
   .superRefine(agentsFrom(14))
   .superRefine(sourceFrom(15, 'codex-marketplace'))
-  .superRefine(auditFrom(16));
+  .superRefine(auditFrom(16))
+  .superRefine(flagsFrom(17, ['unknown-tool', 'duplicate-instruction', 'retired-model']));
 
 /** A record of any kind. */
 export type ItemRecord = z.infer<typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord>;

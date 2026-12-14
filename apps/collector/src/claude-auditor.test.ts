@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { claudeAuditor, type RunClaude, UsageLimitError } from './claude-auditor.ts';
 
 const rubric = currentRubric('skill');
-if (rubric.schemaVersion !== 4) throw new Error('the skill rubric has no judged criteria');
+if (!('judged' in rubric)) throw new Error('the skill rubric has no judged criteria');
 const { judged } = rubric;
 
 const answers = Object.fromEntries(

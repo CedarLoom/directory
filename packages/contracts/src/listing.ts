@@ -50,7 +50,7 @@ const mcpServerRow = row.extend({ kind: z.literal('mcp-server'), name: registryN
 
 const v2SkillRow = row.extend({
   kind: z.literal('skill'),
-  installs: count.optional().describe('All-time installs reported on skills.sh; never counted in the score.'),
+  installs: count.optional().describe("All-time installs reported on skills.sh, part of a skill's score."),
   installs24h: count
     .optional()
     .describe('24-hour installs on the skills.sh Trending board; never counted in the score.'),

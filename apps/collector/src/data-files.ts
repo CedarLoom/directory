@@ -3,7 +3,7 @@ import {
   historyFile,
   indexFile,
   kind as itemKind,
-  officialMarketplace,
+  listedOfficially,
   type PopularityFile,
   popularityFile,
 } from '@directory/contracts';
@@ -96,7 +96,7 @@ function indexRow(
     ...('reason' in value.cedarloomFit && value.cedarloomFit.reason !== undefined
       ? { fitReason: value.cedarloomFit.reason }
       : {}),
-    listedOfficial: value.listedIn.includes(officialMarketplace),
+    listedOfficial: listedOfficially(value.listedIn),
     ...(value.fromMakers === undefined ? {} : { fromMakers: value.fromMakers }),
     ...(value.maintenance === undefined ? {} : { pushedAt: value.maintenance.pushedAt }),
     archived: value.maintenance?.archived ?? false,

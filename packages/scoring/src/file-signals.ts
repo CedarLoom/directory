@@ -1,8 +1,17 @@
 import { versionLabel } from '@directory/contracts';
 import { z } from 'zod';
+import { exampleBlocks, saysWhenToUse, statesLimits, stepCount } from './content-signals.ts';
 import { namesDatedModel } from './dated-models.ts';
-import { bodyLines, listingTokens, readFrontmatter, textField, tokenEstimate } from './frontmatter.ts';
+import {
+  bodyLines,
+  type Frontmatter,
+  listingTokens,
+  readFrontmatter,
+  textField,
+  tokenEstimate,
+} from './frontmatter.ts';
 import { isLicenseValue } from './license-value.ts';
+import { type FolderEntry, shippedFiles } from './missing-files.ts';
 
 const kebabCase = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -11,19 +20,37 @@ function validName(name: string | undefined): boolean {
   return name !== undefined && name.length <= 64 && kebabCase.test(name);
 }
 
-/** The signals a SKILL.md decides on its own; the name must also match the skill's folder, where it has one. */
-export function skillFileSignals(text: string, folderName: string | undefined) {
+/** The text a host reads to pick the file: its description, with `when_to_use` appended. */
+export const pickingText = (frontmatter: Frontmatter): string =>
+  [textField(frontmatter, 'description'), textField(frontmatter, 'when_to_use')].filter(Boolean).join(' ');
+
+// A body this short needs no separate files to load on demand.
+const shortBody = 200;
+
+/**
+ * The signals a SKILL.md decides on its own; the name must also match the skill's folder, where it has one, and
+ * `progressiveDisclosure` needs the folder's entries, as it counts links to files the folder ships.
+ */
+export function skillFileSignals(text: string, folderName: string | undefined, entries?: readonly FolderEntry[]) {
   const frontmatter = readFrontmatter(text);
   const declaredName = textField(frontmatter, 'name');
   const declaredLicense = textField(frontmatter, 'license');
+  const lines = bodyLines(frontmatter);
   return {
     nameValid: validName(declaredName) && (folderName === undefined || declaredName === folderName),
     descriptionLength: textField(frontmatter, 'description')?.length ?? 0,
-    bodyLines: bodyLines(frontmatter),
+    bodyLines: lines,
     licenseField: declaredLicense !== undefined && isLicenseValue(declaredLicense),
     noDatedModels: !namesDatedModel(text),
     listingTokens: listingTokens(frontmatter, 'skill'),
     bodyTokens: tokenEstimate(frontmatter).body,
+    whenToUse: saysWhenToUse(pickingText(frontmatter)),
+    exampleBlocks: exampleBlocks(frontmatter.body),
+    stepCount: stepCount(frontmatter.body),
+    limits: statesLimits(frontmatter.body),
+    ...(entries === undefined
+      ? {}
+      : { progressiveDisclosure: lines <= shortBody || shippedFiles(text, entries).length >= 2 }),
   };
 }
 

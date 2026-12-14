@@ -46,10 +46,12 @@ const folderFragment = (depth: number): string =>
     ? 'entries { name type }'
     : `entries { name type object { ... on Tree { ${folderFragment(depth - 1)} } } }`;
 
-function blobPaths(entries: readonly TreeEntry[], prefix: string): string[] {
+/** The file paths below a folder, and each folder at the last level read, whose entries go unread, with a slash. */
+function listedPaths(entries: readonly TreeEntry[], prefix: string): string[] {
   return entries.flatMap(({ name, type, object }) => {
     if (type === 'blob') return [`${prefix}${name}`];
-    return type === 'tree' ? blobPaths(object?.entries ?? [], `${prefix}${name}/`) : [];
+    if (type !== 'tree') return [];
+    return object === undefined ? [`${prefix}${name}/`] : listedPaths(object?.entries ?? [], `${prefix}${name}/`);
   });
 }
 
@@ -121,7 +123,7 @@ export async function readComponents(
 function folderFiles(answer: unknown): string[] | undefined {
   const found = folderAnswer.parse(answer)?.path;
   if (found === null || found === undefined) return undefined;
-  return found.entries === undefined ? [''] : blobPaths(found.entries, '');
+  return found.entries === undefined ? [''] : listedPaths(found.entries, '');
 }
 
 type ComponentRead = ComponentReads | 'too-large' | RequestError;

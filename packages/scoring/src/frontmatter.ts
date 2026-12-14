@@ -116,6 +116,12 @@ export function readFrontmatter(text: string): Frontmatter {
   return { fields: readFields(split.block), metadataLength: split.block.length, body: split.body };
 }
 
+/** The top-level keys of the frontmatter in file order, each as often as it is given. */
+export function frontmatterKeys(text: string): string[] {
+  const block = splitFrontmatter(text)?.block ?? '';
+  return block.split(/\r?\n/).flatMap((line) => keyLine.exec(line)?.[1] ?? []);
+}
+
 const blankOrComment = (line: string) => line.trim() === '' || commentLine.test(line);
 
 /** The line of the top-level key `map`, which may hold a flow map, then its block map's lines with their indent, by line number. */

@@ -70,7 +70,7 @@ const cost = (audit: AuditFile): number => ('unjudged' in audit ? Number.POSITIV
 /** The audit file of an answer; a reason that breaks the summary text rules is left out and its answer still counts. */
 function auditOf(record: Audited, inputHash: string, answer: AuditAnswer, judgedAt: string): Judged {
   const rubric = currentRubric(record.kind);
-  if (rubric.schemaVersion !== 4) throw new Error(`The ${record.kind} rubric has no judged criteria`);
+  if (!('judged' in rubric)) throw new Error(`The ${record.kind} rubric has no judged criteria`);
   const judgment = {
     schemaVersion: 1 as const,
     kind: record.kind,
@@ -98,7 +98,7 @@ function auditOf(record: Audited, inputHash: string, answer: AuditAnswer, judged
 /** Asks for the audit of a record, with a note after the item on a second request. */
 async function askOnce({ auditor, now }: AuditSettings, record: Audited, note?: string): Promise<Judged> {
   const rubric = currentRubric(record.kind);
-  if (rubric.schemaVersion !== 4) throw new Error(`The ${record.kind} rubric has no judged criteria`);
+  if (!('judged' in rubric)) throw new Error(`The ${record.kind} rubric has no judged criteria`);
   const request = { kind: record.kind, judged: rubric.judged, text: record.auditText };
   const answer = await auditor(note === undefined ? request : { ...request, note });
   return auditOf(record, contentHash(record.auditText), answer, now());

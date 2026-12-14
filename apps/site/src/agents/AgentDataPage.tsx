@@ -153,7 +153,7 @@ function SkillsShFields() {
     <>
       <Field name="installs">
         <Trans id="agents.field.installs">
-          all-time installs reported by skills.sh for a skill; never counted in the score; optional.
+          all-time installs reported by skills.sh for a skill, part of its score; optional.
         </Trans>
       </Field>
       <Field name="installs24h">
@@ -192,7 +192,9 @@ function StateFields() {
         </Trans>
       </Field>
       <Field name="listedOfficial">
-        <Trans id="agents.field.listedOfficial">whether the official Claude Code plugin catalog lists the item.</Trans>
+        <Trans id="agents.field.listedOfficial">
+          whether the official Claude Code or Codex plugin catalog lists the item.
+        </Trans>
       </Field>
       <Field name="fromMakers">
         <Trans id="agents.field.fromMakers">

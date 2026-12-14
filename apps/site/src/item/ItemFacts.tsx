@@ -321,7 +321,7 @@ interface Props {
   rubric: Rubric | undefined;
 }
 
-/** Public skills.sh install and 24h momentum figures for a skill; never counted in the score. */
+/** Public skills.sh install and 24h momentum figures for a skill; the all-time installs count in its score. */
 function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   const { i18n } = useLingui();
   if (stats === undefined) return null;

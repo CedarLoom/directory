@@ -147,9 +147,9 @@ function InShort() {
       </List.Item>
       <List.Item>
         <Trans id="method.short.stars">
-          Reception (stars, 30-day star gain or loss, forks and independent catalog listings, and issue reactions and
-          resolution) is weighted alongside maintenance, quality and safety. skills.sh install counts are shown, but
-          never counted in the score.
+          Reception is weighted alongside maintenance, quality, content and safety. For a skill it counts the skill's
+          own skills.sh installs, its repository's stars and the stars it gained in 30 days; for a plugin the stars and
+          the star gain.
         </Trans>
       </List.Item>
       <List.Item>
@@ -182,9 +182,9 @@ function NotMeasured() {
         </List.Item>
         <List.Item>
           <Trans id="method.notMeasured.stars">
-            Per-item popularity: stars, star trends, forks, issues and reactions count for the whole repository, not for
-            one item inside a multi-item repository. skills.sh install counts and Trending or Hot rankings come from
-            skills.sh and never change the score.
+            Per-item popularity beyond installs: stars and the star gain count for the whole repository, not for one
+            item inside a multi-item repository. Only a skill's skills.sh install count is its own. Trending or Hot
+            rankings on skills.sh leave the score as it is.
           </Trans>
         </List.Item>
         <List.Item>
@@ -464,10 +464,9 @@ function PromptAudits() {
         <List.Item>
           <Trans id="method.promptAudits.checked">
             What a program can check stays a check of the score: whether a SKILL.md, or a skill, agent or command file
-            of a plugin, names a model of a retired generation (Claude 3.7 or earlier, GPT-3.5, GPT-4 without o or a
-            point release, the GPT-3 completion models, Gemini 1), and how many tokens the names and descriptions of a
-            skill, or of a plugin's skills, agents and commands, put into every turn, none for a skill or command that
-            only the user starts (disable-model-invocation).
+            of a plugin, names a model ID its provider no longer serves, which raises the retired-model flag, and how
+            many tokens the names and descriptions of a skill, or of a plugin's skills, agents and commands, put into
+            every turn, none for a skill or command that only the user starts (disable-model-invocation).
           </Trans>
         </List.Item>
         <List.Item>
@@ -485,8 +484,8 @@ function PromptAudits() {
           <Trans id="method.promptAudits.apart">
             Each answer is yes, partly or no, worth all, half or none of its points, with a short reason under the rules
             of a summary; a reason that breaks them is left out and its answer still counts. The model-judged points
-            make a total of their own out of 100, labeled as model-judged on the item page, and never change the score,
-            its band or its history.
+            make a total of their own out of 100, labeled as model-judged on the item page, and leave the score, its
+            band and its history as they are.
           </Trans>
         </List.Item>
         <List.Item>
@@ -640,17 +639,65 @@ function FileLabels() {
   return (
     <Text>
       <Trans id="method.fileLabels">
-        Three more information labels show what Claude Code ignores without a word. An unknown frontmatter field: a
-        skill's SKILL.md, or a skill, agent or command file of a plugin, has a field that neither Claude Code nor the
-        Agent Skills format reads, such as a misspelled allowed_tools. An unknown plugin.json key: plugin.json has a
-        top-level key that Claude Code drops when it loads the plugin. A missing file: a skill's SKILL.md links a file,
-        or names one through the CLAUDE_SKILL_DIR variable, that its folder does not hold, or names a path in code into
-        a scripts, references or assets folder that ships with the skill but not that file. A link to a web address, an
-        absolute or home path, a path outside the folder or a pattern such as *.md names no file. The folder is read two
-        levels deep, so a deeper path counts as shipped once its first two levels are there, and a path through a listed
-        file, such as a symbolic link, once that file is there.
+        More flags show what Claude Code ignores, reads two ways or cannot run; the skill and plugin rubrics take points
+        off for the last four. An unknown frontmatter field: a skill's SKILL.md, or a skill, agent or command file of a
+        plugin, has a field that neither Claude Code nor the Agent Skills format reads, such as a misspelled
+        allowed_tools. An unknown plugin.json key: plugin.json has a top-level key that Claude Code drops when it loads
+        the plugin. A missing file: a skill's SKILL.md links a file, or names one through the CLAUDE_SKILL_DIR variable,
+        that its folder does not hold, or names a path in code into a scripts, references or assets folder that ships
+        with the skill but not that file. A link to a web address, an absolute or home path, a path outside the folder
+        or a pattern such as *.md names no file. The folder is read two levels deep, so a deeper path counts as shipped
+        once its first two levels are there, and a path through a listed file, such as a symbolic link, once that file
+        is there. A skill, agent or command file of a plugin is checked the same way against its own folder, three
+        levels below the plugin's component folder; a link whose first part the plugin folder holds counts as shipped,
+        as its author may mean that folder. An unknown tool: allowed-tools or an agent's tools names a tool that neither
+        Claude Code, OpenCode, Gemini CLI nor Antigravity defines, under its current or an earlier name, Antigravity by
+        the tools its documentation names; an MCP tool counts as defined. A duplicate instruction: a frontmatter key is
+        given twice, so a host may read either value, or an instruction line of eight words or more, ending in a full
+        stop or an exclamation mark, appears twice outside code, list markers aside; headings, table rows, quotes and
+        lines that start with emphasis or a bracket do not count. A retired model: a file names, in its exact lowercase
+        form, a model ID that Anthropic, OpenAI or Google no longer serves, by their deprecation pages, other than a
+        family name that also names newer models or a variable, such as gpt-5 or o3; a plugin's skill, agent and command
+        files and a skill's scripts count too.
       </Trans>
     </Text>
+  );
+}
+
+/** What the reception, item-age and content signals of the skill and plugin rubrics count. */
+function ContentSignals() {
+  return (
+    <>
+      <Text>
+        <Trans id="method.receptionSignals">
+          Reception in the skill and plugin rubrics: installs are the skill's count on the skills.sh page of its
+          repository, from 100 to 200,000 on a log scale, so a forged burst gains little; a skill that skills.sh does
+          not list has none. Stars run from 10 to 10,000 and the 30-day star gain from 0 to 1,000, both on a log scale;
+          the gain is 0 until the repository's first star snapshot is 30 days old. Missing data earns no points. The
+          maintenance points count the days since the last commit that touched the item's folder, else since the
+          repository's last push.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.contentSignals">
+          Content, counted by fixed patterns in the SKILL.md outside fenced code, with no model. When to use: the
+          description, with when_to_use, says when to use the skill, such as "use when", "invoke before", "should be
+          used", "when the user", "whenever" or 适用于. Examples: fenced code blocks, and each Examples heading or
+          Example label, full at 2. Steps: ordered list items and step headings such as Step 1, full at 3. Progressive
+          disclosure: a body of at most 200 lines, or 2 links to files that the skill folder ships. Limits: a heading on
+          limits, caveats, pitfalls, gotchas, edge cases, anti-patterns, warnings, troubleshooting, what to avoid or
+          when not to use, two list items that open with never, don't, do not, avoid or must not, or a phrase such as
+          "do not use this". A plugin's README, in its folder or else at the repository root, earns points for a heading
+          on install, setup or getting started and one on usage, examples, commands or skills. Its skill, agent and
+          command files earn the share of them that say when to use them, a command by a description of 20 characters or
+          more, or by the description its manifest entry gives, and the share with 2 examples; a plugin without such
+          files gets half a share where its README does the same, and one with a file left unread, by the cap of 100
+          files or a failed read, gets neither share. Progressive disclosure counts links to files the skill folder's
+          listing holds, two levels deep. The patterns read English and four Chinese phrases, so a description in
+          another language misses when to use.
+        </Trans>
+      </Text>
+    </>
   );
 }
 
@@ -662,11 +709,13 @@ function FlagsAndLabels() {
       <Text>
         <Trans id="method.safetyFlags">
           Safety flags are the flags a rubric takes points off for, as its table below shows: serious from {points}{' '}
-          points, moderate below. Only patterns that hide or smuggle behavior or weaken guardrails cost points, such as
+          points, moderate below. Patterns that hide or smuggle behavior or weaken guardrails cost points, such as
           hidden text, piped installs, permission bypasses, injection phrases, prompt capture, remote instructions,
-          credential access, weakened guardrails and unpinned sources or MCP server packages. The SKILL.md of each skill
-          of a plugin and each of its agent and command files are checked like a skill's SKILL.md: a flag found there
-          costs the plugin what it costs a skill, once however many of its files raise it.
+          credential access, weakened guardrails and unpinned sources or MCP server packages. In the skill and plugin
+          rubrics, four defects that make a file fail or read two ways cost points too: a missing file, an unknown tool,
+          a duplicate instruction and a retired model, described below. The SKILL.md of each skill of a plugin and each
+          of its agent and command files are checked like a skill's SKILL.md: a flag found there costs the plugin what
+          it costs a skill, once however many of its files raise it.
         </Trans>
       </Text>
       <WeakenedGuardrails />
@@ -687,6 +736,7 @@ function FlagsAndLabels() {
         </Trans>
       </Text>
       <FileLabels />
+      <ContentSignals />
       <Text>
         <Trans id="method.rubricChange">The score history marks each new rubric version beside its first total.</Trans>
       </Text>
