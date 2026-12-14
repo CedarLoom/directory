@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill",
+  "id": "gh.stablyai.orca.skills.orchestration",
+  "inputHash": "4a83817dab2d5977616a919b176f73fd659832a8b510d59ddc561958fce2cd8c",
+  "model": "claude-haiku-5-5",
+  "rubricVersion": "4.0.0",
+  "judgedAt": "2026-12-14T11:32:05.678Z",
+  "answers": {
+    "currentPractice": {
+      "answer": "yes",
+      "reason": "The text gives plain procedural steps without role-play, hype, threats or step-by-step crutches. Its few hard prohibitions are tied to concrete risks such as launching the wrong executable."
+    },
+    "consistent": {
+      "answer": "partly",
+      "reason": "The description says to use orca-cli for handoffs and terminal control, but the body only resolves among orca-dev, orca-ide and orca and never mentions orca-cli. The body's own rules also conflict on whether a missing binary should fall through to another one."
+    },
+    "earnsContext": {
+      "answer": "partly",
+      "reason": "The executable resolution and error-handling detail is useful, but the long fallback and retry rules could be moved to a separate file loaded only when an error occurs. Some sentences restate each other."
+    },
+    "distinctUse": {
+      "answer": "yes",
+      "reason": "The description names concrete triggers such as the slash command, Orca workers, handoffs and worktrees. The body adds Orca-specific executable selection and guide loading that an agent would not know without it."
+    }
+  }
+}
