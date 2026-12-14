@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/CedarLoom/directory/compare/v0.10.0...v0.11.0) (2026-12-14)
+
+
+### Features
+
+* **collector:** record per-skill installs and the 30-day star gain as signals ([#300](https://github.com/CedarLoom/directory/issues/300)) ([0f79ce9](https://github.com/CedarLoom/directory/commit/0f79ce98cb735fc214a7dc588e98e34737fb62f7))
+
 ## [0.10.0](https://github.com/CedarLoom/directory/compare/v0.9.1...v0.10.0) (2026-12-13)
 
 
