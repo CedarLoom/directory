@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/CedarLoom/directory/compare/v0.11.0...v0.12.0) (2026-12-14)
+
+
+### Features
+
+* **scoring:** rubric 4.0.0 for skills and plugins with a model-judged prompt audit ([#310](https://github.com/CedarLoom/directory/issues/310)) ([39a4fa5](https://github.com/CedarLoom/directory/commit/39a4fa5a0efa8e68637f5134d7877f9624cd30b6))
+
 ## [0.11.0](https://github.com/CedarLoom/directory/compare/v0.10.0...v0.11.0) (2026-12-14)
 
 
