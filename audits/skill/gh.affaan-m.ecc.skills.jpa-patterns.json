@@ -4,23 +4,24 @@
   "id": "gh.affaan-m.ecc.skills.jpa-patterns",
   "inputHash": "b7fb6aba908e707228b3f8abf470985b2d467f03fcebe252dfcb0aec3c71fe35",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:31:09.149Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:29:45.259Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly neutral modern guidance without shouting or role-play, but it has a dated HikariCP tuning and a leftover PostgreSQL LOB workaround. The 'avoid long transactions' and 'never rely on auto DDL' points are fine."
+      "reason": "Written in a neutral tone without shouting or threats. It still carries a dated PostgreSQL LOB workaround that current drivers may not need."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The example for updateStatus returns a domain object while the section says entities stay lean, which is fine. But the 'Use projections' advice conflicts with the entity-returning examples, and the cache advice is vague."
+      "reason": "Mostly coherent across sections. Suggesting saveAll with batch size conflicts with IDENTITY generation, which disables JDBC insert batching in Hibernate."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Most sections are short and useful. The entity and repository examples are long for what they teach, and the closing summary repeats earlier points."
+      "reason": "Mostly lean and focused. The full entity and configuration samples plus the HikariCP and testing sections add length that could move to a separate file."
     },
     "distinctUse": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "Description names concrete tasks like relationship design and slow queries, so matching is easy. Most body advice is generic JPA practice an agent already applies well."
     }
   }
 }

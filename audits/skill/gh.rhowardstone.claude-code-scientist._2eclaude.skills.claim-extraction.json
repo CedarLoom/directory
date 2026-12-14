@@ -4,23 +4,24 @@
   "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.claim-extraction",
   "inputHash": "a1ef01ffed4edd34d3890dfc9bf7660a8d66171ed8c0baebbf1aadea6445a5f2",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T12:00:40.127Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:44:27.063Z",
   "answers": {
     "currentPractice": {
-      "answer": "partly",
-      "reason": "It uses capitalised emphasis such as MUST and a rigid quota of 2 to 5 claims per paper that pushes extraction. The core provenance rules are otherwise plain instructions suited to current models."
+      "answer": "no",
+      "reason": "It leans on capitalised emphasis and repeated MUST and NEVER style rules such as Every claim MUST have and EXACT text. The fixed 2 to 5 claims per paper quota also pushes the agent to hit a count rather than judge the evidence."
     },
     "consistent": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The rule to re-read when averaging under 2 claims per paper pushes toward extracting weak evidence that the confidence rubric says not to extract. The schema, required fields and examples otherwise agree."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The provenance rules and confidence rubric are useful and specific. The long JSON samples, the conflict template and the output skeleton could move to a separate reference file."
+      "reason": "The confidence rubric and required fields are useful, but the long JSON examples and the closing repetition of the anti-pattern points could move to a separate file. Much of the rest is lean."
     },
     "distinctUse": {
       "answer": "partly",
-      "reason": "The description names literature review and provenance tracking, which a task would match. Much of the content, such as quoting exactly and citing sources, is general practice a capable agent would already apply."
+      "reason": "The description names a literature review task in general terms that a task could match. The provenance schema and confidence rubric add some procedure, but much of the guidance is general research practice."
     }
   }
 }

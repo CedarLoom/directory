@@ -4,23 +4,24 @@
   "id": "gh.superagent-ai.skills.skills.ci-cd-security",
   "inputHash": "bf8e084fb0f167f88c09a53ad0d3df3cc629d3e336d07109161b9a43d68be301",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:59:24.117Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:43:41.344Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses no all caps commands, repeated MUST or NEVER, role-play preamble or step-by-step crutches. Its rules are stated as clear detection logic suited to current models."
+      "reason": "The skill uses plain instructional prose with reasons given for each rule, without role-play preambles, step by step crutches, or repeated capitalized commands. It does not depend on limits of past model generations."
     },
     "consistent": {
       "answer": "yes",
-      "reason": "Severity levels, escalation rules and fix patterns line up across the passes and the finding format. The description matches the no-execution approach in the body."
+      "reason": "Severity levels, escalation rules and fix patterns line up across the nine passes, the severity scale and the finding format. The only tension is the blanket P0 default for the pull request target trigger, which the closing section also treats as an open finding, and that is not a real conflict."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Most passes are dense and useful, but the per-field lists and inline fix examples repeat material that the reference files already cover. Some of this could move out of the main file."
+      "reason": "The core rules and fix examples are useful, but caching P0 guidance is repeated in Pass 6 and Pass 8 and the severity scale restates the labels. The long finding format example could move to a reference file."
     },
     "distinctUse": {
-      "answer": "yes"
+      "answer": "yes",
+      "reason": "The description names concrete triggers and terms such as pwn requests and template injection that a task would match. The body adds specific attack classes, dangerous context fields and a severity scale that a generic review would not apply as consistently."
     }
   }
 }

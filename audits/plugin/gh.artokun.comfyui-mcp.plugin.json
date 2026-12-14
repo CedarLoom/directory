@@ -4,23 +4,24 @@
   "id": "gh.artokun.comfyui-mcp.plugin",
   "inputHash": "4b3eed5c95610ea86031edbe03f95b2406e8df2935d70d10fba554f3c5291dc3",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:27:35.030Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:28:29.369Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Most files use current model guidance, but civitai and comfyui-core rely on ALWAYS and NEVER style absolutes and several files carry stale version-specific workarounds."
+      "reason": "Several skills lean on capitals and repeated ALWAYS and NEVER rules. Some also carry dated framing such as a verification note tied to a past month."
     },
     "consistent": {
-      "answer": "partly"
+      "answer": "no",
+      "reason": "The core skill says to save in Web UI format yet lists passing Web UI format as a mistake. The trainer skill also gives different Torch versions in different sections."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The anima-base and ai-toolkit files are very long and inline reference tables, param lists and recipes that could live in separate files read on demand, with repeated install and model details."
+      "reason": "Several files are very long, with large inline JSON, repeated tables and background notes that belong in reference files. Much of this is loaded every time the skill triggers."
     },
     "distinctComponents": {
       "answer": "partly",
-      "reason": "Anima generation and anima training and ComfyUI core and launch flags are mostly distinct, but CivitAI model download guidance overlaps with the core model management section."
+      "reason": "The Anima base and Anima trainer skills are clearly separate tasks. Some descriptions, such as the core and node registry ones, do not say when to use them."
     }
   }
 }

@@ -2,25 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.cloudflare.skills.skills.wrangler",
-  "inputHash": "66a433a8cd094a064d27b2724ced831c73cc94e101677cb27b4b7183ba996fd8",
+  "inputHash": "dbefbe7bf3d590d6ae185127ec51e7115a43d5e6807c0bc2f53191cdd90c3fae",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:49:19.981Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:38:35.300Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain imperative prose without shouting, threats, role-play preambles or model-generation references. It tells the agent to check current docs and installed help rather than rely on memorized syntax, which suits current models."
+      "reason": "The text uses plain directive wording without capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It relies on checking current docs and local help rather than memorized behavior."
     },
     "consistent": {
-      "answer": "partly"
+      "answer": "yes",
+      "reason": "The description, the cf-first guidance, and the migration advice agree with each other. The Wrangler-only scope for existing config files matches the description."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The long routing table and many documentation links could move to a separate reference file read only when needed. The Previews section is also dense and repeats several points made elsewhere."
+      "reason": "The large source table and the long Previews section repeat many links and detail that could move to a separate reference file. Much of the rest is lean and task specific."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as local development, Previews, deployment and resource management that a task would match. The body adds project-specific rules on environment inheritance, secret handling and Preview isolation that an agent would not apply by default."
+      "reason": "The description names concrete triggers such as local development, Previews, deployment, and config files that a task would match. The body adds project specific rules like secret put deploying immediately and Preview isolation checks."
     }
   }
 }

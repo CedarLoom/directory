@@ -4,23 +4,24 @@
   "id": "gh.nidhinjs.prompt-master",
   "inputHash": "35d19bb43631f151012c804aae0fc80764b61f8341091bb48c3e05f0c3286f88",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:41:45.760Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:35:25.724Z",
   "answers": {
     "currentPractice": {
-      "answer": "no"
+      "answer": "no",
+      "reason": "It relies on capitals and repeated NEVER and MUST rules. It also names many past model generations and workarounds for older models."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "It says to output one prompt block but also requires two blocks for ComfyUI and multiple setup notes. It also says to confirm the tool before output yet allows building with the closest category when the tool is unknown."
+      "reason": "The hard rules forbid output before the target tool is confirmed, yet the unknown tool path builds anyway. Some model entries also conflict, such as advice to verify heavily versus skip verification."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The file is very long and carries full model catalogs, per-tool tables and template-level detail that belong in the reference files. Much of this is loaded into context on every activation."
+      "reason": "The file packs a long per model catalog and repeats the agentic warning and credential rules. Much of this reference material could live in separate files read only when needed."
     },
     "distinctUse": {
-      "answer": "partly",
-      "reason": "The description gives clear trigger wording, and the per-tool quirks add knowledge an agent would not otherwise apply. Large parts, however, restate general prompt-writing practice that a capable model already follows."
+      "answer": "yes",
+      "reason": "The description names concrete trigger tasks like writing, fixing or adapting a prompt for a named tool. It adds per tool routing and format knowledge that an agent would not apply as well unaided."
     }
   }
 }

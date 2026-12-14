@@ -4,23 +4,24 @@
   "id": "gh.docker.skills.skills.docker-compose-patterns",
   "inputHash": "95f68769581c014ff7b3e4603b89a5612480ddafa417e6b958f1e6157d8a32e6",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:55:03.344Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:41:59.618Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Much of the guidance is written as blanket Always and Never rules with no stated reasoning. The distroless sidecar workaround is still useful, but the absolute tone is more rigid than current models need."
+      "reason": "Much of the text leans on repeated absolute rules such as Always, Never and Do not, which current models do not need. The technical guidance itself is written for current tooling and avoids old model-era habits."
     },
     "consistent": {
-      "answer": "yes"
+      "answer": "partly",
+      "reason": "The when-to-use list says to create a new Compose file, but the do-not-use list excludes projects with no Docker setup yet. Bind mounts are also limited to source syncing while Compose Watch is preferred, and the override section still tells readers to put source bind mounts in the override file."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The long sidecar example and the destructive command section could move to reference files. The when to use and do not use lists also repeat the description."
+      "reason": "The core rules are compact and useful. The inline distroless sidecar example and the long destructive-command section add bulk that could move into the existing reference or check files."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete trigger phrases like wiring services and adding a database. It adds non-obvious procedure such as the distroless sidecar pattern and confirmation rules before volume deletion."
+      "reason": "The description names concrete triggers such as wiring services together or adding a database, which a task would match. It adds specific procedures like the distroless healthcheck sidecar and the destructive volume rules that an agent would not apply on its own."
     }
   }
 }

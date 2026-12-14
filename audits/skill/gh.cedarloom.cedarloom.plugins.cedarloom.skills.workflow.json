@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.cedarloom.cedarloom.plugins.cedarloom.skills.workflow",
-  "inputHash": "f9324206ca4c0db95012479f279492ba7295a4855239a3f3dbad9776599fe0fe",
+  "inputHash": "d3c726cb6def3a595dd68ff37cef0b1aa5475cfad2de2dfee15cfd26b97413fe",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T12:06:13.440Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:49:24.356Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The skill uses plain procedural steps without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It has no visible workarounds for old model weaknesses."
+      "answer": "partly",
+      "reason": "It avoids capitals, role-play and step-by-step crutches. However, it stacks many conditional fallbacks and hard limits that current models mostly do not need spelled out."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The flow is mostly coherent, but step 1 points to a Classify section in working rules and other places rely on host notes or a spec that the text never defines. These dangling references could confuse an agent."
+      "reason": "The core flow hangs together with the description. Some references are vague or overlap, such as Verify in proportion says and the mixed rules on running checks locally versus once after the last edit."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Most of the text is procedure, but the Roles and texts section carries long GitHub command and template detail that could sit in a separate file. Some of this material could be loaded only when needed."
+      "reason": "Long material is already split into linked files, which is good. Still, the Size, Batch and Roles sections add a lot of routine detail that the agent may not need on every load."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as before the first edit, issue or pull request work, and research with two or more items. The steps add a specific risk classing and review flow that an agent would not apply on its own."
+      "reason": "The description names concrete triggers such as before the first edit, before issue or pull request work, and research with two or more items. The risk classes, the sensitivePaths rule and the review and gate steps add procedure an agent would not apply on its own."
     }
   }
 }

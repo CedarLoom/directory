@@ -4,23 +4,24 @@
   "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
   "inputHash": "bd706c33a0fcbdf07b66451a8e01ce85404a80a8c519262263421b749069ecf8",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:59:59.342Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:44:07.119Z",
   "answers": {
     "currentPractice": {
-      "answer": "partly",
-      "reason": "Uses shouty capitals such as ONE, NOT and NEVER plus repeated MUST and Do not framing. The Sonnet-class audience line and emphasis habits are dated for current models."
+      "answer": "no",
+      "reason": "Relies on capital emphasis such as ONE and MUST NOT and names a Sonnet class model as its audience, which marks it as written for earlier model habits."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The file dates a commit to 2026-11-25 while claiming last checked 2026-10-31 and today is 2026-12-14. It also says do not hardcode versions yet hardcodes floors and Node 22 in its tables."
+      "reason": "The skill says every command was checked on 2026-10-31 yet cites a commit dated 2026-11-25 for the pwsh test count. That date conflict undercuts its own provenance claims."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The file packs ADR history, provenance tables, and a long traps table into the context window. Much of this reference material could live in a separate file read on demand."
+      "reason": "The long bash runner one-liner repeats about six times and the provenance and trap tables run long. Much of this could move to a separate reference file the agent reads only when needed."
     },
     "distinctUse": {
-      "answer": "yes"
+      "answer": "yes",
+      "reason": "The description names concrete trigger phrases such as set up this repo and a ModuleNotFoundError yaml message. It adds repo specific traps like the DOTNET ROOT pwsh shim and stale worktree shebangs that a generic agent would miss."
     }
   }
 }

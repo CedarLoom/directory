@@ -4,23 +4,24 @@
   "id": "gh.fission-ai.openspec.skills.openspec-verify-change",
   "inputHash": "d254cc4079834d0b8b6a0f2cb25be50d3a4492e92254ce79ae0e551cb45fc6fc",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:34:35.416Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:31:05.141Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly plain procedural prose without role-play or step-by-step crutches. It still leans on repeated MUST and rigid branching for edge cases that current models handle without it."
+      "reason": "No role-play or step-by-step crutches, but it leans on repeated MUST and Never directives and many defensive edge-case rules that current models do not need."
     },
     "consistent": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "Most steps agree, but calling verification advisory sits awkwardly beside rules that make CRITICAL items must-fix-before-archive. The skipped-check and readiness wording also overlaps in places."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "Store selection, project root checks and lifecycle handling take up much of the context without helping verification. Long git recovery rules and the report template could sit in separate reference files."
+      "reason": "The file is very long, with exhaustive fallback logic for git baselines, store flags and planning roots, plus a full report template. Much of this could move to a separate reference file loaded only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete trigger phrases such as verify before archiving and opsx verify. The workflow gives OpenSpec-specific checks an agent would not apply as well on its own."
+      "reason": "The description names concrete trigger phrases such as openspec verify and opsx verify and a pre-archive check. The procedure for mapping specs, tasks and design to code is specific and not general practice."
     }
   }
 }

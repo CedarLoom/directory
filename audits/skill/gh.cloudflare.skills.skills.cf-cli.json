@@ -2,25 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.cloudflare.skills.skills.cf-cli",
-  "inputHash": "420fdf93e4f0ab2c4a2e70ebf9c0abbc80aa6320cb005322733c13d9c4ab3f5c",
+  "inputHash": "4912e020fa803a6d6c09e91511cf63abd1b96dcb3128f178bb4a493b6f4cb0dc",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:48:43.224Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:38:21.635Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain direct instructions without capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It is written for current models and tools."
+      "reason": "The text is written in plain imperative prose without capitals or repeated MUST and NEVER. It relies on retrieval and dry runs rather than dated model habits."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The project-selection rules, the one CLI per project guidance and the listed exceptions agree with each other. The npx wrangler exceptions are explicitly carved out, so there is no real conflict."
+      "answer": "partly",
+      "reason": "The new project rule forbids Wrangler while the existing project rule keeps it until migration. The default cf advice sits awkwardly beside that exception."
     },
     "earnsContext": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The docs table of URLs and the long migration steps could live in separate files. The default cf claim repeats across several sections."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete terminal tasks like cf search, DNS, D1, KV and R2, so a matching task would load it. It adds non-obvious gotchas, such as aborted deletes exiting zero and the limited --local support."
+      "reason": "The description names concrete tasks like sign-in, DNS, D1 and migrating Wrangler projects. It adds non-obvious procedure such as searching before running, dry-run previews and aborted delete checks."
     }
   }
 }

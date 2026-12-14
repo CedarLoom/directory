@@ -4,23 +4,24 @@
   "id": "gh.iii-hq.iii.skills.iii-engine-config",
   "inputHash": "0fa058591aab3dfca2fdcefa1feb1316133d226e0e40d79631151617b459ae2d",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:40:36.174Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:34:03.223Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The file uses plain directive language with few capitals or repeated MUST and NEVER, and has no role-play preamble, step-by-step crutches or outdated model workarounds."
+      "reason": "The text gives plain declarative guidance without capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It describes current configuration behavior with no workarounds for past model limits."
     },
     "consistent": {
-      "answer": "partly",
-      "reason": "Compose url uses the dash form of default expansion while engine workers and direct config use the form without a dash, and the list of engine-owned worker types differs between the managed and direct sections."
+      "answer": "yes",
+      "reason": "The managed and direct modes, observer placement, and restart rules agree with each other and with the description. The engine-level rbac settings and the rbac-proxy configuration are distinct but do not conflict."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The full observer defaults, metric catalogue and RBAC hook details are long reference material that could move to a separate file the agent reads only when needed."
+      "reason": "The full observer defaults block, the metrics list, and the long RBAC paragraph are dense reference material that could move to a separate file. Much of the rest earns its place."
     },
     "distinctUse": {
-      "answer": "yes"
+      "answer": "yes",
+      "reason": "The description names concrete triggers such as engine ports, rbac-proxy, observer limits, and sandboxes. The skill adds specific engine rules, such as the two config modes and the injected workers, that an agent would not know without it."
     }
   }
 }

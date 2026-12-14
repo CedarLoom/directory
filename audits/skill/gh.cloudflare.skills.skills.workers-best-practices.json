@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.cloudflare.skills.skills.workers-best-practices",
-  "inputHash": "9044ef21b0b1d84d925e9208cd876380b93529f349e5aea4656b76801b50d27c",
+  "inputHash": "7d9c66527e7fe77fa46db51fc304151b2be36f7c8cf4f1ddc7c9011cd815b2d4",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:49:12.125Z",
+  "rubricVersion": "5.0.0",
+  "judgedAt": "2026-12-14T18:38:30.144Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "It frames the model's knowledge as possibly outdated and favors retrieval, with no role-play preamble, step-by-step crutches, or capitalised threats. Its instructions are plain and fit current models."
+      "reason": "It tells the agent to verify against current docs rather than pre-training and avoids capitals, repeated MUST and NEVER, role-play preambles and step-by-step crutches."
     },
     "consistent": {
       "answer": "yes",
-      "reason": "Its sections agree with each other and with the description of writing, reviewing, and configuring Workers. No rule conflicts with another."
+      "reason": "The compatibility date, observability, placement and validation guidance agree with each other and with the description's scope."
     },
     "earnsContext": {
-      "answer": "yes",
-      "reason": "The main file is a compact index that defers long reference material to separate files. The anti-pattern table is dense but gives specific, non-obvious pitfalls worth keeping."
+      "answer": "partly",
+      "reason": "The long anti-pattern table is dense reference material that could move to a separate file, though most rows point to specifics the agent needs."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as writing, reviewing, or configuring Workers. The body adds specific Workers pitfalls, like the ctx method receiver loss and the traces flag, that an agent would not reliably apply unprompted."
+      "reason": "The description names concrete triggers like writing, reviewing or configuring Workers, and the file adds Workers-specific checks such as trace flags, binding access and serialization boundaries."
     }
   }
 }
