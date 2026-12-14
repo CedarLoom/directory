@@ -490,9 +490,9 @@ function PromptAudits() {
         <List.Item>
           <Trans id="method.promptAudits.when">
             The maintainers run the audit on their own computer, one request per item, and the Directory publishes its
-            answers with the next refresh. An answer stands while the item's text, the rubric's judged criteria and
-            instructions, and the model are the same; an item whose text changed has no model-judged total until the
-            next audit. An item whose text holds no instructions to judge has none either.
+            answers with the next refresh. An answer stands while the item's text and the rubric's audit settings (its
+            model, effort, instructions, criteria and input cap) are the same; an item whose text changed has no
+            model-judged total until the next audit. An item whose text holds no instructions to judge has none either.
           </Trans>
         </List.Item>
       </List>
