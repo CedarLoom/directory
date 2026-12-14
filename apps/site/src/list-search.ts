@@ -34,6 +34,13 @@ export const sortIds = [
 ] as const;
 export type SortId = (typeof sortIds)[number];
 
+/** The field of a sort parameter such as `stars.desc`. */
+export function sortField(sort: string): SortId {
+  const id = sortIds.find((candidate) => sort === `${candidate}.asc` || sort === `${candidate}.desc`);
+  if (id === undefined) throw new Error(`Not a sort: ${sort}`);
+  return id;
+}
+
 /** The longest search text the list accepts. */
 export const maxQueryLength = 200;
 

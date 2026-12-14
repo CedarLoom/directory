@@ -1,5 +1,5 @@
 import type { Row } from './data-types.ts';
-import { type SortId, sortIds } from './list-search.ts';
+import { type SortId, sortField } from './list-search.ts';
 
 type Value = string | number | boolean | undefined;
 
@@ -22,9 +22,7 @@ const sortValues: Record<SortId, (row: Row) => Value> = {
 
 /** The rows sorted by the search's `sort`, such as `stars.desc`; a row without the value sorts last in both directions. */
 export function sortRows(rows: readonly Row[], sort: string): Row[] {
-  const id = sortIds.find((candidate) => sort === `${candidate}.asc` || sort === `${candidate}.desc`);
-  if (id === undefined) throw new Error(`Not a sort: ${sort}`);
-  const value = sortValues[id];
+  const value = sortValues[sortField(sort)];
   const sign = sort.endsWith('.desc') ? -1 : 1;
   return rows.toSorted((first, second) => {
     const a = value(first);

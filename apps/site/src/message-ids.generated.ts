@@ -45,6 +45,8 @@ declare module '@lingui/core' {
       | 'board.all-time'
       | 'board.hot'
       | 'board.trending'
+      | 'card.officialNo'
+      | 'card.officialYes'
       | 'card.worksIn'
       | 'check.fileKind'
       | 'check.folderName'

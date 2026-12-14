@@ -1,10 +1,13 @@
+import type { I18n } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 import type { Row } from '../data-types.ts';
 import { AgentChips, GlanceFact, MakersMark, SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
-import { fitLabels, kindLabels, sortLabels } from '../labels.ts';
+import { fitLabels, kindLabels, licenseClassLabels, sortLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
+import type { SortId } from '../list-search.ts';
 import { kindPaths } from '../vocabulary.ts';
 import './catalog.ts';
 
@@ -47,8 +50,28 @@ function CardTags({ row }: { row: Row }) {
   );
 }
 
-/** One item of the list with five facts; its name link covers the card (site.css), so a click anywhere on it opens the item. */
-export function ItemCard({ row }: { row: Row }) {
+const sortFactValues: Partial<Record<SortId, (row: Row, i18n: I18n) => ReactNode>> = {
+  installs: (row, i18n) => (row.kind === 'skill' && row.installs !== undefined ? i18n.number(row.installs) : null),
+  installs24h: (row, i18n) =>
+    row.kind === 'skill' && row.installs24h !== undefined ? i18n.number(row.installs24h) : null,
+  hotRank: (row, i18n) => (row.kind === 'skill' && row.hotRank !== undefined ? i18n.number(row.hotRank) : null),
+  licenseClass: (row, i18n) => i18n._(licenseClassLabels[row.licenseClass]),
+  starsGained30d: (row, i18n) =>
+    row.starsGained30d === undefined ? null : i18n.number(row.starsGained30d, { signDisplay: 'exceptZero' }),
+  listedOfficial: (row) =>
+    row.listedOfficial ? <Trans id="card.officialYes">Yes</Trans> : <Trans id="card.officialNo">No</Trans>,
+};
+
+/** A sixth fact for a sort whose figure the five default facts and the header do not show. */
+function SortFact({ row, sortBy }: { row: Row; sortBy: SortId }) {
+  const { i18n } = useLingui();
+  const value = sortFactValues[sortBy]?.(row, i18n) ?? null;
+  if (value === null) return null;
+  return <GlanceFact label={i18n._(sortLabels[sortBy])}>{value}</GlanceFact>;
+}
+
+/** One item of the list with five facts, plus a sixth for the active sort when the five do not show it; its name link covers the card (site.css). */
+export function ItemCard({ row, sortBy }: { row: Row; sortBy: SortId }) {
   const { i18n } = useLingui();
   const repository = row.owner === undefined || row.repo === undefined ? undefined : `${row.owner}/${row.repo}`;
   return (
@@ -86,6 +109,7 @@ export function ItemCard({ row }: { row: Row }) {
         <GlanceFact label={i18n._(sortLabels.flagCount)}>
           <SafetyLine flagCount={row.flagCount} top={import.meta.env.FLAG_SUMMARIES[`${row.kind}/${row.id}`]} />
         </GlanceFact>
+        <SortFact row={row} sortBy={sortBy} />
       </dl>
       <CardTags row={row} />
     </article>
