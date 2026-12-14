@@ -25,7 +25,7 @@ const panelKeys = Object.keys(clearedPanelFilters).filter((key): key is PanelKey
 export function activePanelFilterCount(filters: ListFilters): number {
   return panelKeys.reduce((count, key) => {
     const value = filters[key];
-    if (Array.isArray(value)) return count + value.length;
+    if (Array.isArray(value)) return count + new Set(value).size;
     return value === clearedPanelFilters[key] ? count : count + 1;
   }, 0);
 }

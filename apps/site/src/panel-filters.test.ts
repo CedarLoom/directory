@@ -17,6 +17,11 @@ describe('activePanelFilterCount', () => {
     expect(activePanelFilterCount(search)).toBe(7);
   });
 
+  it('counts an option given twice in the address once', () => {
+    const search = listSearch.parse({ agent: ['codex', 'codex'] });
+    expect(activePanelFilterCount(search)).toBe(1);
+  });
+
   it('clearing the panel leaves no filter of it set and keeps the search text and the board', () => {
     const search = listSearch.parse({ q: 'review', board: 'hot', tag: 'testing', starsMax: 10, noFlags: true });
     const cleared = { ...search, ...clearedPanelFilters };
