@@ -91,14 +91,23 @@ test('typing in the search field keeps every character and the caret', async ({ 
   await expect(page.getByRole('status')).toHaveText('1 of 3 items');
 });
 
-test('a tag from the address that no item has stays selected', async ({ page }) => {
+test('a tag from the address that no item has opens the filters with their count, and Clear filters clears it', async ({
+  page,
+}) => {
   await openList(page, '/plugin/?tag=gone');
-  await page.locator('summary', { hasText: 'Filters' }).click();
+  await expect(page.getByLabel('Category tag')).toBeVisible();
   await expect(page.getByLabel('Category tag')).toHaveValue('gone');
+  await expect(page.locator('summary', { hasText: 'Filters' })).toContainText('1 active');
   await expect(page.getByRole('status')).toHaveText('0 of 3 items');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.getByRole('status')).toHaveText('3 of 3 items');
+  await expect(page).not.toHaveURL(/tag=/);
+  await expect(page.getByRole('button', { name: 'Clear filters' })).toHaveCount(0);
 });
 
-test('text that is not a number marks a bound invalid and keeps the bound', async ({ page }) => {
+test('text that is not a number marks a bound invalid, says which numbers it takes and keeps the bound', async ({
+  page,
+}) => {
   await openList(page);
   await page.locator('summary', { hasText: 'Filters' }).click();
   const from = page.getByLabel('Stars from');
@@ -106,6 +115,7 @@ test('text that is not a number marks a bound invalid and keeps the bound', asyn
   await expect(page).toHaveURL(/starsMin=100/);
   await from.pressSequentially('e');
   await expect(from).toHaveAttribute('aria-invalid', 'true');
+  await expect(from).toHaveAccessibleDescription(/\S/);
   await expect(page).toHaveURL(/starsMin=100/);
 });
 
