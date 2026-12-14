@@ -197,7 +197,7 @@ export const flagLabels = {
   telemetry: msg({
     id: 'flag.telemetry',
     message:
-      'Has scripts or hooks that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
+      'Has scripts, hooks or MCP server configurations that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
   }),
   'paid-promotion': msg({
     id: 'flag.paid-promotion',
