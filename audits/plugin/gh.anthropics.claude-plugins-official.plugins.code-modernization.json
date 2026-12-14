@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "plugin",
+  "id": "gh.anthropics.claude-plugins-official.plugins.code-modernization",
+  "inputHash": "5af10a6bb920292c5ea574131834e986c74e332de676c86c3ffd8d7750f7b965",
+  "model": "claude-haiku-5-5",
+  "rubricVersion": "4.0.0",
+  "judgedAt": "2026-12-14T11:24:07.737Z",
+  "answers": {
+    "currentPractice": {
+      "answer": "no",
+      "reason": "Many files lean on capitals and repeated NEVER and MUST, and several open with role-play personas such as a principal engineer or a 20-year veteran analyst. The same dated habits recur across the agents and commands."
+    },
+    "consistent": {
+      "answer": "partly",
+      "reason": "Most rules agree across files, including the version lookup and secret masking rules. Some details drift, such as rule density ranges and which agent runs a second review, and the uplift and version-delta roles overlap in their instructions."
+    },
+    "earnsContext": {
+      "answer": "no",
+      "reason": "The same untrusted content and secret handling block is repeated almost word for word in six agent files. The commands are very long and carry much inline boilerplate that could be moved into reference files read only when needed."
+    },
+    "distinctComponents": {
+      "answer": "partly",
+      "reason": "Each agent and command has a clear description of when to use it. However the security auditor agent and the harden command overlap, and the legacy analyst and business rules extractor both read code to explain behavior."
+    }
+  }
+}
