@@ -164,61 +164,60 @@ program
     '--audit',
     "asks the local Claude Code, on the user's own subscription, for the audit of each text without a current one in --audits, and writes that folder",
   )
-  .action(
-    async ({ dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions, audits, audit }) => {
-      if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');
-      // Without the published folder, every score history and popularity file would start over.
-      if (out !== undefined && previousFolder === undefined) program.error('collect: --out needs --previous <folder>');
-      const token = process.env['GITHUB_TOKEN'] ?? '';
-      // GitHub's GraphQL API refuses anonymous requests.
-      if (token === '') program.error('collect: set GITHUB_TOKEN');
-      const summaries = summarySettings();
-      const excluded = await readExclusions(exclusions);
-      const auditFiles = parseAudits(await readDataFolder(audits));
-      const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
-      const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
-      const limits = {
-        fetch,
-        clock: systemClock,
-        intervalMs: requestIntervalMs,
-        maxRetries: 3,
-        maxDelayMs: 5 * 60_000,
-        maxTotalDelayMs,
-        timeoutMs: requestTimeoutMs,
-        log,
-      };
-      // Four retries of a 5xx wait 75 seconds in all, longer than the bursts of GraphQL server errors refresh runs met.
-      const client = createHttpClient({
-        ...limits,
-        maxRetries: 4,
-        headers: gitHubHeaders(token),
-        cap: requestCap,
-        errorAnswer: graphQlErrorAnswer,
-      });
-      // skills.sh gets its own client, so the GitHub token never leaves for another host.
-      const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
-      const { report, files, ...judged } = await collect(client, {
-        adapters: sourceAdapters,
-        skillsShClient,
-        topics,
-        excluded,
-        previous,
-        summariesFrom,
-        runAt: new Date(systemClock.now()).toISOString(),
-        summaries,
-        audits: auditFiles,
-        audit: await auditSettings(audit === true, log),
-        log,
-      });
-      await saveAudits(audits, judged, log);
-      if (out !== undefined) {
-        await writeDataFolder(out, files);
-        log(`collect: wrote ${files.size} files to ${out}`);
-      }
-      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-      log(summaryLine(report));
-    },
-  );
+  .action(async (options) => {
+    const { dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions, audits } = options;
+    if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');
+    // Without the published folder, every score history and popularity file would start over.
+    if (out !== undefined && previousFolder === undefined) program.error('collect: --out needs --previous <folder>');
+    const token = process.env['GITHUB_TOKEN'] ?? '';
+    // GitHub's GraphQL API refuses anonymous requests.
+    if (token === '') program.error('collect: set GITHUB_TOKEN');
+    const summaries = summarySettings();
+    const excluded = await readExclusions(exclusions);
+    const auditFiles = parseAudits(await readDataFolder(audits));
+    const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
+    const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
+    const limits = {
+      fetch,
+      clock: systemClock,
+      intervalMs: requestIntervalMs,
+      maxRetries: 3,
+      maxDelayMs: 5 * 60_000,
+      maxTotalDelayMs,
+      timeoutMs: requestTimeoutMs,
+      log,
+    };
+    // Four retries of a 5xx wait 75 seconds in all, longer than the bursts of GraphQL server errors refresh runs met.
+    const client = createHttpClient({
+      ...limits,
+      maxRetries: 4,
+      headers: gitHubHeaders(token),
+      cap: requestCap,
+      errorAnswer: graphQlErrorAnswer,
+    });
+    // skills.sh gets its own client, so the GitHub token never leaves for another host.
+    const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
+    const { report, files, ...judged } = await collect(client, {
+      adapters: sourceAdapters,
+      skillsShClient,
+      topics,
+      excluded,
+      previous,
+      summariesFrom,
+      runAt: new Date(systemClock.now()).toISOString(),
+      summaries,
+      audits: auditFiles,
+      audit: await auditSettings(options.audit === true, log),
+      log,
+    });
+    await saveAudits(audits, judged, log);
+    if (out !== undefined) {
+      await writeDataFolder(out, files);
+      log(`collect: wrote ${files.size} files to ${out}`);
+    }
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    log(summaryLine(report));
+  });
 
 program
   .command('validate')
