@@ -96,7 +96,7 @@ function HomeSearch() {
         value={path}
         onChange={(event) => setPath(event.currentTarget.value)}
       />
-      <Button type="submit">
+      <Button type="submit" variant="default">
         <Trans id="home.search.submit">Search</Trans>
       </Button>
     </form>
