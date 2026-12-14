@@ -42,54 +42,12 @@ const sourceRepositories: Readonly<Record<string, readonly string[]>> = {
   'codex-marketplace': ['openai/plugins'],
 };
 
-/** A section of the page: the id of its heading, which links point at, and the heading. */
-interface Section {
-  id: string;
-  title: MessageDescriptor;
-}
-
-/** The sections in page order, which the table of contents follows. */
-const sections = {
-  sources: { id: 'sources-heading', title: msg({ id: 'method.sourcesHeading', message: 'Sources' }) },
-  rubrics: { id: 'rubrics-heading', title: msg({ id: 'method.rubricsHeading', message: 'Rubrics' }) },
-  contentFacts: {
-    id: 'content-facts-heading',
-    title: msg({ id: 'method.contentFactsHeading', message: 'What a plugin holds and whether it runs code' }),
-  },
-  worksIn: {
-    id: 'works-in-heading',
-    title: msg({ id: 'method.worksInHeading', message: 'Works in: the coding agents' }),
-  },
-  readTime: {
-    id: 'read-time-heading',
-    title: msg({ id: 'method.readTimeHeading', message: 'Read time and instructions of a skill' }),
-  },
-  notMeasured: {
-    id: 'not-measured-heading',
-    title: msg({ id: 'method.notMeasuredHeading', message: 'What the score does not measure' }),
-  },
-  ownInterest: {
-    id: 'own-interest-heading',
-    title: msg({ id: 'method.ownInterestHeading', message: 'Who runs the Directory' }),
-  },
-  summaries: { id: 'summaries-heading', title: msg({ id: 'method.summariesHeading', message: 'Item summaries' }) },
-  reviews: { id: 'reviews-heading', title: msg({ id: 'method.reviewsHeading', message: 'AI reviews of skills' }) },
-  promptAudits: {
-    id: 'prompt-audits-heading',
-    title: msg({ id: 'method.promptAuditsHeading', message: 'Prompt audit, model-judged' }),
-  },
-  policies: {
-    id: 'policies-heading',
-    title: msg({ id: 'method.policiesHeading', message: 'License, corrections and removal' }),
-  },
-} satisfies Record<string, Section>;
-
-function MethodSection({ section, children }: { section: Section; children: ReactNode }) {
+function MethodSection({ id, title, children }: { id: string; title: MessageDescriptor; children: ReactNode }) {
   const { i18n } = useLingui();
   return (
-    <section aria-labelledby={section.id}>
-      <Title order={2} id={section.id}>
-        {i18n._(section.title)}
+    <section aria-labelledby={id}>
+      <Title order={2} id={id}>
+        {i18n._(title)}
       </Title>
       {children}
     </section>
@@ -102,7 +60,7 @@ function Contents() {
   return (
     <nav aria-label={t({ id: 'method.contents', message: 'On this page' })} className="method-contents">
       <List>
-        {Object.values(sections).map((section) => (
+        {sections.map((section) => (
           <List.Item key={section.id}>
             <Anchor href={`#${section.id}`}>{i18n._(section.title)}</Anchor>
           </List.Item>
@@ -130,7 +88,7 @@ function RepositoryLinks({ repositories }: { repositories: readonly string[] }) 
 function Sources({ meta }: { meta: MetaFile }) {
   const { i18n } = useLingui();
   return (
-    <MethodSection section={sections.sources}>
+    <>
       <List>
         {meta.sources.map((source) => {
           const label = sourceLabels[source.id];
@@ -167,7 +125,7 @@ function Sources({ meta }: { meta: MetaFile }) {
         </Trans>
       </Text>
       <Places />
-    </MethodSection>
+    </>
   );
 }
 
@@ -232,7 +190,7 @@ function InShort() {
 
 function NotMeasured() {
   return (
-    <MethodSection section={sections.notMeasured}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.notMeasured.works">
@@ -264,13 +222,13 @@ function NotMeasured() {
           </Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function ContentFacts() {
   return (
-    <MethodSection section={sections.contentFacts}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.contentFacts.names">
@@ -297,14 +255,14 @@ function ContentFacts() {
           </Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 /** The rule by which each coding agent is named under Works in, with the agent's docs. */
 function WorksIn() {
   return (
-    <MethodSection section={sections.worksIn}>
+    <>
       <Text>
         <Trans id="method.worksIn.intro">
           Each skill and plugin names the coding agents it works in, read from the files it ships and, for a plugin in
@@ -341,13 +299,13 @@ function WorksIn() {
           </Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function ReadTimeAndInstructions() {
   return (
-    <MethodSection section={sections.readTime}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.readTime.minutes">
@@ -385,13 +343,13 @@ function ReadTimeAndInstructions() {
           </Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function OwnInterest() {
   return (
-    <MethodSection section={sections.ownInterest}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.ownInterest.maker">
@@ -422,13 +380,13 @@ function OwnInterest() {
           </Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function Summaries() {
   return (
-    <MethodSection section={sections.summaries}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.summaries.made">
@@ -468,13 +426,13 @@ function Summaries() {
           </ExternalLink>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function Reviews() {
   return (
-    <MethodSection section={sections.reviews}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.reviews.made">
@@ -497,13 +455,13 @@ function Reviews() {
           <Trans id="method.reviews.apart">A review is not part of the score and changes no flag or label.</Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function PromptAudits() {
   return (
-    <MethodSection section={sections.promptAudits}>
+    <>
       <List>
         <List.Item>
           <Trans id="method.promptAudits.checked">
@@ -539,13 +497,13 @@ function PromptAudits() {
           </Trans>
         </List.Item>
       </List>
-    </MethodSection>
+    </>
   );
 }
 
 function Policies() {
   return (
-    <MethodSection section={sections.policies}>
+    <>
       <Text>
         <Trans id="method.license">
           The Directory's own data is released under the MIT license. Names, descriptions and READMEs of listed items
@@ -579,7 +537,7 @@ function Policies() {
           <Trans id="method.openIssue">Open an issue</Trans>
         </ExternalLink>
       </Text>
-    </MethodSection>
+    </>
   );
 }
 
@@ -593,21 +551,21 @@ function LicenseFacts() {
       in a subfolder, it is named by its text like a license file in the item's folder when it is the only license file
       GitHub reads at the default branch's root, else it has no SPDX id. A frontmatter or manifest field that withholds
       the license, which is UNLICENSED, NONE or the word proprietary alone, reads "Withheld: no license granted" in the
-      list and on the item's page and scores as no license whatever the repository grants. A plugin manifest that
-      withholds the license withholds it also for the skills found in or listed for the plugin; a skill's own license
-      field still applies, and so does a license file in a skill's folder other than the plugin's. A plugin manifest's
-      license field that states a license applies to these skills as well when GitHub names no license at the repository
-      root, again after a skill's own license field and a license file in a skill's folder other than the plugin's. A
-      blank field and one that holds NOASSERTION state nothing, so the next of these sources applies. A blank,
-      NOASSERTION or withholding license field does not count as filled, neither for a skill's license field nor among a
-      plugin's manifest fields. A field that holds the full name of a license in the SPDX License List 3.29, other than
-      a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's SPDX id. A field
-      that holds neither such a name nor an SPDX expression of listed license and exception ids, such as one with a
-      LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder is recorded
-      with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once whitespace,
-      case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the license's
-      name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe; the
-      templates are those of the licenses GitHub detects, their earlier versions and other licenses items state.
+      list's license filter and on the item's page and scores as no license whatever the repository grants. A plugin
+      manifest that withholds the license withholds it also for the skills found in or listed for the plugin; a skill's
+      own license field still applies, and so does a license file in a skill's folder other than the plugin's. A plugin
+      manifest's license field that states a license applies to these skills as well when GitHub names no license at the
+      repository root, again after a skill's own license field and a license file in a skill's folder other than the
+      plugin's. A blank field and one that holds NOASSERTION state nothing, so the next of these sources applies. A
+      blank, NOASSERTION or withholding license field does not count as filled, neither for a skill's license field nor
+      among a plugin's manifest fields. A field that holds the full name of a license in the SPDX License List 3.29,
+      other than a deprecated one, such as MIT License, in any case and spacing, is recorded with that license's SPDX
+      id. A field that holds neither such a name nor an SPDX expression of listed license and exception ids, such as one
+      with a LicenseRef or The MIT License, is recorded without an SPDX id. A license file in the item's folder is
+      recorded with the SPDX id of the license whose template in the SPDX License List 3.29 its text matches once
+      whitespace, case, dash and quote styles, the spaces next to punctuation, title lines that hold only words of the
+      license's name or id and a version, and copyright notices are set aside as the SPDX matching guidelines describe;
+      the templates are those of the licenses GitHub detects, their earlier versions and other licenses items state.
     </Trans>
   );
 }
@@ -708,17 +666,17 @@ function FlagsAndLabels() {
       <WeakenedGuardrails />
       <Text>
         <Trans id="method.informationLabels">
-          Every other flag is an information label, shown on the item page and in the list at no cost: declared
-          capabilities such as scripts, hooks, shell commands, executables, MCP servers, remote MCP servers and the
-          secrets they need. A skill also shows telemetry when its scripts or hooks call an init, capture or track
-          function of PostHog, Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention
-          usage tracking or read an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds
-          referral links with ref= or via= outside code hosts, API or raw paths and X share links, utm_ campaign links,
-          a sponsor named with a link or paid partners. A plugin shows both when a skill, agent or command file of it
-          does; its scripts are not read, so its telemetry comes only from hooks in the frontmatter of those files.
-          Shipped evals or tests, an evals, tests or test folder at the root of a skill or plugin, show as a note and
-          earn no points. The high-stakes label takes no points off either, but in the skill rubric it caps the total
-          until the item ships tests or evals and allows no unrestricted Bash, as the rubric below says.
+          Every other flag is an information label, shown on the item page at no cost: declared capabilities such as
+          scripts, hooks, shell commands, executables, MCP servers, remote MCP servers and the secrets they need. A
+          skill also shows telemetry when its scripts or hooks call an init, capture or track function of PostHog,
+          Segment, Sentry, Mixpanel or Amplitude, name one of their ingestion endpoints, mention usage tracking or read
+          an opt-out switch such as DO_NOT_TRACK, and paid promotion when its SKILL.md holds referral links with ref= or
+          via= outside code hosts, API or raw paths and X share links, utm_ campaign links, a sponsor named with a link
+          or paid partners. A plugin shows both when a skill, agent or command file of it does; its scripts are not
+          read, so its telemetry comes only from hooks in the frontmatter of those files. Shipped evals or tests, an
+          evals, tests or test folder at the root of a skill or plugin, show as a note and earn no points. The
+          high-stakes label takes no points off either, but in the skill rubric it caps the total until the item ships
+          tests or evals and allows no unrestricted Bash, as the rubric below says.
         </Trans>
       </Text>
       <FileLabels />
@@ -731,7 +689,7 @@ function FlagsAndLabels() {
 
 function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
   return (
-    <MethodSection section={sections.rubrics}>
+    <>
       <Text>
         <Trans id="method.rubricsIntro">
           Each table below is the rubric of one kind: what is measured and the most points each measurement can give.
@@ -767,9 +725,72 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
           <ContainerLicenseFacts />
         </Text>
       </details>
-    </MethodSection>
+    </>
   );
 }
+
+interface SectionProps {
+  meta: MetaFile;
+  rubrics: readonly Rubric[];
+}
+
+/** A section of the page: the id of its heading, which links point at, the heading and the body. */
+interface Section {
+  id: string;
+  title: MessageDescriptor;
+  Body: (props: SectionProps) => ReactNode;
+}
+
+/** The sections in page order, which the page and its table of contents both follow. */
+const sections: readonly Section[] = [
+  { id: 'sources-heading', title: msg({ id: 'method.sourcesHeading', message: 'Sources' }), Body: Sources },
+  { id: 'rubrics-heading', title: msg({ id: 'method.rubricsHeading', message: 'Rubrics' }), Body: Rubrics },
+  {
+    id: 'content-facts-heading',
+    title: msg({ id: 'method.contentFactsHeading', message: 'What a plugin holds and whether it runs code' }),
+    Body: ContentFacts,
+  },
+  {
+    id: 'works-in-heading',
+    title: msg({ id: 'method.worksInHeading', message: 'Works in: the coding agents' }),
+    Body: WorksIn,
+  },
+  {
+    id: 'read-time-heading',
+    title: msg({ id: 'method.readTimeHeading', message: 'Read time and instructions of a skill' }),
+    Body: ReadTimeAndInstructions,
+  },
+  {
+    id: 'not-measured-heading',
+    title: msg({ id: 'method.notMeasuredHeading', message: 'What the score does not measure' }),
+    Body: NotMeasured,
+  },
+  {
+    id: 'own-interest-heading',
+    title: msg({ id: 'method.ownInterestHeading', message: 'Who runs the Directory' }),
+    Body: OwnInterest,
+  },
+  {
+    id: 'summaries-heading',
+    title: msg({ id: 'method.summariesHeading', message: 'Item summaries' }),
+    Body: Summaries,
+  },
+  {
+    id: 'reviews-heading',
+    title: msg({ id: 'method.reviewsHeading', message: 'AI reviews of skills' }),
+    Body: Reviews,
+  },
+  {
+    id: 'prompt-audits-heading',
+    title: msg({ id: 'method.promptAuditsHeading', message: 'Prompt audit, model-judged' }),
+    Body: PromptAudits,
+  },
+  {
+    id: 'policies-heading',
+    title: msg({ id: 'method.policiesHeading', message: 'License, corrections and removal' }),
+    Body: Policies,
+  },
+];
 
 /** How the Directory collects and scores its items, with the rubric of each kind that scored the data. */
 export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonly Rubric[] }) {
@@ -789,17 +810,11 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
         </Trans>
       </Text>
       <Contents />
-      <Sources meta={meta} />
-      <Rubrics rubrics={rubrics} />
-      <ContentFacts />
-      <WorksIn />
-      <ReadTimeAndInstructions />
-      <NotMeasured />
-      <OwnInterest />
-      <Summaries />
-      <Reviews />
-      <PromptAudits />
-      <Policies />
+      {sections.map(({ id, title, Body }) => (
+        <MethodSection key={id} id={id} title={title}>
+          <Body meta={meta} rubrics={rubrics} />
+        </MethodSection>
+      ))}
     </Stack>
   );
 }

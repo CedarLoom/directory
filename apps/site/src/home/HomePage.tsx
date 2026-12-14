@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { MetaFile } from '../data-types.ts';
 import { SafetyLine, ScoreBadge } from '../glance/GlanceValues.tsx';
 import { kindPluralLabels } from '../labels.ts';
+import { maxQueryLength } from '../list-search.ts';
 import { kindPaths, kinds } from '../vocabulary.ts';
 import type { FrontTiles } from './front-tiles.ts';
 import { Tile } from './Tile.tsx';
@@ -87,6 +88,7 @@ function HomeSearch() {
         type="search"
         className="home-search-text"
         label={<Trans id="home.search.text">Search names, repositories, tags and summaries</Trans>}
+        maxLength={maxQueryLength}
         value={text}
         onChange={(event) => setText(event.currentTarget.value)}
       />
