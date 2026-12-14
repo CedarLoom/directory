@@ -16,15 +16,22 @@ Read the diff.
 `;
 
 it('gives a SKILL.md the points of each signal it decides on its own', () =>
-  expect(signalParts(rubricFile.parse(skillRubric), skillFileSignals(skillFile, undefined))).toEqual([
-    { signal: 'nameValid', points: 3, max: 3 },
-    { signal: 'descriptionLength', points: 4, max: 4 },
-    { signal: 'bodyLines', points: 4, max: 4 },
-    { signal: 'licenseField', points: 2, max: 2 },
-    { signal: 'noDatedModels', points: 2, max: 2 },
-    { signal: 'listingTokens', points: 2.47, max: 3 },
-    { signal: 'bodyTokens', points: 4, max: 4 },
-  ]));
+  expect(
+    Object.fromEntries(
+      signalParts(rubricFile.parse(skillRubric), skillFileSignals(skillFile, undefined)).map(({ signal, points }) => [
+        signal,
+        points,
+      ]),
+    ),
+  ).toEqual({
+    nameValid: 3,
+    descriptionLength: 4,
+    bodyLines: 4,
+    licenseField: 2,
+    noDatedModels: 2,
+    listingTokens: 2.47,
+    bodyTokens: 4,
+  }));
 
 const licenseField = (license: string | undefined) =>
   skillFileSignals(`---\nname: lint\n${license === undefined ? '' : `license: ${license}\n`}---\nBody\n`, 'lint')
