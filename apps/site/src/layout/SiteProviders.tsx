@@ -6,8 +6,8 @@ import { cssVariables, theme } from '../theme/theme.generated.ts';
 
 const mantineTheme = createTheme(theme);
 
-// Own key: a scheme another Mantine site on this origin stored must not override the system scheme the colors follow.
-export const colorSchemeKey = 'cedarloom-directory-color-scheme';
+// The key of the CedarLoom sites' theme toggles, which share one origin, so a choice holds on each.
+export const colorSchemeKey = 'theme';
 const colorSchemeManager = localStorageColorSchemeManager({ key: colorSchemeKey });
 
 /** The translations and the theme every page and story renders in. */

@@ -10,6 +10,8 @@ interface Range {
 
 interface Props extends Partial<Range> {
   label: ReactNode;
+  /** Says which numbers the bound takes, shown below the field and read with it while its text is invalid. */
+  invalidText: ReactNode;
   value: number | undefined;
   onChange: (value: number | undefined) => void;
 }
@@ -27,10 +29,11 @@ function parse(text: string, { integer, min, max }: Range): number | undefined |
 
 /**
  * A number field for a filter bound: it keeps what is typed, reports a number the search accepts or none when empty,
- * and marks anything else as invalid.
+ * and marks anything else as invalid with a text that says which numbers it takes.
  */
 export function BoundInput({
   label,
+  invalidText,
   value,
   integer = true,
   min = Number.NEGATIVE_INFINITY,
@@ -51,7 +54,7 @@ export function BoundInput({
       type="text"
       inputMode={integer ? 'numeric' : 'decimal'}
       value={text}
-      error={parse(text, { integer, min, max }) === null}
+      error={parse(text, { integer, min, max }) === null ? invalidText : undefined}
       onChange={(event) => {
         setText(event.currentTarget.value);
         const parsed = parse(event.currentTarget.value, { integer, min, max });

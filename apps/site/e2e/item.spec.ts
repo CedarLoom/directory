@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { hydrated } from './site-pages.ts';
 
 test('an item page shows its score breakdown', async ({ page }) => {
   await page.goto('/plugin/gh.example-org.plugins.code-review/');
@@ -30,7 +31,7 @@ test('a related item links to its page, and an item without a shared tag has no 
   await expect(page.getByRole('region', { name: 'Related items' })).toHaveCount(0);
 });
 
-test('a skill rated at a new commit shows its changes, the flagged added line and the pinned install', async ({
+test('a skill rated at a new commit shows its changes, the flagged added line and the pinned install for the chosen agent', async ({
   page,
 }) => {
   await page.goto('/skill/gh.example-org.skills.sql-review/');
@@ -42,6 +43,13 @@ test('a skill rated at a new commit shows its changes, the flagged added line an
   await expect(
     page.getByText(
       'npx skills add example-org/skills@0123456789abcdef0123456789abcdef01234567 --skill sql-review -a claude-code',
+    ),
+  ).toBeVisible();
+  await hydrated(page);
+  await page.getByRole('group', { name: 'Agent' }).getByRole('button', { name: 'ChatGPT (Codex)' }).click();
+  await expect(
+    page.getByText(
+      'npx skills add example-org/skills@0123456789abcdef0123456789abcdef01234567 --skill sql-review -a codex',
     ),
   ).toBeVisible();
 
