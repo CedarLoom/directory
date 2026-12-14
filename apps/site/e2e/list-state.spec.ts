@@ -125,18 +125,35 @@ test('the Skills board switcher filters All time, Trending and Hot, persists acr
 }) => {
   await openList(page, '/skill/');
   await expect(page.getByRole('status')).toHaveText('4 of 4 items');
+  await expect(cards(page).first().locator('dl dt')).toHaveCount(5);
 
   const boards = page.getByRole('group', { name: 'Skill lists' });
+  await boards.getByRole('button', { name: 'All time', exact: true }).click();
+  await expect(sortSelect(page)).toHaveValue('installs.desc');
+  await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
+  await expect(cards(page).first()).toContainText('124,500');
+
   await boards.getByRole('button', { name: 'Trending', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('3 of 4 items');
   await expect(sortSelect(page)).toHaveValue('installs24h.desc');
   await expect(cards(page).first()).toContainText('pdf-forms');
+  await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
+  await expect(cards(page).first()).toContainText('3,420');
 
   await boards.getByRole('button', { name: 'Hot', exact: true }).click();
   await expect(sortSelect(page)).toHaveValue('hotRank.asc');
   await page.getByLabel('Search names, repositories, tags and summaries').fill('brainstorm');
   await expect(page.getByRole('status')).toHaveText('1 of 4 items');
   await expect(cards(page).first()).toContainText('brainstorm');
+  await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
+  await expect(cards(page).first().locator('dl dd').last()).toHaveText('2');
+
+  await sortSelect(page).selectOption('licenseClass.desc');
+  await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
+  await sortSelect(page).selectOption('score.desc');
+  await expect(cards(page).first().locator('dl dt')).toHaveCount(5);
+  await sortSelect(page).selectOption('hotRank.asc');
+  await expect(sortSelect(page)).toHaveValue('hotRank.asc');
 
   await reload(page);
   await expect(page.getByRole('status')).toHaveText('1 of 4 items');

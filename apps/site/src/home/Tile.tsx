@@ -24,7 +24,7 @@ interface Props {
   scope: ReactNode;
   rows: readonly ShownRow[];
   /** The columns of 12 the tile spans on a wide screen. */
-  span?: 4 | 8 | 12;
+  span?: 4 | 12;
   note?: ReactNode;
 }
 

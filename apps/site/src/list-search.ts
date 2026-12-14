@@ -34,6 +34,16 @@ export const sortIds = [
 ] as const;
 export type SortId = (typeof sortIds)[number];
 
+/** The field of a sort parameter such as `stars.desc`. */
+export function sortField(sort: string): SortId {
+  const id = sortIds.find((candidate) => sort === `${candidate}.asc` || sort === `${candidate}.desc`);
+  if (id === undefined) throw new Error(`Not a sort: ${sort}`);
+  return id;
+}
+
+/** The longest search text the list accepts. */
+export const maxQueryLength = 200;
+
 export const defaultSearch = {
   q: '',
   board: 'all' as SkillBoard,
@@ -64,7 +74,7 @@ function bound(schema: z.ZodNumber) {
 
 /** The list route's search parameters: the whole list state, so a reload or a shared link restores it. */
 export const listSearch = z.object({
-  q: field(z.string().max(200), defaultSearch.q),
+  q: field(z.string().max(maxQueryLength), defaultSearch.q),
   board: field(z.enum(skillBoards), defaultSearch.board),
   tag: field(z.string().max(64), defaultSearch.tag),
   agent: field(z.array(z.enum(codingAgents)), defaultSearch.agent),
