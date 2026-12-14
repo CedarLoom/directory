@@ -18,6 +18,11 @@ tool() {
   uvx --constraints tools/requirements.txt "$@"
 }
 
+# knip loads the site's Vite config, which reads the data folder; an existing folder stays as it is.
+if [ ! -e apps/site/data ]; then
+  step "site data: copy the fixtures" cp -R apps/site/fixtures/data apps/site/data
+fi
+
 step typecheck pnpm run typecheck
 step lint pnpm run lint
 step format pnpm run format:check
