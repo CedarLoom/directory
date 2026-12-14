@@ -151,14 +151,24 @@ const flags = [
   'unknown-frontmatter-field',
   'unknown-manifest-key',
   'missing-file',
+  'unknown-tool',
+  'duplicate-instruction',
+  'retired-model',
 ] as const;
 export const flag = z.enum(flags);
-// `high-stakes` labels a skill's topic and `missing-file` its folder: only a skill record holds them.
-export const pluginFlag = flag.exclude(['high-stakes', 'missing-file']);
+// `high-stakes` labels a skill's topic: only a skill record holds it.
+export const pluginFlag = flag.exclude(['high-stakes']);
 // `unknown-manifest-key` labels a plugin.json: only a plugin record holds it.
 export const skillFlag = flag.exclude(['unknown-manifest-key']);
 // The flags of instruction text, which a flagged line may hold; the file labels mark no line.
-export const instructionFlag = pluginFlag.exclude(['unknown-frontmatter-field', 'unknown-manifest-key']);
+export const instructionFlag = pluginFlag.exclude([
+  'unknown-frontmatter-field',
+  'unknown-manifest-key',
+  'missing-file',
+  'unknown-tool',
+  'duplicate-instruction',
+  'retired-model',
+]);
 // The information labels of a skill's and a plugin's instruction text: no record of another kind and no flagged line of
 // a change holds them.
 export const commonFlag = instructionFlag.exclude(['telemetry', 'paid-promotion']);

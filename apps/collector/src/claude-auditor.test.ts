@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { claudeAuditor, type RunClaude, UsageLimitError } from './claude-auditor.ts';
 
 const rubric = currentRubric('skill');
-if (rubric.schemaVersion !== 4) throw new Error('the skill rubric has no judged criteria');
+if (!('judged' in rubric)) throw new Error('the skill rubric has no judged criteria');
 const { judged } = rubric;
 
 const answers = Object.fromEntries(
@@ -12,13 +12,14 @@ const answers = Object.fromEntries(
 const output = (fields: Record<string, unknown>) =>
   JSON.stringify({ is_error: false, modelUsage: { 'claude-haiku-5-5': {} }, ...fields });
 
-function audit(answer: string) {
+function audit(answer: string, note?: string) {
   const calls: { args: readonly string[]; input: string }[] = [];
   const run: RunClaude = (args, input) => {
     calls.push({ args, input });
     return Promise.resolve(answer);
   };
-  return { calls, result: claudeAuditor(run)({ kind: 'skill', judged, text: 'Do the task.' }) };
+  const request = { kind: 'skill' as const, judged, text: 'Do the task.' };
+  return { calls, result: claudeAuditor(run)(note === undefined ? request : { ...request, note }) };
 }
 
 describe('claudeAuditor', () => {
@@ -31,6 +32,12 @@ describe('claudeAuditor', () => {
       true,
       '<item kind="skill">\nDo the task.\n</item>',
     ]);
+  });
+
+  it('gives the note of a second request after the item', async () => {
+    const { calls, result } = audit(output({ structured_output: { judgeable: true, answers } }), 'Answer again.');
+    await result;
+    expect(calls[0]?.input).toBe('<item kind="skill">\nDo the task.\n</item>\nAnswer again.');
   });
 
   it('returns unjudged when the model cannot judge the text', async () =>

@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
-import { type ReactNode, useMemo } from 'react';
+import { Badge, Button, Group, NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
+import { type ReactNode, type RefObject, useMemo, useRef, useState } from 'react';
 import type { Kind, Row } from '../data-types.ts';
 import { filterRows } from '../filter-rows.ts';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
@@ -15,6 +15,7 @@ import {
   skillSortIds,
   sortIds,
 } from '../list-search.ts';
+import { activePanelFilterCount, clearedPanelFilters } from '../panel-filters.ts';
 import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
@@ -164,6 +165,96 @@ function ItemCards({ rows }: { rows: readonly Row[] }) {
   );
 }
 
+/** The Filters panel, opened when filters of it get set while none was, with the count of those set. */
+function FiltersPanel({
+  filters,
+  tags,
+  count,
+  clears,
+  summaryRef,
+  onChange,
+}: {
+  filters: Filters;
+  tags: readonly string[];
+  count: number;
+  /** How often the panel was cleared: each clear renews the fields, so a bound drops text the search never took. */
+  clears: number;
+  summaryRef: RefObject<HTMLElement | null>;
+  onChange: (patch: Partial<Filters>) => void;
+}) {
+  const [open, setOpen] = useState(count > 0);
+  const [shownCount, setShownCount] = useState(count);
+  // Filters from the address, as on hydration or by the back button, open the panel; clearing them leaves it as it is.
+  if (count !== shownCount) {
+    setShownCount(count);
+    if (shownCount === 0) setOpen(true);
+  }
+  return (
+    <details className="disclosure" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary ref={summaryRef}>
+        <Trans id="list.filters">Filters</Trans>
+        {count > 0 && (
+          <Badge component="span" variant="light" tt="none" ml="xs">
+            <Trans id="list.filtersActive">{count} active</Trans>
+          </Badge>
+        )}
+      </summary>
+      <ListFilters key={clears} filters={filters} tags={tags} onChange={onChange} />
+    </details>
+  );
+}
+
+/**
+ * The count of the items shown, a button that clears the Filters panel while filters of it are set, then the panel.
+ */
+function FilterControls({
+  shown,
+  total,
+  filters,
+  tags,
+  onChange,
+}: {
+  shown: number;
+  total: number;
+  filters: Filters;
+  tags: readonly string[];
+  onChange: (patch: Partial<Filters>) => void;
+}) {
+  const count = activePanelFilterCount(filters);
+  const [clears, setClears] = useState(0);
+  const summaryRef = useRef<HTMLElement>(null);
+  const clear = () => {
+    onChange(clearedPanelFilters);
+    setClears((previous) => previous + 1);
+    // The button goes with the filters, so the focus moves to the panel it cleared.
+    summaryRef.current?.focus();
+  };
+  return (
+    <>
+      <Group gap="sm">
+        <Text c="dimmed" role="status">
+          <Trans id="list.count">
+            {shown} of {total} items
+          </Trans>
+        </Text>
+        {count > 0 && (
+          <Button className="clear-filters" variant="default" size="xs" onClick={clear}>
+            <Trans id="list.clearFilters">Clear filters</Trans>
+          </Button>
+        )}
+      </Group>
+      <FiltersPanel
+        filters={filters}
+        tags={tags}
+        count={count}
+        clears={clears}
+        summaryRef={summaryRef}
+        onChange={onChange}
+      />
+    </>
+  );
+}
+
 /** Falls back to score descending when a non-skill URL carries a skills.sh-only sort. */
 function effectiveSort(sort: string, kind: Kind | undefined): string {
   const field = sort.slice(0, sort.lastIndexOf('.'));
@@ -212,17 +303,13 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
           onChange={(q) => onFilterChange({ q })}
         />
       </div>
-      <Text c="dimmed" role="status">
-        <Trans id="list.count">
-          {shown.length} of {rows.length} items
-        </Trans>
-      </Text>
-      <details className="disclosure">
-        <summary>
-          <Trans id="list.filters">Filters</Trans>
-        </summary>
-        <ListFilters filters={search} tags={tags} onChange={onFilterChange} />
-      </details>
+      <FilterControls
+        shown={shown.length}
+        total={rows.length}
+        filters={filters}
+        tags={tags}
+        onChange={onFilterChange}
+      />
       <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />
       <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} />
       <ListPagination pages={pages} page={page} onChange={(next) => onSearchChange({ page: next }, false)} />

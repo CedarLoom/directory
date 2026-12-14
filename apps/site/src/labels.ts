@@ -197,7 +197,7 @@ export const flagLabels = {
   telemetry: msg({
     id: 'flag.telemetry',
     message:
-      'Has scripts or hooks that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
+      'Has scripts, hooks or MCP server configurations that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
   }),
   'paid-promotion': msg({
     id: 'flag.paid-promotion',
@@ -217,7 +217,7 @@ export const flagLabels = {
   }),
   'listed-official-marketplace': msg({
     id: 'flag.listed-official-marketplace',
-    message: 'Listed in the official Anthropic catalog.',
+    message: 'Listed in the official Claude Code or Codex catalog.',
   }),
   'high-stakes': msg({
     id: 'flag.high-stakes',
@@ -233,6 +233,18 @@ export const flagLabels = {
     message: 'Has a plugin.json key that Claude Code drops when it loads the plugin.',
   }),
   'missing-file': msg({ id: 'flag.missing-file', message: 'Names a file or script that its folder does not ship.' }),
+  'unknown-tool': msg({
+    id: 'flag.unknown-tool',
+    message: 'Allows a tool that no coding agent the Directory checks defines, such as a misspelled one.',
+  }),
+  'duplicate-instruction': msg({
+    id: 'flag.duplicate-instruction',
+    message: 'Gives a frontmatter field or an instruction line twice.',
+  }),
+  'retired-model': msg({
+    id: 'flag.retired-model',
+    message: 'Names a model ID that its provider no longer serves.',
+  }),
 } satisfies Record<Flag, MessageDescriptor>;
 
 export const highStakesTopicLabels = {
@@ -270,6 +282,7 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   descriptionLength: msg({ id: 'signal.descriptionLength', message: 'Description length' }),
   bodyLines: msg({ id: 'signal.bodyLines', message: 'Body lines' }),
   metadataTokens: msg({ id: 'signal.metadataTokens', message: 'Always-loaded tokens (estimate)' }),
+  listingTokens: msg({ id: 'signal.listingTokens', message: 'Tokens listed in every turn (estimate)' }),
   bodyTokens: msg({ id: 'signal.bodyTokens', message: 'Body tokens (estimate)' }),
   readMinutes: msg({ id: 'signal.readMinutes', message: 'Read time (minutes)' }),
   toolClasses: msg({ id: 'signal.toolClasses', message: 'Tool classes requested' }),
@@ -284,7 +297,28 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   testsShipped: msg({ id: 'signal.testsShipped', message: 'Ships tests' }),
   listedOfficialMarketplace: msg({
     id: 'signal.listedOfficialMarketplace',
-    message: 'Listed in the official Anthropic catalog',
+    message: 'Listed in the official Claude Code or Codex catalog',
+  }),
+  installs: msg({ id: 'signal.installs', message: 'Installs (skills.sh, log scale)' }),
+  starsGained30d: msg({ id: 'signal.starsGained30d', message: 'Stars gained in 30 days (log scale)' }),
+  itemAge: msg({ id: 'signal.itemAge', message: "Item's last commit" }),
+  whenToUse: msg({ id: 'signal.whenToUse', message: 'Description says when to use it' }),
+  exampleBlocks: msg({ id: 'signal.exampleBlocks', message: 'Examples' }),
+  stepCount: msg({ id: 'signal.stepCount', message: 'Steps' }),
+  progressiveDisclosure: msg({
+    id: 'signal.progressiveDisclosure',
+    message: 'Short, or links the files it loads on demand',
+  }),
+  limits: msg({ id: 'signal.limits', message: 'States its limits' }),
+  readmeInstall: msg({ id: 'signal.readmeInstall', message: 'README explains install' }),
+  readmeUsage: msg({ id: 'signal.readmeUsage', message: 'README explains use' }),
+  componentWhenShare: msg({
+    id: 'signal.componentWhenShare',
+    message: 'Share of skills, agents and commands that say when to use them',
+  }),
+  componentExampleShare: msg({
+    id: 'signal.componentExampleShare',
+    message: 'Share of skills, agents and commands with examples',
   }),
 };
 
@@ -358,18 +392,18 @@ export const groupLabels = {
   safety: msg({ id: 'group.safety', message: 'Safety' }),
   evals: msg({ id: 'group.evals', message: 'Evals' }),
   provenance: msg({ id: 'group.provenance', message: 'Provenance' }),
+  content: msg({ id: 'group.content', message: 'Content' }),
 } satisfies Record<Group, MessageDescriptor>;
 
 /** What each rubric group rewards, with `signals` the names of the group's signals in the rubric that scored the item. */
 export const groupSentences = {
   reception: msg({
     id: 'groupSentence.reception',
-    message:
-      'How strongly users adopt and receive the repository over time, from {signals}: growth and positive reception earn points, while losing stars or unresolved issues lowers them.',
+    message: 'How widely the item is used and how much attention it draws, from {signals}: more earns more points.',
   }),
   maintenance: msg({
     id: 'groupSentence.maintenance',
-    message: 'How recently and how often the repository changes, from {signals}.',
+    message: 'How recently and how often the item or its repository changes, from {signals}.',
   }),
   license: msg({ id: 'groupSentence.license', message: 'Whether a license grants use of the item, from {signals}.' }),
   quality: msg({
@@ -390,5 +424,9 @@ export const groupSentences = {
   provenance: msg({
     id: 'groupSentence.provenance',
     message: 'Where the item comes from and who lists it, from {signals}.',
+  }),
+  content: msg({
+    id: 'groupSentence.content',
+    message: "What the item's text tells a reader, such as when to use it and how, from {signals}.",
   }),
 } satisfies Record<Group, MessageDescriptor>;

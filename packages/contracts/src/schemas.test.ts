@@ -495,17 +495,46 @@ it('requires skillRecord v11 and pluginRecord v8 for the front matter, manifest 
   ]);
 });
 
-it('keeps missing-file to skill records, unknown-manifest-key to plugin records and the file labels off flagged lines', () => {
+it('keeps unknown-manifest-key to plugin records and the file labels off flagged lines', () => {
   const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
   const skillWith = (fields: object) => ({ ...skill, ...unassessed, schemaVersion: 11, ...fields });
   const pluginWith = (fields: object) => ({ ...plugin, ...unassessed, schemaVersion: 8, ...fields });
   expect([
     skillRecord.safeParse(skillWith({ flags: ['unknown-manifest-key'] })).success,
-    pluginRecord.safeParse(pluginWith({ flags: ['missing-file'] })).success,
     skillRecord.safeParse(skillWith({ flagLines: [{ flag: 'missing-file', file: 'SKILL.md', line: 1 }] })).success,
+    pluginRecord.safeParse(pluginWith({ flagLines: [{ flag: 'retired-model', file: 'SKILL.md', line: 1 }] })).success,
     pluginRecord.safeParse(pluginWith({ flagLines: [{ flag: 'unknown-manifest-key', file: 'SKILL.md', line: 1 }] }))
       .success,
   ]).toEqual([false, false, false, false]);
+});
+
+it('requires skillRecord v17 and pluginRecord v12 for the unknown-tool, duplicate-instruction and retired-model labels', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const flags = ['unknown-tool', 'duplicate-instruction', 'retired-model'];
+  const { codexSupport: _skillCodex, ...skillWithout } = { ...skill, ...unassessed };
+  const { codexSupport: _pluginCodex, ...pluginWithout } = { ...plugin, ...unassessed };
+  const labeledSkill = { ...skillWithout, agents: ['claude-code'], flags };
+  const labeledPlugin = { ...pluginWithout, agents: ['claude-code'], flags: ['missing-file', ...flags] };
+  expect([
+    issuePaths(skillRecord.safeParse({ ...labeledSkill, schemaVersion: 16 })),
+    skillRecord.safeParse({ ...labeledSkill, schemaVersion: 17 }).success,
+    issuePaths(pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 11 })),
+    pluginRecord.safeParse({ ...labeledPlugin, schemaVersion: 12 }).success,
+  ]).toEqual([
+    [
+      ['flags', 0],
+      ['flags', 1],
+      ['flags', 2],
+    ],
+    true,
+    [
+      ['flags', 0],
+      ['flags', 1],
+      ['flags', 2],
+      ['flags', 3],
+    ],
+    true,
+  ]);
 });
 
 const issuePaths = (result: { error?: { issues: { path: PropertyKey[] }[] } | undefined }) =>

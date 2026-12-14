@@ -1,5 +1,6 @@
 import {
   bodyLines,
+  duplicatesInstructions,
   type FolderEntry,
   type Frontmatter,
   frontmatterFields,
@@ -10,6 +11,7 @@ import {
   textField,
   tokenEstimate,
   unknownFields,
+  unknownTools,
 } from '@directory/scoring';
 import { toolClasses, unrestrictedBash } from './tool-classes.ts';
 
@@ -81,6 +83,8 @@ export function analyzeSkill(text: string, entries: readonly FolderEntry[]) {
     agents: skillAgents(frontmatter),
     unknownFields: unknownFields(frontmatter, 'skill').length > 0,
     missingFiles: missingFiles(text, entries).length > 0,
+    unknownTools: unknownTools(frontmatter.fields.get('allowed-tools')).length > 0,
+    duplicateInstructions: duplicatesInstructions(text),
     ...textChecks(text),
   };
 }

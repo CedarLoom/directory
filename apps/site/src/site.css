@@ -112,11 +112,6 @@ body {
 }
 
 @media (max-width: 47.99em) {
-  /* A closed phone sidebar sits off screen: out of the tab order and the accessibility tree too. */
-  .site-nav[data-closed] {
-    visibility: hidden;
-  }
-
   /* On a phone the repository link shows its icon only; the name stays its accessible name. */
   .repo-widget-text {
     position: absolute;
@@ -135,6 +130,7 @@ body {
 .method-contents a,
 .facts-list a,
 .copy-button,
+.clear-filters,
 .link-row a,
 .mantine-Table-td a,
 .kind-counts a,
@@ -150,8 +146,9 @@ body {
   min-inline-size: var(--size-control-bar);
 }
 
-/* Outlined control surface shared by the header repository link and the toggle buttons. */
+/* Outlined control surface shared by the header repository link, the theme toggle and the toggle buttons. */
 .site-header .repo-widget,
+.theme-toggle,
 .toggle-button {
   padding: var(--cl-space-2xs) var(--cl-space-sm-md);
   border: 1px solid var(--cl-control-line);
@@ -162,13 +159,28 @@ body {
   line-height: 1.2;
 }
 
+/* The theme toggle: a square of the repository link's outline, showing the scheme it switches to. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--cl-size-target-coarse);
+  min-block-size: var(--cl-size-target-coarse);
+}
+
+[data-mantine-color-scheme="dark"] .theme-toggle-moon,
+[data-mantine-color-scheme="light"] .theme-toggle-sun {
+  display: none;
+}
+
 /* The repository link: an outlined button of the icon, the name and its counts, as on the other CedarLoom sites. */
 .site-header .repo-widget {
   gap: var(--cl-space-sm);
   min-block-size: var(--cl-size-target-coarse);
 }
 
-.site-header .repo-widget:hover {
+.site-header .repo-widget:hover,
+.theme-toggle:hover {
   border-color: var(--cl-accent);
   text-decoration: none;
 }

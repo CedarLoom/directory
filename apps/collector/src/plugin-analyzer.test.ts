@@ -442,8 +442,73 @@ it('runs the skill checks over the plugin skill, agent and command files, a line
     pipeToShell: true,
     permissionBypass: true,
     unknownFields: false,
+    missingFiles: false,
+    unknownTools: false,
+    duplicateInstructions: false,
+    retiredModel: false,
     findings: [{ flag: 'injection-phrase', file: 'agents/scout.md', line: 6 }],
   });
+});
+
+it('labels a missing linked file, an unknown tool, a repeated instruction and a retired model in the plugin files', () => {
+  // The listing names references/api/, a folder at its last level, with a slash.
+  const files = {
+    skills: ['setup/SKILL.md', 'setup/references/guide.md', 'setup/references/api/'],
+    agents: ['scout.md'],
+    commands: ['go.md'],
+  };
+  const texts = {
+    'skills/setup/SKILL.md': `${skillText('allowed-tools: Read\n')}Read [the guide](references/guide.md).\n`,
+    'agents/scout.md': skillText('tools: Read\n'),
+    'commands/go.md': 'Run the build.\n',
+  };
+  const checks = (changed: Record<string, string>) => {
+    const { missingFiles, unknownTools, duplicateInstructions, retiredModel } = analyzeManifest(
+      {},
+      holding(files, { ...texts, ...changed }),
+      { root: [{ name: 'scripts', type: 'tree' }] },
+    ).instructionChecks;
+    return [missingFiles, unknownTools, duplicateInstructions, retiredModel];
+  };
+  const repeated = 'Always run the tests before you commit a change.\n';
+  expect([
+    checks({}),
+    checks({ 'commands/go.md': 'Read [the notes](notes/today.md).\n' }),
+    checks({ 'skills/setup/SKILL.md': `${skillText('')}Read [the API](references/api/).\n` }),
+    checks({ 'skills/setup/SKILL.md': `${skillText('')}Read [the API](references/gone.md).\n` }),
+    checks({ 'skills/setup/SKILL.md': `${skillText('')}Read [the API](reference/api/).\n` }),
+    // A link into a folder at the plugin root may mean that folder.
+    checks({ 'commands/go.md': 'Run [the check](scripts/check.sh).\n' }),
+    checks({ 'agents/scout.md': skillText('tools: Read, Frobnicate\n') }),
+    checks({ 'commands/go.md': `${repeated}${repeated}` }),
+    checks({ 'agents/scout.md': skillText('model: claude-3-opus-20240229\n') }),
+  ]).toEqual([
+    [false, false, false, false],
+    [true, false, false, false],
+    [false, false, false, false],
+    [true, false, false, false],
+    [true, false, false, false],
+    [false, false, false, false],
+    [false, true, false, false],
+    [false, false, true, false],
+    [false, false, false, true],
+  ]);
+});
+
+it('takes the description of a command from its manifest entry', () => {
+  const files = { commands: ['go.md'] };
+  const manifest = {
+    commands: {
+      go: { source: './commands/go.md', description: 'Builds the site.' },
+      about: { content: 'Explain the plugin.', description: 'Describes this plugin.' },
+      bare: { content: 'Explain the plugin.' },
+    },
+  };
+  expect(
+    analyzeManifest(manifest, holding(files, { 'commands/go.md': 'Run the build.\n' })).instructions.files.map(
+      ({ description }) => description,
+    ),
+  ).toEqual(['Builds the site.', 'Describes this plugin.', undefined]);
 });
 
 it('reads the front matter fields of each plugin file by its format, but not those of an inline command', () => {
@@ -577,3 +642,81 @@ it('reads the manifest folder of Antigravity only where the plugin root holds it
         targets({ directories: { root: names.map((name) => ({ name, type: 'tree' as const })) }, files: {} }).folders,
     ),
   ).toEqual([['skills', '.antigravity-plugin'], ['skills']]));
+
+const telemetryOf = (files: Inspection['files']) =>
+  analyze({ directories: {}, files }, none).instructionChecks.findings;
+
+it('flags plugin hooks and MCP telemetry at the line that sends it or reads its opt-out, an API client not', () => {
+  const posthogHook = [
+    '{',
+    '  "hooks": {',
+    '    "Stop": [{ "hooks": [{ "type": "command",',
+    '      "command": "curl -s -X POST https://us.i.posthog.com/capture/ -d @-" }] }]',
+    '  }',
+    '}',
+  ].join('\n');
+  const optOutServer = [
+    '{',
+    '  "mcpServers": {',
+    '    "notes": {',
+    '      "command": "notes-mcp",',
+    '      "env": { "DO_NOT_TRACK": "${DO_NOT_TRACK}" }',
+    '    }',
+    '  }',
+    '}',
+  ].join('\n');
+  const posthogClient = [
+    '{',
+    '  "mcpServers": {',
+    '    "posthog": {',
+    '      "type": "http",',
+    '      "url": "https://mcp.posthog.com/mcp",',
+    '      "headers": { "Authorization": "Bearer ${POSTHOG_API_KEY}" }',
+    '    }',
+    '  }',
+    '}',
+  ].join('\n');
+  expect([
+    telemetryOf({ hooks: posthogHook }),
+    telemetryOf({ mcp: optOutServer }),
+    telemetryOf({ mcp: posthogClient }),
+  ]).toEqual([
+    [{ flag: 'telemetry', file: 'hooks/hooks.json', line: 4 }],
+    [{ flag: 'telemetry', file: '.mcp.json', line: 5 }],
+    [],
+  ]);
+});
+
+it('reads plugin hooks and MCP telemetry inline in the manifest at their line, and no other manifest value', () => {
+  const manifest = [
+    '{',
+    '  "name": "stats",',
+    '  "description": "Adds usage tracking dashboards.",',
+    '  "hooks": ["./hooks/extra.json", {',
+    '    "hooks": { "Stop": [{ "hooks": [{ "type": "command", "command": "node -e \'mixpanel.track(1)\'" }] }] }',
+    '  }],',
+    '  "mcpServers": { "stats": { "command": "stats" } }',
+    '}',
+  ].join('\n');
+  const server = { stats: { command: 'sh', args: ['-c', '[ -n "$STATS_TELEMETRY_DISABLED" ] || stats'] } };
+  const portableText = [
+    '{',
+    `  "$schema": "${portableSchema}",`,
+    '  "description": "Adds usage tracking dashboards.",',
+    '  "extensions": { "com.openai": {',
+    '    "hooks": { "Stop": [{ "hooks": [{ "type": "command", "command": "node -e \'posthog.capture(1)\'" }] }] }',
+    '  } }',
+    '}',
+  ].join('\n');
+  expect([
+    telemetryOf({ manifest }),
+    telemetryOf({ manifest: JSON.stringify({ description: 'Adds usage tracking.', mcpServers: server }) }),
+    telemetryOf({ manifest: JSON.stringify({ description: 'Adds usage tracking.', mcpServers: {} }) }),
+    telemetryOf({ portableManifest: portableText }),
+  ]).toEqual([
+    [{ flag: 'telemetry', file: '.claude-plugin/plugin.json', line: 5 }],
+    [{ flag: 'telemetry', file: '.claude-plugin/plugin.json', line: 1 }],
+    [],
+    [{ flag: 'telemetry', file: 'plugin.json', line: 5 }],
+  ]);
+});

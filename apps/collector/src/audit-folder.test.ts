@@ -19,6 +19,7 @@ it('writes an audit file per item, removes the file of an item the run no longer
     failed: 1,
     reused: 0,
     droppedReasons: 0,
+    retried: 0,
     stopped: 'usage-limit',
   } as const;
   await saveAudits(folder, { audits: new Map([[`skill/${audit.id}`, auditFile.parse(audit)]]), auditRun }, (line) =>
@@ -27,6 +28,6 @@ it('writes an audit file per item, removes the file of an item the run no longer
   expect([await readdir(join(folder, 'skill')), await readdir(join(folder, 'plugin')), lines]).toEqual([
     [`${audit.id}.json`],
     [],
-    ['audit: 2 asked, 1 judged, 0 unjudged, 1 failed, 0 reused, 0 reasons dropped, stopped: usage-limit'],
+    ['audit: 2 asked, 1 judged, 0 unjudged, 1 failed, 0 reused, 0 retried, 0 reasons dropped, stopped: usage-limit'],
   ]);
 });

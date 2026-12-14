@@ -1,5 +1,14 @@
 import { itemName, maxComponentNames, pluginRecord, versionLabel } from '@directory/contracts';
-import { readFrontmatter, unknownFields, unknownManifestKeys } from '@directory/scoring';
+import {
+  duplicatesInstructions,
+  type FolderEntry,
+  missingFiles,
+  namesRetiredModel,
+  readFrontmatter,
+  unknownFields,
+  unknownManifestKeys,
+  unknownTools,
+} from '@directory/scoring';
 import { z } from 'zod';
 import { agentTools } from './agent-analyzer.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -16,12 +25,13 @@ import type { ComponentReads } from './component-reads.ts';
 import { ownedSteps } from './fit-signals.ts';
 import { joinPath } from './github-location.ts';
 import { holdsTests } from './item-files.ts';
-import type { InstructionChecks } from './item-signals.ts';
+import type { InstructionChecks, InstructionFile } from './item-signals.ts';
+import { objectsText } from './json-object-spans.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
-import { type Entry, type Inspection, filePaths, manifestPath, type manifestPaths } from './repository-tree.ts';
+import { type Entry, type Inspection, filePaths, manifestPath, manifestPaths } from './repository-tree.ts';
 import { skillToolClasses, textChecks } from './skill-analyzer.ts';
-import { lineFlags, type SkillFile, skillFindings } from './skill-safety.ts';
+import { configTelemetry, type Flagged, lineFlags, type SkillFile, skillFindings } from './skill-safety.ts';
 import { classUnion } from './tool-classes.ts';
 
 const userConfig = z
@@ -141,7 +151,11 @@ function monitors(manifestValues: readonly unknown[], files: readonly unknown[])
     .filter(isObject).length;
 }
 
-const commandEntry = z.object({ source: z.string().optional(), content: z.string().optional() });
+const commandEntry = z.object({
+  source: z.string().optional(),
+  content: z.string().optional(),
+  description: z.string().optional().catch(undefined),
+});
 
 /** A command map entry gives exactly one of its text or a source file inside the plugin folder. */
 function validCommand(entry: unknown): boolean {
@@ -241,16 +255,64 @@ function everyDocumentRead(plugin: PluginManifest, directories: Inspection['dire
   return documents.length <= maxDocuments && documents.every((path) => reads.texts.has(path));
 }
 
+// A component location is listed three levels deep, so a folder below it holds no listed entries.
+const listedDepth = 3;
+
+/** The entries one and two levels below `folder` of a location's file paths, as a skill folder's listing has them. */
+function entriesBelow(paths: readonly string[], folder: string): FolderEntry[] {
+  const entries = new Map<string, string>();
+  for (const path of paths) {
+    if (folder !== '' && !path.startsWith(`${folder}/`)) continue;
+    const parts = (folder === '' ? path : path.slice(folder.length + 1)).split('/');
+    for (const depth of [1, 2])
+      if (parts.length >= depth) entries.set(parts.slice(0, depth).join('/'), parts.length > depth ? 'tree' : 'blob');
+  }
+  return [...entries].map(([path, type]) => ({ path, type }));
+}
+
 /**
- * The checks of a standalone skill's SKILL.md over each file; a line check finds the first line of the first file that
- * raises its flag, so a flag of several files counts once.
+ * Whether a skill, agent or command file links a file that its folder does not ship, by the listing of the component
+ * location that holds it; a link deeper than the listing reaches, from a file no listed location holds, or whose first
+ * segment the plugin folder holds, as an author may mean that folder, counts as shipped.
  */
-function checkInstructions(files: readonly InstructionFile[]): InstructionChecks {
+function linksMissingFile(
+  { path, text, format }: InstructionFile,
+  reads: ComponentReads,
+  rootNames: ReadonlySet<string>,
+): boolean {
+  if (format === undefined) return false;
+  const location = [...reads.files.keys()]
+    .filter((key) => key === '' || path.startsWith(`${key}/`))
+    .toSorted((a, b) => b.length - a.length)[0];
+  if (location === undefined) return false;
+  const relative = location === '' ? path : path.slice(location.length + 1);
+  const folder = relative.includes('/') ? relative.slice(0, relative.lastIndexOf('/')) : '';
+  const depth = folder === '' ? 0 : folder.split('/').length;
+  const entries = entriesBelow(reads.files.get(location) ?? [], folder);
+  return missingFiles(text, entries).some((missing) => {
+    const parts = missing.split('/');
+    return depth + parts.length <= listedDepth && !rootNames.has(parts[0] ?? '');
+  });
+}
+
+/**
+ * The checks of a standalone skill's SKILL.md over each file, after them the telemetry found in the hook and MCP server
+ * configurations; a line check finds the first line of the first file that raises its flag, so a flag of several files
+ * counts once.
+ */
+function checkInstructions(
+  files: readonly InstructionFile[],
+  inConfigs: readonly Flagged[],
+  { reads, rootNames }: { reads: ComponentReads; rootNames: ReadonlySet<string> },
+): InstructionChecks {
   const checks = files.map(({ text }) => textChecks(text));
   // Without scripts, every finding is in the text given as the SKILL.md.
-  const found = files.flatMap(({ path, text }) =>
-    skillFindings(text, []).map((finding) => Object.assign(finding, { file: path })),
-  );
+  const found = [
+    ...files.flatMap(({ path, text }) =>
+      skillFindings(text, []).map((finding) => Object.assign(finding, { file: path })),
+    ),
+    ...inConfigs,
+  ];
   return {
     hiddenUnicode: checks.some((check) => check.hiddenUnicode),
     pipeToShell: checks.some((check) => check.pipeToShell),
@@ -258,16 +320,29 @@ function checkInstructions(files: readonly InstructionFile[]): InstructionChecks
     unknownFields: files.some(
       ({ text, format }) => format !== undefined && unknownFields(readFrontmatter(text), format).length > 0,
     ),
+    missingFiles: files.some((file) => linksMissingFile(file, reads, rootNames)),
+    unknownTools: files.some(
+      ({ text, format }) =>
+        unknownTools(readFrontmatter(text).fields.get(format === 'agent' ? 'tools' : 'allowed-tools')).length > 0,
+    ),
+    duplicateInstructions: files.some(({ text }) => duplicatesInstructions(text)),
+    retiredModel: files.some(({ text }) => namesRetiredModel(text)),
     findings: lineFlags.flatMap((flag) => found.find((finding) => finding.flag === flag) ?? []),
   };
 }
 
-/** An instruction file with the front matter format of a skill or command file or of an agent file; a command given inline has none. */
-type InstructionFile = SkillFile & { format?: 'skill' | 'agent' };
+/** The valid commands of an object map, by the plugin path of their source file or the manifest path and their key. */
+const commandEntries = (plugin: PluginManifest) =>
+  Object.entries(isObject(plugin.commands) ? plugin.commands : {}).flatMap(([key, entry]) => {
+    if (!validCommand(entry)) return [];
+    const { source, content, description } = commandEntry.parse(entry);
+    const path = source === undefined ? `${manifestPath}#commands.${key}` : (pluginPath(source) ?? '');
+    return [{ path, content, description }];
+  });
 
 /**
  * The text of each skill, agent and command file of the plugin that `reads` holds, and of each valid command an object
- * map gives inline, by the manifest path and its key.
+ * map gives inline, by the manifest path and its key, with the description a command entry gives.
  */
 function instructionTexts(
   plugin: PluginManifest,
@@ -275,16 +350,17 @@ function instructionTexts(
   reads: ComponentReads,
 ): InstructionFile[] {
   const agents = new Set(agentFilesOf(componentItems(plugin, reads)));
+  const entries = commandEntries(plugin);
+  const described = new Map(entries.map(({ path, description }) => [path, description]));
   const files = componentDocuments(plugin, directories, reads).flatMap((path) => {
     const text = reads.texts.get(path);
-    return text === undefined
-      ? []
-      : [{ path, text, format: agents.has(path) ? ('agent' as const) : ('skill' as const) }];
+    if (text === undefined) return [];
+    const format = agents.has(path) ? ('agent' as const) : ('skill' as const);
+    return [{ path, text, format, description: described.get(path) }];
   });
-  const given = Object.entries(isObject(plugin.commands) ? plugin.commands : {}).flatMap(([key, entry]) => {
-    const content = validCommand(entry) ? commandEntry.parse(entry).content : undefined;
-    return content === undefined ? [] : [{ path: `${manifestPath}#commands.${key}`, text: content }];
-  });
+  const given = entries.flatMap(({ path, content, description }) =>
+    content === undefined ? [] : [{ path, text: content, description }],
+  );
   return [...files, ...given];
 }
 
@@ -430,12 +506,19 @@ const portableOf = (files: ManifestFiles) => portableManifest.safeParse(files.po
 const readable = (file: string | undefined) =>
   file !== undefined && jsonText.pipe(manifest).safeParse(file).success ? file : undefined;
 
-/** The text of Claude Code's manifest, else Codex's. */
-const ownText = (files: ManifestFiles): string | undefined => files.manifest ?? readable(files.codexManifest);
+const source = (key: keyof ManifestFiles, contents: string | undefined) =>
+  contents === undefined ? undefined : { path: manifestPaths[key], text: contents };
 
-/** The text of the manifest the plugin is read by: Claude Code's, else Codex's, else the portable one. */
-const manifestText = (files: ManifestFiles): string | undefined =>
-  ownText(files) ?? (portableOf(files) === undefined ? undefined : files.portableManifest);
+/** The path and text of Claude Code's manifest, else Codex's. */
+const ownManifest = (files: ManifestFiles) =>
+  source('manifest', files.manifest) ?? source('codexManifest', readable(files.codexManifest));
+
+/** The path and text of the manifest the plugin is read by: Claude Code's, else Codex's, else the portable one. */
+const manifestSource = (files: ManifestFiles) =>
+  ownManifest(files) ??
+  (portableOf(files) === undefined ? undefined : source('portableManifest', files.portableManifest));
+
+const manifestText = (files: ManifestFiles): string | undefined => manifestSource(files)?.text;
 
 /** The license field of plugin.json, else that of the plugin's marketplace entry. */
 const pluginLicense = (field: unknown, entryLicense: string | undefined): string | undefined =>
@@ -461,7 +544,7 @@ export function manifestLicense(
 export function readManifest(files: ManifestFiles) {
   const file = manifestText(files);
   const read = (file === undefined ? manifest : jsonText.pipe(manifest)).safeParse(file ?? {});
-  const portable = ownText(files) === undefined ? portableOf(files) : undefined;
+  const portable = ownManifest(files) === undefined ? portableOf(files) : undefined;
   if (!read.success || portable === undefined) return read;
   return {
     ...read,
@@ -509,13 +592,43 @@ export function componentTargets(
 
 /** The text of each configuration file at the paths, of a layout file from the layout read. */
 function configTexts(files: Inspection['files'], reads: ComponentReads, paths: readonly string[]): string[] {
+  return configFiles(files, reads, paths).map((file) => file.text);
+}
+
+/** The path and text of each configuration file at the paths that the plugin holds. */
+function configFiles(files: Inspection['files'], reads: ComponentReads, paths: readonly string[]): SkillFile[] {
   const layout = new Map<string, string | undefined>([
     [filePaths.hooks, files.hooks],
     [filePaths.mcp, files.mcp],
     [filePaths.lsp, files.lsp],
     [filePaths.monitors, files.monitors],
   ]);
-  return paths.flatMap((path) => (layout.has(path) ? layout.get(path) : reads.texts.get(path)) ?? []);
+  return paths.flatMap((path) => {
+    const contents = layout.has(path) ? layout.get(path) : reads.texts.get(path);
+    return contents === undefined ? [] : [{ path, text: contents }];
+  });
+}
+
+// A portable manifest holds hooks in the `com.openai` extension and names its MCP server file.
+const portableInlineKeys = [['extensions', 'com.openai', 'hooks']];
+const inlineKeys = [['hooks'], ['mcpServers']];
+
+/**
+ * The telemetry in the plugin's hook and MCP server configurations, which run as code: in their files, then in the
+ * manifest the plugin is read by, at each line of a configuration it holds inline.
+ */
+function telemetryInConfigs(
+  files: Inspection['files'],
+  reads: ComponentReads,
+  configs: { hooks: string[]; mcpServers: string[] },
+): Flagged[] {
+  const inFiles = configFiles(files, reads, unique([...configs.hooks, ...configs.mcpServers]));
+  const manifestFile = manifestSource(files);
+  const keys = manifestFile?.path === manifestPaths.portableManifest ? portableInlineKeys : inlineKeys;
+  return [
+    ...inFiles.flatMap((file) => configTelemetry(file.path, file.text)),
+    ...(manifestFile === undefined ? [] : configTelemetry(manifestFile.path, objectsText(manifestFile.text, keys))),
+  ];
 }
 
 /**
@@ -568,20 +681,31 @@ export function analyzePlugin(
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),
-    ...instructionFacts(instructionTexts(plugin, directories, reads), everyDocumentRead(plugin, directories, reads)),
+    ...instructionFacts(plugin, directories, reads, telemetryInConfigs(files, reads, configs)),
     unknownManifestKeys: strippedKeys(files.manifest),
     ...mcpFacts(plugin, serverList),
   };
 }
 
 /**
- * The checks of the plugin's skill, agent and command files, and the files with whether every one was read, which the
- * prompt audit and the score read.
+ * The checks of the plugin's skill, agent and command files and the telemetry of its configurations, and the files with
+ * whether every one was read, which the prompt audit and the score read.
  */
-const instructionFacts = (files: InstructionFile[], complete: boolean) => ({
-  instructionChecks: checkInstructions(files),
-  instructions: { files, complete },
-});
+function instructionFacts(
+  plugin: PluginManifest,
+  directories: Inspection['directories'],
+  reads: ComponentReads,
+  inConfigs: readonly Flagged[],
+) {
+  const files = instructionTexts(plugin, directories, reads);
+  return {
+    instructionChecks: checkInstructions(files, inConfigs, {
+      reads,
+      rootNames: new Set(directories.root?.map(({ name }) => name)),
+    }),
+    instructions: { files, complete: everyDocumentRead(plugin, directories, reads) },
+  };
+}
 
 /** The scoring facts of the plugin's MCP servers. */
 function mcpFacts(plugin: PluginManifest, serverList: readonly Server[]) {

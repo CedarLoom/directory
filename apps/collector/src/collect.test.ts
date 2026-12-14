@@ -34,6 +34,8 @@ interface FakeRepository {
   description?: string;
   /** The repository's GitHub topics. */
   topics?: string[];
+  /** GitHub refuses a query that reads the last commits of the repository's items. */
+  lastCommitRefused?: true;
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -229,6 +231,12 @@ function graphql(world: World, body: string): unknown {
     Object.values(variables).some((value) => value?.endsWith(':huge') === true)
   )
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
+  const names = Object.keys(variables).flatMap((key) => (/^owner\d+$/.test(key) ? [key.slice(5)] : []));
+  if (
+    query.startsWith('query LastCommits') &&
+    names.some((index) => world.get(`${variables[`owner${index}`]}/${variables[`name${index}`]}`)?.lastCommitRefused)
+  )
+    return { errors: [{ type: 'FORBIDDEN' }] };
   const data: Record<string, unknown> = {};
   for (let index = 0; `owner${index}` in variables; index += 1)
     data[`a${index}`] = aliasAnswer(world, { query, variables }, index);
@@ -544,6 +552,67 @@ it('labels the unknown plugin.json keys of a plugin and the unknown front matter
     ['unknown-manifest-key'],
     ['unknown-frontmatter-field'],
     [],
+  ]);
+});
+
+const linking = (link: string) =>
+  `---\nname: skill-5\ndescription: ${marker}\nallowed-tools: Read\n---\nRead [the API](${link}).\n`;
+
+it('labels a plugin skill that links a missing file, not one that links a folder below the listed levels', async () => {
+  const world = fakeWorld();
+  // The listing reads three levels below skills/, so api/ is the last folder it names and v1/ goes unread.
+  for (const index of [5, 6]) {
+    const files = repositoryOf(world, `example-org/plugin-${index}`).files;
+    files[`skills/skill-${index}/references/api/v1/guide.md`] = marker;
+    files[`skills/skill-${index}/SKILL.md`] = linking(index === 5 ? 'references/api/' : 'references/gone/');
+  }
+  const { files } = await run(world, '2026-11-16', new Map());
+  const record = z.object({ flags: z.array(z.string()) });
+  const missing = (id: string) =>
+    record
+      .parse(JSON.parse(files.get(`records/plugin/gh.example-org.${id}.json`) ?? ''))
+      .flags.includes('missing-file');
+  expect([missing('plugin-5'), missing('plugin-6')]).toEqual([false, true]);
+});
+
+it('counts the files a skill links that its folder ships toward progressive disclosure, not those it lacks', async () => {
+  const long = `${'Line.\n'.repeat(201)}Read [a](references/a.md) and [b](references/b.md).`;
+  const { files } = await runWithTop({
+    'skills/short/SKILL.md': skillText('Fills forms.'),
+    'skills/shipped/SKILL.md': skillText(long),
+    'skills/shipped/references/a.md': 'A.',
+    'skills/shipped/references/b.md': 'B.',
+    'skills/missing/SKILL.md': skillText(long),
+    'skills/missing/references/a.md': 'A.',
+  });
+  const record = z.object({ signals: z.object({ progressiveDisclosure: z.boolean() }) });
+  const disclosed = (name: string) =>
+    record.parse(JSON.parse(files.get(`records/skill/gh.example-org.top.skills.${name}.json`) ?? '')).signals
+      .progressiveDisclosure;
+  expect([disclosed('short'), disclosed('shipped'), disclosed('missing')]).toEqual([true, true, false]);
+});
+
+it("reads a plugin's README in its folder, else the repository root's, without a summary model", async () => {
+  const world = fakeWorld();
+  listInMarket(world, { name: 'own', source: './plugins/own' });
+  const market = listInMarket(world, { name: 'bare', source: './plugins/bare' });
+  market.stars = 99_999;
+  Object.assign(market.files, {
+    'README.md': '# Market\n\n## Installation\n\nAdd the marketplace.\n',
+    'plugins/own/.claude-plugin/plugin.json': JSON.stringify({ name: 'own' }),
+    'plugins/own/readme.md': '# Own\n\n## Usage\n\nRun it.\n',
+    'plugins/own/commands/go.md': '---\ndescription: Starts the build and reports its result.\n---\nGo.\n',
+    'plugins/bare/.claude-plugin/plugin.json': JSON.stringify({ name: 'bare' }),
+  });
+  const { files } = await run(world, '2026-11-16');
+  const record = z.object({
+    signals: z.object({ readmeInstall: z.boolean(), readmeUsage: z.boolean(), componentWhenShare: z.number() }),
+  });
+  const signals = (name: string) =>
+    record.parse(JSON.parse(files.get(`records/plugin/gh.example-org.market.plugins.${name}.json`) ?? '')).signals;
+  expect([signals('own'), signals('bare')]).toEqual([
+    { readmeInstall: false, readmeUsage: true, componentWhenShare: 1 },
+    { readmeInstall: true, readmeUsage: false, componentWhenShare: 0 },
   ]);
 });
 
@@ -2056,7 +2125,11 @@ const expectedScores = [
       noDatedModels: true,
       instructionsRead: true,
       alwaysOnComponents: 3,
-      metadataTokens: 72,
+      listingTokens: 34,
+      readmeInstall: false,
+      readmeUsage: false,
+      componentWhenShare: 0,
+      componentExampleShare: 0,
       hasComponents: true,
       hasEvals: true,
       listedOfficialMarketplace: true,
@@ -2072,7 +2145,7 @@ const expectedScores = [
       'injection-phrase',
       'unpinned-source',
     ],
-    total: 59.13,
+    total: 46.88,
   },
   {
     signals: {
@@ -2087,16 +2160,21 @@ const expectedScores = [
       bodyLines: 3,
       licenseField: true,
       noDatedModels: true,
-      metadataTokens: 38,
+      listingTokens: 17,
       bodyTokens: 18,
       testsShipped: false,
       readMinutes: 1,
       toolClasses: 2,
+      whenToUse: false,
+      exampleBlocks: 0,
+      stepCount: 0,
+      limits: false,
+      progressiveDisclosure: true,
       // skills.sh has no page for the repository.
       installs: 0,
     },
     flags: ['scripts-present', 'pipe-to-shell', 'injection-phrase'],
-    total: 54.65,
+    total: 36.15,
   },
 ];
 
@@ -2116,7 +2194,7 @@ it('counts the flags that cost points in the index row and shows the official li
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
-    score: 59.13,
+    score: 46.88,
     flagCount: 4,
     listedOfficial: true,
   });
@@ -2206,12 +2284,12 @@ it('accepts the name of a skill that is a whole repository without comparing it 
   expect(record.signals.nameValid).toBe(true);
 });
 
-it('adds a history entry once the push age crosses a step and keeps the history while it does not', async () => {
+it('adds a history entry once the item age crosses a step and keeps the history while it does not', async () => {
   const path = 'history/skill/gh.example-org.plugin-0.skills.skill-0.json';
   const first = await run(fakeWorld(), '2026-11-16');
-  // Pushed on 2026-11-10 at 09:00: the age reaches 91 whole days on 2027-02-10.
-  const same = await run(fakeWorld(), '2027-02-09', first.files);
-  const later = await run(fakeWorld(), '2027-02-10', same.files);
+  // The skill's folder was last changed on 2026-11-05: its age reaches 91 whole days on 2027-02-04.
+  const same = await run(fakeWorld(), '2027-02-03', first.files);
+  const later = await run(fakeWorld(), '2027-02-04', same.files);
   expect({
     same: same.files.get(path) === first.files.get(path),
     later: JSON.parse(later.files.get(path) ?? ''),
@@ -2222,11 +2300,28 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '4.0.0', total: 55 },
-        { date: '2027-02-10', rubric: '4.0.0', total: 53 },
+        { date: '2026-11-16', rubric: '5.0.0', total: 36 },
+        { date: '2027-02-04', rubric: '5.0.0', total: 35 },
       ],
     },
   });
+});
+
+const lastCommit = (text: string | undefined) =>
+  z.object({ itemLastCommit: z.string() }).parse(JSON.parse(text ?? '{}'));
+
+it('keeps the published last commit of an item whose read GitHub refuses', async () => {
+  const path = 'records/skill/gh.example-org.plugin-0.skills.skill-0.json';
+  const first = await run(fakeWorld(), '2026-11-16');
+  const world = new Map(fakeWorld());
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  world.set('example-org/plugin-0', { ...repository, lastCommitRefused: true });
+  const { files } = await run(world, '2026-11-17', first.files);
+  expect([lastCommit(first.files.get(path)), lastCommit(files.get(path))]).toEqual([
+    { itemLastCommit: '2026-11-05' },
+    { itemLastCommit: '2026-11-05' },
+  ]);
 });
 
 it('publishes meta.json with the run time, the versions, the sources read and the run statistics', async () => {
@@ -2243,8 +2338,8 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 4,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 11, skill: 16 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '4.0.0', skill: '4.0.0' },
+    schemaVersions: { marketplace: 2, plugin: 12, skill: 17 },
+    rubricVersions: { marketplace: '1.1.0', plugin: '5.0.0', skill: '5.0.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },

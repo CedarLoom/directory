@@ -12,7 +12,7 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
   const { i18n, t } = useLingui();
   return (
     <>
-      {/* A link to the open page closes the phone sidebar too; the click bubbles up from the link, also from the keyboard. */}
+      {/* A link to the open page closes the phone menu too; the click bubbles up from the link, also from the keyboard. */}
       <Stack gap={0} onClick={onNavigate}>
         <NavLink to="/" activeOptions={{ exact: true, includeSearch: false }}>
           <Trans id="nav.home">Overview</Trans>
