@@ -14,6 +14,7 @@ export interface Scorable {
     withheld?: true | undefined;
   };
   maintenance?: { pushedAt: string; recentCommits: 'none' | '1-4' | '5+'; archived: boolean } | undefined;
+  itemLastCommit?: string | undefined;
   signals: Readonly<Record<string, number | boolean>>;
   flags: readonly Flag[];
   audit?: Pick<ItemAudit, 'model' | 'answers'> | undefined;
@@ -69,10 +70,20 @@ function numberSignal(context: Context): number {
   return value;
 }
 
-function pushAgeShare(steps: { days: number; share: number }[], { record, now }: Context): number {
-  if (record.maintenance === undefined) return 0;
-  const days = Math.floor((now - Date.parse(record.maintenance.pushedAt)) / day);
+function ageShare(steps: { days: number; share: number }[], since: string | undefined, now: number): number {
+  if (since === undefined) return 0;
+  const days = Math.floor((now - Date.parse(since)) / day);
   return steps.find((step) => days <= step.days)?.share ?? 0;
+}
+
+/**
+ * The date item age counts from: the item's own last commit, or the repository's last push when that is earlier, as a
+ * committer sets the commit date and may set it in the future.
+ */
+export function itemAgeSince({ itemLastCommit, maintenance }: Pick<Scorable, 'itemLastCommit' | 'maintenance'>) {
+  const pushed = maintenance?.pushedAt;
+  if (itemLastCommit === undefined || pushed === undefined) return itemLastCommit ?? pushed;
+  return pushed.slice(0, 10) < itemLastCommit ? pushed : itemLastCommit;
 }
 
 function flagsShare({ record, rubric, signal }: Context): number {
@@ -128,7 +139,8 @@ function signalShare(
 
 function shareOf(scale: Scale, context: Context): number {
   const { maintenance } = context.record;
-  if (scale.type === 'push-age') return pushAgeShare(scale.steps, context);
+  if (scale.type === 'push-age') return ageShare(scale.steps, maintenance?.pushedAt, context.now);
+  if (scale.type === 'item-age') return ageShare(scale.steps, itemAgeSince(context.record), context.now);
   if (scale.type === 'recent-commits') return maintenance === undefined ? 0 : scale.levels[maintenance.recentCommits];
   if (scale.type === 'license') return scale.levels[licenseLevel(context.record)];
   if (scale.type === 'flags') return flagsShare(context);
@@ -171,7 +183,7 @@ const answerShares = { yes: 1, partly: 0.5, no: 0 } as const;
  * takes only an audit of the same judged criteria, which a later rubric version may keep.
  */
 function judgedPart({ audit }: Scorable, rubric: Rubric): Pick<Score, 'judged'> {
-  if (rubric.schemaVersion !== 4 || audit === undefined) return {};
+  if (!('judged' in rubric) || audit === undefined) return {};
   const { model, criteria } = rubric.judged;
   if (audit.model !== model) return {};
   const parts = criteria.map(({ id, max }) => {
@@ -184,7 +196,7 @@ function judgedPart({ audit }: Scorable, rubric: Rubric): Pick<Score, 'judged'> 
 
 /**
  * Scores a record with a rubric of its kind. `now` is the run date as `YYYY-MM-DD`; the score depends on it only through
- * the push-age steps, so a later date changes the score only when the age crosses a step.
+ * the push-age and item-age steps, so a later date changes the score only when the age crosses a step.
  */
 export function score(record: Scorable, rubric: Rubric, now: string): Score {
   if (record.kind !== rubric.kind) throw new Error(`A ${rubric.kind} rubric cannot score a ${record.kind} record`);

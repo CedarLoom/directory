@@ -11,7 +11,7 @@ const attribute = (path: string): string =>
 
 function cutForRubric(kind: 'skill' | 'plugin', text: string): string {
   const rubric = currentRubric(kind);
-  if (rubric.schemaVersion !== 4) throw new Error(`The ${kind} rubric has no judged criteria`);
+  if (!('judged' in rubric)) throw new Error(`The ${kind} rubric has no judged criteria`);
   return cutToBytes(text, rubric.judged.maxInputBytes).text;
 }
 

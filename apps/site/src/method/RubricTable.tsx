@@ -66,7 +66,7 @@ function HighStakes({ rubric }: { rubric: Rubric }) {
 /** The rubric's model-judged criteria with their questions and points, and the model that judges them. */
 function Judged({ rubric }: { rubric: Rubric }) {
   const { i18n } = useLingui();
-  if (rubric.schemaVersion !== 4) return null;
+  if (!('judged' in rubric)) return null;
   const { model, effort, maxInputBytes, instructions, criteria } = rubric.judged;
   const bytes = i18n.number(maxInputBytes);
   return (

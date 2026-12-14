@@ -1274,6 +1274,14 @@ function previousInstalls(previous: DataFiles, ids: readonly string[]): number |
   return text === undefined ? undefined : previousSignals.parse(JSON.parse(text)).signals.installs;
 }
 
+const previousLastCommit = z.looseObject({ itemLastCommit: z.iso.date().optional() });
+
+/** The last commit date of the item's published record, kept while GitHub refuses its read. */
+function publishedLastCommit(previous: DataFiles, path: string): string | undefined {
+  const text = previous.get(path);
+  return text === undefined ? undefined : previousLastCommit.parse(JSON.parse(text)).itemLastCommit;
+}
+
 /**
  * The records with their last commits, rating changes and summaries, and the skills.sh installs, which go through their
  * own client and so are read while GitHub and the summary model answer; one failure stops the other.
@@ -1288,7 +1296,10 @@ async function summarizedWithInstalls(
   const failed = new AbortController();
   try {
     const [{ records: summarized, run: summaries }, installs] = await Promise.all([
-      withLastCommits(client, built)
+      withLastCommits(client, built, {
+        runDate: options.runAt.slice(0, 10),
+        published: ({ kind, id }) => publishedLastCommit(options.previous, `records/${kind}/${id}.json`),
+      })
         .then((dated) => withRatingChanges(client, dated, { previous: options.previous, renames }))
         .then((rated) => withSummaries(reading, rated, facts, options)),
       readSkillInstalls(options.skillsShClient, built, options.log, failed.signal),

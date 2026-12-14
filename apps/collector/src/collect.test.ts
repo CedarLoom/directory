@@ -34,6 +34,8 @@ interface FakeRepository {
   description?: string;
   /** The repository's GitHub topics. */
   topics?: string[];
+  /** GitHub refuses a query that reads the last commits of the repository's items. */
+  lastCommitRefused?: true;
 }
 
 function pluginRepository(index: number): FakeRepository {
@@ -229,6 +231,12 @@ function graphql(world: World, body: string): unknown {
     Object.values(variables).some((value) => value?.endsWith(':huge') === true)
   )
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
+  const names = Object.keys(variables).flatMap((key) => (/^owner\d+$/.test(key) ? [key.slice(5)] : []));
+  if (
+    query.startsWith('query LastCommits') &&
+    names.some((index) => world.get(`${variables[`owner${index}`]}/${variables[`name${index}`]}`)?.lastCommitRefused)
+  )
+    return { errors: [{ type: 'FORBIDDEN' }] };
   const data: Record<string, unknown> = {};
   for (let index = 0; `owner${index}` in variables; index += 1)
     data[`a${index}`] = aliasAnswer(world, { query, variables }, index);
@@ -2117,7 +2125,7 @@ const expectedScores = [
       'injection-phrase',
       'unpinned-source',
     ],
-    total: 59.13,
+    total: 46.88,
   },
   {
     signals: {
@@ -2146,7 +2154,7 @@ const expectedScores = [
       installs: 0,
     },
     flags: ['scripts-present', 'pipe-to-shell', 'injection-phrase'],
-    total: 54.65,
+    total: 36.15,
   },
 ];
 
@@ -2166,7 +2174,7 @@ it('counts the flags that cost points in the index row and shows the official li
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
-    score: 59.13,
+    score: 46.88,
     flagCount: 4,
     listedOfficial: true,
   });
@@ -2256,12 +2264,12 @@ it('accepts the name of a skill that is a whole repository without comparing it 
   expect(record.signals.nameValid).toBe(true);
 });
 
-it('adds a history entry once the push age crosses a step and keeps the history while it does not', async () => {
+it('adds a history entry once the item age crosses a step and keeps the history while it does not', async () => {
   const path = 'history/skill/gh.example-org.plugin-0.skills.skill-0.json';
   const first = await run(fakeWorld(), '2026-11-16');
-  // Pushed on 2026-11-10 at 09:00: the age reaches 91 whole days on 2027-02-10.
-  const same = await run(fakeWorld(), '2027-02-09', first.files);
-  const later = await run(fakeWorld(), '2027-02-10', same.files);
+  // The skill's folder was last changed on 2026-11-05: its age reaches 91 whole days on 2027-02-04.
+  const same = await run(fakeWorld(), '2027-02-03', first.files);
+  const later = await run(fakeWorld(), '2027-02-04', same.files);
   expect({
     same: same.files.get(path) === first.files.get(path),
     later: JSON.parse(later.files.get(path) ?? ''),
@@ -2272,11 +2280,28 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '4.1.0', total: 55 },
-        { date: '2027-02-10', rubric: '4.1.0', total: 53 },
+        { date: '2026-11-16', rubric: '5.0.0', total: 36 },
+        { date: '2027-02-04', rubric: '5.0.0', total: 35 },
       ],
     },
   });
+});
+
+const lastCommit = (text: string | undefined) =>
+  z.object({ itemLastCommit: z.string() }).parse(JSON.parse(text ?? '{}'));
+
+it('keeps the published last commit of an item whose read GitHub refuses', async () => {
+  const path = 'records/skill/gh.example-org.plugin-0.skills.skill-0.json';
+  const first = await run(fakeWorld(), '2026-11-16');
+  const world = new Map(fakeWorld());
+  const repository = world.get('example-org/plugin-0');
+  if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+  world.set('example-org/plugin-0', { ...repository, lastCommitRefused: true });
+  const { files } = await run(world, '2026-11-17', first.files);
+  expect([lastCommit(first.files.get(path)), lastCommit(files.get(path))]).toEqual([
+    { itemLastCommit: '2026-11-05' },
+    { itemLastCommit: '2026-11-05' },
+  ]);
 });
 
 it('publishes meta.json with the run time, the versions, the sources read and the run statistics', async () => {
@@ -2294,7 +2319,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
     schemaVersions: { marketplace: 2, plugin: 12, skill: 17 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '4.1.0', skill: '4.1.0' },
+    rubricVersions: { marketplace: '1.1.0', plugin: '5.0.0', skill: '5.0.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },

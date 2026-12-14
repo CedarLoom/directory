@@ -1,4 +1,4 @@
-import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
+import { listedOfficially, type Pin, type SourceKind } from '@directory/contracts';
 import {
   componentShares,
   type ComponentText,
@@ -88,6 +88,8 @@ export function skillAssessment(
   return {
     signals: {
       ...fileSignals,
+      // Missing data earns nothing: the skills.sh count replaces it once its page is read.
+      installs: 0,
       testsShipped: facts.tests,
       readMinutes: readMinutes(facts),
       toolClasses: facts.allowedTools.length,
@@ -209,7 +211,7 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       alwaysOnComponents: components.skills + components.agents + components.commands,
       hasComponents,
       hasEvals: facts.hasEvals,
-      listedOfficialMarketplace: facts.listedIn.includes(officialMarketplace),
+      listedOfficialMarketplace: listedOfficially(facts.listedIn),
       ...readmeSignals(facts.readme),
       ...componentShares(componentTexts(files), facts.readme),
     },

@@ -5,7 +5,7 @@ import { auditRecords } from './audit-step.ts';
 import { type Auditor, UsageLimitError } from './claude-auditor.ts';
 
 const rubric = currentRubric('skill');
-if (rubric.schemaVersion !== 4) throw new Error('the skill rubric has no judged criteria');
+if (!('judged' in rubric)) throw new Error('the skill rubric has no judged criteria');
 const ids = rubric.judged.criteria.map(({ id }) => id);
 
 const record = (name: string, auditText = `The text of ${name}.`) => ({

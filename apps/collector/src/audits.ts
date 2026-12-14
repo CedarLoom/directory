@@ -26,7 +26,7 @@ export function currentAudit(
 ): AuditFile | undefined {
   const audit = audits.get(`${kind}/${id}`);
   const rubric = currentRubric(kind);
-  if (audit === undefined || rubric.schemaVersion !== 4) return undefined;
+  if (audit === undefined || !('judged' in rubric)) return undefined;
   const current =
     judgesAlike(rubric, audit.rubricVersion) &&
     audit.model === rubric.judged.model &&

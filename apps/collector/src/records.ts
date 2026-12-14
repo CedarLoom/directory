@@ -350,6 +350,15 @@ export function withAudit(record: ItemRecord, audit: ItemAudit, runDate: string)
   return { ...record, value };
 }
 
+/** The record with the date of its item's last commit, scored again, as the item-age scale reads it. */
+export function withLastCommit(record: ItemRecord, itemLastCommit: string, runDate: string): ItemRecord {
+  const value =
+    record.value.kind === 'skill'
+      ? scored(skillRecord, { ...record.value, itemLastCommit }, runDate)
+      : scored(pluginRecord, { ...record.value, itemLastCommit }, runDate);
+  return { ...record, value };
+}
+
 /** The skill record with its skills.sh installs, scored again, as the score reads the signals. */
 export function withInstalls(record: ItemRecord, installs: number, runDate: string): ItemRecord {
   const signals = { ...record.value.signals, installs: quantizeCount(installs) };
