@@ -448,6 +448,8 @@ declare module '@lingui/core' {
       | 'method.worksInHeading'
       | 'nav.brand'
       | 'nav.check'
+      | 'nav.closeMenu'
+      | 'nav.darkTheme'
       | 'nav.fixtureData'
       | 'nav.home'
       | 'nav.label'
