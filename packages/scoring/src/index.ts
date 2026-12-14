@@ -1,3 +1,4 @@
+export { namesDatedModel } from './dated-models.ts';
 export { fencedBlocks, fencedLines } from './fenced-lines.ts';
 export { pluginFileSignals, skillFileSignals } from './file-signals.ts';
 export {

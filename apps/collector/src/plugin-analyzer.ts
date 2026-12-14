@@ -559,11 +559,17 @@ export function analyzePlugin(
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),
-    instructionChecks: checkInstructions(instructionTexts(plugin, directories, reads)),
+    ...instructionFacts(instructionTexts(plugin, directories, reads)),
     unknownManifestKeys: strippedKeys(files.manifest),
     ...mcpFacts(plugin, serverList),
   };
 }
+
+/** The checks of the plugin's skill, agent and command files, and the files, which the prompt audit and the score read. */
+const instructionFacts = (instructions: InstructionFile[]) => ({
+  instructionChecks: checkInstructions(instructions),
+  instructions,
+});
 
 /** The scoring facts of the plugin's MCP servers. */
 function mcpFacts(plugin: PluginManifest, serverList: readonly Server[]) {

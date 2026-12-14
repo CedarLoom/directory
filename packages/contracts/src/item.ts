@@ -31,7 +31,8 @@ import {
 import { relativePath } from './marketplace-file.ts';
 import { pin, sourceKind } from './plugin-source.ts';
 import { spdxExpression } from './spdx-expression.ts';
-import { droppedSummary, fitReason, itemReview, itemSummary } from './summary.ts';
+import { itemAudit } from './audit.ts';
+import { droppedSummary, fitReason, itemReview, itemSummary, summaryModel } from './summary.ts';
 
 // Strict objects throughout: a key outside the contract, such as a copied description, is refused.
 
@@ -50,6 +51,56 @@ const maintenance = z.strictObject({
   archived: z.boolean(),
   headSha: gitSha,
 });
+
+const scoreShape = {
+  rubric: z.strictObject({ kind, version: semver }),
+  total: z.number().min(0).max(100),
+  parts: z.array(
+    z.strictObject({
+      signal: keyword,
+      points: z.number().min(0),
+      max: z.number().min(0),
+      closedGate: keyword
+        .optional()
+        .describe('The gate signal of the rubric that was not true or above 0, so the signal gave 0 points.'),
+    }),
+  ),
+};
+const scoreDescription =
+  'Stored apart from the raw signals; optional, and absent while no rubric has scored the record.';
+
+// The kinds whose rubric has model-judged criteria keep their points apart from the total of the checked signals.
+const judgedScore = z.strictObject({
+  ...scoreShape,
+  judged: z
+    .strictObject({
+      model: summaryModel.describe('The model that judged, as its API names it.'),
+      total: z.number().min(0).max(100),
+      parts: z.array(z.strictObject({ criterion: keyword, points: z.number().min(0), max: z.number().min(0) })),
+    })
+    .optional()
+    .describe(
+      "The points of the rubric's model-judged criteria from `audit`, out of 100 and apart from `total`, which the checked signals alone give; absent while the item's text has no current audit.",
+    ),
+});
+
+/** From `version` on, a record may hold `audit` and `score.judged`; a reader of an earlier contract never meets them. */
+function auditFrom(version: number) {
+  return (
+    record: { schemaVersion: number; audit?: unknown; score?: { judged?: unknown } | undefined },
+    context: z.RefinementCtx,
+  ): void => {
+    if (record.schemaVersion >= version) return;
+    if (record.audit !== undefined)
+      context.addIssue({ code: 'custom', message: `\`audit\` requires schemaVersion ${version}.`, path: ['audit'] });
+    if (record.score?.judged !== undefined)
+      context.addIssue({
+        code: 'custom',
+        message: `\`score.judged\` requires schemaVersion ${version}.`,
+        path: ['score', 'judged'],
+      });
+  };
+}
 
 const common = {
   schemaVersion: z
@@ -113,23 +164,7 @@ const common = {
   flags: z.array(commonFlag),
   tags: z.array(tag),
   cedarloomFit: z.strictObject({ label: fitLabel, tags: z.array(tag) }),
-  score: z
-    .strictObject({
-      rubric: z.strictObject({ kind, version: semver }),
-      total: z.number().min(0).max(100),
-      parts: z.array(
-        z.strictObject({
-          signal: keyword,
-          points: z.number().min(0),
-          max: z.number().min(0),
-          closedGate: keyword
-            .optional()
-            .describe('The gate signal of the rubric that was not true or above 0, so the signal gave 0 points.'),
-        }),
-      ),
-    })
-    .optional()
-    .describe('Stored apart from the raw signals; optional, and absent while no rubric has scored the record.'),
+  score: z.strictObject(scoreShape).optional().describe(scoreDescription),
   provenance: z.array(v1SourceId),
   summary: itemSummary.optional(),
   droppedSummary: droppedSummary.optional(),
@@ -375,10 +410,12 @@ export const pluginRecord = z
     ...common,
     flags: z.array(pluginFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; the collector writes 10.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; the collector writes 11.',
       ),
+    score: judgedScore.optional().describe(scoreDescription),
+    audit: itemAudit.optional(),
     ...rating,
     provenance: z.array(sourceId.exclude(['skills-sh'])),
     flagLines,
@@ -466,17 +503,19 @@ export const pluginRecord = z
   .superRefine(fieldsFrom(7, ['flagLines']))
   .superRefine(flagsFrom(8, ['unknown-frontmatter-field', 'unknown-manifest-key']))
   .superRefine(agentsFrom(9))
-  .superRefine(sourceFrom(10, 'codex-marketplace'));
+  .superRefine(sourceFrom(10, 'codex-marketplace'))
+  .superRefine(auditFrom(11));
 
 export const skillRecord = z
   .strictObject({
     ...common,
     flags: z.array(skillFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; the collector writes 15.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; the collector writes 16.',
       ),
+    score: judgedScore.optional().describe(scoreDescription),
     ...rating,
     instructionHash: z
       .string()
@@ -520,6 +559,7 @@ export const skillRecord = z
       ),
     flagLines,
     review: itemReview.optional(),
+    audit: itemAudit.optional(),
   })
   .superRefine(closedGatesScoreNothing)
   .superRefine(sourceFrom(3, 'skills-sh'))
@@ -543,7 +583,8 @@ export const skillRecord = z
   .superRefine(fieldsFrom(12, ['words', 'scriptLines', 'instructions']))
   .superRefine(fieldsFrom(13, ['review']))
   .superRefine(agentsFrom(14))
-  .superRefine(sourceFrom(15, 'codex-marketplace'));
+  .superRefine(sourceFrom(15, 'codex-marketplace'))
+  .superRefine(auditFrom(16));
 
 /** A record of any kind. */
 export type ItemRecord = z.infer<typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord>;

@@ -14,6 +14,7 @@ import { byCodeUnits } from './code-unit-order.ts';
 import type { DataFiles } from './data-files.ts';
 import type { ItemKind, ItemRecord } from './records.ts';
 import type { RunReport } from './run-report.ts';
+import { cutToBytes } from './utf8-cut.ts';
 
 /** One request to the model: the system prompt, the user message that holds the source texts, and the output cap. */
 export interface SummaryRequest {
@@ -149,12 +150,8 @@ const sourceNames: Record<ItemKind, string> = {
 
 /** The source text cut to the input cap at a character boundary. */
 function cut(text: string): { source: string; truncated: boolean } {
-  const bytes = new TextEncoder().encode(text);
-  if (bytes.length <= maxSourceBytes) return { source: text, truncated: false };
-  let end = maxSourceBytes;
-  // A continuation byte belongs to the character the cut splits; drop that character whole.
-  while ((bytes[end] ?? 0) >> 6 === 0b10) end -= 1;
-  return { source: new TextDecoder().decode(bytes.subarray(0, end)), truncated: true };
+  const { text: source, truncated } = cutToBytes(text, maxSourceBytes);
+  return { source, truncated };
 }
 
 /** The text between its delimiter tags, whose own delimiter tags are defused. */

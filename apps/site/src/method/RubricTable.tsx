@@ -1,8 +1,8 @@
 import { highStakesTopics } from '@directory/scoring/high-stakes';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Table, Title } from '@mantine/core';
+import { Table, Text, Title } from '@mantine/core';
 import type { Rubric } from '../data-types.ts';
-import { flagLabels, groupLabels, highStakesTopicLabels, kindLabels, signalName } from '../labels.ts';
+import { criterionName, flagLabels, groupLabels, highStakesTopicLabels, kindLabels, signalName } from '../labels.ts';
 import { ScrollTable } from '../layout/ScrollTable.tsx';
 import './catalog.ts';
 
@@ -39,7 +39,7 @@ function Penalties({ rubric }: { rubric: Rubric }) {
 /** The rubric's high-stakes rule with the topics and the words that name them. */
 function HighStakes({ rubric }: { rubric: Rubric }) {
   const { i18n } = useLingui();
-  if (rubric.schemaVersion !== 3) return null;
+  if (!('highStakes' in rubric) || rubric.highStakes === undefined) return null;
   const max = i18n.number(rubric.highStakes.maxTotal);
   return (
     <>
@@ -59,6 +59,45 @@ function HighStakes({ rubric }: { rubric: Rubric }) {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+/** The rubric's model-judged criteria with their questions and points, and the model that judges them. */
+function Judged({ rubric }: { rubric: Rubric }) {
+  const { i18n } = useLingui();
+  if (rubric.schemaVersion !== 4) return null;
+  const { model, effort, maxInputBytes, criteria } = rubric.judged;
+  const bytes = i18n.number(maxInputBytes);
+  return (
+    <>
+      <Text fw={600} mt="sm">
+        <Trans id="method.judgedHeading">
+          Model-judged, apart from the score above: {model} at {effort} effort reads at most {bytes} bytes of the item's
+          text, out of 100 points
+        </Trans>
+      </Text>
+      <ScrollTable
+        headers={[
+          <Trans key="method.criterion" id="method.criterion">
+            Criterion
+          </Trans>,
+          <Trans key="method.question" id="method.question">
+            Question
+          </Trans>,
+          <Trans key="method.criterionPoints" id="method.criterionPoints">
+            Points
+          </Trans>,
+        ]}
+      >
+        {criteria.map((criterion) => (
+          <Table.Tr key={criterion.id}>
+            <Table.Th scope="row">{criterionName(i18n, criterion.id)}</Table.Th>
+            <Table.Td>{criterion.question}</Table.Td>
+            <Table.Td data-numeric>{i18n.number(criterion.max)}</Table.Td>
+          </Table.Tr>
+        ))}
+      </ScrollTable>
     </>
   );
 }
@@ -101,6 +140,7 @@ export function RubricTable({ rubric }: { rubric: Rubric }) {
       <Gates rubric={rubric} />
       <Penalties rubric={rubric} />
       <HighStakes rubric={rubric} />
+      <Judged rubric={rubric} />
     </section>
   );
 }

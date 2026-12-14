@@ -40,6 +40,7 @@ function record(name: string): ItemRecord {
     value: { ...fields, id, name, score, cedarloomFit: { label: 'not-assessed', tags: [] } },
     findings: [],
     instructions: [],
+    auditText: '',
   };
 }
 

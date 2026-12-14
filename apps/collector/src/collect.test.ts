@@ -1,7 +1,8 @@
-import { indexFile } from '@directory/contracts';
+import { type AuditFile, contentHash, indexFile } from '@directory/contracts';
 import { GraphQLError, parse } from 'graphql';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
+import { skillAuditText } from './audit-text.ts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { collect } from './collect.ts';
 import { createHttpClient } from './http-client.ts';
@@ -308,6 +309,7 @@ interface RunOptions {
   slow?: (body: string) => boolean;
   /** Collects the body of each GraphQL request. */
   queries?: string[];
+  audits?: ReadonlyMap<string, AuditFile>;
 }
 
 function fakeClient(fetch: typeof globalThis.fetch, cap: number) {
@@ -347,6 +349,7 @@ async function run(
     adapters = [],
     slow,
     queries,
+    audits = new Map(),
   }: RunOptions = {},
 ) {
   const client = fakeClient(
@@ -373,6 +376,7 @@ async function run(
     topics: ['claude-code-marketplace'],
     excluded,
     previous,
+    audits,
     runAt: `${runDate}T${time}Z`,
     summaries,
     log,
@@ -601,6 +605,57 @@ it('reads the license file of a skill folder at the head its rated commit names,
     source: 'license-file',
     class: 'permissive',
   });
+});
+
+it('scores the judged criteria of an audit of the same text apart from the total, and drops one of another text', async () => {
+  const skillMd = `---\nname: skill-0\ndescription: ${marker}\n---\n# Skill\n`;
+  const answers = {
+    currentPractice: { answer: 'yes', reason: 'It gives plain steps.' },
+    consistent: { answer: 'yes' },
+    earnsContext: { answer: 'partly' },
+    distinctUse: { answer: 'no' },
+  } as const;
+  const audit = (inputHash: string): ReadonlyMap<string, AuditFile> =>
+    new Map([
+      [
+        'skill/gh.example-org.plugin-0.skills.skill-0',
+        {
+          schemaVersion: 1,
+          kind: 'skill',
+          id: 'gh.example-org.plugin-0.skills.skill-0',
+          inputHash,
+          model: 'claude-haiku-5-5',
+          rubricVersion: '4.0.0',
+          judgedAt: '2026-11-15T10:00:00.000Z',
+          answers,
+        },
+      ],
+    ]);
+  const judged = async (inputHash: string) => {
+    const world = fakeWorld();
+    const repository = world.get('example-org/plugin-0');
+    if (repository === undefined) throw new Error('the fake world lacks example-org/plugin-0');
+    repository.files['skills/skill-0/SKILL.md'] = skillMd;
+    const { files } = await run(world, '2026-11-16', new Map(), { audits: audit(inputHash) });
+    const text = files.get('records/skill/gh.example-org.plugin-0.skills.skill-0.json') ?? '{}';
+    const judgment = z.unknown().optional();
+    return z.object({ audit: judgment, score: z.object({ judged: judgment }) }).parse(JSON.parse(text));
+  };
+  const [same, other] = await Promise.all([judged(contentHash(skillAuditText(skillMd))), judged('0'.repeat(64))]);
+  expect([same.audit, same.score.judged]).toEqual([
+    { model: 'claude-haiku-5-5', rubricVersion: '4.0.0', judgedAt: '2026-11-15T10:00:00.000Z', answers },
+    {
+      model: 'claude-haiku-5-5',
+      total: 62.5,
+      parts: [
+        { criterion: 'currentPractice', points: 25, max: 25 },
+        { criterion: 'consistent', points: 25, max: 25 },
+        { criterion: 'earnsContext', points: 12.5, max: 25 },
+        { criterion: 'distinctUse', points: 0, max: 25 },
+      ],
+    },
+  ]);
+  expect([other.audit, other.score.judged]).toEqual([undefined, undefined]);
 });
 
 // One more than the 64 keys a record holds.
@@ -1969,7 +2024,9 @@ const expectedScores = [
       manifestFields: 2,
       nameValid: true,
       noRootClaudeMd: true,
+      noDatedModels: true,
       alwaysOnComponents: 3,
+      metadataTokens: 72,
       hasComponents: true,
       hasEvals: true,
       listedOfficialMarketplace: true,
@@ -1985,7 +2042,7 @@ const expectedScores = [
       'injection-phrase',
       'unpinned-source',
     ],
-    total: 57.93,
+    total: 59.13,
   },
   {
     signals: {
@@ -1999,6 +2056,7 @@ const expectedScores = [
       descriptionLength: 59,
       bodyLines: 3,
       licenseField: true,
+      noDatedModels: true,
       metadataTokens: 38,
       bodyTokens: 18,
       testsShipped: false,
@@ -2008,7 +2066,7 @@ const expectedScores = [
       installs: 0,
     },
     flags: ['scripts-present', 'pipe-to-shell', 'injection-phrase'],
-    total: 53.65,
+    total: 54.65,
   },
 ];
 
@@ -2028,7 +2086,7 @@ it('counts the flags that cost points in the index row and shows the official li
     .parse(JSON.parse(files.get('index.json') ?? '{}'))
     .items.find(({ id }) => id === 'gh.example-org.plugin-0');
   expect({ score: row?.score, flagCount: row?.flagCount, listedOfficial: row?.listedOfficial }).toEqual({
-    score: 57.93,
+    score: 59.13,
     flagCount: 4,
     listedOfficial: true,
   });
@@ -2134,8 +2192,8 @@ it('adds a history entry once the push age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '3.4.0', total: 54 },
-        { date: '2027-02-10', rubric: '3.4.0', total: 52 },
+        { date: '2026-11-16', rubric: '4.0.0', total: 55 },
+        { date: '2027-02-10', rubric: '4.0.0', total: 53 },
       ],
     },
   });
@@ -2155,8 +2213,8 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 4,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 10, skill: 15 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '3.3.0', skill: '3.4.0' },
+    schemaVersions: { marketplace: 2, plugin: 11, skill: 16 },
+    rubricVersions: { marketplace: '1.1.0', plugin: '4.0.0', skill: '4.0.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },

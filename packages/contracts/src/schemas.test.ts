@@ -1,6 +1,7 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import auditFixture from '../fixtures/audit.json' with { type: 'json' };
 import committedCorrections from '../../../curation/corrections.json' with { type: 'json' };
 import correctionsFixture from '../fixtures/corrections.json' with { type: 'json' };
 import departuresFixture from '../fixtures/departures.json' with { type: 'json' };
@@ -14,6 +15,7 @@ import plugin from '../fixtures/records/plugin.json' with { type: 'json' };
 import skill from '../fixtures/records/skill.json' with { type: 'json' };
 import rubricFixture from '../fixtures/rubric.json' with { type: 'json' };
 import {
+  auditFile,
   correctionsFile,
   departuresFile,
   exclusionsFile,
@@ -44,6 +46,7 @@ const files = [
   ['departures', departuresFile, departuresFixture],
   ['history', historyFile, historyFixture],
   ['popularity', popularityFile, popularityFixture],
+  ['audit', auditFile, auditFixture],
 ] as const;
 
 describe.each(files)('%s', (name, schema, fixture) => {
@@ -125,6 +128,39 @@ describe.each(records)('%s score', (_kind, schema, fixture) => {
       [{ code: 'custom', path: ['score', 'parts', 0] }],
     ]));
 });
+
+const { kind: _kind, id: _id, inputHash: _inputHash, schemaVersion: _version, ...recordAudit } = auditFixture;
+const judged = {
+  model: 'claude-haiku-5-5',
+  total: 87.5,
+  parts: [{ criterion: 'earnsContext', points: 12.5, max: 25 }],
+};
+
+it.each([
+  ['skill', skillRecord, skill, 16],
+  ['plugin', pluginRecord, plugin, 11],
+] as const)('refuses an audit and judged points before %s schemaVersion %i', (_name, schema, fixture, version) => {
+  const audited = (schemaVersion: number) => ({
+    ...fixture,
+    schemaVersion,
+    audit: recordAudit,
+    score: { ...fixture.score, judged },
+  });
+  // Only the audit rule is checked: a record of the later version also needs the fields its earlier versions added.
+  const issues = (schemaVersion: number) =>
+    schema
+      .safeParse(audited(schemaVersion))
+      .error?.issues.filter(({ message }) => message.includes('audit') || message.includes('judged'))
+      .map(({ path }) => path);
+  expect([issues(version - 1), issues(version)]).toEqual([[['audit'], ['score', 'judged']], []]);
+});
+
+it('refuses an audit file with both answers and unjudged, or neither', () =>
+  expect([
+    auditFile.safeParse({ ...auditFixture, unjudged: true }).success,
+    auditFile.safeParse(without(auditFixture, 'answers')).success,
+    auditFile.safeParse({ ...without(auditFixture, 'answers'), unjudged: true }).success,
+  ]).toEqual([false, false, true]));
 
 const fitIssuePaths = (schemaVersion: number, cedarloomFit: object) =>
   pluginRecord.safeParse({ ...plugin, schemaVersion, cedarloomFit }).error?.issues.map(({ path }) => path);

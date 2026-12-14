@@ -1,5 +1,6 @@
 import {
   gitSha,
+  type ItemAudit,
   type ItemRecord as RecordValue,
   pluginRecord,
   type Pin,
@@ -36,6 +37,7 @@ import type { Inspection } from './repository-tree.ts';
 import { analyzeSkill, readSize } from './skill-analyzer.ts';
 import { instructionFiles, instructionHash } from './instruction-changes.ts';
 import { instructionList } from './instruction-list.ts';
+import { pluginAuditText, skillAuditText } from './audit-text.ts';
 import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
 export type ItemKind = 'skill' | 'plugin';
@@ -55,6 +57,8 @@ export interface ItemRecord {
   findings: readonly Flagged[];
   /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
   instructions: SkillFile[];
+  /** The text the rubric's model-judged criteria judge, cut to its input cap; never written. */
+  auditText: string;
 }
 
 /**
@@ -192,6 +196,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     workflowCode: _workflowCode,
     instructionChecks,
     unknownManifestKeys: _unknownManifestKeys,
+    instructions,
     ...facts
   } = analyzed;
   const folderLicenseFile = licenseFileNames(input.inspection.directories.root).length > 0;
@@ -208,7 +213,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         { ...assessment, version: facts.version },
         { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 10,
+      schemaVersion: 11,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -225,7 +230,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     },
     runDate,
   );
-  return { value, findings: instructionChecks.findings };
+  return { value, findings: instructionChecks.findings, auditText: pluginAuditText(instructions) };
 }
 
 /** The findings whose file is a path: a command a plugin.json gives inline or a file name that is no path is third-party text. */
@@ -271,7 +276,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 15,
+      schemaVersion: 16,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -298,7 +303,22 @@ export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   if (input.kind === 'plugin') return { ...base, ...plugin(input, runDate), instructions: [] };
   const findings = skillFindings(input.text, input.scripts);
   const instructions = instructionFiles(input.text, input.scripts);
-  return { ...base, value: skill(input, runDate, findings, instructions), findings, instructions };
+  return {
+    ...base,
+    value: skill(input, runDate, findings, instructions),
+    findings,
+    instructions,
+    auditText: skillAuditText(input.text),
+  };
+}
+
+/** The record with the model's answers to its rubric's judged criteria, scored again, as the score reads them. */
+export function withAudit(record: ItemRecord, audit: ItemAudit, runDate: string): ItemRecord {
+  const value =
+    record.value.kind === 'skill'
+      ? scored(skillRecord, { ...record.value, audit }, runDate)
+      : scored(pluginRecord, { ...record.value, audit }, runDate);
+  return { ...record, value };
 }
 
 /** The skill record with its skills.sh installs, scored again, as the score reads the signals. */

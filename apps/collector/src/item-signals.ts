@@ -1,7 +1,15 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
-import { type pluginFileSignals, readMinutes, type Scorable, type skillFileSignals } from '@directory/scoring';
+import {
+  namesDatedModel,
+  type pluginFileSignals,
+  readFrontmatter,
+  readMinutes,
+  type Scorable,
+  type skillFileSignals,
+  tokenEstimate,
+} from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
-import { type Flagged, lineFlags } from './skill-safety.ts';
+import { type Flagged, lineFlags, type SkillFile } from './skill-safety.ts';
 
 type Flag = Scorable['flags'][number];
 
@@ -108,6 +116,8 @@ export interface PluginFacts {
   instructionChecks: InstructionChecks;
   /** plugin.json has a top-level key that Claude Code strips. */
   unknownManifestKeys: boolean;
+  /** The plugin's skill, agent and command files. */
+  instructions: readonly SkillFile[];
   source: { kind: SourceKind; pin: Pin };
   listedIn: readonly string[];
 }
@@ -122,6 +132,12 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
     signals: {
       ...fileSignals,
       noRootClaudeMd: !facts.rootClaudeMd,
+      noDatedModels: !facts.instructions.some(({ text }) => namesDatedModel(text)),
+      // The name and description of each skill, agent and command stay in the context of every session.
+      metadataTokens: facts.instructions.reduce(
+        (total, { text }) => total + tokenEstimate(readFrontmatter(text)).metadata,
+        0,
+      ),
       alwaysOnComponents: components.skills + components.agents + components.commands,
       // A plugin without a counted component, a mod module, a theme or a workflow is empty.
       hasComponents:

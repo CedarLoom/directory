@@ -30,6 +30,7 @@ const emptyPlugin: PluginFacts = {
     findings: [],
   },
   unknownManifestKeys: false,
+  instructions: [],
   source: { kind: 'github', pin: 'sha' },
   listedIn: [],
 };
@@ -96,6 +97,7 @@ const skillFile = {
   descriptionLength: 40,
   bodyLines: 10,
   licenseField: true,
+  noDatedModels: true,
   metadataTokens: 30,
   bodyTokens: 100,
 };

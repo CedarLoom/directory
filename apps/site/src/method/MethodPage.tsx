@@ -454,6 +454,51 @@ function Reviews() {
   );
 }
 
+function PromptAudits() {
+  return (
+    <section aria-labelledby="prompt-audits-heading">
+      <Title order={2} id="prompt-audits-heading">
+        <Trans id="method.promptAuditsHeading">Prompt audit, model-judged</Trans>
+      </Title>
+      <List>
+        <List.Item>
+          <Trans id="method.promptAudits.checked">
+            What a program can check stays a check of the score: whether a SKILL.md, or a skill, agent or command file
+            of a plugin, names a model of a retired generation (Claude 3.7 or earlier, GPT-3.5, GPT-4 without o or a
+            point release, the GPT-3 completion models, Gemini 1), and how many tokens the names and descriptions of a
+            plugin's skills, agents and commands put into every session.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.promptAudits.judged">
+            What only a reader can judge, a model judges: whether the text is written for current models, free of
+            contradictions, earns its place in the context window, and would be picked and add something, or for a
+            plugin, whether its parts each cover a distinct task. The rubric of the item's kind fixes the model, its
+            effort, the instructions and the questions, shown with the rubric below, so every run asks the same. A
+            changed question, instruction or model is a new rubric version.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.promptAudits.apart">
+            Each answer is yes, partly or no, worth all, half or none of its points, with a short reason under the rules
+            of a summary; a reason that breaks them is left out and its answer still counts. The model-judged points
+            make a total of their own out of 100, labeled as model-judged on the item page, and never change the score,
+            its band or its history.
+          </Trans>
+        </List.Item>
+        <List.Item>
+          <Trans id="method.promptAudits.when">
+            The maintainers run the audit on their own computer, one request per item, and the Directory publishes its
+            answers with the next refresh. An answer stands while the item's text, the rubric and the model are the
+            same; an item whose text changed has no model-judged total until the next audit. An item whose text holds no
+            instructions to judge has none either.
+          </Trans>
+        </List.Item>
+      </List>
+    </section>
+  );
+}
+
 function Policies() {
   return (
     <section aria-labelledby="policies-heading">
@@ -714,6 +759,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <OwnInterest />
       <Summaries />
       <Reviews />
+      <PromptAudits />
       <Policies />
     </Stack>
   );

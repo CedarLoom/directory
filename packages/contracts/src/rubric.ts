@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { count, flag, keyword, semver, share, v1Kind } from './fields.ts';
+import { summaryModel } from './summary.ts';
 
 // Each scale maps one measurement to a share of the signal's maximum points.
 const v1Scales = [
@@ -71,7 +72,7 @@ const v2Group = z.enum([
   'provenance',
 ]);
 
-function rubricVariant<V extends 1 | 2 | 3, G extends z.ZodType, S extends z.ZodType>(
+function rubricVariant<V extends 1 | 2 | 3 | 4, G extends z.ZodType, S extends z.ZodType>(
   schemaVersion: V,
   group: G,
   scale: S,
@@ -109,12 +110,44 @@ const highStakes = z
     'A record with `flag` scores at most `maxTotal`, unless its `proof` signal is true and it has none of the `broadAccess` flags.',
   );
 
+// Version 4 adds the model-judged criteria, so a reader of an earlier rubric never meets them.
+const judged = z
+  .strictObject({
+    model: summaryModel.describe('The model that judges, as its API names it.'),
+    effort: z.enum(['low', 'medium', 'high']).describe('The effort level the model judges at.'),
+    maxInputBytes: count
+      .positive()
+      .describe("The UTF-8 bytes of the item's text the model reads at most; a longer text is cut there."),
+    instructions: z
+      .string()
+      .min(1)
+      .describe('The fixed instructions the model gets before the criteria, so every run asks the same.'),
+    criteria: z
+      .array(
+        z.strictObject({
+          id: keyword,
+          max: z.number().positive(),
+          question: z.string().min(1).describe('The question the model answers with yes, partly or no.'),
+        }),
+      )
+      .min(1)
+      .refine((criteria) => new Set(criteria.map(({ id }) => id)).size === criteria.length, 'criterion ids are unique')
+      .refine(
+        (criteria) => Math.round(criteria.reduce((sum, { max }) => sum + max, 0) * 100) === 10_000,
+        'the maximum points of the criteria add up to 100',
+      ),
+  })
+  .describe(
+    "The criteria a model judges from the item's text, scored apart from the signals: yes gives the maximum, partly half and no 0.",
+  );
+
 /** `rubrics/<kind>/<version>.json`: the signals of one kind with their maximum points, scales and the flag penalties. */
 export const rubricFile = z
   .discriminatedUnion('schemaVersion', [
     rubricVariant(1, v1Group, v1Scale),
     rubricVariant(2, v2Group, v2Scale),
     rubricVariant(3, v2Group, v2Scale).extend({ highStakes }),
+    rubricVariant(4, v2Group, v2Scale).extend({ highStakes: highStakes.optional(), judged }),
   ])
   .refine(({ signals }) => new Set(signals.map(({ id }) => id)).size === signals.length, 'signal ids are unique')
   .refine(
@@ -129,3 +162,6 @@ export const rubricFile = z
   );
 
 export type Rubric = z.infer<typeof rubricFile>;
+
+/** A rubric's model-judged criteria. */
+export type JudgedCriteria = z.infer<typeof judged>;

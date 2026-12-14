@@ -1,4 +1,4 @@
-import type { Rubric } from '@directory/contracts';
+import type { ItemAudit, Rubric } from '@directory/contracts';
 
 type Signal = Rubric['signals'][number];
 type Scale = Signal['scale'];
@@ -16,12 +16,14 @@ export interface Scorable {
   maintenance?: { pushedAt: string; recentCommits: 'none' | '1-4' | '5+'; archived: boolean } | undefined;
   signals: Readonly<Record<string, number | boolean>>;
   flags: readonly Flag[];
+  audit?: Pick<ItemAudit, 'model' | 'rubricVersion' | 'answers'> | undefined;
 }
 
 export interface Score {
   rubric: { kind: Rubric['kind']; version: string };
   total: number;
   parts: { signal: string; points: number; max: number; closedGate?: string }[];
+  judged?: { model: string; total: number; parts: { criterion: string; points: number; max: number }[] } | undefined;
 }
 
 interface Context {
@@ -155,11 +157,26 @@ export function signalParts(rubric: Rubric, signals: Scorable['signals']): Score
  * proof signal or with broad tool access, else undefined.
  */
 export function highStakesCap(record: Pick<Scorable, 'signals' | 'flags'>, rubric: Rubric): number | undefined {
-  if (rubric.schemaVersion !== 3) return undefined;
+  if (!('highStakes' in rubric) || rubric.highStakes === undefined) return undefined;
   const { flag, maxTotal, proof, broadAccess } = rubric.highStakes;
   if (!record.flags.includes(flag)) return undefined;
   const proven = record.signals[proof] === true && !broadAccess.some((broad) => record.flags.includes(broad));
   return proven ? undefined : maxTotal;
+}
+
+const answerShares = { yes: 1, partly: 0.5, no: 0 } as const;
+
+/** The points of the rubric's model-judged criteria, from an audit of the same rubric and model that answers each. */
+function judgedPart({ audit }: Scorable, rubric: Rubric): Pick<Score, 'judged'> {
+  if (rubric.schemaVersion !== 4 || audit === undefined) return {};
+  const { model, criteria } = rubric.judged;
+  if (audit.rubricVersion !== rubric.version || audit.model !== model) return {};
+  const parts = criteria.map(({ id, max }) => {
+    const answer = audit.answers[id];
+    if (answer === undefined) throw new Error(`The audit has no answer to criterion ${id}`);
+    return { criterion: id, points: hundredths(max * answerShares[answer.answer]), max };
+  });
+  return { judged: { model, total: hundredths(parts.reduce((sum, { points }) => sum + points, 0)), parts } };
 }
 
 /**
@@ -178,5 +195,6 @@ export function score(record: Scorable, rubric: Rubric, now: string): Score {
       highStakesCap(record, rubric) ?? Number.POSITIVE_INFINITY,
     ),
     parts,
+    ...judgedPart(record, rubric),
   };
 }

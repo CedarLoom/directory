@@ -7,6 +7,7 @@ import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
+import { parseAudits } from './audits.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
 import { graphQlErrorAnswer } from './github-graphql.ts';
@@ -22,6 +23,7 @@ import { topics } from './topic-search.ts';
 import { checkRun } from './validation.ts';
 
 const defaultExclusions = fileURLToPath(new URL('../../../curation/exclusions.json', import.meta.url));
+const defaultAudits = fileURLToPath(new URL('../../../audits', import.meta.url));
 const correctionsPath = fileURLToPath(new URL('../../../curation/corrections.json', import.meta.url));
 const rubricsFolder = fileURLToPath(new URL('../../../rubrics', import.meta.url));
 const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
@@ -156,7 +158,8 @@ program
     "another run's data folder, such as the candidate of a failed refresh: its summaries, fits, reviews and dropped answers stand where --previous has none for the same texts and prompt",
   )
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
-  .action(async ({ dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions }) => {
+  .option('--audits <folder>', "the model's judgments of item texts, by kind and id", defaultAudits)
+  .action(async ({ dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions, audits }) => {
     if ((dryRun === true) === (out !== undefined)) program.error('collect: pass either --dry-run or --out <folder>');
     // Without the published folder, every score history and popularity file would start over.
     if (out !== undefined && previousFolder === undefined) program.error('collect: --out needs --previous <folder>');
@@ -165,6 +168,7 @@ program
     if (token === '') program.error('collect: set GITHUB_TOKEN');
     const summaries = summarySettings();
     const excluded = await readExclusions(exclusions);
+    const auditFiles = parseAudits(await readDataFolder(audits));
     const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
     const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
     const limits = {
@@ -196,6 +200,7 @@ program
       summariesFrom,
       runAt: new Date(systemClock.now()).toISOString(),
       summaries,
+      audits: auditFiles,
       log,
     });
     if (out !== undefined) {
