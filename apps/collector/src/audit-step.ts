@@ -36,7 +36,7 @@ type Audited = Pick<ItemRecord, 'kind' | 'id' | 'auditText'>;
 /** The audit file of an answer; a reason that breaks the summary text rules is left out and its answer still counts. */
 function auditOf(record: Audited, inputHash: string, answer: AuditAnswer, judgedAt: string): Judged {
   const rubric = currentRubric(record.kind);
-  if (rubric.schemaVersion !== 4) throw new Error(`The ${record.kind} rubric has no judged criteria`);
+  if (!('judged' in rubric)) throw new Error(`The ${record.kind} rubric has no judged criteria`);
   const judgment = {
     schemaVersion: 1 as const,
     kind: record.kind,
@@ -85,7 +85,7 @@ export async function auditRecords(
   let failuresInRow = 0;
   const ask = async (record: Audited): Promise<void> => {
     const rubric = currentRubric(record.kind);
-    if (rubric.schemaVersion !== 4) throw new Error(`The ${record.kind} rubric has no judged criteria`);
+    if (!('judged' in rubric)) throw new Error(`The ${record.kind} rubric has no judged criteria`);
     const key = `${record.kind}/${record.id}`;
     run.asked += 1;
     try {

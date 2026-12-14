@@ -57,8 +57,16 @@ const logScale = z
     'A non-negative number in `signals`: the maximum at `full`, 0 at `zero`, linear in log10(value + 1) between them.',
   );
 
+// Version 5 adds the item age, so a reader of an earlier rubric never meets it.
+const itemAgeScale = z
+  .strictObject({ type: z.literal('item-age'), steps: v1Scales[0].shape.steps })
+  .describe(
+    "Days from the item's own last commit, `itemLastCommit`, else from `maintenance.pushedAt`, to the run date; the share of the first step whose `days` is not exceeded, 0 past the last.",
+  );
+
 const v1Scale = z.discriminatedUnion('type', [...v1Scales]);
 const v2Scale = z.discriminatedUnion('type', [...v1Scales, logScale]);
+const v5Scale = z.discriminatedUnion('type', [...v1Scales, logScale, itemAgeScale]);
 
 const v1Group = z.enum(['maintenance', 'license', 'quality', 'token-cost', 'safety', 'evals', 'provenance']);
 const v2Group = z.enum([
@@ -71,8 +79,10 @@ const v2Group = z.enum([
   'evals',
   'provenance',
 ]);
+// Version 5 adds the content group: what the item's text shows a reader, counted by fixed patterns.
+const v5Group = z.enum([...v2Group.options, 'content']);
 
-function rubricVariant<V extends 1 | 2 | 3 | 4, G extends z.ZodType, S extends z.ZodType>(
+function rubricVariant<V extends 1 | 2 | 3 | 4 | 5, G extends z.ZodType, S extends z.ZodType>(
   schemaVersion: V,
   group: G,
   scale: S,
@@ -152,6 +162,7 @@ export const rubricFile = z
     rubricVariant(2, v2Group, v2Scale),
     rubricVariant(3, v2Group, v2Scale).extend({ highStakes }),
     rubricVariant(4, v2Group, v2Scale).extend({ highStakes: highStakes.optional(), judged }),
+    rubricVariant(5, v5Group, v5Scale).extend({ highStakes: highStakes.optional(), judged }),
   ])
   .refine(({ signals }) => new Set(signals.map(({ id }) => id)).size === signals.length, 'signal ids are unique')
   .refine(

@@ -1,4 +1,4 @@
-import { safetyFlags } from '@directory/scoring/score';
+import { itemAgeSince, safetyFlags } from '@directory/scoring/score';
 import type { MessageDescriptor } from '@lingui/core';
 import type { Flag, ItemRecord, Rubric } from '../data-types.ts';
 import { licenseWithoutId, recentCommitsLabels } from '../labels.ts';
@@ -12,16 +12,22 @@ export type Measured =
   | { type: 'yes-no'; value: boolean }
   | { type: 'none' };
 
-function maintenanceValue({ maintenance }: ItemRecord, signal: 'lastPush' | 'recentCommits'): Measured {
+const maintenanceSignals: ReadonlySet<string> = new Set(['lastPush', 'itemAge', 'recentCommits']);
+
+/** The date an age scale counts from, as the scorer reads it, or the step of recent commits. */
+function maintenanceValue(record: ItemRecord, signal: string): Measured {
+  const { maintenance } = record;
+  const since = signal === 'itemAge' ? itemAgeSince(record) : undefined;
+  if (since !== undefined) return { type: 'date', value: since };
   if (maintenance === undefined) return { type: 'none' };
-  return signal === 'lastPush'
-    ? { type: 'date', value: maintenance.pushedAt }
-    : { type: 'message', value: recentCommitsLabels[maintenance.recentCommits] };
+  return signal === 'recentCommits'
+    ? { type: 'message', value: recentCommitsLabels[maintenance.recentCommits] }
+    : { type: 'date', value: maintenance.pushedAt };
 }
 
 /** The value a rubric signal read from the record, mirroring where the scorer reads it; safety reads the safety flags only. */
 export function measuredValue(record: ItemRecord, signal: string, rubric: Rubric | undefined): Measured {
-  if (signal === 'lastPush' || signal === 'recentCommits') return maintenanceValue(record, signal);
+  if (maintenanceSignals.has(signal)) return maintenanceValue(record, signal);
   if (signal === 'license') {
     const { spdx } = record.license;
     return spdx === undefined
