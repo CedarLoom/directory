@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
-import { type ReactNode, useMemo } from 'react';
+import { Badge, Button, Group, NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
+import { type ReactNode, useMemo, useState } from 'react';
 import type { Kind, Row } from '../data-types.ts';
 import { filterRows } from '../filter-rows.ts';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
@@ -15,6 +15,7 @@ import {
   skillSortIds,
   sortIds,
 } from '../list-search.ts';
+import { activePanelFilterCount, clearedPanelFilters } from '../panel-filters.ts';
 import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
@@ -164,6 +165,40 @@ function ItemCards({ rows }: { rows: readonly Row[] }) {
   );
 }
 
+/** The Filters panel, opened whenever filters of it get set so none is hidden, with the count of those set. */
+function FiltersPanel({
+  filters,
+  tags,
+  count,
+  onChange,
+}: {
+  filters: Filters;
+  tags: readonly string[];
+  count: number;
+  onChange: (patch: Partial<Filters>) => void;
+}) {
+  const [open, setOpen] = useState(count > 0);
+  const [shownCount, setShownCount] = useState(count);
+  // Filters from the address, as on hydration or by the back button, open the panel; clearing them leaves it as it is.
+  if (count !== shownCount) {
+    setShownCount(count);
+    if (shownCount === 0) setOpen(true);
+  }
+  return (
+    <details className="disclosure" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>
+        <Trans id="list.filters">Filters</Trans>
+        {count > 0 && (
+          <Badge component="span" variant="light" tt="none" ml="xs">
+            <Trans id="list.filtersActive">{count} active</Trans>
+          </Badge>
+        )}
+      </summary>
+      <ListFilters filters={filters} tags={tags} onChange={onChange} />
+    </details>
+  );
+}
+
 /** Falls back to score descending when a non-skill URL carries a skills.sh-only sort. */
 function effectiveSort(sort: string, kind: Kind | undefined): string {
   const field = sort.slice(0, sort.lastIndexOf('.'));
@@ -195,6 +230,7 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
   const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);
+  const panelCount = activePanelFilterCount(filters);
   // A filter change returns to the first page.
   const onFilterChange = (patch: Partial<Filters>) => onSearchChange({ ...patch, page: 1 }, 'q' in patch);
   return (
@@ -212,17 +248,24 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
           onChange={(q) => onFilterChange({ q })}
         />
       </div>
-      <Text c="dimmed" role="status">
-        <Trans id="list.count">
-          {shown.length} of {rows.length} items
-        </Trans>
-      </Text>
-      <details className="disclosure">
-        <summary>
-          <Trans id="list.filters">Filters</Trans>
-        </summary>
-        <ListFilters filters={search} tags={tags} onChange={onFilterChange} />
-      </details>
+      <Group gap="sm">
+        <Text c="dimmed" role="status">
+          <Trans id="list.count">
+            {shown.length} of {rows.length} items
+          </Trans>
+        </Text>
+        {panelCount > 0 && (
+          <Button
+            className="clear-filters"
+            variant="default"
+            size="xs"
+            onClick={() => onFilterChange(clearedPanelFilters)}
+          >
+            <Trans id="list.clearFilters">Clear filters</Trans>
+          </Button>
+        )}
+      </Group>
+      <FiltersPanel filters={search} tags={tags} count={panelCount} onChange={onFilterChange} />
       <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />
       <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} />
       <ListPagination pages={pages} page={page} onChange={(next) => onSearchChange({ page: next }, false)} />
