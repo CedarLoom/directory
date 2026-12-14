@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.13.0](https://github.com/CedarLoom/directory/compare/v0.12.0...v0.13.0) (2026-12-14)
+
+
+### Features
+
+* **collector:** flag telemetry in plugin hook commands and MCP server configs ([#320](https://github.com/CedarLoom/directory/issues/320)) ([9eb3435](https://github.com/CedarLoom/directory/commit/9eb343584a328e768bf769ea0f4f8332730c8646))
+
+## [0.12.0](https://github.com/CedarLoom/directory/compare/v0.11.0...v0.12.0) (2026-12-14)
+
+
+### Features
+
+* **scoring:** rubric 4.0.0 for skills and plugins with a model-judged prompt audit ([#310](https://github.com/CedarLoom/directory/issues/310)) ([39a4fa5](https://github.com/CedarLoom/directory/commit/39a4fa5a0efa8e68637f5134d7877f9624cd30b6))
+
 ## [0.11.0](https://github.com/CedarLoom/directory/compare/v0.10.0...v0.11.0) (2026-12-14)
 
 

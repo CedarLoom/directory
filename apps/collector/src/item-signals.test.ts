@@ -98,7 +98,7 @@ const skillFile = {
   bodyLines: 10,
   licenseField: true,
   noDatedModels: true,
-  metadataTokens: 30,
+  listingTokens: 30,
   bodyTokens: 100,
 };
 

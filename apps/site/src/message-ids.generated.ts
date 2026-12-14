@@ -480,6 +480,7 @@ declare module '@lingui/core' {
       | 'signal.license'
       | 'signal.licenseField'
       | 'signal.listedOfficialMarketplace'
+      | 'signal.listingTokens'
       | 'signal.manifestFields'
       | 'signal.metadataTokens'
       | 'signal.nameValid'

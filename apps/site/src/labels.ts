@@ -197,7 +197,7 @@ export const flagLabels = {
   telemetry: msg({
     id: 'flag.telemetry',
     message:
-      'Has scripts or hooks that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
+      'Has scripts, hooks or MCP server configurations that set up or call an analytics or error service, name its ingestion endpoint, mention usage tracking or read a telemetry opt-out.',
   }),
   'paid-promotion': msg({
     id: 'flag.paid-promotion',
@@ -270,6 +270,7 @@ const signalLabels: Readonly<Record<string, MessageDescriptor>> = {
   descriptionLength: msg({ id: 'signal.descriptionLength', message: 'Description length' }),
   bodyLines: msg({ id: 'signal.bodyLines', message: 'Body lines' }),
   metadataTokens: msg({ id: 'signal.metadataTokens', message: 'Always-loaded tokens (estimate)' }),
+  listingTokens: msg({ id: 'signal.listingTokens', message: 'Tokens listed in every turn (estimate)' }),
   bodyTokens: msg({ id: 'signal.bodyTokens', message: 'Body tokens (estimate)' }),
   readMinutes: msg({ id: 'signal.readMinutes', message: 'Read time (minutes)' }),
   toolClasses: msg({ id: 'signal.toolClasses', message: 'Tool classes requested' }),

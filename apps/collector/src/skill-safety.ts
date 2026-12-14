@@ -251,6 +251,13 @@ export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): F
   });
 }
 
+/** Every line of a plugin's hook or MCP server configuration, which runs as code, that the telemetry check finds. */
+export function configTelemetry(file: string, text: string): Flagged[] {
+  return matches(linesOf(file, text), telemetry).map((finding) =>
+    Object.assign(finding, { flag: 'telemetry' as const }),
+  );
+}
+
 /** Every line any check finds in a skill, with the flag it raises. */
 export function flaggedLines(skillMd: string, scripts: readonly SkillFile[]): Flagged[] {
   const found = lineFindings(skillMd, scripts);
