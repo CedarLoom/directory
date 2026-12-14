@@ -56,11 +56,12 @@ it('keeps a current audit, asks for the others and leaves out a reason that brea
   expect(audits.get(`skill/${record('new').id}`)?.answers?.[ids[0] ?? '']).toEqual({ answer: 'no' });
 });
 
+const capped: Auditor = () => Promise.reject(new UsageLimitError('claude answered an error 429'));
+
 it('stops asking once the usage cap answers', async () => {
-  const auditor: Auditor = () => Promise.reject(new UsageLimitError('claude answered an error 429'));
   const lines: string[] = [];
   const { audits, run } = await auditRecords([record('a'), record('b'), record('c')], new Map(), {
-    auditor,
+    auditor: capped,
     concurrency: 1,
     now,
     log: (line) => lines.push(line),

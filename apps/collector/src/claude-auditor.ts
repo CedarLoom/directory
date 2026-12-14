@@ -2,7 +2,7 @@ import type { JudgedCriteria } from '@directory/contracts';
 import { z } from 'zod';
 
 /** What the auditor asks the model: the rubric's judged criteria and the item's text, cut to the rubric's input cap. */
-export interface AuditRequest {
+interface AuditRequest {
   kind: 'skill' | 'plugin';
   judged: JudgedCriteria;
   text: string;
@@ -23,7 +23,7 @@ export class UsageLimitError extends Error {
 export type RunClaude = (args: readonly string[], input: string) => Promise<string>;
 
 /** The fixed instructions and the criteria, which together make the system prompt. */
-export function auditSystemPrompt({ instructions, criteria }: JudgedCriteria): string {
+function auditSystemPrompt({ instructions, criteria }: JudgedCriteria): string {
   return [instructions, '', 'Criteria:', ...criteria.map(({ id, question }) => `- ${id}: ${question}`)].join('\n');
 }
 
