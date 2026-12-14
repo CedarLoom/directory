@@ -32,9 +32,9 @@ export async function saveAudits(
   const files = new Map([...audits].map(([key, audit]) => [`${key}.json`, `${JSON.stringify(audit, null, 2)}\n`]));
   const removed = [...(await readDataFolder(folder)).keys()].filter((path) => !files.has(path));
   await updateDataFolder(folder, { files, removed, dated: new Set() });
-  const { asked, judged, unjudged, failed, reused, droppedReasons, stopped } = auditRun;
+  const { asked, judged, unjudged, failed, reused, droppedReasons, retried, stopped } = auditRun;
   const end = stopped === undefined ? '' : `, stopped: ${stopped}`;
   log(
-    `audit: ${asked} asked, ${judged} judged, ${unjudged} unjudged, ${failed} failed, ${reused} reused, ${droppedReasons} reasons dropped${end}`,
+    `audit: ${asked} asked, ${judged} judged, ${unjudged} unjudged, ${failed} failed, ${reused} reused, ${retried} retried, ${droppedReasons} reasons dropped${end}`,
   );
 }

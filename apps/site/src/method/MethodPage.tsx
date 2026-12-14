@@ -476,7 +476,9 @@ function PromptAudits() {
             contradictions, earns its place in the context window, and would be picked and add something, or for a
             plugin, whether its parts each cover a distinct task. The rubric of the item's kind fixes the model, its
             effort, the instructions and the questions, shown with the rubric below, so every run asks the same. A
-            changed question, instruction or model is a new rubric version.
+            changed question, instruction or model is a new rubric version. When a reason breaks the rules below, the
+            same request goes once more with a note naming the rules it broke, and the answer that keeps more reasons
+            counts.
           </Trans>
         </List.Item>
         <List.Item>
@@ -489,10 +491,12 @@ function PromptAudits() {
         </List.Item>
         <List.Item>
           <Trans id="method.promptAudits.when">
-            The maintainers run the audit on their own computer, one request per item, and the Directory publishes its
-            answers with the next refresh. An answer stands while the item's text and the rubric's audit settings (its
-            model, effort, instructions, criteria and input cap) are the same; an item whose text changed has no
-            model-judged total until the next audit. An item whose text holds no instructions to judge has none either.
+            The maintainers run the audit on their own computer, one request per item and a second one when a reason
+            breaks the rules, and the Directory publishes its answers with the next refresh. An answer stands while the
+            item's text and the rubric's audit settings (its model, effort, instructions, criteria and input cap) are
+            the same, except that each audit run asks again for an answer that lacks a reason and takes the new answer
+            when it keeps more reasons; an item whose text changed has no model-judged total until the next audit. An
+            item whose text holds no instructions to judge has none either.
           </Trans>
         </List.Item>
       </List>
