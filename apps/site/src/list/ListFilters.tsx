@@ -40,11 +40,14 @@ function Choices<T extends string>(props: {
 }
 
 function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
+  const scoreInvalid = <Trans id="filter.scoreInvalid">Enter a number from 0 to 100.</Trans>;
+  const starsInvalid = <Trans id="filter.starsInvalid">Enter a whole number of 0 or more.</Trans>;
   return (
     <Stack gap="xs">
-      <Group grow align="end">
+      <Group grow align="start">
         <BoundInput
           label={<Trans id="filter.scoreMin">Score from</Trans>}
+          invalidText={scoreInvalid}
           integer={false}
           min={0}
           max={100}
@@ -53,6 +56,7 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
         />
         <BoundInput
           label={<Trans id="filter.scoreMax">Score to</Trans>}
+          invalidText={scoreInvalid}
           integer={false}
           min={0}
           max={100}
@@ -60,15 +64,17 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
           onChange={(scoreMax) => onChange({ scoreMax })}
         />
       </Group>
-      <Group grow align="end">
+      <Group grow align="start">
         <BoundInput
           label={<Trans id="filter.starsMin">Stars from</Trans>}
+          invalidText={starsInvalid}
           min={0}
           value={filters.starsMin}
           onChange={(starsMin) => onChange({ starsMin })}
         />
         <BoundInput
           label={<Trans id="filter.starsMax">Stars to</Trans>}
+          invalidText={starsInvalid}
           min={0}
           value={filters.starsMax}
           onChange={(starsMax) => onChange({ starsMax })}
@@ -76,6 +82,7 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
       </Group>
       <BoundInput
         label={<Trans id="filter.gainMin">Stars gained in 30 days, at least</Trans>}
+        invalidText={<Trans id="filter.gainInvalid">Enter a whole number, such as 10 or -5.</Trans>}
         value={filters.gainMin}
         onChange={(gainMin) => onChange({ gainMin })}
       />
