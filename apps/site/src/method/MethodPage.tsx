@@ -466,7 +466,8 @@ function PromptAudits() {
             What a program can check stays a check of the score: whether a SKILL.md, or a skill, agent or command file
             of a plugin, names a model of a retired generation (Claude 3.7 or earlier, GPT-3.5, GPT-4 without o or a
             point release, the GPT-3 completion models, Gemini 1), and how many tokens the names and descriptions of a
-            plugin's skills, agents and commands put into every session.
+            skill, or of a plugin's skills, agents and commands, put into every turn, none for a skill or command that
+            only the user starts (disable-model-invocation).
           </Trans>
         </List.Item>
         <List.Item>

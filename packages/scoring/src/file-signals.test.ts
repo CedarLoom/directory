@@ -1,10 +1,10 @@
 import { rubricFile } from '@directory/contracts';
 import { expect, it } from 'vitest';
-import skillRubric from '../../../rubrics/skill/2.2.0.json' with { type: 'json' };
+import skillRubric from '../../../rubrics/skill/4.1.0.json' with { type: 'json' };
 import { pluginFileSignals, skillFileSignals } from './file-signals.ts';
 import { signalParts } from './score.ts';
 
-// 24 characters 25 times: a 600-character description, so the frontmatter holds 645 characters, 162 tokens.
+// 24 characters 25 times: a 600-character description, so the listing holds 611 characters, 153 tokens.
 const skillFile = `---
 name: review-diff
 description: ${'Reviews a diff for bugs.'.repeat(25)}
@@ -17,12 +17,13 @@ Read the diff.
 
 it('gives a SKILL.md the points of each signal it decides on its own', () =>
   expect(signalParts(rubricFile.parse(skillRubric), skillFileSignals(skillFile, undefined))).toEqual([
-    { signal: 'nameValid', points: 4, max: 4 },
-    { signal: 'descriptionLength', points: 5, max: 5 },
+    { signal: 'nameValid', points: 3, max: 3 },
+    { signal: 'descriptionLength', points: 4, max: 4 },
     { signal: 'bodyLines', points: 4, max: 4 },
     { signal: 'licenseField', points: 2, max: 2 },
-    { signal: 'metadataTokens', points: 2.38, max: 3 },
-    { signal: 'bodyTokens', points: 7, max: 7 },
+    { signal: 'noDatedModels', points: 2, max: 2 },
+    { signal: 'listingTokens', points: 2.47, max: 3 },
+    { signal: 'bodyTokens', points: 4, max: 4 },
   ]));
 
 const licenseField = (license: string | undefined) =>

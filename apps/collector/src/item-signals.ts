@@ -1,12 +1,12 @@
 import { officialMarketplace, type Pin, type SourceKind } from '@directory/contracts';
 import {
+  listingTokens,
   namesDatedModel,
   type pluginFileSignals,
   readFrontmatter,
   readMinutes,
   type Scorable,
   type skillFileSignals,
-  tokenEstimate,
 } from '@directory/scoring';
 import type { HookFacts } from './hook-analyzer.ts';
 import { type Flagged, lineFlags, type SkillFile } from './skill-safety.ts';
@@ -151,8 +151,8 @@ export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typ
       // Measured only from every instruction file of a plugin with components, as an unread file could change either.
       instructionsRead: facts.instructions.complete && hasComponents,
       noDatedModels: !files.some(({ text }) => namesDatedModel(text)),
-      // The name and description of each skill, agent and command stay in the context of every session.
-      metadataTokens: files.reduce((total, { text }) => total + tokenEstimate(readFrontmatter(text)).metadata, 0),
+      // The host lists the name and description of each skill, agent and command in every turn.
+      listingTokens: files.reduce((total, { text }) => total + listingTokens(readFrontmatter(text)), 0),
       alwaysOnComponents: components.skills + components.agents + components.commands,
       hasComponents,
       hasEvals: facts.hasEvals,

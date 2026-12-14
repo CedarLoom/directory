@@ -25,6 +25,7 @@ import plugin310 from '../../../rubrics/plugin/3.1.0.json' with { type: 'json' }
 import plugin320 from '../../../rubrics/plugin/3.2.0.json' with { type: 'json' };
 import plugin330 from '../../../rubrics/plugin/3.3.0.json' with { type: 'json' };
 import plugin400 from '../../../rubrics/plugin/4.0.0.json' with { type: 'json' };
+import plugin410 from '../../../rubrics/plugin/4.1.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
 import skill200 from '../../../rubrics/skill/2.0.0.json' with { type: 'json' };
@@ -37,6 +38,7 @@ import skill320 from '../../../rubrics/skill/3.2.0.json' with { type: 'json' };
 import skill330 from '../../../rubrics/skill/3.3.0.json' with { type: 'json' };
 import skill340 from '../../../rubrics/skill/3.4.0.json' with { type: 'json' };
 import skill400 from '../../../rubrics/skill/4.0.0.json' with { type: 'json' };
+import skill410 from '../../../rubrics/skill/4.1.0.json' with { type: 'json' };
 
 /** `rubrics/lock.json`: the content hash of each released rubric file by its path under `rubrics/`. */
 const lock = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
@@ -84,6 +86,7 @@ const released = lockedRubrics(
     'plugin/3.2.0.json': plugin320,
     'plugin/3.3.0.json': plugin330,
     'plugin/4.0.0.json': plugin400,
+    'plugin/4.1.0.json': plugin410,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
     'skill/2.0.0.json': skill200,
@@ -96,6 +99,7 @@ const released = lockedRubrics(
     'skill/3.3.0.json': skill330,
     'skill/3.4.0.json': skill340,
     'skill/4.0.0.json': skill400,
+    'skill/4.1.0.json': skill410,
   },
   lockFile,
 );
@@ -117,4 +121,14 @@ export function currentRubric(kind: Rubric['kind']): Rubric {
     .at(-1);
   if (latest === undefined) throw new Error(`No released rubric for ${kind}`);
   return latest;
+}
+
+/**
+ * Whether an audit under the rubric `version` answered the judged criteria of `rubric`: that version, or a released one
+ * of its kind with the same model, instructions and criteria, so a version that changes only checked signals keeps it.
+ */
+export function judgesAlike(rubric: Rubric, version: string): boolean {
+  if (rubric.schemaVersion !== 4) return false;
+  const judgedBy = released.find((other) => other.kind === rubric.kind && other.version === version);
+  return judgedBy?.schemaVersion === 4 && contentHash(judgedBy.judged) === contentHash(rubric.judged);
 }
