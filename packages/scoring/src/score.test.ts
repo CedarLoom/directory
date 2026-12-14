@@ -37,9 +37,12 @@ describe('no token-cost points without content, so an empty item scores below th
     ['skill', { ...skill, signals: { ...skill.signals, bodyLines: 0, bodyTokens: 0 } }, skill, [73.14, 85.73]],
     [
       'plugin',
-      { ...plugin, signals: { ...plugin.signals, alwaysOnComponents: 0, hasComponents: false } },
+      {
+        ...plugin,
+        signals: { ...plugin.signals, alwaysOnComponents: 0, hasComponents: false, instructionsRead: false },
+      },
       plugin,
-      [71.34, 81.34],
+      [69.34, 81.34],
     ],
   ] satisfies [string, Scorable, Scorable, number[]][])('%s', (_kind, empty, full, totals) =>
     expect([scored(empty).total, scored(full).total]).toEqual(totals),

@@ -26,25 +26,26 @@ export const itemAudit = z
 
 export type ItemAudit = z.infer<typeof itemAudit>;
 
+const auditedText = {
+  schemaVersion: z.literal(1),
+  kind: z.enum(['skill', 'plugin']),
+  id: itemId,
+  inputHash: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .describe('The content hash of the text the model read, after it was cut to the rubric input cap.'),
+  ...judgment,
+};
+
 /** `audits/<kind>/<id>.json`: the model's judgment of one item's text, which a run attaches while the text is the same. */
-export const auditFile = z
-  .strictObject({
-    schemaVersion: z.literal(1),
-    kind: z.enum(['skill', 'plugin']),
-    id: itemId,
-    inputHash: z
-      .string()
-      .regex(/^[0-9a-f]{64}$/)
-      .describe('The content hash of the text the model read, after it was cut to the rubric input cap.'),
-    ...judgment,
-    answers: itemAudit.shape.answers.optional(),
+export const auditFile = z.union([
+  z.strictObject({ ...auditedText, answers: itemAudit.shape.answers }),
+  z.strictObject({
+    ...auditedText,
     unjudged: z
       .literal(true)
-      .optional()
       .describe('The model answered that it could not judge the text, so the same text is not sent again.'),
-  })
-  .refine(({ answers, unjudged }) => (answers === undefined) !== (unjudged === undefined), {
-    message: 'An audit holds answers or unjudged.',
-  });
+  }),
+]);
 
 export type AuditFile = z.infer<typeof auditFile>;

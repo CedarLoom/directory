@@ -2025,6 +2025,7 @@ const expectedScores = [
       nameValid: true,
       noRootClaudeMd: true,
       noDatedModels: true,
+      instructionsRead: true,
       alwaysOnComponents: 3,
       metadataTokens: 72,
       hasComponents: true,

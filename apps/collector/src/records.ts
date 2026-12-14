@@ -230,7 +230,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     },
     runDate,
   );
-  return { value, findings: instructionChecks.findings, auditText: pluginAuditText(instructions) };
+  return { value, findings: instructionChecks.findings, auditText: pluginAuditText(instructions.files) };
 }
 
 /** The findings whose file is a path: a command a plugin.json gives inline or a file name that is no path is third-party text. */

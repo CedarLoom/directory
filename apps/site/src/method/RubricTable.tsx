@@ -67,7 +67,7 @@ function HighStakes({ rubric }: { rubric: Rubric }) {
 function Judged({ rubric }: { rubric: Rubric }) {
   const { i18n } = useLingui();
   if (rubric.schemaVersion !== 4) return null;
-  const { model, effort, maxInputBytes, criteria } = rubric.judged;
+  const { model, effort, maxInputBytes, instructions, criteria } = rubric.judged;
   const bytes = i18n.number(maxInputBytes);
   return (
     <>
@@ -76,6 +76,9 @@ function Judged({ rubric }: { rubric: Rubric }) {
           Model-judged, apart from the score above: {model} at {effort} effort reads at most {bytes} bytes of the item's
           text, out of 100 points
         </Trans>
+      </Text>
+      <Text size="sm">
+        <Trans id="method.judgedInstructions">The instructions it gets before the questions:</Trans> {instructions}
       </Text>
       <ScrollTable
         headers={[

@@ -126,7 +126,11 @@ const judged = z
       .array(
         z.strictObject({
           id: keyword,
-          max: z.number().positive(),
+          // Points are kept in hundredths, so a maximum in finer steps could sum past 100.
+          max: z
+            .number()
+            .positive()
+            .refine((max) => Number.isInteger(Math.round(max * 1e6) / 1e4), 'a maximum in hundredths'),
           question: z.string().min(1).describe('The question the model answers with yes, partly or no.'),
         }),
       )

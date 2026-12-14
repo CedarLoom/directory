@@ -2,10 +2,17 @@ import { expect, it } from 'vitest';
 import audit from '../../../packages/contracts/fixtures/audit.json' with { type: 'json' };
 import { parseAudits } from './audits.ts';
 
-it('reads an audit at the path its kind and id name and refuses one at another path', () => {
+it('reads an audit at the path its kind and id name, refuses one at another path and skips other files', () => {
   const text = JSON.stringify(audit);
-  expect([...parseAudits(new Map([[`skill/${audit.id}.json`, text]])).keys()]).toEqual([`skill/${audit.id}`]);
-  expect(() => parseAudits(new Map([[`plugin/${audit.id}.json`, text]]))).toThrow(
-    `audits/plugin/${audit.id}.json holds another kind or id`,
+  const files = (path: string) =>
+    new Map([
+      [path, text],
+      ['LICENSE', 'MIT License'],
+    ]);
+  expect([...parseAudits(files('skill/gh.example-org.skills.pdf-forms.json')).keys()]).toEqual([
+    'skill/gh.example-org.skills.pdf-forms',
+  ]);
+  expect(() => parseAudits(files('plugin/gh.example-org.skills.pdf-forms.json'))).toThrow(
+    'audits/plugin/gh.example-org.skills.pdf-forms.json holds another kind or id',
   );
 });

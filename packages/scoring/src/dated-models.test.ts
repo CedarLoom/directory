@@ -20,5 +20,7 @@ describe('namesDatedModel', () => {
     'Gemini 2.5 Flash',
     'Claude Code runs the skill.',
     'Claude 30 times',
+    'Ask Claude 3 times before you continue.',
+    'Run Claude 2 agents in parallel.',
   ])('leaves %s', (text) => expect(namesDatedModel(text)).toBe(false));
 });

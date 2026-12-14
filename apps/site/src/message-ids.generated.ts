@@ -379,6 +379,7 @@ declare module '@lingui/core' {
       | 'method.informationLabels'
       | 'method.intro'
       | 'method.judgedHeading'
+      | 'method.judgedInstructions'
       | 'method.license'
       | 'method.licenseFacts'
       | 'method.licenseNoticeFacts'

@@ -2,15 +2,20 @@ import { type AuditFile, auditFile, contentHash, type ItemAudit } from '@directo
 import { currentRubric } from '@directory/scoring';
 import type { ItemRecord } from './records.ts';
 
-/** The audits of `audits/` by `<kind>/<id>`, each parsed with its contract at the path its kind and id name. */
+/**
+ * The audits of `audits/` by `<kind>/<id>`, each JSON file parsed with its contract at the path its kind and id name;
+ * another file, such as a license, is no audit.
+ */
 export function parseAudits(files: ReadonlyMap<string, string>): Map<string, AuditFile> {
   return new Map(
-    [...files].map(([path, text]) => {
-      const audit = auditFile.parse(JSON.parse(text));
-      const key = `${audit.kind}/${audit.id}`;
-      if (path !== `${key}.json`) throw new Error(`audits/${path} holds another kind or id`);
-      return [key, audit];
-    }),
+    [...files]
+      .filter(([path]) => path.endsWith('.json'))
+      .map(([path, text]) => {
+        const audit = auditFile.parse(JSON.parse(text));
+        const key = `${audit.kind}/${audit.id}`;
+        if (path !== `${key}.json`) throw new Error(`audits/${path} holds another kind or id`);
+        return [key, audit];
+      }),
   );
 }
 
@@ -30,6 +35,8 @@ export function currentAudit(
 }
 
 /** The answers a record holds of an audit that has them. */
-export function recordAudit({ model, rubricVersion, judgedAt, answers }: AuditFile): ItemAudit | undefined {
-  return answers === undefined ? undefined : { model, rubricVersion, judgedAt, answers };
+export function recordAudit(audit: AuditFile): ItemAudit | undefined {
+  if (!('answers' in audit)) return undefined;
+  const { model, rubricVersion, judgedAt, answers } = audit;
+  return { model, rubricVersion, judgedAt, answers };
 }
