@@ -79,8 +79,8 @@ function Related({ items }: { items: readonly RelatedItem[] }) {
 const skillFolderName = /^(?=.{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
- * A plugin's catalogs with their install commands or a skill's commands per agent and folder at a commit; nothing
- * without any.
+ * A plugin's catalogs with their install commands or a skill's command for the chosen agent and folder at a commit;
+ * nothing without any.
  */
 function Install({ item: { record, plugin } }: { item: Item }) {
   if (record.kind === 'plugin' && record.installs !== undefined)

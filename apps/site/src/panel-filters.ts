@@ -16,10 +16,16 @@ export const clearedPanelFilters = {
   official: defaultSearch.official,
 } satisfies Partial<ListFilters>;
 
+type PanelKey = keyof typeof clearedPanelFilters;
+
+// `Object.keys` types the keys as strings; each is one of the panel's.
+const panelKeys = Object.keys(clearedPanelFilters).filter((key): key is PanelKey => key in clearedPanelFilters);
+
 /** The filters of the panel that are set: each chosen option of a choice, and each other field off its default. */
 export function activePanelFilterCount(filters: ListFilters): number {
-  const { tag, agent, license, maintenance, code, noFlags, official } = filters;
-  const bounds = [filters.scoreMin, filters.scoreMax, filters.starsMin, filters.starsMax, filters.gainMin];
-  const set = [tag !== '', noFlags, official, ...bounds.map((bound) => bound !== undefined)];
-  return agent.length + license.length + maintenance.length + code.length + set.filter(Boolean).length;
+  return panelKeys.reduce((count, key) => {
+    const value = filters[key];
+    if (Array.isArray(value)) return count + value.length;
+    return value === clearedPanelFilters[key] ? count : count + 1;
+  }, 0);
 }
