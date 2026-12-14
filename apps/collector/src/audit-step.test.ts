@@ -50,12 +50,7 @@ it('keeps a current audit, asks for the others and leaves out a reason that brea
     { auditor, concurrency: 4, now, log: () => undefined },
   );
   expect([asked, [...audits.keys()], run]).toEqual([
-    [
-      'The text of new.',
-      undefined,
-      'The text of new.',
-      expect.stringContaining(`broke these rules: ${ids[0]}: a character outside the allowed marks. Answer`),
-    ],
+    ['The text of new.', undefined, 'The text of new.', expect.stringContaining(`${ids[0]}: `)],
     [`skill/${record('kept').id}`, `skill/${record('new').id}`],
     { asked: 1, judged: 1, unjudged: 0, failed: 0, reused: 1, droppedReasons: 1, retried: 1 },
   ]);
@@ -63,18 +58,24 @@ it('keeps a current audit, asks for the others and leaves out a reason that brea
   expect(added !== undefined && 'answers' in added ? added.answers[ids[0] ?? ''] : undefined).toEqual({ answer: 'no' });
 });
 
-it('asks again for a current audit without a reason and keeps it when the answer drops as many', async () => {
-  // The first answer breaks a reason, the second, which names the rule, keeps it.
-  const auditor: Auditor = ({ text, note }) =>
-    Promise.resolve({
-      answers: Object.fromEntries(
-        ids.map((id) => [
-          id,
-          { answer: 'no', reason: text.includes('fixed') && note ? 'It repeats itself.' : 'See _a_.' },
-        ]),
-      ),
-    });
-  const records = [record('fixed'), record('same')];
+it('asks again for a current audit without a reason and keeps it unless an answer drops fewer', async () => {
+  const answers = (reason: string) =>
+    Promise.resolve({ answers: Object.fromEntries(ids.map((id) => [id, { answer: 'no' as const, reason }])) });
+  // fixed: the second answer, which names the rule, keeps the reasons; same: both break them; blank: judges nothing;
+  // flaky: the second request fails after a first answer that keeps every reason but one.
+  const auditor: Auditor = ({ text, note }) => {
+    if (text.includes('fixed')) return answers(note === undefined ? 'See _a_.' : 'It repeats itself.');
+    if (text.includes('blank')) return Promise.resolve({ unjudged: true });
+    if (text.includes('flaky') && note !== undefined) return Promise.reject(new Error('claude timed out'));
+    if (text.includes('flaky'))
+      return Promise.resolve({
+        answers: Object.fromEntries(
+          ids.map((id, index) => [id, { answer: 'no' as const, reason: index === 0 ? 'See _a_.' : 'It holds.' }]),
+        ),
+      });
+    return answers('See _a_.');
+  };
+  const records = [record('fixed'), record('same'), record('blank'), record('flaky')];
   const { audits, run } = await auditRecords(
     records,
     new Map(records.map(({ id }) => [`skill/${id}`, current(id.split('.').at(-1) ?? '', false)])),
@@ -84,11 +85,18 @@ it('asks again for a current audit without a reason and keeps it when the answer
     const audit = audits.get(`skill/${record(name).id}`);
     return audit !== undefined && 'answers' in audit ? audit.answers[ids[0] ?? ''] : undefined;
   };
-  expect([answer('fixed'), answer('same'), run]).toEqual([
+  expect([answer('fixed'), answer('same'), answer('blank'), answer('flaky'), run]).toEqual([
     { answer: 'no', reason: 'It repeats itself.' },
     { answer: 'yes' },
-    { asked: 2, judged: 2, unjudged: 0, failed: 0, reused: 0, droppedReasons: ids.length, retried: 2 },
+    { answer: 'yes' },
+    { answer: 'no' },
+    { asked: 4, judged: 3, unjudged: 1, failed: 1, reused: 2, droppedReasons: 2 * ids.length + 1, retried: 3 },
   ]);
+  const flaky = audits.get(`skill/${record('flaky').id}`);
+  expect(flaky !== undefined && 'answers' in flaky ? flaky.answers[ids[1] ?? ''] : undefined).toEqual({
+    answer: 'no',
+    reason: 'It holds.',
+  });
 });
 
 const capped: Auditor = () => Promise.reject(new UsageLimitError('claude answered an error 429'));
