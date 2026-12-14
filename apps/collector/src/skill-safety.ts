@@ -128,9 +128,8 @@ const codeSpan = /`([^`]+)`/g;
 // on one line goes unchecked.
 export const checkedLength = 2000;
 
-/** The lines of a text, numbered from `first`, the line it starts on in its file. */
-export function linesOf(file: string, text: string, first = 1): Line[] {
-  return text.split('\n').map((line, index) => ({ file, line: first + index, text: line }));
+export function linesOf(file: string, text: string): Line[] {
+  return text.split('\n').map((line, index) => ({ file, line: index + 1, text: line }));
 }
 
 /** The code of the text: its fenced lines whole, and of each other line its inline code spans. */
@@ -252,12 +251,9 @@ export function skillFindings(skillMd: string, scripts: readonly SkillFile[]): F
   });
 }
 
-/**
- * Every line of a plugin's hook or MCP server configuration, which runs as code, that the telemetry check finds; `first`
- * is the line the text starts on in its file.
- */
-export function configTelemetry(file: string, text: string, first = 1): Flagged[] {
-  return matches(linesOf(file, text, first), telemetry).map((finding) =>
+/** Every line of a plugin's hook or MCP server configuration, which runs as code, that the telemetry check finds. */
+export function configTelemetry(file: string, text: string): Flagged[] {
+  return matches(linesOf(file, text), telemetry).map((finding) =>
     Object.assign(finding, { flag: 'telemetry' as const }),
   );
 }

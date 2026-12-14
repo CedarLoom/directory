@@ -17,7 +17,7 @@ import { ownedSteps } from './fit-signals.ts';
 import { joinPath } from './github-location.ts';
 import { holdsTests } from './item-files.ts';
 import type { InstructionChecks } from './item-signals.ts';
-import { objectSpans } from './json-object-spans.ts';
+import { objectsText } from './json-object-spans.ts';
 import { jsonText } from './json-text.ts';
 import { unpinnedPackage } from './package-pin.ts';
 import { type Entry, type Inspection, filePaths, manifestPath, manifestPaths } from './repository-tree.ts';
@@ -554,15 +554,9 @@ function telemetryInConfigs(
   const inFiles = configFiles(files, reads, unique([...configs.hooks, ...configs.mcpServers]));
   const manifestFile = manifestSource(files);
   const keys = manifestFile?.path === manifestPaths.portableManifest ? portableInlineKeys : inlineKeys;
-  const inManifest = (file: { path: string; text: string }) =>
-    keys.flatMap((path) =>
-      objectSpans(file.text, path).flatMap(({ start, end }) =>
-        configTelemetry(file.path, file.text.slice(start, end), file.text.slice(0, start).split('\n').length),
-      ),
-    );
   return [
     ...inFiles.flatMap((file) => configTelemetry(file.path, file.text)),
-    ...(manifestFile === undefined ? [] : inManifest(manifestFile)),
+    ...(manifestFile === undefined ? [] : configTelemetry(manifestFile.path, objectsText(manifestFile.text, keys))),
   ];
 }
 

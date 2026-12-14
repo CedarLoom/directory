@@ -65,7 +65,7 @@ function entries(text: string, at: number): { key?: string; start: number }[] {
  * The spans of the object at the key path of a valid JSON text, or of each object of the array there, as a manifest
  * value holds its configuration inline; a duplicate key counts at its last place, as `JSON.parse` reads it.
  */
-export function objectSpans(text: string, path: readonly string[]): Span[] {
+function objectSpans(text: string, path: readonly string[]): Span[] {
   let at: number | undefined = skipSpace(text, 0);
   for (const key of path) {
     if (at === undefined || text[at] !== '{') return [];
@@ -74,4 +74,20 @@ export function objectSpans(text: string, path: readonly string[]): Span[] {
   if (at === undefined) return [];
   const starts = text[at] === '[' ? entries(text, at).map(({ start }) => start) : [at];
   return starts.filter((start) => text[start] === '{').map((start) => ({ start, end: valueEnd(text, start) }));
+}
+
+const lineBreaks = (stretch: string) => stretch.replaceAll(/[^\n]/g, '');
+
+/**
+ * The objects at the key paths of a valid JSON text, with every other character but its line breaks left out, so each
+ * line of an object keeps its number; a space parts two objects.
+ */
+export function objectsText(text: string, paths: readonly (readonly string[])[]): string {
+  const spans = paths.flatMap((path) => objectSpans(text, path)).toSorted((one, other) => one.start - other.start);
+  let [kept, from] = ['', 0];
+  for (const { start, end } of spans) {
+    kept += `${lineBreaks(text.slice(from, start))} ${text.slice(start, end)}`;
+    from = end;
+  }
+  return kept + lineBreaks(text.slice(from));
 }
