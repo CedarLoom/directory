@@ -19,6 +19,7 @@ export interface AuditRun {
   asked: number;
   judged: number;
   unjudged: number;
+  /** Failed requests, a failed second request among them. */
   failed: number;
   /** Current audits that stay as they were, asked again or not. */
   reused: number;
@@ -55,8 +56,8 @@ const retryNote = (broken: readonly string[]): string =>
     "starting with a capital letter, using only letters, digits, spaces and the marks , . ' ( ) - ! ? ; so no",
     'underscores, plus signs, slashes, colons or double quotes; put a full stop only at the end of a sentence, so write',
     'no version number such as 2.2 and no file name such as SKILL.md; and use no word that starts with safe, trust,',
-    'recommend, endors, certif, guarant, official or best, nor vet, vets, vetted, harmless, malware-free, top-rated,',
-    'verified, approved, audited or popular.',
+    'recommend, endors, certif, guarant, official or best, nor vet, vets, vetted, vetting, harmless, malware-free,',
+    'top-rated, verified, approved, audited or popular.',
   ].join(' ');
 
 /** The number of answers of an audit without their reason. */
@@ -134,7 +135,7 @@ export async function auditRecords(
   const run: AuditRun = { asked: 0, judged: 0, unjudged: 0, failed: 0, reused: 0, droppedReasons: 0, retried: 0 };
   const result = new Map<string, AuditFile>();
   const queue = toAsk(records, audits, result);
-  run.reused = records.length - queue.length;
+  const current = new Map(result);
   const total = queue.length;
   let failuresInRow = 0;
   const judge = async (record: Audited, key: string): Promise<void> => {
@@ -149,7 +150,6 @@ export async function auditRecords(
   };
   const ask = async (record: Audited): Promise<void> => {
     const key = `${record.kind}/${record.id}`;
-    const before = result.get(key);
     run.asked += 1;
     try {
       await judge(record, key);
@@ -160,7 +160,6 @@ export async function auditRecords(
       else if (failuresInRow >= maxFailuresInRow) run.stopped ??= 'failures';
       log(`audit: ${key} failed: ${error instanceof Error ? error.message : String(error)}`);
     }
-    if (before !== undefined && result.get(key) === before) run.reused += 1;
     if (run.asked % 50 === 0) log(`audit: ${run.asked} of ${total} asked`);
   };
   const worker = async (): Promise<void> => {
@@ -170,6 +169,7 @@ export async function auditRecords(
     await worker();
   };
   await Promise.all(Array.from({ length: concurrency }, worker));
+  run.reused = [...current].filter(([key, audit]) => result.get(key) === audit).length;
   run.droppedReasons = [...result.values()].reduce((count, audit) => count + droppedIn(audit), 0);
   return { audits: result, run };
 }
