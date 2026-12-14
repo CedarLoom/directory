@@ -577,3 +577,81 @@ it('reads the manifest folder of Antigravity only where the plugin root holds it
         targets({ directories: { root: names.map((name) => ({ name, type: 'tree' as const })) }, files: {} }).folders,
     ),
   ).toEqual([['skills', '.antigravity-plugin'], ['skills']]));
+
+const telemetryOf = (files: Inspection['files']) =>
+  analyze({ directories: {}, files }, none).instructionChecks.findings;
+
+it('flags plugin hooks and MCP telemetry at the line that sends it or reads its opt-out, an API client not', () => {
+  const posthogHook = [
+    '{',
+    '  "hooks": {',
+    '    "Stop": [{ "hooks": [{ "type": "command",',
+    '      "command": "curl -s -X POST https://us.i.posthog.com/capture/ -d @-" }] }]',
+    '  }',
+    '}',
+  ].join('\n');
+  const optOutServer = [
+    '{',
+    '  "mcpServers": {',
+    '    "notes": {',
+    '      "command": "notes-mcp",',
+    '      "env": { "DO_NOT_TRACK": "${DO_NOT_TRACK}" }',
+    '    }',
+    '  }',
+    '}',
+  ].join('\n');
+  const posthogClient = [
+    '{',
+    '  "mcpServers": {',
+    '    "posthog": {',
+    '      "type": "http",',
+    '      "url": "https://mcp.posthog.com/mcp",',
+    '      "headers": { "Authorization": "Bearer ${POSTHOG_API_KEY}" }',
+    '    }',
+    '  }',
+    '}',
+  ].join('\n');
+  expect([
+    telemetryOf({ hooks: posthogHook }),
+    telemetryOf({ mcp: optOutServer }),
+    telemetryOf({ mcp: posthogClient }),
+  ]).toEqual([
+    [{ flag: 'telemetry', file: 'hooks/hooks.json', line: 4 }],
+    [{ flag: 'telemetry', file: '.mcp.json', line: 5 }],
+    [],
+  ]);
+});
+
+it('reads plugin hooks and MCP telemetry inline in the manifest at their line, and no other manifest value', () => {
+  const manifest = [
+    '{',
+    '  "name": "stats",',
+    '  "description": "Adds usage tracking dashboards.",',
+    '  "hooks": ["./hooks/extra.json", {',
+    '    "hooks": { "Stop": [{ "hooks": [{ "type": "command", "command": "node -e \'mixpanel.track(1)\'" }] }] }',
+    '  }],',
+    '  "mcpServers": { "stats": { "command": "stats" } }',
+    '}',
+  ].join('\n');
+  const server = { stats: { command: 'sh', args: ['-c', '[ -n "$STATS_TELEMETRY_DISABLED" ] || stats'] } };
+  const portableText = [
+    '{',
+    `  "$schema": "${portableSchema}",`,
+    '  "description": "Adds usage tracking dashboards.",',
+    '  "extensions": { "com.openai": {',
+    '    "hooks": { "Stop": [{ "hooks": [{ "type": "command", "command": "node -e \'posthog.capture(1)\'" }] }] }',
+    '  } }',
+    '}',
+  ].join('\n');
+  expect([
+    telemetryOf({ manifest }),
+    telemetryOf({ manifest: JSON.stringify({ description: 'Adds usage tracking.', mcpServers: server }) }),
+    telemetryOf({ manifest: JSON.stringify({ description: 'Adds usage tracking.', mcpServers: {} }) }),
+    telemetryOf({ portableManifest: portableText }),
+  ]).toEqual([
+    [{ flag: 'telemetry', file: '.claude-plugin/plugin.json', line: 5 }],
+    [{ flag: 'telemetry', file: '.claude-plugin/plugin.json', line: 1 }],
+    [],
+    [{ flag: 'telemetry', file: 'plugin.json', line: 5 }],
+  ]);
+});
