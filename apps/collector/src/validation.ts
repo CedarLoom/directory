@@ -23,8 +23,9 @@ export interface RunFiles {
   lock: unknown;
 }
 
-// Bytes per file: a record, history or popularity file is a few kilobytes, the index of up to ~2,200 items and its slices up to a couple of megabytes.
+// Bytes per file: a record or popularity file is a few kilobytes, a score history grows with each score change, and the index of up to ~2,200 items and its slices up to a couple of megabytes.
 const fileCap = 64 * 1024;
+const historyCap = 1024 * 1024;
 const indexCap = 4 * 1024 * 1024;
 // More vanished items than this share of the published ones of a kind points to a broken source, not to upstream removals.
 const vanishedShare = 0.2;
@@ -65,10 +66,15 @@ function rubricRefusal(path: string, record: unknown, released: ReadonlySet<stri
 
 const isListing = (path: string) => path === 'index.json' || isIndexSlice(path);
 
+function sizeCap(path: string): number {
+  if (isListing(path)) return indexCap;
+  return path.startsWith('history/') ? historyCap : fileCap;
+}
+
 /** The reason to refuse one file of the run, or undefined when it holds. */
 function fileRefusal(path: string, text: string, released: ReadonlySet<string> | undefined): string | undefined {
   const bytes = Buffer.byteLength(text);
-  const cap = isListing(path) ? indexCap : fileCap;
+  const cap = sizeCap(path);
   if (bytes > cap) return `${path}: ${bytes} bytes, over the cap of ${cap}`;
   if (publishedOnly.has(path)) return `${path}: written by publish, never by a run`;
   const contract = dataFileContract(path);

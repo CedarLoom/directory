@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { pluginRecord } from '@directory/contracts';
 import { expect, it } from 'vitest';
+import { AnswerStatusError, RequestError } from './http-client.ts';
 import {
   type SummaryAnswer,
   type SummaryModel,
@@ -97,6 +98,7 @@ async function run(
     previous = new Map<string, string>(),
     summariesFrom = new Map<string, string>(),
     descriptions = {},
+    readCapabilities: capabilities = readCapabilities,
     log = () => undefined,
   }: Partial<{
     generate: SummaryModel;
@@ -108,6 +110,7 @@ async function run(
     summariesFrom: Map<string, string>;
     /** The repository description of each record, by its name. */
     descriptions: Record<string, string>;
+    readCapabilities: () => Promise<readonly string[]>;
     log: (line: string) => void;
   }>,
 ) {
@@ -118,7 +121,7 @@ async function run(
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [...sources],
     describe: ({ value }) => descriptions[value.name],
-    readCapabilities,
+    readCapabilities: capabilities,
     log,
   });
   return { summaries: result.records.map(({ value }) => value.summary?.text), run: result.run };
@@ -435,6 +438,70 @@ it.each([
       ...stop,
     },
   });
+});
+
+it.each([
+  [
+    'a GitHub server error',
+    new AnswerStatusError('GET capabilities answered 503', 503),
+    { stopped: 'api-error', status: 503 },
+    'summaries: stopped: GET capabilities answered 503',
+  ],
+  [
+    'a GitHub rate limit',
+    new AnswerStatusError('GET capabilities answered 429', 429),
+    { stopped: 'rate-limit', status: 429 },
+    'summaries: stopped: GET capabilities answered 429',
+  ],
+  [
+    'a GitHub network error',
+    new RequestError('GET capabilities failed: TypeError'),
+    { stopped: 'api-error' },
+    'summaries: stopped: GET capabilities failed: TypeError',
+  ],
+])(
+  'ends only the summary step when reading the capability list fails with %s',
+  async (_name, failure, stop, logLine) => {
+    const logs: string[] = [];
+    const result = await run([record('format'), record('test'), record('check')], ['Format.', source, 'Check.'], {
+      generate: model(written),
+      readCapabilities: async () => {
+        throw failure;
+      },
+      previous: previousRun([
+        ['test', besideConflict],
+        ['check', { summary: earlier }],
+      ]),
+      log: (line) => logs.push(line),
+    });
+    expect({ ...result, logs }).toEqual({
+      summaries: [undefined, 'Runs ESLint on each file Claude edits.', undefined],
+      run: {
+        model: 'claude-haiku-5-5',
+        calls: 0,
+        generated: 0,
+        gained: 0,
+        reused: 0,
+        kept: 1,
+        dropped: 0,
+        droppedByRule: {},
+        truncated: 0,
+        ...stop,
+      },
+      logs: [logLine],
+    });
+  },
+);
+
+it('rethrows an unexpected error from reading the capability list', async () => {
+  await expect(
+    run([record('format')], ['Format.'], {
+      generate: model(written),
+      readCapabilities: async () => {
+        throw new TypeError('unexpected failure');
+      },
+    }),
+  ).rejects.toThrow('unexpected failure');
 });
 
 /** The options of a run of `lint` and `format`, whose source text changed since the last run. */
