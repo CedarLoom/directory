@@ -1,4 +1,4 @@
-import { marketplaceRecord, pluginRecord, skillRecord } from '@directory/contracts';
+import { marketplaceRecord, pluginRecord, rubricFile, skillRecord } from '@directory/contracts';
 import { describe, expect, it } from 'vitest';
 import marketplaceFixture from '../../contracts/fixtures/records/marketplace.json' with { type: 'json' };
 import pluginFixture from '../../contracts/fixtures/records/plugin.json' with { type: 'json' };
@@ -142,6 +142,65 @@ it('gives half the license points to a license no SPDX id names', () =>
 
 it('gives no license points to a license the item withholds', () =>
   expect(scored({ ...skill, license: { source: 'frontmatter', class: 'none', withheld: true } }).total).toBe(75.26));
+
+it('gives no license points to an item that states no license', () =>
+  expect(scored({ ...skill, license: { class: 'none' } }).total).toBe(75.26));
+
+// A rubric of one signal worth 100 points, so the signal's points are its share of the scale in percent.
+const oneSignal = (scale: unknown, highStakes?: unknown) =>
+  rubricFile.parse({
+    schemaVersion: highStakes === undefined ? 2 : 3,
+    kind: 'skill',
+    version: '0.0.0',
+    signals: [{ id: 'value', group: 'quality', max: 100, scale }],
+    flagPenalties: [],
+    ...(highStakes === undefined ? {} : { highStakes }),
+  });
+const bare: Scorable = { kind: 'skill', license: { class: 'none' }, signals: {}, flags: [] };
+const points = (scale: unknown, record: Partial<Scorable>) =>
+  score({ ...bare, ...record }, oneSignal(scale), now).parts[0]?.points;
+
+it('gives no maintenance points without maintenance data', () =>
+  expect([
+    points({ type: 'push-age', steps: [{ days: 90, share: 1 }] }, {}),
+    points({ type: 'recent-commits', levels: { none: 1, '1-4': 1, '5+': 1 } }, {}),
+  ]).toEqual([0, 0]));
+
+it('scales a log signal between log10(zero + 1) and log10(full + 1)', () =>
+  // log10(3 + 1) / log10(9 + 1).
+  expect(points({ type: 'log', zero: 0, full: 9 }, { signals: { value: 3 } })).toBe(60.21));
+
+describe('gives the full points of a within scale', () => {
+  it.each([
+    ['at its min', { type: 'within', min: 10, max: 20 }, 10],
+    ['at its max', { type: 'within', min: 10, max: 20 }, 20],
+    ['above its min without a max', { type: 'within', min: 10 }, 1e9],
+  ])('%s', (_case, scale, value) => expect(points(scale, { signals: { value } })).toBe(100));
+});
+
+it('caps a high-stakes record with any one of the broad access flags', () => {
+  const rubric = oneSignal(
+    { type: 'present' },
+    {
+      flag: 'high-stakes',
+      maxTotal: 74,
+      proof: 'value',
+      broadAccess: ['allowed-tools-unrestricted-bash', 'scripts-present'],
+    },
+  );
+  expect(
+    score({ ...bare, signals: { value: true }, flags: ['high-stakes', 'scripts-present'] }, rubric, now).total,
+  ).toBe(74);
+});
+
+it('names the rubric it scored with', () =>
+  expect(score({ ...bare, signals: { value: true } }, oneSignal({ type: 'present' }), now).rubric).toEqual({
+    kind: 'skill',
+    version: '0.0.0',
+  }));
+
+it('refuses a run date that is not a date', () =>
+  expect(() => scored(skill, 'not-a-date')).toThrow('Not a run date: not-a-date'));
 
 it('takes points off for a risk flag or a file defect, not for a declared capability', () =>
   expect([
