@@ -3,7 +3,7 @@
 /**
  * Where HEAD left origin/main; on main itself, HEAD while tracked files hold uncommitted changes, else its first parent,
  * as without origin/main, in a CI checkout of a pull request's merge commit.
- * That compares one commit: the pull request run covers the whole range, a push or merge queue run only its last commit.
+ * That compares one commit: the pull request run covers the whole range, a push run only its last commit.
  */
 export async function baseCommit(readGit: (...args: string[]) => Promise<string>): Promise<string> {
   // `rev-list` prints no signature line under `log.showSignature`, unlike `log`.

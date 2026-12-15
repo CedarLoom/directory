@@ -34,12 +34,12 @@ Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignor
 
 ### Layers
 
-| Package              | Layer                  | Holds                                                            | May import               |
-| -------------------- | ---------------------- | ---------------------------------------------------------------- | ------------------------ |
-| `packages/contracts` | logic: no Node, no DOM | schemas, generated JSON Schemas, canonical JSON and content hash | nothing of the workspace |
-| `packages/scoring`   | logic: no Node, no DOM | rubric loader, scorer, fit labeler, file signals                 | `contracts`              |
-| `apps/collector`     | Node                   | source adapters, HTTP client, analyzers, the command line        | `contracts`, `scoring`   |
-| `apps/site`          | DOM                    | the site                                                         | `contracts`, `scoring`   |
+| Package              | Layer                  | Holds                                                                  | May import               |
+| -------------------- | ---------------------- | ---------------------------------------------------------------------- | ------------------------ |
+| `packages/contracts` | logic: no Node, no DOM | schemas, generated JSON Schemas, canonical JSON and content hash       | nothing of the workspace |
+| `packages/scoring`   | logic: no Node, no DOM | rubric loader, scorer, file signals                                    | `contracts`              |
+| `apps/collector`     | Node                   | source adapters, HTTP client, analyzers, fit labeler, the command line | `contracts`, `scoring`   |
+| `apps/site`          | DOM                    | the site                                                               | `contracts`, `scoring`   |
 
 Each package's `tsconfig.json` sets the `lib` and `types` of its layer; every logic package includes [packages/contracts/src/zod-globals.d.ts](packages/contracts/src/zod-globals.d.ts), which declares the part of `URL` that zod's types name. The logic packages leave their `*.test.ts` files to the root `tsconfig.json`, which typechecks them with the Node types the test runner needs. The `no-restricted-imports` overrides in [.oxlintrc.json](.oxlintrc.json) refuse Node imports in logic and the site and imports that point up or across.
 
@@ -47,7 +47,7 @@ Each package's `tsconfig.json` sets the `lib` and `types` of its layer; every lo
 
 - Do not add tests by default. Add one only when it fails if your change is reverted, hardcodes its expected values (never computed by production code, locale files or mocks), and runs at the single layer that owns the behavior.
 - Never test copy or translations, CSS classes, constants, third-party libraries, private state, timing or call counts. When you touch such a test, delete it instead of updating it.
-- Coverage has fixed floors, per package and for changed lines, which `pnpm run test`, `node scripts/changed-coverage.ts` and the check script enforce ([Gates and licenses](docs/agents/gates.md)).
+- Coverage has fixed floors, per package, for `scripts/` and for changed lines, which `pnpm run test`, `node scripts/changed-coverage.ts` and the check script enforce ([Gates and licenses](docs/agents/gates.md)).
 - A test written only to reach a floor breaks the rules above: it is not added.
 
 ## Public content
