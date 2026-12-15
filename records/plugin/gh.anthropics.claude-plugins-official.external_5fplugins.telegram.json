@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.telegram",
   "name": "telegram",
   "links": {
@@ -14,10 +14,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-08-13",
@@ -45,17 +45,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 113,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.5,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.5
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a new communication channel that enables the assistant to send and receive messages through an external messaging platform."
+    "reason": "It adds a Telegram chat channel for messages in and out, which none of the listed workflow, review, setup or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 85.6,
     "parts": [
@@ -193,37 +193,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin connects a Telegram bot to a Claude Code session to allow remote messaging and interaction.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Connects a Telegram bot to Claude Code through an MCP server, forwarding direct messages into the session so the assistant can reply, react, edit messages and download photos.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "6543ec48bbd4a6e412de95c6c88c6784ec9430f839538513ae402065830edf99",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:51.028Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.469Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The files lean on emphatic framing such as Always, Never and Push toward lockdown always, which is more forceful than current models need. The core steps are otherwise plain and usable."
+        "reason": "The files are mostly written in plain steps for current models. The configure file leans on bold emphasis and repeated always and never framing, while the access file adds a sensible guard against injected requests."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Both files agree on the default policy, the pairing code requirement and the flow for turning pairing off. Their descriptions match what each one does."
+        "reason": "The two files agree on pairing, the state directory and how the access file is re-read. No conflicting rules were found across them."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The state directory resolution block is copied verbatim into both files, and the lockdown dialogue in the configure file is long. Trimming that repetition would tighten the context."
+        "reason": "The configure file runs long with scripted lockdown dialogue and repeated framing that could be trimmed. The access file is compact and its description is short enough to earn its place."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The two skills have clearly different jobs, token setup versus access control. However, the configure status view and its lockdown offer overlap with the access status and policy commands."
+        "reason": "Each skill has its own task, but both describe who may reach the bot and both offer a status view, which overlaps. The configure status largely repeats what the access status shows."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "0.0.7",
@@ -260,7 +260,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

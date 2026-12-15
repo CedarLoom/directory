@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.rehan-remade.universal-modder._.universal-modder",
   "name": "universal-modder",
   "links": {
@@ -14,7 +14,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:24:44Z",
+    "pushedAt": "2026-12-15T18:26:52Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "a34eae75732d7fd5e7810abde188063e72829525"
@@ -45,17 +45,17 @@
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 2047,
     "alwaysOnComponents": 16,
     "hasComponents": true,
+    "componentWhenShare": 0.94,
+    "componentExampleShare": 0.31,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.94,
-    "componentExampleShare": 0.31
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -84,7 +84,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 74.9,
     "parts": [
@@ -205,32 +205,33 @@
     "github"
   ],
   "summary": {
-    "text": "Universal Modder provides a library of skills and command line tools that allow AI agents to reverse engineer, modify, and test PC games. It includes an integrated knowledge base of game modding documentation and connects to external services for generating game assets.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Universal-modder is a set of skills and tools that lets an AI coding agent find a PC game you own, read its code, build a mod, generate art with fal, test it in the running game and write field notes for later agents.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "ca938c39f8f181eac6f2cce1292155fbc9b0a7e83dc983e47e8383905b7c20c4",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:25:59.132Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.480Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most guidance is written for current tools and models. Some files still lean on repeated Never and bold emphasis and on fixed retry caps that read as older habits."
+        "reason": "Most instructions are plain and current, but several files lean on capitals, shouted phrases and repeated Never rules. Hard rule headings add little for today's models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The reverse-engineering skill says to use leaked SDKs and attachments from archives for tools, while the research skill forbids fetching leaked SDKs. Other rules agree across files."
+        "reason": "The game-research skill says never fetch leaked SDKs or forum attachments, yet the reverse-engineering skill points to XeNTaX attachment archives for tools. The two conflict."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Long inline recipes and reference lists, such as the Minecraft porting notes and the model catalogue, bloat the skills. Several rules are repeated across files."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The mod-any-game loop repeats recon, lab and publish steps that game-recon and publish-mod already cover. Port-a-mod and mashup-mods also overlap on the same loop."
+        "reason": "Recon, mod-any-game and game-automation overlap on scanning, launching and lab setup. The mod-any-game loop repeats much of what the specialist skills already cover."
       }
     }
   },
@@ -281,7 +282,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

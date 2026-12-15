@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.no-prose",
   "name": "no-prose",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-12-04",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 17,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3200,
+    "installs": 3700,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds a systematic workflow for reducing textual agent instructions by enforcing them as code and validating the necessity of the remaining documentation."
+    "reason": "Shares the enforce-over-prose idea and the eval playbook with the CedarLoom rules and checks, but adds a skill that audits and prunes agent-facing text by blinded ablation."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 78.11,
+    "total": 78.36,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.55,
+        "points": 4.74,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill audits unstructured agent instructions to replace enforceable rules with code, lints, or tests and removes unnecessary text through blinded testing.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "no-prose",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "b6ffe68f0a92074da4ff67abc24f7d01b0bab963b502438a0af458e33abf3e00",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "9c2da9960d8674bd6afe3708fe9f291a73ba8a68542c9b079b0e5a2f2a12ec41",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,55 +263,29 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/no-prose",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "it explicitly states it should be used for auditing unstructured agent prose and replacing it with enforceable rules."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "it outlines a clear four-step process for inventory, enforcement, blinded ablation evaluation, and reporting."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "it provides a procedure but lacks concrete input and output examples to demonstrate the skill in action."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it names risks such as avoiding the deletion of security rules without actual enforcement code and notes blinded evaluation requirements."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it asks for necessary file access to audit instructions and run tests without overstepping into unrelated system areas."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:55.119Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedure without role-play or capitals, but it leans on repeated Never rules such as never delete or never rationalize. Those read as the emphatic phrasing older model habits relied on."
+        "reason": "The text avoids capitals, role-play and named model generations. It still leans on repeated Never rules and a heavy multi-condition process that current models do not need spelled out."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The early stop rule says to skip the ablation and byte-count ceremony for small cases, yet Step 1 and Step 3 still require byte counts and a full ablation. The rules about when to delete unencoded prose are also not fully reconciled."
+        "reason": "Step 1 demands byte counts and a full ablation, but the Step 2 stop rule waives that ceremony for short files. Step 3 also says to run the eval whenever prose survives, which the early stop clause seems to override."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow is useful, but Step 4 repeats much of Step 3 and the detailed eval protocol could sit in the linked playbook or a separate file. Some of the always-loaded text is therefore redundant."
+        "reason": "The ablation and grading sections are long reference material with three conditions and grading rules that could live in a separate file read only when needed. The inventory and enforcement steps are lean and necessary."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names the slash command but offers few natural task phrases for matching, and it is invoked manually anyway. The blinded ablation and enforce-first procedure does add method an agent would not apply unprompted."
+        "reason": "The description names the audit task and a slash command but offers few everyday trigger words a matching task would use. The blinded ablation procedure adds some knowledge an agent would not apply by default."
       }
     }
   }

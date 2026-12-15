@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
   "name": "design-postgis-tables",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1900,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 120,
     "sentiment": 0.55,
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.26,
     "parts": [
@@ -200,12 +200,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -231,7 +231,7 @@
     "sourceHash": "f649d2d8f54d51280f3f30917c295edd9908311a2323c89f78133457c5d2c6c1",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "973ba41773a676669857252c3d84e650e66fcf4b",
   "instructionHash": "85733063b018039bc46bebd9f9bb778b9e475cfa03a9ff17674160037dd91a0f",
   "kind": "skill",
@@ -304,23 +304,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:16.007Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.061Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The text uses plain imperative guidance without capitals, repeated MUST or NEVER, threats, role-play preambles or step-by-step crutches. It does not rely on workarounds for outdated model limits."
+        "answer": "partly",
+        "reason": "Mostly plain modern guidance without role play or step by step crutches. Repeated Always rules and capitalised SLOW and FAST labels lean toward an emphatic style."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "The rules, tables and examples agree on index types, SRID handling and GEOGRAPHY limits. No clear conflict between steps was found."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The skill is long and includes a comparison table, several SRID and index tables and many full examples. Much of this reference material could live in separate files and be read only when needed."
+        "reason": "The body is long, with several comparison tables, many full table examples and broad reference detail. Much of this could move to a separate file read on demand."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names the topics covered but not the task phrases that should trigger it. Much of the content, such as using PostGIS types and GiST indexes, restates general practice."
+        "reason": "The description names the domain and topics but gives few concrete task triggers. Points such as SRID choice and GEOGRAPHY versus GEOMETRY add value, while much is general practice."
       }
     }
   }

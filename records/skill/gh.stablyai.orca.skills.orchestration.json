@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.stablyai.orca.skills.orchestration",
   "name": "orchestration",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:01Z",
+    "pushedAt": "2026-12-15T22:05:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.4.310",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "618a0911f4115ff42ec676acda24a8d9bc5be7d5"
+    "headSha": "b4bd00e9dd671c11aa27038dcff168d2f68d0fa6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
   "itemLastCommit": "2026-11-27",
@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 180000,
-    "starTrend": 0.08,
+    "stars": 190000,
+    "starTrend": 0.14,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.8,
@@ -92,7 +92,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 84.5,
     "parts": [
@@ -235,8 +235,8 @@
     "sourceHash": "e01b3d682dd9970adaaea12fc899295c6f21f8acd4a776cc2f87bf5d32862e6f",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "618a0911f4115ff42ec676acda24a8d9bc5be7d5",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "b4bd00e9dd671c11aa27038dcff168d2f68d0fa6",
   "instructionHash": "8aa64ccbe24ffc03460d7651e8b0ba3d425e23be6dae1d0e41f61baef48c3e65",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,7 +274,7 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orchestration",
-    "commit": "618a0911f4115ff42ec676acda24a8d9bc5be7d5"
+    "commit": "b4bd00e9dd671c11aa27038dcff168d2f68d0fa6"
   },
   "flagLines": [],
   "review": {
@@ -305,24 +305,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:32:05.678Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.509Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text gives plain procedural steps without role-play, hype, threats or step-by-step crutches. Its few hard prohibitions are tied to concrete risks such as launching the wrong executable."
+        "reason": "The guide avoids capitals, repeated MUST rules, role-play openers and step-by-step crutches. Its many prohibitions are plain guards around real tooling rather than model-era habits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description says to use orca-cli for handoffs and terminal control, but the body only resolves among orca-dev, orca-ide and orca and never mentions orca-cli. The body's own rules also conflict on whether a missing binary should fall through to another one."
+        "reason": "The description says to use orca-cli, but the body picks among orca-dev, orca-ide and orca at run time. The rule against bare orca also sits awkwardly with the plain orca fallback."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The executable resolution and error-handling detail is useful, but the long fallback and retry rules could be moved to a separate file loaded only when an error occurs. Some sentences restate each other."
+        "reason": "The Windows sandbox handling and detailed retry rules could move to a reference file. The executable resolution steps add length beyond what most tasks need."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as the slash command, Orca workers, handoffs and worktrees. The body adds Orca-specific executable selection and guide loading that an agent would not know without it."
+        "reason": "The description lists concrete trigger phrases such as ask and reply, monitor and hand off. The body adds a procedure for choosing the Orca executable and recovering from errors that an agent would not know."
       }
     }
   }

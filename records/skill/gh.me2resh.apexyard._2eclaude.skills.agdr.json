@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
   "name": "agdr",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T09:59:26Z",
+    "pushedAt": "2026-12-15T06:39:42Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v6.1.0",
@@ -86,7 +86,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.76,
     "parts": [
@@ -193,7 +193,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -228,7 +228,7 @@
     "sourceHash": "6825f7e768e1335b10768f2de66f7b8ff0578a8a2f6a6cdeb90ac0076ceb3411",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "3fcea212c12cb132778f8602022c815a690919f1",
   "instructionHash": "ed6113df35842f9e48da6ee61893726e6a39b17417a8a70f14d9e21212d4659e",
   "kind": "skill",
@@ -474,24 +474,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:28.973Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.567Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain procedural prose with no shouting, role-play preamble or threats. Nothing reads as a workaround for a past model weakness."
+        "reason": "Written in plain prose without shouted rules, role-play preambles or step crutches. It reads as guidance suited to current models."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "Step 2 says the index is cached per session, while step 4 says it is built fresh per invocation. The stats section also relies on a recording field that the frontmatter schema block never shows."
+        "answer": "partly",
+        "reason": "The cache is said to be rebuilt per invocation yet also kept per session. The read-only rule sits oddly with cache writes, and the migrate helper is a TODO command yet also out of scope."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The long schema, JSON samples, cache internals, error table and out of scope notes take up a lot of context. Much of this reference material could sit in a separate file read only when needed."
+        "reason": "Long bash blocks, full JSON samples and sample output fill the context window. Much of this reference material could move to a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as have we decided this before. It adds portfolio-specific lookup rules that an agent would not infer alone."
+        "reason": "The when to use table names concrete task phrasings such as have we decided this before. It adds portfolio-specific lookup behaviour an agent would not apply without it."
       }
     }
   }

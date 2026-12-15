@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.devin-delegate",
   "name": "devin-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 78,
+    "installs": 120,
     "testsShipped": false,
     "readMinutes": 65,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds the ability to offload complex implementation work to an external coding agent while maintaining the primary agent as the reviewer and final decision maker."
+    "reason": "Shares the one-implementer-per-task idea with the per-issue worker, but adds delegation to the external Devin CLI with its own permission modes and relay script."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 67.02,
+    "total": 67.26,
     "parts": [
       {
         "signal": "installs",
-        "points": 0,
+        "points": 0.24,
         "max": 10
       },
       {
@@ -191,20 +191,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill delegates specific coding tasks to the Devin command line tool, allowing the primary agent to review the generated output and apply the changes manually.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Hands a bounded coding task to the Devin CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself. Includes a helper script that runs Devin and writes a structured result file.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "a46979873d97bd167574a084ed92430603aeafd78eca517a8d5d4f3e6b9c670d",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "ca2ab6ec6c20217bc6b0a3f5f27d4a7bf36110452eb94ff8b96b8935a3ef05f1",
   "kind": "skill",
@@ -314,5 +339,28 @@
     "path": "skills/devin-delegate",
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
-  "flagLines": []
+  "flagLines": [],
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Relies on dated caps emphasis such as DO NOT USE and repeated bold warnings about commits and sandboxing. Otherwise it is written plainly for current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The prerequisites step contains a garbled flag fragment that does not match the documented flag name. Otherwise the permission modes and commit rules agree across sections."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Autonomy and sandbox details are repeated across several sections and the main file is long for the context window. Some reference material is already split out, but bulk remains."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete phrasings a task would match. The relay procedure and review rules add knowledge an agent would not apply without it."
+      }
+    }
+  }
 }

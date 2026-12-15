@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.cloudflare-one",
   "name": "cloudflare-one",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-11-06",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 296,
@@ -75,7 +75,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -182,7 +182,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -191,7 +191,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -218,8 +218,8 @@
     "sourceHash": "c89950eb93beb1637bb1e2640eb6333772075a69173149012c05825433ea95f0",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "instructionHash": "c68dd7579a09d8d1fa7a4ade410cafeab54d4cdc6f9509d4c4a55a63a75ac08a",
   "kind": "skill",
   "frontmatterFields": [
@@ -418,7 +418,7 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare-one",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "review": {
@@ -449,23 +449,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:48:50.690Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.549Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models with few capital letters or role-play lines, but it leans on repeated Never and Do not rules and a constant instruction to re-fetch docs. Some of that reads as a workaround for weak recall."
+        "reason": "Mostly plain and current with no capitals or repeated emphatic blocks. It still relies on many absolute Never and do not rules that current models would not need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The split tunnel table says coexistence with another VPN should use Include mode, but a later bullet says to use traffic only mode in coexistence scenarios. The Gateway section also appears twice with overlapping and partly repeated rules."
+        "answer": "yes",
+        "reason": "No direct conflicts stand out among the rules and steps. The Gateway TLS and DLP sections are duplicated, which adds noise but no contradiction."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The skill is very long, repeats the Gateway TLS and DLP section and several guardrails, and carries a large table and many reference links that could live in separate files. Much of it is general product detail the agent reads only when needed."
+        "reason": "The body is very long, with large tables, many reference links and sprawling checklists. Much of this detail belongs in separate reference files that the agent reads only when needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as Access protected endpoints and migration planning. The body adds specific knowledge, such as service token header handling and split tunnel alignment pitfalls, that an agent would not apply unaided."
       }
     }
   }

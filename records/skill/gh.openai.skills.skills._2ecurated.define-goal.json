@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openai.skills.skills._2ecurated.define-goal",
   "name": "define-goal",
   "links": {
@@ -61,12 +61,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a structured method for goal formulation that integrates with agent workflows to ensure precise and verifiable project outcomes."
+    "reason": "Shapes the objective before any work starts, which the listed capabilities do not cover, though it shares the idea of checking outcomes against evidence."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 70.13,
     "parts": [
@@ -170,20 +170,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill transforms ambiguous user requests into clear, measurable objectives by defining success criteria, scope boundaries and verification evidence.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Helps the user turn a fuzzy intention into a measurable goal with checkable evidence and bounded scope, then sets it through the goal tool. Covers goal creation and refinement only, leaving out snapshots and logs.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "36f2868b8e3bfaea2fdc3fbe4c8f485ce6730d60b75e435f9b3755042d41e9e6",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "d91bc2117a1de40d64952610cee4e3befd9fda47fa8872f1ab6c2177eda06cac",
   "kind": "skill",
@@ -225,29 +250,26 @@
     "commit": "49f948faa9258a0c61caceaf225e179651397431"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.529Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "the skill provides specific triggers for when to apply its definition process."
+        "reason": "The text uses plain imperative steps with no capitalised commands or threats. It avoids role play preambles and past model workarounds, so it reads as written for current models."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "the text lists a clear six step procedure for shaping and refining a goal."
+        "reason": "The workflow, quality bar and clarifying question rules agree with each other and with the description. The skill keeps a single narrow scope throughout."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "the instructions provide several concrete examples of good and weak goal statements."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The scope disclaimer is repeated in the description and the overview. The long example lists and heuristics could move to a reference file read only when needed."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it explicitly states that it does not manage persistent logs or long-running execution files."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it directs the agent to only use the relevant goal-related functions when the criteria are met."
+        "reason": "The description names concrete trigger phrases such as goal tool and set an objective. It adds a specific goal tool check sequence that an agent would not follow by default."
       }
     }
   }

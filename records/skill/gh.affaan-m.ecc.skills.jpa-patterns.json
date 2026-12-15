@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.jpa-patterns",
   "name": "jpa-patterns",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 7900,
+    "installs": 8000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,20 +76,19 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds specific guidance for persistence layer development which is not covered by the general agent capabilities."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.74,
+        "points": 5.76,
         "max": 10
       },
       {
@@ -218,15 +217,13 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "This skill provides Java Persistence API and Hibernate design patterns for entity mapping, query optimization, transactions, and performance tuning in Spring Boot applications.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
-    "sourceHash": "e9969673e84355b0e2796baff696bf50f34aae35a51f8215fce86b39577f9978",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "e9969673e84355b0e2796baff696bf50f34aae35a51f8215fce86b39577f9978"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "8c13b48299174b48a56222cff6a7bb0f3ad3ababb6552af448ee6e3938b62697",
   "kind": "skill",
   "frontmatterFields": [
@@ -265,54 +262,29 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/jpa-patterns",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill explicitly lists scenarios such as entity design, relationship mapping, and performance tuning."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides structured procedures and code examples for implementing various JPA patterns."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It includes code snippets for entities, repository interfaces, configuration, and performance settings."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It outlines constraints such as avoiding Hibernate auto DDL in production and keeping transactions short."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It does not require any tool access and functions as a knowledge base for the developer."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:09.149Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.508Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly neutral modern guidance without shouting or role-play, but it has a dated HikariCP tuning and a leftover PostgreSQL LOB workaround. The 'avoid long transactions' and 'never rely on auto DDL' points are fine."
+        "reason": "Mostly written for current models with modern Spring Boot and Hibernate habits. The PostgreSQL LOB property is a legacy workaround for an old weakness that current versions no longer need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The example for updateStatus returns a domain object while the section says entities stay lean, which is fine. But the 'Use projections' advice conflicts with the entity-returning examples, and the cache advice is vague."
+        "reason": "The advice to batch writes with saveAll conflicts with the IDENTITY id strategy, which Hibernate cannot batch. The Market type used in examples is never defined."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most sections are short and useful. The entity and repository examples are long for what they teach, and the closing summary repeats earlier points."
+        "reason": "Most sections are short but the entity, repository and pooling blocks are fairly long for a skill body. The closing summary and logging tips add little that a reader needs in context."
       },
       "distinctUse": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The description names concrete tasks like entity design and query efficiency fixes, so an agent would match it. Much of the body restates general JPA practice an agent already applies well."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.michael-harris.devteam._.devteam",
@@ -21,11 +21,12 @@
         "claude-code-agents",
         "claude-code-plugin"
       ],
-      "summary": "DevTeam provides a suite of specialized AI agents for Claude Code that automate planning, code implementation, bug diagnosis and quality assurance.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for planning, review, worktrees and merges.",
+      "summary": "DevTeam is a Claude Code plugin with 127 markdown agent prompts that plans work through interview questions, runs a task loop with quality gates and model escalation, and executes sprints with SQLite state tracking.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for planning, review, worktrees and merges."
     },
     {
       "id": "gh.navox-labs.agents._.navox-agents",
@@ -63,11 +64,12 @@
         "software-architecture",
         "software-development"
       ],
-      "summary": "This plugin orchestrates a team of specialized AI agents to execute full software development sprints from project planning to pull request creation. It automates technical tasks like architecture design, code review, quality assurance testing, and security auditing within a Claude Code session.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Navox Agents is a Claude Code plugin of 19 agent prompts that runs a full sprint, from strategy and spec through design, build, review, QA, security and shipping, ending with a retrospective. A Python SDK can run the same team headless.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.nonlinear-xyz.factory-kit._.factory-kit",
@@ -91,12 +93,13 @@
         "developer-tooling",
         "dotfiles"
       ],
-      "summary": "Factory Kit provides a collection of standardized skills, specialist workflows, and automated command adapters for Claude.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Factory Kit is a portable playbook of about 47 skills, commands and specialist agents for Claude and Codex, covering stack knowledge, Linear ticket flows, pull request submission, releases and repository conformance checks.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.nullspace-bitcradle.ats-resume-agent._.ats-resume-agent",
@@ -107,7 +110,7 @@
       "score": 74,
       "stars": 15,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T02:23:01Z",
       "archived": false,
@@ -128,10 +131,9 @@
         "resume-tailoring",
         "zero-fabrication"
       ],
-      "summary": "This plugin generates LaTeX resumes and cover letters tailored to specific job descriptions using an established career document. It includes an interactive tool to build your source material and a validator to ensure information accuracy.",
-      "fitReason": "This plugin adds specific document generation and data validation capabilities to the Claude Code environment rather than managing repository workflows or agent configuration.",
       "agents": [
-        "claude-code"
+        "claude-code",
+        "copilot-cli"
       ]
     },
     {
@@ -161,11 +163,12 @@
         "subagents",
         "workflow-automation"
       ],
-      "summary": "Toru Claude Agents provides a suite of specialized AI agents and workflow commands for Claude Code to automate development, security audits, and testing. It uses a structured dev cycle to ensure tasks meet quality and security standards before finalization.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Toru Claude Agents is a Claude Code plugin with seven AI specialists that run a dev workflow where work must pass tests, lint and build, then a security audit, before it counts as done.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -203,12 +206,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.xiaobei930.cc-best._.cc-best",
@@ -247,10 +250,11 @@
         "workflow-automation"
       ],
       "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.feiskyer.claude-code-settings.skills.brainstorming",
@@ -259,7 +263,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 73.35,
-      "stars": 1696,
+      "stars": 1697,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -280,13 +284,13 @@
         "vibe-coding"
       ],
       "summary": "Guides a collaborative dialogue that turns a rough idea into a written design spec before any code is written. It asks one question at a time, proposes options, and waits for the owner's approval before moving on to implementation.",
-      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests."
     },
     {
       "id": "gh.feiskyer.claude-code-settings.skills.codex-skill",
@@ -295,7 +299,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 66.09,
-      "stars": 1696,
+      "stars": 1697,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -316,13 +320,13 @@
         "vibe-coding"
       ],
       "summary": "codex-skill delegates coding, code review and plan review to the OpenAI Codex CLI in non-interactive mode, choosing a sandbox level for each run. It keeps reviews advisory and asks the user before applying fixes.",
-      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.agent-browser",
@@ -331,11 +335,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 70.82,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -361,13 +365,13 @@
         "vibe-coding"
       ],
       "summary": "Browser automation skill that drives a command line browser to open pages, fill forms, click elements, take screenshots and extract page data.",
-      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
@@ -376,11 +380,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 77.01,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -406,13 +410,13 @@
         "vibe-coding"
       ],
       "summary": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
-      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide."
     }
   ]
 }

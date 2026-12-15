@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin._.firecrawl",
@@ -8,11 +8,11 @@
       "owner": "firecrawl",
       "repo": "firecrawl-claude-plugin",
       "score": 73.12,
-      "stars": 281,
+      "stars": 282,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": true,
-      "pushedAt": "2026-12-09T20:18:25Z",
+      "pushedAt": "2026-12-14T21:02:42Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -24,11 +24,12 @@
         "web-scraping",
         "web-search"
       ],
-      "summary": "This plugin connects Claude Code to an external search and web scraping service to retrieve information from websites, documents, and research papers. It provides tools for performing web searches, site mapping, and gathering structured data for analysis.",
-      "fitReason": "Skills or commands for planning.",
+      "summary": "This plugin connects Claude to Firecrawl's hosted MCP search tools to search the web, read pages, query structured data providers and research developer docs, government publications and scientific papers.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning."
     },
     {
       "id": "gh.manavarya09.design-extract._.designlang",
@@ -37,7 +38,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 85.54,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -66,11 +67,12 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "Designlang extracts design system tokens and configuration files from live websites for use in AI coding agents and development workflows.",
-      "fitReason": "It provides automated analysis of design tokens, brand consistency, and UI fidelity to assist agents in generating on-brand components.",
+      "summary": "designlang is a command line tool that reads a live website's design system and turns it into design tokens, Tailwind and shadcn themes, Figma variables and an MCP server so AI coding agents can build on-brand UI.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares little with CedarLoom, since it extracts design tokens from websites rather than managing agent rules, branches, pull requests or watcher tasks."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin.skills.brand-identity",
@@ -79,11 +81,11 @@
       "owner": "firecrawl",
       "repo": "firecrawl-claude-plugin",
       "score": 63.61,
-      "stars": 281,
+      "stars": 282,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T20:18:25Z",
+      "pushedAt": "2026-12-14T21:02:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -96,13 +98,13 @@
         "web-search"
       ],
       "summary": "Collects an organization's existing logo, color palette, fonts and homepage messaging from its website for use in a document. It reports sourced asset links and observed styling without inventing a brand.",
-      "fitReason": "It adds website-based gathering of brand assets, which none of the listed capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds website-based gathering of brand assets, which none of the listed capabilities provide."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin.skills.business-contact-research",
@@ -111,11 +113,11 @@
       "owner": "firecrawl",
       "repo": "firecrawl-claude-plugin",
       "score": 68.76,
-      "stars": 281,
+      "stars": 282,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T20:18:25Z",
+      "pushedAt": "2026-12-14T21:02:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -128,13 +130,13 @@
         "web-search"
       ],
       "summary": "Finds published business email addresses, contact pages and shared phone numbers for companies using the Firecrawl MCP, citing each source and leaving unfound fields empty. It excludes named employees' private details and sends no outreach.",
-      "fitReason": "Adds web research on business contacts beside CedarLoom, which focuses on code changes and pull requests rather than sourcing business information.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds web research on business contacts beside CedarLoom, which focuses on code changes and pull requests rather than sourcing business information."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.browser-fingerprint-audit",
@@ -170,15 +172,15 @@
         "web-scraping"
       ],
       "summary": "Runs the liarjs CLI to scan a browser for contradictions between its canvas, WebGL, audio, font and WebRTC data and the network view of the same request. Launches a throwaway Chrome by default.",
-      "installs": 158677,
-      "installs24h": 1141,
-      "fitReason": "Adds a browser fingerprint scanner with its own scoring, which shares only the audit idea with the Directory's instruction, doc and code audit pass.",
+      "installs": 159984,
+      "installs24h": 1153,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a browser fingerprint scanner with its own scoring, which shares only the audit idea with the Directory's instruction, doc and code audit pass."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-ci-gate",
@@ -214,15 +216,15 @@
         "web-scraping"
       ],
       "summary": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
-      "installs": 158502,
-      "installs24h": 1124,
-      "fitReason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover.",
+      "installs": 159827,
+      "installs24h": 1166,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-failure-triage",
@@ -258,15 +260,15 @@
         "web-scraping"
       ],
       "summary": "Attributes each failing check in a liarjs browser fingerprint report to the component that produced it, such as launch flags, page-modifying layers, network path or machine image, and marks which failures are inherent to headless or datacenter setups.",
-      "installs": 158485,
-      "installs24h": 1137,
-      "fitReason": "Interprets liarjs scan results by check id, where the audit skill that runs the scan and the CI gate skill that holds results steady sit beside it, and it adds no change-risk or review flow.",
+      "installs": 159798,
+      "installs24h": 1153,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Interprets liarjs scan results by check id, where the audit skill that runs the scan and the CI gate skill that holds results steady sit beside it, and it adds no change-risk or review flow."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.playwright-stealth-verify",
@@ -302,15 +304,15 @@
         "web-scraping"
       ],
       "summary": "Measures whether an automated Playwright, Puppeteer, Selenium or CDP driven browser shows a consistent fingerprint, using liarjs against the live page without modifying the browser. Covers webdriver flags, headless tokens, worker identity and GPU naming.",
-      "installs": 158581,
-      "installs24h": 1141,
-      "fitReason": "Adds a fingerprint measurement skill for test harnesses, which sits beside the plugin's audit and review flows without duplicating them.",
+      "installs": 159912,
+      "installs24h": 1173,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a fingerprint measurement skill for test harnesses, which sits beside the plugin's audit and review flows without duplicating them."
     },
     {
       "id": "gh.manavarya09.design-extract.skills.extract-design",
@@ -319,7 +321,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 86.01,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -349,13 +351,13 @@
         "web-scraping"
       ],
       "summary": "Extracts the design language of any website URL into eight output files, including design tokens, Tailwind and shadcn themes, and a Figma variables file, plus a WCAG accessibility score.",
-      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.scrapegraphai.just-scrape.skills.just-scrape",
@@ -395,26 +397,26 @@
       ],
       "summary": "Lets Claude search the web, scrape pages into markdown, HTML or screenshots, extract structured JSON from a prompt, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
       "installs": 245017,
-      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key."
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
       "kind": "skill",
-      "name": "skill-builder",
+      "name": "skill-seekers",
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
-      "score": 74.28,
-      "stars": 15506,
+      "score": 83,
+      "stars": 15509,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T16:05:33Z",
+      "pushedAt": "2026-12-15T18:29:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -437,14 +439,14 @@
         "python",
         "web-scraping"
       ],
-      "summary": "Converts documentation sites, GitHub repos, PDFs and other sources into AI skills by detecting the source type and running the matching Skill Seekers MCP tools.",
-      "fitReason": "Shares the skill-building focus of the Directory's skill-creation tooling but adds source type detection and scraping through Skill Seekers MCP tools, which the listed capabilities do not cover.",
+      "summary": "Skill Seekers builds reusable agent skills from local docs, websites, repositories and PDFs, and can look up facts in local Markdown guides. It also installs generated skills for Codex, with the install step and MCP tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the skill building and installation work with the Directory's setup and maintenance capabilities, but adds document conversion and local Markdown fact lookup."
     }
   ]
 }

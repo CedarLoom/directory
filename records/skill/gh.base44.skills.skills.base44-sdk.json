@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.base44.skills.skills.base44-sdk",
   "name": "base44-sdk",
   "links": {
@@ -70,7 +70,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -177,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -191,7 +191,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -212,7 +212,7 @@
     "sourceHash": "6ee9d28dd41e5ad2cab0e1b669dcf8ff3c0656a866180e4d77e4378348c62771",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "d16ced679424db316e397812b3bb6d6586456508",
   "sinceLastRating": {
     "commit": "6d278f244ee73e8699af799aae50bc18e6d4a925",
@@ -299,24 +299,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:04.507Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.574Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The file relies on capitalized warnings like IMMEDIATE ACTION REQUIRED, CRITICAL and DO NOT, plus repeated MUST and NEVER style emphasis that current models do not need."
+        "reason": "Relies on capitalised warnings and emphatic rules such as an immediate action banner and repeated always or do not phrasing. Those are dated habits for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says DO NOT read docs before acting, yet also says to verify every method name against the reference before writing code. The skill also says it activates on any mention of base44 while telling the agent to hand off to base44-cli in some cases."
+        "reason": "Opening rules forbid reading docs first, clashing with the reference files it later says to consult. The description also tells agents to learn the skill for any planning, which the existing project gate limits."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The anti-hallucination tables and the frontend and backend matrix are useful, but the long module lists and duplicated tables could move to reference files. Some content repeats across sections."
+        "answer": "no",
+        "reason": "Long reference tables, a full module list and many wrong-versus-correct rows sit in the main file. Much of this could move into separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like entities, actors, multiplayer and AI features, and the file adds SDK-specific method names and gotchas an agent would otherwise get wrong."
+        "reason": "The description names concrete tasks like entities, actors and AI gateway use that a task would match. The file gives SDK specific API corrections an agent would otherwise get wrong."
       }
     }
   }

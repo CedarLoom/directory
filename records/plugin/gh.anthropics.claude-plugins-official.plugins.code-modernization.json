@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.code-modernization",
   "name": "code-modernization",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-12-01",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 911,
     "alwaysOnComponents": 21,
     "hasComponents": true,
+    "componentWhenShare": 0.86,
+    "componentExampleShare": 0.24,
     "hasEvals": true,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.86,
-    "componentExampleShare": 0.24
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -80,7 +80,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 57.78,
     "parts": [
@@ -172,11 +172,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -186,12 +186,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "distinctComponents",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -201,38 +201,36 @@
     "official-marketplace",
     "github"
   ],
-  "summary": {
-    "text": "This plugin assists with the modernization and migration of legacy codebases by providing tools for assessment, business rule extraction, migration planning, and verification.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "344338cd2be0e1739c5678d8302d34cd1160d2852d3e708cc9ff438c012e3109",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "344338cd2be0e1739c5678d8302d34cd1160d2852d3e708cc9ff438c012e3109"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:07.737Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.471Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Many files lean on capitals and repeated NEVER and MUST, and several open with role-play personas such as a principal engineer or a 20-year veteran analyst. The same dated habits recur across the agents and commands."
+        "answer": "partly",
+        "reason": "Files use many capitals and repeated MUST and NEVER, plus some role-play framing like principal engineer. Most content targets current workflows and tools though."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree across files, including the version lookup and secret masking rules. Some details drift, such as rule density ranges and which agent runs a second review, and the uplift and version-delta roles overlap in their instructions."
+        "reason": "The brief command says dependency deltas drive phase order and the uplift path is consistent, but the preflight tail is cut off and some commands disagree on whether tests may skip."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "The same untrusted content and secret handling block is repeated almost word for word in six agent files. The commands are very long and carry much inline boilerplate that could be moved into reference files read only when needed."
+        "answer": "partly",
+        "reason": "Files are very long with repeated secret handling and untrusted content boilerplate copied across several agents. Reference material is sometimes kept out of context, but much is repeated."
       },
       "distinctComponents": {
-        "answer": "partly",
-        "reason": "Each agent and command has a clear description of when to use it. However the security auditor agent and the harden command overlap, and the legacy analyst and business rules extractor both read code to explain behavior."
+        "answer": "yes",
+        "reason": "Each agent and command covers a distinct task with a clear description of when to use it. Overlap between assess, map and extract-rules is limited by their separate outputs."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [
     {
       "flag": "injection-phrase",
@@ -299,7 +297,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

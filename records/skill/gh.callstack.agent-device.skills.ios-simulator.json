@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.callstack.agent-device.skills.ios-simulator",
   "name": "ios-simulator",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:29:27Z",
+    "pushedAt": "2026-12-15T22:03:06Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.22.4",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "headSha": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-10",
@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 5700,
-    "starTrend": 0.01,
+    "stars": 5800,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 460,
     "sentiment": 0.9,
@@ -86,14 +86,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a mechanism for UI testing and device automation that extends the agent capabilities to native or cross platform mobile environments."
+    "reason": "Adds live simulator control and UI inspection that the plugin lacks, while its build and review flow could call it to check runtime behavior."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.96,
+    "total": 72.99,
     "parts": [
       {
         "signal": "installs",
@@ -102,7 +102,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.17,
+        "points": 9.2,
         "max": 10
       },
       {
@@ -195,21 +195,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill enables an agent to launch, interact with, and debug mobile applications running on an iOS Simulator.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Drives native, React Native, Expo and Flutter apps on iOS Simulators through the separately installed agent-device CLI, covering launch, UI inspection, taps, typing, scrolling, failure evidence and clean session shutdown.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "041d3f36ed48774cd2cc84c932b7c6b062fa764d7d7659d6793081f307f4cd87",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "a803c74b2cba2727abad63c9877d74f94a44ff4e36dae3e9317a730916d4f87f",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6bbe304bbb0bece034bfee102b273b724db2ade1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
   "instructionHash": "3b30aa9ec7760c6f6b6feb4ae28eaba3b6519caa27d59bed6cb08380c8ed3265",
   "kind": "skill",
   "frontmatterFields": [
@@ -288,7 +313,7 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/ios-simulator",
-    "commit": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "flagLines": [
     {
@@ -298,28 +323,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description clearly defines scenarios for using the simulator like inspecting UI, validating changes, or collecting evidence."
+        "reason": "The description and opening lines state the tasks it fits, such as launching an app, tapping through a workflow, or collecting failure evidence on a simulator."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill provides specific commands and workflows for opening, operating, and closing the simulator."
+        "reason": "It gives an ordered procedure covering install, opening the app with an explicit platform, following snapshots and closing the session."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes clear code blocks demonstrating how to execute commands and access help topics."
+        "answer": "partly",
+        "reason": "It includes command lines for open, close and help topics, but no complete worked scenario from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It mentions potential issues with daemon policies, shutdown failures, and the need for external CLI installation."
+        "reason": "It names its limits, including the separate user-owned install, stopping when the CLI is missing, and daemon policy denials on shutdown."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for minimal access required to control the simulator interface and report status."
+        "reason": "It needs only shell access to run the agent-device CLI and explicitly forbids autonomous installs or unpinned invocations."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.543Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text avoids capitals and repeated MUST rules, but it uses some heavy emphasis like Do not run and Do not probe. Its close-command section is dense detail that older models might need spelled out."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The skill says to start immediately and not probe first, then later suggests help topics only for specialized tasks. The install and close rules do not conflict with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The install, open and help-topic guidance is useful. The close section is long with policy and warning detail that could move to a separate file read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks like launching an app, tapping, validating a change and reproducing a workflow on an iPhone or iPad Simulator. It adds CLI-specific procedure an agent would not know otherwise."
       }
     }
   }

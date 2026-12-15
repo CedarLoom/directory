@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -31,11 +31,12 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "This plugin monitors and controls agent actions by blocking dangerous commands and requiring human approval for high impact operations.",
-      "fitReason": "Hooks that always run on PreToolUse.",
+      "summary": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on PreToolUse."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
@@ -74,13 +75,13 @@
         "transparency-log"
       ],
       "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
-      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -119,13 +120,13 @@
         "transparency-log"
       ],
       "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
-      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -158,13 +159,13 @@
         "openclaw-security"
       ],
       "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.pegasi-ai.reins.plugin.skills.reins",
@@ -197,12 +198,12 @@
         "openclaw-security"
       ],
       "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
       "agents": [
         "claude-code",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
     },
     {
       "id": "gh.shifulegend.claude-ready.skills.claude-ready",
@@ -235,13 +236,13 @@
         "developer-tools"
       ],
       "summary": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
-      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
     }
   ]
 }

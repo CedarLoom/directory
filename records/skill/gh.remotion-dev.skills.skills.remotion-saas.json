@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-saas",
   "name": "remotion-saas",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 560000,
+    "installs": 570000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for video composition and rendering within a development environment."
+    "reason": "It adds no session rules or repository setup and instead gives build guidance for video apps, which the other capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 65.91,
+    "total": 65.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 0,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill enables coding agents to generate video applications by integrating the Remotion framework into projects.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guidance for building apps with Remotion, a React video framework. It covers choosing a template, embedding the Player preview, picking client or server rendering options, and points to Vue, Angular and Svelte guides.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "c50d420886baa60caebf157d5252cd2f06ade2b41b725a8e15cfad808f0b34b0",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -255,28 +281,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It clearly identifies its purpose as building video applications with Remotion templates."
+        "answer": "partly",
+        "reason": "The description names the task of building an app with Remotion, but the text does not say when to pick this skill over others."
       },
       "steps": {
-        "answer": "no",
-        "reason": "It points to external documentation rather than providing a direct procedure."
+        "answer": "partly",
+        "reason": "It points to other documents for choosing a template and rendering but gives no ordered procedure of its own."
       },
       "examples": {
         "answer": "no",
-        "reason": "It refers to frameworks and components without showing specific code snippets."
+        "reason": "It includes no code samples or worked examples."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not mention potential constraints or technical risks."
+        "reason": "It names no limits, risks or known gaps."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires minimal access to operate within the agent framework."
+        "reason": "It asks for no tools and only supplies reference guidance, so it needs no extra access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text has no capitals, repeated MUST rules, role-play preamble or model-era workarounds. It is a plain set of pointers."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description and the body do not conflict. The body only points to other files and external pages."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The file is short and mostly links. The Vue, Angular and Svelte sections add little for a Remotion skill and could be dropped."
+      },
+      "distinctUse": {
+        "answer": "no",
+        "reason": "The description Build an app with Remotion is too vague to match specific tasks. The body adds no procedure beyond links to other pages."
       }
     }
   }

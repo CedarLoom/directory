@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.addyosmani.agent-skills.skills.ci-cd-and-automation",
   "name": "ci-cd-and-automation",
   "links": {
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 86000,
+    "installs": 87000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -81,13 +81,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.89,
+        "points": 8.9,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -224,7 +224,7 @@
     "sourceHash": "d88788927ddb82f0b54f6cd62222a2906820068335c81a662cea6b041e7563e5",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
   "instructionHash": "0aab4f38e9a65d1e720e2485e2e463c5bfb8aac5bfed84ad87e41e2c51075083",
   "kind": "skill",
@@ -294,24 +294,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:33:03.258Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.511Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses no capitalized shouting, role-play preamble, threats or step-by-step crutches. Its rules are stated as plain procedure that current models can follow without emphasis."
+        "reason": "The text uses plain imperative prose without capitals, repeated MUST, threats, role-play or model-era crutches. Its rules are standard CI habits that current models still benefit from."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The pipeline calls E2E optional yet says no gate can be skipped. It also says to move slow tests off the critical path while a red flag warns against tests disabled to pass the pipeline."
+        "reason": "The gate pipeline marks E2E as optional yet says no gate can be skipped. It also shows sequential jobs while the optimization section tells readers to run lint, typecheck and test in parallel."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "Long repeated YAML blocks, a full rationalizations table and generic advice such as Shift Left and Build Cop would fit better in separate reference files. Much of it is filler a capable agent already knows."
+        "answer": "partly",
+        "reason": "Long YAML blocks repeat checkout and setup steps. The rollback, environment, Dependabot and rationalization sections could live in separate files and be read only when needed."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete triggers such as setting up pipelines and configuring test runners in CI. Much of the body restates general CI practice that an agent would apply about as well unaided."
+        "reason": "The description names concrete tasks such as setting up pipelines and configuring test runners in CI, which an agent would match. Much of the body restates general CI and feature flag practice that a capable agent already applies."
       }
     }
   }

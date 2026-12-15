@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -31,11 +31,12 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "This plugin monitors and controls agent actions by blocking dangerous commands and requiring human approval for high impact operations.",
-      "fitReason": "Hooks that always run on PreToolUse.",
+      "summary": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on PreToolUse."
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -68,13 +69,13 @@
         "openclaw-security"
       ],
       "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.pegasi-ai.reins.plugin.skills.reins",
@@ -107,12 +108,12 @@
         "openclaw-security"
       ],
       "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
       "agents": [
         "claude-code",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
     }
   ]
 }

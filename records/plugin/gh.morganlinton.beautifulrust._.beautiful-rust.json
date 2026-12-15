@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.morganlinton.beautifulrust._.beautiful-rust",
   "name": "beautiful-rust",
   "links": {
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 2300,
-    "starTrend": 0.01,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 110,
     "sentiment": 0.55,
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 434,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.67,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.67
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 86.76,
     "parts": [
@@ -174,7 +174,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -193,7 +193,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -203,33 +203,33 @@
     "github"
   ],
   "summary": {
-    "text": "Beautiful Rust provides agent skills and lint configurations to help coding agents write, review, and port Rust code according to idiomatic practices. It uses guidance from industry standards to improve code quality and maintainability.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Plugin with three agent skills that guide writing, reviewing and porting idiomatic Rust code, plus a clippy lint configuration that enforces the machine-checkable rules in CI.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "23cc8e56c43f98095ca8f3f9502a2834969c687d6b2117dc628e42bc9b949196",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:14.127Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.487Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The files give technical Rust rules without shouting in capitals, role-play preambles, threats or step-by-step crutches. They do not depend on past model generations."
+        "reason": "Written as plain direct rules with no shouting in capitals, role play or model-generation limits. Some hard never rules remain but they state real Rust limits rather than model habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Scope-specific rules are kept apart, so library and application guidance do not conflict. The lint commands differ only in strictness, which is intentional."
+        "reason": "Rules agree across the main file and its references, with application and library rules split by scope. Minor wording slips such as a malformed Iterator bound do not change any rule."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The main Rust skill inlines a very long digest of rules that could sit in the references folder. The other two skills are more proportionate."
+        "reason": "The main file is very long and repeats ideas across sections such as mindset and checklist, which could move into references. Reference digests are already split out, so much of the bulk is still needed."
       },
       "distinctComponents": {
-        "answer": "partly",
-        "reason": "Writing, porting and reviewing are separate tasks. However, the writing skill's description also triggers on review requests, which overlaps with the review skill."
+        "answer": "yes",
+        "reason": "Writing new Rust, porting code and reviewing existing Rust are three separate tasks with clear trigger descriptions. The review and port skills point to the writing skill for style rather than repeating it."
       }
     }
   },
@@ -264,7 +264,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

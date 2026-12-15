@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.tabreu8.persona-council._.persona-council",
   "name": "persona-council",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 961,
     "alwaysOnComponents": 17,
     "hasComponents": true,
+    "componentWhenShare": 0.82,
+    "componentExampleShare": 0.12,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.82,
-    "componentExampleShare": 0.12
+    "readmeUsage": false
   },
   "flags": [
     "bin-executables"
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a framework for multi agent analysis and decision making that augments the existing evaluation capabilities."
+    "reason": "It adds simulated stakeholder personas for weighing product decisions, which the listed capabilities do not cover, though it also spawns fresh subagents much as the branch review does."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 67.4,
     "parts": [
@@ -172,7 +172,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -182,7 +182,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -192,33 +192,33 @@
     "github"
   ],
   "summary": {
-    "text": "Persona council creates custom simulated personas from data or documentation to critique ideas and resolve internal debates.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Builds personas from real evidence and lets you talk to them one-on-one, or as a council that argues out a decision.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "cb41b690cb2d0d37baad03596281e2e43521de7f967b21b2a4df07e369fcf892",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:23.660Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.504Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most files use plain directives, but the walkthrough skill adds a usability study framing to dodge refusals, a workaround for an old model weakness. Some role-play style openers also remain."
+        "reason": "Mostly written for current models with plain instructions. Some dated habits remain, such as role framing like You are one persona and heavy repeated Do not and Never rules."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "The walkthrough skill says the walker must not know it is being studied, yet its own dispatch template opens by calling the task a usability study. The two instructions conflict."
+        "answer": "partly",
+        "reason": "Mostly coherent across files. Minor conflicts exist, such as the think skill capping personas at three while the panel skill sets its own limit, and the walker agent opens with a role preamble the walkthrough skill says to avoid."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The shared references preamble is repeated in every skill and the skill files are long with some repeated rules. Much of the reference material is still kept in separate files, which helps."
+        "reason": "Several files are long, with the same shared reference block repeated in every skill and rules restated across the walker, runner and skill files. Some sections add filler such as lengthy rationale paragraphs."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "Each skill, agent and command has a distinct task, and the descriptions say when to use it. The council entry point routes between the others rather than duplicating them."
+        "answer": "partly",
+        "reason": "Most skills and agents have distinct tasks with clear when-to-use descriptions. The council router overlaps with every other skill, and several commands largely just wrap a skill without adding a distinct task."
       }
     }
   },
@@ -270,7 +270,8 @@
     "agentInheritsAllTools": true
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

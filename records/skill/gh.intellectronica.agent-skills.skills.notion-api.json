@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.intellectronica.agent-skills.skills.notion-api",
   "name": "notion-api",
   "links": {
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -179,7 +179,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -193,7 +193,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -215,7 +215,7 @@
     "sourceHash": "19645a04926d0f7ee1965a38921d809d1396a3c7d765eea1023701022eeea629",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8",
   "instructionHash": "f3d49c0cbd99674bffb22bb3ac749cce27a9f989844230828e9a770101d475e9",
   "kind": "skill",
@@ -786,23 +786,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:57:02.281Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.571Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Uses capitalized IMPORTANT labels and repeated bold emphasis for confirmations, which older models needed. Most content is otherwise plain procedure without role-play or step-by-step crutches."
+        "reason": "It uses capitalised IMPORTANT warnings and a bare Never rule several times, a habit older models needed. Otherwise the instructions are plain and suit current models."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The closing guidance asks for property IDs over names, yet every example filters by property name. The confirmation rule also sits awkwardly with the wording about batch page creation."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The error table, request size table and full endpoint examples are long and could move to reference files. Some content such as the rate limit and error code tables is general reference material the agent rarely needs in context."
+        "answer": "no",
+        "reason": "Large request limit and error code tables, plus the same headers repeated in every example, add bulk. Much of this reference material could sit in a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names the task types well, but much of the body restates general REST and Notion API practice. Its Notion-specific details such as version header and data source parents add some value."
+        "reason": "The description names common Notion tasks, so matching is clear. Much of the body restates general REST API documentation that an agent could apply without it."
       }
     }
   }

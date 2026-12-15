@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.abullard1.claude-bionify.plugins.claude-bionify",
@@ -35,11 +35,12 @@
         "speed-reading",
         "terminal"
       ],
-      "summary": "This plugin modifies the appearance of text in terminal sessions by applying bold formatting to the leading portion of words.",
-      "fitReason": "It improves readability of agent outputs through visual styling without changing the underlying content.",
+      "summary": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the text is quicker to read, with settings for strength, word length and skipping code, URLs and headings.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a display-only reply styling hook with live on, off and set commands, a function none of the listed workflow, review, GitHub and repository setup capabilities cover."
     },
     {
       "id": "gh.backgwa.agentic-structure.plugins",
@@ -50,7 +51,7 @@
       "score": 55,
       "stars": 3,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-01-06T01:58:04Z",
       "archived": true,
@@ -63,11 +64,12 @@
         "vibe-coding",
         "workflow"
       ],
-      "summary": "This plugin implements a prompting framework designed to facilitate collaboration between human users and agents during programming tasks.",
-      "fitReason": "It focuses on structured communication and feedback cycles to improve agent performance during coding sessions.",
+      "summary": "A plugin that provides a collaboration-first prompting framework, so the agent and the user exchange feedback to make programming work more efficient.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares CedarLoom's session rules and its habit of asking the owner questions, and adds a stronger focus on the feedback loop between user and agent."
     },
     {
       "id": "gh.boshu2.agentops.plugin",
@@ -96,11 +98,12 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "This tool provides observability and process management for artificial intelligence coding agents. It tracks development workflows as graphs and organizes review processes for code changes.",
-      "fitReason": "Skills or commands for planning and review.",
+      "summary": "Claude Code plugin bundling AgentOps skills, subagents and a policy hook dispatcher for DevOps style work with AI coding agents. Its folders are generated copies, so changes belong in the canonical source folders.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning and review."
     },
     {
       "id": "gh.chrismccoy.forge._.forge",
@@ -127,11 +130,12 @@
         "wordpress",
         "wordpress-theme"
       ],
-      "summary": "Forge provides a large library of specialized commands for building, auditing, and modernizing WordPress projects including themes and plugins.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Forge is a Claude Code plugin with 111 commands and 12 category pickers for WordPress work, covering building, reviewing, documenting, formatting and modernizing plugins and themes. Each command loads its own procedure only when typed, so nothing triggers on its own.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.costiash.claude-code-docs.plugin",
@@ -144,7 +148,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:17:01Z",
+      "pushedAt": "2026-12-15T21:17:52Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -169,11 +173,12 @@
         "mcp",
         "prompt-engineering"
       ],
-      "summary": "This plugin provides access to documentation and educational courses for the Claude platform directly within the development environment.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Fetches Claude documentation live from Anthropic's servers on demand without storing or redistributing the content. It offers an auto-discovery skill, quick search, interactive HTML courses, and reports on documentation changes.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.ds1.probe._.probe",
@@ -208,11 +213,12 @@
         "slash-commands",
         "socratic-method"
       ],
-      "summary": "Probe provides Claude Code commands to analyze and critique decisions, proposals, and concepts from six different perspectives using specialized parallel agents.",
-      "fitReason": "It adds analytical evaluation tools that focus on reasoning and logic to a workspace, rather than managing repository workflows or build tasks.",
+      "summary": "Claude Code plugin with six lens commands that examine a decision, proposal or set of notes from angles such as hidden assumptions, evidence quality and alternative viewpoints, then synthesize a verdict.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It analyzes written proposals and ideas with independent lens agents, while CedarLoom reviews code diffs and runs repository workflows, sharing only the idea of fresh subagent review."
     },
     {
       "id": "gh.ivuorinen.skills._.ivuorinen-skills",
@@ -225,7 +231,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T07:49:28Z",
+      "pushedAt": "2026-12-14T22:46:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -237,11 +243,12 @@
         "ivuorinen-skills",
         "skills-sh"
       ],
-      "summary": "This plugin adds a set of audit tools to evaluate code, security, and project architecture with an adversarial approach.",
-      "fitReason": "It performs code audits, security scans, and maintenance tasks similar to the native analysis and fixing capabilities of the agent.",
+      "summary": "Nitpicker is a skill that audits code, tests, docs and config from a hostile stance, filing each finding with evidence and a concrete fix.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "shares the diff review and audit work of the plugin, but adds many specialized audit commands for security, performance, planning and learning."
     },
     {
       "id": "gh.mil-orb.claude-gauge._.claude-gauge",
@@ -264,11 +271,12 @@
         "claude-marketplace",
         "claude-skills"
       ],
-      "summary": "This plugin adds a real-time dashboard to the Claude Code status line to display session token usage, costs, and rate limit progress.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Shows a live gauge in the Claude Code status line with rate limit utilization, session tokens, cost and duration, read from Claude Code's native rate limit data. Display types and color schemes are set in a config file.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.mosofin.mosofin-llm-plugin._.mosofin",
@@ -301,11 +309,12 @@
         "oauth",
         "quickbooks"
       ],
-      "summary": "MosoFin is an MCP server that provides read-only access to financial and business data through your AI assistant.",
-      "fitReason": "This tool allows you to query, analyze, and manage automated workflows for financial records using specialized skills.",
+      "summary": "MosoFin connects an AI assistant to the owner's financial data through a remote MCP server. Access is read-only and limited to one confirmed workspace, with skills for queries, connections and saved workflows.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds read-only access to external accounting data through a remote MCP server, which CedarLoom does not cover, alongside its repository workflow and session rules."
     },
     {
       "id": "gh.spillwavesolutions.using-localstack-plugin.plugins.using-localstack-plugin",
@@ -329,12 +338,13 @@
         "claude-plugin",
         "localstack"
       ],
-      "summary": "This plugin enables the use of LocalStack and the local AWS command line tool within the development environment.",
-      "fitReason": "Skills or commands for planning.",
+      "summary": "Plugin for working with LocalStack, a local emulator of AWS services, and its awslocal command line tool. The texts give no further detail on its features.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning."
     },
     {
       "id": "gh.tabreu8.persona-council._.persona-council",
@@ -353,11 +363,12 @@
       "tags": [
         "claude-marketplace"
       ],
-      "summary": "Persona council creates custom simulated personas from data or documentation to critique ideas and resolve internal debates.",
-      "fitReason": "It provides a framework for multi agent analysis and decision making that augments the existing evaluation capabilities.",
+      "summary": "Builds personas from real evidence and lets you talk to them one-on-one, or as a council that argues out a decision.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds simulated stakeholder personas for weighing product decisions, which the listed capabilities do not cover, though it also spawns fresh subagents much as the branch review does."
     },
     {
       "id": "gh.timescale.pg-aiguide._.pg",
@@ -366,7 +377,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 79.1,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -392,10 +403,10 @@
         "skills"
       ],
       "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
     },
     {
       "id": "gh.yannelli.be-concise.plugins.concise",
@@ -421,12 +432,13 @@
         "hooks",
         "omp-plugin"
       ],
-      "summary": "Be Concise blocks verbose or machine-like text generated by the agent before it is committed to a file or repository. It monitors writing in real time and requires the agent to rewrite text that violates configured length, style, or vocabulary constraints.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "summary": "Be Concise is a plugin for Claude Code, Codex and omp that checks the agent's own writing before it is saved, denying overlong comments, oversized new files, padded PR bodies, em dashes and flagged phrases so the agent can rewrite them.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.agy-native",
@@ -456,13 +468,13 @@
         "opencode-plugin"
       ],
       "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
-      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -492,13 +504,13 @@
         "opencode-plugin"
       ],
       "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
-      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -507,7 +519,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 73.26,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -533,13 +545,13 @@
         "skills"
       ],
       "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -548,7 +560,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 74,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -574,13 +586,13 @@
         "skills"
       ],
       "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
     }
   ]
 }

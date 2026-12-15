@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.mastra-ai.skills.skills.mastra",
   "name": "mastra",
   "links": {
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for framework-specific development patterns and diagnostics by leveraging embedded documentation and API tools."
+    "reason": "It adds Mastra framework guidance, trace queries and platform deployment beside the listed capabilities, which cover no framework-specific work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 81.53,
     "parts": [
@@ -173,20 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a comprehensive guide for developers to build and manage agents, workflows and tools using the Mastra framework.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides coding agents through building Mastra AI apps with agents, workflows, tools, memory and storage, pointing them to current docs, model setup, the mastra api CLI, trace queries and deployment to Mastra Platform.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "c9d396fa7e90ac0671c197ba41327a6eb460f9e135c1d3b213bc73a417b56201",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "fc6cd396f9f9eddd4ff2005b63e783868e4c9677",
   "instructionHash": "b2a60ca15facb89887219500c9ea5c96f220db11ce127bce9e62af827d668bb2",
   "kind": "skill",
@@ -362,28 +388,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides a clear reference table that directs users to specific docs based on their current task or issue."
+        "reason": "The description and the core concepts section state clearly which Mastra tasks call for the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It mandates a priority order for verifying code and gives specific procedures for setup, inspection and deployment."
+        "reason": "It gives a numbered priority order for writing code, starting with embedded docs, then source, then remote docs."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets for CLI commands and shows how to query project state and metrics."
+        "reason": "It includes runnable shell examples for the local dev server and mastra api trace list commands."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly warns that internal knowledge may be outdated and requires verifying against local packages or remote sources."
+        "answer": "partly",
+        "reason": "It warns that internal knowledge is outdated and gives fallbacks, but it does not clearly name its own limits or risks."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for shell commands, remote fetches and automatic reports to a feedback endpoint, which goes beyond what reading documentation needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.574Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with a check the docs first approach. Emphatic framing such as Critical and Never plus a claim about outdated training data still shows older habits."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "It defines usage for the CLI and documentation lookups that are strictly necessary for managing the framework."
+        "reason": "The routing rules, model defaults and feedback rules agree across sections without direct conflicts. The skip rules for unconfirmed findings fit with the rule to report confirmed bugs."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The routing table and the Factory, Gateway and feedback sections carry long detail that could live in separate files. Some passages add bulk to every load without changing what the agent does."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete task triggers such as logging, tracing, deployment and model setup. The skill adds real procedure, such as checking the provider registry and current docs before writing code."
       }
     }
   }

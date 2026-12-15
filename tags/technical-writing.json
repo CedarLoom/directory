@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.tajd.economist-style-guide-plugin.economist-style",
@@ -27,11 +27,12 @@
         "technical-writing",
         "writing"
       ],
-      "summary": "This plugin enforces editorial standards for clarity, precision and brevity by identifying passive voice, vague language and stylistic errors in text files.",
-      "fitReason": "It extends the audit capabilities of the agent by applying specific editorial rules to documents and code comments.",
+      "summary": "Claude Code skill that applies The Economist house style to written text, flagging passive voice, weasel words, filler and common errors while keeping the document's existing British or American spelling. Independent project, not affiliated with The Economist.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a writing style skill for prose and documentation, which none of the listed workflow, review, repository and watcher capabilities cover."
     },
     {
       "id": "gh.0xpili.simplified-technical-english",
@@ -40,7 +41,7 @@
       "owner": "0xpili",
       "repo": "simplified-technical-english",
       "score": 66.53,
-      "stars": 1047,
+      "stars": 1049,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -56,13 +57,13 @@
         "technical-writing"
       ],
       "summary": "Simplified Technical English writing skill that makes Claude write and rewrite technical text under the ASD-STE100 controlled language rules, with a word list and a check script.",
-      "fitReason": "Adds a writing-style skill for technical documentation, which sits beside the session rules, review and repository setup capabilities and shares none of them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a writing-style skill for technical documentation, which sits beside the session rules, review and repository setup capabilities and shares none of them."
     },
     {
       "id": "gh.obendidi.skills.skills.ambition",
@@ -97,13 +98,13 @@
         "ui-design"
       ],
       "summary": "Read-only pre-flight skill that reframes a task, spec or research goal through three lenses (goal beyond the goal, expert depth and methods borrowed from adjacent fields), then lets the owner pick how far to stretch scope before handing off.",
-      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins."
     },
     {
       "id": "gh.obendidi.skills.skills.pr",
@@ -137,14 +138,14 @@
         "technical-writing",
         "ui-design"
       ],
-      "summary": "The pr skill manages the lifecycle of a GitHub pull request, including creation, interaction with review threads and automated monitoring of build checks.",
-      "fitReason": "This skill overlaps with the CedarLoom capability to open, watch, and fix pull requests until they are merged or handed off.",
+      "summary": "Opens, comments on and babysits GitHub pull requests, covering filing rules, prefixed agent comments, CI watching and limits on merging. Works through T3 Code tools or the gh command line.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares pull request filing, CI watching and review thread handling with the GitHub capabilities, and adds comment prefix rules and fork-specific filing steps."
     },
     {
       "id": "gh.tajd.economist-style-guide-plugin.economist-style.skills.economist-style",
@@ -173,13 +174,13 @@
         "writing"
       ],
       "summary": "Applies an Economist-style editing guide to written text, flagging weasel words, filler, passive voice and style slips. It covers markdown, HTML and technical documentation.",
-      "fitReason": "It adds a prose style review that none of the listed capabilities cover, alongside the repository audits and the risk-based change flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a prose style review that none of the listed capabilities cover, alongside the repository audits and the risk-based change flow."
     }
   ]
 }

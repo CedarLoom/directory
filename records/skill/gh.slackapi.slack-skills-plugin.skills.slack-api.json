@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.slackapi.slack-skills-plugin.skills.slack-api",
   "name": "slack-api",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:16Z",
+    "pushedAt": "2026-12-15T10:06:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "headSha": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-11-17",
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 6700,
+    "installs": 6900,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool assists in interacting with Slack services by identifying methods and documenting required scopes and token types."
+    "reason": "Looks up Slack Web API method contracts, which CedarLoom does not cover, while CedarLoom's own rules, workflows and repository tooling stay separate."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.53,
+        "points": 5.56,
         "max": 10
       },
       {
@@ -185,21 +185,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill helps developers navigate, query, and call the Slack Web API by providing documentation lookups and integration procedures.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Helps a developer find the right Slack Web API method, read its scopes, token type, arguments and rate limits, and call it carefully with cursor pagination and error handling.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "426c3f3cfa9ae63bafc9d4bd3cfc13ade3b66cb2950d4d6b74125c0287d71312",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef",
   "instructionHash": "eb7594938e16215da8448e6f67e3ed7baf8571ead18a3e0bc8ca6a0feee2a1bf",
   "kind": "skill",
   "frontmatterFields": [
@@ -354,7 +379,30 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/slack-api",
-    "commit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "commit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
-  "flagLines": []
+  "flagLines": [],
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with plain procedural steps. Capitalised DO NOT headings and bold critical rules lean on emphasis that current models do not need."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Execution posture, token handling and pagination rules agree across the steps. No conflicting instruction or example was found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the text is general reference that could move to a separate file, including the long curl examples and the error and rate-limit notes. Several points also repeat across steps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists task phrasings and error names an agent would match on. The skill adds specific know-how such as the cursor loop, the needed scope field and the list of deprecated methods."
+      }
+    }
+  }
 }

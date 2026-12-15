@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.article-writing",
   "name": "article-writing",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-06-11",
@@ -57,7 +57,7 @@
     "stepCount": 10,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8700,
+    "installs": 8800,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds long-form writing capabilities to agent workflows that currently focus on code, maintenance and repository management."
+    "reason": "It adds long-form writing rules and a voice step that hands off to a separate brand-voice skill, beside the plugin's coding and repository workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 82.87,
+    "total": 82.89,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.87,
+        "points": 5.89,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "This tool helps draft long-form content like articles, guides and newsletters while maintaining a specific voice or persona.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Skill that guides writing long-form articles, guides, blog posts and newsletters in a distinct voice taken from examples or brand guidance, with rules against filler and invented facts.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "d9c1e97aea73250f7e4e732d60dce32d1bbf7ae4bf45469dae6d3686a30e2972",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "5953c69c99b14af8f869c90b3969839074b7c886c53ada750fe07a63fb813d02",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,55 +263,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/article-writing",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific scenarios for drafting various content types such as blog posts, essays and technical guides."
+        "reason": "it states clearly when to activate, such as drafting posts, turning notes into articles and matching an existing voice."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It defines a clear writing process including outlining, section structure and a quality gate for final review."
+        "reason": "it gives a five-step writing process running from audience clarification through outlining to cutting templated sentences."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It lists specific banned phrases and provides structural guidance for different types of writing."
+        "answer": "partly",
+        "reason": "it names banned phrases and structure guidance for each medium but includes no worked example of a finished passage."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly warns against inventing facts and using generic language to ensure content quality and credibility."
+        "answer": "partly",
+        "reason": "it sets guardrails such as never inventing facts and a quality gate, but names no limits on length or scope."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The task focus on text generation and style adherence requires no sensitive system or repository tool access."
+        "reason": "it asks for no tool access at all, since it is guidance text that only points to another skill."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:30:59.417Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain workflow and style guidance without capitals, repeated MUST or NEVER, role-play preambles, or step-by-step crutches. It does not depend on outdated model limits."
+        "reason": "Plain modern prose with no shouted rules, role-play preamble or step-by-step crutches. Its few directives are reasonable for current models."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "Core Rule 1 says to lead with the concrete artifact, but the structure section says essays should start with tension or an observation and technical guides with what the reader gets. These pull in different directions."
+        "answer": "yes",
+        "reason": "The core rules and per-medium structure guidance do not contradict each other or the description. The voice handling defers cleanly to the brand voice step."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is compact and has no long reference tables or filler. The banned-pattern list and quality gate each do specific work."
+        "reason": "Each section is short and targeted with no long tables or reference material. The banned list is compact and the process steps carry real weight."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names clear triggers such as blog posts, guides and newsletters. Much of the body, like lead with proof and cut filler, is general writing advice a capable model would already apply."
+        "reason": "The description names many task types in words a user would say. Much of the body restates general good writing advice that a model already applies."
       }
     }
   }

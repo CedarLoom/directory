@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.github-triage",
   "name": "github-triage",
   "links": {
@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:29:22Z",
+    "pushedAt": "2026-12-15T22:06:41Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.1.111",
-      "date": "2026-12-14"
+      "tag": "v5.1.120",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "c685d07d98b29090aba2a0e1b7f50fee6a45ab09"
+    "headSha": "84dcb50995914302583b1e194dcf5761487b2020"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "itemLastCommit": "2026-05-13",
@@ -88,7 +88,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.92,
     "parts": [
@@ -230,8 +230,8 @@
     "sourceHash": "c452477a04febe53e364ec7662679c073a9b71ea7d396ef06855bbb8f3dd3d2d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "c685d07d98b29090aba2a0e1b7f50fee6a45ab09",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "84dcb50995914302583b1e194dcf5761487b2020",
   "instructionHash": "156a3dec81aa0c80614c3a211f282099fe08610aa1c43e4ea5017ced5e68fb50",
   "kind": "skill",
   "frontmatterFields": [
@@ -485,7 +485,7 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/github-triage",
-    "commit": "c685d07d98b29090aba2a0e1b7f50fee6a45ab09"
+    "commit": "84dcb50995914302583b1e194dcf5761487b2020"
   },
   "flagLines": [],
   "review": {
@@ -516,24 +516,23 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:43.535Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.517Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It leans on capitals and repeated ABSOLUTE, NEVER, MUST and CRITICAL framing, with warnings that claims are worthless. Current models do not need this emphasis."
+        "reason": "Relies on capitalised ABSOLUTE and NEVER rules with repeated MUST and CRITICAL framing and threat-like severity labels. Such shouting is a dated habit that current models do not need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "Phase 1 says full body and comments are fetched later inside subagents, yet the subagent prompts receive body and comments from the orchestrator. The summary categories also do not match the verdict labels."
+        "answer": "partly"
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The permalink rules and absolute rules are repeated across every prompt. Full report templates and long pagination shell code sit inline where they could live in separate files."
+        "reason": "Long templates repeat the same permalink and no-action rules across many prompts and tables. Reference detail could live in a separate file loaded only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases a triage request would match. The read-only per-item subagent procedure and commit-pinned permalink requirement add a workflow the agent would not follow on its own."
+        "reason": "The description names concrete triggers and the skill adds a read-only permalink-backed triage procedure. Most of its value comes from the specific report format rules."
       }
     }
   }

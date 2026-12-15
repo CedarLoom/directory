@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.emilkowalski.skills.skills.ask-emil",
   "name": "ask-emil",
   "links": {
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 65000,
+    "stars": 66000,
     "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -53,7 +53,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 60000,
+    "installs": 62000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It organizes and provides navigation for a specialized collection of development skills to help users find the right tool for UI and animation tasks."
+    "reason": "it routes among design and animation skills and shares none of the CedarLoom risk classes, reviews, pull requests or repository setup, adding UI motion guidance beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.41,
+    "total": 76.46,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.41,
+        "points": 8.46,
         "max": 10
       },
       {
@@ -182,7 +182,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -201,7 +201,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill acts as a router that directs users to the appropriate design or animation tools within the directory based on their specific development needs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Routes a question about UI animation or polish to the one skill, or short sequence, that fits, after reading that skill's file. It covers build, break-testing and learning steps, plus upkeep and reference skills.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "e4737ab967512c5bb7e4bb660a87898fee561f08a0806feab3808c6ecc6c9801",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
@@ -278,51 +278,26 @@
     "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text explains that this tool helps users identify which skill or process to apply for their current situation."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a categorized list of flows and common scenarios to guide the user to the correct skill."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "The text includes a table of common user requests matched to specific skills for easy reference."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It explicitly states that the user should read the individual skill documentation for full details rather than relying on the summary."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It disables model invocation and functions strictly as a router to prevent unnecessary or unauthorized operations."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:36:34.784Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.053Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain direct instructions with no shouted capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It reads as written for current models."
+        "reason": "The text reads as written for current models with no capitals, repeated MUST rules, threats or role-play preamble. It gives plain procedures and clear routing."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The flow, upkeep, reference and standalone sections agree with the table of common situations. The router rules about reading a skill first do not conflict with the listed steps."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The Common situations table repeats the skill names already given in the flow bullets. The full skill map is long reference material that could sit in a separate file."
+        "reason": "The common situations table repeats skill names already given in the flow sections. The long lists could be moved to a separate file read only when needed."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The flow ordering and upkeep versus feature distinctions add knowledge an agent would not have. The description is generic, though, and lacks concrete task phrases that would make a match easy."
+        "answer": "yes",
+        "reason": "The table maps plain user phrases to the right skill, which an agent would match to a task. It also holds repo-specific routing knowledge the agent would not have otherwise."
       }
     }
   }

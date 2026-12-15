@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-pixel",
   "name": "antislop-pixel",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -57,7 +57,7 @@
     "stepCount": 28,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1800,
+    "installs": 1900,
     "testsShipped": false,
     "readMinutes": 152,
     "toolClasses": 4
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds capabilities for visual analysis and precise UI reproduction based on existing design assets."
+    "reason": "Adds a visual reproduction workflow from screenshots and recordings that the rules and review flow do not cover, though its checks echo the change review steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 81.8,
+    "total": 81.87,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.8,
+        "points": 3.87,
         "max": 10
       },
       {
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Antislop-pixel extracts design specifications or reconstructs web interfaces from screenshots, recordings, or live links.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Reproduces a web UI pixel by pixel from screenshots, a live link or a screen recording, or extracts a measured design spec from them, with preflight checks and pixel and zoom checks along the way.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "5492700a240544566ea8681ae2c1761bbfcc3bb315bb4a30e599c96bd2a2de0e",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "d1c4a305bed509b7e3def967cd419456ccbc92b6bacf1f1465b0c225e863946f",
   "kind": "skill",
@@ -503,50 +503,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation specifies when to use it for new sections and when to avoid it for existing site redesigns."
+        "reason": "States when to use it for new pages and when not to use it for redesigns, and gives a redesign route."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill provides a clear procedure for input processing, preflight readiness checks, and output generation."
+        "reason": "Gives a numbered Step 0 preflight and a build, verify and gate procedure for each input mode."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it includes detailed tables and rules for handling different input modes and output types."
+        "answer": "no",
+        "reason": "Gives a mode table but no worked examples of inputs and outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly names limitations regarding partial screenshots, time requirements, and strict data boundaries."
+        "reason": "Names non-blocking warnings, blocking failures, the no-invention rule and the handling of incomplete screenshots."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it lists required tools and includes rules to ensure no excessive access is requested."
+        "answer": "partly",
+        "reason": "Requests Bash and WebFetch broadly for helper scripts and live pages, more than a screenshot-only task would need."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:15.152Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.537Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The skill leans on capitalised emphasis and absolute language such as NEVER, MUST-style bold rules, HARD FAIL, and fixed pass caps. These read as dated habits that current models do not need."
+        "reason": "Relies on capitalised rules and repeated NEVER and MUST style emphasis plus HARD FAIL labels. These dated habits weaken the file for current models."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Mostly coherent across modes but a few tensions remain. Screenshot mode skips measurement yet the readiness section and report table still demand measured values and gate numbers."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long and repeats the preflight, zoom check, and deliverable rules across several sections. Large tables and the full gate and report specs could move to separate reference files."
+        "reason": "Far too long with preflight and zoom rules repeated across several sections. Large tables and reference detail could move to a separate file loaded only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as screenshots, live links, and screen recordings, and the when-to-use section separates redesigns from new builds. The measured pipeline and gates add procedure an agent would not apply on its own."
+        "reason": "The description names concrete triggers such as screenshots, live links and screen recordings. The procedures and gates add tooling knowledge the agent would not apply well without it."
       }
     }
   }

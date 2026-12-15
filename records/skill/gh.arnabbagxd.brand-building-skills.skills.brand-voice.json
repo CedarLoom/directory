@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.arnabbagxd.brand-building-skills.skills.brand-voice",
   "name": "brand-voice",
   "links": {
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 990,
+    "stars": 1000,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 130,
@@ -77,14 +77,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a structured process for building a comprehensive copy style guide that acts as a foundation for agent writing."
+    "reason": "Covers brand writing standards, a separate concern from CedarLoom's development workflow, repository setup and maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 74.84,
+    "total": 74.85,
     "parts": [
       {
         "signal": "installs",
@@ -93,7 +93,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.61,
+        "points": 6.62,
         "max": 10
       },
       {
@@ -186,20 +186,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill defines a verbal identity for a brand by outlining its tone, vocabulary, writing style and communication rules.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Defines a brand's verbal identity by producing a voice guide covering tone, vocabulary, writing style, channel adjustments and before and after rewrites. Triggered by requests about brand voice, tone of voice, copy style guides and writing guidelines.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "8a0546cd2e1ff143f55576a6f3f4e33f7b99bdc8f7dd797ccc876dd2f42cd098",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4a0a8b5b7a0f64bf0fc551978a18a591670a5223",
   "instructionHash": "ac3f99b2777140df4d3238a628111ec5e161c3a44b7e6de59bda20729374c5b9",
   "kind": "skill",
@@ -243,28 +268,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it lists many specific phrases and conditions that trigger the need for a brand voice definition."
+        "reason": "The skill lists specific trigger phrases and names onboarding a copywriter or content team as a case for use."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a detailed procedure covering the gathering of information and the creation of a full style guide."
+        "reason": "It gives an ordered list of information to gather, then eight numbered output sections to fill in."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes examples for tone dimensions, writing style adjustments and before and after copy rewrites."
+        "reason": "It includes sample tone axis sentences, a channel table with example phrases and before and after rewrites."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it explains the bounds of its work by listing things the brand should never say or sound like."
+        "answer": "partly",
+        "reason": "It asks for missing brand context before writing but names no limits or risks of the resulting guide."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it only requires access to the context files related to the brand identity."
+        "reason": "It only checks for and reads one brand context file, which is all its task needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.559Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Opens with a role-play preamble calling the agent a senior strategist and copy director. Otherwise the instructions are plain, with no capitals or repeated MUST rules."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The tone axes, voice qualities and vocabulary counts agree with each other and with the description. No step or rule conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The fixed eight-section template with tables is mostly useful procedure. The gathering questions and rewrite scaffolding could be trimmed or moved to a separate file."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description lists many trigger phrases, so the skill is easy to select. Much of the body restates general copywriting practice that an agent would apply without it."
       }
     }
   }

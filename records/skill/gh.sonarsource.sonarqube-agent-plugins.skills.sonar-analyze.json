@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-analyze",
   "name": "sonar-analyze",
   "links": {
@@ -56,7 +56,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3600,
+    "installs": 3800,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 2
@@ -75,13 +75,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 70.32,
+    "total": 70.39,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.71,
+        "points": 4.78,
         "max": 10
       },
       {
@@ -182,16 +182,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -201,7 +201,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -217,7 +217,7 @@
     "sourceHash": "75b9d47846b761c3be6cc3029e3312ffa8970353ad6f5d88e9b58b2120762dfa",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "dd029146e280247526089c5e4150415211974332",
   "instructionHash": "cf18d8de230c5dd3331af94e9dbee495b1afcf28123d843b1e8afcbcf5497fed",
   "kind": "skill",
@@ -302,23 +302,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:41.816Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.574Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "It avoids shouting and threats but relies on long defensive fallback chains and bold warnings that look like workarounds for tool availability problems."
+        "answer": "yes",
+        "reason": "The text has no shouted rules, role-play preamble or threats and it targets current tool setups. Its emphasis is mostly bold headings and plain instructions."
       },
       "consistent": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Step 3 says to try the advanced tool first but then says to prefer the file list tool, which muddles the order. The file path is also described as project-relative in one place and absolute in another."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Vortex and setup guidance is repeated across several sections and the standard error message is reproduced in full. Much of this long reference text could sit in a separate file read only when needed."
+        "reason": "The Vortex and local-analysis caveats are repeated across several sections. The long prerequisite messages, severity icon list and sample table could be moved into a separate file."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description is generic and lacks phrases a user would naturally say when asking for a code quality check. The routing across several SonarQube tools is knowledge the agent would not otherwise have."
+        "answer": "yes",
+        "reason": "The description names the file analysis task with SonarQube, which a request to check a file for issues would match. It adds a specific tool selection and fallback procedure that a generic agent would not apply reliably."
       }
     }
   }

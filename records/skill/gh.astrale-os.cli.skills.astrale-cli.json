@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.astrale-os.cli.skills.astrale-cli",
   "name": "astrale-cli",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:35:28Z",
+    "pushedAt": "2026-12-15T16:20:03Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "b17cc0bf27e8a709cf3c2b734b365d8f92a77ad2"
+    "headSha": "62a145e80c524f8b60ae22b5b3a51e21c3f02710"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/249119607?v=4",
   "itemLastCommit": "2026-12-14",
@@ -53,7 +53,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 4300,
+    "installs": 4400,
     "testsShipped": false,
     "readMinutes": 36,
     "toolClasses": 0
@@ -68,13 +68,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 61.9,
+    "total": 61.93,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.94,
+        "points": 4.97,
         "max": 10
       },
       {
@@ -172,7 +172,33 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
@@ -184,8 +210,8 @@
     "sourceHash": "fc97f8d687dbdd3f021228006cb12253ff00c4a3f6346d82defe44b758560481",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "b17cc0bf27e8a709cf3c2b734b365d8f92a77ad2",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "62a145e80c524f8b60ae22b5b3a51e21c3f02710",
   "sinceLastRating": {
     "commit": "28347e8a31d0646d3da8a83e42f505e4bbd25023",
     "files": [
@@ -735,7 +761,7 @@
   "copyFrom": {
     "repository": "astrale-os/cli",
     "path": "skills/astrale-cli",
-    "commit": "b17cc0bf27e8a709cf3c2b734b365d8f92a77ad2"
+    "commit": "62a145e80c524f8b60ae22b5b3a51e21c3f02710"
   },
   "flagLines": [],
   "review": {
@@ -761,6 +787,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "Its task is running the astrale commands it documents, and it asks for no tools beyond that CLI."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.583Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written as plain reference text with no role-play, step-by-step crutches or model-generation limits. Some capitalised words and repeated Never phrasing add mild emphasis but no dated habits."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The rules on instance selection, timeouts, exit codes and Admin targets read as coherent with each other. No direct contradiction stands out, though the cross references are dense."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Far too long for a context window, with large tables and full command references for instances, Domains, Studio and the journal that could live in separate files. Much repetition appears across sections."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names the CLI and its command areas, so a matching task would load it. It gives Astrale specific procedures, such as install semantics, invitations and file receipts, that an agent would not guess."
       }
     }
   }

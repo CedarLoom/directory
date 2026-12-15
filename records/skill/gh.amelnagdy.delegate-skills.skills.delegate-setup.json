@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.delegate-setup",
   "name": "delegate-setup",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill manages the configuration files that determine which implementer handles which workflow lane."
+    "reason": "adds lane setup for separate implementer CLIs, a delegation configuration step that CedarLoom's own worker and watcher flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 85.64,
     "parts": [
@@ -189,20 +189,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Delegate-setup configures a map of lanes that assign specific coding agent command line tools to different types of tasks.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Configures which installed coding agent CLI handles each kind of work, with optional model and effort dials. It discovers the CLIs, proposes a lane map, and writes global or project config only after the owner gives an explicit yes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "cdccd0db3a64f7b7d0024cbc4f2dd4ea65aefc6aa320a5e680ec593f04a82d22",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "267ac504f98237082514b0f7587ec2d358b670a5463a21a195e1694d809e0da3",
   "kind": "skill",
@@ -324,28 +349,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it describes when to use the skill for setup or reconfiguration of delegation lanes."
+        "reason": "the skill states when to use it and when not to, such as dispatching a coding task instead."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a clear sequence of steps from discovery to final configuration write."
+        "reason": "it gives a fixed flow from discovery through proposal, approval and writing the config."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes examples of lane definitions and command line usage."
+        "reason": "it shows an example lane that maps feature work to one CLI with a model and variant."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it details strict rules, scope constraints, and guidance on when not to use the skill."
+        "reason": "it lists hard rules such as writing only after explicit approval and never running delegate relays."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "it runs local discovery and config scripts and can read session folders for usage counts, but only when the user picks that scan."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The body leans on capitalised NEVER style rules and repeated must phrasing that current models do not need. Some of these guardrails still help a config writer avoid unapproved writes."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Rules are mostly aligned across the flow and the description. The dial and scope rules interact densely, so their edges are harder to follow."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The body is very long and repeats points about orchestrator blindness and dial gating. The economics and dispatch detail could move to a separate reference file read only when needed."
+      },
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it requires only the read and write access needed to manage lane configuration files."
+        "reason": "The description names setting up and reconfiguring lanes in words a task would match and excludes dispatching work. It adds a grounded interview and approval procedure the agent would not follow unaided."
       }
     }
   }

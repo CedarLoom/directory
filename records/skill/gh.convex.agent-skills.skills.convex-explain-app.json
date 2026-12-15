@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-explain-app",
   "name": "convex-explain-app",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -65,23 +65,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds architectural documentation and codebase mapping specifically for Convex projects to the agent toolkit."
+    "reason": "Maps a Convex app's data model and function surface read-only, a Convex-specific view that sits beside CedarLoom's audit and fix steps rather than duplicating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -174,21 +174,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill maps a Convex application by analyzing its schema and function surface to describe the data model, auth structure, and request flow.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Maps an existing Convex app from its schema and function list, covering data model relationships, public versus internal functions, the auth model, components, and a sample request flow. It changes nothing in the app.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2c92e8ddc6fb98d0a1022f5d39e8288de76b442f52f80476e08463bf01389a22",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "77e6afc2bf8fa8c4f0b85b56bba8b956d07695a2ce61096634c5b69b4db669f4",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,7 +251,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-explain-app",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -236,28 +261,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explains how to identify the app structure before starting optimization or healing tasks."
+        "reason": "The text states it is the first step before changing an app and names the situations where it applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed workflow covering data modeling, function surface analysis, auth mapping, and flow tracing."
+        "reason": "A numbered workflow runs from detecting the app through the data model, functions, auth, components and presentation."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes descriptive examples for mapping relationships and end to end request flows."
+        "answer": "partly",
+        "reason": "One illustrative request flow with createTask and listMyTasks is given, but no full worked output is shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It defines its role as descriptive and read-only, specifically deferring auditing and modification tasks to other skills."
+        "reason": "It says it is descriptive only, must flag ambiguity instead of guessing, and leaves auditing to other skills."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads source and may use a read-only deployment introspection tool, which is more than file reading alone but is kept read-only."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text uses capitalised words such as DETECT and DESCRIPTIVE as emphasis in places. Otherwise it reads as a plain procedure suited to current models."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "It is restricted to reading the schema and function surface to build its map without modifying the application."
+        "reason": "The steps and rules agree with each other and with the description. The read-only stance and the handoff to audit verbs are stated the same way throughout."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The opening rationale and the closing rules repeat points already made in the workflow. Otherwise the content is a focused procedure without bulky reference material."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names explaining an existing app from its schema and functions, which a matching task would use. The steps add a specific public versus internal function split and an auth mapping beyond general practice."
       }
     }
   }

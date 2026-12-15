@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.pseudoyu.agent-skills.skills.solidity-gas-optimization",
   "name": "solidity-gas-optimization",
   "links": {
@@ -65,7 +65,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 62.37,
     "parts": [
@@ -172,7 +172,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -191,7 +191,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -207,7 +207,7 @@
     "sourceHash": "572bb4b89a2b3016f11602c0e1d81ad9ef773eaf77c62e76da3d97201c0133d9",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "2364eaed43518e27ff84af71c21f11bac8a41594",
   "instructionHash": "dc3436dcdb323ad42a309b148e2760875a69c500f751e36d8f651adbc34043a0",
   "kind": "skill",
@@ -293,22 +293,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:01:16.465Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.581Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most guidance is modern, but some tips are dated, such as bit shift savings and named return gas claims that the compiler now handles. The Outdated Patterns section also keeps old-era claims in the text."
+        "reason": "Mostly mechanical micro tips with some stale claims such as bitshift gas costs and named return bytecode notes. The outdated list shows awareness, but many rules still assume older compiler behavior."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The assembly zero address check tests caller, which can never be zero, so that rule undercuts its own purpose. Otherwise the steps mostly agree, though the advice to always benchmark sits oddly beside firm numeric savings."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Large tables, duplicated category lists and key principles repeat ideas, and grep help pads the file. Long reference material such as the rule catalog could sit in separate files instead."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as writing, reviewing or auditing Solidity code and gas optimization. It also gives specific non-obvious knowledge, like the cost of zero-to-one storage writes and custom errors."
+        "answer": "partly",
+        "reason": "The description names writing, reviewing and auditing Solidity code, so a matching task would trigger it. Specific gas figures add value, but many items restate general practice an agent already knows."
       }
     }
   }

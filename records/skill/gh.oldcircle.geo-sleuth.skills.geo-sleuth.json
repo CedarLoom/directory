@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.oldcircle.geo-sleuth.skills.geo-sleuth",
   "name": "geo-sleuth",
   "links": {
@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 8500,
-    "starTrend": 0.02,
+    "stars": 8600,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 1000,
     "sentiment": 0.6,
@@ -91,9 +91,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 68.43,
+    "total": 68.45,
     "parts": [
       {
         "signal": "installs",
@@ -102,7 +102,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.76,
+        "points": 9.78,
         "max": 10
       },
       {
@@ -202,7 +202,7 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -212,7 +212,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -233,7 +233,7 @@
     "sourceHash": "9b5db14b771adfb3084fd5661b3c0c8302b420ce603d3ef6d83cb9df89f9b962",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4f62919e0df45241148ccdd681bf51521a644534",
   "instructionHash": "6f9ce8358c2175f051f6642138cd99b9729cbe4f74014a1261699cc883cf88e4",
   "kind": "skill",
@@ -810,24 +810,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:04.928Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The skill is mostly written as a procedure for current tools, but it leans on heavy bold emphasis, star-marked hard rules and history of earlier versions. Its push-style phrasing such as don't stop adds noise that current models do not need."
+        "answer": "yes",
+        "reason": "The text uses plain instructions without capitals threats or role-play preambles. It names no past model generation and has no step-by-step crutches."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree with each other and with the description. The stopping guidance conflicts, since one line says unmatched areas are no reason to end while the conclude rule says stop when no feasible action remains."
+        "reason": "Some rules pull in different directions, such as asking once versus going ahead, and looking only at the top few versus scanning the top 30 cells. The core flow and hard rules otherwise agree."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the body is dense tables and long bullet ladders, such as the step 3 branch table and the tier table, that could move to reference files. Some rules are restated in several places, which adds length."
+        "answer": "no",
+        "reason": "The file is very long, with a history paragraph, large tables and detailed rules that could sit in separate reference files. Much of the content is repeated across the hard rules, the flow and the budget sections."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases in English and Chinese for photo location requests. It supplies a specific tool chain and verification rules that a general agent would not apply on its own."
+        "reason": "The description names concrete trigger phrases in English and Chinese, and the workflow adds specific tools and procedures. An agent would likely apply the candidate board and geometry steps better with it than without."
       }
     }
   }

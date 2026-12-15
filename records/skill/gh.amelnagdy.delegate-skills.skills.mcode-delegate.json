@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
   "name": "mcode-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 460,
+    "installs": 500,
     "testsShipped": false,
     "readMinutes": 68,
     "toolClasses": 0
@@ -79,20 +79,20 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It enables collaborative coding workflows by separating the implementation and review stages across different agents."
+    "reason": "It shares CedarLoom's delegation of work to a separate worker and its diff review before landing, but it sends the work to MiniMax Code rather than CedarLoom's own workers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 2,
+        "points": 2.11,
         "max": 10
       },
       {
@@ -190,20 +190,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill lets an agent delegate coding tasks to the MiniMax Code CLI, which executes the work while the orchestrator acts as a reviewer who verifies and commits the changes.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Hands a bounded coding task to the MiniMax Code command line tool as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2f4ddb15999875ceef55e0acb6555d00da0cd9e2a45ef7431b77ca1e0c8f136a",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "56d3826dfa55e6902e832544ce6581b5e29c3c9bd84128151e13df6f2711879b",
   "kind": "skill",
@@ -320,28 +345,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it explains when to use the skill for delegating coding tasks and when to avoid it for small or manual tasks."
+        "reason": "It states when to use it, names trigger phrasings and says when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a clear five-step loop from writing a brief to reviewing the final output."
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it provides bash command examples for executing the relay script with various options."
+        "reason": "It includes a bash command example, flag options and sample phrasings for triggering the skill."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly warns about the lack of sandboxing and the advisory nature of read-only flags."
+        "reason": "It names the lack of a sandbox, the advisory read-only mode and the default write-capable permission policy."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and file reads plus write access to the target repository by default, which is more than read-only work requires."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it only requires shell access to execute the external CLI and file access to read its output."
+        "reason": "Written for capable current models with plain imperative steps and no role-play preamble or capital-letter rules. Its few caveats describe real tool behaviour rather than model-era crutches."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Mostly coherent across the loop and the references. The prerequisite step has a garbled flag fragment, and the agent-agnostic claim sits oddly beside the Claude Code design note."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core body is fairly lean with detail moved to references. Read-only and autonomy caveats repeat across several sections, and the prerequisites add some filler."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete phrasings and a clear exclusion for inline work. The body adds relay specific dispatch, polling and review steps that an agent would not apply as well unaided."
       }
     }
   }

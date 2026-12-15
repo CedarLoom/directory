@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.oxbshw.watch-skill.skills.asking-with-evidence",
   "name": "asking-with-evidence",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T14:19:36Z",
+    "pushedAt": "2026-12-14T19:55:08Z",
     "recentCommits": "none",
     "latestRelease": {
       "tag": "deepwatch-v0.1.4",
@@ -42,7 +42,7 @@
     "stars": 670,
     "starTrend": 0.02,
     "starsGained30d": 0,
-    "adoption": 98,
+    "adoption": 99,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -96,7 +96,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 66.46,
     "parts": [
@@ -238,7 +238,7 @@
     "sourceHash": "9ee1c1b3f2fa0fffe1ab262412a920e72d4905be4ef3f0f3970aba97165d6975",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "7f8dfc0ff661136d746ccfcbb0a9202e19351b807612540bee0d803453639b0e",
   "kind": "skill",
@@ -325,23 +325,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:08.835Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.567Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural instructions with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It reads as written for current models."
+        "reason": "Written in plain imperative prose without capitals or repeated MUST rules. It uses one firm Never line and has no role-play preamble or step crutches."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The search section points to a moment command that the moment section never defines, since it uses ask instead. The other rules agree with the description."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core ask, search and evidence rules are compact and useful. The MCP aside, the multilingual search detail and the version and license header add material the agent may not need in context."
+        "reason": "The engine internals and per-script normalization list add detail the agent rarely needs in context. The core flow of ask, timestamps and refusal is compact and earns its place."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete question phrasings a user would type about an indexed video. It supplies the specific ask and search commands and the rule to avoid re-watching, which an agent would not know otherwise."
+        "reason": "The description lists concrete question phrasings such as what happens at a timestamp that a task would match. It adds the index first habit and the honest refusal behaviour the agent would not apply by default."
       }
     }
   }

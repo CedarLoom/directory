@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
   "name": "qoder-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -79,14 +79,14 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a structured process for delegating tasks to a specialized agent while ensuring the orchestrator agent verifies all changes."
+    "reason": "Shares the diff review before commit and the one-task-per-worker split, but adds dispatch to an external Qoder CLI as the implementer."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,20 +190,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill allows an agent to delegate specific coding tasks to an external tool for implementation while retaining review and commit responsibilities.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Delegates a bounded coding task to the Qoder CLI as a background implementer, then has the orchestrator review the diff, re-run the gates and make the commit itself. Suited to queued coding tasks where the orchestrator keeps the review.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2467488c630d91acf0dad63557307ee7ca948c378d8459077d5717c27905101e",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "e2717c311a13588ee8b0cc277060ee28fbf62d7e592e8613e91c2d40218724f8",
   "kind": "skill",
@@ -349,28 +374,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill clearly lists cases where delegation is appropriate and when it should be avoided."
+        "reason": "the description and a dedicated section state when to delegate and when not to."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill provides five distinct steps for briefing, dispatching, waiting, reviewing and landing the changes."
+        "reason": "it gives a five-step loop from writing the brief through dispatch, waiting, review and landing."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "the skill includes shell commands for dispatching tasks and managing tool options."
+        "answer": "partly",
+        "reason": "it shows relay command lines with flags but no worked example of a brief or a result."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the skill notes that the relay cannot display prompts and warns about the orchestrator's responsibility for reviewing all results."
+        "reason": "it lists when not to use, the permission modes and the untested native Windows launch."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill only requires standard shell and file access to manage the external process and read its output."
+        "reason": "it needs only shell and file access, as the text itself states."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.061Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written with plain instructions for current models. The description uses a capitalised DO NOT USE phrase, but the body has no role-play preamble or dated crutches."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "No contradictions found between the description, the steps and the permission notes. Defaults such as auto mode and the commit boundary are stated the same way throughout."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Mostly lean, with detailed material pushed into reference files. The permission model and authorization sections add explanation that could move to a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as implement, fix, refactor and queued tasks. The relay procedure and review checks add knowledge an agent would not apply well without it."
       }
     }
   }

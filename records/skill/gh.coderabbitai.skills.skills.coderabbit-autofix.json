@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coderabbitai.skills.skills.coderabbit-autofix",
   "name": "coderabbit-autofix",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T02:46:57Z",
+    "pushedAt": "2026-12-15T20:02:36Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.2.2",
@@ -42,7 +42,7 @@
     "stars": 250,
     "starTrend": 0.16,
     "starsGained30d": 0,
-    "adoption": 32,
+    "adoption": 33,
     "sentiment": 0.45,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1500,
+    "installs": 1600,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -71,13 +71,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 70.15,
+    "total": 70.23,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.56,
+        "points": 3.64,
         "max": 10
       },
       {
@@ -213,7 +213,7 @@
     "sourceHash": "ac573f4ee13dab31d4cede96d8386655b0745d24f28bc818c3ca80ca8a5a97ef",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "218590c03ecb1eee32e457870d90234656d591e4",
   "instructionHash": "8a7735f48ca9a5a7172862d6a68f1bd352caf56fa2cab0b79db4f3a153ec2f3b",
   "kind": "skill",
@@ -284,24 +284,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:57:31.904Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.571Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain procedural language with no capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It has no workarounds for old model limits."
+        "reason": "The text uses plain instructions without capitals, role play or repeated emphatic rules. It avoids dated habits and references to past model generations."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description routes new reviews to coderabbit-review, which matches the body. The rule to ask only when a source is unresolved does not conflict with the rule to ask per finding only on request."
+        "reason": "No instruction conflicts with another or with the description. The routing to the review skill matches the description's stated scope."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short and pushes source-specific detail into referenced files that load only when needed. Nothing is filler or repeated."
+        "reason": "Detailed retrieval steps are pushed into linked reference files so the main text stays lean. Each section has a distinct job without filler."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as autofix or address CodeRabbit findings. The body adds specific rules on preserving review IDs, pagination and not starting replacement runs."
+        "reason": "The description names concrete triggers such as autofixing CodeRabbit findings. The procedure covers source resolution and avoiding a new paid review, which an agent would not infer alone."
       }
     }
   }

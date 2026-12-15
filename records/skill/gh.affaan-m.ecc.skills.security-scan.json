@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.security-scan",
   "name": "security-scan",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8100,
+    "installs": 8200,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It performs audits of instructions and code to find risks, which complements existing maintenance tasks."
+    "reason": "Shares the audit of agent instructions and configuration with the setup and audit capabilities, but adds a dedicated external scanner with graded reports and CI output."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 87.28,
+    "total": 87.29,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.78,
+        "points": 5.79,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill identifies security vulnerabilities and misconfigurations within a project's agent setup.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Scans the Claude Code configuration directory for security issues, misconfigurations and injection risks using the AgentShield tool, and can apply automatic fixes to some findings.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "1498985291fa5d38796f4888f2abddb2c9f722176c6bd0ae80f1ff06490a02c1",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "08c4c99c4a4da8525e9417f8bdbb8d49713d72ecfd0edd554c9ef61c66fa22c3",
   "kind": "skill",
   "frontmatterFields": [
@@ -354,27 +354,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/security-scan",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill lists clear activation triggers, such as setting up a project, changing settings or MCP configs, and periodic hygiene checks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear sequence of install, scan, output format and auto-fix commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes runnable command examples for scans, output formats, auto-fix, deep analysis and CI use."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names prerequisites and severity grades but does not state clearly what the scan cannot detect."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Auto-fix edits config files and the optional deep mode needs an API key, which goes beyond what a read-only scan requires."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:22.839Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.049Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Names a specific past model generation in a section heading and ties an optional deep analysis mode to it. Otherwise the text uses plain instructions without capitals, threats or role-play preambles."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, the scan table, the severity levels and the findings lists agree with each other on what gets checked and how it is graded."
+        "reason": "The scan paths, the scanned directory described in the description and the grading and findings sections agree. No instruction contradicts another."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The CLI flags, output format variants, GitHub Action YAML and links list are reference material that could move to a separate file, and the links section adds little."
+        "reason": "Several tables and long lists of checks and output formats add bulk that could sit in a separate reference file. The setup and fix steps are useful, but the grading and links sections are less needed up front."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "partly",
+        "reason": "The description names concrete triggers such as auditing a claude directory with hooks, MCP servers or agent definitions, which a task would match. The body mostly wraps an external command line tool, so the added know-how is modest."
       }
     }
   }

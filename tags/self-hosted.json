@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.artokun.comfyui-mcp.plugin",
@@ -8,11 +8,11 @@
       "owner": "artokun",
       "repo": "comfyui-mcp",
       "score": 46.62,
-      "stars": 1011,
+      "stars": 1010,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:24:25Z",
+      "pushedAt": "2026-12-15T21:39:01Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -37,11 +37,12 @@
         "video-generation",
         "wan"
       ],
-      "summary": "This tool provides a control plane for ComfyUI that enables users to manage image, video and audio generation through natural language commands. It includes an MCP server and sidebar agent to author workflows and edit live graphs.",
-      "fitReason": "It adds capabilities for generative media workflows and direct graph manipulation that fall outside the current automation and management features of the directory.",
+      "summary": "Local-first control plane for ComfyUI that generates images, video and audio, builds and runs workflows, and edits a live graph in plain language across several LLM providers.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds ComfyUI image, video and audio generation, a domain the CedarLoom capabilities do not cover, while sharing the idea of an agent that works inside a session."
     },
     {
       "id": "gh.openfabriq.openfabriq.packages.cli.plugin",
@@ -69,11 +70,12 @@
         "self-hosted",
         "software-factory"
       ],
-      "summary": "Openfabriq manages software development tasks by deploying agents to triage, implement, review, and fix issues within a repository. It provides automated workflows for software maintenance and pull request management.",
-      "fitReason": "It shares the ability to automate repository workflows including triage, implementation, and code review with the CedarLoom plugins.",
+      "summary": "Openfabriq is a plugin that sets up AI agents to triage, implement, review and fix issues in a GitHub repository. The agents are defined in readable files and run with Claude Code or OpenCode on a local machine or a team server.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares issue triage, implementation, review and fix work on GitHub repositories with CedarLoom, but adds agents defined in readable files that also run under OpenCode."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix",
@@ -81,8 +83,8 @@
       "name": "cix",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 67.91,
-      "stars": 31,
+      "score": 67.95,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -112,13 +114,13 @@
         "vector-search"
       ],
       "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -126,8 +128,8 @@
       "name": "cix-workspace",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 63.51,
-      "stars": 31,
+      "score": 63.55,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -157,13 +159,13 @@
         "vector-search"
       ],
       "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     },
     {
       "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-anydoc",
@@ -172,11 +174,11 @@
       "owner": "nanocoai",
       "repo": "nanoclaw",
       "score": 81.5,
-      "stars": 31278,
+      "stars": 31298,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:27:34Z",
+      "pushedAt": "2026-12-15T18:30:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -192,13 +194,13 @@
         "self-hosted"
       ],
       "summary": "Adds local conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV and text-based PDF files to Markdown inside NanoClaw agent containers, using a pinned Firecrawl AnyDoc CLI. It installs one container skill, updates the container image and checks the install with a test conversion.",
-      "fitReason": "It adds document conversion inside agent containers, which none of the listed capabilities cover, though it works alongside the repository setup and maintenance features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds document conversion inside agent containers, which none of the listed capabilities cover, though it works alongside the repository setup and maintenance features."
     },
     {
       "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-atomic-chat-tool",
@@ -207,11 +209,11 @@
       "owner": "nanocoai",
       "repo": "nanoclaw",
       "score": 74,
-      "stars": 31278,
+      "stars": 31298,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:27:34Z",
+      "pushedAt": "2026-12-15T18:30:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -227,13 +229,13 @@
         "self-hosted"
       ],
       "summary": "Adds a stdio MCP server that lets the container agent call models served by the Atomic Chat desktop app through its local OpenAI-compatible API. It also wires up registration, env forwarding and log lines in the agent-runner and host code.",
-      "fitReason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.fill-translations",
@@ -242,7 +244,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 82.85,
-      "stars": 46613,
+      "stars": 46635,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -262,13 +264,13 @@
         "typescript"
       ],
       "summary": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
-      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
@@ -277,7 +279,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 83,
-      "stars": 46613,
+      "stars": 46635,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -297,13 +299,13 @@
         "typescript"
       ],
       "summary": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
-      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
     }
   ]
 }

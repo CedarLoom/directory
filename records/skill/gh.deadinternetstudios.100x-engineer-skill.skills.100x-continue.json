@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-continue",
   "name": "100x-continue",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T21:16:32Z",
+    "pushedAt": "2026-12-15T21:55:48Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 7000,
-    "starTrend": 0.16,
+    "stars": 7300,
+    "starTrend": 0.31,
     "starsGained30d": 0,
     "adoption": 530,
     "sentiment": 0.6,
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 890,
+    "installs": 910,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -93,18 +93,18 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 79.35,
+    "total": 79.44,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.87,
+        "points": 2.9,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.48,
+        "points": 9.54,
         "max": 10
       },
       {
@@ -200,7 +200,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -209,7 +209,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -235,7 +235,7 @@
     "sourceHash": "819c338b039ad5fe71942831cd38d80d62ba6d53a0d5f8fe5ba88d21d4004191",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "09aefcb502e00eb500818ca362036ba99d082f98",
   "instructionHash": "e4e6091742b4151c88bf752295e1d45ad598ba7bd3784ca4c6b95dbd55ffbb7a",
   "kind": "skill",
@@ -314,23 +314,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:10.149Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "It gives plain procedural steps without role-play, capitals, threats or step-by-step crutches. Its few hard limits are stated as ordinary sentences about the tool's behaviour."
+        "reason": "Plain instructions with no shouted capitals, repeated MUST, role-play preamble or step by step crutches. Nothing works around limits that past model generations had."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The mockup exception in step 4 matches the opening note and the Next line rule in step 5. The FINISHED and NOT FINISHED branches in step 2 keep the init and log rules in step 3 from clashing."
+        "answer": "partly",
+        "reason": "Step 2 says never run init because it would start a second run, yet it tells the owner to run init fresh for a finished run. The other steps agree with each other and with the description."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Step 4 packs many mode-specific branches and cross-references into one long paragraph that could sit in separate files. The voice rule and the reply format add some reference weight the agent reads on every run."
+        "reason": "The compatibility field carries install and download detail the agent never needs while resuming. The mode branches in step 4 are long and could move to separate files read only when needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names the slash command and the resume phrases a task would match, including the watchdog trigger. It gives a resume procedure tied to the 100x suite that an agent would not follow as well unaided."
       }
     }
   }

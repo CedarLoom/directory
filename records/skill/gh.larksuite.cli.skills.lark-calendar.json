@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.larksuite.cli.skills.lark-calendar",
   "name": "lark-calendar",
   "links": {
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 88,
     "parts": [
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -189,7 +189,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -216,7 +216,7 @@
     "sourceHash": "be7de52caa1790dab04b4624c6177adce89f4143e78da03e297ee38183d61e2a",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "0f39e8db1834d921a373b13177069d859196b527cbd76fa87f075d500488ae90",
   "kind": "skill",
@@ -419,23 +419,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:40:59.555Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.533Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "no",
+        "reason": "Relies on capitalised CRITICAL and repeated MUST plus strong prohibitions such as never and forbidden. This dated emphasis style suits older models and current models need plain guidance instead."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The identity, freebusy versus suggestion, and room rules agree with each other and with the description. No instruction found conflicts with another."
+        "answer": "partly",
+        "reason": "Sections are mostly coherent. A tension exists between the rule against re-querying after writes and the recurring-event rule demanding confirmation before acting."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Routing tables and rules are repeated across several sections, and the shortcut list is restated in full detail. Much of the reference material could sit in separate files loaded only when needed."
+        "reason": "The file is very long with tables, many cross links and repeated rules on rooms and time handling. Much reference material could move to separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like viewing schedules, creating meetings and booking rooms that a task would match. It also adds Lark-specific procedures such as identity choice, recurring-event scope and freebusy versus suggestion."
+        "reason": "The description names concrete triggers such as viewing schedules and booking rooms in plain words. It adds specific knowledge like recurring event scope, share links versus applinks and room booking constraints."
       }
     }
   }

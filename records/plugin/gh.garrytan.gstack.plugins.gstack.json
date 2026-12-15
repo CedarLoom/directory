@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.garrytan.gstack.plugins.gstack",
   "name": "gstack",
   "links": {
@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:26:39Z",
+    "pushedAt": "2026-12-15T21:58:18Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.111.2.0",
-      "date": "2026-12-13"
+      "tag": "v1.111.7.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "7daaf304a0878f1df07f32cf46af02e2c8330604"
+    "headSha": "694b1771f249b2a0777e42cd5afa33276bb21118"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/19957?u=d95c4a92ff27aea2b16949b1a31b434c61b64453&v=4",
   "itemLastCommit": "2026-12-03",
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 32,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -80,7 +80,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 84,
     "parts": [
@@ -172,7 +172,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -181,7 +181,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -201,37 +201,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin installs and verifies the gstack toolset for Claude Code by managing binary dependencies and linking local skills.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "This plugin installs the gstack toolkit for Claude Code. A session start check reports whether its compiled tools and linked skills are in place, and an installer command clones gstack into the user skills folder and runs its setup.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "473b3f42f092ec49cc8cfc302b3c31d3c2b5e1256f6e53ecc8ad4467ebed2b05",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:49.744Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.473Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain steps, but it leans on repeated Always and never wording and heavy guardrail emphasis that current models would follow with far less insistence."
+        "reason": "Mostly plain imperative steps without shouting or role play. Still leans on repeated Always and never rules and a long defensive shell preamble that current models would not need."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps agree on the state root, clearing of plugin variables and install directory handling. No conflicting rules were found."
+        "answer": "partly",
+        "reason": "Steps agree on the state root and install location. However Step 1 promises a bun version check that the shell script never performs."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The same long directory resolution function is pasted five times across the steps. That repetition wastes context and could be defined once."
+        "reason": "The same resolve function is pasted four times in full making the file very long. Much of this shell boilerplate could live in one helper file read only when needed."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "This is a single command with one clear purpose of installing or repairing gstack, and its description says when to use it."
+        "reason": "This is a single command with one clear purpose of installing or repairing gstack and its description says so. It does not overlap with other parts of the plugin shown here."
       }
     }
   },
-  "ratedCommit": "7daaf304a0878f1df07f32cf46af02e2c8330604",
+  "ratedCommit": "694b1771f249b2a0777e42cd5afa33276bb21118",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.1",
@@ -261,7 +261,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

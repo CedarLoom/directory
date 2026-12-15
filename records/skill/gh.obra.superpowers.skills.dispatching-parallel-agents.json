@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.obra.superpowers.skills.dispatching-parallel-agents",
   "name": "dispatching-parallel-agents",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T00:33:23Z",
+    "pushedAt": "2026-12-15T22:05:07Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 94.5,
     "parts": [
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -226,7 +226,7 @@
     "sourceHash": "48ac6f439a22e20ba4cb257bc7d832c5aec64ef44cbac4df7d6b1c2ca8b0a3ff",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "273cf1a49df67299c61a97a0d1838039ee3db63a8ef10824de7a5ddcf90864df",
   "kind": "skill",
@@ -296,23 +296,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:30:32.900Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.048Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain instructions, but it leans on capitalised emphasis like Do NOT and never in places. The rest reads as current guidance without dated model-era habits."
+        "reason": "Several instructions are written in capitals, such as Do NOT just increase timeouts and Do NOT change production code. Current models need only plain guidance on scope and constraints."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The description suggests two or more independent tasks, but the When to Use section requires three or more test files. That mismatch could confuse the agent about when to dispatch."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The When to Use and When NOT to use sections overlap, and Verification repeats Review and Integrate. The sample session and graph add length that could sit in a separate file."
+        "answer": "no",
+        "reason": "The When NOT to Use section repeats the earlier Don't use list, and the Verification section repeats the Review steps. The long session example and the diagram add bulk that could sit in a separate file."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description has concrete trigger wording an agent would match. Much of the body, such as writing focused prompts and reviewing returned results, is general practice rather than specific knowledge."
+        "reason": "The description names a clear trigger about independent tasks that a request could match. Much of the body restates general delegation practice, though the dispatch and prompt structure add some specific procedure."
       }
     }
   }

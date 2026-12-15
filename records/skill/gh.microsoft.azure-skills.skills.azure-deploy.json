@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-deploy",
   "name": "azure-deploy",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-02",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 890000,
+    "installs": 900000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -192,7 +192,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,8 +219,8 @@
     "sourceHash": "47827ed4c902eff702be7e362010cc7ed28ce9c0047d099eab66a86b3f472fb1",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "5f2aa29b180805553bc8fbd50e00590e8b8ee575d588530404465fdef70784e5",
   "kind": "skill",
   "frontmatterFields": [
@@ -276,7 +276,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-deploy",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -307,24 +307,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:41.256Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.062Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The text relies on capitalized warnings, repeated MUST and NEVER style rules, STOP banners and FORBIDDEN language, which are dated habits for current models."
+        "reason": "Relies on capitalised MUST, NEVER, FORBIDDEN and STOP warnings that current models do not need. It also repeats emphatic DO NOT phrasing throughout."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The prerequisite chain, status rules, scope and step order agree with each other and with the description."
+        "answer": "partly",
+        "reason": "Mostly aligned with the description and prerequisites. However, step 4 runs azd provision while the scope rule limits the skill to execution only."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The prerequisite requirement is repeated in several places and the description and trigger lists are long, though the core procedure is useful."
+        "reason": "The prerequisite checks are repeated in several places, and long tables and lists of tools and references fill the file. Some of this could move into separate files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description gives concrete trigger phrases and the skill adds a specific Azure deployment procedure with prerequisite gating, RBAC checks and error recovery."
+        "reason": "The description lists concrete trigger phrases and names the prerequisite artifacts. It adds repo specific steps such as the validation proof check and the RBAC propagation wait."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.slackapi.slack-skills-plugin.skills.slack-cli",
   "name": "slack-cli",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:16Z",
+    "pushedAt": "2026-12-15T10:06:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "headSha": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-12-07",
@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 3700,
+    "installs": 3800,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill provides specialized command line operations for Slack developers that fall outside the automated agent repository and workflow management tasks."
+    "reason": "Adds Slack CLI commands for app setup, workspace login, Web API calls and docs search, which the plugin's GitHub and repository workflow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 68.6,
+    "total": 68.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.74,
+        "points": 4.78,
         "max": 10
       },
       {
@@ -186,21 +186,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill enables coding agents to interact with the Slack command line interface for managing applications, workspaces, and web API methods.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent through the Slack CLI in the terminal to create, run and manage Slack apps, log in to workspaces, deploy, call Web API methods and search Slack developer docs.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "e2d171b963876b684d97a866f6c8f353c384a4e2d64c12c0e224e0984cb62e72",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef",
   "instructionHash": "27d87def13062066f14db64601f3e493ce2d66643c5126784fa32d1ce78104f7",
   "kind": "skill",
   "frontmatterFields": [
@@ -314,32 +339,55 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/slack-cli",
-    "commit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "commit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text explicitly lists scenarios like logging in, switching workspaces, running apps locally, or searching developer documentation."
+        "reason": "The description names specific triggers such as logging in, running locally, deploying, editing the manifest and calling Web API methods."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the guide details a specific procedure for binary detection, command discovery, documentation searching, API calls, and authentication."
+        "reason": "The skill gives numbered steps for detecting the CLI, discovering commands, searching docs, calling the API and handling authentication."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the guide provides clear bash and PowerShell code snippets for tool setup and usage examples for CLI commands."
+        "reason": "It includes sample commands for a Web API call with key value parameters and for a docs search with output flags."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it warns about CLI versions, path discovery issues, and the necessity of running help commands to verify flag syntax."
+        "answer": "partly",
+        "reason": "It sets some boundaries, such as asking before any install script runs and treating auth per team, but it does not list its risks in full."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs shell commands and can fetch a remote install script, but it runs that script only after the developer consents."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Uses emphatic capitals such as NOT and STOP and a red flags table of rationalizations. The ticket login flow works around limits that current models may not have."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "it instructs the agent to ask for developer consent before running external installation scripts and restricts activity to CLI commands."
+        "reason": "Steps agree with each other and with the description as far as it reads. Install, login and run rules are stated the same way across sections."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the length goes to a rationalization table, sample output and Windows probe variants that could sit in a separate file. The core commands and the enterprise workspace prompt earn their place."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete triggers such as slack run, slack login and slack api that a task would match. It adds a ticket based login flow and enterprise workspace grant handling that an agent would not apply well unaided."
       }
     }
   }

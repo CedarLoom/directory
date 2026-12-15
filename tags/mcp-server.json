@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.artokun.comfyui-mcp.plugin",
@@ -8,11 +8,11 @@
       "owner": "artokun",
       "repo": "comfyui-mcp",
       "score": 46.62,
-      "stars": 1011,
+      "stars": 1010,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:24:25Z",
+      "pushedAt": "2026-12-15T21:39:01Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -37,11 +37,12 @@
         "video-generation",
         "wan"
       ],
-      "summary": "This tool provides a control plane for ComfyUI that enables users to manage image, video and audio generation through natural language commands. It includes an MCP server and sidebar agent to author workflows and edit live graphs.",
-      "fitReason": "It adds capabilities for generative media workflows and direct graph manipulation that fall outside the current automation and management features of the directory.",
+      "summary": "Local-first control plane for ComfyUI that generates images, video and audio, builds and runs workflows, and edits a live graph in plain language across several LLM providers.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds ComfyUI image, video and audio generation, a domain the CedarLoom capabilities do not cover, while sharing the idea of an agent that works inside a session."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp",
@@ -50,11 +51,11 @@
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
       "score": 78.32,
-      "stars": 63627,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": true,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -67,12 +68,13 @@
         "mcp-server",
         "puppeteer"
       ],
-      "summary": "This tool connects AI agents to a browser to enable automated testing, debugging and performance analysis through the Model Context Protocol.",
-      "fitReason": "It provides a dedicated interface for browser interaction which is not covered by existing CedarLoom workflow management tools.",
+      "summary": "Lets a coding agent control and inspect a live Chrome browser over MCP, with performance traces, network and console checks, screenshots and automation. Usage statistics are on by default and can be switched off.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds browser control, inspection and performance analysis that CedarLoom's workflow, review and GitHub steps do not cover."
     },
     {
       "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
@@ -81,7 +83,7 @@
       "owner": "cocoindex-io",
       "repo": "cocoindex-code",
       "score": 86.88,
-      "stars": 3009,
+      "stars": 3014,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -110,12 +112,13 @@
         "rust",
         "tree-sitter"
       ],
-      "summary": "CocoIndex Code provides an abstract syntax tree based semantic search engine for codebases to improve agent retrieval efficiency.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.conorluddy.xclaude-plugin._.xclaude-plugin",
@@ -152,11 +155,12 @@
         "xcode",
         "xcodebuild"
       ],
-      "summary": "This plugin provides modular tools for managing iOS development workflows, including building, testing, and UI automation within Xcode and the iOS Simulator.",
-      "fitReason": "It adds specialized tools for interacting with Apple developer environments that are not part of the core plugin set.",
+      "summary": "xClaude Plugin is a deprecated Claude Code plugin that groups iOS build, simulator, UI automation and testing tools into eight modular MCP servers, so users can enable only the ones they need. The author no longer maintains it.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares the Claude Code plugin format with CedarLoom but adds iOS build, simulator and UI tooling that CedarLoom does not cover."
     },
     {
       "id": "gh.el4cteo.fast-anything._.fast-anything",
@@ -165,7 +169,7 @@
       "owner": "EL4CTEO",
       "repo": "fast-anything",
       "score": 81.52,
-      "stars": 7568,
+      "stars": 7631,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -194,12 +198,13 @@
         "rust",
         "typescript"
       ],
-      "summary": "Fast Anything profiles slow software commands, tests potential optimizations in isolated copies and reports performance improvements and memory costs.",
-      "fitReason": "This tool offers performance profiling and benchmarking capabilities to identify and validate code optimizations before they are applied.",
+      "summary": "Profiles a slow command, tests code changes in a private copy and reports the measured time saved and memory cost, with a diff to review. Offers a CLI, an MCP server and agent integration across many languages.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds measured performance profiling and code tuning that the working rules and review flow do not cover, and it can run alongside them through its MCP server."
     },
     {
       "id": "gh.guinacio.claude-image-gen._.media-pipeline",
@@ -207,8 +212,8 @@
       "name": "media-pipeline",
       "owner": "guinacio",
       "repo": "claude-image-gen",
-      "score": 82.6,
-      "stars": 84,
+      "score": 82.62,
+      "stars": 85,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -223,11 +228,12 @@
         "claude-skills",
         "mcp-server"
       ],
-      "summary": "This plugin enables image generation within Claude Code by integrating Google Gemini and OpenAI models. It supports various aspect ratios, reference images, and inpainting features through a CLI or an MCP server.",
-      "fitReason": "This plugin adds external AI image generation capabilities to the Claude Code environment.",
+      "summary": "Generates images from text prompts using Google Gemini or OpenAI models, offered as a Claude Code skill with a CLI and an MCP server that save files to a configured output folder.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds image generation as its own capability, sharing only plugin packaging and an MCP server setup with the listed workflow tools."
     },
     {
       "id": "gh.manavarya09.design-extract._.designlang",
@@ -236,7 +242,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 85.54,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -265,11 +271,12 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "Designlang extracts design system tokens and configuration files from live websites for use in AI coding agents and development workflows.",
-      "fitReason": "It provides automated analysis of design tokens, brand consistency, and UI fidelity to assist agents in generating on-brand components.",
+      "summary": "designlang is a command line tool that reads a live website's design system and turns it into design tokens, Tailwind and shadcn themes, Figma variables and an MCP server so AI coding agents can build on-brand UI.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares little with CedarLoom, since it extracts design tokens from websites rather than managing agent rules, branches, pull requests or watcher tasks."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code",
@@ -278,11 +285,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 70.9,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -307,12 +314,13 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "The plugin manages large tool outputs for coding agents by keeping full data in a local database and sending only the relevant portions to the context window.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "summary": "Local plugin for 11 coding agents that keeps large tool output in a sandbox and SQLite index, so only the part the agent asks for enters its context window. Usage data stays on the machine.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.mosofin.mosofin-llm-plugin._.mosofin",
@@ -345,11 +353,12 @@
         "oauth",
         "quickbooks"
       ],
-      "summary": "MosoFin is an MCP server that provides read-only access to financial and business data through your AI assistant.",
-      "fitReason": "This tool allows you to query, analyze, and manage automated workflows for financial records using specialized skills.",
+      "summary": "MosoFin connects an AI assistant to the owner's financial data through a remote MCP server. Access is read-only and limited to one confirmed workspace, with skills for queries, connections and saved workflows.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds read-only access to external accounting data through a remote MCP server, which CedarLoom does not cover, alongside its repository workflow and session rules."
     },
     {
       "id": "gh.nostrband.servicegraph._.servicegraph",
@@ -378,11 +387,12 @@
         "openapi",
         "seo-backlinks"
       ],
-      "summary": "ServiceGraph provides a collection of agent skills to query and filter structured business datasets including service firms, product directories, and newsletters.",
-      "fitReason": "It adds specialized data retrieval capabilities for business research and lead generation that do not overlap with the standard repository maintenance tasks of CedarLoom.",
+      "summary": "ServiceGraph Agent Skills give an agent a generic way to discover ServiceGraph business datasets, filter and rank them, and unlock contact and metric detail with credits. Extra skills target agency and product directory searches for founders.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds lookup of external business datasets for founders, which the CedarLoom plugin's own rules, review, release and maintenance capabilities do not cover."
     },
     {
       "id": "gh.ryze-ai-adgent.marketing-engineering-skills._.marketing-engineering-skills",
@@ -390,8 +400,8 @@
       "name": "marketing-engineering-skills",
       "owner": "Ryze-AI-Adgent",
       "repo": "marketing-engineering-skills",
-      "score": 75.87,
-      "stars": 9307,
+      "score": 75.89,
+      "stars": 9420,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -418,11 +428,12 @@
         "meta-ads-mcp",
         "seo"
       ],
-      "summary": "This plugin provides forty-nine automated skills for analyzing advertising campaigns, SEO performance and search engine visibility.",
-      "fitReason": "Skills or commands for planning and review.",
+      "summary": "Bundles 49 marketing skills for Claude that analyse ad and SEO data from exports or a connected account, using written thresholds and fixed-format reports across Google, Meta, TikTok and other platforms, plus AI visibility.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning and review."
     },
     {
       "id": "gh.timescale.pg-aiguide._.pg",
@@ -431,7 +442,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 79.1,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -457,10 +468,10 @@
         "skills"
       ],
       "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep._.aris",
@@ -468,12 +479,12 @@
       "name": "aris",
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
-      "score": 54.21,
-      "stars": 20857,
+      "score": 54.14,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -498,12 +509,13 @@
         "paper-writing",
         "research-automation"
       ],
-      "summary": "ARIS is a collection of Markdown-based workflows for automating research tasks and experiment management across various artificial intelligence agents. It uses cross-model review loops to oversee autonomous code execution and research project tasks.",
-      "fitReason": "Skills or commands for planning and review.",
+      "summary": "ARIS is a set of plain text skills for autonomous machine learning research, covering cross-model review loops, idea discovery and experiment automation. It runs with Claude Code, Codex, OpenClaw or other LLM agents without a framework.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning and review."
     },
     {
       "id": "gh.bytebase.dbhub.skills.dbhub",
@@ -512,11 +524,11 @@
       "owner": "bytebase",
       "repo": "dbhub",
       "score": 74,
-      "stars": 4136,
+      "stars": 4147,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-10T16:24:31Z",
+      "pushedAt": "2026-12-15T14:14:21Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -542,13 +554,13 @@
         "sqlserver"
       ],
       "summary": "Guide for querying databases through the DBHub MCP server. It sets an explore first routine that inspects schemas, tables and columns before running SQL through its object search and SQL execution tools.",
-      "fitReason": "Adds database querying guidance for an MCP server, a capability outside the plugin's session rules, change classification and GitHub workflow tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds database querying guidance for an MCP server, a capability outside the plugin's session rules, change classification and GitHub workflow tools."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp.skills.a11y-debugging",
@@ -556,12 +568,12 @@
       "name": "a11y-debugging",
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
-      "score": 85.24,
-      "stars": 63627,
+      "score": 85.27,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -575,13 +587,13 @@
         "puppeteer"
       ],
       "summary": "Accessibility debugging skill that drives Chrome DevTools MCP to run Lighthouse audits, read browser issues, check headings, labels, focus order, keyboard navigation, tap target sizes and color contrast.",
-      "fitReason": "Shares the audit and check flow of the Directory's review and maintenance passes, but adds browser-driven accessibility testing that CedarLoom does not perform itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the audit and check flow of the Directory's review and maintenance passes, but adds browser-driven accessibility testing that CedarLoom does not perform itself."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp.skills.chrome-devtools",
@@ -590,11 +602,11 @@
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
       "score": 76.18,
-      "stars": 63627,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -608,13 +620,13 @@
         "puppeteer"
       ],
       "summary": "Guides an agent to debug web pages, automate browser actions, analyze performance and inspect network requests through the Chrome DevTools MCP server. It covers page targeting, element snapshots and extension testing.",
-      "fitReason": "Drives a live browser through an MCP server for debugging and automation, a task the Directory's session, repository and release capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Drives a live browser through an MCP server for debugging and automation, a task the Directory's session, repository and release capabilities do not cover."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp.skills.chrome-devtools-cli",
@@ -623,11 +635,11 @@
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
       "score": 83.17,
-      "stars": 63627,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -641,13 +653,13 @@
         "puppeteer"
       ],
       "summary": "Chrome DevTools CLI skill for driving the browser from the terminal. It covers page listing, snapshots, clicks, form fills, navigation, emulation, performance traces, heap snapshots and network inspection.",
-      "fitReason": "Shares the browser automation and DevTools debugging ground of the Directory's capabilities, but it is a standalone CLI reference rather than a workflow or agent orchestration layer.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the browser automation and DevTools debugging ground of the Directory's capabilities, but it is a standalone CLI reference rather than a workflow or agent orchestration layer."
     },
     {
       "id": "gh.el4cteo.fast-anything.skills.fast-anything",
@@ -655,8 +667,8 @@
       "name": "fast-anything",
       "owner": "EL4CTEO",
       "repo": "fast-anything",
-      "score": 72.69,
-      "stars": 7568,
+      "score": 72.75,
+      "stars": 7631,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -685,14 +697,14 @@
         "rust",
         "typescript"
       ],
-      "summary": "Fast-anything profiles applications to identify performance bottlenecks and evaluate potential optimizations.",
-      "fitReason": "This skill provides specialized diagnostic and profiling capabilities that enhance the automated maintenance and audit features of the base plugin.",
+      "summary": "Profiles a slow project in any language to find its bottleneck, then tests optimization strategies in a private workspace and checks that outputs still match before any edit is made.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds performance profiling and measured optimization experiments that CedarLoom lacks, though it shares the idea of verifying changes in a separate workspace before they land."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.animated-infographic",
@@ -700,8 +712,8 @@
       "name": "animated-infographic",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 81,
-      "stars": 3101,
+      "score": 81.35,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -730,14 +742,14 @@
         "threejs",
         "video-generation"
       ],
-      "summary": "This skill guides the creation of sequenced animated infographics with layered icons, counters, and flow connectors using Remotion.",
-      "fitReason": "It provides a structured approach for animating static visual layouts to ensure they maintain clear hierarchy and timing.",
+      "summary": "Teaches the agent to design a static infographic with icons, key numbers and connectors, then animate its elements in a staggered sequence using Remotion.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds motion graphics craft for animated infographics, which the plugin's workflow and GitHub capabilities do not cover, and it points heavy charts to a separate chart-animation skill."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.animation-principles",
@@ -745,8 +757,8 @@
       "name": "animation-principles",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 70.16,
-      "stars": 3101,
+      "score": 70.51,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -775,14 +787,14 @@
         "threejs",
         "video-generation"
       ],
-      "summary": "This skill provides a conceptual framework for defining natural motion, offering guidance on timing, easing curves, rhythm, and physics-based movement principles.",
-      "fitReason": "It supplies non-technical design logic and decision-making parameters that can inform the implementation details generated by other coding agent tools.",
+      "summary": "Teaches the agent how to choose timing, easing, stagger and spring settings for motion, independent of any tool, and gives concrete numbers for durations and curves. It also covers diagnosing motion that feels stiff, floaty or robotic.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds animation timing and easing knowledge that the Directory's workflow, review and repository setup tools do not provide on their own."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.chart-animation",
@@ -790,8 +802,8 @@
       "name": "chart-animation",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 80.94,
-      "stars": 3101,
+      "score": 81.29,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -821,13 +833,13 @@
         "video-generation"
       ],
       "summary": "Teaches a coding agent to build data-driven motion graphics such as bar chart races, number counters and animated line reveals. It drives each value from the current video frame and batch-renders one template across many datasets.",
-      "fitReason": "Adds a data-video craft guide for animated charts, a niche the plugin's session rules and build flow do not cover beside its change workflow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a data-video craft guide for animated charts, a niche the plugin's session rules and build flow do not cover beside its change workflow."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.explainer-video",
@@ -835,8 +847,8 @@
       "name": "explainer-video",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 81.01,
-      "stars": 3101,
+      "score": 81.26,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -865,14 +877,14 @@
         "threejs",
         "video-generation"
       ],
-      "summary": "This skill guides an agent to produce 30 to 90 second narrated explainer videos by managing a pipeline that includes scripting, storyboarding, scene building and editing.",
-      "fitReason": "This item adds specialized logic for audiovisual storytelling to the agent's workflow by integrating narrative structure with kinetic design.",
+      "summary": "Guides an agent through a 30 to 90 second narrated explainer video, from script and storyboard through scene build, narration and captions, edit and polish.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the listed ones and adds a creative video pipeline that the directory's workflow, repository and watcher tools do not cover."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.javascript-animation",
@@ -880,8 +892,8 @@
       "name": "javascript-animation",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 77.42,
-      "stars": 3101,
+      "score": 77.78,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -911,13 +923,13 @@
         "video-generation"
       ],
       "summary": "Makes short animated films where every frame is computed in code on an HTML canvas, with no image assets, then renders the page to MP4 and checks the result by seeking frames in a headless browser.",
-      "fitReason": "Shares the build, render and self-check habits of the Directory's own flow but adds a creative workflow for drawing animated films on a canvas.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, render and self-check habits of the Directory's own flow but adds a creative workflow for drawing animated films on a canvas."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.lower-thirds",
@@ -925,8 +937,8 @@
       "name": "lower-thirds",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 81,
-      "stars": 3101,
+      "score": 81.25,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -956,13 +968,13 @@
         "video-generation"
       ],
       "summary": "Teaches the agent to build animated lower thirds and broadcast overlays as transparent WebM or ProRes 4444 video, drawn frame by frame on a canvas and checked with a render script. Covers name straps, corner bugs and stream overlays for OBS, browsers and video editors.",
-      "fitReason": "It adds motion graphics video creation, which none of the session, review or repository maintenance capabilities cover, alongside the plugin's own flows.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds motion graphics video creation, which none of the session, review or repository maintenance capabilities cover, alongside the plugin's own flows."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.motion-art-direction",
@@ -970,10 +982,10 @@
       "name": "motion-art-direction",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 73.19,
-      "stars": 3101,
+      "score": 73.54,
+      "stars": 3172,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T00:18:51Z",
       "archived": false,
@@ -1000,8 +1012,6 @@
         "threejs",
         "video-generation"
       ],
-      "summary": "This skill provides a framework for defining motion languages, tone, pacing, and hierarchy to guide creative decisions before animating video content.",
-      "fitReason": "This skill adds a high-level creative judgment layer that governs how other animation skills and tools should be applied to maintain stylistic consistency.",
       "agents": [
         "claude-code",
         "codex",
@@ -1015,8 +1025,8 @@
       "name": "remotion-video",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 84.07,
-      "stars": 3101,
+      "score": 84.32,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1045,14 +1055,14 @@
         "threejs",
         "video-generation"
       ],
-      "summary": "This skill allows the agent to create data-driven motion graphics and render video files using the Remotion React framework.",
-      "fitReason": "This tool adds capabilities for programmatic video generation and animation to the agent toolkit.",
+      "summary": "Teaches a coding agent to build React video compositions with Remotion, covering frame-driven animation, timelines, parametric props, beat sync and headless rendering to MP4, GIF or WebM files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a reusable skill for programmatic video in React, a domain that none of the plugin's session, review, repository or maintenance capabilities cover."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.repo-launch-video",
@@ -1060,8 +1070,8 @@
       "name": "repo-launch-video",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 74.99,
-      "stars": 3101,
+      "score": 75.35,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1091,13 +1101,13 @@
         "video-generation"
       ],
       "summary": "Makes a 15 to 30 second launch or release video for a software project from its own repository, showing its real code and output on one moving stage, then renders an MP4 and a GIF for the README.",
-      "fitReason": "Adds a specialised video production workflow for repositories, which none of the session rules, review, release or watcher features cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a specialised video production workflow for repositories, which none of the session rules, review, release or watcher features cover."
     },
     {
       "id": "gh.iart-ai.motion-skills.skills.talking-head-b-roll",
@@ -1105,8 +1115,8 @@
       "name": "talking-head-b-roll",
       "owner": "iart-ai",
       "repo": "motion-skills",
-      "score": 80.19,
-      "stars": 3101,
+      "score": 80.55,
+      "stars": 3172,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1136,13 +1146,60 @@
         "video-generation"
       ],
       "summary": "Adds b-roll motion graphics to a talking-head recording by deciding line by line when the speaker stays on screen, gets a transparent overlay, or is covered by a full-frame graphic drawn in JavaScript on a canvas.",
-      "fitReason": "Shares no capability with the plugin's coding workflow; it adds video transcription, timed motion graphics and MP4 rendering beside it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares no capability with the plugin's coding workflow; it adds video transcription, timed motion graphics and MP4 rendering beside it."
+    },
+    {
+      "id": "gh.kajisho5.ffmpeg-skill.skills.ffmpeg-skill",
+      "kind": "skill",
+      "name": "ffmpeg-skill",
+      "owner": "kajisho5",
+      "repo": "ffmpeg-skill",
+      "score": 85,
+      "stars": 16981,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-12T12:51:23Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "summary": "Edits video and audio with local FFmpeg tools, covering cuts, joins, captions, reframing, loudness, HDR to SDR and platform exports, and checks each output. It runs on Python 3 with no cloud service.",
+      "hotChange24h": 6,
+      "hotRank": 357,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a local video and audio editing toolset that the plugin does not cover, sharing only the habit of verifying output before reporting it."
     },
     {
       "id": "gh.komako-workshop.stringers.skills.stringers",
@@ -1150,12 +1207,12 @@
       "name": "stringers",
       "owner": "komako-workshop",
       "repo": "stringers",
-      "score": 72.96,
-      "stars": 1241,
+      "score": 73.32,
+      "stars": 1355,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:31:38Z",
+      "pushedAt": "2026-12-15T01:59:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1180,14 +1237,14 @@
         "react-native",
         "swiftui"
       ],
-      "summary": "Stringers provides resources and research for indie mobile app development, covering design, animations, onboarding, marketing, and store listing optimization.",
-      "fitReason": "This tool adds a specialized library for app lifecycle tasks ranging from initial market research and UI design to App Store pre-flight checks and advertising strategy.",
+      "summary": "Stringers is a toolbox for indie mobile app builders. It offers UI style specs, 60fps motion examples, onboarding and paywall teardowns, ad and app store listing research, a read-only App Store submission scanner, and live market data on apps and niches.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds mobile design, store listing, paywall and market research material beside the plugin's workflow, governance and repository setup capabilities, with little direct overlap."
     },
     {
       "id": "gh.manavarya09.design-extract.skills.extract-design",
@@ -1196,7 +1253,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 86.01,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1226,13 +1283,13 @@
         "web-scraping"
       ],
       "summary": "Extracts the design language of any website URL into eight output files, including design tokens, Tailwind and shadcn themes, and a Figma variables file, plus a WCAG accessibility score.",
-      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
@@ -1241,11 +1298,11 @@
       "owner": "mcp-use",
       "repo": "mcp-use",
       "score": 74,
-      "stars": 11074,
+      "stars": 11077,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:04Z",
+      "pushedAt": "2026-12-15T18:26:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1271,13 +1328,13 @@
         "skills"
       ],
       "summary": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
-      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -1285,12 +1342,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 69.7,
-      "stars": 40164,
+      "score": 69.8,
+      "stars": 41107,
       "licenseClass": "source-available",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1316,13 +1373,13 @@
         "zed-extension"
       ],
       "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
-      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -1331,11 +1388,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.43,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1361,13 +1418,13 @@
         "zed-extension"
       ],
       "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
-      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -1376,11 +1433,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.5,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1406,13 +1463,13 @@
         "zed-extension"
       ],
       "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
-      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-consultancy",
@@ -1442,13 +1499,13 @@
         "seo-backlinks"
       ],
       "summary": "Finds, shortlists and enriches US AI, ML and data consulting firms by querying a paid firm catalog, with contact details unlocked for credits on a 30-day basis.",
-      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-directories",
@@ -1478,13 +1535,13 @@
         "seo-backlinks"
       ],
       "summary": "find-ai-directories is a skill that uses the ServiceGraph API to find and rank directories where an AI tool, agent or agent skill can be submitted for backlinks and discovery. It ranks results by Domain Rating for free and unlocks submission notes and traffic for a credit cost.",
-      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.fill-translations",
@@ -1493,7 +1550,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 82.85,
-      "stars": 46613,
+      "stars": 46635,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1513,13 +1570,13 @@
         "typescript"
       ],
       "summary": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
-      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
@@ -1528,7 +1585,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 83,
-      "stars": 46613,
+      "stars": 46635,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1548,13 +1605,13 @@
         "typescript"
       ],
       "summary": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
-      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -1563,7 +1620,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 73.26,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1589,13 +1646,13 @@
         "skills"
       ],
       "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -1604,7 +1661,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 74,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1630,13 +1687,50 @@
         "skills"
       ],
       "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
+    },
+    {
+      "id": "gh.tripo-developer.tripo-studio-mcp.skills.tripo-studio-mcp",
+      "kind": "skill",
+      "name": "tripo-studio-mcp",
+      "owner": "tripo-developer",
+      "repo": "tripo-studio-mcp",
+      "score": 63.36,
+      "stars": 59,
+      "licenseClass": "none",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-12T12:33:11Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "image-to-3d",
+        "low-poly",
+        "mcp",
+        "mcp-server",
+        "mesh-segmentation",
+        "retopology",
+        "text-to-3d",
+        "tripo3d",
+        "uv-unwrapping"
+      ],
+      "summary": "Lets an AI agent use the connected Tripo Studio server to create, edit, rig, animate, import, export and track 3D model tasks from text or images.",
+      "hotChange24h": 6,
+      "hotRank": 360,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It drives an external 3D modeling service and follows its task status, which none of the repository and agent workflow capabilities cover."
     },
     {
       "id": "gh.uizze.uizze.skills.anti-ui-slop",
@@ -1645,7 +1739,7 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 72.85,
-      "stars": 407,
+      "stars": 409,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1675,13 +1769,13 @@
         "web-design"
       ],
       "summary": "Guides coding agents to build product-specific web and iOS interfaces by grounding them in real screens, defining a design contract, covering required states and running a counted finish check before shipping.",
-      "fitReason": "shares the fresh-context review of a change and the pre-ship checks, but adds design-specific screen research and UI state rules beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "shares the fresh-context review of a change and the pre-ship checks, but adds design-specific screen research and UI state rules beside them."
     },
     {
       "id": "gh.uizze.uizze.skills.image-to-ui",
@@ -1690,7 +1784,7 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 70.93,
-      "stars": 407,
+      "stars": 409,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1720,14 +1814,14 @@
         "web-design"
       ],
       "summary": "Recreates a screenshot, mockup or image as a one to one interface build in the project's own stack. It renders the result at the same viewport, compares it with the reference and fixes visible differences.",
-      "installs": 153354,
-      "fitReason": "Adds a visual build and render compare step for matching a reference image, which the working rules and the build, review and fix flow do not cover.",
+      "installs": 153373,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a visual build and render compare step for matching a reference image, which the working rules and the build, review and fix flow do not cover."
     },
     {
       "id": "gh.uizze.uizze.skills.uizze-ui",
@@ -1736,7 +1830,7 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 76.31,
-      "stars": 407,
+      "stars": 409,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1766,14 +1860,14 @@
         "web-design"
       ],
       "summary": "UIZZE UI skill that builds or improves screens using the project's own code and assets, and can pull design systems, app examples, licensed fonts and icons from the Uizze service when available.",
-      "installs": 408854,
-      "fitReason": "Adds design-focused UI and UX work with reference libraries and licensed assets, beside the session rules and review flow rather than replacing them.",
+      "installs": 408875,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design-focused UI and UX work with reference libraries and licensed assets, beside the session rules and review flow rather than replacing them."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.ablation-planner",
@@ -1782,11 +1876,11 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 82.95,
-      "stars": 20857,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1812,13 +1906,13 @@
         "research-automation"
       ],
       "summary": "Plans ablation studies for a paper once main results pass a result-to-claim check. Codex drafts the ablation list as a reviewer would, then Claude Code checks compute and feasibility and runs the experiments.",
-      "fitReason": "A skill for planning.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for planning."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.alphaxiv",
@@ -1827,11 +1921,11 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 87.6,
-      "stars": 20857,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1857,13 +1951,13 @@
         "research-automation"
       ],
       "summary": "Quick single-paper reader that fetches an AlphaXiv LLM-optimized summary of an arXiv paper, falling back to full markdown and then LaTeX source. Not meant for broad literature search.",
-      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits."
     },
     {
       "id": "gh.wrg32786.aigent-talking-head.skills.humanizer",
@@ -1876,7 +1970,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:32Z",
+      "pushedAt": "2026-12-15T22:06:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1902,13 +1996,13 @@
         "youtube-shorts"
       ],
       "summary": "Rewrites AI-sounding prose so it reads like its writer while keeping every fact and claim. It flags patterns such as contrasts, stock closers, forced triads and bold labels, then returns a revised text.",
-      "fitReason": "Shares the text-checking step of document audits, but adds a style rewrite that keeps every claim while removing stock AI phrasing.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the text-checking step of document audits, but adds a style rewrite that keeps every claim while removing stock AI phrasing."
     },
     {
       "id": "gh.wrg32786.aigent-talking-head.skills.talking-head-ad",
@@ -1921,7 +2015,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:32Z",
+      "pushedAt": "2026-12-15T22:06:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1947,26 +2041,26 @@
         "youtube-shorts"
       ],
       "summary": "Turns a phone recording dropped in the inbox folder into a vertical 9 by 16 talking-head reel, with word-by-word captions, zoom-punched cuts, kinetic titles, sound effects and a ducked music bed, then checks the result.",
-      "fitReason": "Adds a video production workflow beside the session rules, since it covers reel editing rather than code review, branch handling or repository upkeep.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a video production workflow beside the session rules, since it covers reel editing rather than code review, branch handling or repository upkeep."
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
       "kind": "skill",
-      "name": "skill-builder",
+      "name": "skill-seekers",
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
-      "score": 74.28,
-      "stars": 15506,
+      "score": 83,
+      "stars": 15509,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T16:05:33Z",
+      "pushedAt": "2026-12-15T18:29:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1989,14 +2083,14 @@
         "python",
         "web-scraping"
       ],
-      "summary": "Converts documentation sites, GitHub repos, PDFs and other sources into AI skills by detecting the source type and running the matching Skill Seekers MCP tools.",
-      "fitReason": "Shares the skill-building focus of the Directory's skill-creation tooling but adds source type detection and scraping through Skill Seekers MCP tools, which the listed capabilities do not cover.",
+      "summary": "Skill Seekers builds reusable agent skills from local docs, websites, repositories and PDFs, and can look up facts in local Markdown guides. It also installs generated skills for Codex, with the install step and MCP tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the skill building and installation work with the Directory's setup and maintenance capabilities, but adds document conversion and local Markdown fact lookup."
     }
   ]
 }

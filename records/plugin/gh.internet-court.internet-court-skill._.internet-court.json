@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.internet-court.internet-court-skill._.internet-court",
   "name": "internet-court",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 7300,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 130,
     "sentiment": 0.35,
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 184,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "injection-phrase"
@@ -83,13 +83,14 @@
     "x402"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Shares little with the CedarLoom capabilities, which cover software development workflows, while this item covers agent-to-agent commerce, payments and dispute settlement."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 75.45,
     "parts": [
@@ -181,7 +182,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -200,7 +201,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -210,33 +211,33 @@
     "github"
   ],
   "summary": {
-    "text": "Internet Court provides a framework for autonomous agents to negotiate, execute contracts, and manage dispute resolution through various protocols. It integrates multiple agent skills into a single interface to handle the lifecycle of commerce and ensure accountability.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Adds a master skill for agent-to-agent deals that structures contracts, payments through x402 and escrow, and dispute settlement by judges such as GenLayer, Kleros or UMA, with bundled protocol skills.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "344029f87cd16a9f9ca26e771eadb6de584ffecdad06bf317c04e83bcfc86812",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:26:22.553Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.482Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The file uses plain instructions, but it leans on heavy repeated Never and Do not rules and bold emphasis. Older models needed that kind of reinforcement."
+        "reason": "The file is written for current models with no role-play preamble or step-by-step crutches. It still leans on many repeated Never and Do not prohibitions and long rule lists that current models do not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The core rules agree with each other. The judge lists and the verification and routing tables overlap, though, and a few rows point to the same tools for different needs."
+        "reason": "Certisyn is filed under layer 1 discovery, while other sections treat it as a pre-transaction check outside adjudication. Some routing guidance also says to load one skill in one place and several in another."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long and repeats the same skill names across the stack table, routing tables and judge rows. Dense reference material sits inline rather than in files loaded only when needed."
+        "reason": "The file is far too long, with the 1inch and Primus rows running to very long paragraphs. The layer table and the routing tables repeat the same skill lists and caveats many times."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "This is a single entry skill whose description says when to use it. It routes to other skills without duplicating them."
+        "answer": "partly",
+        "reason": "As a router it has one clear entry purpose, but its routing rows overlap heavily. Yellow, Certisyn and Kleros are each named in several sections with similar guidance."
       }
     }
   },
@@ -272,7 +273,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

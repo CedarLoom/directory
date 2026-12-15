@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-make-operations-idempotent",
   "name": "principle-make-operations-idempotent",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It guides the creation of robust operations to help the agent manage repository maintenance and change flows reliably."
+    "reason": "Adds design guidance for reruns after crashes that the lifecycle hooks and worker flows could follow, without running any workflow itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a set of principles for designing commands and lifecycle tasks that achieve a consistent state regardless of failures or repeated executions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides the design of commands, lifecycle steps and processing loops so that repeated or interrupted runs reach the same correct end state. It asks each step to be derived from the current state and leftovers such as locks to be recognizable as stale.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "054fcc6c1f8eb6b16c8f43d0cc2d2d24e50f619277b56bae84208dfe75015748",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "9ba09d5e58a45aec149a11ec67487d61115947d30a84e472c20f4ae0e0e668be",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-make-operations-idempotent",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly specifies that the skill applies to commands, lifecycle steps, and loops that occur during potential restarts or crashes."
+        "reason": "it states that it applies when designing commands, lifecycle steps or loops that run amid crashes, restarts and retries."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It instructs the user to derive steps from current state, compare to the goal, and use atomic file operations."
+        "answer": "partly",
+        "reason": "it gives a read, compare and apply-the-difference procedure and a test question, but no numbered steps."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes the strategy conceptually but does not provide code snippets or concrete scenarios as examples."
+        "reason": "it includes no examples."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explains that operations must be resilient to partial runs and state left behind by previous crashes."
+        "answer": "no",
+        "reason": "it names no limits or risks and only says to add a reconciliation step when needed."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill explicitly disables model invocation, which is appropriate as it serves as a logic guide."
+        "reason": "it requests no tool access, since it is written as guidance only."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:13.327Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.057Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill is plain prose with no capitals, repeated MUST or NEVER, role-play, threats, or model-generation workarounds. It reads as guidance suited to current models."
+        "reason": "Written in plain imperative prose without capitals, threats or role-play. It names no past model generations and carries no workarounds for old weaknesses."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Its steps agree with each other. Deriving work from current state, leaving recognizable stale traces, and using temp-then-rename all point the same way."
+        "reason": "Each rule points the same way, from reading state to applying only the difference. The temporary path step fits the stale-leftover rule without conflict."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is short and has no filler, tables, or long examples. Each paragraph carries a distinct idea."
+        "reason": "The file is short and each paragraph adds a distinct rule or test. No tables, long examples or reference material are included."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names a task-matching trigger, such as designing commands or retry loops. Much of the body restates general idempotency practice that an agent would likely apply anyway."
+        "reason": "The description names concrete task triggers such as commands and retry loops. The body gives a state-diff procedure and a crash-point test, though the core idea is general practice."
       }
     }
   }

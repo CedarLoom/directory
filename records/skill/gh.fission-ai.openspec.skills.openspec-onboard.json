@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.fission-ai.openspec.skills.openspec-onboard",
   "name": "openspec-onboard",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:29:14Z",
+    "pushedAt": "2026-12-15T17:01:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "headSha": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
   "itemLastCommit": "2026-12-11",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 77000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 5300,
     "sentiment": 0.9,
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82.81,
     "parts": [
@@ -189,11 +189,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -224,8 +224,8 @@
     "sourceHash": "dd4f9410c6c9c269d1ed35163af7fe722e4660d9ed8b634aece49960a3f8c428",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c26a9584064f615d520e5589d070adaaaafc78",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
     "files": [
@@ -326,29 +326,29 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-onboard",
-    "commit": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:31.358Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.516Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain procedure, but it leans on capitalised step labels like EXPLAIN DO SHOW PAUSE and repeated stop and never phrasing that older models needed."
+        "answer": "yes",
+        "reason": "The text avoids shouted capitals, threats, role-play preambles and model-generation references. Its many scripted pauses and rigid templates are a style choice rather than a dated habit."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The Phase 4 project check names openspec instructions create while the top section requires openspec list as the root check, and the skill reference rule is stated two ways."
+        "reason": "Phase 4 names instructions create as the creation check, while the project check section asks for list first. The guidance on when to pause and when not to over-pause also pulls in different directions."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long scripted narration blocks, repeated guardrails and full draft templates for every phase could live in separate reference files loaded only when needed."
+        "reason": "The skill repeats the skill reference block and the store flag rules several times and carries long templates. Much of this could sit in a separate file that the agent reads only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases like openspec onboard and the skill adds an OpenSpec-specific guided cycle the agent would not reproduce unaided."
+        "reason": "The description names the phrases a user would say and the skill walks through a concrete OpenSpec cycle on a real task. It adds workflow specifics that an agent would not apply well without it."
       }
     }
   }

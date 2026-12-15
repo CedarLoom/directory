@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
@@ -8,7 +8,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.34,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,13 +37,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This plugin provides a suite of specialized skills and agent workflows designed to improve code generation and bug resolution outcomes.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges.",
+      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
       "agents": [
         "claude-code",
         "codex",
-        "antigravity"
-      ]
+        "antigravity",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -52,7 +53,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -82,13 +83,13 @@
         "pstack"
       ],
       "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -97,7 +98,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -127,13 +128,13 @@
         "pstack"
       ],
       "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
     }
   ]
 }

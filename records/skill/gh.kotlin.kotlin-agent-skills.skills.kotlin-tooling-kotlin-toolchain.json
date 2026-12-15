@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.kotlin.kotlin-agent-skills.skills.kotlin-tooling-kotlin-toolchain",
   "name": "kotlin-tooling-kotlin-toolchain",
   "links": {
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 1200,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 48,
     "sentiment": 0.6,
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 61.82,
     "parts": [
@@ -179,11 +179,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -214,7 +214,7 @@
     "sourceHash": "8dfb11eb4ae504daa1577194fe8035e97f3c08e286e80db8911cbd058ac7bce3",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "698af2dc51df8052a29284f14e6494805c23989d",
   "instructionHash": "a47dcdfaa3fef7693cedb8f54c4cf29416020051b2a7f5c34fb6844ce52c2064",
   "kind": "skill",
@@ -297,23 +297,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:52:47.856Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.062Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain instructions without capitals or role-play, but it leans on repeated Don't, Never and Always rules and a few prohibition lists that current models do not need spelled out so firmly."
+        "answer": "yes",
+        "reason": "Written in plain imperative prose without capitals or repeated MUST rules, and it names no past model generations. Only a few Never and Always lines appear, which is acceptable."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The install, wrapper, template, plugin and untrusted-input rules agree with each other and with the description. Nothing directly contradicts another rule."
+        "reason": "Steps and rules agree with each other and with the description of when to load it. Build tool policy and wrapper guidance point the same way throughout."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most content is operational, and the examples file is correctly split out. However the long iOS plist section, the multi-paragraph plugin policy and the repeated Don't bullets could be trimmed or moved to reference files."
+        "reason": "Much of the file is long inline material, such as full YAML samples, the template section and iOS plist detail, that could sit in a separate reference file. The core pitfalls and rules are dense and useful."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete tasks like building, testing, scaffolding and project files that a matching task would hit. It adds non-obvious facts, such as no interpolation in the module file and the template rules, that a model would not know."
       }
     }
   }

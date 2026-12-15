@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-authz",
   "name": "convex-authz",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-12-03",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -63,25 +63,25 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This skill automates security-focused code modifications and verification for Convex backends, extending the platform-wide audit capabilities provided by the agent."
+    "reason": "Shares the audit and fix work with the plugin's maintenance passes but narrows it to Convex authorization flaws and their standard fixes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 63.89,
+    "total": 63.93,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -174,21 +174,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Convex-authz audits and hardens Convex applications by identifying and patching four common authorization defects related to identity and ownership.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Audits a Convex app for authorization flaws such as identity passed as an argument, missing ownership checks, data leaks through public queries and writes into containers the caller does not own, then applies fixes and runs a type check.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "5d45b92e321981256011d7213d287c148466653c80af89371100b3cef2ba678b",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "16d6a9ee66c587e88a728800061a5a4766a01acef014a1016211ddf861f05d61",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,7 +251,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-authz",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -236,28 +261,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill specifies triggers and conditions for when to run the audit and when to skip it."
+        "reason": "The description and trigger phrases state when to use it and when to skip it, such as apps with no convex directory."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a four-step procedure starting with a foundation check followed by scanning, hardening, and verification."
+        "reason": "The workflow gives ordered steps for the scan, hardening, verification and reporting."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it describes the specific logic, regex patterns, and canonical fix functions used to identify and patch defects."
+        "answer": "no",
+        "reason": "The visible part of the text includes no worked examples of findings or fixes."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly mentions risks like foundationless applications and the necessity of verifying authentication setups first."
+        "reason": "It requires an auth foundation before adding enforcement and says the scan is regex-based, so it names its limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it limits its operations to the Convex directory and uses only required read and write permissions to apply patches."
+        "reason": "It needs file search, editing and a type check command, which match the audit and fix task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current tooling with no role-play or capital-letter commands. It still uses repeated MUST-style emphasis and a MANDATORY label, and it carries a long historical justification of defect counts."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The foundation gate in step 0 and the rules conflict slightly with the trigger that says to run on any app with a convex folder. Step 2 also says to reuse guidance verbatim while the body says the helper is documented elsewhere, leaving the source unclear."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the body is provenance and defect-count narration that does not help the agent act. The scan regexes and the foundation check are useful, but the repeated rules section duplicates the workflow steps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases and a specific skip condition. It adds a procedure for Convex authorization with ownership checks and parent-reference writes that a generic agent would not apply as reliably."
       }
     }
   }

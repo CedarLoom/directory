@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.iii-hq.iii.skills.iii-error-handling",
   "name": "iii-error-handling",
   "links": {
@@ -10,14 +10,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:03:38Z",
+    "pushedAt": "2026-12-15T20:54:08Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "f0c1cd3b53ab328fcd14cfe63d9b8d28bebd3cad"
+    "headSha": "8da9b57c841826aecbce8f8423226f9a5188bd91"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/258310054?v=4",
   "itemLastCommit": "2026-11-25",
@@ -54,7 +54,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 6500,
+    "installs": 6600,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -82,13 +82,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 81.37,
+    "total": 81.39,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.49,
+        "points": 5.51,
         "max": 10
       },
       {
@@ -189,7 +189,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -198,12 +198,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -224,8 +224,8 @@
     "sourceHash": "2d9a0fe1987e6ff6bff07237f8c68e814a179315cbd638fdd60332c66f97a249",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c1cd3b53ab328fcd14cfe63d9b8d28bebd3cad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8da9b57c841826aecbce8f8423226f9a5188bd91",
   "instructionHash": "25612a16e70f92f81a5beefd1c26336a0246d1396905eb5cef10d85452b460fa",
   "kind": "skill",
   "frontmatterFields": [
@@ -269,7 +269,7 @@
   "copyFrom": {
     "repository": "iii-hq/iii",
     "path": "skills/iii-error-handling",
-    "commit": "f0c1cd3b53ab328fcd14cfe63d9b8d28bebd3cad"
+    "commit": "8da9b57c841826aecbce8f8423226f9a5188bd91"
   },
   "flagLines": [],
   "review": {
@@ -300,24 +300,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:40:39.894Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.532Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The guidance is plain and direct with no capitals, shouted MUST or NEVER rules, role-play preamble or step-by-step crutches. It reads as written for current models."
+        "reason": "The text uses plain guidance without capitals, threats, or role-play preambles. It avoids references to past model generations and workarounds for old weaknesses."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The code table, retry rules, SDK examples and boundaries agree with each other and with the description. The lowercase timeout handling appears in two places and matches in both."
+        "answer": "partly",
+        "reason": "The Rust example only handles the Timeout variant, while the table ties TIMEOUT to the Node and Python SDKs alone. The rules on retries and enqueueing otherwise agree with each other."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The core code table and handling rules earn their place. The long observer error section and the dense stream code rows are reference material that could move to a separate file."
+        "answer": "no",
+        "reason": "The large error code tables, the observer table and several SDK examples add bulk that could sit in a separate reference file. Much of the context is detailed lookup material rather than core procedure."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as error codes, RBAC denial, timeouts and SDK exception classes that a task would match. It adds code-specific handling and retry rules an agent would not apply by default."
+        "reason": "The description names concrete triggers such as error codes, retryability, RBAC denial and timeouts. The body gives code-specific meanings and handling that an agent would not infer on its own."
       }
     }
   }

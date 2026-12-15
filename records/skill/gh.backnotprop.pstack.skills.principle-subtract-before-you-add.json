@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-subtract-before-you-add",
   "name": "principle-subtract-before-you-add",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a conceptual framework for streamlining codebase maintenance that differs from the automated operational capabilities listed."
+    "reason": "It adds a design principle about removing complexity before construction, which the working rules and build flow in the plugin do not state."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,12 +197,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill guides developers to remove existing complexity and dead code before implementing new features or refactoring.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides sequencing of additions, refactors and rewrites by removing dead code, redundant validators and empty stub references first, then building on the simpler base. Favors cutting before polishing and designing for observed usage rather than speculative edge cases.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "92e56aecbac63fd144fc58286f0a391459d7f4e2bf187e418a956c207222c714",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "6c482c2d9dcbb86b175677e7602732acd4aa6443e226b55dcf201ae162c69458",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-subtract-before-you-add",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It specifies that the skill applies when sequencing additions, refactors, or code rewrites."
+        "reason": "The frontmatter and opening line say to apply it when sequencing an addition, refactor or rewrite."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It offers a clear sequence to cut before polishing and to simplify the design before building."
+        "answer": "partly",
+        "reason": "It lists principles and an order of removal before construction, but gives no concrete step by step procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It lacks concrete examples of code before and after the application of the subtraction principle."
+        "reason": "The text includes no examples of applying the principles to real code."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not detail specific risks or limits when removing code or simplifying system logic."
+        "reason": "It names no limits or risks, such as removing code that is still needed."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires no tool access as it functions as a conceptual guideline for the developer."
+        "reason": "It declares no tools and only turns off model invocation, so it asks for no tool access beyond its task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:27.414Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses no capitalized commands, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It reads as plain guidance that suits current models."
+        "reason": "The text gives plain principles without capitals, repeated MUST or NEVER, role-play or step crutches. It names no past model generations or workarounds for old weaknesses."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The bullets agree with each other and with the description. Removing before building and avoiding speculative guards are compatible rules."
+        "answer": "partly",
+        "reason": "The description says to remove stubs first while the body asks to cut before polishing and to keep designs simple. These mostly align, but the line about deleting references with no novel content may clash with keeping a stable surface."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The file is short with no filler, no long reference material, and no examples that need a separate file."
+        "answer": "partly",
+        "reason": "The skill is short and direct. Several bullets overlap in meaning, such as removing speculative guards and designing for observed usage, so some repetition adds little."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete triggers like addition, refactor, or rewrite. The body mostly restates general engineering advice such as YAGNI and cleaning up dead code that an agent would already apply."
+        "reason": "The description names concrete triggers like refactors and rewrites with dead code. Much of the body restates general engineering advice an agent would already apply without this skill."
       }
     }
   }

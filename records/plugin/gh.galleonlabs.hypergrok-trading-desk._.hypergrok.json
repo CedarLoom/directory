@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.galleonlabs.hypergrok-trading-desk._.hypergrok",
   "name": "hypergrok",
   "links": {
@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T19:02:27Z",
+    "pushedAt": "2026-12-15T08:28:15Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.11.0",
       "date": "2026-12-13"
     },
     "archived": false,
-    "headSha": "f73285d6ae3c14218b7433d13435314ba69e8b9d"
+    "headSha": "57d4d7b2f6ccd194a451dc2d70620ffe690cce44"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/151639628?v=4",
-  "itemLastCommit": "2026-12-13",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -40,8 +40,8 @@
     }
   ],
   "signals": {
-    "stars": 720,
-    "starTrend": 0.11,
+    "stars": 730,
+    "starTrend": 0.14,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.65,
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 2121,
     "alwaysOnComponents": 24,
     "hasComponents": true,
+    "componentWhenShare": 0.63,
+    "componentExampleShare": 0.54,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 0.63,
-    "componentExampleShare": 0.54
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -95,13 +95,13 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
-    "total": 68.13,
+    "total": 68.15,
     "parts": [
       {
         "signal": "stars",
-        "points": 7.37,
+        "points": 7.39,
         "max": 12
       },
       {
@@ -187,7 +187,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -201,7 +201,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -216,37 +216,37 @@
     "github"
   ],
   "summary": {
-    "text": "HyperGrok provides a multi-role framework for AI agents to conduct market research and execute trades on the Hyperliquid platform using a ticket-based approval process.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "HyperGrok is a Hyperliquid trading desk for AI agents, with seven roles that move each trade from idea and evidence through risk checks and owner sign-off to one exchange send. It starts with keyless market data.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "bc22b30880df2a61c836ae76df9ba341463c8c27c059563df1d36787e5511ece",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "7886f543c9cfc7effba94bd08272485153df3867c539eb84d4b09c268dee6385",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:57.835Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.491Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Files lean on bold warnings, repeated Never lists and heavy emphasis on absolute rules. There is no role-play preamble or step-by-step crutch, but the emphasis suits older models."
+        "reason": "Files are mostly free of dated habits, but they lean on heavy capitals, repeated MUST-style emphasis and bold warnings in places. The statement of a fixed version pin is fine for current use."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree across files. Mandate limits are described as capped by ceilings in one place and as able to exceed them in another, and the approval rules are restated in several slightly different forms."
+        "reason": "Several conflicts appear, such as the mandate scope differing between files and the stop-ceiling wording differing across risk and lifecycle files. The execution skill also says a mandate may cover actions the operating model excludes."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Useful detail is present, but the same mandate, approval and never rules recur across many skills. The files are long and could move reference material out of the main context."
+        "answer": "no",
+        "reason": "The files are very long and repeat rules across skills, such as approval and mandate text. Much reference material sits inline rather than in files read only when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Each skill has a clear job with a usage description. Lifecycle, operating model and execution protocol overlap heavily on approval and send discipline, and incident response repeats unknown result handling."
+        "reason": "Most skills have a clear task, but the lifecycle, operating model and execution protocol overlap on approval and send rules. Incident response and execution also repeat the unknown-result procedure."
       }
     }
   },
-  "ratedCommit": "f73285d6ae3c14218b7433d13435314ba69e8b9d",
+  "ratedCommit": "57d4d7b2f6ccd194a451dc2d70620ffe690cce44",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.11.0",
@@ -294,7 +294,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

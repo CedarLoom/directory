@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-kusto",
   "name": "azure-kusto",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-09",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 890000,
+    "installs": 900000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -219,8 +219,8 @@
     "sourceHash": "e59947e471cf065c23958fabeb3023d5e523a70b727c5b43e8510b164da917e5",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "61cdce222aeb8baa77a8dd408f4ba94059e48f176c84bbc015eee0561e10a47f",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,7 +281,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-kusto",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -312,24 +312,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:47.900Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.062Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "It uses plain descriptive instructions with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for old model limits."
+        "reason": "The text gives plain procedural guidance without capitals, repeated MUST rules, role-play preambles or step by step crutches. Its tone suits current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The ingestion latency is stated as 1-30 seconds in one place but streaming ingestion is said to give under 1 second elsewhere. The rest of the steps and patterns agree."
+        "reason": "The streaming latency claim of under 1 second clashes with the ingestion lag note of 1-30 seconds. Otherwise the steps and patterns agree with each other."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The CLI reference, MCP tool table, and generic sections like key data fields, result format, and use cases pad the file. Much of this could sit in a separate reference file."
+        "reason": "Sections such as use cases, result format, key data fields and generic practice lists add little. The long MCP and CLI reference tables could sit in a separate file read only when needed."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description has clear trigger terms, and the batch candidate search and CLI fallback add real procedure. Many KQL tips such as summarize and bin restate general knowledge the agent already has."
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases such as KQL queries and ADX clusters. The batch search procedure and CLI fallback add task specific steps an agent would not otherwise apply."
       }
     }
   }

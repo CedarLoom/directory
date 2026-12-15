@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.swarm",
   "name": "swarm",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "The skill shares the ability to start one worker per issue and monitor progress with the directory capability that manages concurrent tasks."
+    "reason": "Shares the parallel subagent fan out and fresh worker pattern of the worker and review capabilities, but adds race selection rules and a consolidated report."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.53,
+    "total": 80.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill manages parallel processing by spawning multiple subagents to handle tasks simultaneously and consolidating their findings into a single report.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Fans out parallel subagent workers on one brief each, drains them, and returns a single consolidated report with a result table. Suited to parallel coverage, races between model arms, gauntlets and exploration tasks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "56cc0eb174a939e8faa70eb0bfac7ab5cd25dda2c139e7ac7d001d2f01fcffff",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "d8e6b37e4b9624893a174a2ec03df89988e97c921ca2c3646a7bb6e887bb94ef",
   "kind": "skill",
   "frontmatterFields": [
@@ -270,55 +270,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/swarm",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly defines when to use it for parallel operations like coverage tests or exploration."
+        "reason": "Names the trigger phrases and the coverage, race, gauntlet and exploration cases where the swarm applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure across four phases including framing, fanning out, aggregation and reporting."
+        "reason": "Lists four ordered phases, frame, fan out, aggregate and report, with numbered steps inside the framing phase."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It lists specific scenarios for use but lacks concrete code examples to guide implementation."
+        "answer": "partly",
+        "reason": "Gives trigger phrases and example task shapes but no worked example run with real inputs and results."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It details how to handle worker dropouts, missing output requirements and model selection constraints."
+        "answer": "partly",
+        "reason": "Covers worker dropouts, missing results and respawn limits, but does not name cost, time or risk limits of running many workers."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It instructs the agent to use only the necessary subagent spawning tools appropriate for the specific harness."
+        "answer": "partly",
+        "reason": "Needs subagent spawning, writable output paths and optional cloud or local environments, which is broader than a read and report task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:47.328Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural steps with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It names no past model generations as limits."
+        "reason": "The text uses plain imperative steps with no capitalised rules, threats or role-play preamble. Its model slugs and tool parameters may age, but it has no dated prompting habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Phases A through D agree on the shape, model choice and report rules. The cloud and local worker split is explained for other harnesses."
+        "reason": "Model defaults and worker placement agree across the phases and the harness notes. The description matches the body's fan out and report procedure."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The per-harness paths, tool names and fallback rules take up a lot of space that could sit in a separate reference file. Race selection rules are also repeated across phases."
+        "reason": "The per harness paragraph and the settings file paths are reference material that could sit in a separate file. The core fan out and aggregate steps earn their place."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger words such as swarm this, races and gauntlets. The skill adds a specific fan out, gap and race-rule procedure that an agent would not apply on its own."
+        "reason": "The description lists trigger phrases and task types a user would name. The body adds a specific aggregation procedure with SHA and method checks that an agent would not apply unprompted."
       }
     }
   }

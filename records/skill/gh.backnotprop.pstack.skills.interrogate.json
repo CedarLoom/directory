@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.interrogate",
   "name": "interrogate",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "This skill complements the audit capability by focusing on active adversarial probing and verification rather than static documentation or maintenance reviews."
+    "reason": "It shares the fan-out subagent review and per-finding recheck of the branch review capability, and adds adversarial breaking by run plus a findings-only report."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,12 +197,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill coordinates multiple adversarial subagents to stress test code or designs by attempting to break them and proving any findings through execution.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Runs adversarial review agents in parallel on a change or design, each trying to break it with a run, then keeps only the findings a rerun reproduces and reports them without applying fixes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "b46a8a9564bc923e2283a55ac5b464fef5a957b6cb642f4fa19b73be55a6c8ad",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "dc0e1e242051d2c779e98840b68140c47c9b0bfd42816ee4820a06bac760ee46",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/interrogate",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly states that it is for adversarial review and stress testing code or designs."
+        "reason": "The skill lists its trigger phrases and states that it is for trying to break a change or design."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedure including framing the scope, fanning out to subagents, and verifying findings."
+        "reason": "It gives a framed procedure with fan out, verify and output phases, each with specific instructions."
       },
       "examples": {
         "answer": "no",
-        "reason": "It lacks specific code snippets or concrete scenarios to illustrate how the process works in practice."
+        "reason": "It includes no worked example of a brief, a finding or a report."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It specifies that it does not apply fixes and notes that it ignores findings which cannot be proven by a run."
+        "answer": "partly",
+        "reason": "It names scope rules, excludes unproven findings and forbids applying fixes, but it does not discuss cost or run-time risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It restricts itself to running tests, repro scripts, or probes to validate findings against the code."
+        "answer": "partly",
+        "reason": "It needs subagents, worktrees and command execution for its task, but it does not narrow which tools those subagents may use."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:42.045Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative steps with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for old model limits. It states its rules once and briefly."
+        "reason": "The text uses plain imperatives without capitals, repeated MUST or threats, role-play preambles or step-by-step crutches. It refers to no past model generations."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The phase skips, the scope default, and the output sections agree with one another and with the description. Nothing in the steps conflicts."
+        "answer": "partly",
+        "reason": "It says to report findings without applying fixes and keeps only proven ones. Yet it refers to reading the reviewers line in the arena skill, and the description promises findings that survive, which matches the body."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The body is short and has no filler, repeated rules, or long reference material. Each section gives the agent a step it needs."
+        "answer": "partly",
+        "reason": "The body is compact and each section has a role. However, it leans on several other skills whose phases must be read elsewhere, and the output section partly restates the procedure."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases like adversarial review and stress test this code. The skill adds a specific fan-out and proof-by-run workflow that an agent would not apply on its own."
+        "reason": "The description lists concrete trigger phrases such as adversarial review and stress test this code. The adversarial proof-by-run procedure adds a workflow an agent would not apply on its own."
       }
     }
   }

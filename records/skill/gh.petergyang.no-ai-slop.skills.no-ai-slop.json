@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.petergyang.no-ai-slop.skills.no-ai-slop",
   "name": "no-ai-slop",
   "links": {
@@ -71,7 +71,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 80.04,
     "parts": [
@@ -178,11 +178,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -192,7 +192,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -213,7 +213,7 @@
     "sourceHash": "ffebb5d957b870241af2285f555193a529f7767296bc538b92031462cbc0fb1a",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "000650b156983f5159695b441477f4e63b25dc85",
   "instructionHash": "67b5f88d68a08c319b41da9f01d5f8eb8370300844c64a3583ac8b42a55a4523",
   "kind": "skill",
@@ -283,24 +283,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:53.637Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.056Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill uses no capitalized commands, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. Its rules target current writing patterns rather than past model limits."
+        "answer": "partly",
+        "reason": "The skill leans on capitalised rules and long banned word lists that suit older models. Its many always and never style rules would work better as plain guidance."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The workflow tells the agent to check the draft against a companion checklist that is not supplied. The always show, don't tell rule also sits uneasily with the instruction to keep the writer's personal opinions and edge."
+        "reason": "Workflow step four points to an eval file that the skill never supplies. The edit rules also pull against each other, such as keeping structure versus leading with the point."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The banned word lists and pattern catalog are long and partly repetitive, with overlapping preserve-voice rules. Much of the reference material could move to a separate file loaded only when needed."
+        "answer": "no",
+        "reason": "The body is long and repeats the same warnings across many sections. Large word lists and pattern catalogues could move to a separate reference file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as making a draft less AI-sounding or asking whether writing reads as AI. The skill adds a specific pattern catalog and a detect-only mode that an agent would not apply as well unprompted."
+        "reason": "The description names concrete triggers like making a draft less AI sounding or asking whether writing reads as AI. The pattern catalogue adds specific fixes an agent would not apply as well unaided."
       }
     }
   }

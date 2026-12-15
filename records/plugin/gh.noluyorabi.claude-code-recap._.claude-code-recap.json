@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.noluyorabi.claude-code-recap._.claude-code-recap",
   "name": "claude-code-recap",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 203,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "bin-executables",
@@ -84,14 +84,14 @@
     "terminal"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs."
+    "reason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 66.33,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -192,7 +192,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -212,33 +212,32 @@
     "github"
   ],
   "summary": {
-    "text": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "0a102b26a6d4e925c713061a4be6df674ef3b761d7ef57330a0393c17e2abccc",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:55.025Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.500Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The file mostly states plain instructions, but it uses capitals such as ALWAYS and EVERY for emphasis. Those are habits from older model generations."
+        "reason": "The file mostly uses plain instructions but keeps some capitals such as ALWAYS and ONE, a habit of older models. It has no dated role play, threats or step by step crutches."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The description says the skill reads only local files, yet the body adds network use through the smart flag and git calls through the dirty flag. The read-only claim also sits awkwardly beside the side-effecting open and pick paths."
+        "answer": "yes",
+        "reason": "The flags, the read-only claim and the side-effect paths agree with each other across the description and the body. No conflicting rule was found."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The flag table and usage examples earn their place. Display details such as the sparkline, color hierarchy and footer call-to-action, plus parser internals, add context the agent does not need."
+        "answer": "partly"
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "The file is a single skill with one clear task, and its description says when to use it. Nothing overlaps or restates the agent's default behavior."
+        "reason": "The single skill has a description that says when to use it and covers one task. No other component is shown, so no overlap exists."
       }
     }
   },
@@ -270,7 +269,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

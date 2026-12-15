@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.el4cteo.fast-anything.skills.fast-anything",
   "name": "fast-anything",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 7600,
-    "starTrend": 0.93,
+    "starTrend": 0.9,
     "starsGained30d": 0,
     "adoption": 600,
     "sentiment": 0.9,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 230,
+    "installs": 240,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -88,18 +88,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill provides specialized diagnostic and profiling capabilities that enhance the automated maintenance and audit features of the base plugin."
+    "reason": "Adds performance profiling and measured optimization experiments that CedarLoom lacks, though it shares the idea of verifying changes in a separate workspace before they land."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.69,
+    "total": 72.75,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.09,
+        "points": 1.15,
         "max": 10
       },
       {
@@ -229,13 +229,13 @@
     "github"
   ],
   "summary": {
-    "text": "Fast-anything profiles applications to identify performance bottlenecks and evaluate potential optimizations.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Profiles a slow project in any language to find its bottleneck, then tests optimization strategies in a private workspace and checks that outputs still match before any edit is made.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "72d76dafe25df82856d83a889829b4e45ffa8ebfa8df19aacf2126f2274fd779",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "77167b987b3c7a76488c108a3254a2ec99c476f5",
   "sinceLastRating": {
     "commit": "b72f9e1af7571d3150bc01cde26d8c3db23b021e",
@@ -289,51 +289,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it describes usage for profiling and finding bottlenecks before editing."
+        "reason": "the skill states that it applies to profiling, finding a bottleneck or comparing optimization strategies before editing."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a procedure for scanning, inspecting, and verifying performance improvements."
+        "reason": "the skill gives an ordered procedure from inspection through scanning, reading the findings, and reporting the baseline and next experiment."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes examples like passing script and workspace configurations."
+        "reason": "the skill includes a sample scan argument set and a sample command line for running a scan."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it mentions risks like workloads affecting external services and the need for disposable data."
+        "reason": "the skill warns that workloads run local code, may affect external services, need disposable data for writes, and that planner rankings are only hypotheses."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requests only the access needed to run project commands and analyze performance."
+        "reason": "running local workloads and the profiling tools is what the profiling task requires, and the skill limits writes to the returned workspace."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:17.843Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain procedural steps without capitals, repeated MUST or NEVER, role-play preambles, or workarounds for old model weaknesses."
+        "reason": "The text uses plain imperative steps with no capitals, threats, role-play or model-era workarounds. It fits current models well."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, the quick and full scan guidance, and the level-based interpretation agree with one another and with the closing steps."
+        "reason": "The steps agree with each other and with the description. The diagnosis and optimization branches are clearly separated."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most lines are useful, but the long run of field names and the inline JSON and CLI examples could move to a separate reference file."
+        "reason": "Most lines carry workflow weight but the level and output check details read like reference material. A separate file could hold them."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names profiling, bottlenecks and comparing optimizations, and the body gives a tool-specific workflow an agent would not reliably follow unaided."
+        "reason": "The description names profiling and bottleneck tasks that match user requests. The named tools and ordered procedure add knowledge an agent would not have without it."
       }
     }
   }

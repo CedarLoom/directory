@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.ds1.probe._.probe",
@@ -34,11 +34,12 @@
         "slash-commands",
         "socratic-method"
       ],
-      "summary": "Probe provides Claude Code commands to analyze and critique decisions, proposals, and concepts from six different perspectives using specialized parallel agents.",
-      "fitReason": "It adds analytical evaluation tools that focus on reasoning and logic to a workspace, rather than managing repository workflows or build tasks.",
+      "summary": "Claude Code plugin with six lens commands that examine a decision, proposal or set of notes from angles such as hidden assumptions, evidence quality and alternative viewpoints, then synthesize a verdict.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It analyzes written proposals and ideas with independent lens agents, while CedarLoom reviews code diffs and runs repository workflows, sharing only the idea of fresh subagent review."
     },
     {
       "id": "gh.gwittebolle.claude-carbon._.claude-carbon",
@@ -47,11 +48,11 @@
       "owner": "gwittebolle",
       "repo": "claude-carbon",
       "score": 52.71,
-      "stars": 277,
+      "stars": 279,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:32:56Z",
+      "pushedAt": "2026-12-15T16:43:10Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -76,11 +77,12 @@
         "statusline",
         "sustainability"
       ],
-      "summary": "Claude Carbon tracks the carbon emissions of Claude Code sessions by calculating estimates based on local token usage. It displays the footprint in the terminal status line and provides a dashboard in the Claude desktop app for viewing usage history and generating summary reports.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "claude-carbon is a Claude Code plugin that estimates the CO2 of each session from local token usage, shows it in the status line and desktop app, and keeps a local history with reports.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -118,11 +120,12 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.khendzel.skills-janitor._.skills-janitor",
@@ -133,7 +136,7 @@
       "score": 52.04,
       "stars": 163,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-30T06:42:07Z",
       "archived": false,
@@ -152,11 +155,11 @@
         "productivity",
         "tui"
       ],
-      "summary": "This plugin manages Claude Code extensions by auditing usage, identifying duplicates, removing unused skills and servers, and scanning for security risks.",
-      "fitReason": "It provides automated maintenance and security analysis for the environment and configuration of Claude Code agents.",
+      "summary": "Skills Janitor is a Claude Code plugin that finds duplicate, broken and unused skills, subagents and MCP servers that take up context, and lets you swipe to keep or delete them. It also runs a heuristic scan for prompt injection patterns in skill text.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "Shares skill and subagent usage reporting and instruction audits with the Directory's capabilities, and adds swipe-style deletion, duplicate detection and a prompt injection scan."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap._.claude-code-recap",
@@ -167,7 +170,7 @@
       "score": 66.33,
       "stars": 30,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-08T13:40:56Z",
       "archived": false,
@@ -194,11 +197,12 @@
         "session-resume",
         "terminal"
       ],
-      "summary": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-      "fitReason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs.",
+      "summary": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
     },
     {
       "id": "gh.nostrband.servicegraph._.servicegraph",
@@ -227,11 +231,12 @@
         "openapi",
         "seo-backlinks"
       ],
-      "summary": "ServiceGraph provides a collection of agent skills to query and filter structured business datasets including service firms, product directories, and newsletters.",
-      "fitReason": "It adds specialized data retrieval capabilities for business research and lead generation that do not overlap with the standard repository maintenance tasks of CedarLoom.",
+      "summary": "ServiceGraph Agent Skills give an agent a generic way to discover ServiceGraph business datasets, filter and rank them, and unlock contact and metric detail with credits. Extra skills target agency and product directory searches for founders.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds lookup of external business datasets for founders, which the CedarLoom plugin's own rules, review, release and maintenance capabilities do not cover."
     },
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -263,11 +268,12 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "This plugin monitors and controls agent actions by blocking dangerous commands and requiring human approval for high impact operations.",
-      "fitReason": "Hooks that always run on PreToolUse.",
+      "summary": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on PreToolUse."
     },
     {
       "id": "gh.rjmurillo.ai-agents.src.claude",
@@ -280,7 +286,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -305,11 +311,12 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This toolkit provides various agents and workflows to assist with project management and code reviews. It includes tools for automating security checks and managing development tasks.",
-      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges.",
+      "summary": "Project-toolkit is an open source plugin for Claude Code and GitHub Copilot CLI that bundles 30 agents for planning, building, reviewing and shipping work, with review and security gates and a plugin marketplace.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills._.sandbase-skills",
@@ -347,11 +354,11 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "This extension provides a collection of reusable instruction files and workflows designed to teach AI agents how to perform specific research, marketing, and data analysis tasks.",
-      "fitReason": "It provides modular, task-specific procedural prompts that expand the functional capabilities of an agent beyond its core autonomous maintenance and development workflows.",
+      "summary": "A collection of installable Agent Skills for research, social, marketing and business workflows, led by a multi-source search skill with an offline evidence ledger validator.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "Supplies task-specific skill instructions for research and marketing, while CedarLoom covers session rules, risk-based change flows and GitHub repository automation."
     },
     {
       "id": "gh.sneg55.agent-starter._.agent-starter",
@@ -376,11 +383,12 @@
         "claude-plugin",
         "claude-skills"
       ],
-      "summary": "Agent starter is a toolkit of skills, enforcement hooks, and configuration templates for bootstrapping projects that support AI agent workflows. It includes a self-improvement system that captures project usage patterns to propose refined rules and structural optimizations.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "summary": "Toolkit of skills, hooks, templates and engineering guides that scaffolds new projects and retrofits existing ones for AI coding agents, with a self-improvement loop that turns project usage into rules.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.tajd.economist-style-guide-plugin.economist-style",
@@ -408,11 +416,12 @@
         "technical-writing",
         "writing"
       ],
-      "summary": "This plugin enforces editorial standards for clarity, precision and brevity by identifying passive voice, vague language and stylistic errors in text files.",
-      "fitReason": "It extends the audit capabilities of the agent by applying specific editorial rules to documents and code comments.",
+      "summary": "Claude Code skill that applies The Economist house style to written text, flagging passive voice, weasel words, filler and common errors while keeping the document's existing British or American spelling. Independent project, not affiliated with The Economist.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a writing style skill for prose and documentation, which none of the listed workflow, review, repository and watcher capabilities cover."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -450,12 +459,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix",
@@ -463,8 +472,8 @@
       "name": "cix",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 67.91,
-      "stars": 31,
+      "score": 67.95,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -494,13 +503,13 @@
         "vector-search"
       ],
       "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -508,8 +517,8 @@
       "name": "cix-workspace",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 63.51,
-      "stars": 31,
+      "score": 63.55,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -539,13 +548,13 @@
         "vector-search"
       ],
       "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     },
     {
       "id": "gh.gwittebolle.claude-carbon.skills.carbon-badge",
@@ -554,11 +563,11 @@
       "owner": "gwittebolle",
       "repo": "claude-carbon",
       "score": 63.76,
-      "stars": 277,
+      "stars": 279,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:32:56Z",
+      "pushedAt": "2026-12-15T16:43:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -584,13 +593,13 @@
         "sustainability"
       ],
       "summary": "Runs a bundled script that finds the Claude Carbon install and prints a Markdown badge snippet and image link showing the user's Claude Code carbon footprint for a README. The badge is a static monthly figure for one developer.",
-      "fitReason": "Adds a carbon footprint badge beside CedarLoom, which reports on tool and skill use but not on energy or emissions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a carbon footprint badge beside CedarLoom, which reports on tool and skill use but not on energy or emissions."
     },
     {
       "id": "gh.gwittebolle.claude-carbon.skills.carbon-card",
@@ -599,11 +608,11 @@
       "owner": "gwittebolle",
       "repo": "claude-carbon",
       "score": 61.76,
-      "stars": 277,
+      "stars": 279,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:32:56Z",
+      "pushedAt": "2026-12-15T16:43:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -629,13 +638,13 @@
         "sustainability"
       ],
       "summary": "Generates shareable PNG report cards of the carbon footprint of your Claude Code sessions. It saves the cards to a folder and opens that folder, falling back to an HTML page when no browser can draw the PNGs.",
-      "fitReason": "It adds carbon footprint report cards that none of the listed capabilities cover, running beside the rules, workflow and watcher features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds carbon footprint report cards that none of the listed capabilities cover, running beside the rules, workflow and watcher features."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-auto",
@@ -648,7 +657,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -674,13 +683,13 @@
         "ui"
       ],
       "summary": "The khe-auto skill routes a request to the one or two skills in this collection that own it, runs them in order, and reports what could not be checked. It covers UI, design tokens, SVG, diagrams, sound, launch films and linked engineering skills.",
-      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-brain-benji",
@@ -693,7 +702,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -719,13 +728,13 @@
         "ui"
       ],
       "summary": "Answers design and product questions from Benji Taylor's published writing and public skills, naming each cited piece and saying when he has not written about a topic.",
-      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -764,13 +773,13 @@
         "developer-tools"
       ],
       "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -809,13 +818,13 @@
         "developer-tools"
       ],
       "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
@@ -846,13 +855,13 @@
         "tui"
       ],
       "summary": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
-      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-fix",
@@ -883,13 +892,13 @@
         "tui"
       ],
       "summary": "Previews and then applies repairs to broken frontmatter in your own user, project and Codex skill files, and can prune broken symlinks, empty skill folders and orphaned skill copies after asking for confirmation.",
-      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders."
     },
     {
       "id": "gh.nikiforovall.claude-code-rules._2eclaude.skills.update-component-reference",
@@ -916,13 +925,13 @@
         "plugin"
       ],
       "summary": "Adds guidance for documenting Claude Code commands, agents, skills, hooks and MCP servers as pages in a website's Component Reference section. It covers target folders, sidebar ordering, page templates and import paths.",
-      "fitReason": "Writes website documentation pages for Claude Code components, a task none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Writes website documentation pages for Claude Code components, a task none of the listed capabilities cover."
     },
     {
       "id": "gh.nikiforovall.claude-code-rules._2eclaude.skills.version-bump",
@@ -949,13 +958,13 @@
         "plugin"
       ],
       "summary": "Bumps the version numbers of individual plugins in the Claude Code Handbook monorepo, by major, minor or patch, after listing current versions. Git commits and changelog edits stay with the user.",
-      "fitReason": "Adds a narrow version bump step for plugin manifest files, which none of the release, watcher or setup capabilities cover, and leaves commits to the owner.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a narrow version bump step for plugin manifest files, which none of the release, watcher or setup capabilities cover, and leaves commits to the owner."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap.skills.recap",
@@ -994,13 +1003,13 @@
         "terminal"
       ],
       "summary": "Lists recent Claude Code sessions across all projects with project path, summary, stopping point, branch, model and a resume command. It can search sessions, flag uncommitted or unpushed work and reopen a set of sessions in new terminal tabs.",
-      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-consultancy",
@@ -1030,13 +1039,13 @@
         "seo-backlinks"
       ],
       "summary": "Finds, shortlists and enriches US AI, ML and data consulting firms by querying a paid firm catalog, with contact details unlocked for credits on a 30-day basis.",
-      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-directories",
@@ -1066,13 +1075,13 @@
         "seo-backlinks"
       ],
       "summary": "find-ai-directories is a skill that uses the ServiceGraph API to find and rank directories where an AI tool, agent or agent skill can be submitted for backlinks and discovery. It ranks results by Domain Rating for free and unlocks submission notes and traffic for a credit cost.",
-      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset."
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -1105,13 +1114,13 @@
         "openclaw-security"
       ],
       "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.pegasi-ai.reins.plugin.skills.reins",
@@ -1144,12 +1153,12 @@
         "openclaw-security"
       ],
       "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
       "agents": [
         "claude-code",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
     },
     {
       "id": "gh.productfculty-aipm.pm-copilot-by-product-faculty.skills.ab-test-design",
@@ -1175,13 +1184,13 @@
         "product-managment"
       ],
       "summary": "Guides the design of a split test with a falsifiable hypothesis, primary and guardrail metrics, sample size, duration and validity checks. It triggers on requests about experiment design or statistical significance.",
-      "fitReason": "Adds a skill for designing split tests before launch, a planning task that none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a skill for designing split tests before launch, a planning task that none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.productfculty-aipm.pm-copilot-by-product-faculty.skills.ai-feature-monetization",
@@ -1207,13 +1216,13 @@
         "product-managment"
       ],
       "summary": "Guides a product owner in choosing whether to bundle, add on or sell AI features as a standalone product, with variable cost and margin analysis. It is one of many skills in a plugin for product management work.",
-      "fitReason": "It adds a pricing decision skill for AI features, which none of the listed capabilities covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a pricing decision skill for AI features, which none of the listed capabilities covers."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
@@ -1226,7 +1235,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -1252,13 +1261,13 @@
         "subagents"
       ],
       "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
-      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -1271,7 +1280,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 5,
       "tags": [
@@ -1297,13 +1306,13 @@
         "subagents"
       ],
       "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
-      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills.marketing.accessibility-review",
@@ -1342,13 +1351,13 @@
         "social-listening"
       ],
       "summary": "Guides an accessibility review that inspects the project, sets a WCAG target, combines automated checks with keyboard and screen-reader review, and returns evidence-backed findings with fixes. It uses SandBase only for generated media.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills.marketing.agentic-eval",
@@ -1387,13 +1396,13 @@
         "social-listening"
       ],
       "summary": "Plans, implements or reviews agentic eval work in an existing codebase with checks on compatibility, security and verification. Calls the SandBase API only for external data or model inference, and asks for confirmation before any paid call.",
-      "fitReason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover."
     },
     {
       "id": "gh.sneg55.agent-starter.skills.adopt-project",
@@ -1450,13 +1459,13 @@
         "claude-skills"
       ],
       "summary": "Creates a single git commit from the current changes by reading the status, diff, branch and recent commits, then writing a short message that explains why, in the repository's usual style.",
-      "fitReason": "Adds a standalone commit step, while CedarLoom handles commits only inside its wider build and pull request flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a standalone commit step, while CedarLoom handles commits only inside its wider build and pull request flow."
     },
     {
       "id": "gh.tajd.economist-style-guide-plugin.economist-style.skills.economist-style",
@@ -1485,13 +1494,13 @@
         "writing"
       ],
       "summary": "Applies an Economist-style editing guide to written text, flagging weasel words, filler, passive voice and style slips. It covers markdown, HTML and technical documentation.",
-      "fitReason": "It adds a prose style review that none of the listed capabilities cover, alongside the repository audits and the risk-based change flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a prose style review that none of the listed capabilities cover, alongside the repository audits and the risk-based change flow."
     }
   ]
 }

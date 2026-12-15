@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.illyism.seo-skills.seo.domain-migration",
   "name": "domain-migration",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:09:15Z",
+    "pushedAt": "2026-12-15T13:01:46Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.5.2",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "e234eeeb17addfef908d219e856e00985cede67e"
+    "headSha": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/304283?u=22c4f21a822596334e4851cf08ad1a5aa58ce0b3&v=4",
   "itemLastCommit": "2026-12-14",
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill offers a specialized procedure for URL mapping and redirect configuration to assist with site infrastructure changes."
+    "reason": "It adds SEO migration know-how that CedarLoom does not cover, while its repository setup and release checks could run alongside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 80.88,
     "parts": [
@@ -197,21 +197,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides a structured workflow to migrate websites across domains or paths while preserving SEO rankings.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides a domain rebrand, subdomain merge or URL consolidation with a 1-to-1 redirect map, host-specific redirect configs, a redirect checking script, canonical and schema cutover edits, and backlink outreach drafts.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "12d30c4c378ac5150c826390b3df9a8654d48daebefcf91e87654ed72a739fa4",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e234eeeb17addfef908d219e856e00985cede67e",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2a9cbc690e88c286841500484602b854fc593de1",
   "instructionHash": "7b1c513f4efb08818faaaa59e5aee9f2af3432e73934ef743f25e3267e3ed59b",
   "kind": "skill",
   "frontmatterFields": [
@@ -516,32 +541,29 @@
   "copyFrom": {
     "repository": "Illyism/seo-skills",
     "path": "seo/domain-migration",
-    "commit": "e234eeeb17addfef908d219e856e00985cede67e"
+    "commit": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.061Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it defines specific scenarios like domain rebrands, subdomain merging, or URL slug updates."
+        "reason": "Written as a direct procedure without role-play or step by step crutches. Some emphatic never and must phrasing remains but it suits current models."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "it outlines a four-step process from inventory creation and mapping to shipping redirect configurations and verification."
+        "reason": "The steps agree with each other and with the description. The one hop rule is relaxed only for managed hosts, and that exception is explained."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "it provides detailed examples for site rebrands and subdomain mergers, plus configuration samples for common platforms."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Long config blocks and three full email variants fill much of the context. Platform configs and email templates could move to separate files read on demand."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it warns of fatal errors like redirect chains, improper robots settings, and index loss that harm site performance."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it requests only the file system and configuration access needed to generate maps, scripts, and redirect files."
+        "reason": "The description names concrete trigger phrases such as domain changes and blog moves. The procedure adds specific redirect, hop limit and verification steps an agent would not apply unaided."
       }
     }
   }

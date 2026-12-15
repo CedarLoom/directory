@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.pegasi-ai.reins.plugin",
   "name": "reins",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 79,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -86,7 +86,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 78.29,
     "parts": [
@@ -178,11 +178,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -207,33 +207,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin monitors and controls agent actions by blocking dangerous commands and requiring human approval for high impact operations.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "9afc4f7f1cc5343340074d8f88f88d87b813144c0f5b555eb4b760d744f5db8b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:06.489Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.492Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Repeated capitalised DO NOT and Never directives are a dated habit. The rest is plain factual reference material."
+        "answer": "no",
+        "reason": "The file leans on capitalised emphasis such as Do NOT and Never and rigid templates for blocked output. Current models need far fewer shouting rules than this."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Cloud setup says no API key paste is needed, yet a later section sets an API key through an environment variable. Otherwise the rules and hook guidance agree."
+        "reason": "The description promises use whenever security is relevant while the body scopes the hooks to a few tools. The audit log path is tied to OpenClaw while the file presents itself as a Claude Code skill."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Nearly all content is useful to the agent. Long CLI and enforcement lists sit in the always loaded file, and the speed claim adds little."
+        "reason": "The file mixes marketing claims such as speed and the cloud pitch with setup steps and a full CLI reference. Much of this is reference material that could live in separate files loaded only when needed."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "This is a single skill with a clear description saying when to use it. It does not overlap with any other component."
+        "answer": "partly",
+        "reason": "Only one skill is included so nothing overlaps. Its description is so broad that it would trigger on many unrelated tasks."
       }
     }
   },
@@ -268,7 +268,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

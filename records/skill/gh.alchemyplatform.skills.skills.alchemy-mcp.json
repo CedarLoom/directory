@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.alchemyplatform.skills.skills.alchemy-mcp",
   "name": "alchemy-mcp",
   "links": {
@@ -70,7 +70,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.37,
     "parts": [
@@ -203,8 +203,7 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
     "text": "Gives an AI client access to a hosted Alchemy server for live blockchain queries, transaction simulation, tracing, NFT and portfolio data, and Alchemy app administration. Not meant for production application code.",
@@ -213,7 +212,7 @@
     "sourceHash": "2bd71928f6e4bfef12ea2e8fba859362327f1f4163e528dc9a21edbaf7814765",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "add94e5059c39edc9917bb5a4585cc1a1cefeed2",
   "instructionHash": "fdc8438401ced95320d9da1ab070053abc879a7e62aa8b128b790dcfb0ecb283",
   "kind": "skill",
@@ -382,23 +381,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:47.400Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.065Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain procedural guidance without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It has no references to older model generations."
+        "reason": "The text is written in a plain instructional tone without shouting, repeated MUST rules, role-play preambles or workarounds for old model limits. It reads as suited to current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Routing rules between the CLI, MCP and the API skills agree with each other and with the description. The tool counts per category add up to the stated total of 159."
+        "reason": "The routing rules between this skill, the CLI skill and the API skills agree with the description. The tool counts add up across the categories."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The bootstrap steps and operating rules are essential. However, the client configuration blocks for five clients, the long tool catalog and the chain and link lists are bulky reference material that could sit in a separate file."
+        "reason": "The full tool catalog, the per-client setup blocks and the chain list are long reference material that could live in a separate file. Some of this would only be needed on demand."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete task types and routes the agent to sibling skills for shipped code and CLI setups. The exact Alchemy tool names and the select app requirement add knowledge the agent would not otherwise have."
       }
     }
   }

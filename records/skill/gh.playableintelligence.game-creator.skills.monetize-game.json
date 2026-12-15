@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.playableintelligence.game-creator.skills.monetize-game",
   "name": "monetize-game",
   "links": {
@@ -70,7 +70,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.56,
     "parts": [
@@ -181,12 +181,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -212,7 +212,7 @@
     "sourceHash": "d7744a322555a13a3938d4a99dc7ef3d682e0bffa5ea1082b46400c3dad5eb75",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "53676bd2a524989745ce7cbd4128c17e8a20dd3d",
   "instructionHash": "a7820217c2c9a8717406f19fa5b747f8519cad5a622c13278b9d5e6ccfcc8506",
   "kind": "skill",
@@ -412,23 +412,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:36.001Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.065Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Heavy use of capitals and emphatic warnings such as NEVER, ONLY, Do NOT, WARNING and Critical, which current models do not need. The procedure itself has no role-play preamble or step-by-step crutches."
+        "answer": "no",
+        "reason": "Relies on capitalised emphasis such as ONLY, NEVER, Do NOT and a BLOCKING warning. It uses the old shouting style rather than plain explanation."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "The beforeunload handler calls savePoints, which the text says opens a blocking modal and must never be called outside natural pause points. The troubleshooting uses a --manual flag, but the auth step uses a manual subcommand."
+        "answer": "partly",
+        "reason": "The manual login method is described with different flags and steps in two places. The secret key is said to be used only for registration, yet troubleshooting asks to store it in an env file."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long inline code blocks, a summary table, marketing copy about agent counts, and a Security Notes section that repeats earlier points all add bulk. Much of the SDK and troubleshooting material could live in a separate reference file."
+        "reason": "A long troubleshooting list, a security section and promotional lines add bulk. Tables and full code samples could move to separate reference files."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "Trigger phrases such as monetize my game make it easy to match. It gives specific SDK wiring and anti-cheat limits that an agent would not know unaided."
       }
     }
   }

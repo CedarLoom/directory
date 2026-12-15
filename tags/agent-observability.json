@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -31,11 +31,12 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "This plugin monitors and controls agent actions by blocking dangerous commands and requiring human approval for high impact operations.",
-      "fitReason": "Hooks that always run on PreToolUse.",
+      "summary": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on PreToolUse."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
@@ -74,13 +75,13 @@
         "transparency-log"
       ],
       "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
-      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -119,13 +120,13 @@
         "transparency-log"
       ],
       "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
-      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.asking-with-evidence",
@@ -134,11 +135,11 @@
       "owner": "oxbshw",
       "repo": "watch-skill",
       "score": 66.46,
-      "stars": 672,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -164,13 +165,13 @@
         "video-understanding"
       ],
       "summary": "This skill answers questions about an already indexed video from its persistent index, citing timestamps and a confidence score, and refuses when the video does not show the answer. It also searches across all indexed videos and answers questions about a moment in a video.",
-      "fitReason": "It adds video question answering from a persistent index with timestamps, which none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds video question answering from a persistent index with timestamps, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.configuring-vision",
@@ -178,12 +179,12 @@
       "name": "configuring-vision",
       "owner": "oxbshw",
       "repo": "watch-skill",
-      "score": 66.35,
-      "stars": 672,
+      "score": 66.46,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -209,13 +210,13 @@
         "video-understanding"
       ],
       "summary": "The skill sets up the vision model provider that Watch Skill uses to describe selected video frames, covering OpenAI, Anthropic, Gemini, OpenRouter and local Ollama, with optional split cheap and strong models. It also notes that the engine still works without a vision provider.",
-      "fitReason": "It configures the model backend for the watcher engine, which none of the listed capabilities cover, and it leaves the session, GitHub and repository workflow untouched.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It configures the model backend for the watcher engine, which none of the listed capabilities cover, and it leaves the session, GitHub and repository workflow untouched."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.extracting-structure",
@@ -224,11 +225,11 @@
       "owner": "oxbshw",
       "repo": "watch-skill",
       "score": 72.46,
-      "stars": 672,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -254,13 +255,13 @@
         "video-understanding"
       ],
       "summary": "Pulls chapters with timestamps, bug reports with the exact error frame, and scored hook analyses from an already watched video. It answers from the stored index with no extra model calls, so the video must be watched first.",
-      "fitReason": "Adds deterministic extraction of chapters, bug reports and hook scores from watched videos, which none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds deterministic extraction of chapters, bug reports and hook scores from watched videos, which none of the listed capabilities cover."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.learning-from-mistakes",
@@ -268,12 +269,12 @@
       "name": "learning-from-mistakes",
       "owner": "oxbshw",
       "repo": "watch-skill",
-      "score": 66.35,
-      "stars": 672,
+      "score": 66.46,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -299,13 +300,13 @@
         "video-understanding"
       ],
       "summary": "Records a user's correction of a video answer as a local lesson so similar future answers improve, and shows the saved lessons and a token savings meter.",
-      "fitReason": "Logs video answer corrections as lessons, a narrower record than a mishap log, and adds video question answering with a savings meter.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Logs video answer corrections as lessons, a narrower record than a mishap log, and adds video question answering with a savings meter."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.recovering-from-errors",
@@ -313,12 +314,12 @@
       "name": "recovering-from-errors",
       "owner": "oxbshw",
       "repo": "watch-skill",
-      "score": 63.35,
-      "stars": 672,
+      "score": 63.46,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -344,13 +345,13 @@
         "video-understanding"
       ],
       "summary": "Diagnoses and recovers from Watch Skill failures by running its doctor check, applying the stated fixes, and retrying the original operation once. It keeps security and cost limits in place during recovery.",
-      "fitReason": "It adds error recovery for a video watching tool, while CedarLoom covers its own workflow, mishap log and maintenance rather than this tool's failures.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds error recovery for a video watching tool, while CedarLoom covers its own workflow, mishap log and maintenance rather than this tool's failures."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.sharing-results",
@@ -358,12 +359,12 @@
       "name": "sharing-results",
       "owner": "oxbshw",
       "repo": "watch-skill",
-      "score": 63.35,
-      "stars": 672,
+      "score": 63.46,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -389,13 +390,13 @@
         "video-understanding"
       ],
       "summary": "Builds a self-contained offline HTML viewer for an analyzed video, with key frames, transcript, on-screen text and every cached answer with its timestamped evidence, so results can be shared or handed off.",
-      "fitReason": "It adds video analysis export as a single offline HTML page, which the repository workflow capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds video analysis export as a single offline HTML page, which the repository workflow capabilities do not cover."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.the-loop",
@@ -404,11 +405,11 @@
       "owner": "oxbshw",
       "repo": "watch-skill",
       "score": 66.46,
-      "stars": 672,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -434,13 +435,13 @@
         "video-understanding"
       ],
       "summary": "Records a running UI, game, animation or generated video, judges the recording against plain-language pass criteria, and iterates with before and after proof. The loop only observes, and the agent applies the fixes between passes.",
-      "fitReason": "It shares the check and repeat idea with the build and fix flow, but adds screen recording and visual judging that CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the check and repeat idea with the build and fix flow, but adds screen recording and visual judging that CedarLoom does not provide."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.video-memory",
@@ -449,11 +450,11 @@
       "owner": "oxbshw",
       "repo": "watch-skill",
       "score": 66.46,
-      "stars": 672,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -479,13 +480,13 @@
         "video-understanding"
       ],
       "summary": "Searches and answers from a persistent index of every video watched on the machine, covering single-video lookups and questions that span several videos. It is meant to be used before claiming no memory of a video.",
-      "fitReason": "Adds a searchable cross-video memory of past watched videos, which none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a searchable cross-video memory of past watched videos, which none of the listed capabilities cover."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.watch",
@@ -494,11 +495,11 @@
       "owner": "oxbshw",
       "repo": "watch-skill",
       "score": 71.5,
-      "stars": 672,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -524,13 +525,13 @@
         "video-understanding"
       ],
       "summary": "Lets an agent watch a video from a URL, stream or local file by downloading it, extracting deduplicated frames, running OCR and transcription, and indexing the result for timestamped follow-up questions. It also includes a loop that critiques and re-captures visual output.",
-      "fitReason": "It adds video and audio acquisition, frame extraction, OCR and local transcription beside the repository setup, review and release capabilities, and shares only the idea of a persistent index.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds video and audio acquisition, frame extraction, OCR and local transcription beside the repository setup, review and release capabilities, and shares only the idea of a persistent index."
     },
     {
       "id": "gh.oxbshw.watch-skill.skills.watching-videos",
@@ -538,12 +539,12 @@
       "name": "watching-videos",
       "owner": "oxbshw",
       "repo": "watch-skill",
-      "score": 66.57,
-      "stars": 672,
+      "score": 66.66,
+      "stars": 673,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T14:19:36Z",
+      "pushedAt": "2026-12-14T19:55:08Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -569,13 +570,13 @@
         "video-understanding"
       ],
       "summary": "This skill lets an agent watch a video from a URL, a local file, a recording or a playlist by downloading it, extracting timestamped frames, running OCR and transcribing speech into one searchable index.",
-      "fitReason": "Adds video analysis with a persisted index, a capability CedarLoom does not offer beside its session rules, risk classes and GitHub workflow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds video analysis with a persisted index, a capability CedarLoom does not offer beside its session rules, risk classes and GitHub workflow."
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -608,13 +609,13 @@
         "openclaw-security"
       ],
       "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.pegasi-ai.reins.plugin.skills.reins",
@@ -647,12 +648,12 @@
         "openclaw-security"
       ],
       "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log.",
       "agents": [
         "claude-code",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
     }
   ]
 }

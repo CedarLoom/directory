@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.lllllllama.rigorpilot-skills.skills.safe-debug",
   "name": "safe-debug",
   "links": {
@@ -34,8 +34,8 @@
     }
   ],
   "signals": {
-    "stars": 490,
-    "starTrend": 0.01,
+    "stars": 470,
+    "starTrend": -0.17,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -75,9 +75,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.87,
+    "total": 72.8,
     "parts": [
       {
         "signal": "installs",
@@ -86,7 +86,7 @@
       },
       {
         "signal": "stars",
-        "points": 5.58,
+        "points": 5.51,
         "max": 10
       },
       {
@@ -196,12 +196,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -218,7 +218,7 @@
     "sourceHash": "6f8eba069b3a0d071d052226c2c7ba51842e1b2d11bcdf1fdeacba8f4fc7c90a",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "32cd4d65cc7024065649ae1cf31d9220473b2bfa91ac9b11b592a3f20aa37d4f",
   "kind": "skill",
@@ -309,24 +309,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:19.644Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.569Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain conditional guidance with no capitalized commands, role-play preamble, or dated model workarounds. It reads as written for current models."
+        "reason": "The text is plain and avoids capitals, repeated MUST rules, role-play and model-generation limits. It reads as written for current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The diagnose first, no default code edits, and approval-before-patch rules agree with each other and with the description. No step conflicts with another."
+        "reason": "Diagnose first and no default code changes agree with the propose then approve patch flow. The description matches the listed sections."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The file is short and offloads detailed policy to referenced documents rather than inlining long material. Every section carries a distinct purpose."
+        "answer": "partly",
+        "reason": "Most lines are short and reference material sits in external files. The when sections partly repeat the description."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete triggers like tracebacks, CUDA OOM and NaN loss, which a task would match. The body is mostly general conservative practice, with little specific procedure the agent would not already apply."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as CUDA OOM and NaN loss that a task would match. It adds a procedure with approval gates and a separation of debug fixes from research contributions."
       }
     }
   }

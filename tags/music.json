@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills._.bitwize-music",
@@ -8,11 +8,11 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 58.96,
-      "stars": 769,
+      "stars": 772,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T18:31:36Z",
+      "pushedAt": "2026-12-15T00:05:58Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -37,12 +37,13 @@
         "suno-ai",
         "sunoai"
       ],
-      "summary": "This plugin provides a suite of skills for managing full music production workflows from concept development and lyric writing to audio mastering and release preparation.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for review.",
+      "summary": "A Claude Code plugin that turns a conversation into a music album pipeline, covering concept planning, lyrics, Suno prompts, audio mastering and release prep, using 63 skills.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for review."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills.skills.about",
@@ -50,12 +51,12 @@
       "name": "about",
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
-      "score": 68.04,
-      "stars": 769,
+      "score": 68.09,
+      "stars": 772,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T18:31:36Z",
+      "pushedAt": "2026-12-15T00:05:58Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -81,13 +82,13 @@
         "sunoai"
       ],
       "summary": "Shows the version of the bitwize-music plugin along with a short note about its creator and links to its website and online community.",
-      "fitReason": "It adds a simple information display that none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a simple information display that none of the listed capabilities cover."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills.skills.album-art-director",
@@ -96,11 +97,11 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 68.26,
-      "stars": 769,
+      "stars": 772,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T18:31:36Z",
+      "pushedAt": "2026-12-15T00:05:58Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -126,13 +127,47 @@
         "sunoai"
       ],
       "summary": "Creates visual concepts and AI art prompts for album covers and, when set to Codex or Suno in config, has the user's image tool generate the artwork.",
-      "fitReason": "Adds album cover art direction for music releases, which none of the plugin's listed session, review, repository and release capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds album cover art direction for music releases, which none of the plugin's listed session, review, repository and release capabilities cover."
+    },
+    {
+      "id": "gh.elevenlabs.skills._2eagents.skills.update-skills-from-changelog",
+      "kind": "skill",
+      "name": "update-skills-from-changelog",
+      "owner": "elevenlabs",
+      "repo": "skills",
+      "score": 75.99,
+      "stars": 627,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:30:20Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "ai-agents",
+        "elevenlabs",
+        "music",
+        "sfx",
+        "skills",
+        "stt",
+        "tts"
+      ],
+      "summary": "Updates ElevenLabs agent skills from a merged weekly changelog by checking each change against canonical source docs and editing only the affected skill files. It then opens a pull request in the skills repository when files change, or stops if nothing is relevant.",
+      "hotChange24h": 7,
+      "hotRank": 296,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Reads changelogs and opens pull requests with edits, as CedarLoom does, but limits the edits to a fixed set of ElevenLabs skill files."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.dietrichgebert.ponytail._.ponytail",
   "name": "ponytail",
   "links": {
@@ -50,17 +50,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 418,
     "alwaysOnComponents": 7,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.29,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.29
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -87,7 +87,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 85.85,
     "parts": [
@@ -179,7 +179,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -188,7 +188,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -198,7 +198,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         }
       ]
@@ -209,33 +209,33 @@
     "github"
   ],
   "summary": {
-    "text": "Ponytail is a Claude Code extension that guides an agent to minimize code size while ensuring necessary validations, security, and tests are implemented.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Ponytail is a Claude Code plugin that makes the agent write only the code a task needs, and adds review and audit commands that rank problems and suggest fixes. It also works with other coding agents.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "054e77f4245a5533d7989d41fcd3d179ffee9acbb8d26e77c6d0193eeac93b75",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:53.514Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.473Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Several files lean on capitals and repeated NEVER and EVERY for emphasis, and the main skill opens with a persona line. Current models need far less of this."
+        "reason": "Role play openers such as You are a lazy senior developer appear, and emphatic capitals such as NEVER and ONE recur. The gain card also names a past model generation."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The files agree on levels, output shapes and the rule that gain never reports per-repo numbers. No conflicting instruction was found."
+        "answer": "partly",
+        "reason": "The debt skill says it changes nothing yet also offers to write a ledger file. Otherwise the skills agree on levels, commands and output formats."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The review and audit skills repeat the same quality checklist and output template, and the task-to-pr file carries long duplicated prompts. Most other content is short and useful."
+        "reason": "The audit and review skills repeat long shared instructions, and the help card carries setup detail. Most other text is short and useful."
       },
       "distinctComponents": {
-        "answer": "partly",
-        "reason": "The audit and review skills overlap heavily in method and output format, so they largely duplicate each other. The other components have clear and distinct jobs."
+        "answer": "no",
+        "reason": "The audit and review skills share near identical checklists and output formats, differing mainly in scope. The gain and help cards are both display only files with overlapping purpose."
       }
     }
   },
@@ -278,7 +278,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

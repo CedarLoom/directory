@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.illyism.seo-skills.seo.content-coverage",
   "name": "content-coverage",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:09:15Z",
+    "pushedAt": "2026-12-15T13:01:46Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.5.2",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "e234eeeb17addfef908d219e856e00985cede67e"
+    "headSha": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/304283?u=22c4f21a822596334e4851cf08ad1a5aa58ce0b3&v=4",
   "itemLastCommit": "2026-11-12",
@@ -90,12 +90,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This item adds specialized content planning and drafting workflows for SEO to the existing agent environment."
+    "reason": "Adds a content planning and writing flow fed by AI search tracker data, beside the audit and reporting skills in the same list of AI SEO skills."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 87.24,
     "parts": [
@@ -199,21 +199,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Content-coverage is a skill that helps plan and write blog posts to address missing search prompts by using data from the AI SEO Tracker plugin.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Plans and writes blog posts covering missing AI search prompts from live MCP data for an AI SEO Tracker project, pausing for owner sign off before any file is written.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "143babebd978acd04b69bedb7bddfcafca8a288aedf15ca3c957d0ebd122dcbc",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e234eeeb17addfef908d219e856e00985cede67e",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2a9cbc690e88c286841500484602b854fc593de1",
   "instructionHash": "f598f619528c8695b1b3774faf4607da95839a6cdfca8566efa368f210c136a7",
   "kind": "skill",
   "frontmatterFields": [
@@ -320,32 +345,55 @@
   "copyFrom": {
     "repository": "Illyism/seo-skills",
     "path": "seo/content-coverage",
-    "commit": "e234eeeb17addfef908d219e856e00985cede67e"
+    "commit": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill defines specific triggers and project conditions to identify when it should be used for content planning."
+        "reason": "The skill states its triggers, such as content coverage, write posts for missing prompts, and what should we publish."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed seven-phase procedure for project assessment, cluster planning, research, and file generation."
+        "reason": "It gives seven numbered phases, from snapshot and clustering through research, sign off, writing, validation and rescan."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes specific templates for a content plan and a batch manifest to guide the output format."
+        "answer": "partly",
+        "reason": "It includes a plan template and a manifest table with one placeholder row, but no worked example of a finished post or plan."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly warns against inventing data, scraping live AI answers, or bypassing user approval for file writes."
+        "reason": "It caps batches at five posts, bars invented ranks or URLs, forbids scraping live AI answers, and blocks commits, pushes and outreach unless the user asks."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the tracker's MCP connection, web fetches and repository writes, which fit the task, but it also mentions optional image tools and subagents."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.554Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It limits its operations to reading data and proposing drafts, requiring user approval before any file creation or external action."
+        "reason": "Written in plain imperative style without shouted capitals or role-play preambles. Its prohibitions repeat a few times but no outdated model-era crutches appear."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The call order, phase gates and batch cap agree with each other and with the description. Approval is required before writing, and the optional steps match the stated limits."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the body is a long manifest template, a repeated Do not list and a metadata block of many links. Some of this could move into a separate file read on demand."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as content coverage and ChatGPT gaps that a task would match. The MCP call order and gated workflow add procedure the agent would not follow as well unaided."
       }
     }
   }

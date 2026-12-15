@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
   "name": "community-sweep",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:02:54Z",
+    "pushedAt": "2026-12-15T21:31:34Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v17.5.0",
-      "date": "2026-12-14"
+      "tag": "v17.11.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "68927ba2ebfc1053f7930629a8a1b34b72b187fe"
+    "headSha": "6b29389f5c6bf09f21c5936f7d3294327913c278"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/683968?u=7163be2e8345b6a03cf8bd9bcc55025e73e4601b&v=4",
   "itemLastCommit": "2026-12-14",
@@ -43,7 +43,7 @@
     "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 11000,
-    "sentiment": 0.9,
+    "sentiment": 0.75,
     "release": true,
     "nameValid": true,
     "descriptionLength": 840,
@@ -57,7 +57,7 @@
     "stepCount": 36,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 790,
+    "installs": 810,
     "testsShipped": false,
     "readMinutes": 30,
     "toolClasses": 0
@@ -86,20 +86,20 @@
     "supermemory"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This skill automates the end-to-end processing and merging of community contributions to maintain project momentum."
+    "reason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 83.77,
+    "total": 83.8,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.71,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -197,20 +197,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Community-sweep manages open pull requests and issues by triaging them against a set of merge rules, finishing partial work, and attributing contributions to the original authors.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "d6206088456e32b1bc38f36eef270a426208ba696e6b8c374965de5be60f0de9",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "68927ba2ebfc1053f7930629a8a1b34b72b187fe",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "6b29389f5c6bf09f21c5936f7d3294327913c278",
   "sinceLastRating": {
     "commit": "89049f6033f315c547d3a7fcfef2a8ec163049ef",
     "files": [
@@ -570,32 +596,55 @@
   "copyFrom": {
     "repository": "thedotmack/claude-mem",
     "path": ".claude/skills/community-sweep",
-    "commit": "68927ba2ebfc1053f7930629a8a1b34b72b187fe"
+    "commit": "6b29389f5c6bf09f21c5936f7d3294327913c278"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text explicitly lists specific phrases and triggers for initiating the sweep."
+        "reason": "The description and body list the exact phrases that trigger a sweep, such as going through the PRs or running the community sweep."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a structured procedure for taking stock, triaging, and performing actions."
+        "reason": "The skill lays out ordered stages, from taking stock and triaging each item to finishing, merging, closing and reporting."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it includes detailed instructions and code blocks for managing state and ledger updates."
+        "answer": "partly",
+        "reason": "It gives shell snippets for the run folder and ledger rows, but no worked example of a triage decision."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it outlines specific boundaries like the hosted-service policy and requirements for security."
+        "reason": "It names clear boundaries, including the hosted-service silo, never redoing recorded numbers and never committing or quoting the private roster."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs GitHub CLI, git and shell access, plus rights to merge, release and post, which goes beyond what reading and triage alone would require."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.512Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Much of the text leans on capitals and repeated NEVER rules along with incident history. Few model-era crutches appear, but the tone is rule-heavy for current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The rule that nothing needs the owner sits awkwardly with the silo and experimental rules that still wait for owner writes. The five minute lock limit also pulls against the critical release exception."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Long incident anecdotes, file path lists, tables and shell snippets fill the context window. Much of this reference material could live in separate files read only when needed."
+      },
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it requires standard access to git, GitHub, and the local file system to perform its tasks."
+        "reason": "The description lists many concrete trigger phrases that match a community sweep task. The procedure encodes repository specific merge rules, ledgers and verdicts that an agent would not apply well unaided."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.frameworks-on-cloudflare",
   "name": "frameworks-on-cloudflare",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-12-09",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 289,
@@ -53,7 +53,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 33000,
+    "installs": 34000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -68,18 +68,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a structured approach to integrating specific web frameworks with Cloudflare infrastructure, which supports the setup of repository configurations."
+    "reason": "Adds framework specific Cloudflare deployment steps beside the repository setup capability, which only shares the idea of configuring a project."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.17,
+    "total": 80.21,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.63,
+        "points": 7.67,
         "max": 10
       },
       {
@@ -177,21 +177,47 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps coding agents build, migrate and deploy web framework applications to Cloudflare Workers.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides agents through building, migrating and deploying web framework apps such as Astro, SvelteKit, Nuxt and Hono on Cloudflare Workers, matching the setup steps to each project's current state.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "4c8a07ed01338d0415ce4d5afd4500fc6690cf143bf0100c399c357d9002d6d7",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "sinceLastRating": {
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
     "files": [
@@ -296,7 +322,56 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/frameworks-on-cloudflare",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and opening rules say it applies when a framework project targets Cloudflare or a repository holds Workers deployment configuration."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered routing procedure that inspects the project, picks a setup path, changes only the needed configuration and then verifies the Worker."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "a table maps each framework to its setup guide, but it contains no worked examples."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it notes that SPA mode is unsupported with the Vite plugin, that prerendering has version needs and that Pages deployments must be kept, but it has no dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it names no tool permissions, yet it directs running Cloudflare CLI commands, and it asks for user approval before migrating a project."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.549Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written in plain imperative prose without capitals, repeated MUST, threats or role-play preambles. It targets the current Cloudflare tooling and framework guides."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The Wrangler and cf branches are conditioned on project state and do not conflict. Setup steps agree with the description and the routing table."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The long framework table with many links and per-framework detail could move to a separate reference file. The routing steps themselves are lean and useful."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete frameworks and project states a task would match. The routing rules and Cloudflare-specific setup steps add knowledge an agent would not apply by default."
+      }
+    }
+  }
 }

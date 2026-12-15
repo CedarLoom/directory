@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
   "name": "accessibility-audit",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T09:59:26Z",
+    "pushedAt": "2026-12-15T06:39:42Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v6.1.0",
@@ -83,7 +83,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.77,
     "parts": [
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -209,7 +209,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -225,7 +225,7 @@
     "sourceHash": "190fe841730bd1df9292f4b6c2cc1993d9f2f81670ad7b230676155fc4af7155",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "3fcea212c12cb132778f8602022c815a690919f1",
   "instructionHash": "4cd77c0f7ae88cf3fdc0dc30af951a9b7d7da20ec27268ae6dc0cc4486be7833",
   "kind": "skill",
@@ -429,24 +429,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:27.332Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.567Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "Instructions are plain and direct with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It does not lean on outdated model workarounds."
+        "reason": "Written in plain imperative steps without shouting capitals, repeated MUST or role-play preambles. It names no past model generations and carries no workarounds for old model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The persist example hardcodes a score of 60 with verdict fail, but the stated formula gives 77 for its own three sample findings. The findings table uses uppercase severities while rule 6 requires lowercase in the JSON only, which is acknowledged."
+        "reason": "The example score of sixty does not match the stated formula for the listed findings, which would give seventy seven. The hardcoded fail verdict and the low severity skip link finding also sit awkwardly with the scan only steps."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The POUR table restates general WCAG knowledge the agent already has, and the long bash persist block with sample JSON and body placeholders could sit in a separate file. The grep checklist itself is useful."
+        "reason": "The long bash persistence block and the POUR table carry much of the length and could move to a separate file. The grep list and output template are lean and earn their place."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description ties use to the launch-check accessibility row but lacks everyday task words like a11y, screen reader or keyboard navigation. The grep checklist and project-specific persistence add value, while much of the WCAG criteria list is general practice."
+        "answer": "yes",
+        "reason": "The description names the audit and when to run it in words a task would match. The skill adds a project specific grep checklist, a fixed findings format and a persistence procedure beyond generic accessibility knowledge."
       }
     }
   }

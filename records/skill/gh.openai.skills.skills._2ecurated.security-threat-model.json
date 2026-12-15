@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openai.skills.skills._2ecurated.security-threat-model",
   "name": "security-threat-model",
   "links": {
@@ -65,7 +65,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.65,
     "parts": [
@@ -169,18 +169,43 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "0270a90688ccf387307904b2bbad09ab58ec3c994db2b2926d0de4f39750a70c"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "93ebdc50bce3351d6e9c5c2d8c90b9af69816894742a05f000586b33742b175f",
   "kind": "skill",
@@ -227,5 +252,28 @@
     "path": "skills/.curated/security-threat-model",
     "commit": "49f948faa9258a0c61caceaf225e179651397431"
   },
-  "flagLines": []
+  "flagLines": [],
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.530Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text is written in plain modern style without capitals, repeated MUST rules, role-play preambles or step-by-step crutches. Its light ordering is the kind current models follow well."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Step 6 pauses for user answers while the quick start says to infer missing inputs. Step 3 repeats the asset list from step 2, and the template is told to be used verbatim yet also only matched closely."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The asset list appears in both step 2 and step 3, and the quality check repeats points already covered. Much of the body is generic procedure that could be trimmed or moved into the reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases such as threat model a codebase and enumerate abuse paths, and it excludes nearby tasks. The procedure for grounded boundaries, abuse paths and prioritization adds structure beyond generic practice."
+      }
+    }
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.anthropics.skills.skills.webapp-testing",
   "name": "webapp-testing",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 24000,
     "sentiment": 0.35,
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 81.42,
     "parts": [
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -217,7 +217,7 @@
     "sourceHash": "7358f3976f1542791da7561975cfce0c5a6122d11486223a47f9f687838ea116",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "6e338f166ce681fcfd875007eb8e83e94976e8d91d9d617fbb6f0ba1f920cf99",
   "kind": "skill",
@@ -304,24 +304,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:32:03.626Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.509Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Much of the text is current, but it leans on capitals and emphasis such as DO NOT, CRITICAL and repeated Always. Current models need less of this shouting."
+        "reason": "The text leans on capitals and emphatic commands such as DO NOT and CRITICAL plus repeated Always rules. It avoids role-play and other dated model-era crutches."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The decision tree, the run help first rule, the black box script advice and the examples all point the same way. No step conflicts with another or with the description."
+        "reason": "Instructions about running the help option first and using scripts as black boxes agree with the decision tree and the description. No clear conflicts were found."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The networkidle wait is repeated in several sections, and the reconnaissance steps appear both in the decision tree and in their own section. Generic points like closing the browser and using descriptive selectors add little."
+        "reason": "The decision tree and the networkidle advice repeat across several sections, and inline examples could sit in a separate file. Some sections still give a useful quick start."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete triggers like testing local web apps and capturing screenshots, so a matching task would find it. The helper server script is useful, but much of the rest is general Playwright practice an agent would already apply."
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as frontend checks and screenshots that an agent would match. The bundled server helper and multi-server pattern add specific know-how beyond generic Playwright usage."
       }
     }
   }

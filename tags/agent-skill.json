@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill._.100x-engineer-skill",
@@ -7,12 +7,12 @@
       "name": "100x-engineer-skill",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 84.64,
-      "stars": 7019,
+      "score": 84.72,
+      "stars": 7326,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,12 +37,13 @@
         "verification",
         "windsurf"
       ],
-      "summary": "This skill breaks development tasks into small blocks, formally verifies each block using state transitions and invariants, and uses a second model to review the final output.",
-      "fitReason": "This tool adds automated formal verification and multi-model review to an agentic coding workflow.",
+      "summary": "The 100x skill splits a coding job into small blocks, models each one with exact states and checks them completely, then tests the blocks together and has a second model review the result.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It runs a plan, build, test and second-model review flow much like the build, review and fix flow CedarLoom applies to each change."
     },
     {
       "id": "gh.ivuorinen.skills._.ivuorinen-skills",
@@ -55,7 +56,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T07:49:28Z",
+      "pushedAt": "2026-12-14T22:46:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -67,11 +68,12 @@
         "ivuorinen-skills",
         "skills-sh"
       ],
-      "summary": "This plugin adds a set of audit tools to evaluate code, security, and project architecture with an adversarial approach.",
-      "fitReason": "It performs code audits, security scans, and maintenance tasks similar to the native analysis and fixing capabilities of the agent.",
+      "summary": "Nitpicker is a skill that audits code, tests, docs and config from a hostile stance, filing each finding with evidence and a concrete fix.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "shares the diff review and audit work of the plugin, but adds many specialized audit commands for security, performance, planning and learning."
     },
     {
       "id": "gh.manavarya09.design-extract._.designlang",
@@ -80,7 +82,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 85.54,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -109,11 +111,12 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "Designlang extracts design system tokens and configuration files from live websites for use in AI coding agents and development workflows.",
-      "fitReason": "It provides automated analysis of design tokens, brand consistency, and UI fidelity to assist agents in generating on-brand components.",
+      "summary": "designlang is a command line tool that reads a live website's design system and turns it into design tokens, Tailwind and shadcn themes, Figma variables and an MCP server so AI coding agents can build on-brand UI.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares little with CedarLoom, since it extracts design tokens from websites rather than managing agent rules, branches, pull requests or watcher tasks."
     },
     {
       "id": "gh.qingyuna.answer-me-with-html.skills",
@@ -122,11 +125,11 @@
       "owner": "QingYunA",
       "repo": "answer-me-with-html",
       "score": 87.02,
-      "stars": 6962,
+      "stars": 6977,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T12:15:06Z",
+      "pushedAt": "2026-12-15T02:08:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -144,11 +147,12 @@
         "llm",
         "ste100"
       ],
-      "summary": "This tool enables the agent to provide answers to complex inquiries formatted as a single page HTML document.",
-      "fitReason": "It adds a specialized output format for information presentation that is not covered by the current core capabilities.",
+      "summary": "Answer me with HTML is an agent skill that turns a hard question into a one-page HTML document that is easy to read. It lets an AI agent answer complex questions on a single page.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds a presentation format for answers, which none of the listed capabilities cover, and it does not overlap with the plugin's review, release or watcher functions."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x",
@@ -156,12 +160,12 @@
       "name": "100x",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 78.62,
-      "stars": 7019,
+      "score": 78.72,
+      "stars": 7326,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -186,14 +190,14 @@
         "verification",
         "windsurf"
       ],
-      "summary": "100x creates a single thread to develop and polish a prototype from a prompt through iterative builds, testing, and reviews.",
-      "fitReason": "It adds a structured, time-managed workflow for rapid prototyping and iterative refinement to the agent's capabilities.",
+      "summary": "Runs one build thread from a brief to a finished prototype, with polish passes, screenshot checks, a review and a report. Sibling modes cover mockups, judge rounds, overnight runs, status and setup.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the overnight run with the plugin, but adds a visual polish thread that ends in a screenshot-checked prototype."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-adhd",
@@ -201,12 +205,12 @@
       "name": "100x-adhd",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.35,
-      "stars": 7019,
+      "score": 79.44,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -232,13 +236,13 @@
         "windsurf"
       ],
       "summary": "Keeps replies to a few short lines with one question per turn, answers project questions from the run files, and shapes a rough idea into a brief before anything gets built.",
-      "fitReason": "It shares the ask-or-work-alone switch and the status reading with the session modes, but adds a short back-and-forth turn style for owners who want small steps.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the ask-or-work-alone switch and the status reading with the session modes, but adds a short back-and-forth turn style for owners who want small steps."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-bakeoff",
@@ -246,12 +250,12 @@
       "name": "100x-bakeoff",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.04,
-      "stars": 7019,
+      "score": 79.15,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -277,13 +281,13 @@
         "windsurf"
       ],
       "summary": "Runs a blind comparison of the same agent making prototypes with and without the 100x mockup skill, then reports a judged verdict and counts. It builds no prototype and only tests the skill itself.",
-      "fitReason": "It evaluates a skill through blind judged agent runs, a kind of testing the plugin's review, audit and maintenance capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It evaluates a skill through blind judged agent runs, a kind of testing the plugin's review, audit and maintenance capabilities do not cover."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-continue",
@@ -291,12 +295,12 @@
       "name": "100x-continue",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.35,
-      "stars": 7019,
+      "score": 79.44,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -322,13 +326,13 @@
         "windsurf"
       ],
       "summary": "Resumes an unfinished 100x run in the current folder from its last recorded state, logging the resume and continuing at the next step. Replies with a single line and starts no work when no run is open or the run has already finished.",
-      "fitReason": "It adds a resume path for the separate 100x run workflow, which the plugin's session rules, change classes and watcher do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a resume path for the separate 100x run workflow, which the plugin's session rules, change classes and watcher do not cover."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-grind",
@@ -336,12 +340,12 @@
       "name": "100x-grind",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.18,
-      "stars": 7019,
+      "score": 79.27,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -367,13 +371,13 @@
         "windsurf"
       ],
       "summary": "Keeps a judge review loop running past the usual round count until a fresh judge says the work is ready to ship, and stops early on a stall, at 15 rounds or when the clock runs out. Only for 100x projects that use judge rounds.",
-      "fitReason": "Shares the build, review and fix flow and the fresh-subagent review of a branch, and adds a loop that keeps judging past the usual round count until a green light.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the fresh-subagent review of a branch, and adds a loop that keeps judging past the usual round count until a green light."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-judge",
@@ -381,12 +385,12 @@
       "name": "100x-judge",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.11,
-      "stars": 7019,
+      "score": 79.2,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -412,13 +416,13 @@
         "windsurf"
       ],
       "summary": "Runs a second model as a judge over work already built, in rounds of review, triage and fixes, without building anything new. Stage 6 of a normal build runs the same rounds.",
-      "fitReason": "It shares the fresh reviewer and review and fix flow of the change review capability, adding a set number of judge rounds and triage of findings.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fresh reviewer and review and fix flow of the change review capability, adding a set number of judge rounds and triage of findings."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-mockup",
@@ -426,12 +430,12 @@
       "name": "100x-mockup",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.31,
-      "stars": 7019,
+      "score": 79.4,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -457,13 +461,13 @@
         "windsurf"
       ],
       "summary": "Turns an idea into a quick clickable mockup in about 15 minutes, built from one HTML file with fake data. Only the key moment has to work, and the run is marked unreviewed with no judges.",
-      "fitReason": "Shares the run, clock and finish flow of the 100x tool but skips the risk classes, judges and review that the main build flow uses.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the run, clock and finish flow of the 100x tool but skips the risk classes, judges and review that the main build flow uses."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-overnight",
@@ -471,12 +475,12 @@
       "name": "100x-overnight",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.27,
-      "stars": 7019,
+      "score": 79.36,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -502,13 +506,13 @@
         "windsurf"
       ],
       "summary": "Runs several coding briefs overnight, either in this thread or one child per brief, under a wake-time clock and watchdog. It ends with a ranked report of the finished prototypes and needs the 100x command line tool installed.",
-      "fitReason": "Adds a time-boxed overnight batch mode with child workers and a morning ranking, beside the session, watcher and parallel worker capabilities it shares.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a time-boxed overnight batch mode with child workers and a morning ranking, beside the session, watcher and parallel worker capabilities it shares."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-report",
@@ -516,12 +520,12 @@
       "name": "100x-report",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.31,
-      "stars": 7019,
+      "score": 79.4,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -547,13 +551,13 @@
         "windsurf"
       ],
       "summary": "Ranks finished 100x runs by judge verdict, explains each one and any held-back reasons, lists runs still in progress, and opens a local gallery page. Nothing is built.",
-      "fitReason": "Reports on the output of a separate 100x build skill by ranking its finished runs and opening a local gallery, which CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Reports on the output of a separate 100x build skill by ranking its finished runs and opening a local gallery, which CedarLoom does not provide."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-setup",
@@ -561,12 +565,12 @@
       "name": "100x-setup",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 85.07,
-      "stars": 7019,
+      "score": 85.17,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -592,13 +596,13 @@
         "windsurf"
       ],
       "summary": "The skill sets up which models, effort levels and judge the 100x tool uses for each job. It asks the owner one question, sorts the answer into jobs and saves the result to the settings.",
-      "fitReason": "It shares the config and judge settings with the Directory's setup and doctor capabilities, and adds the per-job model sorting that they do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the config and judge settings with the Directory's setup and doctor capabilities, and adds the per-job model sorting that they do not cover."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-solo",
@@ -606,12 +610,12 @@
       "name": "100x-solo",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.21,
-      "stars": 7019,
+      "score": 79.32,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -637,13 +641,13 @@
         "windsurf"
       ],
       "summary": "The skill runs the full 100x pipeline in one chat with no subagents or other models, so the model that builds the work also judges it through written challenge files. Its report and final message state that no other model looked at the work.",
-      "fitReason": "It shares the build, review and finish flow of the 100x suite and adds a rule that bars any helper or second model from the run.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the build, review and finish flow of the 100x suite and adds a rule that bars any helper or second model from the run."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-status",
@@ -651,12 +655,12 @@
       "name": "100x-status",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.35,
-      "stars": 7019,
+      "score": 79.44,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -682,13 +686,13 @@
         "windsurf"
       ],
       "summary": "Answers an owner's question about where a 100x project run stands, in at most six lines covering stage, done, next, risks and any decision waiting on the owner. Builds nothing and does not cover git, build or other tool status.",
-      "fitReason": "It reports the stage of a 100x run in a short fixed format, which none of the listed CedarLoom capabilities provides.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It reports the stage of a 100x run in a short fixed format, which none of the listed CedarLoom capabilities provides."
     },
     {
       "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-wrapup",
@@ -696,12 +700,12 @@
       "name": "100x-wrapup",
       "owner": "DeadInternetStudios",
       "repo": "100x-engineer-skill",
-      "score": 79.35,
-      "stars": 7019,
+      "score": 79.44,
+      "stars": 7326,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:16:32Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -727,13 +731,13 @@
         "windsurf"
       ],
       "summary": "100x-wrapup takes a project close to a deadline and makes one main path run from a clean start, hiding or removing unfinished parts, then writes a short WRAPUP note and tags the commit.",
-      "fitReason": "It shares the 100x command line workflow for logging, clocks and verification, and it adds a deadline-driven cut-down wrap-up beside the build, review and fix flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the 100x command line workflow for logging, clocks and verification, and it adds a deadline-driven cut-down wrap-up beside the build, review and fix flow."
     },
     {
       "id": "gh.feitangyuan.onetake",
@@ -742,7 +746,7 @@
       "owner": "feitangyuan",
       "repo": "onetake",
       "score": 74.75,
-      "stars": 5193,
+      "stars": 5212,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -759,13 +763,13 @@
         "video"
       ],
       "summary": "Builds short product launch and feature demo films of 10 to 30 seconds as one HTML composition rendered frame by frame with motion blur and sound. Each beat grows out of the one before, and an oracle checks rhythm and continuity.",
-      "fitReason": "Adds a video-making workflow for coding agents, a different job from the session rules, review and maintenance capabilities listed here.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a video-making workflow for coding agents, a different job from the session rules, review and maintenance capabilities listed here."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-auto",
@@ -778,7 +782,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -804,13 +808,13 @@
         "ui"
       ],
       "summary": "The khe-auto skill routes a request to the one or two skills in this collection that own it, runs them in order, and reports what could not be checked. It covers UI, design tokens, SVG, diagrams, sound, launch films and linked engineering skills.",
-      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-brain-benji",
@@ -823,7 +827,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -849,13 +853,13 @@
         "ui"
       ],
       "summary": "Answers design and product questions from Benji Taylor's published writing and public skills, naming each cited piece and saying when he has not written about a topic.",
-      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface."
     },
     {
       "id": "gh.jangviktor-web.nihaixia",
@@ -864,7 +868,7 @@
       "owner": "jangviktor-web",
       "repo": "nihaixia",
       "score": 67.84,
-      "stars": 4552,
+      "stars": 4559,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -890,13 +894,13 @@
         "traditional-chinese-medicine-healthcare"
       ],
       "summary": "A Claude Code skill that answers traditional Chinese medicine questions in the voice of the teacher Ni Haixia. Before answering, it runs a retrieval script over a local set of classic texts, case records and lecture notes.",
-      "fitReason": "It adds a domain knowledge base and a speaking style for medicine questions beside the plugin's working rules, review flow and GitHub handling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a domain knowledge base and a speaking style for medicine questions beside the plugin's working rules, review flow and GitHub handling."
     },
     {
       "id": "gh.learnwithu.mingli-master",
@@ -922,13 +926,13 @@
         "ziwei-doushu"
       ],
       "summary": "Reads a Zi Wei Dou Shu birth chart from a person's birth details, calculates it with a Python library and builds a visual HTML chart with an interpretation report.",
-      "fitReason": "Adds a separate birth-chart reading domain that does not overlap with the Directory's development, repository and workflow capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a separate birth-chart reading domain that does not overlap with the Directory's development, repository and workflow capabilities."
     },
     {
       "id": "gh.manavarya09.design-extract.skills.extract-design",
@@ -937,7 +941,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 86.01,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -967,13 +971,13 @@
         "web-scraping"
       ],
       "summary": "Extracts the design language of any website URL into eight output files, including design tokens, Tailwind and shadcn themes, and a Figma variables file, plus a WCAG accessibility score.",
-      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.op7418.guizang-social-card-skill",
@@ -982,7 +986,7 @@
       "owner": "op7418",
       "repo": "guizang-social-card-skill",
       "score": 76.58,
-      "stars": 8518,
+      "stars": 8529,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -1006,14 +1010,14 @@
         "wechat",
         "xiaohongshu"
       ],
-      "summary": "This skill generates social media image sets, motion cards, and article covers based on editorial and Swiss design principles. It creates formatted layouts from provided text, screenshots, and videos for platforms like Rednote and WeChat.",
-      "fitReason": "It provides automated design and layout tools for social media content creation that are not covered by the standard repository maintenance and agent control features.",
+      "summary": "Generates social card image sets, Live Photo motion cards and WeChat cover pairs from articles, scripts, screenshots or videos, using Guizang editorial and Swiss layouts. It also routes Rednote categories and sets scope limits for each.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a content-design skill for social image cards and WeChat covers, which the plugin's build, review and GitHub flows do not cover."
     },
     {
       "id": "gh.qingyuna.answer-me-with-html.skills.answer-me-with-html",
@@ -1022,11 +1026,11 @@
       "owner": "QingYunA",
       "repo": "answer-me-with-html",
       "score": 89.81,
-      "stars": 6962,
+      "stars": 6977,
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T12:15:06Z",
+      "pushedAt": "2026-12-15T02:08:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1058,8 +1062,8 @@
       "name": "mono-color",
       "owner": "yanliudesign",
       "repo": "mono-color-skill",
-      "score": 74.04,
-      "stars": 3848,
+      "score": 74.08,
+      "stars": 3856,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1081,13 +1085,13 @@
         "zine"
       ],
       "summary": "Generates original one-ink or two-ink editorial print images and matching generation prompts from a theme, text, or reference photo, using a neutral substrate, halftone-style reproduction and restrained typography.",
-      "fitReason": "It adds a creative image generation skill that the plugin's working rules, build flows and repository upkeep do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a creative image generation skill that the plugin's working rules, build flows and repository upkeep do not cover."
     }
   ]
 }

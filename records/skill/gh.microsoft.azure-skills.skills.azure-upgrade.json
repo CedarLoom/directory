@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-upgrade",
   "name": "azure-upgrade",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-20",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -192,7 +192,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,8 +219,8 @@
     "sourceHash": "d0b346d566803ff59a95be6173e0a600931bddec550eb8dd8bed89046ea5691c",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "fc28d71f4e8014a39043527dd857828cdd34d0751ced12966e1a0fd575e97434",
   "kind": "skill",
   "frontmatterFields": [
@@ -267,7 +267,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-upgrade",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -298,24 +298,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:52:04.763Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.556Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Heavy bold and repeated Always and Never imperatives appear in the rules, and some rules guard against a model stopping early, which current models rarely need. The core procedure itself is plain and free of role-play or step-by-step crutches."
+        "reason": "Mostly plain procedural wording but it leans on capitalised emphasis such as NOT and heavy bold warnings typical of older models. Many rules repeatedly use never and must style phrasing that current models need less of."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The SDK modernization flow is explicitly carved out from the Steps, and the scenario exceptions to phase order are stated. The description matches the scenarios listed in the body."
+        "answer": "partly",
+        "reason": "Mostly coherent but the Java note says to skip the Steps while general rules still apply to that flow. Redis wording also varies between ACR OSS and ACR ACRE across sections, which blurs scope."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The scenario table is repeated by the references list, and the Triggers table holds many example prompts that add length without much new guidance. Long reference material is partly kept out of the file through links."
+        "reason": "The long triggers table with many sample prompts and the repeated reference lists add bulk that could sit in a separate file. Some rules and steps also restate each other across sections."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as Consumption to Flex Consumption and ACR to AMR that a matching task would use. It adds specific routing and gated-approval procedures that a general agent would not apply on its own."
+        "reason": "The description names concrete tasks such as Consumption to Flex and Java package migration that an agent would match. The body adds scenario routing and gated approval steps the agent would not apply as well unaided."
       }
     }
   }

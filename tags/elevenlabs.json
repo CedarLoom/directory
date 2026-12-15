@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.assafkip.claudemy._.claudemy",
@@ -8,7 +8,7 @@
       "owner": "assafkip",
       "repo": "claudemy",
       "score": 82.42,
-      "stars": 738,
+      "stars": 741,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,11 +37,12 @@
         "text-to-speech",
         "udemy-alternative"
       ],
-      "summary": "Claudemy generates personalized audio learning courses on requested topics by researching web content and summarizing findings.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Builds a short course on any topic you name by researching the web, then writes about 12 two-minute audio lessons with cards, playbooks and cited sources. A Claude Code skill.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.assafkip.claudemy.skills.claudemy",
@@ -50,7 +51,7 @@
       "owner": "assafkip",
       "repo": "claudemy",
       "score": 72.98,
-      "stars": 738,
+      "stars": 741,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -80,13 +81,47 @@
         "udemy-alternative"
       ],
       "summary": "Turns any topic into a short audio course of two-minute, two-voice lessons, each with a one-screen card and one small thing to try. It researches the web, maps where sources agree and split, and can build the course from one named author's writing.",
-      "fitReason": "Adds a research and audio course-building workflow that the session rules, review, GitHub and repository maintenance capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a research and audio course-building workflow that the session rules, review, GitHub and repository maintenance capabilities do not cover."
+    },
+    {
+      "id": "gh.elevenlabs.skills._2eagents.skills.update-skills-from-changelog",
+      "kind": "skill",
+      "name": "update-skills-from-changelog",
+      "owner": "elevenlabs",
+      "repo": "skills",
+      "score": 75.99,
+      "stars": 627,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:30:20Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "ai-agents",
+        "elevenlabs",
+        "music",
+        "sfx",
+        "skills",
+        "stt",
+        "tts"
+      ],
+      "summary": "Updates ElevenLabs agent skills from a merged weekly changelog by checking each change against canonical source docs and editing only the affected skill files. It then opens a pull request in the skills repository when files change, or stops if nothing is relevant.",
+      "hotChange24h": 7,
+      "hotRank": 296,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Reads changelogs and opens pull requests with edits, as CedarLoom does, but limits the edits to a fixed set of ElevenLabs skill files."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.minimax-h3",
@@ -95,11 +130,11 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 71.3,
-      "stars": 87600,
+      "stars": 88589,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:41:17Z",
+      "pushedAt": "2026-12-15T17:20:17Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -123,14 +158,14 @@
         "video-generation",
         "video-production"
       ],
-      "summary": "Generates MiniMax H3 (Hailuo 3) video clips of 4 to 15 seconds through hosted providers or local open weights in ComfyUI. Covers first and last frame animation and video generation conditioned on image, video or audio references.",
-      "fitReason": "Adds a provider-specific video generation skill beside the pipeline and orchestration capabilities, with no overlap in its generation routes.",
+      "summary": "Generates short 4 to 15 second 2K videos with the MiniMax H3 model through several hosted services or a local ComfyUI setup, covering text, first and last frame, and reference based prompts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds video generation through MiniMax H3 beside the listed capabilities, which cover session rules, change risk and repository upkeep rather than video output."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.motion-graphics",
@@ -139,11 +174,11 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 78.71,
-      "stars": 87600,
+      "stars": 88589,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:41:17Z",
+      "pushedAt": "2026-12-15T17:20:17Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -167,14 +202,14 @@
         "video-generation",
         "video-production"
       ],
-      "summary": "Makes short, design-led motion graphics with no narration, such as kinetic type, stat count-ups, charts, logo stings and lower-thirds, rendered to MP4 or a transparent overlay. Longer, narrated or product pieces are routed to other skills.",
-      "fitReason": "Adds a separate video production pipeline that CedarLoom's repository and session workflow does not cover, with a similar plan, build and verify flow run by subagents.",
+      "summary": "Makes short unnarrated motion graphics such as kinetic type, count-up stats, charts, logo stings and lower thirds. It sources assets first, then designs, builds and renders an MP4 or transparent overlay.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a video production workflow for short motion graphics, which the Directory's coding-workflow capabilities do not cover."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.tigerless-labs.autoharness._.autoharness",
   "name": "autoharness",
   "links": {
@@ -36,26 +36,26 @@
     }
   ],
   "signals": {
-    "stars": 10000,
-    "starTrend": -0.05,
+    "stars": 8800,
+    "starTrend": -0.2,
     "starsGained30d": 0,
-    "adoption": 660,
+    "adoption": 630,
     "sentiment": 0.65,
     "release": true,
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 98,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 0.33,
+    "componentExampleShare": 0,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.33,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -78,13 +78,13 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
-    "total": 77.31,
+    "total": 77.08,
     "parts": [
       {
         "signal": "stars",
-        "points": 12,
+        "points": 11.77,
         "max": 12
       },
       {
@@ -170,7 +170,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -184,7 +184,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -199,33 +199,33 @@
     "github"
   ],
   "summary": {
-    "text": "Autoharness captures work patterns from coding sessions to create and maintain a library of reusable skills for agents. It manages these skills by merging duplicates, pruning unused ones, and providing an index to aid agent recall.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "AutoHarness is a Claude Code plugin that learns skills from your sessions, merges same-scenario ones, updates them in use and prunes unused ones, touching only skills it generated itself.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "a84de8c5c7171f2ba68fa860c8c4a15389a4301e18f3310375dcb871234561a2",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:26:00.231Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.481Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The reflector and curator lean on heavy emphasis such as bold text, NOW, FIRST-CLASS and hard rules. They avoid role-play and old model-generation crutches."
+        "reason": "The files lean on capitals and emphatic rules such as NEVER, NOW and Hard rules. Much of the rest is plain prose without dated model-era habits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The learn skill says stage nothing when the bar is unmet, while the reflector says to capture liberally. The reflector and curator both fold overlapping skills and archive them, with no clear split of ownership."
+        "reason": "The learn skill says to skip one-off lessons while the reflector says to capture liberally. The reflector also says to stage nothing on overlap yet elsewhere says to stage every lesson."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The learn skill is short and tight. The reflector and curator repeat the same points many times, such as class-level, rule altitude and never destroy, which costs context."
+        "answer": "no",
+        "reason": "The reflector repeats its rules about proposing only and one intent per lesson several times. The curator restates the same merge rules across many sections."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "The learn skill and the reflector both turn a session into skill intents. The reflector and curator both consolidate overlapping skills and archive the redundant ones."
+        "reason": "The curator and reflector both consolidate overlapping skills and both propose only through the same tool. The learn skill also distills lessons in the same way as the reflector."
       }
     }
   },
@@ -272,7 +272,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

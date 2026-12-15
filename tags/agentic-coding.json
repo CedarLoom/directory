@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude",
@@ -8,9 +8,9 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 80.54,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T04:29:51Z",
       "archived": false,
@@ -37,11 +37,12 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Dryforge is a framework that helps autonomous agents move from defined goals to completed tasks by providing a structured execution environment. It manages the transition from project planning to active development.",
-      "fitReason": "It provides a harness for autonomous agent tasks that works alongside existing project management and flow control plugins.",
+      "summary": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap._.claude-code-recap",
@@ -52,7 +53,7 @@
       "score": 66.33,
       "stars": 30,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-08T13:40:56Z",
       "archived": false,
@@ -79,11 +80,12 @@
         "session-resume",
         "terminal"
       ],
-      "summary": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-      "fitReason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs.",
+      "summary": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -121,12 +123,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.xiaobei930.cc-best._.cc-best",
@@ -165,10 +167,11 @@
         "workflow-automation"
       ],
       "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-foundry-setup-catalyst",
@@ -197,13 +200,13 @@
         "token-optimization"
       ],
       "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
-      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -232,13 +235,13 @@
         "token-optimization"
       ],
       "summary": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
-      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
@@ -247,7 +250,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 71.49,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -277,13 +280,13 @@
         "spec-driven-development"
       ],
       "summary": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
-      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
@@ -292,7 +295,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 72.25,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -322,13 +325,13 @@
         "spec-driven-development"
       ],
       "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
-      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -341,7 +344,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -358,13 +361,13 @@
         "software-engineering"
       ],
       "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
-      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -377,7 +380,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -394,13 +397,13 @@
         "software-engineering"
       ],
       "summary": "Lists, searches and shows the architecture decision records (AgDRs) kept across every managed project, so a session can check whether a decision was already made.",
-      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap.skills.recap",
@@ -439,13 +442,13 @@
         "terminal"
       ],
       "summary": "Lists recent Claude Code sessions across all projects with project path, summary, stopping point, branch, model and a resume command. It can search sessions, flag uncommitted or unpushed work and reopen a set of sessions in new terminal tabs.",
-      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.agent-browser",
@@ -454,11 +457,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 70.82,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -484,13 +487,13 @@
         "vibe-coding"
       ],
       "summary": "Browser automation skill that drives a command line browser to open pages, fill forms, click elements, take screenshots and extract page data.",
-      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
@@ -499,11 +502,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 77.01,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -529,13 +532,13 @@
         "vibe-coding"
       ],
       "summary": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
-      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -544,7 +547,7 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 81.92,
-      "stars": 726,
+      "stars": 727,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -569,13 +572,13 @@
         "subagents"
       ],
       "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
-      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -584,7 +587,7 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 73.04,
-      "stars": 726,
+      "stars": 727,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -609,13 +612,13 @@
         "subagents"
       ],
       "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
-      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
     }
   ]
 }

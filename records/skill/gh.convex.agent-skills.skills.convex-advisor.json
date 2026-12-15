@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-advisor",
   "name": "convex-advisor",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -62,25 +62,25 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This skill adds specialized performance and cost diagnostics for Convex cloud deployments to the agent repertoire."
+    "reason": "It shares the log review and findings-based fix flow with the maintenance and audit capabilities, but adds Convex live deployment insights as its evidence source."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill analyzes Convex deployment insights to identify performance and cost issues, tracing root causes in code and providing evidence-backed suggestions for fixes.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reads a Convex deployment's 72 hour insights and logs, traces each limit hit or write contention event to the flagged function's code, and reports evidence-backed performance and cost findings with suggested fixes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "4aa9e9808a7cb57399c2c0fba33d9d990b41b28860331268a7944842714db2bc",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "3050fd74851c47d9aed4d874717801abb19b3c47a5235ac489d0893720558cc2",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-advisor",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states it should run when deployment insights are available to diagnose performance or contention events."
+        "reason": "It says to run it on a deployment with about 72 hours of traffic and to fall back to the reviewer when insights are unavailable."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it details a clear workflow from gathering evidence and identifying root causes to emitting structured findings."
+        "reason": "It gives a numbered workflow of guard, gather, root-cause, emit and report steps."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it describes specific patterns such as using indexes or sharded counters to address identified issues."
+        "answer": "partly",
+        "reason": "It gives one sample report line about a read-heavy query, but no full worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it restricts itself to health and performance, avoids mutating production, and requires existing traffic data."
+        "reason": "It names the limits of cloud-only availability, the need for traffic history, read-only operation and the lanes it hands off to other skills."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "Reads go through the Convex MCP and logs, while applying fixes needs code edits after owner confirmation, so write access is needed for that step."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly fits current models but leans on capitalised step labels and a capitalised NOT for emphasis. Otherwise it is plain procedure without role-play or legacy crutches."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "it performs read-only operations using the Convex model control protocol and internal file reading."
+        "reason": "The steps, severity mapping and read-only rules agree with each other and with the description. Fixes are applied only on confirmation, which fits the read-only rule."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the text repeats the workflow in the rules section and includes a generated-file comment. The long fix mapping could sit in a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names read limits and write contention in words a task would match. The body adds how each insight event maps to a fix, which an agent would not apply as well unaided."
       }
     }
   }

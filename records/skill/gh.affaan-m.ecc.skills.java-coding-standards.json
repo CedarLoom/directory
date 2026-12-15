@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.java-coding-standards",
   "name": "java-coding-standards",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the goal of improving codebase quality and maintainability by offering standardized patterns for developers."
+    "reason": "Supplies language-specific style rules for writing and reviewing Java, which sit beside the plugin's risk classes, review flow and session rules rather than duplicating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82.28,
     "parts": [
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides coding conventions and structural guidelines for Java applications built with Spring Boot or Quarkus.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Gives Java coding conventions for Spring Boot and Quarkus services, covering naming, immutability, Optional and streams, dependency injection, reactive code, exceptions and project layout. It picks framework-specific rules from the build file.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "d58ed3d7d44012f8daad681f0bfb0329748745ed0134ccdae37dff646518bbeb",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "09e014778782dd512fdd3cadb1eba2a748f4738af51c239066f8cc7b3ca585e6",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,55 +263,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/java-coding-standards",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use this when writing or reviewing Java code in Spring Boot or Quarkus projects."
+        "reason": "it states it applies when writing or reviewing Java in a Spring Boot or Quarkus service."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides clear procedures and conventions for naming, immutability, exceptions and project layout."
+        "answer": "partly",
+        "reason": "it gives a framework detection step from the build file, but the rest is reference rules rather than a procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many concrete code samples for different framework scenarios and patterns."
+        "reason": "it includes many concrete code examples marked as passing or failing patterns."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes that some conventions apply only to specific frameworks and warns against blocking calls in reactive pipelines."
+        "answer": "partly",
+        "reason": "it names the Java 17 baseline and framework scope, but it states no limits on when its rules should not apply."
       },
       "toolAccess": {
-        "answer": "no",
-        "reason": "The skill does not need specific tool access as it serves as a guide for human or agent coding activities."
+        "answer": "yes",
+        "reason": "the text asks for no tool access and only supplies guidance for reading and writing code."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:12.829Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.508Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain PASS and FAIL examples with no capitals-based commands, threats, role-play preamble or past-model workarounds. It reads as written for current models."
+        "reason": "Written in plain prose with PASS and FAIL examples and no shouted rules or role-play. Idioms such as constructor injection and Uni chains match current Spring Boot and Quarkus."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The principle of immutable by default conflicts with the Panache examples that use public mutable fields. Some FAIL snippets are also incomplete fragments that do not compile as shown."
+        "reason": "Mostly coherent across both frameworks. Public mutable Panache fields sit awkwardly beside the immutable by default principle, though the text labels them as an idiomatic exception."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long multi-framework code samples, per-framework tables of conventions and full layout trees fill the context every time. Most of this reference material could sit in separate files loaded only when needed."
+        "reason": "Very long, with full example sets for two frameworks plus project layout trees, logging and test snippets. Much of this reference material could move to separate files read only when needed."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete triggers such as Spring Boot or Quarkus Java review, so a task would match. Much of the body restates general Java practice that an agent already applies well, though the Quarkus specifics add some value."
+        "reason": "The description names a clear trigger for Spring Boot or Quarkus Java work. Much of the content is general good practice, while the Quarkus reactive and CDI specifics add real value."
       }
     }
   }

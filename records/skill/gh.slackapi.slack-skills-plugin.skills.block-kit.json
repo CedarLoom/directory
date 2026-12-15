@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.slackapi.slack-skills-plugin.skills.block-kit",
   "name": "block-kit",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:16Z",
+    "pushedAt": "2026-12-15T10:06:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "headSha": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-12-07",
@@ -57,7 +57,7 @@
     "stepCount": 21,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3800,
+    "installs": 3900,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 0
@@ -74,19 +74,20 @@
     "slack"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds Slack layout building that the plugin does not cover, sharing only its habit of checking output before it is used."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.39,
+    "total": 76.42,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.78,
+        "points": 4.81,
         "max": 10
       },
       {
@@ -184,21 +185,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill helps a developer design, create and modify layout structures for Slack messages, modals and home tabs using the Block Kit framework.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Builds and checks Slack Block Kit layouts for messages, modals and Home tabs, using live docs for block types. Validates generated JSON through Slack's validation method and can edit existing Block Kit JSON.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "fba45e3add6d744364f946b8ef7bc70b48b54b60916f2c4000414b33f1c6b5d3",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef",
   "instructionHash": "620a842ec26e7957872f5cf2d50a84a4df6a0c139dde31e9093da147eab8c397",
   "kind": "skill",
   "frontmatterFields": [
@@ -323,32 +349,55 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/block-kit",
-    "commit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "commit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill defines clear triggers based on the target surface, existing JSON input or user requests for layout assistance."
+        "reason": "The description lists the surfaces, component types and phrases that trigger the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a structured workflow covering surface selection, layout planning, JSON generation and validation."
+        "reason": "The skill sets out a numbered workflow from surface choice through JSON generation to validation."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes common patterns for feedback forms, notifications, dashboards and other standard interface elements."
+        "reason": "It gives sample requests and names matching ready-made templates in a reference file."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it notes constraints like block limits per surface, the requirement for fallback text and the need for valid schema usage."
+        "answer": "partly",
+        "reason": "It warns about common mistakes and says to rely on validation, but it names no explicit risks or boundaries."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill specifies that it fetches documentation and validates layouts using standard methods without requesting extra access."
+        "reason": "It uses web fetching of docs and a question prompt, which fit a layout-building task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain direct instructions without shouting, role-play preambles or step-by-step crutches. It points to live docs rather than fixed model limits."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "No clear contradiction appears between the steps, the description and the validation notes. Fetch timing differs slightly between Step 3 and Step 4 but both remain workable."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The file repeats validation guidance and the fast path and full workflow triggers in several places. Most long reference material is correctly moved into separate reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases and surface types a task would match. The skill adds surface limits and validation steps an agent would not reliably apply on its own."
       }
     }
   }

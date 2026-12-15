@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.artokun.comfyui-mcp.plugin",
@@ -8,11 +8,11 @@
       "owner": "artokun",
       "repo": "comfyui-mcp",
       "score": 46.62,
-      "stars": 1011,
+      "stars": 1010,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:24:25Z",
+      "pushedAt": "2026-12-15T21:39:01Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -37,11 +37,12 @@
         "video-generation",
         "wan"
       ],
-      "summary": "This tool provides a control plane for ComfyUI that enables users to manage image, video and audio generation through natural language commands. It includes an MCP server and sidebar agent to author workflows and edit live graphs.",
-      "fitReason": "It adds capabilities for generative media workflows and direct graph manipulation that fall outside the current automation and management features of the directory.",
+      "summary": "Local-first control plane for ComfyUI that generates images, video and audio, builds and runs workflows, and edits a live graph in plain language across several LLM providers.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds ComfyUI image, video and audio generation, a domain the CedarLoom capabilities do not cover, while sharing the idea of an agent that works inside a session."
     },
     {
       "id": "gh.appllama.appllama-skills.skills.appllama-app-design-skill",
@@ -49,8 +50,8 @@
       "name": "appllama-app-design-skill",
       "owner": "Appllama",
       "repo": "appllama-skills",
-      "score": 75.21,
-      "stars": 6123,
+      "score": 75.24,
+      "stars": 6199,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -79,13 +80,13 @@
         "ui-design"
       ],
       "summary": "Builds native-style mobile app screens in Expo and React Native from studied real app patterns, with rules for navigation, native controls, semantic colors and motion.",
-      "fitReason": "Adds mobile screen design rules and a study-first workflow that none of the CedarLoom capabilities cover, beside its build and review flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds mobile screen design rules and a study-first workflow that none of the CedarLoom capabilities cover, beside its build and review flow."
     },
     {
       "id": "gh.appllama.appllama-skills.skills.appllama-usage",
@@ -93,8 +94,8 @@
       "name": "appllama-usage",
       "owner": "Appllama",
       "repo": "appllama-skills",
-      "score": 80.12,
-      "stars": 6123,
+      "score": 80.15,
+      "stars": 6199,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -123,13 +124,13 @@
         "ui-design"
       ],
       "summary": "Appllama Usage is a skill that guides an agent through using the Appllama MCP to research top-grossing mobile apps, their screens, flows and UI elements before building. It covers the tool map, pagination, expiring media links and build-from-research playbooks.",
-      "fitReason": "Shares the research-before-build flow with the Directory's design and audit capabilities, but adds a library of external app screens and an MCP tool map.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the research-before-build flow with the Directory's design and audit capabilities, but adds a library of external app screens and an MCP tool map."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
@@ -168,13 +169,13 @@
         "transparency-log"
       ],
       "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
-      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -213,13 +214,60 @@
         "transparency-log"
       ],
       "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
-      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
+    },
+    {
+      "id": "gh.kajisho5.ffmpeg-skill.skills.ffmpeg-skill",
+      "kind": "skill",
+      "name": "ffmpeg-skill",
+      "owner": "kajisho5",
+      "repo": "ffmpeg-skill",
+      "score": 85,
+      "stars": 16981,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-12T12:51:23Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "summary": "Edits video and audio with local FFmpeg tools, covering cuts, joins, captions, reframing, loudness, HDR to SDR and platform exports, and checks each output. It runs on Python 3 with no cloud service.",
+      "hotChange24h": 6,
+      "hotRank": 357,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a local video and audio editing toolset that the plugin does not cover, sharing only the habit of verifying output before reporting it."
     },
     {
       "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
@@ -228,11 +276,11 @@
       "owner": "mcp-use",
       "repo": "mcp-use",
       "score": 74,
-      "stars": 11074,
+      "stars": 11077,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:04Z",
+      "pushedAt": "2026-12-15T18:26:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -258,13 +306,13 @@
         "skills"
       ],
       "summary": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
-      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario",
@@ -273,11 +321,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 74,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -301,14 +349,16 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "The Scenario skill connects AI agents to the Scenario platform for generating images, video, 3D, and audio assets. It manages model selection, prompt refinement, generation workflows, and account scope via the Model Context Protocol.",
-      "fitReason": "This skill integrates AI agents with the Scenario API and MCP to handle asset generation, model training, and project management tasks.",
+      "summary": "Connects an AI agent to the Scenario generation service to create images, video, 3D, audio and game assets, covering model discovery, cost checks, LoRA runs, prompt refinement, job waiting and credit checks.",
+      "hotChange24h": 4,
+      "hotRank": 434,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an external asset generation service with model discovery and cost pricing, which none of the repository workflow capabilities cover."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-formats",
@@ -317,11 +367,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 82.48,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -346,13 +396,13 @@
         "zbrush"
       ],
       "summary": "Guides adapting one chosen master image or video into many sizes and placements through the Scenario MCP, with a decision ladder from resize to generative reframe and an order for deriving, checking and lettering each format.",
-      "fitReason": "Adds media format adaptation, which no CedarLoom capability covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds media format adaptation, which no CedarLoom capability covers."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-image",
@@ -361,11 +411,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 82.68,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -390,13 +440,61 @@
         "zbrush"
       ],
       "summary": "Guides image generation and editing through the Scenario MCP, covering text-to-image, image-to-image, mask-based inpainting, sizing, reference images and checking each model's schema before every run.",
-      "fitReason": "Adds per-model image contracts and sizing rules for Scenario, sharing only the habit of reading schemas before a run, and nothing from the session, watcher or review flows.",
+      "hotChange24h": 4,
+      "hotRank": 438,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds per-model image contracts and sizing rules for Scenario, sharing only the habit of reading schemas before a run, and nothing from the session, watcher or review flows."
+    },
+    {
+      "id": "gh.scenario-labs.skills.skills.scenario-image-editing",
+      "kind": "skill",
+      "name": "scenario-image-editing",
+      "owner": "scenario-labs",
+      "repo": "skills",
+      "score": 82.51,
+      "stars": 5112,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T15:54:18Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "ai-art",
+        "blender",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "game-development",
+        "generative-ai",
+        "image-generation",
+        "maya",
+        "mcp",
+        "model-context-protocol",
+        "skills-sh",
+        "unity",
+        "unreal-engine",
+        "video-generation",
+        "zbrush"
+      ],
+      "summary": "Edits an existing image through the Scenario MCP using tool models for upscaling, color grading, film grain, vignette, reframing, background removal and similar effects, with a dry run to price each job before spending.",
+      "hotChange24h": 4,
+      "hotRank": 432,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds image editing effects through the Scenario MCP, a domain CedarLoom's workflow capabilities do not cover, while sharing the habit of checking costs before a run."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-multi-reference",
@@ -405,11 +503,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 85.13,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -434,13 +532,13 @@
         "zbrush"
       ],
       "summary": "Guides an agent through composing one image from several reference pictures with the Scenario MCP server, giving each picture a single job such as subject, place, pose or style, and stating what to leave out of each. It also covers conflicts between jobs and a dry run before paid generation.",
-      "fitReason": "Adds image composition know-how for the Scenario MCP server, a separate domain from the CedarLoom development workflow, sharing only its habit of pricing and checking before acting.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds image composition know-how for the Scenario MCP server, a separate domain from the CedarLoom development workflow, sharing only its habit of pricing and checking before acting."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-text-overlay",
@@ -449,11 +547,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 84.57,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -478,13 +576,13 @@
         "zbrush"
       ],
       "summary": "Renders text payloads into transparent PNG overlays for generated images and video, so taglines, prices, CTAs and legal supers stay letter-perfect, then composites them on the Scenario platform.",
-      "fitReason": "Adds deterministic text overlays to Scenario media, a step none of the listed capabilities covers, and it composites through the same platform compose tools that other skills use.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds deterministic text overlays to Scenario media, a step none of the listed capabilities covers, and it composites through the same platform compose tools that other skills use."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-thumbnails",
@@ -493,11 +591,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 82.3,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -522,13 +620,13 @@
         "zbrush"
       ],
       "summary": "Creates finished video thumbnails and cover images with Scenario, covering composition, exact headline copy, preserved character identity, a price check before generation and delivery at the requested size.",
-      "fitReason": "Adds image generation for video covers beside the plugin's session rules and review flow, and relies on sibling Scenario skills for connection and text overlays.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds image generation for video covers beside the plugin's session rules and review flow, and relies on sibling Scenario skills for connection and text overlays."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-video-assembly",
@@ -537,11 +635,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 82.45,
-      "stars": 5084,
+      "stars": 5112,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:47:45Z",
+      "pushedAt": "2026-12-15T15:54:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -566,13 +664,13 @@
         "zbrush"
       ],
       "summary": "Assembles clips generated on Scenario into one finished video, covering concatenation with transitions, layered logo and title overlays, music beds, timed captions, trims and vertical or square variants. The skill tells the agent which Scenario model to run for each step and how to check the output.",
-      "fitReason": "The item does not match any listed capability; it adds Scenario video editing beside the directory's repository setup, review and maintenance work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The item does not match any listed capability; it adds Scenario video editing beside the directory's repository setup, review and maintenance work."
     },
     {
       "id": "gh.wind-alice.alicemarket.skills.wind-mcp-skill",
@@ -580,14 +678,14 @@
       "name": "wind-mcp-skill",
       "owner": "wind-alice",
       "repo": "alicemarket",
-      "score": 64.7,
-      "stars": 274,
+      "score": 71.26,
+      "stars": 275,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-10-30T12:01:04Z",
+      "pushedAt": "2026-12-15T11:18:07Z",
       "archived": false,
-      "flagCount": 1,
+      "flagCount": 0,
       "tags": [
         "agent",
         "agent-skills",
@@ -610,16 +708,16 @@
         "wind-skills",
         "windalice"
       ],
-      "summary": "Queries Wind financial market data through a local command line tool and seven data services, covering stocks, funds, indexes, bonds, filings, news, economic indicators and analytics. Answers rely only on the data the service returns.",
-      "installs": 283063,
-      "installs24h": 1271,
-      "fitReason": "Adds market data lookups for stocks, funds, bonds and macro indicators, which CedarLoom's repository and workflow tools do not provide.",
+      "summary": "Gives agents access to Wind financial data for stocks, funds, bonds, futures, options, indices and forex by searching a growing tool library and calling the chosen tool through a Node script. It returns quotes, financials, valuations, holdings, news and research.",
+      "installs": 284235,
+      "installs24h": 1168,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds market data lookups that none of the listed workflow, review, repository setup or watcher capabilities provide."
     }
   ]
 }

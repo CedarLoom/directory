@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.django-security",
   "name": "django-security",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-10-20",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 8500,
+    "installs": 8600,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill offers specific configuration and code templates for Django that align with the broader repository focus on application development and maintenance."
+    "reason": "Adds Django security guidance for reviews and setup, a domain the plugin's audit and setup capabilities could apply rather than a workflow that overlaps with them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.84,
+        "points": 5.86,
         "max": 10
       },
       {
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides guidance and implementation patterns for securing Django applications, focusing on authentication, authorization, and data protection.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Django security guidance covering authentication, authorization, CSRF, SQL injection and XSS prevention, plus production settings for Django apps.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "3b9cd92c2aa14c798f3cf3ae72a07167902d65498f5b93db41beeea46dde38d0",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "81244e6f69c6f94d62f9565a9e622899540cc8de6e01521e3753d32c5a35e418",
   "kind": "skill",
   "frontmatterFields": [
@@ -286,28 +286,54 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/django-security",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it activates when setting up authentication, reviewing input handling or preparing a deployment."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives configuration blocks and code patterns in sections, but no numbered procedure to follow."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes many Python and template examples, marking good and bad query patterns."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits or risks of its own and does not say where its advice stops applying."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool access, since it is reference text for reading and writing Django code."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:05.745Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written as plain reference for current Django, but it leans on capitalised warnings like CRITICAL and repeated Never and BAD labels, and it still lists the deprecated X-XSS-Protection header."
+        "reason": "It relies on shouted emphasis such as CRITICAL and repeated Never and VULNERABLE warnings. It also cites the deprecated X-XSS-Protection header as if it still helps."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "no"
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long and repeats material, such as CSP settings and middleware, X-Frame-Options and the file validators. Large code blocks and a checklist table could move to separate reference files, and the closing remark is filler."
+        "reason": "The file is very long with many code blocks, duplicated middleware and file validators, and a checklist table that could live in separate reference files."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete Django security topics that a task would match, and it includes Django-specific settings. Much of the body restates general web security practice that an agent would already apply."
+        "reason": "The description names review tasks an agent would match on. Most content, however, restates standard Django security guidance rather than a distinct procedure."
       }
     }
   }

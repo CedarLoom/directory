@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.abullard1.claude-bionify.plugins.claude-bionify",
   "name": "bionify",
   "links": {
@@ -50,17 +50,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 218,
     "alwaysOnComponents": 7,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.14,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.14
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command"
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It improves readability of agent outputs through visual styling without changing the underlying content."
+    "reason": "Adds a display-only reply styling hook with live on, off and set commands, a function none of the listed workflow, review, GitHub and repository setup capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 70.78,
     "parts": [
@@ -185,7 +185,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -204,7 +204,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -214,33 +214,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin modifies the appearance of text in terminal sessions by applying bold formatting to the leading portion of words.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the text is quicker to read, with settings for strength, word length and skipping code, URLs and headings.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f001e57c2ce6519a09d13f73876ee4cb4fc97d5d93385778079196cff5026f34",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:57.889Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.500Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The files use plain direct instructions with no shouting, threats, role-play preamble or model-era workarounds. Only mild emphasis appears in one Important note."
+        "reason": "The files use plain direct instructions without capitals threats or role play. Emphasis is light and nothing relies on dated model habits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The commands say to relay a single line but the status command can also print a warning line. Otherwise the set keys and defaults agree across the skill and commands."
+        "reason": "The set argument hint leaves out the strength alias that the skill documents. The command texts also differ slightly on whether to relay a single line or the full output."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The skill repeats the set keys in both a table and examples and includes a long install section and version-specific UI notes. The command files are short and tight."
+        "reason": "The skill is long, with a full install check and version specific UI notes that are rarely needed. The settings tables are useful reference kept in the skill itself."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "Each command performs one separate action and the skill covers answering questions about settings. No two components duplicate each other."
+        "answer": "partly",
+        "reason": "The six commands each cover one distinct action with clear descriptions. The skill overlaps with them because it also explains settings and commands that the commands already expose."
       }
     }
   },
@@ -281,7 +281,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

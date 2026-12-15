@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.cursor-delegate",
   "name": "cursor-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -80,14 +80,14 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It extends agent orchestration by integrating external CLI tools into a manual review and commit workflow."
+    "reason": "Shares the delegate, review and commit flow with the plugin's worker and fresh subagent review, and adds dispatch to the Cursor Agent CLI."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.1,
     "parts": [
@@ -191,20 +191,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill allows an agent to delegate specific coding tasks to the Cursor Agent CLI while maintaining control as the primary reviewer and committer.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Delegates a coding task to the Cursor Agent CLI as a background implementer, then has the orchestrator review the diff and commit it. Covers writing the brief, dispatch, polling, review gates and read-only second opinions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "ad198c5da63b21ab18d33e9622aa79406fa60ee64594cd423032686ec308a128",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "c2281489b4c732e5b0bee53f0e9eb43a04aba4132f24c2198867cc81a852de49",
   "kind": "skill",
@@ -341,29 +366,26 @@
       "line": 408
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it explicitly defines usage scenarios like delegating implementation tasks or managing queues of work."
+        "reason": "Plain imperative steps suit current models with no role-play or step-by-step crutches. Only the description uses capitals, in one DO NOT USE line."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "it provides a clear five-step procedure from writing a brief to committing the result."
+        "reason": "The steps, the commit boundary and the autonomy rules agree with one another and with the description. The 30m default timeout is explained by the note that implementation runs need one to two hours."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes shell commands for dispatching tasks and using various flags."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Most long material sits in reference files, which is good. The flag list is repeated in the dispatch block and again in the permissions section, and the Windows hook caveat adds detail."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it notes requirements like local installation, environment constraints and the need for human review."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it limits access to shell commands and file systems for the delegate process."
+        "reason": "The description lists concrete phrasings a user would say and excludes small tasks. It adds a relay helper, a result file contract and a Windows hook pitfall that an agent would not know unaided."
       }
     }
   }

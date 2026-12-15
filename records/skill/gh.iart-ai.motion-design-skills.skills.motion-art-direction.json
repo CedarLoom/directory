@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.iart-ai.motion-design-skills.skills.motion-art-direction",
   "name": "motion-art-direction",
   "links": {
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "stars": 330,
-    "starTrend": 0.07,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 51,
     "sentiment": 0.5,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill offers high-level creative judgment and rule-setting that guides the technical execution of animation tasks handled by other agents."
+    "reason": "Adds motion design judgment for video and UI animation, which the plugin's repository workflows do not cover, and sets shared rules that other animation skills can execute."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.1,
     "parts": [
@@ -193,11 +193,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides a structured framework for defining motion languages, tone, pacing, and hierarchy to ensure creative consistency in motion graphics projects.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides the creative direction of a motion piece by defining one motion language before animating, covering tone, pacing, hierarchy, restraint and consistency across shots.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "4afd59ef79401f5132f352b8c5f9874ec269514f97f02eee28431d74337e6b97",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
   "instructionHash": "b5cde2568f69e7b5a0a843750b55baaa67e4701288dc6d7ea1b66403dfbd786e",
   "kind": "skill",
@@ -272,51 +272,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it lists specific scenarios where the skill provides guidance for creative decisions."
+        "reason": "The description and the When to use section list the triggers, such as starting a piece, fixing inconsistent motion and translating a brief into motion choices."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a seven-step workflow for moving from a brief to a consistent animation plan."
+        "reason": "A seven-step direction workflow table runs from brief through to a per-shot consistency check."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes tables for tone, personality presets, and detailed specifications."
+        "reason": "The skill gives a filled motion-language example and a table of named motion personalities with durations and easing values."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it emphasizes restraint and explains that too much motion causes visual noise."
+        "answer": "partly",
+        "reason": "It lists what not to animate, but it does not state the skill's own scope limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it performs creative decision-making and requires no external tools or sensitive access."
+        "reason": "The skill asks for no tools beyond its own guidance and reference file, which fits a text-only direction task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:57:02.596Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.571Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written as plain guidance for current models with no role-play or step-by-step crutches. It still leans on capitals like ONE and emphatic bold rules that current models do not need."
+        "answer": "yes",
+        "reason": "Written as a design judgment layer with no shouted rules or role-play preamble. It names no past model generations and gives plain guidance suited to current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The Premium personality is mapped to calm-soft, yet the spec example labels a calm-sharp premium tech piece with a Premium-style ease. The easing guidance also varies between one signature curve and a two-ease maximum."
+        "reason": "The personality map says Premium is calm-soft while the matrix places premium tech in calm-sharp. The spec example also uses an easing that differs from the Premium preset."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most sections carry actionable rules and the long material is correctly moved to a reference file. Some parts restate general practice, such as the workflow table and the consistency checklist repeating the spec."
+        "reason": "Most sections carry direction weight and heavy examples are moved to a reference file. Some points repeat, such as the layer names and restraint rules overlapping with the spec and checklist."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases like direct a motion graphics video and define a motion language. It supplies specific named presets and a motion-language spec that an agent would not apply as well unprompted."
+        "reason": "The description lists concrete trigger phrases a task would match. The body gives a usable motion language spec with numeric personality presets that an agent would not reproduce without it."
       }
     }
   }

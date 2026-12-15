@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.airunway-aks-setup",
   "name": "airunway-aks-setup",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-09",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 680000,
+    "installs": 690000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -74,7 +74,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.36,
     "parts": [
@@ -185,7 +185,7 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -200,7 +200,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -217,8 +217,8 @@
     "sourceHash": "58836f11cde7a045629008e306bee4662e0b7053709a2df6c875b402023a428a",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "18c5151f62ff686ea3ac22ed9aa536c585c9edc5a1c70ce63c716ee5158765b8",
   "kind": "skill",
   "frontmatterFields": [
@@ -259,7 +259,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/airunway-aks-setup",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -290,24 +290,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:26.591Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.555Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill uses plain numbered rules and sequential steps without capitals, repeated MUST or NEVER, role-play preambles, or workarounds for old model weaknesses. The bfloat16 note describes hardware support, not a model limitation."
+        "answer": "partly",
+        "reason": "Mostly plain procedural wording without capitals or role-play, but the Rules section uses emphatic phrasing and the error table carries a T4 and V100 dtype workaround that describes older hardware limits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description and prerequisites align, since the skill starts from an existing cluster and hands off provisioning. The GPU Day-2 routing matches the related skills list."
+        "reason": "The steps run in a single sequence, the skip-to-step rule matches the argument hint, and the Day-2 pointer does not conflict with the step list."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The MCP tools note is repeated in both the quick reference and its own section. The step table restates the description and the error table overlaps the troubleshooting reference."
+        "reason": "The step table and error table are useful, but the quick reference and the long error and rollback pointers add some overhead, and the cost note and MCP paragraph are brief filler."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description gives concrete trigger phrases an agent would match. The body is mostly an index to step files, so it adds little procedure beyond ordering and the dtype hint."
+        "answer": "yes",
+        "reason": "The description lists many concrete trigger phrases such as setup AI Runway and deploy model to AKS, and the skill sequences controller, GPU, provider and deployment steps specific to AI Runway."
       }
     }
   }

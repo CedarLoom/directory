@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.workers-profiling",
   "name": "workers-profiling",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-12-09",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 149,
@@ -53,7 +53,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -68,18 +68,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specialized performance profiling and debugging capabilities for Cloudflare infrastructure that are not part of the core maintenance functions."
+    "reason": "Adds a production profiling workflow for deployed Cloudflare Workers that the plugin's own capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 74.84,
+    "total": 74.86,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -177,21 +177,47 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill analyzes CPU usage and memory allocation in Cloudflare Workers to identify performance hotspots and propose optimizations.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Profiles CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects, then analyzes the pprof output to find hotspots and suggests the smallest code change to fix them.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "294566ad1fd622397a42d5f048d76460be2b69e0433405b2395b14fffd055e61",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "sinceLastRating": {
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
     "files": [
@@ -251,32 +277,55 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/workers-profiling",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly guides the agent to identify symptoms like latency or memory growth before starting."
+        "reason": "The description and profiling steps state it applies to CPU or memory problems in deployed Workers and Durable Objects."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a logical flow from identifying the workload to capturing profiles and reporting findings."
+        "reason": "It gives a numbered profiling procedure followed by sections on inspecting evidence, optimizing and reporting findings."
       },
       "examples": {
         "answer": "no",
-        "reason": "It points to external guides rather than providing concrete usage examples within the skill file."
+        "reason": "The text includes no worked examples or sample commands or outputs."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It mentions potential issues with source mappings and the need for source map enablement for better analysis."
+        "answer": "partly",
+        "reason": "It notes missing symbols and source maps and asks to confirm the account and version, but it does not state its limits outright."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It relies on the cf CLI and offers to install it, which goes beyond reading a profile file, though capturing profiles needs some access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.549Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It suggests using the command line tool and requests only the necessary profile data for analysis."
+        "reason": "The text uses plain neutral steps without capitals repeated MUST or role-play framing. It names no past model generations and has no workaround for old model weaknesses."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The steps and description agree on CPU and memory profiling for deployed Workers. The CLI version note and the CLI link are vague and somewhat odd though."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body is short and focused with no long tables or repeated filler. The docs are pointed to by link rather than copied in."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names profiling or debugging CPU or memory in Workers which a matching task would use. Much of the procedure is generic profiling advice an agent would largely apply anyway."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.ralph-loop",
   "name": "ralph-loop",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-10-26",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 27,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.33,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.33
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends agent autonomy by adding a persistent retry and refinement mechanism within a single session."
+    "reason": "It adds a repeat-until-done loop driven by a stop hook, which none of the listed capabilities provide, and it has no risk classes, reviews or GitHub steps."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 88.05,
     "parts": [
@@ -167,7 +167,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 12.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -181,7 +181,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -197,37 +197,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin automates iterative development by running a loop that intercepts exit attempts and repeatedly feeds the same prompt to the agent until a completion phrase appears.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "The plugin keeps a Claude Code session working on one prompt by blocking exit and feeding the same prompt back until a completion phrase appears or an iteration limit is reached.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "4ed2f966664fd5e89771257a40d3b680b09f5985ecca3946301983c551917612",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:48.836Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.473Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The start command uses shouting capitals such as SAME PROMPT and CRITICAL RULE with ONLY style emphasis. This is a dated habit that current models do not need."
+        "reason": "The start command relies on capitalised emphasis such as CRITICAL RULE and SAME PROMPT plus an absolute ONLY rule. Such shouting is a dated habit that current models do not need."
       },
       "consistent": {
         "answer": "no",
-        "reason": "The help file gives a state file name with a leading dot that differs from the name used by the cancel and start commands. The files disagree on where the loop state is kept."
+        "reason": "The help file gives a state file location that differs from the one used by the cancel and start commands. The mismatch would confuse the user and the cancel step could miss the real loop file."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The help file is long and repeats the loop mechanics already described in the command files. It also adds a learn more section and extra background that the agent rarely needs."
+        "answer": "no",
+        "reason": "The help file is long and repeats the loop steps and concepts in several sections. It also carries external reference links and a demo block that add little for the agent."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Each command has its own task, so the cancel and start commands are distinct. The help command, however, restates how the loop works and overlaps with the start command."
+        "reason": "The cancel, start and help commands each cover a separate task without duplicating one another. Their descriptions say what each does but not when to use it."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.1",
@@ -259,7 +259,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

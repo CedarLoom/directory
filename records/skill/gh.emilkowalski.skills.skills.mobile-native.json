@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.emilkowalski.skills.skills.mobile-native",
   "name": "mobile-native",
   "links": {
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 65000,
+    "stars": 66000,
     "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -68,14 +68,13 @@
     "design-engineering"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It identifies and applies platform-specific fixes for common touch interface issues like viewport sizing, tap feedback, and scroll behavior."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 86.35,
     "parts": [
@@ -182,7 +181,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -191,7 +190,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -211,14 +210,12 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill provides CSS and configuration changes to make web applications behave like native software when accessed on mobile devices.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "e3b121ccc79334235073df65aaf1c2e44a34b40fced39ecd2b863fc0b3d8ae13",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "e3b121ccc79334235073df65aaf1c2e44a34b40fced39ecd2b863fc0b3d8ae13"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
@@ -277,51 +274,26 @@
     "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill specifies that it should be used when building or reviewing web apps on mobile or when components like carousels feel wrong on touch hardware."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a symptom table that maps specific mobile interface problems to their corresponding CSS solutions."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "The text includes specific CSS blocks to demonstrate how to implement fixes for hover states, viewport units, and input font sizes."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It explicitly warns that desktop browser emulation is insufficient and that testing on real mobile hardware is required."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "The skill description focuses on providing code modifications rather than requesting broad or unnecessary system permissions."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:36:57.751Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.523Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The skill opens with a role-play persona about a senior design engineer and spends a full section on the 300ms click delay, a workaround that modern browsers mostly no longer need."
+        "reason": "Opens with a role-play persona line, which is a dated habit. Otherwise the fixes are platform facts and the emphatic never tables are mostly justified."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The symptom table, numbered fixes, baseline and never-ship list agree with each other and with the description's scope."
+        "answer": "partly",
+        "reason": "Mostly coherent across rules and fixes. One promised fallback line for old browsers is missing from the height section."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The symptom table, the Never Ship table and the baseline block restate fixes already given in full sections, adding length without new information."
+        "reason": "Symptom table and Never Ship table repeat the fixes at length. Long tables and sections could move to a separate file read on demand."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "Description names concrete task triggers like bottom sheet and carousel. Body adds platform specifics such as the tap delay and dvh versus svh that an agent would not reliably apply alone."
       }
     }
   }

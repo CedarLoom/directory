@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.jaypokale.chisle._.chisle",
@@ -8,7 +8,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 78.04,
-      "stars": 1363,
+      "stars": 1366,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,12 +37,13 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle provides a set of agent instructions designed to reduce token usage by encouraging concise code and minimizing verbose output from coding assistants.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Chisle is a plugin that cuts token use for coding agents such as Claude Code through terse answers, YAGNI-first code and compressed tool output, with published benchmarks.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.github.awesome-copilot.skills.acquire-codebase-knowledge",
@@ -50,12 +51,12 @@
       "name": "acquire-codebase-knowledge",
       "owner": "github",
       "repo": "awesome-copilot",
-      "score": 76.23,
-      "stars": 42121,
+      "score": 76.28,
+      "stars": 42155,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T04:54:12Z",
+      "pushedAt": "2026-12-15T04:19:49Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -69,13 +70,13 @@
         "prompt-engineering"
       ],
       "summary": "Maps an existing codebase by running a scan and writing seven documents on stack, structure, architecture, conventions, integrations, testing and concerns. Every claim must trace to files or command output, and unknowns are marked for the owner to answer.",
-      "fitReason": "Adds a repository mapping pass that writes evidence-backed docs, sitting beside the audit and setup capabilities rather than repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a repository mapping pass that writes evidence-backed docs, sitting beside the audit and setup capabilities rather than repeating them."
     },
     {
       "id": "gh.github.awesome-copilot.skills.acreadiness-assess",
@@ -84,11 +85,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 74.61,
-      "stars": 42121,
+      "stars": 42155,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T04:54:12Z",
+      "pushedAt": "2026-12-15T04:19:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -102,13 +103,13 @@
         "prompt-engineering"
       ],
       "summary": "Runs the AgentRC readiness scan on the current repository and hands the results to a custom agent, which writes a static HTML dashboard with maturity level, scores, pillar breakdowns and a prioritised plan of next steps.",
-      "fitReason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce."
     },
     {
       "id": "gh.github.awesome-copilot.skills.acreadiness-generate-instructions",
@@ -117,11 +118,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 71.57,
-      "stars": 42121,
+      "stars": 42155,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T04:54:12Z",
+      "pushedAt": "2026-12-15T04:19:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -135,13 +136,13 @@
         "prompt-engineering"
       ],
       "summary": "Generates tailored AI agent instruction files for a repository through the AgentRC instructions command, with flat or nested layouts and optional per-area rules for monorepos. It is meant to run after an assessment to close gaps in AI tooling setup.",
-      "fitReason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files."
     },
     {
       "id": "gh.github.awesome-copilot.skills.git-commit",
@@ -150,11 +151,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 91.04,
-      "stars": 42121,
+      "stars": 42155,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T04:54:12Z",
+      "pushedAt": "2026-12-15T04:19:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -168,13 +169,13 @@
         "prompt-engineering"
       ],
       "summary": "Makes Git commits that follow the Conventional Commits format. It examines the diff, stages related files, writes the message and runs git commit without pushing or changing history.",
-      "fitReason": "It adds a commit-writing procedure that none of the listed capabilities covers, though a worker that commits its changes could use it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a commit-writing procedure that none of the listed capabilities covers, though a worker that commits its changes could use it."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle",
@@ -183,7 +184,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 75.26,
-      "stars": 1363,
+      "stars": 1366,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -213,13 +214,13 @@
         "token-optimization"
       ],
       "summary": "Terse working mode for coding agents that cuts prose and code down to the essentials, applies a YAGNI-first ladder to code changes and limits the tool output the agent rereads each turn.",
-      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle-audit",
@@ -228,7 +229,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 74.24,
-      "stars": 1363,
+      "stars": 1366,
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
@@ -272,7 +273,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 82.85,
-      "stars": 46613,
+      "stars": 46635,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -292,13 +293,13 @@
         "typescript"
       ],
       "summary": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
-      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
@@ -307,7 +308,7 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 83,
-      "stars": 46613,
+      "stars": 46635,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -327,13 +328,13 @@
         "typescript"
       ],
       "summary": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
-      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
     }
   ]
 }

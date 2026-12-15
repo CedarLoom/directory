@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.tdd",
   "name": "tdd",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 19000,
+    "installs": 20000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the ability to run build and fix flows with the risk class and maintenance capabilities of the plugin."
+    "reason": "Adds a test first bug fixing method that the plugin's build and fix flow does not spell out, though it overlaps with that flow for routine changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 83.46,
+    "total": 83.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.9,
+        "points": 6.97,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,16 +188,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a structured workflow for performing test driven development by creating regression tests that fail before and pass after fixing bugs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides bug fixes test first by writing a focused regression test that fails before the change and passes after it, and skips tests that are impractical. Runs only on an explicit TDD request or when a cheap local test target is obvious.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "afb5285147da2d71378a63b7c3e6a4f1edd63d47c88744f44db7a3e1a9dab207",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "1bb45d7003aa07ef8ebbe537b2e4e8d5d41e84f5547e6e361439210edf7fc651",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/tdd",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clear conditions for using the skill, including explicit requests or when a cheap local test path exists."
+        "reason": "the description says it applies only on an explicit TDD request or when a cheap local test target is obvious."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a logical six step workflow for implementing a fix through test driven development."
+        "reason": "it gives a six step workflow from understanding the bug to rerunning the regression test."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes the process clearly but does not include concrete code examples."
+        "reason": "it includes no worked examples or sample tests."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It advises against tests that are impractical, brittle, or require too much infrastructure."
+        "reason": "it names when a test is impractical and lists guardrails against bad tests and weakened assertions."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It performs operations within the repository without requesting extra tool permissions."
+        "reason": "it sets no tool list and describes only running tests and editing code, which the task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:43.140Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written as plain procedure without caps or role-play, but it leans on some older-style emphasis such as bold step labels and repeated do not phrasing. Nothing targets a dated model weakness outright."
+        "answer": "yes",
+        "reason": "The skill gives plain procedural steps without capitals, repeated MUST rules, threats, role-play or step crutches. It fits current models well."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The description says to use it only when the user asks for TDD or a bug has a cheap test target, while the body says to create a test whenever practical and otherwise fall back. The two framings overlap but are not fully aligned on when to skip."
+        "answer": "yes",
+        "reason": "The description, workflow and impractical-test guidance all agree that tests are added only when cheap and clear. No step contradicts another."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The workflow and guardrails are compact and useful. Some points repeat, such as the skip-the-test guidance appearing in both the intro and the impractical section."
+        "reason": "The guardrails and final response sections are compact and useful. Some points, like the list of bad test traits, repeat the skip rules stated earlier."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like TDD, a failing test, or a regression test. The procedure of reproducing before fixing and reporting failing-before evidence adds discipline an agent would not reliably apply on its own."
+        "reason": "The description names triggers a task would match, such as a failing test, a regression test or a cheap local test target. It adds a specific fail-first procedure."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.emilkowalski.skills.skills.learn-taste",
   "name": "learn-taste",
   "links": {
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 65000,
+    "stars": 66000,
     "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -53,7 +53,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 70000,
+    "installs": 72000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends agent knowledge by codifying user feedback into documentation and linting rules to prevent the recurrence of mistakes in future work."
+    "reason": "shares the aim of writing agent instructions for a repository, but adds capturing design taste from the owner's corrections."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 82.5,
+    "total": 82.53,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.62,
+        "points": 8.65,
         "max": 10
       },
       {
@@ -182,11 +182,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill scans session histories for design corrections and converts them into persistent project rules or automated checks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Turns a session's design corrections into rules, each with its reason, written to a design guide, a project skill or a lint check once the owner approves it.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f26b318d3370fe4f46c69e217c9d98358bbb923fde71ab3c90acfb41c0c66447",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
@@ -280,24 +280,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:36:57.100Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.523Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill gives a phased workflow with plain rules and no role-play, step-by-step crutches or capitalized commands. Its repeated always and never wording is a design choice for the rules it writes, not a dated habit."
+        "answer": "partly",
+        "reason": "Mostly written for current models with a clear workflow. Heavy use of capitals, bold never and always rules and a shouted DIFFERENT cue leans on emphasis that current models need less."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Propose then stop matches the write-on-approval phase, and the one-line rule kept alongside a check is stated the same way in both places. The description matches the workflow it describes."
+        "reason": "The rules are coherent and the approval gate is applied the same way throughout. Inferred whys and generalizations stay marked for the user to confirm."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The full report template, the phase tree and the sample entry are long and could move to a separate file. Some of the repeated framing across hard rules and phases adds length without new guidance."
+        "reason": "Phases one to four and the output format carry many tables and a full entry template. The long placement rules and invocation details could sit in a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names the trigger in task terms, design corrections turned into rules. It gives a specific procedure for capturing and filing taste that an agent would not apply as well unprompted."
+        "reason": "The description names the task of turning design corrections into rules in words a user would say. The procedure for finding silent edits and generalizing rules adds knowledge a fresh agent would not apply by default."
       }
     }
   }

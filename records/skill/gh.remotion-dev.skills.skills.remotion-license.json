@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-license",
   "name": "remotion-license",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 320000,
+    "installs": 330000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds domain-specific administrative tasks for a third-party software service rather than performing general code repository management or maintenance."
+    "reason": "It adds Remotion license purchase, team membership and license key steps, which the plugin's session rules and GitHub workflows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.91,
+    "total": 75.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides agents with the ability to answer licensing questions for the Remotion framework and manage subscription purchases, team memberships, and license key configuration.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Answers Remotion licensing questions and helps buy a license, create a checkout project, manage team members and fetch license keys through the Remotion MCP server or a browser.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2398085c9e21b4378f6cad6f0e1d110c911fdfc549d2c61f63ec778e64803ee4",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -290,28 +316,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly outlines when to assist with licensing, purchasing, and team member management."
+        "reason": "The skill states when to use it, covering license questions, purchases, team invitations and license keys."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides detailed procedures for both server-based and browser-based interactions."
+        "reason": "The browser purchase flow is a numbered sequence of tool calls from sign-in through license verification."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes code snippets for configuring license keys in a project."
+        "answer": "partly",
+        "reason": "It includes one configuration line with a placeholder key but no worked usage examples for the tool calls."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes the requirement for specific account permissions and project states when performing administrative actions."
+        "answer": "partly",
+        "reason": "It names some constraints, such as owner-only actions and stale previews, but has no dedicated section on its limits or risks."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for billing, purchase and member-management tools even for plain licensing questions, so its access is wider than some tasks need."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "The tool access is limited to the specific dashboard and server interfaces required to manage Remotion licenses."
+        "reason": "The text uses plain imperative steps with no shouted capitals, role-play preamble or model-generation limits. It reads as written for current tool-using models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, owner and member rules and billing options line up with each other and with the description. No conflicting instruction was found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the file repeats the same tool steps across the MCP and browser routes. Long link lists and license terms could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete licensing and checkout tasks that a user would phrase. The body adds specific tool sequences for purchase and team management that an agent would not know unaided."
       }
     }
   }

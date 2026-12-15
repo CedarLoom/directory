@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.el4cteo.fast-anything._.fast-anything",
@@ -8,7 +8,7 @@
       "owner": "EL4CTEO",
       "repo": "fast-anything",
       "score": 81.52,
-      "stars": 7568,
+      "stars": 7631,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -37,12 +37,59 @@
         "rust",
         "typescript"
       ],
-      "summary": "Fast Anything profiles slow software commands, tests potential optimizations in isolated copies and reports performance improvements and memory costs.",
-      "fitReason": "This tool offers performance profiling and benchmarking capabilities to identify and validate code optimizations before they are applied.",
+      "summary": "Profiles a slow command, tests code changes in a private copy and reports the measured time saved and memory cost, with a diff to review. Offers a CLI, an MCP server and agent integration across many languages.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds measured performance profiling and code tuning that the working rules and review flow do not cover, and it can run alongside them through its MCP server."
+    },
+    {
+      "id": "gh.arvindrk.extract-design-system.skills.extract-design-system",
+      "kind": "skill",
+      "name": "extract-design-system",
+      "owner": "arvindrk",
+      "repo": "extract-design-system",
+      "score": 78.71,
+      "stars": 398,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-09-05T00:23:05Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "automation",
+        "brand-audit",
+        "claude-code-skills",
+        "claude-skills",
+        "cli",
+        "css",
+        "cursor-skills",
+        "design-md",
+        "design-ops",
+        "design-system",
+        "design-tokens",
+        "developer-experience",
+        "frontend",
+        "mcp",
+        "nodejs",
+        "playwright",
+        "skills-sh",
+        "token-extractor",
+        "ui-audit"
+      ],
+      "summary": "Extracts colors, fonts, spacing and shadow scales from a public website into starter token files for a local project. Output is a starting point for review, not a complete design system.",
+      "installs": 133237,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds website design token extraction, which none of the listed capabilities covers, and it runs beside the rules and change flow."
     },
     {
       "id": "gh.el4cteo.fast-anything.skills.fast-anything",
@@ -50,8 +97,8 @@
       "name": "fast-anything",
       "owner": "EL4CTEO",
       "repo": "fast-anything",
-      "score": 72.69,
-      "stars": 7568,
+      "score": 72.75,
+      "stars": 7631,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -80,14 +127,14 @@
         "rust",
         "typescript"
       ],
-      "summary": "Fast-anything profiles applications to identify performance bottlenecks and evaluate potential optimizations.",
-      "fitReason": "This skill provides specialized diagnostic and profiling capabilities that enhance the automated maintenance and audit features of the base plugin.",
+      "summary": "Profiles a slow project in any language to find its bottleneck, then tests optimization strategies in a private workspace and checks that outputs still match before any edit is made.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds performance profiling and measured optimization experiments that CedarLoom lacks, though it shares the idea of verifying changes in a separate workspace before they land."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-analysis-optimization",
@@ -95,12 +142,12 @@
       "name": "rea-analysis-optimization",
       "owner": "morluto",
       "repo": "rea",
-      "score": 79.81,
-      "stars": 499361,
+      "score": 79.84,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -126,13 +173,15 @@
         "typescript"
       ],
       "summary": "Guides measured optimization of reverse engineering analysis providers and shared workflows for agent context, latency, CPU and memory while keeping results correct. Each change needs a concrete cost source and a before and after comparison of the real task.",
-      "fitReason": "Adds a performance workflow for analysis providers that CedarLoom does not cover, beside its audit and maintenance passes.",
+      "hotChange24h": 4,
+      "hotRank": 430,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a performance workflow for analysis providers that CedarLoom does not cover, beside its audit and maintenance passes."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-artifact-format",
@@ -140,12 +189,12 @@
       "name": "rea-artifact-format",
       "owner": "morluto",
       "repo": "rea",
-      "score": 67.85,
-      "stars": 499361,
+      "score": 68,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -171,13 +220,15 @@
         "typescript"
       ],
       "summary": "Guides contributors in adding or changing a file format that the artifact inspector recognizes and the extractor unpacks, such as firmware images or compiled program containers. It does not cover provider-backed native analysis.",
-      "fitReason": "It adds a format guide for reverse engineering tooling beside the audit and maintenance passes, sharing only the habit of bounded and reported changes.",
+      "hotChange24h": 4,
+      "hotRank": 426,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a format guide for reverse engineering tooling beside the audit and maintenance passes, sharing only the habit of bounded and reported changes."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-bug-fix",
@@ -185,12 +236,12 @@
       "name": "rea-bug-fix",
       "owner": "morluto",
       "repo": "rea",
-      "score": 79.26,
-      "stars": 499361,
+      "score": 79.35,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -216,13 +267,15 @@
         "typescript"
       ],
       "summary": "Fixes a reproduced REA defect at the boundary that produces the wrong fact, then removes the copies the fix makes redundant, with an independent regression test written first.",
-      "fitReason": "Shares the build, review and fix flow by setting how a defect is traced, tested and reported, and adds a sibling search and removal of superseded code.",
+      "hotChange24h": 4,
+      "hotRank": 427,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow by setting how a defect is traced, tested and reported, and adds a sibling search and removal of superseded code."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-changelog-update",
@@ -231,11 +284,11 @@
       "owner": "morluto",
       "repo": "rea",
       "score": 82.09,
-      "stars": 499361,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -261,13 +314,15 @@
         "typescript"
       ],
       "summary": "Prepares REA release changelogs and GitHub release notes from Git history, crediting contributors and syncing the notes with a Release Please pull request.",
-      "fitReason": "It adds a release notes workflow with contributor credit rules that the listed capabilities do not cover, while they cover reading upstream changelogs and setting up release files.",
+      "hotChange24h": 4,
+      "hotRank": 422,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a release notes workflow with contributor credit rules that the listed capabilities do not cover, while they cover reading upstream changelogs and setting up release files."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-ci-tests-audit",
@@ -276,11 +331,11 @@
       "owner": "morluto",
       "repo": "rea",
       "score": 77.05,
-      "stars": 499361,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -306,13 +361,62 @@
         "typescript"
       ],
       "summary": "Audits CI workflows and test suites for missed regressions, stale fixtures, false passes and runtime cost, then proposes or applies scoped fixes.",
-      "fitReason": "It shares CedarLoom's audit of code and tests and its build and fix flow, but adds a CI-focused method for proving failures and measuring speed.",
+      "hotChange24h": 4,
+      "hotRank": 429,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares CedarLoom's audit of code and tests and its build and fix flow, but adds a CI-focused method for proving failures and measuring speed."
+    },
+    {
+      "id": "gh.morluto.rea._2eagents.skills.rea-tool-design",
+      "kind": "skill",
+      "name": "rea-tool-design",
+      "owner": "morluto",
+      "repo": "rea",
+      "score": 71.14,
+      "stars": 500491,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T22:06:24Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli",
+        "cpp",
+        "dsh-plugin",
+        "html",
+        "java",
+        "javascript",
+        "linux",
+        "mcp",
+        "nodejs",
+        "python",
+        "rea",
+        "react",
+        "rust",
+        "security",
+        "touhou",
+        "typescript"
+      ],
+      "summary": "Guides audits, designs and changes to REA investigation tool contracts, provider capabilities and Evidence semantics, using live workflow checks, recovery rules, pagination limits and wording trials.",
+      "hotChange24h": 4,
+      "hotRank": 423,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a domain skill for designing reverse engineering tool contracts, beside the plugin's own review, pull request and maintenance capabilities."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.reverse-engineer-anything",
@@ -321,11 +425,11 @@
       "owner": "morluto",
       "repo": "rea",
       "score": 62.91,
-      "stars": 499361,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -350,14 +454,14 @@
         "touhou",
         "typescript"
       ],
-      "summary": "This skill provides tools for reverse engineering native, managed, and web applications by analyzing binaries, packages, and runtime evidence.",
-      "fitReason": "It extends the agent capabilities to inspect compiled or obfuscated code and artifacts that lie outside the standard source code.",
+      "summary": "Reverse engineers native, managed, Electron and JavaScript, packaged, firmware and browser targets with the REA tool, and builds agent environments of web applications and Linux desktop apps. Use it when a claim needs shipped binaries or runtime evidence rather than source code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds binary, firmware and decompilation analysis that the listed capabilities do not cover, though it shares the agent-rule and repository tooling context."
     },
     {
       "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-ai-connector-instructions",
@@ -370,7 +474,7 @@
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:29:20Z",
+      "pushedAt": "2026-12-15T16:18:36Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -387,13 +491,13 @@
         "suitecloud-sdk"
       ],
       "summary": "The skill sets the order for choosing NetSuite report, saved search, record and SuiteQL tools in an AI session connected through the MCP Connector. It also gives number and link formats for replies, NetSuite accounting notes and a SuiteQL guard list.",
-      "fitReason": "It adds NetSuite tool order, output formats and accounting rules, which the session rules do not cover, though it also loads its rules into context at session start.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds NetSuite tool order, output formats and accounting rules, which the session rules do not cover, though it also loads its rules into context at session start."
     },
     {
       "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-owasp-secure-coding",
@@ -401,12 +505,12 @@
       "name": "netsuite-owasp-secure-coding",
       "owner": "oracle",
       "repo": "netsuite-suitecloud-sdk",
-      "score": 39.65,
+      "score": 39.67,
       "stars": 393,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:29:20Z",
+      "pushedAt": "2026-12-15T16:18:36Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -423,13 +527,13 @@
         "suitecloud-sdk"
       ],
       "summary": "Provides OWASP secure coding guidance for JavaScript and SuiteScript, with code templates for injection, output encoding, CSP headers, file handling and API hardening. Includes a catalog of 48 security pitfalls with bad and good code examples.",
-      "fitReason": "Adds a security coding reference and review checklist for code work, beside the risk classes and review flow the plugin already runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a security coding reference and review checklist for code work, beside the risk classes and review flow the plugin already runs."
     },
     {
       "id": "gh.scrapegraphai.just-scrape.skills.just-scrape",
@@ -469,13 +573,13 @@
       ],
       "summary": "Lets Claude search the web, scrape pages into markdown, HTML or screenshots, extract structured JSON from a prompt, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
       "installs": 245017,
-      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key."
     }
   ]
 }

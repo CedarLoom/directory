@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.copilot-delegate",
   "name": "copilot-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -79,14 +79,13 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It provides a mechanism to offload implementation work to an external agent tool which the orchestrator then verifies, mirroring the separation of duties in complex agent workflows."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,20 +189,43 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "summary": {
-    "text": "This skill enables an orchestrator agent to delegate specific coding tasks to the GitHub Copilot command line tool while retaining control over review and final code submission.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "49dabf1a0663ffe22e9e198c07383284fdbf3579616c9a5e485a3972d18b4fba",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "49dabf1a0663ffe22e9e198c07383284fdbf3579616c9a5e485a3972d18b4fba"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "226593c7ee5e418461120b8af11f71bbcfde147360747fe22bb06aee3e5fb2bc",
   "kind": "skill",
@@ -324,29 +346,26 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text explicitly lists scenarios and phrases that signal when to delegate tasks versus when to perform them inline."
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly suited to current models but the description uses an all caps DO NOT USE warning. No role-play, threats or repeated MUST rules appear."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "The document provides a clear five step procedure for writing a brief, dispatching the task, waiting, reviewing, and landing the code."
+        "reason": "The description and the instructions agree on when to delegate and how the relay flags interact. The sandbox and read-only notes are restated but not contradicted."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "The documentation includes a code block showing how to use the relay script with various command line arguments."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The sandbox caveat is repeated across several sections and the autonomy notes overlap with the flag list. Most reference material is already split into separate files."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It warns that delegation is not suitable for small tasks and identifies security considerations regarding tool access and sandbox limitations."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires only standard shell access and file operations for dispatching and tracking the process."
+        "reason": "The description names concrete phrasings such as have Copilot implement and delegate this to copilot. The relay usage and review gates add procedure an agent would not know otherwise."
       }
     }
   }

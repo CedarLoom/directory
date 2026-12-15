@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-copywriting",
   "name": "antislop-copywriting",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specific editorial guidelines for refining the tone and clarity of text produced by an agent to help ensure it sounds human and remains grounded in facts."
+    "reason": "It adds copy-specific pattern guidance beside the core rules, sharing their anti-slop aim, but adds no session, review or GitHub steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 79.28,
     "parts": [
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -209,23 +209,24 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides instructions for identifying and rewriting marketing copy and prose that displays common machine-generated patterns.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Copy and text skill for antislop that adds depth on headlines, tone and CTAs, with before and after rewrites that remove AI-style phrasing and invented claims.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "038e83f61ae836bbf49e7b24681cc2b1af2597655c0892e4af90c12e770b0ac1",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "49ec4bd1fa1d19c4c7858a55c14f0df7e45529533369b05e903c05428d84eb72",
   "kind": "skill",
@@ -278,51 +279,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be loaded when the task involves writing or editing marketing copy, product descriptions or other prose."
+        "reason": "it states clearly that it loads for marketing copy, product copy, landing-page text and other prose."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It defines a clear procedure by providing pattern examples with before and after comparisons to guide the rewrite process."
+        "answer": "partly",
+        "reason": "each pattern follows a fixed shape and a checklist is referenced, but it gives no step-by-step procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes numerous concrete examples of common machine-generated phrases and shows how to transform them into concise human-sounding text."
+        "reason": "every pattern includes a before and an after example of the rewrite."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It acknowledges that these patterns are part of a broader system and warns against over-sterilizing the tone or fabricating facts."
+        "reason": "it names limits such as never inventing facts and not over-sterilizing copy that a user has given a voice."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires only standard read and write access to files to perform its text editing and auditing functions."
+        "answer": "partly",
+        "reason": "write and edit tools fit rewriting prose, but the search tools reach beyond what a copy task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:06.921Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.536Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written as plain guidance for current models, but it leans on heavy bolding, repeated absolute bans and a long checklist of never and must-style rules that current models do not need."
+        "reason": "Mostly written as rules for current models, but it leans on repeated MUST style directives and very heavy anti-pattern catalogue. Some habits such as the capitalised Never invent and bold markers feel dated."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The em dash rule is an absolute ban in one place but is softened into a voice-sample exception elsewhere. Some patterns, such as Chatbot Openers and Chatbot Closers, overlap without clear boundaries."
+        "reason": "It says no em dashes at all, yet also allows them with a sample, and it bans quotes and exclamation marks in some places while exempting them elsewhere. Several Not a ban carve-outs sit uneasily with the blanket rules."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "At well over a hundred pattern entries with repeated before and after examples, much of this is reference material that belongs in a separate file. Several entries repeat the same point."
+        "reason": "Very long catalogue with heavy repetition, near-duplicate patterns and many examples that could live in a separate reference file. The same hygiene and checklist points are restated several times."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete writing tasks such as headlines, CTAs and landing-page text, and the skill supplies specific anti-AI copy patterns an agent would not reliably apply on its own."
+        "answer": "partly",
+        "reason": "The description names when to use it, such as headlines, CTAs and copy. Much of the content restates general good writing practice, though the AI-pattern catalogue gives some specific, non-obvious knowledge."
       }
     }
   }

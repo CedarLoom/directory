@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-captions",
   "name": "remotion-captions",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 580000,
+    "installs": 590000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds capabilities for media processing and caption manipulation which are not included in the core agent workflow."
+    "reason": "Adds Remotion caption handling that none of the listed capabilities cover, and it hands off to a separate Remotion skill for general guidance."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.91,
+    "total": 71.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps transcribe, display and animate captions for video projects using specific JSON formats.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent to transcribe video and audio into captions, display them in Remotion videos and import SRT subtitle files, all as JSON Caption data.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "94e0c191e0662a3991b866ec4db4fecec5859728146223eb3f2974ecc0b1d525",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -245,28 +271,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It states to use this skill when processing or displaying video captions."
+        "answer": "partly",
+        "reason": "The description names the topics of transcribing, displaying and animating captions, but it never states the situations that call for the skill."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It directs users to specific files for transcribing, displaying and importing captions."
+        "answer": "partly",
+        "reason": "Each section says which linked file to load for instructions, but the procedure itself sits in those other files."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It provides the required TypeScript object structure for caption data."
+        "answer": "no",
+        "reason": "It gives a type definition and file links but no usage examples."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not define specific constraints or potential failures for the skill."
+        "reason": "The text names no limits, risks or cases where the skill should not be used."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It does not request excessive access and only refers to other skill files."
+        "reason": "It asks only to load its own reference files and to open Remotion Studio, which fits a caption task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text gives plain instructions without capitals threats or role-play. It has no habits aimed at older model generations."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description promises animating captions but the body has no animation guidance. Otherwise the steps do not conflict with each other."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "Mostly pointers and one short type definition that the agent needs. Nothing is filler or repeated."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names transcribing and displaying tasks that a request would match. The body mostly points to other files and adds little procedure of its own."
       }
     }
   }

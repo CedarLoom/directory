@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.haydenschmitty.floorplan._.floorplan",
@@ -8,9 +8,9 @@
       "owner": "haydenschmitty",
       "repo": "floorplan",
       "score": 66.67,
-      "stars": 8250,
+      "stars": 8335,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-16T16:57:59Z",
       "archived": false,
@@ -29,12 +29,13 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "Floorplan generates an interactive, plain English map of a codebase to visualize file connections, web requests, and component structures.",
-      "fitReason": "It provides a visual overview of application architecture and recent changes to help developers understand and verify their codebase.",
+      "summary": "Floorplan is a plugin for Claude Code and Codex that reads your codebase and draws an interactive, plain-English map of its parts, files, connections and web requests. It also offers a health check for common security mistakes, a view of recent AI changes and blueprints for planned apps.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the Health check idea with the security alert and checks parts of the CedarLoom Directory plugin, but its main job is mapping and diagrams, which CedarLoom does not cover."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid._.oh-my-mermaid",
@@ -45,7 +46,7 @@
       "score": 82.5,
       "stars": 3502,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T09:03:25Z",
       "archived": false,
@@ -62,10 +63,9 @@
         "documentation",
         "mermaid"
       ],
-      "summary": "This tool generates architecture documentation and visual diagrams from a codebase.",
-      "fitReason": "It provides a documentation generation feature that is not currently part of the CedarLoom capability set.",
       "agents": [
-        "claude-code"
+        "claude-code",
+        "copilot-cli"
       ]
     },
     {
@@ -74,8 +74,8 @@
       "name": "floorplan",
       "owner": "haydenschmitty",
       "repo": "floorplan",
-      "score": 55.07,
-      "stars": 8250,
+      "score": 55.1,
+      "stars": 8335,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -97,13 +97,13 @@
         "vibe-coding"
       ],
       "summary": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
-      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-push",
@@ -132,13 +132,13 @@
         "mermaid"
       ],
       "summary": "Pushes omm architecture docs to the oh-my-mermaid cloud service after checking login and project link, then reports the result. Use it when asked to push or share architecture docs.",
-      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-scan",
@@ -167,13 +167,13 @@
         "mermaid"
       ],
       "summary": "Scans a codebase and writes architecture diagrams and element notes into an omm documentation folder, recursing into subcomponents that have their own structure.",
-      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features."
     }
   ]
 }

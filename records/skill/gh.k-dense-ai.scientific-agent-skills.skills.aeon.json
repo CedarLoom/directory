@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.k-dense-ai.scientific-agent-skills.skills.aeon",
   "name": "aeon",
   "links": {
@@ -55,7 +55,7 @@
     "stepCount": 14,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2400,
+    "installs": 2500,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 3
@@ -90,13 +90,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 83.84,
+    "total": 83.9,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.17,
+        "points": 4.23,
         "max": 10
       },
       {
@@ -232,7 +232,7 @@
     "sourceHash": "055622cf6330a75c77842a5e1332e36d817176d8e5432d1436abc1739ecb5b5e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
   "instructionHash": "d445d8fd463057372aefb696070c24d2be5bda351f376de51c7290d680592a8f",
   "kind": "skill",
@@ -381,23 +381,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:23.023Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain procedural guidance without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. Its version notes target the current aeon release and its caveats address real API pitfalls."
+        "reason": "Written in plain imperative style with no capitals threats or role-play preamble. It pins a current release and avoids crutches for old model weaknesses."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Mostly coherent with matching shapes and the description. The data format advice mixes axis conventions for single series and loaders which could confuse."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most sections give concrete API gotchas that earn their place. The long install caveats, the citation boilerplate and the extended version notes could move to a separate file or be shortened."
+        "reason": "Much of the body is API listing plus a long citation boilerplate with network fetch steps that could live elsewhere. The reference catalogs and version notes add bulk."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete time series tasks a user would phrase in these words. The body adds specific API corrections, such as ARIMA p d q arguments and forecast horizon behaviour, that an agent would otherwise get wrong."
+        "reason": "The description names concrete tasks an agent would match. It adds specific API pitfalls such as ARIMA argument names and the MASS index format that an agent would not reliably know."
       }
     }
   }

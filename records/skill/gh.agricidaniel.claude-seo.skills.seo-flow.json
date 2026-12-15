@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-seo.skills.seo-flow",
   "name": "seo-flow",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T14:50:57Z",
+    "pushedAt": "2026-12-15T13:17:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.7.1",
-      "date": "2026-12-01"
+      "tag": "v3.0.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "headSha": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-01",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,10 +40,10 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4600,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 326,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a stage-based SEO prompt library, a subject the CedarLoom capabilities do not cover, and sits beside them without repeating their work."
+    "reason": "It adds a separate SEO prompt library and does not share CedarLoom's coding workflow, review, release or repository capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 85.73,
     "parts": [
@@ -216,15 +216,26 @@
     "github"
   ],
   "summary": {
-    "text": "Runs an SEO workflow built on the FLOW Find, Leverage, Optimize and Win stages, selecting stage-specific prompts from a 41-prompt library to analyze a URL or topic. Commands cover keyword research, backlinks, conversion and local SEO.",
+    "text": "This skill adds the FLOW framework to Claude Code, loading stage-specific SEO prompts for find, leverage, optimize, win and local work and syncing the prompt files from the FLOW repository.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "3ba394385bb980be39146f178d9e744aa935aa18bb5f41157b3fdd7cbb40f7ad",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "7c208d8e370535a49c2007bf5d5695deba0e637818097d01b26b8cd4afa8807a",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
-  "instructionHash": "313d4578f04a557d2944b2d2be0e172849a450567c53493cdcda623feaf967f7",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b",
+  "sinceLastRating": {
+    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "6a953685e292600311aa76b524c783c8459d3dc8834318f4ce3912abf9434147",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -265,55 +276,55 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-flow",
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "commit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists the phrases that trigger it and the commands it answers to, so the moment of use is clear."
+        "reason": "the description and the trigger phrases state when it applies, such as FLOW or evidence-led SEO requests."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each command has a numbered orchestration sequence that says which files to read and what to apply."
+        "reason": "each sub-command has numbered orchestration steps that say which files to read and what to apply."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Commands and cross-references show usage patterns, but no worked example of a full analysis appears."
+        "reason": "the command table and cross-references show usage, but no worked input and output example is included."
       },
       "limits": {
         "answer": "partly",
-        "reason": "Error handling and a security note on untrusted fetched content name some risks, but the scope of the analysis is not bounded."
+        "reason": "the error handling table and untrusted-content rule set some boundaries, but the skill does not state what its prompts cannot cover."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It reads its own reference files and runs only the sync script, which matches the tasks it describes."
+        "reason": "it needs to read its own reference files and run the sync script and GitHub API checks, which fits its task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:53.912Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.527Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written as plain procedure without old-generation crutches. Some emphasis remains, such as the all-caps NOT and NEVER in the loading and security sections."
+        "reason": "Mostly plain procedural wording suited to current models. It still leans on capitalised emphasis such as DO NOT and rigid Always rules."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Prompt counts per stage add up to the stated 41 total and match the command table. The orchestration steps agree with the description and the context matching rules."
+        "reason": "Stage counts of 5, 1, 21, 3 and 11 add up to the stated 41 prompts and match the command table. The routing rules do not conflict with each other."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The command table, orchestration steps and error table are useful. The error handling and attribution blocks and the long per-stage lists could move to separate reference files."
+        "reason": "The command table, orchestration steps and reference list repeat the stage counts and file paths several times. Some sections could move to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as FLOW and seo flow. It adds a specific prompt library and stage routing that an agent would not apply on its own."
+        "reason": "The description lists concrete trigger phrases and names the FLOW framework and its prompt library, which a task would match. It routes to stage-specific prompt files the agent would not otherwise have."
       }
     }
   }

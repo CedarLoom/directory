@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.blast-radius",
   "name": "blast-radius",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -74,25 +74,24 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "tags": [],
-    "reason": "It performs research and validation tasks similar to the audit and code review capabilities of the main agent."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.53,
+    "total": 80.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -217,15 +216,13 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill identifies potential negative side effects of code changes by analyzing dependencies and running scripts to verify critical assumptions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
-    "sourceHash": "8229ea289bdf65780bcb674c41ca31498aa081b17ba12f503955ff3d173afab1",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "8229ea289bdf65780bcb674c41ca31498aa081b17ba12f503955ff3d173afab1"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "617fe6ef2a92851e2372f4207c2d96bb9e10717d0f090a3ded097e51925cbe13",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,54 +261,29 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/blast-radius",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It provides clear guidance on when to apply the tool for evaluating code risks before shipping."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It outlines a logical procedure to analyze changes, find critical assumptions and prove them with code."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "It describes the process well but lacks concrete code examples or scripts to copy."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It emphasizes that unproven assumptions must be labeled and acknowledges that not all risks can be fully cleared."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It focuses on analysis and script execution without requiring excessive system permissions."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:29.042Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative steps with no capitals, repeated MUST or NEVER, role-play preamble or model-generation references. Its one-fact proof approach suits current models."
+        "reason": "Written for current models with a plain procedure and no capitals, threats or role-play preamble. It asks for proof by running code rather than old prompt tricks."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says not to hand back the writeup, yet the reply section asks for the writeup back. Step 6 also assumes an arena tool that the task may not provide."
+        "reason": "The body says not to hand back the writeup, yet the reply asks for the writeup above. Step 2 also speaks of one or two facts while the rest of the text insists on the one fact."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The confidence ladder and the what to hand back list are useful. The steps repeat the find one fact idea and the companion note adds little, so some text could be trimmed."
+        "reason": "Much of the body restates the description and the generic steps on arena and merging add little. The confidence ladder and proof steps earn their place, but the file could be tighter."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete phrases a task would match, and the skill adds a real procedure of graded evidence and a runnable proof. This goes beyond general review advice."
       }
     }
   }

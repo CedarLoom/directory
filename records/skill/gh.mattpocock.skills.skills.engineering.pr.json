@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.mattpocock.skills.skills.engineering.pr",
   "name": "pr",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:37:47Z",
+    "pushedAt": "2026-12-15T13:20:28Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
+    "headSha": "4cf254eb8ad1036500595515332f8b3030c25cce"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-09-24",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 350000,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
-    "adoption": 29000,
+    "adoption": 30000,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 86,
     "parts": [
@@ -193,12 +193,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -217,7 +217,7 @@
     "sourceHash": "de48dd8d11e2a87899f169f7468ae1129bf11f7bb47d96d6dbb42aa3c7fa5896",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "90620ea934dd38966d88fb49984c7f0a66dff4f5497ce14ed29bf241df640b0b",
   "kind": "skill",
@@ -294,23 +294,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:30:03.010Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.506Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain direct instructions without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It also leaves room for judgement."
+        "reason": "The text gives plain procedural guidance without capitals, repeated MUST or NEVER, role-play or step crutches. It suits current models."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The description is narrow while the guidance asks for every possible impact. The blast radius is meant as one word yet the guidance asks for broad consideration, and a glossary file is referenced but not supplied."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The core template and merge danger guidance are lean and useful. The long Summary section with many diagram examples is reference material that could move to a separate file."
+        "answer": "no",
+        "reason": "Many long diagram and diff examples fill the context and could sit in a separate reference file. The guidance also repeats itself while listing many variants."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The door and blast radius framing and the evidence tiers add specific know-how beyond general practice. The description is very terse and lacks wording that a task would naturally match."
+        "answer": "yes",
+        "reason": "The description names writing a PR body, a task a request would match. The skill adds house conventions like door type, blast radius and evidence tiers that an agent would not apply unprompted."
       }
     }
   }

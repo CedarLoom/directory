@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.terralabai.geoai-skills.skills.spatial-analysis",
   "name": "spatial-analysis",
   "links": {
@@ -35,10 +35,10 @@
     }
   ],
   "signals": {
-    "stars": 32,
+    "stars": 36,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 5,
+    "adoption": 7,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -53,7 +53,7 @@
     "stepCount": 17,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 48,
+    "installs": 50,
     "testsShipped": true,
     "readMinutes": 19,
     "toolClasses": 0
@@ -83,9 +83,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 69.1,
+    "total": 69.27,
     "parts": [
       {
         "signal": "installs",
@@ -94,7 +94,7 @@
       },
       {
         "signal": "stars",
-        "points": 1.61,
+        "points": 1.78,
         "max": 10
       },
       {
@@ -225,7 +225,7 @@
     "sourceHash": "ad9d5d9c575e2beee825fa3621c8119e7eadacb460e49fb7c7c7c7e481b2b87f",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "fa3d4f7a7dfd02f7b0324ddd6098811ccafff408",
   "instructionHash": "62b7d8dd61f734edd4e137f7da1619c47746e16afadab1b7086bd2a94e0354e8",
   "kind": "skill",
@@ -293,23 +293,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:24.957Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.066Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural steps and checks without capitals, role-play preambles, threats or references to past model generations. Its firm rules such as never measuring in EPSG 4326 are justified by the GIS task itself."
+        "reason": "Written in plain imperative steps without capitals or repeated MUST or NEVER rules. It names no past model generations and uses no role-play preamble."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The steps, checks and description agree with each other. Step ids and thresholds are used the same way throughout."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Reference tables and long parameter lists such as the predicate codes and zonal statistic codes sit in the main file rather than a separate reference. The verification line and the promotional link add filler."
+        "reason": "Long inline parameter lists and an index table load on every use. Some of this could move to a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists many concrete trigger phrases such as buffer, clip, watershed, zonal statistics and why a distance looks wrong. The body adds specific tool ids, CRS pitfalls and sanity checks that an agent would not apply as reliably unaided."
+        "reason": "The description lists concrete tasks a user would phrase, such as buffer, clip or zonal statistics. The body adds specific CRS rules and tool checks an agent would not apply unprompted."
       }
     }
   }

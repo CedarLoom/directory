@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.toruai.toru-claude-agents._.toru-claude-agents",
   "name": "toru-claude-agents",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 738,
     "alwaysOnComponents": 21,
     "hasComponents": true,
+    "componentWhenShare": 0.29,
+    "componentExampleShare": 0.67,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.29,
-    "componentExampleShare": 0.67
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -88,7 +88,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 45.81,
     "parts": [
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 0,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -194,12 +194,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "distinctComponents",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -209,32 +209,33 @@
     "github"
   ],
   "summary": {
-    "text": "Toru Claude Agents provides a suite of specialized AI agents and workflow commands for Claude Code to automate development, security audits, and testing. It uses a structured dev cycle to ensure tasks meet quality and security standards before finalization.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Toru Claude Agents is a Claude Code plugin with seven AI specialists that run a dev workflow where work must pass tests, lint and build, then a security audit, before it counts as done.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "7db0673033313529f9b1e8ee318a1ef4ab45151f825bc6a31e4f6fb7293cacd7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:09.013Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.503Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "Many files lean on capitals and repeated NEVER and ALWAYS rules, plus a paranoid persona for Sentinel and remarks tied to past model generations like the haiku model. Those habits suit older models rather than current ones."
+        "reason": "Many files use capitals, repeated NEVER and ALWAYS, MUST, threats and role-play personas like a world-class style voice. Some workarounds like the three-attempt rule and old model tier notes also appear."
       },
       "consistent": {
         "answer": "no",
-        "reason": "The commit rules conflict, since the branch-workflow template adds a Co-Authored-By Claude line while dev-finish and Garry forbid it. Also dev-full-auto says the user pushes while dev-finish pushes the branch itself."
+        "reason": "Dev-finish allows commits without co-author lines while Garry forbids them, and Bob defers that choice to the project. Dev-qa also calls the gate advisory while dev-finish treats it as blocking."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "Personas, repeated agent role tables and long example transcripts pad nearly every file. Much of this repeats across skills and agents and adds little task guidance."
+        "answer": "partly",
+        "reason": "Several skills repeat the same agent roles, the same arlo trigger list and long example transcripts. The docs mirror and long templates could be kept in files loaded only when needed."
       },
       "distinctComponents": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Dev-security, dev-qa, dev-rc and dev-finish overlap heavily on running checks and security gates. Dev-cycle and dev-full-auto also duplicate the orchestration flow and agent roles."
       }
     }
   },
@@ -300,7 +301,8 @@
     "agentInheritsAllTools": true
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

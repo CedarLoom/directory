@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.homelab-wireguard-vpn",
   "name": "homelab-wireguard-vpn",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 7700,
+    "installs": 7800,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides manual configuration steps and script snippets to establish secure network tunnels which the agent can assist in implementing."
+    "reason": "It adds home network VPN setup guidance beside the repository's workflow, review and setup capabilities, which do not cover WireGuard configuration itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 82.09,
+    "total": 82.11,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.71,
+        "points": 5.73,
         "max": 10
       },
       {
@@ -188,26 +188,26 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
           "points": 25,
           "max": 25
         },
         {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides instructions and helper code to set up a WireGuard VPN server and manage client configurations for remote network access.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Sets up a WireGuard VPN server and client peers for remote access to a home network, covering key generation, split or full tunnel routing, firewall rules and dynamic DNS endpoints.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "aab59a04e2f5eb49929b4595517f4423243eb19994641eca6c54adaceaa7eeae",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "32d2f1f50984bac454617be94072f598710b38af968b3edeb58efe97d6c2e019",
   "kind": "skill",
   "frontmatterFields": [
@@ -569,53 +569,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/homelab-wireguard-vpn",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists scenarios such as setting up a VPN server, generating keys and deciding between tunnel routing types."
+        "reason": "The description and opening section state clearly when to use the skill, such as setting up WireGuard or choosing split or full tunnel routing."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides detailed shell commands and a procedure for configuring the server and client components."
+        "reason": "It gives ordered commands for server install, keypair generation, config files, forwarding and client configuration."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes complete configuration file templates and Python functions for generating keys and managing peer blocks."
+        "reason": "It includes concrete config files, shell commands, a Python key generation helper and pfSense menu steps."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It warns to keep private keys out of version control, use secure file permissions and perform changes during maintenance windows."
+        "answer": "partly",
+        "reason": "It warns to review forwarding rules and key permissions and to change in a maintenance window, but it has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The provided Python snippets use only basic subprocess calls to standard WireGuard utilities for key generation."
+        "reason": "The skill only supplies instructions and examples and does not request any tool access of its own."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:15.070Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The skill avoids role-play and old model workarounds, but it leans on capitalized BAD labels and repeated never style warnings. Those read as emphasis that current models do not need."
+        "answer": "yes",
+        "reason": "The text uses plain imperative instructions without shouting capitals, role-play preambles or model-era workarounds. It names no past model generations and contains no promised rewards or threats."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "partly",
+        "reason": "The scoped forwarding rules are said to allow inbound on wg0 only, but the PostUp lines also add outbound forwarding and a broad masquerade rule. The split and full tunnel guidance is otherwise coherent."
       },
       "earnsContext": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Much of the file is reference material such as pfSense steps, a Python script, DDNS scripts and troubleshooting that could move to separate files. The introductory prose and the anti-patterns list add some repetition."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete trigger tasks like remote access setup and split versus full tunnel choice. Much of the body is generic WireGuard practice that an agent would already apply well."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as remote access from phones and choosing split or full tunnel routing. The file adds home network specifics like scoped forwarding and keepalive settings that an agent might otherwise get wrong."
       }
     }
   }

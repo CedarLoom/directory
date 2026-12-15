@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.cwc-makers",
   "name": "cwc-makers",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-05-06",
@@ -46,17 +46,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 192,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.67,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.67
+    "readmeUsage": false
   },
   "flags": [
     "pipe-to-shell"
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It enables the agent to manage external hardware devices via direct USB connections and firmware flashing."
+    "reason": "It adds hardware provisioning for a physical device, which none of the listed capabilities cover, while sharing only the plugin install and session context features."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 77.35,
     "parts": [
@@ -166,16 +166,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 12.5,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -196,35 +196,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin automates the setup and software deployment for the Cardputer hardware kit.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Sets up a Cardputer pocket computer kit over USB-C by cloning a build repository, flashing firmware and installing a Claude Buddy app bundle, then helps write new MicroPython apps for the device.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "869be0f901bb9b23ca815cd916cecdcf6cfd6b25af40e67f135a4bd616d1d3d0",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:18.373Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.471Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "The m5-onboard skill leans on capitals and emphatic markers such as REQUIRED, MUST, NEVER and DO NOT. It also builds long workarounds around the Bash tool's streaming behaviour that older models needed."
+        "answer": "partly",
+        "reason": "The onboard skill leans on capitals and repeated MUST, NEVER and Do NOT phrasing, a habit from older models. The rest is concrete hardware detail rather than role play or threats."
       },
       "consistent": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "The onboard skill says the install step backs up the stock boot file, yet another section says the bundle touches no boot file. Some streaming advice also clashes with the launch command it gives."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The m5-onboard skill is very long and carries platform notes, Windows PATH details, dependency history and repeated gotchas inline instead of in reference files read on demand. Several points are restated across stages and sections."
+        "reason": "The onboard skill is very long and repeats the NVS boot option point and the device layout across several sections. Platform and dependency notes add much detail that few readers need in context."
       },
       "distinctComponents": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The maker setup command and the onboard skill both drive the same onboard run, so they overlap. The cardputer buddy skill also repeats the app install step that the onboard skill already covers."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.0",
@@ -255,7 +257,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

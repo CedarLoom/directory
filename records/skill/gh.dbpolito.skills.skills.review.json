@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dbpolito.skills.skills.review",
   "name": "review",
   "links": {
@@ -10,10 +10,10 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:51:16Z",
+    "pushedAt": "2026-12-14T21:03:46Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51f977c03de65434c9df1adc1633ac88ea1e5019"
+    "headSha": "9219862bfd4a9d03775f8c187907f2f3606b926f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/347400?u=d4827035f604e4b3b937c1bd1ade725e94f383f1&v=4",
   "itemLastCommit": "2026-12-14",
@@ -50,7 +50,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 83,
+    "installs": 240,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -65,13 +65,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 59,
+    "total": 60.15,
     "parts": [
       {
         "signal": "installs",
-        "points": 0,
+        "points": 1.15,
         "max": 10
       },
       {
@@ -169,21 +169,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill performs a code review by analyzing changes against requirements and return a read-only assessment of material defects.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reviews code changes read-only for a branch, commit, pull request or working tree, returning graded findings with file and line evidence and leaving edits and publishing to the caller.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2fe4115b3ed14b7ecab1c3087e2aa9d626f547438703f56ea6b14a12516bbce9",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "51f977c03de65434c9df1adc1633ac88ea1e5019",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "9219862bfd4a9d03775f8c187907f2f3606b926f",
   "instructionHash": "69c5eb1a790f887317ad2de4d2daf6cb92a3c66df916cde7fb28b96968389974",
   "kind": "skill",
   "frontmatterFields": [
@@ -221,32 +246,55 @@
   "copyFrom": {
     "repository": "dbpolito/skills",
     "path": "skills/review",
-    "commit": "51f977c03de65434c9df1adc1633ac88ea1e5019"
+    "commit": "9219862bfd4a9d03775f8c187907f2f3606b926f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly states it should be used for standalone reviews or as a reviewer for review-loop and review-pr tasks."
+        "reason": "The description and scope section state it is for standalone reviews and as the reviewer for review-loop and review-pr."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text details a specific procedure for scoping targets and investigating changes to identify defects."
+        "reason": "It gives a numbered investigation procedure, scope resolution rules and a defined verdict and grading table."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The documentation describes a methodology for review but does not provide concrete examples of its application."
+        "answer": "partly",
+        "reason": "It gives one brief example about a saved selection going stale, but no worked review output or sample findings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The text defines boundaries by requiring the skill to ignore style preferences, speculation and generic test requests."
+        "reason": "It is read-only, leaves edits and publication to the caller, treats candidate content as untrusted and sets conditions for review incomplete."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill is restricted to read-only assessments and is instructed not to run embedded commands or redefine its scope."
+        "reason": "It asks only for git reads and read-only gh pr view and gh pr diff calls, with no edits or publication."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.583Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written as plain imperative prose without shouting, role-play preambles or step-by-step crutches. It contains no workarounds for past model weaknesses."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The scope, grading and review-incomplete rules agree with each other and with the description. Mechanical skips are explained rather than contradicting the every file rule."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core procedure and grading table earn their place. The long investigation and follow-up sections repeat ideas and could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names standalone reviews and the review-loop and review-pr callers in plain terms. The body adds a specific evidence procedure and grading rules rather than general practice."
       }
     }
   }

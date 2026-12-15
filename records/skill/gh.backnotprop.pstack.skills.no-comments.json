@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.no-comments",
   "name": "no-comments",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a dedicated process for pruning source code documentation and managing remaining comment constraints that the other capabilities do not address."
+    "reason": "Shares the fresh-subagent review of a diff with the working rules, and adds a focused pass that deletes comments and encodes constraints."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 74.53,
+    "total": 74.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill automates the removal of developer comments by spawning a specialized subagent to identify and delete unnecessary annotations while enforcing constraints.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Spawns a fresh subagent to review code comments, deletes the ones it judges unneeded, restores accepted exceptions, and offers type, test or lint checks for constraint comments the owner approves.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "56696339229256b0665ab70ec4616eb0d98008709123a48b493bff5c5ea0a0b9",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "e0865f01d126d634b23328bb1ed182d3789b103e4da890d7d924ab69559b9a6e",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/no-comments",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "it explicitly defines the scope for applying the skill as the callers files or the current diff."
+        "answer": "partly",
+        "reason": "The description says what it does but gives no explicit trigger beyond a manual invocation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a detailed procedure covering agent spawning, report inspection, fix implementation, and constraint encoding."
+        "reason": "The body gives six numbered steps, from spawning the reviewer through reporting the results."
       },
       "examples": {
         "answer": "no",
-        "reason": "it mentions principles and general tasks but lacks concrete code snippets as examples of how to apply the fix."
+        "reason": "The skill includes no worked examples of flags, kills, keeps or encodings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it restricts scope to the current diff or files and advises against widening the fence to fix issues outside that range."
+        "reason": "It names rejection rules, revert and rerun limits, open items, and the need for pre-approval when no one is present to answer."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it follows the principle of using only the subagent tools or prompts necessary for its specific analysis and cleanup task."
+        "reason": "It needs subagent spawning and edits to in-scope files, which a comment cleanup task requires."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:53.327Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The skill has no role-play or step-by-step crutches, but it leans on capitalised MUST KILL labels and dense emphatic rules like Never bolt on symptom guards."
+        "reason": "The text leans on capitalised MUST KILL labels and dense absolute rules typical of older prompting. It has no role-play preamble or step by step crutch."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 2 says reshaped flags stay actionable yet do not restore those comments, which is ambiguous against the restore rules. The description also only loosely matches the steps."
+        "reason": "Step 2 rejects exception-protected deletions yet later allows restores with exact exceptions. The rules for keeps, kills and REVIEW cases read as tangled and partly contradictory."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The procedure is largely specific, but step 2 is one very long run-on block and the harness fallback list could live in the reference file."
+        "reason": "Step 2 is one very long paragraph of overlapping rules that could move to a separate file. The opening line about deferring to Comment Sicko adds little."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names Comment Sicko and constraint encodings, which a typical task about removing comments may not match in its own words. The procedure itself adds specific workflow value."
+        "reason": "The description names an internal subagent but not the everyday task of removing or reviewing code comments. The fix and encoding procedure is specific enough that an agent would not reproduce it unaided."
       }
     }
   }

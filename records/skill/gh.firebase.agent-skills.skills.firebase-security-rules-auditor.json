@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.firebase.agent-skills.skills.firebase-security-rules-auditor",
   "name": "firebase-security-rules-auditor",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T14:47:39Z",
+    "pushedAt": "2026-12-14T21:43:56Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "2b37ae267308d9d608b61ee04de775442c6e6560"
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "stars": 550,
-    "starTrend": 0.02,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 130,
     "sentiment": 0.5,
@@ -70,7 +70,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -213,7 +213,7 @@
     "sourceHash": "020f1ff1dce9ad6fb0dc1fca36341545d4f249117648abbbf520b82fffd36a76",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "2b37ae267308d9d608b61ee04de775442c6e6560",
   "instructionHash": "98ae70bc63cc190bb9e8c2e6cea5dfd91e0e521d96290008ddb720da88d29007",
   "kind": "skill",
@@ -269,24 +269,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:41.767Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.064Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It opens with a role-play persona of a Senior Security Auditor and Penetration Tester and uses capitalised emphasis such as NOT and Mandatory. These are habits from older model generations."
+        "reason": "The text uses a role-play preamble and capitalised emphasis such as NOT and Do not. These habits are dated for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The body scores on a 1 to 5 scale, but its JSON output uses critical, major, moderate and minor severities that do not map cleanly onto it. The description also promises scoring against checklists without saying which scale applies."
+        "reason": "The output template pairs a numeric score from 1 to 5 with severity labels like critical and major that the scale does not map to. This mismatch leaves the required output ambiguous."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The adversarial persona text and the fixed JSON template add length without much guidance. The detailed checklist is useful, but the URL-heavy references could sit in a separate file."
+        "reason": "Most of the body is a dense checklist that earns its place. The long reference links and the output template could live in a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as auditing rules and red-team assessments, and lists exclusions. The hasOnly and diff ownership gap and create versus update checks are Firebase specific knowledge an agent would not reliably apply unprompted."
+        "reason": "The description names concrete triggers such as auditing rules and red team assessments. The checklist targets Firestore pitfalls, such as hasOnly without an ownership check, that an agent would not apply as well unaided."
       }
     }
   }

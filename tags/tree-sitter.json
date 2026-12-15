@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
@@ -8,7 +8,7 @@
       "owner": "cocoindex-io",
       "repo": "cocoindex-code",
       "score": 86.88,
-      "stars": 3009,
+      "stars": 3014,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,12 +37,13 @@
         "rust",
         "tree-sitter"
       ],
-      "summary": "CocoIndex Code provides an abstract syntax tree based semantic search engine for codebases to improve agent retrieval efficiency.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix",
@@ -50,8 +51,8 @@
       "name": "cix",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 67.91,
-      "stars": 31,
+      "score": 67.95,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -81,13 +82,13 @@
         "vector-search"
       ],
       "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -95,8 +96,8 @@
       "name": "cix-workspace",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 63.51,
-      "stars": 31,
+      "score": 63.55,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -126,13 +127,13 @@
         "vector-search"
       ],
       "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     }
   ]
 }

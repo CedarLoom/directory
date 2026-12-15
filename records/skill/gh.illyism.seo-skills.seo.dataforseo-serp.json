@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.illyism.seo-skills.seo.dataforseo-serp",
   "name": "dataforseo-serp",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:09:15Z",
+    "pushedAt": "2026-12-15T13:01:46Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.5.2",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "e234eeeb17addfef908d219e856e00985cede67e"
+    "headSha": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/304283?u=22c4f21a822596334e4851cf08ad1a5aa58ce0b3&v=4",
   "itemLastCommit": "2026-12-14",
@@ -57,7 +57,7 @@
     "stepCount": 23,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 1100,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -86,20 +86,20 @@
     "technical-seo"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This tool provides specialized search engine data and keyword clustering workflows that extend the capabilities of coding agents to manage site SEO and content strategy."
+    "reason": "It shares the repository file and check flow of the listed capabilities, but its keyword clustering and search data work adds what they lack."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.81,
+    "total": 80.92,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.15,
+        "points": 3.26,
         "max": 10
       },
       {
@@ -197,21 +197,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill pulls live Google search results, keyword metrics and ranking data from DataForSEO or web search fallbacks to organize content and optimize site architecture.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Pulls live Google results, keyword volume and CPC, and AI answer citations from DataForSEO, then builds keyword clusters, a content map, free tool specs and citation-gap actions for a site. It works through MCP or REST calls and saves each raw response to a file.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "5dc81af638daedb7c0fcc80581a38807a3e3a16bfbb74453fcea99ba5cb86507",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e234eeeb17addfef908d219e856e00985cede67e",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2a9cbc690e88c286841500484602b854fc593de1",
   "instructionHash": "601c36d8a18e7ee845c65e4bfca5182bf7b63e499f16e85719093659d0566b70",
   "kind": "skill",
   "frontmatterFields": [
@@ -461,32 +486,55 @@
   "copyFrom": {
     "repository": "Illyism/seo-skills",
     "path": "seo/dataforseo-serp",
-    "commit": "e234eeeb17addfef908d219e856e00985cede67e"
+    "commit": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation explicitly outlines scenarios such as clustering keywords, checking search intent, and planning site content."
+        "reason": "The description and the opening rules state clearly the requests that trigger the skill, such as clustering keywords, checking rankings and finding AI citations."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides detailed, multi-step procedures for fetching search data, normalizing results and performing keyword clustering."
+        "reason": "Workflow A and Step 0 give numbered steps, with a decision tree for choosing the connection path."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes command snippets, data structures and workflow examples for processing search data."
+        "reason": "The skill includes a shell helper, curl and jq commands, and a JSON example of a keyword cluster file."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it notes specific risks like personalized search results, scraper defenses and budget monitoring for API calls."
+        "reason": "It sets a ten-query cap for web search, spend budgets, a sanity check for poisoned SERPs and pass or fail criteria for clusters."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs DataForSEO credentials, shell access for curl and jq, and file writes, which its SERP task requires, but the helper runs arbitrary curl commands with the user's login."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.554Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain instructions written for current models. It still pins a dated mini model name and adds a speculative anti-scraper defense section."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Most workflows agree with each other. The strict ten query cap and the fallback to another tool add some tension with the rules."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the length goes to promotion of outside products and to shell and jq plumbing that could live in a separate file. Several sections repeat the same pass and fail points."
+      },
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it requires only the API access or search functionality necessary to perform the defined SEO research tasks."
+        "reason": "The description names concrete triggers such as clustering keywords and AI Overview citations. The SERP overlap and traffic value procedures add knowledge an agent would not apply on its own."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.reflect",
   "name": "reflect",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It focuses on updating local knowledge bases by synthesizing past interaction data into refined agent instructions."
+    "reason": "It shares the skill-audit and mishap-review ideas with CedarLoom maintenance passes, but adds mining of the live session for lessons routed into skill edits."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill analyzes session transcripts to identify durable insights and applies them as improvements to existing skill files.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Mines the current session transcript for durable lessons, such as user corrections and missed checks, and proposes edits to existing skills once the owner approves them.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "0ab70a0354dda04392e6b9c6d63bb4a7f3288c464a739d9b4b357e61aca9f027",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "34239dd04904dd4a92cfb31d2d8f874fa57ef5eef3387cc7fad84fbb4c4f4e50",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/reflect",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly states to use the skill when the user says reflect."
+        "reason": "It states that it applies when the user says reflect."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for reading transcripts, filtering findings, and presenting them for approval."
+        "reason": "It gives a clear sequence of reading the transcript, filtering findings, reading the target skill, presenting accepted and rejected items, and waiting for approval."
       },
       "examples": {
         "answer": "no",
-        "reason": "The documentation describes the process but lacks concrete formatting examples for the findings."
+        "reason": "The text gives no worked examples of findings or proposed edits."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that findings must remain relevant for six months and explicitly forbids editing cached skills or pushing changes."
+        "reason": "It names limits such as ignoring other projects' sessions, dropping details that drift, never opening a pull request or pushing, and never editing cached plugin skills."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It restricts edits to specific local skill directories and prohibits opening pull requests or pushing to remote repositories."
+        "reason": "It needs to read the session directory and edit a copied skill folder, which matches the task without asking for network or other broad access."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:34.045Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "Written in plain imperative prose with no capitals, threats, role-play or model-generation limits. Its few Never lines are scope guards rather than emphasis."
+        "reason": "Written in plain imperative prose without capitals or repeated musts. It relies on clear rules rather than role-play or step crutches."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, the keep and reject rules and the approval gate before edits all agree with one another. No step conflicts with another."
+        "reason": "The steps run in a clear order and the approval gate matches the destination rule. No rule conflicts with the description."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "It is a compact procedure with no tables, examples or filler. The harness pointers are short and needed to act."
+        "reason": "The body is short and each rule carries a distinct point. Harness details are deferred to another skill rather than repeated here."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The explicit reflect trigger matches how a user would invoke it. The keep filters, routing to existing skills and the cache and approval guards add procedure an agent would not apply unprompted."
+        "reason": "The description names a clear trigger word. The rules on what to keep, drop and route add a procedure beyond general practice."
       }
     }
   }

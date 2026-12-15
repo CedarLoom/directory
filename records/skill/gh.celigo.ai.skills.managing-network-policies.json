@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.celigo.ai.skills.managing-network-policies",
   "name": "managing-network-policies",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:50Z",
+    "pushedAt": "2026-12-15T16:20:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "headSha": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
   "itemLastCommit": "2026-12-05",
@@ -53,7 +53,7 @@
     "stepCount": 16,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 2400,
+    "installs": 2500,
     "testsShipped": false,
     "readMinutes": 13,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specific procedures for configuring network policy objects to control source IP access for Celigo environments."
+    "reason": "It adds Celigo access-control know-how beside the plugin's session rules, repository setup and audits, sharing only the general idea of guarding access."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 65.75,
+    "total": 65.81,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.17,
+        "points": 4.23,
         "max": 10
       },
       {
@@ -181,21 +181,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill manages IP allow and deny lists that restrict access to Celigo API tokens, MCP servers, and user sign-in.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to manage Celigo network policies, named IP allow and deny lists that limit where API tokens, MCP servers and sign-ins may connect from. Covers how a policy decides, where it is assigned, patch versus full-replace edits, deletion and avoiding lockout.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "103224d912a708897ae500a8bc261115a08e95becce1af56ca1c50d5a0c358ed",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c04be137824c0997ed85a436387a8189d79f02e9",
   "instructionHash": "b0efb9c519471749a2b9bb55baf9a367a9e6eaeb373caeccc0fb6953ec45306d",
   "kind": "skill",
   "frontmatterFields": [
@@ -239,7 +264,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/managing-network-policies",
-    "commit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "commit": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "flagLines": [
     {
@@ -249,28 +274,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use this when restricting access to an MCP server, API token, or sign-in to known network ranges."
+        "reason": "The description and the opening section say when to use it, such as restricting an MCP server, a token or sign-in, or checking a refused caller."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear five step procedure for checking, deciding, creating, assigning, and editing network policies."
+        "reason": "The How to Manage Network Policies section gives numbered steps from checking existing policies to editing them."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a decision matrix and field reference table to explain how policies behave and what data they require."
+        "answer": "partly",
+        "reason": "It gives sample CIDR entries, a decision matrix and specific error codes, but no full worked request for each step."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns about the risk of self-lockout and explains constraints such as list size and environment isolation."
+        "reason": "It names deny-wins behavior, the 200-entry cap, environment scoping, owner and admin only access and the lockout risk."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires only the necessary permissions to read and modify network policy configurations within the user environment."
+        "reason": "It sends reads and edits to the CLI or MCP references and leaves token and sign-in assignment to the UI, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.579Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text is written for current tooling with plain procedural steps and no capitalised rules or role-play. It names no past model generations and uses no crutches."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Step six promises a thirty day recycle bin wait while gotcha seven says the bin cannot find deleted policies. The other rules agree with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The long error table and field details add bulk that could sit in a separate reference file. Some gotchas repeat points made in earlier steps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as restricting an MCP server or a token and checking a refused caller. It adds policy evaluation rules and lockout traps an agent would not know."
       }
     }
   }

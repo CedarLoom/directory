@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-verify",
   "name": "convex-verify",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This adds deep security and authorization validation by forcing negative test cases that check if unauthorized users are correctly denied access."
+    "reason": "Adds a feature-level Convex test flow that none of the listed capabilities cover, and hands any authz defect it finds to a fix step."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 65.5,
+    "total": 65.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill performs automated functional testing for Convex applications by mocking multiple user identities to confirm both intended behavior and security access restrictions.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Proves a Convex feature works by seeding data, calling it as the owner, a second user and an anonymous caller in convex-test, and asserting both allowed and refused access.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "bd710749841536164487cbbac303c508cc102c6e5a1fc78c91c29df8ef5bcad7",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "c5776e22113a4be9a2673ebf1507bb39bf62d08b11f038c4ac1d4e2d0475b344",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-verify",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it is for verifying a specific feature's logic and security rather than general framework setup."
+        "reason": "it names the trigger of a feature just built or changed and says to ask a question when the intended behavior is unstated."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a seven step process from identifying the feature to running tests and handling failures."
+        "reason": "it gives a numbered workflow from identifying the feature through setup, seeding, driving, asserting and running the tests."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes code snippets for asserting positive results and expecting specific rejections for unauthorized calls."
+        "reason": "it includes code showing withIdentity calls and a rejects assertion for a forbidden caller."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it notes that negative tests must not be weakened to pass and that it requires specific environment configurations for execution."
+        "reason": "it states that convex-test runs in-process, needs a specific vitest config, and that failing tests must not be weakened."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "it installs dev dependencies, writes a config file and runs tests, which goes beyond a read-only check."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written as procedure without role-play or threats but uses heavy capitals like IDENTIFY and SEED and repeated NEVER-style emphasis (WITHOUT, REQUIRED). It also cites a past corpus and a workaround-style config note."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "it limits its operations to running tests within the existing environment and reporting findings through the designated bus."
+        "reason": "The workflow steps and rules agree on running negative assertions, seeding two users and not weakening tests. The description matches the body's scope."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Workflow and rules overlap heavily, restating the negative-assertion and two-user requirements several times. The generated-file comment and corpus justification add little for the agent."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like seed, multiple mocked users and negative authz cases that a task would match. It adds specific convex-test setup and identity procedure the agent would not know by default."
       }
     }
   }

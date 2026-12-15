@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.rebelytics.one-skill-to-rule-them-all.skills.task-observer",
   "name": "task-observer",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:08:25Z",
+    "pushedAt": "2026-12-15T09:08:03Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v3.15.0",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "d74f1a71565cf3262cc6dd00e07242e1a93dbd19"
+    "headSha": "a93f141768b7d1b69a7e6b6442d2fdfa9817fd75"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/261660926?u=0d272434d6191d12af0052870027e09666717bb8&v=4",
   "itemLastCommit": "2026-12-14",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 23000,
+    "installs": 24000,
     "testsShipped": false,
     "readMinutes": 194,
     "toolClasses": 0
@@ -86,20 +86,20 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This tool adds a structured feedback loop to record and refine agent capabilities through persistent logs and periodic reviews of work history."
+    "reason": "Shares the audit-and-apply pattern for instructions and the logging of observations, but adds session-start triggers, checkpoints and staged approval of skill updates."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 79.7,
+    "total": 79.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.15,
+        "points": 7.21,
         "max": 10
       },
       {
@@ -197,20 +197,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 12.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Task observer monitors coding sessions to capture repeated workflows, user corrections, and decision logic for development into new skill files.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Turns corrections, repeated workflows and judgement calls from work sessions into evidenced skill updates and new skill candidates, each logged with its source and staged for owner approval before any skill changes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "589935d69013128dfef51ba2cc634e24072519a82a0aa6d436cb63be3b440610",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "d74f1a71565cf3262cc6dd00e07242e1a93dbd19",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "a93f141768b7d1b69a7e6b6442d2fdfa9817fd75",
   "sinceLastRating": {
     "commit": "407f62489d7553c67e7579c4f16ecd20f05371c2",
     "files": [
@@ -816,32 +842,55 @@
   "copyFrom": {
     "repository": "rebelytics/one-skill-to-rule-them-all",
     "path": "skills/task-observer",
-    "commit": "d74f1a71565cf3262cc6dd00e07242e1a93dbd19"
+    "commit": "a93f141768b7d1b69a7e6b6442d2fdfa9817fd75"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly instructs to invoke this skill before the first tool call of any session or plan."
+        "reason": "it states it runs during any multi-step task, at session start and when the user mentions observations or the log."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides detailed procedures for logging observations, setting up storage, and performing mandatory checkpoints."
+        "reason": "it sets out the logging, checkpoint and weekly review procedures in named reference files."
       },
       "examples": {
-        "answer": "no",
-        "reason": "While it references several complex guide files for logic, it does not include simple illustrative examples of an observation log."
+        "answer": "partly",
+        "reason": "the visible text shows snippets and trigger phrases but no worked example of an observation or update."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It clearly defines technical constraints such as the need for absolute paths and requirements for bash execution."
+        "reason": "it states it needs no network, excludes subagents from running it and keeps three opt-in exceptions for outside access."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It limits file system operations to the specified observation directory and mandates user approval for all changes."
+        "answer": "partly",
+        "reason": "it needs file writes and bash snippets for its log and some optional network checks, which is broad for a note-keeping task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.547Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "no",
+        "reason": "Relies on capitals, repeated MUST style emphasis and mandatory checkpoints with never clauses that dated habits used to need. Current models would follow a plainer statement of the same rules."
+      },
+      "consistent": {
+        "answer": "no",
+        "reason": "Acting is limited to three contexts yet a loaded open observation may change behaviour at once. Surfacing asks which to act on while the default says to log and defer without offering a choice."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Long inline bash snippets and a dense frontmatter template fill the core file, duplicating material that could sit in the referenced files. Much of the body restates the reference pointers at length."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names a trigger but says any multi-step task, which is far too broad to be a specific match. The log procedure adds knowledge an agent would not apply unaided, so the use is real but poorly scoped."
       }
     }
   }

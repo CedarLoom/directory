@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.eval-harness",
   "name": "eval-harness",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-09-27",
@@ -77,14 +77,13 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "This skill provides an evaluation framework to define, run, and track success metrics for AI coding tasks using code-based, model-based, or human graders."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -191,11 +190,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,15 +218,13 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "eval-harness",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
-    "sourceHash": "e0e5b08b1ab694f6bca444a59ad1a991f378f216825fe1d0f9da1763059aa46b",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "e0e5b08b1ab694f6bca444a59ad1a991f378f216825fe1d0f9da1763059aa46b"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "d2d0b697aa11080a478a1da66188007c489e3306c0dfd87ff46930102ceae067",
   "kind": "skill",
   "frontmatterFields": [
@@ -303,53 +300,29 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/eval-harness",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "it states when to use the skill for defining success criteria, measuring reliability, and benchmarking agent performance."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "it gives a clear procedure including defining evals, implementing code, evaluating results, and generating reports."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes examples for capability evals, regression tests, and grader implementation."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it names technical risks such as execution being disabled and warns that evals should be kept fast to ensure they are used."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it asks only for standard file and shell tools to manage eval definitions, run scripts, and inspect repository states."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:04.536Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Uses repeated capitalized MUST-style emphasis such as BEFORE and NEVER-like framing, and includes dated habits like step-based scaffolding. It also carries version labels and generic eval-as-unit-test rhetoric that current models don't need."
+        "answer": "partly",
+        "reason": "The text targets current Claude models but leans on emphatic capitals such as BEFORE and on hype-style status lines. The utilities section also describes guards against weaknesses that modern models may not show."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The eval definitions, metrics and example mostly agree with one another. The slash commands in the integration patterns sit awkwardly with the utilities section, which refuses candidate execution and so cannot run the implied checks."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long example reports, a full auth example, and repeated grader and metric sections duplicate each other. The utility and retrospective sections are long reference material that belongs in a separate file."
+        "reason": "Grader types, pass at k rules and anti-patterns are repeated across several sections. The long utilities block, the full example and the report templates could live in separate files read only when needed."
       },
       "distinctUse": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The description names concrete triggers such as defining pass fail criteria and benchmarking across model versions. Much of the body restates general eval practice, so the added procedure is thin."
       }
     }
   }

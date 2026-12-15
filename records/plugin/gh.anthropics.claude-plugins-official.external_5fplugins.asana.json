@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.asana",
   "name": "asana",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-08-06",
@@ -46,17 +46,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 20,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds external project management capabilities that are not included in the native CedarLoom workflow."
+    "reason": "Adds a link to the Asana work management service, which none of the other capabilities cover, and each user must register their own OAuth app first."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 89.1,
     "parts": [
@@ -194,37 +194,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin connects Claude Code to the Asana task management platform to allow users to create and update tasks or search for projects.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Connects Claude Code to the Asana V2 MCP server so you can create and manage tasks, search projects, update assignments and track progress from the terminal. Each user supplies their own Asana OAuth app during a one-time setup.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "e38e4b439bdacf3d0c679b2629a4401cc96145f0af768b8a7385228f93b00354",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:31.514Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.469Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The file uses some capitalised emphasis such as Do NOT and YOUR terminal, which is a dated habit. Otherwise it gives plain steps without threats, role-play or step-by-step crutches."
+        "reason": "The file uses capitalised emphasis such as Do NOT and YOUR terminal, a dated habit. Otherwise the steps are plain and direct."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The port 8080 and redirect URL match across all steps. The placeholder and Client ID substitution rules agree with each other."
+        "reason": "The client ID substitution and the port 8080 match across the steps and the troubleshooting offer. No instruction conflicts with another."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "Every line covers setup, verification or troubleshooting the user needs. There is no filler or repeated material."
+        "reason": "Each section gives setup steps or troubleshooting pointers with a short description. The note about registration adds a little background but the content stays focused."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "The file is a single command with one clear purpose and a description that says when to use it. It does not overlap with any other component."
+        "reason": "This is a single one-time setup command with a clear purpose and a description saying what it does. It does not overlap with other components."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "components": {
@@ -251,7 +251,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

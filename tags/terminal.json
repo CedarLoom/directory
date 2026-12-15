@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.abullard1.claude-bionify.plugins.claude-bionify",
@@ -35,11 +35,12 @@
         "speed-reading",
         "terminal"
       ],
-      "summary": "This plugin modifies the appearance of text in terminal sessions by applying bold formatting to the leading portion of words.",
-      "fitReason": "It improves readability of agent outputs through visual styling without changing the underlying content.",
+      "summary": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the text is quicker to read, with settings for strength, word length and skipping code, URLs and headings.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a display-only reply styling hook with live on, off and set commands, a function none of the listed workflow, review, GitHub and repository setup capabilities cover."
     },
     {
       "id": "gh.mvanhorn.last30days-skill._.last30days",
@@ -48,11 +49,11 @@
       "owner": "mvanhorn",
       "repo": "last30days-skill",
       "score": 72,
-      "stars": 84416,
+      "stars": 84753,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:04:10Z",
+      "pushedAt": "2026-12-15T10:56:12Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -77,11 +78,10 @@
         "twitter",
         "youtube"
       ],
-      "summary": "This agentic search engine synthesizes recent content from numerous social and professional platforms into a single briefing.",
-      "fitReason": "It provides research capabilities that gather information across disparate online sources to inform user queries.",
       "agents": [
         "claude-code",
-        "codex"
+        "codex",
+        "copilot-cli"
       ]
     },
     {
@@ -93,7 +93,7 @@
       "score": 66.33,
       "stars": 30,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-08T13:40:56Z",
       "archived": false,
@@ -120,11 +120,12 @@
         "session-resume",
         "terminal"
       ],
-      "summary": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-      "fitReason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs.",
+      "summary": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser.claude-code-plugin",
@@ -133,11 +134,11 @@
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
       "score": 76.41,
-      "stars": 5394,
+      "stars": 5400,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:01:17Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -152,11 +153,12 @@
         "terminal",
         "web"
       ],
-      "summary": "This plugin enables a web browser to run inside the terminal by using the kitty graphics protocol. It provides a command and an API to display and interact with web pages within the Claude Code interface.",
-      "fitReason": "It adds the capability to render graphical browser content directly in the terminal interface for agent sessions.",
+      "summary": "Terminal-browser is a Claude Code plugin that displays a real web browser inside a split pane in the terminal using the kitty graphics protocol, and it offers an API so other plugins can open URLs.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds an in-terminal browser pane that none of the listed capabilities provide, though it also relies on the session hook mechanism that the plugin uses at session start."
     },
     {
       "id": "gh.aannoo.hcom.skills.hcom-agent-messaging",
@@ -164,8 +166,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 77.12,
-      "stars": 709,
+      "score": 77.14,
+      "stars": 715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -195,13 +197,13 @@
         "terminal"
       ],
       "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
-      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.modem-dev.hunk._2eagents.skills.hunk-review",
@@ -210,11 +212,11 @@
       "owner": "modem-dev",
       "repo": "hunk",
       "score": 74.74,
-      "stars": 10029,
+      "stars": 10047,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T17:00:33Z",
+      "pushedAt": "2026-12-14T23:31:34Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -230,13 +232,13 @@
         "tui"
       ],
       "summary": "Drives a live Hunk terminal diff review session through its CLI, covering focus, file and line navigation, reloads, inline comments and attention marks on character ranges. Its full instructions are loaded from the installed Hunk CLI.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.mvanhorn.last30days-skill.skills.last30days",
@@ -245,11 +247,11 @@
       "owner": "mvanhorn",
       "repo": "last30days-skill",
       "score": 53.47,
-      "stars": 84416,
+      "stars": 84753,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:04:10Z",
+      "pushedAt": "2026-12-15T10:56:12Z",
       "archived": false,
       "flagCount": 3,
       "tags": [
@@ -275,14 +277,15 @@
         "youtube"
       ],
       "summary": "last30days is a Claude Code skill that researches a topic across Reddit, X, YouTube, TikTok, Hacker News, Polymarket and other sources, limited to the last 30 days. It runs a Python engine, routes each request to reference files, and includes a doctor mode that diagnoses broken sources.",
-      "installs24h": 569,
-      "fitReason": "It runs research and reports on recent public discussion, which partly matches the Directory's watcher and reporting capabilities, but it adds multi-platform social search that CedarLoom does not provide.",
+      "hotChange24h": 7,
+      "hotRank": 277,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs research and reports on recent public discussion, which partly matches the Directory's watcher and reporting capabilities, but it adds multi-platform social search that CedarLoom does not provide."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap.skills.recap",
@@ -321,13 +324,13 @@
         "terminal"
       ],
       "summary": "Lists recent Claude Code sessions across all projects with project path, summary, stopping point, branch, model and a resume command. It can search sessions, flag uncommitted or unpushed work and reopen a set of sessions in new terminal tabs.",
-      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status."
     },
     {
       "id": "gh.stablyai.orca.skills.orca-cli",
@@ -336,11 +339,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 84.6,
-      "stars": 182620,
+      "stars": 185839,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:30:01Z",
+      "pushedAt": "2026-12-15T22:05:55Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -366,14 +369,14 @@
         "yc-backed"
       ],
       "summary": "Guides an agent to operate the Orca app from the command line, covering worktrees, terminals, repos, automations, worktree comments and Orca's embedded browser. It first picks the right executable, then loads the version-matched guide.",
-      "installs": 370748,
-      "fitReason": "It shares worktree handling and starting agent sessions in separate worktrees with the plugin, and adds terminal reading, agent messaging and browser control through the Orca CLI.",
+      "installs": 370949,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares worktree handling and starting agent sessions in separate worktrees with the plugin, and adds terminal reading, agent messaging and browser control through the Orca CLI."
     },
     {
       "id": "gh.stablyai.orca.skills.orchestration",
@@ -382,11 +385,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 84.5,
-      "stars": 182620,
+      "stars": 185839,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:30:01Z",
+      "pushedAt": "2026-12-15T22:05:55Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -412,14 +415,14 @@
         "yc-backed"
       ],
       "summary": "Starts and tracks separate Orca worker agents for split or parallel code changes and for work that needs another agent such as Codex, then returns their results. It also covers hand offs and terminal control through the Orca command line.",
-      "installs": 363836,
-      "fitReason": "Shares the idea of isolated worker agents and worktrees with the plugin's worker and watcher features, but runs work through Orca's own CLI and workers.",
+      "installs": 364003,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the idea of isolated worker agents and worktrees with the plugin's worker and watcher features, but runs work through Orca's own CLI and workers."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser._2eclaude.skills.verify",
@@ -428,11 +431,11 @@
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
       "score": 72.6,
-      "stars": 5394,
+      "stars": 5400,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:01:17Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -448,13 +451,13 @@
         "web"
       ],
       "summary": "Drives an engine app headlessly in a pseudo terminal, records every frame as a video, and builds a summary page with a timeline and checks.",
-      "fitReason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover."
     }
   ]
 }

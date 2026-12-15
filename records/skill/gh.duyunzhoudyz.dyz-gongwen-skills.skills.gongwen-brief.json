@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.duyunzhoudyz.dyz-gongwen-skills.skills.gongwen-brief",
   "name": "gongwen-brief",
   "links": {
@@ -56,7 +56,7 @@
     "stepCount": 41,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 38,
+    "installs": 39,
     "testsShipped": true,
     "readMinutes": 535,
     "toolClasses": 0
@@ -94,7 +94,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.26,
     "parts": [
@@ -201,7 +201,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -210,12 +210,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -236,7 +236,7 @@
     "sourceHash": "2684b63b704256a9d2c38a59f1a6ed7ba89cf21972bdf9a0ca0694978106e551",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "9e7ff93b467ac7fc54a3baa981457c593cf27458",
   "instructionHash": "a2fb071b15f6b6761d7f834374942cda64632159fb767ec3dacb1fdaf65f91e3",
   "kind": "skill",
@@ -333,23 +333,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:07.989Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.559Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Written in Chinese with a procedural tone and no role-play preamble or shouted capitals. Some hard absolutes and repeated checks suggest older model-era caution that current models hardly need."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The word limits, question caps and draft-note line limits agree across the steps and the high-efficiency and teaching modes. The cross-references point to consistent rules."
+        "answer": "partly",
+        "reason": "Steps and the description mostly agree. Length limits and question caps are restated in several places with slightly different wording, which invites confusion."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The file is very long and inlines tables, a type summary and a self-check list that repeats rules already given. Much of that could sit in separate reference files."
+        "answer": "no",
+        "reason": "Far too long, with large tables and reference lists inline. The scope table, type table and unit table could move to separate files that the agent reads only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as writing a government info note, a press release, a briefing or a public account post. It also adds specific procedures for checking sources and sensitive content."
+        "reason": "The description lists concrete trigger phrases such as writing a notice or a press release. The skill adds a specific workflow with a ledger and fact checks that an agent would not apply by default."
       }
     }
   }

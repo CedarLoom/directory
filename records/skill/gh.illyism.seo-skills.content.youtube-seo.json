@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.illyism.seo-skills.content.youtube-seo",
   "name": "youtube-seo",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:09:15Z",
+    "pushedAt": "2026-12-15T13:01:46Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.5.2",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "e234eeeb17addfef908d219e856e00985cede67e"
+    "headSha": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/304283?u=22c4f21a822596334e4851cf08ad1a5aa58ce0b3&v=4",
   "itemLastCommit": "2026-12-03",
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds capabilities for content repurposing and video search engine optimization that are not included in the standard agent flow."
+    "reason": "It adds video title, chapter and embed writing for search that CedarLoom does not cover, while its repo setup and audit capabilities sit beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 81.02,
     "parts": [
@@ -197,21 +197,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill generates SEO metadata for video content by creating search-optimized titles, chapter lists, and social media posts from transcripts.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Turns a product demo or tutorial recording into two YouTube title options, timestamped chapters, an X and LinkedIn launch post, and a VideoObject embed for a matching blog post, all written into the repo.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "033e76b1f4970e520ad3c0b134d116bfe5eced1016d09f95b3e0b394c4c6cb53",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e234eeeb17addfef908d219e856e00985cede67e",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2a9cbc690e88c286841500484602b854fc593de1",
   "instructionHash": "1f6c1ea8183a86ea84a1d4274a50c5507f6b365833cb35fdef1ceca24468f4fe",
   "kind": "skill",
   "frontmatterFields": [
@@ -316,32 +341,55 @@
   "copyFrom": {
     "repository": "Illyism/seo-skills",
     "path": "content/youtube-seo",
-    "commit": "e234eeeb17addfef908d219e856e00985cede67e"
+    "commit": "2a9cbc690e88c286841500484602b854fc593de1"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it is for when users have video files or links and want to improve search visibility or engagement."
+        "reason": "The skill lists clear triggers, such as an uploaded video, a request for titles or chapters, or a wish to rank a video on Google."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a detailed procedure covering transcript ingestion, beat extraction, metadata writing, and final distribution."
+        "reason": "The skill gives five numbered steps, from ingesting the transcript through mining beats, writing titles, the description and the launch post."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a structured example of a video description with timestamps and a sample launch post."
+        "reason": "It includes a full example description with chapters and title options with character counts to show the expected format."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it defines constraints such as character counts for titles and specific chapter formatting rules for Google compatibility."
+        "answer": "partly",
+        "reason": "It states character limits and strict chapter rules, but names few risks, such as what happens when no timestamps exist."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It names optional outside services such as Scribiz and XOutlier and an npx command, which go beyond reading the user's own files."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.554Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it only requires access to the transcript and the local repository to write the generated text."
+        "reason": "The skill uses plain imperative steps without shouting, role-play or threats and targets current models. It has no dated crutches such as step by step prompting or references to past model limits."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The character limits, chapter count bands and example values agree with each other and with the description. Chapter gaps and the offsets in the JSON-LD example also line up with the timestamps."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core workflow is useful, but the file is long, with a full React component, a JSON-LD sample and several third party tool pitches. Those reference blocks could move to a separate file that is read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as uploads, requests for YouTube titles, chapters and blog embeds. The chapter and title rules add a procedure an agent would not follow as precisely by default."
       }
     }
   }

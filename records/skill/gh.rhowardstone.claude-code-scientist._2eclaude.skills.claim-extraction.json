@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.claim-extraction",
   "name": "claim-extraction",
   "links": {
@@ -79,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 62,
     "parts": [
@@ -186,7 +186,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -195,7 +195,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -221,7 +221,7 @@
     "sourceHash": "17fb28f54541fe328aa1ed2953cf049066aa6b32d9d84452d322b76f19a59bf0",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "add48b43754954dd14673bfdf64d3683c8e06ed5",
   "instructionHash": "1332112bc17d0e8c1abdab7aca352d920dd6eea4916f392aacb8688f0b645c19",
   "kind": "skill",
@@ -298,23 +298,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:40.127Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.578Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "It uses capitalised emphasis such as MUST and a rigid quota of 2 to 5 claims per paper that pushes extraction. The core provenance rules are otherwise plain instructions suited to current models."
+        "reason": "It relies on capitalised emphasis and repeated MUST wording. Otherwise it reads as a plain procedure suited to current models."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "The target of two to five claims per paper and the re-read rule fit together. No instruction clearly conflicts with another or with the description."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The provenance rules and confidence rubric are useful and specific. The long JSON samples, the conflict template and the output skeleton could move to a separate reference file."
+        "reason": "The long confidence table and several JSON templates take much space. The output format and closing line add little and could move to a separate file."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names literature review and provenance tracking, which a task would match. Much of the content, such as quoting exactly and citing sources, is general practice a capable agent would already apply."
+        "reason": "The description names a task in plain words so the skill will match. Much of the body restates general good practice for citation records and confidence scores."
       }
     }
   }

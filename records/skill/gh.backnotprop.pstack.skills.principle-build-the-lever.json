@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-build-the-lever",
   "name": "principle-build-the-lever",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the goal of automating engineering workflows by producing rerunnable artifacts that simplify complex code changes."
+    "reason": "It shares none of the listed capabilities and adds a rule for building rerunnable tools for non-trivial work, which the plugin's other flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 69.53,
+    "total": 69.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill instructs the agent to create reusable tools, scripts, or generators instead of performing non-trivial tasks manually.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Tells the agent to build a script, codemod or rerunnable check for any non-trivial task instead of doing it by hand, and to commit that file when the work outlives the session.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "62105dfd1f6e0666cfdb0d74f247a36a750a471a7813c4bc97ddc3620849c1ad",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "2660914a28214b8c7a516ac5825ecadf9197913b09fa600ecad7ff1d2f7712a1",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,29 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-build-the-lever",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It provides a clear threshold for when manual effort should be replaced by tool development."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It outlines a procedure starting from manual work on a single unit to building and proving a reusable tool."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "It suggests categories of tools like scripts or codemods but lacks concrete coding examples."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It specifies that frameworks should be avoided in favor of the smallest possible script to achieve the task."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires no excessive tool access and focuses on the generation of artifacts within the repository."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:03.362Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain directive prose without capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It names no past model generations."
+        "reason": "Written in plain prose without shouting, threats or rewards. It has no role-play preamble and no workarounds for past model weaknesses."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The description says to apply it to any non-trivial work, but the frontmatter disables model invocation, so it would never trigger automatically. The skip rule for obvious edits also sits loosely against the broad scope."
+        "answer": "yes",
+        "reason": "The triviality bar is applied the same way in the description and the steps. The hand-first and fan-out advice do not conflict."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short, with no filler, tables, or long examples. Each bullet adds a distinct point."
+        "reason": "The text is short and each bullet adds a distinct step or rule. No long reference material or examples appear."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description gives no concrete task wording to match, only a broad phrase about non-trivial work. Much of the body restates general good practice, though the delegate skill and verification contract add some specific procedure."
+        "reason": "The description names concrete task types, so matching is easy. Much of the advice is general good practice about scripting work that an agent would likely apply anyway."
       }
     }
   }

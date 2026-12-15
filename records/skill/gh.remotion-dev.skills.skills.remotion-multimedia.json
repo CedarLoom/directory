@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-multimedia",
   "name": "remotion-multimedia",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 550000,
+    "installs": 560000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds media processing and analysis features to the agent capabilities."
+    "reason": "Adds browser media file reading guides for Mediabunny, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 65.91,
+    "total": 65.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides functions to retrieve audio and video duration plus video dimensions using the Mediabunny library.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "A skill that points agents to short guides for reading audio duration, video dimensions and video duration in the browser with the Mediabunny library.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "215305c6aca059b319bc1fe6e1b8208835f376cc4e1eafbc8973d542bc94246e",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -245,28 +271,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "the skill clearly lists the specific media tasks it supports."
+        "answer": "partly",
+        "reason": "The description only says Interacting with Mediabunny, and the body names the library but not the situations that call for it."
       },
       "steps": {
-        "answer": "no",
-        "reason": "the instructions refer to external files rather than providing the steps directly."
+        "answer": "partly",
+        "reason": "The skill itself gives no steps, only links to separate guide files that may contain them."
       },
       "examples": {
         "answer": "no",
-        "reason": "the text lacks concrete code examples or usage patterns."
+        "reason": "The skill text contains no code or usage examples, only links to other files."
       },
       "limits": {
         "answer": "no",
-        "reason": "the document does not discuss performance constraints or failure conditions."
+        "reason": "The text names no limits, risks or conditions where the guides would not apply."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the scope is strictly limited to media attribute retrieval."
+        "reason": "The skill asks for no tool access at all, as it only refers to reference material."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text is a short pointer list with no capitals, forceful rules, role-play or model-generation habits. Nothing in it is aimed at past models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The name says remotion multimedia but the description and body are about Mediabunny. That mismatch makes the skill identity confusing."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body is a brief index with no filler and no long reference material kept in the file itself. Each topic points to a separate file loaded only when needed."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description says Interacting with Mediabunny, which names no task words like duration or dimensions. The three topics help a bit but the skill adds no procedure in its own text."
       }
     }
   }

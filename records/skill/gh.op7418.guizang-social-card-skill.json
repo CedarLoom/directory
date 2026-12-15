@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.op7418.guizang-social-card-skill",
   "name": "guizang-social-card-skill",
   "links": {
@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides automated design and layout tools for social media content creation that are not covered by the standard repository maintenance and agent control features."
+    "reason": "Adds a content-design skill for social image cards and WeChat covers, which the plugin's build, review and GitHub flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 76.58,
     "parts": [
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill generates social media image sets, motion cards, and article covers based on editorial and Swiss design principles. It creates formatted layouts from provided text, screenshots, and videos for platforms like Rednote and WeChat.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Generates social card image sets, Live Photo motion cards and WeChat cover pairs from articles, scripts, screenshots or videos, using Guizang editorial and Swiss layouts. It also routes Rednote categories and sets scope limits for each.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "1da724480e155794b0d9f3bb1287d34b5b6500bac97116137532344b2d59f99b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "64d02d435fb092d3b403455a875e842fc8f29b8b",
   "instructionHash": "448b2398378e0fa6abf4f18e28547013d3dbb063d522cad683a1db5ad24e970c",
   "kind": "skill",
@@ -363,25 +363,52 @@
       "line": 202
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names the trigger requests and lists the use cases it covers and the ones it excludes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The workflow starts with intake and then lists the references to read in order before rendering the output."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names example categories and formats, but the shown text contains no worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It has explicit do-not-use cases and an outside-scope list for Rednote categories it will not produce."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It writes to local task folders and may read another skill, but the shown text does not state the tool permissions it needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:06.611Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Much of the text leans on absolute prohibitions and emphatic framing such as Never, Do not, forbidden and Non-Negotiables. Its core workflow itself is written for current models without role-play or step-by-step crutches."
+        "reason": "The skill avoids role-play and step-by-step crutches but leans on heavy absolute wording with many Never and Do not rules plus capitalised emphasis. Some rules read as dated scaffolding for weaker models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree, but the advice to pick the style by feeling rather than by category conflicts with the category cookbook routing. The Live Photo add-no-text rule also sits uneasily with the copy guidance."
+        "reason": "The validator is said to run only on request, yet the non-negotiables require the density check before delivery. The rules are otherwise coherent across platform durations and style modes."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long and repeats the Live Photo, validator and first-frame rules across several sections. It also carries full category lists and long intake scripts that could live in separate reference files."
+        "reason": "The file is very long and repeats the same warnings about Live Photo, text overflow and density in several sections. Large reference lists such as the Rednote category buckets and the web-source list could live in separate files."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names many concrete trigger phrases a user would type, such as Xiaohongshu cards and Live Photo collages. The body adds specific procedures like the seed template, render script and platform-specific Live Photo limits that an agent would not apply unaided."
       }
     }
   }

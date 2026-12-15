@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.sneg55.agent-starter._.agent-starter",
   "name": "agent-starter",
   "links": {
@@ -50,17 +50,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 588,
     "alwaysOnComponents": 10,
     "hasComponents": true,
+    "componentWhenShare": 0.4,
+    "componentExampleShare": 0.2,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.4,
-    "componentExampleShare": 0.2
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -85,7 +85,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 69.19,
     "parts": [
@@ -177,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -196,7 +196,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -206,33 +206,33 @@
     "github"
   ],
   "summary": {
-    "text": "Agent starter is a toolkit of skills, enforcement hooks, and configuration templates for bootstrapping projects that support AI agent workflows. It includes a self-improvement system that captures project usage patterns to propose refined rules and structural optimizations.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Toolkit of skills, hooks, templates and engineering guides that scaffolds new projects and retrofits existing ones for AI coding agents, with a self-improvement loop that turns project usage into rules.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "b466cc6b3c687e0fe028d8fa8e0881954b58e780f8239b1df5dceee3632c8084",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:37.630Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.495Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Much of the text is plain prose, but several skills lean on capitalized NEVER, ALWAYS and CRITICAL rules and repeated hard limits that current models do not need."
+        "reason": "Several instructions use capitals and repeated absolutes such as NEVER and CRITICAL in the commit skills. Most other text is plain and descriptive, so the dated habit is only partly present."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The files mostly agree, but some steps point to helpers and guides that are not in the bundle, and the bootstrap and adopt flows describe overlapping steps in slightly different terms."
+        "reason": "The skills and the new project and adopt flows agree on copying only missing items and on opt in hooks. Small tensions remain, such as the 200 line advice against the 300 line block, and a git log style check that differs from the diff against main."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The bootstrap and adopt flows repeat the same starter patterns block and hook lists at length, so a good part of the context is duplicated."
+        "reason": "The starter pattern block and the list of skills are repeated across the new project and adopt project skills, and the new project skill is very long. Bulky guidance is mostly referenced in guide files rather than inlined, which helps."
       },
       "distinctComponents": {
-        "answer": "no",
-        "reason": "Commit and commit-push-pr overlap, new-project and adopt-project overlap heavily, and dream and remember cover the same memory ground."
+        "answer": "partly",
+        "reason": "The commit skill and the commit push pr skill overlap because the latter repeats the full commit workflow. The new project and adopt project skills cover much the same scaffolding steps, while the other skills have clearly separate tasks."
       }
     }
   },
@@ -290,7 +290,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

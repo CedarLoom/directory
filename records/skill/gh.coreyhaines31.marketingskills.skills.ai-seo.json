@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coreyhaines31.marketingskills.skills.ai-seo",
   "name": "ai-seo",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 9900,
@@ -90,12 +90,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds specialized guidance for AI-specific search optimization to existing marketing and SEO workflows."
+    "reason": "Adds AI search citation guidance that CedarLoom does not cover, though its agent readiness reference touches on agent-readable sites."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 91.44,
     "parts": [
@@ -199,7 +199,33 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
@@ -207,13 +233,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps users optimize content to increase the likelihood of being cited as a source in AI-generated answers and search summaries.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to get content cited in AI answers from ChatGPT, Perplexity, Google AI Overviews and similar engines, with a visibility audit and bundled reference guides.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "56127388b76efd59065a357eaeba58ce1d01d733fc9e87795568c088823acbfe",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "913b9028f33948979784d5fe012f604d42eb9b7c",
   "sinceLastRating": {
     "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
@@ -383,5 +409,28 @@
     "path": "skills/ai-seo",
     "commit": "913b9028f33948979784d5fe012f604d42eb9b7c"
   },
-  "flagLines": []
+  "flagLines": [],
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.052Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text avoids capitals, repeated MUST rules and role-play preambles, and it targets current engines and crawlers. Its dated claims are tied to named sources and dates rather than model-era habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Most rules agree, but the crawler guidance says to check each user-agent group while also telling readers to default to one wildcard rule. Those two instructions are not clearly reconciled."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the content is useful, yet long tables, tool lists and study statistics repeat material that already sits in the linked references. Moving those details out would free the context window."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as getting cited in AI answers and checking crawler access. The body adds specific crawler purposes and study-based guidance an agent would not apply as well unaided."
+      }
+    }
+  }
 }

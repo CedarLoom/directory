@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.lllllllama.rigorpilot-skills.skills.analyze-project",
   "name": "analyze-project",
   "links": {
@@ -34,8 +34,8 @@
     }
   ],
   "signals": {
-    "stars": 490,
-    "starTrend": 0.01,
+    "stars": 470,
+    "starTrend": -0.17,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -75,9 +75,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.03,
+    "total": 71.96,
     "parts": [
       {
         "signal": "installs",
@@ -86,7 +86,7 @@
       },
       {
         "signal": "stars",
-        "points": 5.58,
+        "points": 5.51,
         "max": 10
       },
       {
@@ -182,7 +182,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -196,7 +196,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,7 +218,7 @@
     "sourceHash": "c7e6b249e4df737e2917510ef7822b16b1d6ae8fddd0b69b9806fa0fc76b138a",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "107c77d1a478a95099a5433f05f94baabb42e4833a739c2fbefd799a2bcfba5e",
   "kind": "skill",
@@ -324,24 +324,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:05.899Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.569Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain scope statements with no capitals, repeated MUST or NEVER, threats, role-play preamble or outdated model-era workarounds."
+        "reason": "Written in plain descriptive terms without capitals, repeated musts, role-play preambles or workarounds for old model limits. It reads as suited to current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description says read-only, but the body calls the skill read-mostly and says it writes analysis output files. The boundary between analysis and output writing is left unclear."
+        "reason": "The skill calls itself read-only yet asks for output files to be written. It also allows running helpers although the description excludes active command execution."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The skill is short and points to separate reference files for policy and checklists instead of inlining long material."
+        "answer": "partly",
+        "reason": "Much of the body restates the description in when to and when not to apply lists. The rest is short and points to separate files for detail."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete trigger tasks such as reading a repository and reviewing configs. The body is mostly scope statements, with little specific procedure beyond what an agent would apply anyway."
+        "reason": "The description names concrete tasks such as reading a repository and reviewing configs that an agent would match. The body adds little beyond generic read-only rules and output file names."
       }
     }
   }

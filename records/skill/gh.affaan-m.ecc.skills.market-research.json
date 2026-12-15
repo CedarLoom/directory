@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.market-research",
   "name": "market-research",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-11-01",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This item adds capabilities for external market analysis to the repository by focusing on gathering business intelligence rather than repository management or agent coordination."
+    "reason": "Adds market and competitor research, which none of the listed capabilities cover, and shares only the rule of treating fetched content as data rather than instructions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 86.18,
     "parts": [
@@ -188,11 +188,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill conducts market research, competitive analysis, and industry intelligence for business decisions by gathering data from public sources and synthesizing it into reports.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Runs market research, competitor comparisons, investor fund diligence and technology scans, with sourced claims, labeled estimates and a decision-oriented summary. Fetched pages are treated as evidence only, and public pages are read through a scraping server or the built-in fetch.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "c66a741a171046aeaea7625725ec18a39af6585dab60743808f0f1c4467ad2f7",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "8411e0470d39b7df48931899c647e3624726b3756358cb11ae3fba7b0e99b910",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,55 +263,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/market-research",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill text provides clear criteria for activating the tool when performing market or competitor research."
+        "reason": "the skill lists specific triggers such as market sizing, competitor comparisons, fund research and pre-outreach dossiers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines specific procedures for collecting data and defines a standard output structure for findings."
+        "reason": "it gives a default output structure, a procedure for each research mode and a quality gate to check before delivery."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text includes detailed research modes for areas like investor diligence and market sizing as examples of use."
+        "answer": "no",
+        "reason": "the skill includes no worked examples or sample outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly lists risks regarding untrusted sources and mandates that research must never follow instructions found in external data."
+        "reason": "it sets research standards, rules for untrusted sources and restrictions on which URLs may be sent to the scraping server."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It restricts data collection to public pages and specifies protocols for using external scraping tools to access content."
+        "reason": "it asks only for page reading through a scraping server or the built-in fetch and sends no data outward."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:19.099Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.508Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill uses plain procedural wording without capitals, role-play preamble, or step-by-step crutches. Its repeated Never rules are defensive guards against injected text, which still matter for current models."
+        "answer": "partly",
+        "reason": "The skill avoids capitals, role-play and past model crutches. It repeats the word Never across several lines of the untrusted sources section, which is a dated style of emphasis."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The firecrawl routing, the rule against sending data outward, and the public-URL-only rule fit together. The scope rules and output format do not conflict with the description."
+        "reason": "No instruction conflicts with another or with the description. The source rules and research standards fit together without contradiction."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Research Standards item 6 and the Untrusted Sources section repeat the same point about treating sources as data. The generic output structure and quality gate add some length that a model would apply anyway."
+        "reason": "Much of the text restates general research practice, such as the output structure and quality gate. The untrusted source rules make the same point across several numbered items."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete trigger tasks, and the firecrawl routing and source-injection handling are specific procedures. Much of the rest, such as the research standards and report structure, is general practice an agent would apply without this file."
+        "reason": "The description names concrete triggers such as market sizing and fund research. The firecrawl routing rules add specific knowledge, but the research standards and output format are generic."
       }
     }
   }

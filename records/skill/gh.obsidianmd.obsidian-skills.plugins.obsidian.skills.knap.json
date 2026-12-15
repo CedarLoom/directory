@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.knap",
   "name": "knap",
   "links": {
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a mechanism to generate documentation or notes from external data sources while supporting batch operations and pipeline workflows."
+    "reason": "It adds template rendering and batch note generation, which the working rules, review flow and repository setup capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 84.4,
     "parts": [
@@ -197,19 +197,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "This tool processes structured data such as JSON or CSV files into formatted Markdown documents using templates.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill teaches the agent to render Markdown notes from templates and JSON or CSV data with the Knap command line tool, including batch output and piping Defuddle web page extracts into a note.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "b992222d396cee1c335fccc40a3b79114767e369aff00d0ebe30fc5182f78348",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
   "sinceLastRating": {
     "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
@@ -335,28 +361,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description specifies conditions for applying templates, transforming data sets into notes, and batch-generating files."
+        "reason": "The description and body say to use it for applying a Knap template, turning JSON or CSV into notes, batch generation, or formatting Defuddle output."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines procedures for rendering individual files, batch operations, data handling and pipeline integration."
+        "reason": "It gives a clear sequence of checking availability, validating, rendering with data, piping web extracts and running batch output with dry runs."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The documentation includes command-line code blocks showing basic rendering, inline data usage and file piping."
+        "reason": "It includes concrete command examples for rendering, inline templates, overrides, stdin piping, validation, the Defuddle pipeline and batch rendering."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies constraints such as the lack of browser-based DOM access, input format requirements and error handling behaviors."
+        "reason": "It names limits such as no Web Clipper variables, validation not checking runtime values, and rules for overwriting files and duplicate batch names."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access to run Knap and Defuddle, but Defuddle fetches arbitrary web pages and the skill writes note files to chosen paths."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "The instructions are limited to file system operations and command execution consistent with the intended task."
+        "reason": "The text gives plain direct instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation workarounds. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The overwrite, dry run, stdin and data source rules agree with each other and with the description. No step conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "Each section covers a distinct part of the CLI such as rendering, validation, the Defuddle pipeline and batch output. The text has no filler and no long reference tables."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as applying a template, turning JSON or CSV into notes and batch generating files. The body adds Knap-specific flags and overwrite rules that an agent would not know otherwise."
       }
     }
   }

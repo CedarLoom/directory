@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
   "name": "open-code-review-delegate",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:24:34Z",
+    "pushedAt": "2026-12-15T13:07:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.13",
-      "date": "2026-12-14"
+      "tag": "v1.14.14",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
+    "headSha": "9cb5ae13aa2a842e0f03e5638e5ac2f00df56931"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
   "itemLastCommit": "2026-11-22",
@@ -56,7 +56,7 @@
     "stepCount": 15,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 8000,
+    "installs": 8100,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -80,13 +80,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.76,
+        "points": 5.78,
         "max": 10
       },
       {
@@ -213,8 +213,7 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
     "text": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
@@ -223,8 +222,8 @@
     "sourceHash": "6a418bfbddcb5b87378a7a3839dc80887368017f79440cf399fae50c586b47f3",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "868682e1f1e2203a330e5f1b1ea10741ecfec850",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "9cb5ae13aa2a842e0f03e5638e5ac2f00df56931",
   "instructionHash": "7182cdd590eb1e1fd6164d73665950e9db92d0b2ddc2f6b396c27634b6665b07",
   "kind": "skill",
   "frontmatterFields": [
@@ -376,7 +375,7 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review-delegate",
-    "commit": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
+    "commit": "9cb5ae13aa2a842e0f03e5638e5ac2f00df56931"
   },
   "flagLines": [],
   "review": {
@@ -407,24 +406,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:26.448Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural wording without capitalized commands, repeated MUST or NEVER, role-play preambles or step by step crutches. It targets current tooling throughout."
+        "reason": "Written for current models with plain direct instructions and no role-play, capital-letter emphasis or step-by-step crutches. The CLI version fallback is a tool compatibility note rather than a model workaround."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The mode rules, default refs, flag exclusivity and coverage requirements agree across the steps, gotchas and description. No instruction conflicts with another."
+        "reason": "Steps, gotchas and the description agree that delegation is LLM-free and that range and workspace diffs use matching refs. The background flag appears in a gotcha but not the preview command, which is an omission rather than a conflict."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow is tight, but the flag table, the oversized background recovery section and the CLI version troubleshooting are edge-case reference material that could live in a separate file."
+        "reason": "The core workflow is lean but the oversized background recovery and CLI version troubleshooting sections are long reference detail. The flag and field tables could also sit in a separate file read on demand."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as reviewing PRs, commits or branch comparisons without an OCR API key. It adds a coverage checklist and behavior-change reporting that an agent would not apply by default."
+        "reason": "The description names the trigger of having no separate API key or wanting to reuse a coding agent subscription, and contrasts it with the full pipeline. The procedure adds coverage accounting and range-aware diff commands the agent would not apply unprompted."
       }
     }
   }

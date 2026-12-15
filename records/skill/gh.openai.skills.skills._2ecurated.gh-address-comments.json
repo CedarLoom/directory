@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openai.skills.skills._2ecurated.gh-address-comments",
   "name": "gh-address-comments",
   "links": {
@@ -63,14 +63,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It provides a structured workflow to interact with individual review comments which differs from the automated management of pull requests."
+    "reason": "Shares GitHub pull request work with the plugin's pull request flow, but adds only reading review comments and applying owner-chosen fixes, with no merging or checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 67.07,
     "parts": [
@@ -174,20 +174,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill identifies open pull requests on GitHub and guides the user through resolving specific review comments using the command line.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "The skill helps a user find the open pull request for the current branch, list its review comments, ask which ones to address, and apply the chosen fixes. It also checks gh authentication first and asks the user to log in again if needed.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "7d9b574a95f29b3c03b6a49c58283a9dc91dddcdac062654188ba5c980e9613c",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "1c109ff469c44c9771a736c7b2f343b774330b3b5c0b9693d03c837edc25045f",
   "kind": "skill",
@@ -231,28 +256,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The instructions specify using this skill to address review threads and issue comments on open pull requests."
+        "reason": "The description and opening guide state that it addresses comments on the open pull request for the current branch."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines a clear process involving fetching comments, summarizing them for the user and applying selected fixes."
+        "reason": "It gives numbered steps covering authentication, fetching comments, asking for a choice and applying fixes."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text does not provide concrete examples of the interaction or the commands to run."
+        "reason": "The skill includes no worked examples or sample commands beyond the bare gh commands."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It mentions potential issues with authentication and rate limits that require user intervention."
+        "answer": "partly",
+        "reason": "It notes re-authentication and rate limit handling, but it does not state what the skill must not do."
       },
       "toolAccess": {
         "answer": "no",
-        "reason": "It requires elevated network access and specific GitHub scopes that may exceed the needs of a basic comment reader."
+        "reason": "It asks for escalated sandbox permissions and workflow scope, which goes beyond what reading and fixing review comments requires."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.529Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written as plain imperative steps without capitals, repeated MUST or threats, or role-play preamble. The escalation note is environment-specific rather than a model-era habit."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description says to prompt the user to authenticate, while the body asks the agent to run gh auth login itself. Step three also gives no concrete fix procedure, leaving the flow loose."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The text is short and each step pulls its weight, with no filler or long reference material."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names a matching task about PR comments on the current branch. Beyond pointing to a helper script, the steps are generic and an agent would largely manage them unaided."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.arena",
   "name": "arena",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -74,16 +74,15 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It extends the available repertoire by providing a structured framework for complex artifact creation through iterative experimentation and synthesis."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.59,
+    "total": 80.65,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +91,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,16 +187,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -217,15 +216,13 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill manages a multi-candidate task process by spawning parallel subagents to generate variations, cross-judging their outputs, and synthesizing the final result from the strongest components.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
-    "sourceHash": "b0fe6b3aec6869ab1c57de7aee03711c3b0f50e0a112ac970fe43514c610e3ca",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "b0fe6b3aec6869ab1c57de7aee03711c3b0f50e0a112ac970fe43514c610e3ca"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "66e5056fe40018a3a0c755205fb21b0e5f7037eb6f765df59b345c5dd8ac446b",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +261,29 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/arena",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text specifies using it for non-trivial artifacts where a single attempt might lock in the wrong shape."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a detailed six-phase procedure covering framing, fanning out, judging, picking, grafting, and verification."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "While it details the process flow, it lacks concrete task examples to illustrate the application."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It warns that if candidates diverge significantly, the initial framing was likely insufficient and requires a restart."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It describes spawning subagents and managing files without requesting excessive permissions for the task."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:26.188Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "It avoids capitals, repeated MUST and threats, but buries the simple fan-out under long fallback logic for model slugs and families that current models do not need."
+        "answer": "yes",
+        "reason": "The skill uses plain procedural steps with no capitals-shouting, threats, role-play preamble or step-by-step crutches. It names no past model generations."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "Phase C says the judge must come from another vendor, yet the fallback for an unknown parent model picks the first real slug, which may share the parent's vendor."
+        "answer": "yes",
+        "reason": "Phases B, C, D and E agree on dropouts, judge fallback and convergence handling. The outputs list matches the phases that run."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The settings file lookup paths are repeated in Phases A and C, and the long slug-family and fallback rules could sit in a separate reference file."
+        "reason": "Phase A step 3 and Phase C carry long slug-family fallback rules that could live in a separate reference file. The rest of the body is lean."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases and a non-trivial artifact case, and the multi-candidate fan-out with a cross-judge and grafting is a procedure an agent would not apply unprompted."
+        "reason": "The description names concrete trigger phrases and a clear situation where a single attempt would lock in the wrong shape. The phases add a specific fan-out, cross-judge and graft procedure."
       }
     }
   }

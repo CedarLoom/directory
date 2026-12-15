@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.ds1.probe._.probe",
@@ -34,11 +34,12 @@
         "slash-commands",
         "socratic-method"
       ],
-      "summary": "Probe provides Claude Code commands to analyze and critique decisions, proposals, and concepts from six different perspectives using specialized parallel agents.",
-      "fitReason": "It adds analytical evaluation tools that focus on reasoning and logic to a workspace, rather than managing repository workflows or build tasks.",
+      "summary": "Claude Code plugin with six lens commands that examine a decision, proposal or set of notes from angles such as hidden assumptions, evidence quality and alternative viewpoints, then synthesize a verdict.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It analyzes written proposals and ideas with independent lens agents, while CedarLoom reviews code diffs and runs repository workflows, sharing only the idea of fresh subagent review."
     },
     {
       "id": "gh.mralexivy.automode._.automode",
@@ -47,9 +48,9 @@
       "owner": "mralexivy",
       "repo": "AutoMode",
       "score": 75.76,
-      "stars": 278,
+      "stars": 277,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T04:12:18Z",
       "archived": false,
@@ -74,11 +75,12 @@
         "reasoning-effort",
         "self-learning"
       ],
-      "summary": "AutoMode is a routing extension for Claude Code that dynamically selects the optimal model and effort level for each prompt based on task complexity. It manages session workflows by implementing automated plan, build, and review cycles for risky changes.",
-      "fitReason": "This plugin introduces automated model routing and session-based learning to optimize cost and performance for Claude Code tasks.",
+      "summary": "AutoMode is a Claude Code plugin that routes each prompt to Haiku, Sonnet or Opus and sets effort to match. It learns from your own sessions, keeps long chats cache-warm, and adds risk floors with an independent review for risky changes.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the risk classification, independent review and per-prompt routing of the item's capabilities, but it adds model and effort switching that the Directory's listed capabilities do not cover."
     },
     {
       "id": "gh.spobi.context-carwash.plugin",
@@ -86,8 +88,8 @@
       "name": "carwash",
       "owner": "Spobi",
       "repo": "context-carwash",
-      "score": 72.36,
-      "stars": 73,
+      "score": 72.38,
+      "stars": 74,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -116,11 +118,12 @@
         "handover",
         "statusline"
       ],
-      "summary": "This tool manages the session context by providing size visibility, clearing features, and selective persistence.",
-      "fitReason": "It tracks cache expiration and memory usage to help manage session tokens and storage space.",
+      "summary": "Carwash is a Claude Code plugin that shows the full size of the session context and how long until the prompt cache expires. It lets you clear the session without losing the context you choose to carry into the next one.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a live view of context size and cache expiry, which CedarLoom does not show, and lets you choose which context carries over a clear."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep._.aris",
@@ -128,12 +131,12 @@
       "name": "aris",
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
-      "score": 54.21,
-      "stars": 20857,
+      "score": 54.14,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -158,12 +161,13 @@
         "paper-writing",
         "research-automation"
       ],
-      "summary": "ARIS is a collection of Markdown-based workflows for automating research tasks and experiment management across various artificial intelligence agents. It uses cross-model review loops to oversee autonomous code execution and research project tasks.",
-      "fitReason": "Skills or commands for planning and review.",
+      "summary": "ARIS is a set of plain text skills for autonomous machine learning research, covering cross-model review loops, idea discovery and experiment automation. It runs with Claude Code, Codex, OpenClaw or other LLM agents without a framework.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning and review."
     },
     {
       "id": "gh.aannoo.hcom.skills.hcom-agent-messaging",
@@ -171,8 +175,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 77.12,
-      "stars": 709,
+      "score": 77.14,
+      "stars": 715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -202,13 +206,13 @@
         "terminal"
       ],
       "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
-      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.dominikmartn.hue",
@@ -217,7 +221,7 @@
       "owner": "dominikmartn",
       "repo": "hue",
       "score": 70.88,
-      "stars": 978,
+      "stars": 980,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -235,13 +239,13 @@
         "openai"
       ],
       "summary": "This skill generates new design language skills for Claude Code and Codex. It learns a brand from its website, screenshots or codebase and writes a design system skill so that generated interfaces match the brand.",
-      "fitReason": "Generates design system skills from a brand's web presence, screenshots or code, a task CedarLoom does not cover beside its workflow, review and repository rules.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Generates design system skills from a brand's web presence, screenshots or code, a task CedarLoom does not cover beside its workflow, review and repository rules."
     },
     {
       "id": "gh.glitternetwork.pinme.skills.pinme",
@@ -275,13 +279,13 @@
         "zero-configuration"
       ],
       "summary": "PinMe is a skill for uploading static files to IPFS and for building full-stack projects with a React and Vite frontend, a Cloudflare Worker backend and a D1 database, deployed in one command. It also covers sending emails through the PinMe platform API.",
-      "fitReason": "It adds a hosting and deployment tool for sites and backend services, which the CedarLoom capabilities do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a hosting and deployment tool for sites and backend services, which the CedarLoom capabilities do not provide."
     },
     {
       "id": "gh.glitternetwork.pinme.skills.pinme-auth",
@@ -315,13 +319,13 @@
         "zero-configuration"
       ],
       "summary": "Shows how to call the PinMe auth proxy from a TypeScript Worker to create email and password users, verify id tokens, look up a user and list users, with error tables and code samples. The text is mostly in Chinese.",
-      "fitReason": "Adds an authentication API integration guide for one platform beside CedarLoom, which has no app-building features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an authentication API integration guide for one platform beside CedarLoom, which has no app-building features."
     },
     {
       "id": "gh.mralexivy.automode._2eclaude.skills.growth",
@@ -330,7 +334,7 @@
       "owner": "mralexivy",
       "repo": "AutoMode",
       "score": 77.76,
-      "stars": 278,
+      "stars": 277,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -358,13 +362,13 @@
         "self-learning"
       ],
       "summary": "Weekly growth routine that takes a metrics snapshot, checks each submission in a registry, finds new lists and directories, and drafts the week's promotional posts in one pull request. Use it to promote the project, draft posts, submit to lists or report stars and traffic.",
-      "fitReason": "It adds a marketing routine for metrics, outreach and posts that none of the listed capabilities cover, though it delivers its work through a pull request as the change flow does.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a marketing routine for metrics, outreach and posts that none of the listed capabilities cover, though it delivers its work through a pull request as the change flow does."
     },
     {
       "id": "gh.mralexivy.automode._2eclaude.skills.publish-results",
@@ -373,7 +377,7 @@
       "owner": "mralexivy",
       "repo": "AutoMode",
       "score": 68.76,
-      "stars": 278,
+      "stars": 277,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -401,13 +405,13 @@
         "self-learning"
       ],
       "summary": "This skill tells maintainers to update every page that shows a benchmark result whenever a public number changes or a release is about to merge. A CI test checks that the pages match the committed rows.",
-      "fitReason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.add-product-e2e-eval",
@@ -415,12 +419,12 @@
       "name": "add-product-e2e-eval",
       "owner": "paperclipai",
       "repo": "paperclip",
-      "score": 72.44,
-      "stars": 121888,
+      "score": 72.53,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -446,13 +450,13 @@
         "workflow-automation"
       ],
       "summary": "Guides adding or extending a Paperclip Product E2E eval workflow, fixture, matcher or report path that runs real browser, server, database and runner flows locally or on Daytona.",
-      "fitReason": "Adds a specialized authoring procedure for end to end evals in one product repository, beside the plugin's own build, review and fix flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a specialized authoring procedure for end to end evals in one product repository, beside the plugin's own build, review and fix flow."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.add-runner-eval",
@@ -461,11 +465,11 @@
       "owner": "paperclipai",
       "repo": "paperclip",
       "score": 69.44,
-      "stars": 121888,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -491,13 +495,13 @@
         "workflow-automation"
       ],
       "summary": "Guides an agent through adding or extending a Paperclip Runner protocol evaluation case, roster, assertion or report fixture, with provenance records and narrow validation that runs without provider calls. It keeps the control plane boundary explicit and public reports sanitized.",
-      "fitReason": "Adds a domain-specific procedure for authoring Runner evaluation cases and validating them, which none of the listed capabilities covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a domain-specific procedure for authoring Runner evaluation cases and validating them, which none of the listed capabilities covers."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.channels-queues-and-workflows",
@@ -506,11 +510,11 @@
       "owner": "paperclipai",
       "repo": "paperclip",
       "score": 76.88,
-      "stars": 121888,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -536,13 +540,13 @@
         "workflow-automation"
       ],
       "summary": "Teaches how to set up and run Paperclip channels, task queues, inboxes and multi-agent workflows using leases, handoffs, labels, dependencies and human gates.",
-      "fitReason": "Shares work queue draining and stage handoffs between agents with the per-issue worker flow that CedarLoom starts and tracks.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares work queue draining and stage handoffs between agents with the per-issue worker flow that CedarLoom starts and tracks."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.check-pr",
@@ -551,11 +555,11 @@
       "owner": "paperclipai",
       "repo": "paperclip",
       "score": 82.1,
-      "stars": 121888,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -581,13 +585,13 @@
         "workflow-automation"
       ],
       "summary": "Checks a GitHub, GitLab or Perforce change for review comments, failing checks and gaps in its description, then helps fix the issues found. It also requires a completed Greptile review tied to the current head commit before the check counts as done.",
-      "fitReason": "Shares the work of waiting on checks and fixing failures on a pull request, and adds GitLab and Perforce support plus a Greptile freshness gate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the work of waiting on checks and fixing failures on a pull request, and adds GitLab and Perforce support plus a Greptile freshness gate."
     },
     {
       "id": "gh.shifulegend.claude-ready.skills.claude-ready",
@@ -620,13 +624,13 @@
         "developer-tools"
       ],
       "summary": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
-      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.ablation-planner",
@@ -635,11 +639,11 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 82.95,
-      "stars": 20857,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -665,13 +669,13 @@
         "research-automation"
       ],
       "summary": "Plans ablation studies for a paper once main results pass a result-to-claim check. Codex drafts the ablation list as a reviewer would, then Claude Code checks compute and feasibility and runs the experiments.",
-      "fitReason": "A skill for planning.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for planning."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.alphaxiv",
@@ -680,11 +684,11 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 87.6,
-      "stars": 20857,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -710,26 +714,26 @@
         "research-automation"
       ],
       "summary": "Quick single-paper reader that fetches an AlphaXiv LLM-optimized summary of an arXiv paper, falling back to full markdown and then LaTeX source. Not meant for broad literature search.",
-      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits."
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
       "kind": "skill",
-      "name": "skill-builder",
+      "name": "skill-seekers",
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
-      "score": 74.28,
-      "stars": 15506,
+      "score": 83,
+      "stars": 15509,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T16:05:33Z",
+      "pushedAt": "2026-12-15T18:29:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -752,14 +756,14 @@
         "python",
         "web-scraping"
       ],
-      "summary": "Converts documentation sites, GitHub repos, PDFs and other sources into AI skills by detecting the source type and running the matching Skill Seekers MCP tools.",
-      "fitReason": "Shares the skill-building focus of the Directory's skill-creation tooling but adds source type detection and scraping through Skill Seekers MCP tools, which the listed capabilities do not cover.",
+      "summary": "Skill Seekers builds reusable agent skills from local docs, websites, repositories and PDFs, and can look up facts in local Markdown guides. It also installs generated skills for Codex, with the install step and MCP tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the skill building and installation work with the Directory's setup and maintenance capabilities, but adds document conversion and local Markdown fact lookup."
     }
   ]
 }

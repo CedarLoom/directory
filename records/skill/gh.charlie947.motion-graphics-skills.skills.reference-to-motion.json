@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.charlie947.motion-graphics-skills.skills.reference-to-motion",
   "name": "reference-to-motion",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 1000,
-    "starTrend": 0.06,
+    "starTrend": 0.08,
     "starsGained30d": 0,
-    "adoption": 130,
+    "adoption": 140,
     "sentiment": 0.45,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 5500,
+    "installs": 5600,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -73,18 +73,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a framework for creating video content based on visual style and pace references while leaving the generation process to a separate tool."
+    "reason": "Adds a motion graphic prompt workflow that no other capability covers, sharing only the idea of turning a brief into a reusable prompt for a generator."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 78.78,
+    "total": 78.8,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.27,
+        "points": 5.29,
         "max": 10
       },
       {
@@ -185,11 +185,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -214,13 +214,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill converts video and visual references into structured prompts for Claude Motion to generate scene-by-scene motion graphics.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Turns a video's pacing and scene changes, plus an optional website or moodboard for colours and fonts, into a timed, paste-ready prompt for Claude Motion.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "34fca3f480162bdc99b659409aae4a8d1dcb42ff4307793d7005f39e47ae3e71",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "229022ebca76972e119e36ada23a1648d51665ab",
   "instructionHash": "7a96542135edf98dff4d4a467859f415d0b7d1fe4ccb715fd186ca10dc2d0ee3",
   "kind": "skill",
@@ -263,51 +263,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text clearly identifies scenarios like breaking down a reference or turning a style guide into a motion prompt."
+        "reason": "it lists clear triggers such as make me something like this and turn this into a Motion prompt."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a step-by-step procedure for sorting inputs, breaking down visual elements, and requesting specific project details."
+        "reason": "it gives an ordered procedure from sorting references through breakdown, questions and writing the prompt."
       },
       "examples": {
-        "answer": "no",
-        "reason": "While it defines a clear output format, it does not provide concrete examples of a completed prompt."
+        "answer": "partly",
+        "reason": "trigger phrases act as examples, but no sample breakdown or finished prompt is included."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly warns against copying intellectual property, inventing numbers, or writing code into the output."
+        "answer": "partly",
+        "reason": "it sets rules such as never copying a video, using only given numbers and a 300 word cap, but does not name what it cannot do."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The task requires only reading input files and generating text, which aligns with the provided instructions."
+        "reason": "it works from the attached media and writes text, so it asks for no tools beyond what the task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:14.348Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.559Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain instructions, but it leans on capitalised labels and repeated Never rules such as never copy and never invent a number. Those could be stated once and more calmly."
+        "answer": "yes",
+        "reason": "Written for current models with plain numbered steps and few capitals beyond labels. It avoids role-play preambles, threats and step-by-step crutches."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The task steps, rules and output format agree on the inputs, the five line breakdown, the look fallback order and the prompt layout. The only overlap is the brand question, which is conditional and does not clash."
+        "reason": "The rules and steps agree with each other and with the description. Asking for size and length before writing matches the output format."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The file is compact with no long examples, but several rules restate the task and output format. Some of that repetition could be cut to free context."
+        "reason": "The task list and the rules repeat the same points about logos, copy and colours. Some of the format detail could move to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases like make me something like this and turn this into a Motion prompt. It also gives a specific procedure for sorting moves from look and for timed scene breakdowns that an agent would not reproduce unaided."
+        "reason": "The description names concrete trigger phrases and the output is a specific paste-ready prompt format. It adds a procedure for splitting moves from look references that an agent would not apply unprompted."
       }
     }
   }

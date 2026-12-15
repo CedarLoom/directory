@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.larksuite.cli.skills.lark-event",
   "name": "lark-event",
   "links": {
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 92.74,
     "parts": [
@@ -184,12 +184,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -216,7 +216,7 @@
     "sourceHash": "9da3e4ac07723de529110dec1071697d3b094c1d4073eab66573950939b58e10",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "5848dfef4bf714ac787383c0ac1215cc1d898839a766f137421895d050e19acf",
   "kind": "skill",
@@ -308,24 +308,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:07.299Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.533Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The text is a factual CLI reference with no capitals-driven commands, role-play preamble, threats or step-by-step crutches. Its few warnings explain concrete runtime consequences."
+        "answer": "partly",
+        "reason": "The text is mostly plain reference style suited to current models. Heavy bold warnings and an all caps style note add emphasis that current models do not really need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The domain list in the call flow includes card, but the topic index has no card entry and card is only covered indirectly under IM. Otherwise the flags, exit codes and stdin rules agree with each other."
+        "answer": "yes",
+        "reason": "The steps, flags and exit codes agree with each other and with the description. No conflicting rule was found."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The exit code table, subprocess contract and long jq guidance are useful but heavy for an always-loaded file. Some of that detail could move to a separate reference read on demand."
+        "reason": "The jq section, the exit code table and the full topic index are long reference material that could move to separate files. The core call flow itself is lean."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as Lark bots, real-time message handling and long-running subscribers. It adds CLI-specific knowledge like the ready marker, bounded runs and stdin EOF behavior that an agent would not apply correctly by default."
+        "reason": "The description names bot, real-time and subprocess use in words a task would match. The ready marker, exit reasons and the kill signal caveat add procedure an agent would not know otherwise."
       }
     }
   }

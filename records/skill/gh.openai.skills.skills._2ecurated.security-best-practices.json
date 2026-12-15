@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openai.skills.skills._2ecurated.security-best-practices",
   "name": "security-best-practices",
   "links": {
@@ -59,14 +59,13 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "This skill adds specialized analysis and reporting for secure coding that works alongside the maintenance and auditing capabilities of the main agent."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.96,
     "parts": [
@@ -170,20 +169,43 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "summary": {
-    "text": "This skill provides language and framework specific guidance to help agents write secure code, identify vulnerabilities, and generate prioritized security reports.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "77b368284e107ea73baab50221e53ca978277bc247fdce1793a1e913bebd66f1",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "77b368284e107ea73baab50221e53ca978277bc247fdce1793a1e913bebd66f1"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "f3e8187b13bb870f4b791b6ae7a1ae0bf66c2256160859cd8bf4881aba6a6b7f",
   "kind": "skill",
@@ -231,29 +253,26 @@
     "commit": "49f948faa9258a0c61caceaf225e179651397431"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the skill specifies triggers for when a user asks for security guidance, reports, or secure-by-default coding help."
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.529Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Relies on capitalised emphasis such as ALL and BOTH and repeated Make sure style commands typical of older models. Otherwise the process is plain and free of role-play or step crutches."
       },
-      "steps": {
-        "answer": "yes",
-        "reason": "it outlines a clear workflow for identifying project technologies, checking reference documentation, and applying or reporting findings."
+      "consistent": {
+        "answer": "partly",
+        "reason": "Passive mode flags issues during ordinary work which clashes with the description limiting use to explicit requests. It also says read ALL reference files yet tells the agent to load only the relevant files."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes general advice like avoiding incrementing IDs for public resources and context on TLS usage in development."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The general advice on TLS and secure cookies runs long and the steps repeat the same user notification points. Lengthy general text could move to a separate file."
       },
-      "limits": {
-        "answer": "yes",
-        "reason": "it warns about the risk of breaking functionality during fixes and suggests documenting any necessary overrides to security practices."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "the instructions focus on reading local files and writing reports without asking for excessive permissions or system access."
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names clear trigger phrases but limits languages to three which a task may not match. Much of the body is generic workflow an agent would follow anyway, though the ID and TLS notes add some specific knowledge."
       }
     }
   }

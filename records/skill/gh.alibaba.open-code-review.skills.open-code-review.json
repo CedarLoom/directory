@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.alibaba.open-code-review.skills.open-code-review",
   "name": "open-code-review",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:24:34Z",
+    "pushedAt": "2026-12-15T13:07:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.13",
-      "date": "2026-12-14"
+      "tag": "v1.14.14",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
+    "headSha": "9cb5ae13aa2a842e0f03e5638e5ac2f00df56931"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
   "itemLastCommit": "2026-12-14",
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,12 +197,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -214,18 +214,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides a code review pipeline that analyzes workspace changes, commits, and pull requests to produce line-level findings and impact explanations.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Runs Alibaba's open code review CLI on workspace changes, commits, branch comparisons or GitHub pull requests, using a separately configured model provider. It returns line-level findings and behavior analysis, and fixes code only when asked.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "b5c93d1b3877432f7c4722437944b610a585828dd2eee590f5bac08e3ca44244",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "868682e1f1e2203a330e5f1b1ea10741ecfec850",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "9cb5ae13aa2a842e0f03e5638e5ac2f00df56931",
   "sinceLastRating": {
     "commit": "d924178d2637413fbf924d138922a59a778c2c5a",
     "files": [
@@ -378,55 +377,55 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review",
-    "commit": "868682e1f1e2203a330e5f1b1ea10741ecfec850"
+    "commit": "9cb5ae13aa2a842e0f03e5638e5ac2f00df56931"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it is for reviewing workspace changes, commits, and pull requests when the user wants native review modes."
+        "reason": "it states when to use the skill and when to choose the delegate variant instead."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill gives a detailed procedure for gathering context, running the review, and verifying findings."
+        "reason": "it gives three numbered steps covering context gathering, running the review and verifying and reporting the findings."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the documentation provides specific command examples for common tasks like reviewing a branch or a commit."
+        "reason": "it includes a table mapping common user requests to exact commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names technical limits such as file size constraints, potential LLM connection errors, and requirements for external tools."
+        "reason": "it names its requirements, timeouts, concurrency limits, Python and gh needs, and policy stops for MCP servers and filter metadata."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it requires access to the CLI and configured model providers, which are necessary to perform the requested analysis."
+        "answer": "partly",
+        "reason": "it needs shell, git, gh and Python plus file writes for output, which is more than reading a diff alone would require."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:24.238Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedural instructions without role-play or step-by-step crutches. Still uses some capitalized labels and repeated Do not and Never phrasing that current models do not need."
+        "reason": "Mostly plain procedural wording suited to current models. It still uses capitalised emphasis on one flag plus repeated Always, Never and Do not phrasing."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The description, default analysis behavior, fix-only-on-request rule and timeout arithmetic agree with each other. The troubleshooting install steps do not conflict with the no-probe rule."
+        "answer": "partly",
+        "reason": "The core flow fits the description. Some rules overlap loosely, such as a do not retry rule beside a rerun once rule, and output advice appears in two places."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The core workflow earns its place, but the long PR snapshot and cleanup rules, the rule file format and the advanced options list could move to separate reference files. Some passages repeat the same warnings about truncation and analysis."
+        "answer": "no",
+        "reason": "Long and dense with repeated points, such as output truncation and audience rules stated in both the workflow and the gotchas. Long option lists and the rule file example could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as reviewing workspace changes, PRs, commits and branches, and it says when to pick this mode over the delegate skill. It adds OCR-specific procedures and flags that an agent would not know by default."
+        "reason": "The description names concrete triggers such as native mode and a configured OCR provider. The body adds OCR specific procedures, including the PR helper, snapshot handling and finding verification, that an agent would not apply unaided."
       }
     }
   }

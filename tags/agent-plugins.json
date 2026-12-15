@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude",
@@ -8,9 +8,9 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 80.54,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T04:29:51Z",
       "archived": false,
@@ -37,11 +37,12 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Dryforge is a framework that helps autonomous agents move from defined goals to completed tasks by providing a structured execution environment. It manages the transition from project planning to active development.",
-      "fitReason": "It provides a harness for autonomous agent tasks that works alongside existing project management and flow control plugins.",
+      "summary": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
     },
     {
       "id": "gh.galleonlabs.hypergrok-trading-desk._.hypergrok",
@@ -49,12 +50,12 @@
       "name": "hypergrok",
       "owner": "galleonlabs",
       "repo": "hypergrok-trading-desk",
-      "score": 68.13,
-      "stars": 720,
+      "score": 68.15,
+      "stars": 728,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:02:27Z",
+      "pushedAt": "2026-12-15T08:28:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -79,12 +80,13 @@
         "trading-bot",
         "trading-desk"
       ],
-      "summary": "HyperGrok provides a multi-role framework for AI agents to conduct market research and execute trades on the Hyperliquid platform using a ticket-based approval process.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "HyperGrok is a Hyperliquid trading desk for AI agents, with seven roles that move each trade from idea and evidence through risk checks and owner sign-off to one exchange send. It starts with keyless market data.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills._.sandbase-skills",
@@ -122,11 +124,11 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "This extension provides a collection of reusable instruction files and workflows designed to teach AI agents how to perform specific research, marketing, and data analysis tasks.",
-      "fitReason": "It provides modular, task-specific procedural prompts that expand the functional capabilities of an agent beyond its core autonomous maintenance and development workflows.",
+      "summary": "A collection of installable Agent Skills for research, social, marketing and business workflows, led by a multi-source search skill with an offline evidence ledger validator.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "Supplies task-specific skill instructions for research and marketing, while CedarLoom covers session rules, risk-based change flows and GitHub repository automation."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
@@ -135,7 +137,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 71.49,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -165,13 +167,13 @@
         "spec-driven-development"
       ],
       "summary": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
-      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
@@ -180,7 +182,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 72.25,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -210,13 +212,13 @@
         "spec-driven-development"
       ],
       "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
-      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-auto",
@@ -229,7 +231,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -255,13 +257,13 @@
         "ui"
       ],
       "summary": "The khe-auto skill routes a request to the one or two skills in this collection that own it, runs them in order, and reports what could not be checked. It covers UI, design tokens, SVG, diagrams, sound, launch films and linked engineering skills.",
-      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-brain-benji",
@@ -274,7 +276,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -300,13 +302,13 @@
         "ui"
       ],
       "summary": "Answers design and product questions from Benji Taylor's published writing and public skills, naming each cited piece and saying when he has not written about a topic.",
-      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface."
     },
     {
       "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
@@ -315,11 +317,11 @@
       "owner": "mcp-use",
       "repo": "mcp-use",
       "score": 74,
-      "stars": 11074,
+      "stars": 11077,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:04Z",
+      "pushedAt": "2026-12-15T18:26:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -345,13 +347,13 @@
         "skills"
       ],
       "summary": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
-      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills.marketing.accessibility-review",
@@ -390,13 +392,13 @@
         "social-listening"
       ],
       "summary": "Guides an accessibility review that inspects the project, sets a WCAG target, combines automated checks with keyboard and screen-reader review, and returns evidence-backed findings with fixes. It uses SandBase only for generated media.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills.marketing.agentic-eval",
@@ -435,13 +437,13 @@
         "social-listening"
       ],
       "summary": "Plans, implements or reviews agentic eval work in an existing codebase with checks on compatibility, security and verification. Calls the SandBase API only for external data or model inference, and asks for confirmation before any paid call.",
-      "fitReason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover."
     }
   ]
 }

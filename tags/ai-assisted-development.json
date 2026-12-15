@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.video-db.pair-programmer._.pair-programmer",
@@ -26,11 +26,11 @@
         "real-time",
         "videodb"
       ],
-      "summary": "Pair Programmer captures your screen, voice, and system audio to provide context for AI coding assistants. It allows agents to search and recall past activities during a coding session.",
-      "fitReason": "It adds multimodal session awareness by recording and indexing user activity to inform AI interactions.",
+      "summary": "Pair Programmer is a skill that records the screen, microphone and system audio during a coding session, makes the recordings searchable through a VideoDB account, and lets the agent answer questions about them or act on what was said.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "it adds live screen, voice and audio capture with plain English search, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.wquguru.exoshell.plugins.ralph-ryan",
@@ -41,7 +41,7 @@
       "score": 61.38,
       "stars": 37,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-01-29T18:58:46Z",
       "archived": true,
@@ -53,11 +53,12 @@
         "claude-plugins",
         "developer-tools"
       ],
-      "summary": "This plugin manages autonomous development loops by breaking tasks into individual stories and running them as a series of isolated sessions.",
-      "fitReason": "It shares the ability to run worker sessions and track tasks through multiple iterations until completion.",
+      "summary": "Runs an autonomous loop of fresh Claude Code sessions that work through PRD stories one by one, committing each and tracking progress, with commands to draft, prepare, check and run several PRDs in parallel.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares the idea of parallel work on separate branches, but it drives PRD stories in a loop rather than one worker per issue in its own worktree, and it adds no risk classes or review subagent."
     }
   ]
 }

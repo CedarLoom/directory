@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
   "name": "cocoindex-code",
   "links": {
@@ -42,7 +42,7 @@
   ],
   "signals": {
     "stars": 3000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 260,
     "sentiment": 0.65,
@@ -50,17 +50,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 88,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -96,7 +96,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 86.88,
     "parts": [
@@ -217,33 +217,33 @@
     "github"
   ],
   "summary": {
-    "text": "CocoIndex Code provides an abstract syntax tree based semantic search engine for codebases to improve agent retrieval efficiency.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "bfd59ce0c439c1c7a55891aad22db920a4433b5e510dc2ec67c80c708baa7369",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:26:58.142Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.486Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The file gives plain procedural guidance with no capitals, repeated mandates, threats, role-play preamble or outdated model-era habits."
+        "reason": "The text uses plain imperative instructions without shouting, repeated MUST or role-play preambles. It has no workarounds for old model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The ownership rule says never ask the user to perform these steps, yet the exceptions tell the agent to tell the user or ask the user which project to use. The sed example also has a broken parenthesis."
+        "reason": "The Ownership section says not to ask the user to perform these steps, yet later tells the agent to ask the user which project to use. The sed example also has an unbalanced bracket in its file argument."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The content is lean and moves settings and management details into separate reference files. The description is somewhat long with many trigger phrases but still useful."
+        "reason": "The description is short and detailed material sits in reference files loaded on demand. Sections are focused with little repetition."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "This is a single skill with one clear task covering semantic search and indexing. Its description states when to use it."
+        "reason": "The plugin holds one skill whose description says when to use it. With no other component there is no overlap or duplication."
       }
     }
   },
@@ -283,7 +283,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

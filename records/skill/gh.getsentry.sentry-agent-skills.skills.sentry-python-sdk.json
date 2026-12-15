@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.getsentry.sentry-agent-skills.skills.sentry-python-sdk",
   "name": "sentry-python-sdk",
   "links": {
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 69.98,
     "parts": [
@@ -215,7 +215,7 @@
     "sourceHash": "33417ec2544e9830401de4605a8232dca474e7123f098f76087b2bf5052ef4a3",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "9f54eb021916a7cff2c04a9f4e4c1f9439f3202c",
   "instructionHash": "634c98e735ae2c96e1beaaeeb5c3f47b716668ba7ebab1d919f0e033e21563dc",
   "kind": "skill",
@@ -361,23 +361,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:26.491Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.066Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses no all caps commands, role-play preamble or step by step crutches. Its guidance reads as written for current models."
+        "reason": "Written for current sentry-sdk 2 APIs without shouting or role-play preambles. Its few caveats about older releases are minor."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The Django and FastAPI examples use os without importing it. The Quick Start sets full tracing while the troubleshooting advice says to lower it in production."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The config reference, environment variable table, cross-link table and troubleshooting list are long reference material that duplicates the quick start and could sit in separate files."
+        "reason": "Long tables for options, environment variables, frameworks and troubleshooting repeat the feature list from earlier phases. Much of this reference material could move to separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases and the body adds non-obvious knowledge such as per-framework init placement, Celery dual-process init and the auto-enabled integration list."
+        "reason": "The description lists concrete trigger phrases and the body adds Sentry specific knowledge such as dual process Celery init and auto-enabled integrations. An agent would not apply these as well without it."
       }
     }
   }

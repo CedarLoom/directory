@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.langfuse.skills.skills.langfuse",
   "name": "langfuse",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T14:22:07Z",
+    "pushedAt": "2026-12-15T12:20:56Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "e0f01282bbb70308492bbd524fd3b69a9ec90cfd"
+    "headSha": "9f3c7c0b15ca996632023d29ac45fc07f52edb98"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/134601687?v=4",
   "itemLastCommit": "2026-12-14",
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for observability, evaluation, and prompt engineering workflows within the agent environment."
+    "reason": "It adds Langfuse-specific guidance for observability and evaluation work, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -180,21 +180,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill enables coding agents to interact with the Langfuse platform by querying data, managing prompts, and accessing documentation.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent through Langfuse work such as tracing, prompt management, datasets, experiments and evaluators, using the Langfuse CLI for data access and fetching current docs first.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "f8d1600973bf64340783cac4a0d8dfe6552dbe47be378ede5483c83cbbdf47eb",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e0f01282bbb70308492bbd524fd3b69a9ec90cfd",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "9f3c7c0b15ca996632023d29ac45fc07f52edb98",
   "instructionHash": "fe22783334d8bce842eb16e29a3f73e583ff248f3abea5d1266c91ef8e340b54",
   "kind": "skill",
   "frontmatterFields": [
@@ -427,32 +452,29 @@
   "copyFrom": {
     "repository": "langfuse/skills",
     "path": "skills/langfuse",
-    "commit": "e0f01282bbb70308492bbd524fd3b69a9ec90cfd"
+    "commit": "9f3c7c0b15ca996632023d29ac45fc07f52edb98"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the skill clearly defines situations like querying data, managing prompts, or performing AI engineering tasks."
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.065Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Uses capital words such as NEVER and Do NOT for rules that current models follow from plain wording. Otherwise the text is mostly plain prose without role-play or step crutches."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "it provides procedures for using the command line interface, fetching documentation, and configuring credentials."
+        "reason": "The steps, defaults and access rules agree with each other and with the description. Documentation first and CLI defaults fit together without conflict."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes commands for listing resources and searching documentation."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the body is a long index of references, MCP setup and search response details that could live in separate files. Some sections are filler that the agent rarely needs for every task."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it mentions the need to use current versions and avoid relying on memory for documentation."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it limits access to authorized command line tools and web requests for documentation."
+        "reason": "The description names concrete triggers such as querying data, looking up docs and setting up evaluations that a task would match. It adds specific CLI discovery commands and documentation access routes an agent would not know otherwise."
       }
     }
   }

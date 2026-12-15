@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel-labs.agent-skills.skills.deploy-to-vercel",
   "name": "deploy-to-vercel",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 3200,
     "sentiment": 0.6,
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -215,7 +215,7 @@
     "sourceHash": "eb8b4488348ec8309cf236cc73fa334cd0d4f89753f70d94a8ed16bf173c5951",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "6e804164e2218904491c4f3823d84d4a3fae1d5452a916b6c48822f485f7b3d5",
   "kind": "skill",
@@ -428,23 +428,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:24.134Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.054Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedural steps, but it leans on heavy emphasis such as bolded Do NOT and Never lines and repeated always rules. It also carries Codex-specific sandbox escalation notes that read as older workaround habits."
+        "reason": "The skill is mostly plain procedure but leans on bold and capitalised emphasis such as Do NOT and Never. These warnings read as dated shouting that current models do not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description and Always deploy as preview rule conflict with the temporary deploy step, which goes to a production URL, and with git pushes to the production branch. Team selection is otherwise handled consistently."
+        "reason": "The always preview rule clashes with the no-auth fallback, which deploys to a production URL. Otherwise the steps and examples agree."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Most steps are needed, but the troubleshooting and agent notes repeat guidance and the long network sections could live in a separate file. The core flow fits well within the context window."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases like deploy my app and create a preview deployment. The body adds specific Vercel CLI linking and fallback procedures an agent would not reliably apply unaided."
+        "reason": "The description lists concrete deploy phrases a user would type. The body adds specific linking and no-auth steps that an agent would not apply as well without it."
       }
     }
   }

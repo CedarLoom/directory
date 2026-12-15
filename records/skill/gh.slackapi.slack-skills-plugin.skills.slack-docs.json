@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.slackapi.slack-skills-plugin.skills.slack-docs",
   "name": "slack-docs",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:16Z",
+    "pushedAt": "2026-12-15T10:06:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "headSha": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-11-18",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6600,
+    "installs": 6800,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -72,19 +72,20 @@
     "slack"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds Slack platform documentation lookup, which sits beside CedarLoom's reading of changelogs and dependency releases rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 82.46,
+    "total": 82.5,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.51,
+        "points": 5.55,
         "max": 10
       },
       {
@@ -182,19 +183,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Gives an agent a way to find Slack platform documentation pages through a search API or the Slack CLI, then read them as clean markdown so answers come from the live docs rather than memory.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "e9238926ab92512b83f50c1d46c3d54e7793f9f585c1523243528dd9d594c1c1"
+    "sourceHash": "e9238926ab92512b83f50c1d46c3d54e7793f9f585c1523243528dd9d594c1c1",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef",
   "instructionHash": "61fc775bf2cf07f1793abc8e8ae64d85ccc34daf6eb965b7361bcadc83931dc1",
   "kind": "skill",
   "frontmatterFields": [
@@ -314,7 +342,56 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/slack-docs",
-    "commit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "commit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the conceptual questions and page links that trigger it, and says Web API method pages belong to a different skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Step 1 searches by category and Step 2 fetches the page as markdown, each with a stated fallback if the first route fails."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It gives worked examples, such as turning a socket mode concept into a categorized search query."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Critical and DO NOT rules forbid invented URLs and answers from memory, and a failed fetch must be reported rather than filled in."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Web fetching covers the core task, but the skill also runs terminal commands through the Slack CLI, which the docs lookup does not strictly need."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain and modern but it leans on capitalised DO NOT rules and Critical rules blocks with bold emphasis of the kind older models needed. The rules are otherwise direct, with no role play or threats."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description excludes Web API method reference pages, but the body sends method lookups to the reference category and method index pages. That mismatch leaves the routing between this skill and the API skill unclear."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the body repeats the category list and fallback steps across several sections. The full category table and index page lists could move to a separate file read only on demand."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as pasted docs links and conceptual platform questions. The search, markdown URL and tool scoping procedure adds knowledge an agent would not apply by default."
+      }
+    }
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-fix-root-causes",
   "name": "principle-fix-root-causes",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It focuses on the methodology of software engineering rather than the automated management of pull requests or repository watchers."
+    "reason": "Adds a debugging principle beside the session rules and review flow, and does not start, merge or audit anything itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a procedure for debugging by tracing errors to their origin rather than addressing symptoms.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Traces each debugging symptom back to the first place the system went wrong, and warns that guards, retries and swallowed errors can hide a bug when the bad state should never exist.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "cf3fb000ae5941eeb7ec18bef0ecce4fb4b6ec41fbbe0a3e4cf5846b27fb2aaa",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "936776fe04acc628240c176ce29bfb8ad7181513080ee413242e311c9bae367a",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-fix-root-causes",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies that users should apply this skill when performing debugging tasks."
+        "reason": "The description says to apply it when debugging, which states the trigger plainly."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines a clear procedure involving reproduction, identification of the faulty decision, and broader pattern fixes."
+        "reason": "It gives an ordered procedure of reproducing, asking why, checking whether the state is legitimate, fixing the pattern and proposing a signal."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes categories of fixes like guards or retries but provides no concrete code examples of the process."
+        "reason": "The text includes no worked examples or sample cases to follow."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It warns that adding checks can hide underlying bugs if the triggered state is not legitimate."
+        "answer": "partly",
+        "reason": "It names the risk of guards hiding bugs but does not state where the principle stops applying."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill configuration explicitly disables model invocation and relies on the reasoning of the developer."
+        "reason": "It requests no tool access in its frontmatter, and debugging needs only the code reading and running that the task already involves."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:08.659Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative guidance with no capitals, repeated MUST or NEVER, role-play, or workarounds for old model limits. It reads as written for current models."
+        "reason": "Plain instructions with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. Nothing ties it to a past model generation."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description and the body agree on the same idea that a guard is only a fix when the state is legitimate. No step conflicts with another."
+        "reason": "The guard rule in the body matches the description and the steps do not conflict. Legitimate states are handled where the code broke while illegitimate ones are traced to their source."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is brief with no filler, tables, or long examples. Each bullet adds a distinct step to the procedure."
+        "reason": "The body is short with no filler, tables or long examples. Each bullet carries a distinct step."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names debugging, which a task would match. Much of the body, such as reproduce first and ask why, is general debugging practice that an agent would likely apply anyway."
+        "reason": "The description names debugging broadly, so the trigger is vague. Much of the body restates general debugging habits such as reproducing first and asking why."
       }
     }
   }

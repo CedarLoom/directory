@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.discord.skills.access",
   "name": "access",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-03-19",
@@ -65,14 +65,14 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It provides a mechanism for local policy enforcement and user authorization that integrates with external Discord channel services."
+    "reason": "Shares the access control and pairing management that CedarLoom leaves to the owner's own steps, but adds Discord-specific allowlist and group policy editing."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.62,
     "parts": [
@@ -179,7 +179,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -193,7 +193,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -209,14 +209,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill manages access control for a Discord integration by editing local configuration files.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Access is a Discord channel skill that manages pairing approvals, allowlists, group settings and delivery options by editing a local access file, and refuses changes that arrive through channel messages rather than the user's own terminal.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "2e98138a90c13e1399f2cb39af669e0e8220ad513dfc8e7f85f925c32a8b70c8",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "instructionHash": "cfd55014bf5cb72e8448626c18c4f4f310031b28963607b286096bf63abeddf8",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,28 +281,55 @@
   "copyFrom": {
     "repository": "anthropics/claude-plugins-official",
     "path": "external_plugins/discord/skills/access",
-    "commit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "commit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state clearly that it applies when the user asks to pair, approve, check allowed senders or change Discord channel policy."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Each subcommand has a numbered procedure for reading, editing and writing the access file."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the state file shape and command forms but gives no worked example of a full session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits, refusing requests from channel notifications and requiring a pairing code rather than auto-picking one."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for Read, Write and two narrow Bash directory commands, which match editing a local JSON file."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:41.882Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.054Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain procedural steps without role-play, step-by-step crutches or threats. Its bold Always and Don't emphasis is light and aimed at a real injection risk."
+        "reason": "The skill uses plain imperative steps without capitals-driven rules, role-play openers or workarounds for old model limits. Its security refusal is a reasoned rule rather than a shouting threat."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The refusal rule for channel-originated requests matches the pairing rule that a code is always required. The description and the procedures do not conflict."
+        "reason": "The default state, the pairing flow and the rule that a code is always required agree with each other and with the description. The sender and chat identifier distinction is stated the same way throughout."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "Each section serves a dispatch branch or the state format, and the text is compact. Nothing is filler or long reference material that belongs in a separate file."
+        "answer": "partly",
+        "reason": "Most steps are needed for the task and the state shape is short. The long per-command dispatch list and the implementation notes could sit in a separate reference file read only when needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as pair, approve someone, check who is allowed and change policy. The body adds project-specific state paths, a polling handoff and a refusal rule for requests arriving through channel messages."
       }
     }
   }

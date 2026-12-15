@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-seo.skills.seo-content",
   "name": "seo-content",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T14:50:57Z",
+    "pushedAt": "2026-12-15T13:17:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.7.1",
-      "date": "2026-12-01"
+      "tag": "v3.0.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "headSha": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-01",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,10 +40,10 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4600,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 254,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds content-quality scoring and draft cleanup beside the plugin's audits of instructions, docs and code, covering text quality rather than technical checks."
+    "reason": "Adds a focused content quality review for web pages and a draft cleanup script, which the plugin's instruction, doc and code audits do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 84.31,
     "parts": [
@@ -187,11 +187,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -201,12 +201,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -216,15 +216,26 @@
     "github"
   ],
   "summary": {
-    "text": "Evaluates page content for helpfulness, E-E-A-T, readability, thin text and AI citation readiness, and cleans up AI-typical phrasing and invisible Unicode characters in drafts.",
+    "text": "Evaluates page content for usefulness, E-E-A-T, readability, thinness and AI citation readiness, and cleans up drafts by removing AI-typical phrasing and invisible Unicode characters. It covers content-only analysis, not full-page technical checks.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "980ef2d7ad8e8130587c7b9a8034794003537f88bbd6783cd5bb4555a962f006",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "85e92b1ffd333b9d19751893da8bbbf085fa5684a9e777d9493c6cfe56c193c4",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
-  "instructionHash": "fe040547db5c9863dc80ea23e7358c35febd359a9ecc44a826f4a48beb0d7e14",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b",
+  "sinceLastRating": {
+    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "0454246f6bb3193e195e9e05f79208a6ccb50f7bae52062c96a0d2754f154d0e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -291,54 +302,55 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-content",
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "commit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states plainly that it is for content-only analysis and not full-page technical checks."
+        "reason": "The description and body state it is for content-only analysis, not full-page technical checks, and name the cleanup requests it serves."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It sets out the who, how and why test, score bands and script commands, but gives no numbered procedure for a full run."
+        "reason": "It gives evaluation criteria and command sequences for cleanup and hidden text, but the audit itself is a list of criteria rather than an ordered procedure."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives bash command examples for the cleanup script, but no sample inputs or outputs."
+        "reason": "It shows command lines with a file name and a URL placeholder, but gives no worked example of a finished report or cleaned draft."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that scores are heuristics, that no tool reliably detects statistical watermarks and that it must not strip provenance from content the user does not own."
+        "reason": "It states that scores are heuristics, that no tool detects statistical watermarks reliably, and that it declines to strip provenance from content the user does not own."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It calls only the bundled script and fetches a page, but the rest of the file is cut off, so later tool needs cannot be confirmed."
+        "reason": "It runs bundled scripts and fetches pages, which fits the task, but the frontmatter sets no explicit tool list to show the access is limited."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:44.455Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.527Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The instructions are written in plain prose without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It also avoids tying advice to specific model generations."
+        "answer": "partly",
+        "reason": "The text avoids prompt crutches and shouting in capitals but names specific model versions and dated product timelines that go stale. Those details add upkeep without helping current models."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Advice to skip AI-specific rewrites sits beside a list of AI citation tactics such as answer-first formats and schema. Word count minimums are called floors yet are presented in a Minimum table."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the file is long reference material such as the word count table, E-E-A-T criteria lists and extended notes on Google updates. Much of this could sit in separate files read only when needed."
+        "answer": "no",
+        "reason": "Much of the file is history and changelog trivia, such as merged update dates and tool scoring notes. Long tables and guides could move to separate files that the agent reads only when needed."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as E-E-A-T, thinness, AI citation readiness and draft cleanup. The skill adds a specific Who How Why procedure and a bundled cleanup script that an agent would not apply as well unprompted."
+        "answer": "partly",
+        "reason": "The description names content-only analysis and draft cleanup, which are findable task phrases. Much of the body restates general SEO practice, such as internal link counts and readability targets, that a capable agent already applies."
       }
     }
   }

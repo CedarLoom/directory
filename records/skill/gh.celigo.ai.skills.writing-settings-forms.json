@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.celigo.ai.skills.writing-settings-forms",
   "name": "writing-settings-forms",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:50Z",
+    "pushedAt": "2026-12-15T16:20:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "headSha": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
   "itemLastCommit": "2026-12-12",
@@ -53,7 +53,7 @@
     "stepCount": 27,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 2300,
+    "installs": 2400,
     "testsShipped": false,
     "readMinutes": 21,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It focuses on the specific configuration and UI structure of Celigo settings forms rather than the broader lifecycle and orchestration tasks of the plugin."
+    "reason": "Covers Celigo settings form design, a Celigo domain topic that sits beside the plugin's workflow, review and GitHub capabilities without duplicating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.05,
+    "total": 71.1,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.12,
+        "points": 4.17,
         "max": 10
       },
       {
@@ -181,21 +181,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides guidelines and templates for defining settings forms in Celigo integrations, which collect user input and configure resource behaviors.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to write Celigo settings forms that collect settings for integrations, flow groups, flows, exports, imports, connections and iClients. Covers scopes, field types, conditions, layouts and dynamic dropdowns.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "38198258b508216fb71c0685aa15d07655c7e49016f000f33998d3dacab13fe6",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c04be137824c0997ed85a436387a8189d79f02e9",
   "instructionHash": "4ded8542f3e0d50183e14d54d7a5b88d8ec0c5f676e91f26e5ca6e0d2cf72d9e",
   "kind": "skill",
   "frontmatterFields": [
@@ -249,7 +274,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/writing-settings-forms",
-    "commit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "commit": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "flagLines": [
     {
@@ -259,28 +284,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly identifies when to add or modify a settings form or troubleshoot form visibility and setting values."
+        "reason": "the description and its opening lines list the situations that call for it, such as adding a form or fixing a setting that does not show."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for building forms and checking their state, alongside instructions for reading references."
+        "reason": "it lists how to build a settings form and how to check one, with references for each tool route."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The document includes a comprehensive JSON structure demonstrating fields, layout containers, and form properties."
+        "reason": "it includes a full JSON example of a form with fields, a layout and matching stored settings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It clearly states that forms are for UI collection only and do not perform backend validation or enforce data integrity."
+        "reason": "it names what a form does not do, such as no validation on API writes and no check on save."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "the task needs write access to resources through MCP or CLI tools, including full-replace updates that can erase settings if misused."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.580Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It specifies that the skill uses existing MCP and CLI tools for resource updates without requesting excessive permissions."
+        "reason": "Written in plain instructional prose with no capitals, repeated MUST or NEVER, role-play preamble or threats. It describes platform behaviour rather than workarounds for past model weaknesses."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Scopes, layout rules, conditions and init behaviour agree across sections and with the description. Gotchas overlap the rules above them but do not contradict them."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Core guidance on scopes, fields and init is dense and useful. Long tables, a schema pointer and a gotchas list that repeats earlier rules could move to separate files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as adding a settings form or building a dropdown from an export. It adds Celigo-specific scope and field behaviour an agent would not apply correctly without it."
       }
     }
   }

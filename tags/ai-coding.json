@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.haydenschmitty.floorplan._.floorplan",
@@ -8,9 +8,9 @@
       "owner": "haydenschmitty",
       "repo": "floorplan",
       "score": 66.67,
-      "stars": 8250,
+      "stars": 8335,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-16T16:57:59Z",
       "archived": false,
@@ -29,12 +29,13 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "Floorplan generates an interactive, plain English map of a codebase to visualize file connections, web requests, and component structures.",
-      "fitReason": "It provides a visual overview of application architecture and recent changes to help developers understand and verify their codebase.",
+      "summary": "Floorplan is a plugin for Claude Code and Codex that reads your codebase and draws an interactive, plain-English map of its parts, files, connections and web requests. It also offers a health check for common security mistakes, a view of recent AI changes and blueprints for planned apps.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the Health check idea with the security alert and checks parts of the CedarLoom Directory plugin, but its main job is mapping and diagrams, which CedarLoom does not cover."
     },
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -72,11 +73,12 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh._.zh-skills",
@@ -85,7 +87,7 @@
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
       "score": 51.88,
-      "stars": 942,
+      "stars": 943,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -114,11 +116,12 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "This repository provides a curated collection of plugins, agents, and skills for coding assistants with documentation and interfaces adapted for Chinese-speaking developers.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Installs a set of 22 original Chinese-language skills for Claude Code that trigger on tasks such as translating English skill files, reviewing code diffs, writing README files, testing APIs, refactoring and profiling performance.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.nonlinear-xyz.factory-kit._.factory-kit",
@@ -142,12 +145,13 @@
         "developer-tooling",
         "dotfiles"
       ],
-      "summary": "Factory Kit provides a collection of standardized skills, specialist workflows, and automated command adapters for Claude.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Factory Kit is a portable playbook of about 47 skills, commands and specialist agents for Claude and Codex, covering stack knowledge, Linear ticket flows, pull request submission, releases and repository conformance checks.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.rohitg00.pro-workflow._.pro-workflow",
@@ -156,7 +160,7 @@
       "owner": "rohitg00",
       "repo": "pro-workflow",
       "score": 66.61,
-      "stars": 2989,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -185,10 +189,11 @@
         "worktrees"
       ],
       "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
-      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees."
     },
     {
       "id": "gh.timescale.pg-aiguide._.pg",
@@ -197,7 +202,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 79.1,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -223,10 +228,10 @@
         "skills"
       ],
       "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
     },
     {
       "id": "gh.video-db.pair-programmer._.pair-programmer",
@@ -253,11 +258,11 @@
         "real-time",
         "videodb"
       ],
-      "summary": "Pair Programmer captures your screen, voice, and system audio to provide context for AI coding assistants. It allows agents to search and recall past activities during a coding session.",
-      "fitReason": "It adds multimodal session awareness by recording and indexing user activity to inform AI interactions.",
+      "summary": "Pair Programmer is a skill that records the screen, microphone and system audio during a coding session, makes the recordings searchable through a VideoDB account, and lets the agent answer questions about them or act on what was said.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "it adds live screen, voice and audio capture with plain English search, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -295,12 +300,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.xiaobei930.cc-best._.cc-best",
@@ -339,10 +344,11 @@
         "workflow-automation"
       ],
       "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-foundry-setup-catalyst",
@@ -371,13 +377,13 @@
         "token-optimization"
       ],
       "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
-      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -406,13 +412,13 @@
         "token-optimization"
       ],
       "summary": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
-      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
     },
     {
       "id": "gh.dceoy.speckit-agent-skills.skills.speckit-taskstoissues",
@@ -421,7 +427,7 @@
       "owner": "dceoy",
       "repo": "speckit-agent-skills",
       "score": 69.67,
-      "stars": 180,
+      "stars": 181,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -442,13 +448,13 @@
         "workflow-automation"
       ],
       "summary": "Deprecated skill that turns each task in the feature task list into a GitHub issue, skipping tasks that already have one, and points users to the bundled github extension instead.",
-      "fitReason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects."
     },
     {
       "id": "gh.dpearson2699.swift-ios-skills.skills.ios-accessibility",
@@ -457,11 +463,11 @@
       "owner": "dpearson2699",
       "repo": "swift-ios-skills",
       "score": 82.64,
-      "stars": 1356,
+      "stars": 1359,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T15:37:31Z",
+      "pushedAt": "2026-12-14T20:55:00Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -486,14 +492,14 @@
         "widgetkit",
         "xcode"
       ],
-      "summary": "This skill provides guidance, patterns, and code examples for implementing and testing accessibility features within SwiftUI, UIKit, and AppKit applications.",
-      "fitReason": "It extends the agent capabilities by offering domain-specific implementation details for Apple accessibility frameworks that are not covered in the core build and audit rules.",
+      "summary": "Guides building and reviewing SwiftUI, UIKit and AppKit accessibility for VoiceOver, Switch Control, Voice Control, Dynamic Type and related settings, with code patterns and App Store accessibility label guidance.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Apple platform accessibility know-how beside the general review and maintenance capabilities, while keyboard focus mechanics are routed to a separate focus-engine skill."
     },
     {
       "id": "gh.haydenschmitty.floorplan.skills.floorplan",
@@ -501,8 +507,8 @@
       "name": "floorplan",
       "owner": "haydenschmitty",
       "repo": "floorplan",
-      "score": 55.07,
-      "stars": 8250,
+      "score": 55.1,
+      "stars": 8335,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -524,13 +530,13 @@
         "vibe-coding"
       ],
       "summary": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
-      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -569,13 +575,13 @@
         "developer-tools"
       ],
       "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -614,13 +620,13 @@
         "developer-tools"
       ],
       "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.context-preservation",
@@ -649,13 +655,13 @@
         "unmaintained"
       ],
       "summary": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
-      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.decide",
@@ -684,13 +690,13 @@
         "unmaintained"
       ],
       "summary": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
-      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.ai-video-producer",
@@ -699,7 +705,7 @@
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
       "score": 67.53,
-      "stars": 942,
+      "stars": 943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -729,13 +735,13 @@
         "zh-cn"
       ],
       "summary": "Turns a topic or script into a publishable AI video in Chinese, covering research, proposal, script, storyboard, assets, editing, subtitles and multi-platform export. It covers talking-head, explainer, product demo and short drama formats.",
-      "fitReason": "It runs a staged video production pipeline for Chinese short-form content, which none of the CedarLoom capabilities cover, though its stage gates resemble the review flow of a change.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs a staged video production pipeline for Chinese short-form content, which none of the CedarLoom capabilities cover, though its stage gates resemble the review flow of a change."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.api-tester",
@@ -744,7 +750,7 @@
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
       "score": 70.53,
-      "stars": 942,
+      "stars": 943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -774,13 +780,13 @@
         "zh-cn"
       ],
       "summary": "API tester skill for designing and running HTTP, REST, GraphQL and gRPC interface tests and contract checks from OpenAPI specs, route code and existing tests. It separates test generation from running against local or remote environments, and leaves pure logic tests to another skill.",
-      "fitReason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate."
     },
     {
       "id": "gh.leonardomso.rust-skills",
@@ -788,8 +794,8 @@
       "name": "rust-skills",
       "owner": "leonardomso",
       "repo": "rust-skills",
-      "score": 77.95,
-      "stars": 844,
+      "score": 77.97,
+      "stars": 849,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -812,13 +818,13 @@
         "rust-language"
       ],
       "summary": "Rule set of 268 Rust guidelines for writing, reviewing and refactoring Rust code, covering ownership, errors, memory, unsafe code, async and performance.",
-      "fitReason": "Adds Rust-specific coding rules and review checks, which the session rules and reviews of CedarLoom do not cover by language.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Rust-specific coding rules and review checks, which the session rules and reviews of CedarLoom do not cover by language."
     },
     {
       "id": "gh.obendidi.skills.skills.ambition",
@@ -853,13 +859,13 @@
         "ui-design"
       ],
       "summary": "Read-only pre-flight skill that reframes a task, spec or research goal through three lenses (goal beyond the goal, expert depth and methods borrowed from adjacent fields), then lets the owner pick how far to stretch scope before handing off.",
-      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins."
     },
     {
       "id": "gh.obendidi.skills.skills.pr",
@@ -893,14 +899,14 @@
         "technical-writing",
         "ui-design"
       ],
-      "summary": "The pr skill manages the lifecycle of a GitHub pull request, including creation, interaction with review threads and automated monitoring of build checks.",
-      "fitReason": "This skill overlaps with the CedarLoom capability to open, watch, and fix pull requests until they are merged or handed off.",
+      "summary": "Opens, comments on and babysits GitHub pull requests, covering filing rules, prefixed agent comments, CI watching and limits on merging. Works through T3 Code tools or the gh command line.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares pull request filing, CI watching and review thread handling with the GitHub capabilities, and adds comment prefix rules and fork-specific filing steps."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -909,7 +915,7 @@
       "owner": "rohitg00",
       "repo": "pro-workflow",
       "score": 77.7,
-      "stars": 2989,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -938,13 +944,13 @@
         "worktrees"
       ],
       "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -952,8 +958,8 @@
       "name": "auto-setup",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 82.2,
-      "stars": 2989,
+      "score": 82.26,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -982,13 +988,13 @@
         "worktrees"
       ],
       "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
     },
     {
       "id": "gh.shifulegend.claude-ready.skills.claude-ready",
@@ -1021,13 +1027,13 @@
         "developer-tools"
       ],
       "summary": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
-      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.00-andruia-consultant",
@@ -1036,11 +1042,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 78.2,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1066,13 +1072,13 @@
         "skill-library"
       ],
       "summary": "Diagnoses a new or existing AI project from its files and constraints, then proposes existing skills and drafts a task list and implementation plan in Spanish. It asks the owner questions first and keeps the outputs as local markdown files.",
-      "fitReason": "Adds a project diagnosis and Spanish planning workflow that the Directory's listed capabilities do not cover, though it shares the repository setup of agent instructions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a project diagnosis and Spanish planning workflow that the Directory's listed capabilities do not cover, though it shares the repository setup of agent instructions."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.007",
@@ -1081,11 +1087,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 59.3,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -1111,13 +1117,13 @@
         "skill-library"
       ],
       "summary": "007 is a security skill for authorized targets. It covers audits, hardening, threat modeling with STRIDE and PASTA, OWASP checks, code review and incident response, and starts with read-only local analysis.",
-      "fitReason": "It shares the code review and security audit work of the CedarLoom audit and maintenance passes, but adds threat modeling, Red and Blue Team work and incident response beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the code review and security audit work of the CedarLoom audit and maintenance passes, but adds threat modeling, Red and Blue Team work and incident response beside them."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.10-andruia-skill-smith",
@@ -1126,11 +1132,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 77.61,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1156,13 +1162,13 @@
         "skill-library"
       ],
       "summary": "Guides the creation or improvement of a skill by defining its inputs and outputs, drafting its instruction file with examples and limits, running the repository checks and preparing a pull request.",
-      "fitReason": "It shares the pull request preparation and repository checks with the Directory's capabilities for opening pull requests and setting up repositories, but adds the drafting of skill instruction files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the pull request preparation and repository checks with the Directory's capabilities for opening pull requests and setting up repositories, but adds the drafting of skill instruction files."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.bash-linux",
@@ -1171,11 +1177,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 86.87,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1201,13 +1207,13 @@
         "skill-library"
       ],
       "summary": "Bash and Linux terminal reference covering command chaining, file and process tasks, text processing, environment variables, network commands, script templates and error handling.",
-      "fitReason": "Adds shell command reference patterns for macOS and Linux, a scope the plugin does not cover, while the plugin's own rules govern how sessions and changes are handled.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds shell command reference patterns for macOS and Linux, a scope the plugin does not cover, while the plugin's own rules govern how sessions and changes are handled."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -1216,7 +1222,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 73.26,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1242,13 +1248,13 @@
         "skills"
       ],
       "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -1257,7 +1263,7 @@
       "owner": "timescale",
       "repo": "pg-aiguide",
       "score": 74,
-      "stars": 1895,
+      "stars": 1896,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1283,13 +1289,13 @@
         "skills"
       ],
       "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
     },
     {
       "id": "gh.uizze.uizze.skills.anti-ui-slop",
@@ -1298,7 +1304,7 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 72.85,
-      "stars": 407,
+      "stars": 409,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1328,13 +1334,13 @@
         "web-design"
       ],
       "summary": "Guides coding agents to build product-specific web and iOS interfaces by grounding them in real screens, defining a design contract, covering required states and running a counted finish check before shipping.",
-      "fitReason": "shares the fresh-context review of a change and the pre-ship checks, but adds design-specific screen research and UI state rules beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "shares the fresh-context review of a change and the pre-ship checks, but adds design-specific screen research and UI state rules beside them."
     },
     {
       "id": "gh.uizze.uizze.skills.image-to-ui",
@@ -1343,7 +1349,7 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 70.93,
-      "stars": 407,
+      "stars": 409,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1373,14 +1379,14 @@
         "web-design"
       ],
       "summary": "Recreates a screenshot, mockup or image as a one to one interface build in the project's own stack. It renders the result at the same viewport, compares it with the reference and fixes visible differences.",
-      "installs": 153354,
-      "fitReason": "Adds a visual build and render compare step for matching a reference image, which the working rules and the build, review and fix flow do not cover.",
+      "installs": 153373,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a visual build and render compare step for matching a reference image, which the working rules and the build, review and fix flow do not cover."
     },
     {
       "id": "gh.uizze.uizze.skills.uizze-ui",
@@ -1389,7 +1395,7 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 76.31,
-      "stars": 407,
+      "stars": 409,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1419,14 +1425,14 @@
         "web-design"
       ],
       "summary": "UIZZE UI skill that builds or improves screens using the project's own code and assets, and can pull design systems, app examples, licensed fonts and icons from the Uizze service when available.",
-      "installs": 408854,
-      "fitReason": "Adds design-focused UI and UX work with reference libraries and licensed assets, beside the session rules and review flow rather than replacing them.",
+      "installs": 408875,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design-focused UI and UX work with reference libraries and licensed assets, beside the session rules and review flow rather than replacing them."
     }
   ]
 }

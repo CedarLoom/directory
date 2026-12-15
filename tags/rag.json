@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.mem0ai.mem0",
@@ -8,7 +8,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 72.73,
-      "stars": 70487,
+      "stars": 70537,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -31,11 +31,11 @@
         "rag",
         "state-management"
       ],
-      "summary": "Mem0 provides a persistent memory layer for AI agents and applications to retain user preferences and session state across interactions. It enables context-aware behavior by storing and retrieving structured information about users and entities.",
-      "fitReason": "This plugin adds external persistent storage capabilities for agent memory that can be integrated into existing development workflows.",
+      "summary": "Adds a persistent memory layer to AI assistants and agents, so they keep user preferences and past context across sessions. It is offered as a Python and Node library, a self-hosted server, a cloud service and a CLI.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "It shares no capability with CedarLoom, which manages coding sessions, change risk and GitHub workflows, and it adds persistent memory storage and retrieval for agents beside them."
     },
     {
       "id": "gh.thedotmack.claude-mem",
@@ -44,11 +44,11 @@
       "owner": "thedotmack",
       "repo": "claude-mem",
       "score": 64,
-      "stars": 122909,
+      "stars": 123021,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:54Z",
+      "pushedAt": "2026-12-15T21:31:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -73,12 +73,13 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Claude-Mem provides persistent memory for Claude Code sessions by summarizing tool usage and agent activity for retrieval in later interactions.",
-      "fitReason": "It adds a storage and recall system that maintains project knowledge across separate agent sessions.",
+      "summary": "claude-mem is a persistent memory plugin that captures what an agent does in each session, compresses it with AI and injects relevant context into later sessions across several coding agents. It also offers search tools and a web viewer for past observations.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds session-start context injection and memory search, which overlaps with the plugin's session rule injection, though claude-mem stores and compresses past tool activity rather than working rules."
     },
     {
       "id": "gh.cherryhq.cherry-studio._2eagents.skills.agent-notes",
@@ -87,11 +88,11 @@
       "owner": "CherryHQ",
       "repo": "cherry-studio",
       "score": 77,
-      "stars": 54424,
+      "stars": 54452,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:55Z",
+      "pushedAt": "2026-12-15T22:00:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -110,13 +111,13 @@
         "rag"
       ],
       "summary": "Guides agents on when a Cherry Studio change needs an Agent Note, how to write and stack Specs, and how to move notes between proposed, implemented and rejected states.",
-      "fitReason": "Adds a repository-specific decision record and Spec workflow that sits beside CedarLoom's change classification and pull request handling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a repository-specific decision record and Spec workflow that sits beside CedarLoom's change classification and pull request handling."
     },
     {
       "id": "gh.cherryhq.cherry-studio._2eagents.skills.cherry-electron-dev",
@@ -125,11 +126,11 @@
       "owner": "CherryHQ",
       "repo": "cherry-studio",
       "score": 77,
-      "stars": 54424,
+      "stars": 54452,
       "licenseClass": "copyleft",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:55Z",
+      "pushedAt": "2026-12-15T22:00:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -148,13 +149,13 @@
         "rag"
       ],
       "summary": "cherry-electron-dev guides development, fixing, profiling and PR testing inside a tracked Cherry Studio Electron instance, with a test report and managed instance lifetime.",
-      "fitReason": "Shares the PR review and testing, GitHub pull request handling and per-task worktree workflow of CedarLoom, and adds Electron runtime control, DevTools profiling and UI capture beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the PR review and testing, GitHub pull request handling and per-task worktree workflow of CedarLoom, and adds Electron runtime control, DevTools profiling and UI capture beside them."
     },
     {
       "id": "gh.cherryhq.cherry-studio._2eagents.skills.cherry-regression-test",
@@ -163,11 +164,11 @@
       "owner": "CherryHQ",
       "repo": "cherry-studio",
       "score": 83,
-      "stars": 54424,
+      "stars": 54452,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:55Z",
+      "pushedAt": "2026-12-15T22:00:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -186,13 +187,13 @@
         "rag"
       ],
       "summary": "Runs Cherry Studio end-to-end regression tests through a repository-owned Playwright workflow on GitHub-hosted macOS and Windows runners. It covers critical product paths such as chat, agents, MCP, knowledge bases and code tools, using one driver-owned Electron process per platform.",
-      "fitReason": "It runs deterministic system tests for one product in CI, which the plugin's classification, build and review flow does not provide, and it does not add any agent loop.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs deterministic system tests for one product in CI, which the plugin's classification, build and review flow does not provide, and it does not add any agent loop."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix",
@@ -200,8 +201,8 @@
       "name": "cix",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 67.91,
-      "stars": 31,
+      "score": 67.95,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -231,13 +232,13 @@
         "vector-search"
       ],
       "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -245,8 +246,8 @@
       "name": "cix-workspace",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 63.51,
-      "stars": 31,
+      "score": 63.55,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -276,13 +277,13 @@
         "vector-search"
       ],
       "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0",
@@ -291,7 +292,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 81.6,
-      "stars": 70487,
+      "stars": 70537,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -315,13 +316,13 @@
         "state-management"
       ],
       "summary": "Gives apps a persistent memory layer through the Mem0 Platform SDK and open-source Memory class, so they can store, search, update and delete user memories.",
-      "fitReason": "Supplies a memory store for the apps a session builds, beside the working rules, change flow and repository tools this plugin provides.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Supplies a memory store for the apps a session builds, beside the working rules, change flow and repository tools this plugin provides."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0-cli",
@@ -330,7 +331,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 80.67,
-      "stars": 70487,
+      "stars": 70537,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -354,13 +355,13 @@
         "state-management"
       ],
       "summary": "Mem0 CLI is a skill for running Mem0 memory operations from a terminal, covering adding, searching, listing, updating and deleting memories through the mem0 command.",
-      "fitReason": "It sits beside the Directory's memory-related capabilities by giving terminal and agent access to a memory platform, adding a separate CLI interface to memory operations.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It sits beside the Directory's memory-related capabilities by giving terminal and agent access to a memory platform, adding a separate CLI interface to memory operations."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0-integrate",
@@ -369,7 +370,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 74,
-      "stars": 70487,
+      "stars": 70537,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -393,13 +394,13 @@
         "state-management"
       ],
       "summary": "Guides adding Mem0 memory to an existing backend repository through a test-first pipeline that writes failing tests before any code. It produces a feature branch and artifacts for a paired verification skill.",
-      "fitReason": "Shares the branch based build and test flow and the repository setup work, but adds Mem0 specific integration rules, backend gating and delegation to published Mem0 skills.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the branch based build and test flow and the repository setup work, but adds Mem0 specific integration rules, backend gating and delegation to published Mem0 skills."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0-test-integration",
@@ -408,7 +409,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 72.04,
-      "stars": 70487,
+      "stars": 70537,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -432,13 +433,13 @@
         "state-management"
       ],
       "summary": "mem0-test-integration is a skill that verifies a Mem0 integration made by a companion integrate skill. It installs dependencies, runs static checks and the repo's test suite in two passes, then runs a real smoke test against an API key and produces a scorecard.",
-      "fitReason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output."
     },
     {
       "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
@@ -446,12 +447,12 @@
       "name": "community-sweep",
       "owner": "thedotmack",
       "repo": "claude-mem",
-      "score": 83.77,
-      "stars": 122909,
+      "score": 83.8,
+      "stars": 123021,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:54Z",
+      "pushedAt": "2026-12-15T21:31:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -476,14 +477,14 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Community-sweep manages open pull requests and issues by triaging them against a set of merge rules, finishing partial work, and attributing contributions to the original authors.",
-      "fitReason": "This skill automates the end-to-end processing and merging of community contributions to maintain project momentum.",
+      "summary": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
     },
     {
       "id": "gh.virgiliojr94.book-to-skill",
@@ -492,7 +493,7 @@
       "owner": "virgiliojr94",
       "repo": "book-to-skill",
       "score": 72.07,
-      "stars": 40343,
+      "stars": 40395,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -515,13 +516,13 @@
         "study-tools"
       ],
       "summary": "Converts books and local documents into structured agent skills holding frameworks, principles, techniques and anti-patterns. It can also search and read books remotely through an MCP book server.",
-      "fitReason": "It turns written books into reusable agent skills, which none of the listed working rules, review, repository setup or watcher capabilities do.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It turns written books into reusable agent skills, which none of the listed working rules, review, repository setup or watcher capabilities do."
     }
   ]
 }

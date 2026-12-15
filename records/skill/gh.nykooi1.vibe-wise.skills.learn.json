@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.nykooi1.vibe-wise.skills.learn",
   "name": "learn",
   "links": {
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "stars": 4500,
-    "starTrend": 0.03,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 180,
     "sentiment": 0.6,
@@ -71,7 +71,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 61.95,
     "parts": [
@@ -178,7 +178,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -187,17 +187,17 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
           "points": 12.5,
           "max": 25
         },
         {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -213,7 +213,7 @@
     "sourceHash": "87521b1bda70da871d60ef498daa137eb42dfb847f8181d02a209b0a8841500c",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "eefb53df406ab89e31444684ff32c1df205221f8",
   "instructionHash": "64814b2c34da87d5641afe2102ef3fbc0898e578964a3e645dd6fb6b6de6bdbe",
   "kind": "skill",
@@ -290,24 +290,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:47:53.385Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.547Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain instructions without capitals or role-play, but it adds many tool-handling workarounds, such as avoiding cat and ls and separating guide reads from state checks, that current models rarely need."
+        "reason": "Mostly free of dated habits, but it adds heavy hedging about shell checks and tool calls that current models rarely need. Its rules are long and procedural."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The learner-control rules, the build-request loop, and the activate-or-resume behavior agree with each other and with the description."
+        "answer": "partly",
+        "reason": "The description names Claude only, while the body also covers Codex. Keeping guidance minimal sits a little awkwardly with explaining concepts as needed."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The core workflow is useful, but the state lookup, symlink, and shell-check minutiae are long and could move to a separate file read only when needed."
+        "answer": "no",
+        "reason": "Much of the context goes to filesystem search rules, tool-call handling and state-location edge cases. Those details could sit in a separate file read only when needed."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "It is user-invoked for a specific learner-led workflow where the agent owns no design decisions, which an agent would not apply by default."
+        "answer": "partly",
+        "reason": "The description names a mode rather than the tasks that would trigger it. The learner-led loop adds a real procedure, but the trigger wording is thin."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.morluto.rea._2eagents.skills.reverse-engineer-anything",
   "name": "reverse-engineer-anything",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:19:13Z",
+    "pushedAt": "2026-12-15T22:06:24Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "8484551fbb1d00cafe77460425f727d003ccb4d3"
+    "headSha": "6b57f9db6fe5759f647cffbe530482c48df1c6f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "itemLastCommit": "2026-12-14",
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends the agent capabilities to inspect compiled or obfuscated code and artifacts that lie outside the standard source code."
+    "reason": "It adds binary, firmware and decompilation analysis that the listed capabilities do not cover, though it shares the agent-rule and repository tooling context."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 62.91,
     "parts": [
@@ -203,7 +203,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -212,7 +212,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -232,14 +232,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides tools for reverse engineering native, managed, and web applications by analyzing binaries, packages, and runtime evidence.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reverse engineers native, managed, Electron and JavaScript, packaged, firmware and browser targets with the REA tool, and builds agent environments of web applications and Linux desktop apps. Use it when a claim needs shipped binaries or runtime evidence rather than source code.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "242bee8d26f83ff5ce22fc2e8cfa15bdeabfc5f31d2e7336f936d1aa8e770723",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "8484551fbb1d00cafe77460425f727d003ccb4d3",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "6b57f9db6fe5759f647cffbe530482c48df1c6f8",
   "sinceLastRating": {
     "commit": "b8c17aa8f9dad688834ac86a14d4e249c3afc201",
     "newAuthors": 1,
@@ -556,7 +556,7 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/reverse-engineer-anything",
-    "commit": "8484551fbb1d00cafe77460425f727d003ccb4d3"
+    "commit": "6b57f9db6fe5759f647cffbe530482c48df1c6f8"
   },
   "flagLines": [
     {
@@ -571,51 +571,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It specifies that it is for investigations requiring analysis of shipped binaries or packages rather than typical source repositories."
+        "reason": "The text says to use it when a claim depends on shipped binaries, decompilation or requested runtime evidence, and to skip ordinary source repository analysis."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides clear procedures for connecting to services, handling binary targets, and managing registration issues."
+        "reason": "The text gives a routing order by target type, then connection, recovery and analysis steps to follow in sequence."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes code snippets for executing analysis on JavaScript applications and describes workflows for specific package types."
+        "answer": "partly",
+        "reason": "It includes one command for a JavaScript tree with paths, but gives no examples for the other target types."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explains that it cannot install external prerequisites and warns about interpreting instructions found within target data."
+        "reason": "It states that installing the skill adds only instructions, that setup never installs certain engines, and that target content is treated as data."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires access only to specific analysis tools registered via its service or through direct CLI execution on target paths."
+        "answer": "partly",
+        "reason": "It asks for MCP registration, package runs and setup changes beyond reading the target, though it asks for the owner's approval first."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:47.298Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.505Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text gives plain procedural guidance without capitalized commands, threats, role-play preambles or step-by-step crutches. It reads as written for current models."
+        "reason": "Written in plain imperative style with no role-play preamble or dated crutches. Its few firm prohibitions are scope rules rather than shouting or threats."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "Routing, setup and evidence rules agree with each other and with the description. The only friction is a minor formatting duplication of release markers."
+        "answer": "partly",
+        "reason": "The routing is mostly coherent, with a clear split between target-free and active-target tools. Some passages give overlapping or differing guidance on diagnostics and on which tool to start with."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The body is very long and packs in dozens of tool routes, format notes and inline links. Much of that per-format detail belongs in separate reference files read only when needed."
+        "reason": "Much of the text is a long catalogue of formats, tools and links that could move to separate reference files. Repeated recovery notes add bulk to every load."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as decompiling code, explaining features, comparing versions and building agent environments. It adds REA-specific routing and evidence procedures an agent would not apply as well unaided."
+        "reason": "The description names concrete triggers such as APK, firmware, ASAR and captures that a task would match. The body adds a specific routing map and workflow rules an agent would not apply as well unaided."
       }
     }
   }

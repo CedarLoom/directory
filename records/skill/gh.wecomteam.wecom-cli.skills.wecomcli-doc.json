@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.wecomteam.wecom-cli.skills.wecomcli-doc",
   "name": "wecomcli-doc",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T03:25:03Z",
+    "pushedAt": "2026-12-15T04:16:56Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "53445acfa1e3938658e57de9bd42101932c3c04f"
+    "headSha": "e65c6a09421a5c24d6d539f104c5ea08c229d44f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/89206810?v=4",
   "itemLastCommit": "2026-12-11",
@@ -70,7 +70,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 70.96,
     "parts": [
@@ -177,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -186,7 +186,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -212,8 +212,8 @@
     "sourceHash": "1c0cf8d56b8170f88eac413ee1365f0e424c62a16855f58dc0e6e4ead18328b6",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "8b5c5505f6665c2226a9e4d9d4c084f45d1cac79d27a240b2f01271ba4c1de86",
   "kind": "skill",
   "frontmatterFields": [
@@ -278,7 +278,7 @@
   "copyFrom": {
     "repository": "wecomteam/wecom-cli",
     "path": "skills/wecomcli-doc",
-    "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
+    "commit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f"
   },
   "flagLines": [],
   "review": {
@@ -309,24 +309,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:49:36.260Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.550Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Relies on repeated mandatory and forbidden wording plus bold priority flags such as must read first and highest priority, which current models do not need. Plain guidance would do."
+        "reason": "Relies on repeated mandatory and prohibition wording in a dense rule list. Current models need far fewer such emphatic rules."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The description, scope, routing rules and routing table agree on which tasks go to this skill and which go to the smartpage or manage skills. No instruction conflicts with another."
+        "answer": "partly",
+        "reason": "Routing bare document requests to the smartpage skill conflicts with the Word keyword and local Word file routes listed here. Otherwise the parts agree."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Routing rules are stated in the description, the scope section, a confusion section and the table, which is repetitive. The docid and dependency sections are useful but add length."
+        "reason": "Routing tables and long rule lists are useful but some rules repeat across sections, such as the docid priority and routing notes. Some detail could move to separate files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases and file types, and the skill adds specific routing and docid extraction procedures. An agent would not reliably apply these without it."
+        "reason": "Gives platform specific routing between sibling skills and docid extraction rules that an agent would not know. The description lists concrete trigger phrases and link patterns a task would match."
       }
     }
   }

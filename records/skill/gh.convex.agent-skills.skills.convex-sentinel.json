@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-sentinel",
   "name": "convex-sentinel",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-04",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It integrates with system monitoring and automated maintenance workflows by managing error data and initiating fixes for identified issues."
+    "reason": "It adds production error capture inside a Convex deployment, which CedarLoom does not cover, though its triage hands fixes to a pull request flow like CedarLoom's."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 60.5,
+    "total": 60.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill configures error monitoring within a Convex deployment to capture production failures, redact sensitive data, and trigger automated triage or fix workflows.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Sets up Sentinel to capture production errors from server functions and client crashes into a table in your own Convex deployment, with redaction at write time and an optional cron that triages recurring errors.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "df16c66a5fca5ca1d359467723c6219f595179397b988c6da34d5c6cdf0d741b",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "988aec4fbfbee8084323dd18067cec4c9fa8091f5adc7c79cb586ea309872290",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-sentinel",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it describes using this when monitoring production errors and automating fixes in Convex applications."
+        "reason": "The skill states it is for capturing production errors in a user's own Convex deployment, and it names the setup conditions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a clear workflow involving installation, client setup, redaction, and error monitoring configuration."
+        "reason": "It gives a five-step workflow covering installation, client wiring, redaction, reading errors and an optional self-healing cron."
       },
       "examples": {
         "answer": "no",
-        "reason": "it lacks specific code examples for the React error boundary or the self-healing cron configuration."
+        "reason": "It includes no worked examples, only commands, component names and rules."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it mentions volume and cost controls as well as the requirement for a deployed cloud application."
+        "reason": "It states rules on redaction, data residency, sampling and cost, and notes that capturing production errors needs a deployed cloud app."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads data through the Convex CLI and may hand fixes to ai-runner to open pull requests, which goes beyond reading errors alone."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it only requires access to the Convex deployment to write and read the error logs it creates."
+        "reason": "The text has no capitalised shouting, role-play preamble or dated model habits. It is a plain procedure for setting up a component."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description says only to set up capture, while the workflow adds an optional self-healing cron that opens fix PRs. The rule that data never leaves the deployment sits oddly beside handing errors to an external runner."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The text is short and mostly procedural. The generated-file comment is housekeeping the agent does not need, and the rules repeat the redaction point made in the workflow."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the setup task, but it is vague about when to trigger it. The steps mostly restate the component's documented install and wiring rather than adding a non-obvious procedure."
       }
     }
   }

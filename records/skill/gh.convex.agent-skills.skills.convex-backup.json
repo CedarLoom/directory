@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-backup",
   "name": "convex-backup",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a dedicated recovery and testing workflow that goes beyond the repository maintenance capabilities."
+    "reason": "Adds Convex backup and restore testing beside the repository setup and deploy work, without overlapping any listed capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This tool automates Convex database backups and performs restoration drills by importing snapshots into temporary preview environments to confirm data integrity.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Sets up scheduled Convex database backups and runs a restore drill that restores a snapshot into a throwaway preview and checks row counts, with a gated recovery runbook for production.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "cc6618e956572a5e30d205a827334d577406c63755a88a4d901781f2f5c8bf5e",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "979e7fd933b0b0a63e937a97fb8c99cc841383cfa5596f11f3cb7bf1ddb1205e",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-backup",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using the skill to set up regular snapshots and prove recovery via automated restoration drills."
+        "reason": "The description and rules state it covers setting up backups and running a restore drill before a real disaster."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure involving deployment guarding, snapshot exporting, scheduling, restore drills, and reporting."
+        "reason": "A numbered workflow runs from the deployment guard through the export, schedule, restore drill and report."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It lists specific commands for exporting data and deploying and importing snapshots for the recovery drill."
+        "answer": "partly",
+        "reason": "It gives exact commands for export, preview creation, import and checks but no worked example run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states risks such as handling sensitive data and reminds the user to delete local copies and never commit them to version control."
+        "reason": "Rules bar restoring into production, call a zero-row restore a failure, require sensitive copies be deleted and note a paid-tier key requirement."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs deploy keys, CI or cron access and a production import command, so the runbook reaches beyond the drill itself."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text leans on capitalised emphasis such as RESTORE DRILL and ACTUALLY, plus repeated always and never style rules. It otherwise avoids role-play and dated model-era crutches."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "It uses standard commands for Convex operations and does not request excessive or unnecessary permissions."
+        "reason": "The fallback to a dev deployment matches the rule that restore targets must be throwaway previews or dev. The export, schedule and runbook steps agree with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The Rules section restates points already made in the workflow, such as the throwaway target and the loud failure. The intro paragraph also repeats the purpose of the drill."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as setting up backups and running a restore drill that a user would phrase. The Convex specific drill procedure adds steps an agent would not apply as well unaided."
       }
     }
   }

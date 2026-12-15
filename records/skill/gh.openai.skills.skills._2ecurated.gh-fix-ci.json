@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openai.skills.skills._2ecurated.gh-fix-ci",
   "name": "gh-fix-ci",
   "links": {
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It performs the same check and fix functions for pull requests as the main plugin but specifically targets failure logs from GitHub Actions."
+    "reason": "Shares the failing-check fixing flow with CedarLoom's pull request handling, but adds an explicit approval gate before any change and reports external checks only by link."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.14,
     "parts": [
@@ -172,20 +172,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill automates the inspection and resolution of failing GitHub Actions checks for pull requests.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Inspects failing GitHub Actions checks on a pull request with the gh CLI, summarizes the log failures, then drafts a fix plan and implements it only after explicit approval. Other providers are only reported by link.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "29d67e53f1c252a286dc880a7a07c77deefaacabee8db6f3f9921651b773be1d",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "b39d531dcf49c92fb5be319eca85bf6437d01346506947e59c030155c6cdf1bc",
   "kind": "skill",
@@ -234,28 +259,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it should be used when a user asks to debug or fix failing GitHub Actions checks on a pull request."
+        "reason": "Its description names the trigger, debugging or fixing failing GitHub pull request checks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure involving authentication checks, inspection of logs, plan creation and implementation."
+        "reason": "The workflow gives numbered steps from verifying authentication through to rechecking the pull request status."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes examples for calling the bundled inspection script and interacting with the tool."
+        "reason": "It includes sample invocations of its bundled inspection script with different options."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It defines limits by excluding external providers like Buildkite and requiring manual approval before implementation."
+        "reason": "It limits scope to GitHub Actions, leaves other providers out, requires authentication and waits for approval before implementing."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the gh CLI with repository and workflow scopes plus script execution, and implementing fixes needs write access beyond inspection alone."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.529Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It uses standard GitHub CLI tools and a helper script to perform only the tasks necessary for its scope."
+        "reason": "The text uses plain procedural wording with no role-play preamble, threats or capitalised commands. It contains no workarounds aimed at older model limits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The overview and workflow both require explicit approval before implementing, matching the description. However the plan step relies on a create-plan skill while the overview allows an inline plan, and the title differs from the name."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The script usage is repeated in the quick start, the workflow and the bundled resources sections. The manual fallback commands and scope notes add length that could sit in a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names failing GitHub PR checks and debugging or fixing them, which a task would match. It adds a concrete gh and log-fetching procedure plus scoping rules for external providers, which an agent would not apply the same way unaided."
       }
     }
   }

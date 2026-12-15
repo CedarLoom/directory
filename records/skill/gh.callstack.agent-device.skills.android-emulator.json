@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.callstack.agent-device.skills.android-emulator",
   "name": "android-emulator",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:29:27Z",
+    "pushedAt": "2026-12-15T22:03:06Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.22.4",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "headSha": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-10",
@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 5700,
-    "starTrend": 0.01,
+    "stars": 5800,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 460,
     "sentiment": 0.9,
@@ -86,14 +86,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers app testing on a virtual device, which none of the CedarLoom capabilities address."
+    "reason": "Adds Android emulator app driving, which none of the CedarLoom capabilities cover, while its validation help touches the owner's build and review flow only loosely."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.81,
+    "total": 72.84,
     "parts": [
       {
         "signal": "installs",
@@ -102,7 +102,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.17,
+        "points": 9.2,
         "max": 10
       },
       {
@@ -198,7 +198,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -224,18 +224,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Drives an Android emulator through the agent-device command line to launch an app, inspect its live interface, tap, type and scroll, collect failure evidence and check code changes.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "926040876622595becdee1d4452cf66fd0b6d1ba90e9a3dc7fb4bf17908b6535",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "text": "Guides an agent through launching, inspecting, tapping, typing, scrolling and debugging native, React Native, Expo or Flutter apps on an Android emulator with the separately installed agent-device tool, then closing the emulator according to who started it.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "17b60262deac4a8ec1423669e6fb983b6ecd87a1f133409df914b1e6da6088b9",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6bbe304bbb0bece034bfee102b273b724db2ade1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
   "instructionHash": "501a04de963b8d9a22acb9ef11c20985acbee2103bb91fb2628597402b8fb7a2",
   "kind": "skill",
   "frontmatterFields": [
@@ -314,7 +313,7 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/android-emulator",
-    "commit": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "flagLines": [
     {
@@ -324,51 +323,51 @@
     }
   ],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists launching apps, inspecting the interface, validating changes and reproducing workflows on Android."
+        "reason": "The description and opening steps state clearly when to launch an app, inspect UI, validate a change or collect failure evidence on an emulator."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives an open then close routine and points to help topics, but no longer procedure."
+        "reason": "It gives an ordered open, snapshot and close sequence, but the middle of the workflow is left to the agent and the help topics."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the open and help commands, but no sample session."
+        "reason": "It shows concrete command lines for opening an app and for the help topics, but no worked end-to-end session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says installation is the user's step, not to be run by the agent, and what to do when the tool is missing."
+        "reason": "It names its limits clearly, including user-owned installation, no autonomous upgrades, daemon policy denials and the rule that plain close leaves externally started emulators running."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses one command line tool and tells the agent not to install or upgrade it on its own."
+        "reason": "It needs only shell access to the agent-device command, and it forbids autonomous installs and substitute package runners, which keeps access to what the task requires."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:46:41.760Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.543Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative steps with no capitals, repeated MUST or NEVER, threats, role-play preamble or step-by-step crutches. It reads as written for current models."
+        "reason": "The text uses plain imperative guidance without capitals, repeated MUST or NEVER, role-play or step-by-step crutches. It avoids outdated model-era habits."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The install, startup, help-probe and close rules agree with each other. The close paragraph is dense but does not contradict itself."
+        "answer": "partly",
+        "reason": "It says plain close leaves a running emulator alone but also says to inspect a warning for the emulator that stays running. The close behavior is described in one dense paragraph that could confuse an agent."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The help-topic list and the core open and close steps earn their place. The close-behavior paragraph is wordy and could be trimmed or moved to a reference file."
+        "reason": "The install and close guidance is useful, but the help topic list and close policy details could live in separate files. The body is compact overall."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete tasks like launching an app, tapping, and reproducing a workflow on an Android virtual device. It adds specific CLI behavior such as explicit Android targeting and emulator ownership on close that an agent would not know otherwise."
+        "reason": "The description names concrete tasks like launching an app, tapping, scrolling and collecting failure evidence on an Android virtual device. It adds specific CLI commands and flags an agent would not know otherwise."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.penglonghuang.chinese-novelist-skill",
   "name": "chinese-novelist",
   "links": {
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 6300,
-    "starTrend": 0.03,
+    "stars": 6400,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 860,
-    "sentiment": 0.55,
+    "adoption": 870,
+    "sentiment": 0.65,
     "release": true,
     "nameValid": true,
     "descriptionLength": 75,
@@ -88,9 +88,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.03,
+    "total": 80.05,
     "parts": [
       {
         "signal": "installs",
@@ -99,7 +99,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -195,11 +195,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -230,7 +230,7 @@
     "sourceHash": "8620acecac0a2053091909dc2b1c39caef3223a3d0a94d1a03f56d088691ce4c",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "15b6100ceb38b0cda3c0b8fc8934fa68da520cc7",
   "instructionHash": "e569829979c6936a0dbe2c6c5752fdf1bad0670727e568945ddf9fb238544d8b",
   "kind": "skill",
@@ -301,23 +301,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:52.239Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.542Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "no",
+        "reason": "Relies on repeated must and forbidden wording plus urgent framing such as a crazy creation phase and a no-confirm rule. This emphatic style suits older models rather than current ones."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Phase two requires user confirmation while phase three forbids any confirmation, and the workbench is said to start only on request yet also automatically during creation. These overlap in ways that could confuse the agent."
+        "reason": "The planning phase asks the user to confirm while the writing phase forbids any confirmation, which is ordered but stated in absolute terms. Agent Teams is listed as a mode while the parallel mode is also called optional."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The main body is mostly a lean index pointing to flow files, which is good. However the workbench startup command is repeated in two sections and the feature list restates later phases."
+        "reason": "Most sections point to separate flow files, which keeps the main text lean. However the workbench launch and auto-start rules are repeated across the phase zero and phase three sections."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete Chinese novel writing triggers such as continuing an unfinished project and long serialized chapters. The phased workflow, resume logic and validation loop add procedure an agent would not apply on its own."
+        "reason": "The description names concrete novel writing tasks such as chapters, serial plots and continuing unfinished projects that a task would match. It adds a specific multi-phase workflow with a planning file and validation loop that an agent would not apply the same way unaided."
       }
     }
   }

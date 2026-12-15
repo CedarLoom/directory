@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coursera.skills.skills.learn-with-coursera",
   "name": "learn-with-coursera",
   "links": {
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 47.5,
     "parts": [
@@ -179,7 +179,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -188,12 +188,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -217,7 +217,7 @@
     "sourceHash": "eaffb65aceeca7df358282d23e999fb8f410934ac9c6c074a1db94652664a691",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ac28fd6ebf8584e3ee196159bd6d4514fa07de0f",
   "instructionHash": "17fa33fff77d58958a7e414be15bd5a1c91c1457b1fb12968b6533f5fd383547",
   "kind": "skill",
@@ -261,24 +261,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:01:16.273Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.581Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain direct instructions with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It assumes nothing about past model limits."
+        "reason": "Written in plain prose without capitals, repeated MUST rules, role-play preambles or outdated model workarounds. The fixed three-question flow is a design choice rather than a crutch."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The pipeline, routing table and tools reference name the same tools for the same steps. The description matches the three-question flow and the path finder closing."
+        "answer": "partly",
+        "reason": "Mostly aligned with the description, but the roleplay path adds AskUserQuestion prompts beyond the promised exactly 3 questions. The routing and step tables otherwise agree with each other."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The mapping of modalities to Coursera tools is repeated in three separate tables. The step files are referenced but the main file still carries duplicated summary material."
+        "answer": "no",
+        "reason": "Trigger examples appear in both the description and the body, and the tool tables repeat the pipeline content. Much of this could be trimmed or moved to separate files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete phrases a learner would say, such as teach me or prepare for an interview. It routes to specific catalog tools and a fixed diagnose-deliver-path procedure an agent would not follow by default."
+        "reason": "The description lists concrete phrases a learner would say, and the body gives clear routing to specific Coursera tools. An agent would not know this catalog workflow without the skill."
       }
     }
   }

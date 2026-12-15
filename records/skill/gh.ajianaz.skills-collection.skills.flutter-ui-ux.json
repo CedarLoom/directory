@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.ajianaz.skills-collection.skills.flutter-ui-ux",
   "name": "flutter-ui-ux",
   "links": {
@@ -61,12 +61,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds specialized development workflows and patterns for Flutter widget architecture, theme design, and animation performance."
+    "reason": "Adds Flutter specific widget, animation, theme and accessibility guidance beside the workflow, review and GitHub capabilities, which do not cover app UI design."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 61.78,
     "parts": [
@@ -170,20 +170,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill assists in building responsive and animated Flutter mobile application interfaces.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides Flutter UI and UX work with widget composition, responsive layouts, animations, custom themes, accessibility and performance tips for building mobile screens and components.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "4ad6126de53ce586d9d79a02cfc07675ff285438332542953bad3d1b36514694",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "f1d8f59331cdc81888fc730a04366370ece51361",
   "instructionHash": "af07bd1a91f95e782801f76b064381d604aeeb47c036e230c2946a7e578b4c88",
   "kind": "skill",
@@ -224,5 +249,54 @@
     "path": "skills/flutter-ui-ux",
     "commit": "f1d8f59331cdc81888fc730a04366370ece51361"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers and lists the situations in which the skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It sets out five sequential phases, each with numbered actions to follow."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes Dart code samples for widgets, animations, themed buttons and responsive cards."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits, risks or cases where the guidance does not apply."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tools and gives only written guidance for the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.580Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text is plain guidance with no role play, threats, or outdated model workarounds. Its DO and DON'T markers and the word Always are mild and fit current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The Icon example calls itself better than the same constructor, and the accessibility snippet uses a non const icon despite the const advice. Other rules agree with each other."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Long code samples, tables and a Resources list sit in the main file where separate reference files would suit better. The closing summary line is filler that adds nothing for the agent."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description gives clear trigger phrases and tasks an agent would match. Much of the body restates general Flutter practice that a capable agent already applies well."
+      }
+    }
+  }
 }

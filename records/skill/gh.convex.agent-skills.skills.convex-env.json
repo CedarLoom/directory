@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-env",
   "name": "convex-env",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-11-18",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -65,23 +65,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a mechanism for secure secret handling within Convex that is not explicitly covered by the primary agent orchestration functions."
+    "reason": "Adds Convex specific steps for storing and reading deployment secrets, which the repository setup and agent rules capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62,
+    "total": 62.04,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -174,21 +174,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill manages the configuration and deployment of environment variables and secrets for Convex applications.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to store Convex deployment env vars and secrets, declare them in the app config, read them through the typed env export, and confirm they are set without printing their values.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "28868440a2a5f8d9522e762e167c816f366bd5338f8bacd3aca310370116eb21",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "5176ccc5dd68faf78f6e946dee526ad27096645ac35031fa9f4a2f53130a91db",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,7 +251,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-env",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -236,28 +261,50 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It states to use this skill when setting up variables or secrets for a Convex deployment."
+        "answer": "partly",
+        "reason": "The description says what the skill sets up but never states when to reach for it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure involving configuration declaration and command line execution."
+        "reason": "It gives five numbered steps from declaring the variable through confirming it is set."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets for defining environment variables and passing them to components."
+        "reason": "It includes the CLI set and list commands and a piped stdin example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that variables must be set per deployment and warns against hardcoding sensitive data."
+        "reason": "It states that secrets must stay out of git, that local env files do not reach Convex functions, and that each deployment needs its own value."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits interaction to the necessary command line tools for variable management."
+        "reason": "It only calls the Convex CLI commands that setting and checking variables requires."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain imperative steps without capitals-shouting, repeated MUST or NEVER, role-play or step-by-step crutches. It names no past model generations."
+      },
+      "consistent": {
+        "answer": "partly"
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Most lines carry distinct guidance. The Rules section largely repeats the workflow steps about secrets and deployments, and the generated-file comment adds little for the agent."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names setting and wiring env vars, which a matching task would use. The procedure gives project specific steps such as the component pass-through, though much of it is general Convex practice."
       }
     }
   }

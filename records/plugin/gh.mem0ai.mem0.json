@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.mem0ai.mem0",
   "name": "mem0",
   "links": {
@@ -40,26 +40,26 @@
     }
   ],
   "signals": {
-    "stars": 70000,
+    "stars": 71000,
     "starTrend": 0.02,
     "starsGained30d": 0,
-    "adoption": 8400,
+    "adoption": 8500,
     "sentiment": 0.6,
     "release": true,
     "manifestFields": 0,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 898,
     "alwaysOnComponents": 5,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.8,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.8
+    "readmeUsage": true
   },
   "flags": [
     "paid-promotion",
@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This plugin adds external persistent storage capabilities for agent memory that can be integrated into existing development workflows."
+    "reason": "It shares no capability with CedarLoom, which manages coding sessions, change risk and GitHub workflows, and it adds persistent memory storage and retrieval for agents beside them."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 72.73,
     "parts": [
@@ -181,11 +181,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 12.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -211,33 +211,33 @@
     "github"
   ],
   "summary": {
-    "text": "Mem0 provides a persistent memory layer for AI agents and applications to retain user preferences and session state across interactions. It enables context-aware behavior by storing and retrieving structured information about users and entities.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Adds a persistent memory layer to AI assistants and agents, so they keep user preferences and past context across sessions. It is offered as a Python and Node library, a self-hosted server, a cloud service and a CLI.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "28189f95ee9d2b69c76341e709a0a08158bfca3db07839a5918030b7b371796e",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:36.071Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.469Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Several files lean on capitalised MUST and NEVER rules and strict non-negotiable framing that suits older model generations. The integrate skill uses this style most heavily."
+        "answer": "no",
+        "reason": "The integrate and test skills lean on capitals and repeated rule words such as MUST, NEVER, ALL and non-negotiable. This heavy rule framing suits older models rather than current ones."
       },
       "consistent": {
         "answer": "no",
-        "reason": "The Python SDK skill says never import Memory, yet the integrate skill tells OSS Python to use Memory. The test skill also demands a fully green pre-existing suite, then lets failing files be excluded."
+        "reason": "The mem0 skill says never to import Memory, yet the integrate skill builds on the OSS Memory class. Exit codes and CI variable names also differ between the integrate and test skills."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The integrate skill is very long and repeats its principles, exit codes and artifact tables across sections. The test skill repeats similar tables and rules, which adds context cost without new information."
+        "reason": "The integrate and test skills are very long, with inline templates, prose and repeated rules that could sit in reference files. Much of their body is filler the agent rarely needs up front."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Each skill has its own trigger and scope, and the SDK, CLI and Vercel skills are clearly separate. However the eager-init rule appears in two skills, and the integrate heal loop overlaps with the test skill's verification steps."
+        "reason": "The Platform, CLI and Vercel skills each cover a distinct task. The integrate and test skills overlap, repeating checks such as the eager-init rule and sharing pipeline steps."
       }
     }
   },

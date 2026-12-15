@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.automate-me",
   "name": "automate-me",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -74,16 +74,16 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a process for synthesizing agent behavior patterns into modular skills that orchestrate other developer productivity tools."
+    "reason": "Shares the skill-authoring and prose-cleanup steps with the existing instruction setup capability, but it adds a transcript mining flow that builds a personal skill."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 83.45,
+    "total": 83.51,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill analyzes past agent conversations and user preferences to create or update a personal mode skill that governs how an agent interacts with a specific user.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "automate-me guides a user through turning their working habits into a personal '-mode' skill for agents. It mines recent agent transcripts in the current workspace, asks targeted questions, clusters the findings, drafts the skill with a skill-authoring tool, and lands it through a pull request.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "0ee10e04d7584d8b79415aaa9e2e4d5efafff9d191d4bc36898370cc7ca80242",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "545960742d3586a47e77169f791790d6d58ee48b06f9873ccc5859b8f6b61bb8",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/automate-me",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text describes clear triggers such as updating a mode skill or wanting an agent to follow specific working styles."
+        "reason": "The description names clear triggers such as 'automate me' and requests to create or update a personal mode skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text provides a six-step workflow including mining history, asking the user, and drafting the skill."
+        "reason": "It gives a numbered seven-step flow from checking for an existing skill through landing the change."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "the text gives examples of section categories and naming conventions for mode skills."
+        "answer": "partly",
+        "reason": "It gives example handles like jay-mode and priya-mode and sample wording for a good rule, but no full worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the text includes guardrails against overfitting to single conversations and warns against being overly poetic."
+        "reason": "Guardrails warn against overfitting to one conversation, inlining other skills and writing clever prose."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it sequences existing skills and asks for no extra permissions beyond what is needed to manage files and run history analysis."
+        "answer": "partly",
+        "reason": "It reads transcript folders across harness directories and opens PRs, which is broader than a drafting task strictly needs, though it is scoped to one workspace."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:26.753Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain operational steps with no all caps rules, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It has no model generation limits."
+        "reason": "Mostly written for current agents with plain imperatives and no capitals or threats. The harness path lists and step wording are tied to present tools rather than past model generations."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, the default disable-model-invocation setting, and the evaluation advice all line up with the flow. The guardrails match the steps."
+        "reason": "The steps, guardrails and description agree on the purpose and order of the mode skill flow. Only minor overlap exists between the section list and the keep sections minimal rule."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core flow earns its place, but the long per-harness lists of transcript and skill folder paths are reference material that could sit in a separate file. Some steps also repeat the same guidance."
+        "reason": "The harness directory lists in step zero and step one are long reference material that could move to a separate file. Some guardrail and evaluation text repeats points made earlier in the flow."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases like automate me and turn my preferences into a skill. It adds a specific procedure for mining workspace-scoped transcripts that an agent would not apply on its own."
+        "reason": "The description names concrete phrases a user would say and the flow adds a specific mining and clustering procedure. An agent would not reproduce that workflow as well without it."
       }
     }
   }

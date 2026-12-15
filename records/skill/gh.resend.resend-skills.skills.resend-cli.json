@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.resend.resend-skills.skills.resend-cli",
   "name": "resend-cli",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:50:50Z",
+    "pushedAt": "2026-12-15T21:17:30Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "4f0679428de07441a0a7da24f0169a5cfa60843f"
@@ -71,7 +71,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -178,7 +178,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -187,7 +187,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -213,7 +213,7 @@
     "sourceHash": "0938dddc284c31b8ece238eddb56e75a8df64e698b11b87370d0fcf61965f09d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4f0679428de07441a0a7da24f0169a5cfa60843f",
   "instructionHash": "485cde040e799882aceadccb11dc23f6569b024709b3a8ce67d895cfb5bf0b6c",
   "kind": "skill",
@@ -387,23 +387,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:01.476Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.572Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain instructions, but it leans on capitals and emphasis such as ALL and Always in the protocol and warnings. Those read as dated shouting rather than explanation."
+        "reason": "The text uses shouting caps such as ALL and heavy Always and Never emphasis. Otherwise it avoids role-play, step crutches and past model workarounds."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The flag rules, dry-run notes and common mistakes agree with each other and with the description. The only slight tension is the web login fallback against the never rely on interactive login rule."
+        "answer": "partly",
+        "reason": "The protocol says never rely on interactive login yet suggests starting an interactive web login in the background. The steps and common mistakes otherwise agree with each other."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The command table largely repeats the reference files, and the API key is declared twice in metadata and inputs. The long mistakes table and frontmatter metadata could be trimmed or moved out."
+        "reason": "Long command tables and a full list of reference files plus duplicated input and metadata blocks in the frontmatter add bulk to the context. Some of that material could move to separate files."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete tasks like shell scripts, CI pipelines and React Email previews so a matching task would trigger it. It adds gotchas such as required delete confirmations and silent failure cases a model would not know."
       }
     }
   }

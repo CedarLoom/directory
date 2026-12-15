@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude",
@@ -8,9 +8,9 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 80.54,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T04:29:51Z",
       "archived": false,
@@ -37,11 +37,12 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Dryforge is a framework that helps autonomous agents move from defined goals to completed tasks by providing a structured execution environment. It manages the transition from project planning to active development.",
-      "fitReason": "It provides a harness for autonomous agent tasks that works alongside existing project management and flow control plugins.",
+      "summary": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
     },
     {
       "id": "gh.google.elephant-goldfish-model._.egm",
@@ -50,11 +51,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 78.97,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -75,12 +76,13 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM is a plugin that assists with software design by drafting specifications and using fresh AI agents to review documents against project context. It helps identify gaps and assumptions in development plans before implementation begins.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "EGM is a plugin for coding agents that drafts software design specifications and has fresh reviewers, without the earlier conversation, examine them. The owner makes the trade-offs, approves the spec, and runs drift reports against the code.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.rjmurillo.ai-agents.src.claude",
@@ -93,7 +95,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -118,11 +120,12 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This toolkit provides various agents and workflows to assist with project management and code reviews. It includes tools for automating security checks and managing development tasks.",
-      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges.",
+      "summary": "Project-toolkit is an open source plugin for Claude Code and GitHub Copilot CLI that bundles 30 agents for planning, building, reviewing and shipping work, with review and security gates and a plugin marketplace.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.claude-code-plugin-reference",
@@ -131,11 +134,11 @@
       "owner": "athola",
       "repo": "claude-night-market",
       "score": 72.76,
-      "stars": 359,
+      "stars": 360,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:51:19Z",
+      "pushedAt": "2026-12-15T05:22:41Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -161,13 +164,13 @@
         "test-driven-development"
       ],
       "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
-      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -176,11 +179,11 @@
       "owner": "athola",
       "repo": "claude-night-market",
       "score": 77.88,
-      "stars": 359,
+      "stars": 360,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:51:19Z",
+      "pushedAt": "2026-12-15T05:22:41Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -205,14 +208,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This skill acts as a reference document for the load-bearing design decisions, architectural invariants, and known limitations of the marketplace plugin ecosystem.",
-      "fitReason": "It provides the knowledge base for developers to ensure that new code and skills adhere to the constraints required for plugin stability and compatibility.",
+      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
@@ -221,7 +224,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 71.49,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -251,13 +254,13 @@
         "spec-driven-development"
       ],
       "summary": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
-      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
@@ -266,7 +269,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 72.25,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -296,13 +299,13 @@
         "spec-driven-development"
       ],
       "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
-      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-explore",
@@ -311,11 +314,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 87.62,
-      "stars": 77076,
+      "stars": 77151,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:14Z",
+      "pushedAt": "2026-12-15T17:01:29Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -331,13 +334,13 @@
         "specification"
       ],
       "summary": "Enters an explore mode for thinking through ideas, problems and requirements in a project that uses OpenSpec. The agent may read code and run read-only commands but must not implement anything, and it offers to capture a change only after the user confirms in a separate message.",
-      "fitReason": "It adds a discussion stance for OpenSpec projects that CedarLoom does not cover, sharing only the habit of reading code before acting.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a discussion stance for OpenSpec projects that CedarLoom does not cover, sharing only the habit of reading code before acting."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-new-change",
@@ -346,11 +349,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 90.93,
-      "stars": 77076,
+      "stars": 77151,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:14Z",
+      "pushedAt": "2026-12-15T17:01:29Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -366,13 +369,13 @@
         "specification"
       ],
       "summary": "OpenSpec skill that starts a new change in its experimental artifact workflow, creating the change scaffold and showing the first artifact's template before waiting for the owner's direction. It also handles store selection and project checks.",
-      "fitReason": "Shares the change-planning and spec-driven flow with the CedarLoom planning and work-tracking capabilities, but works only as a scaffold and does not build, review or ship code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the change-planning and spec-driven flow with the CedarLoom planning and work-tracking capabilities, but works only as a scaffold and does not build, review or ship code."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-onboard",
@@ -381,11 +384,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 82.81,
-      "stars": 77076,
+      "stars": 77151,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:14Z",
+      "pushedAt": "2026-12-15T17:01:29Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -401,13 +404,13 @@
         "specification"
       ],
       "summary": "OpenSpec Onboard is a skill that guides the user through a first full spec-driven change cycle in their codebase, from picking a small task to archiving the finished change. It runs the OpenSpec CLI and works in the project with narration.",
-      "fitReason": "Shares the spec-driven change workflow of the Directory's SDD work, but adds a guided teaching walkthrough that the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the spec-driven change workflow of the Directory's SDD work, but adds a guided teaching walkthrough that the listed capabilities do not cover."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-propose",
@@ -416,11 +419,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 87.86,
-      "stars": 77076,
+      "stars": 77151,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:14Z",
+      "pushedAt": "2026-12-15T17:01:29Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -436,13 +439,13 @@
         "specification"
       ],
       "summary": "Proposes a new OpenSpec change in one step, generating a proposal, spec delta, design and task list for planning only. It edits no project code and stops before any implementation begins.",
-      "fitReason": "It adds spec-driven planning artifacts that a change flow can build on, and it does not classify risk, run reviews or open pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds spec-driven planning artifacts that a change flow can build on, and it does not classify risk, run reviews or open pull requests."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-sync-specs",
@@ -451,11 +454,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 84.86,
-      "stars": 77076,
+      "stars": 77151,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:14Z",
+      "pushedAt": "2026-12-15T17:01:29Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -471,13 +474,13 @@
         "specification"
       ],
       "summary": "Syncs delta specs from an OpenSpec change into the main specs, with the agent merging each change directly, and leaves the change unarchived. It is also triggered by the phrases openspec sync or opsx sync.",
-      "fitReason": "It covers spec syncing for OpenSpec projects, which CedarLoom does not handle, and it does not run reviews, merges or releases.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It covers spec syncing for OpenSpec projects, which CedarLoom does not handle, and it does not run reviews, merges or releases."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-verify-change",
@@ -486,11 +489,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 84.62,
-      "stars": 77076,
+      "stars": 77151,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:29:14Z",
+      "pushedAt": "2026-12-15T17:01:29Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -506,13 +509,13 @@
         "specification"
       ],
       "summary": "Verifies that an OpenSpec change's implementation matches its specs, tasks and design before the change is archived.",
-      "fitReason": "Adds a spec-driven check of completeness, correctness and coherence against change artifacts, which CedarLoom's fresh-subagent diff review does not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a spec-driven check of completeness, correctness and coherence against change artifacts, which CedarLoom's fresh-subagent diff review does not cover."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-bootstrap",
@@ -521,11 +524,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 72.17,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -547,13 +550,13 @@
         "spec-driven-development"
       ],
       "summary": "EGM bootstrap skill creates and checks README contract files across a directory tree, splitting work into leaf and parent docs with subagent workers and a user approval gate above 15 subdirectories. Its scope is documentation only and no commits.",
-      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-brainstorm",
@@ -562,11 +565,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 77.17,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -588,13 +591,13 @@
         "spec-driven-development"
       ],
       "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
-      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
@@ -607,7 +610,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -633,13 +636,13 @@
         "subagents"
       ],
       "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
-      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -652,7 +655,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 5,
       "tags": [
@@ -678,13 +681,13 @@
         "subagents"
       ],
       "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
-      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.loop-design-check",
   "name": "loop-design-check",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-09-27",
@@ -57,7 +57,7 @@
     "stepCount": 11,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 6500,
+    "installs": 6600,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill guides the structure of agent feedback mechanisms to ensure goals are machine-decidable and resilient against common runaway behaviors."
+    "reason": "It shares the independent-judge idea with the review subagent, but adds design guidance for loops rather than running one."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 88.21,
+    "total": 88.23,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.49,
+        "points": 5.51,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "The loop-design-check skill provides a framework for designing and auditing autonomous agent loops to prevent failure modes like infinite spinning or goal gaming.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides designing a goal-driven agent loop or reviewing an existing one for spinning, gaming the checker, or finishing a wrong answer. It covers machine-checkable goals, loop types, plan build judge layouts and limits on runaway runs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "feea7f716926ac7b272b2ddd93d6db0cb98995bd33c43d51e3cb8a06b51273d4",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "a7924de16d680217b7a90a645e0081f2de40af674349f9a0f621634cf23e2372",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,55 +263,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/loop-design-check",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill clearly defines scenarios for building or reviewing agent loops versus using simpler alternatives."
+        "reason": "it states clearly that it applies when designing, writing or checking an agent loop, and lists cases where it does not apply."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a five-step process for building a loop and specific check-lists for reviewing loop failure modes."
+        "reason": "it gives a five-step procedure for writing a loop and a five-row checklist for reviewing one."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it includes concrete examples of decidable goals and comparisons between loop types such as servos and regulators."
+        "answer": "partly",
+        "reason": "it gives sample goals and a thermostat analogy but no worked example of a full loop run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly notes the skill does not explain low-level loop architecture and warns against replacing human judgment."
+        "reason": "it names when not to use it and says it does not cover loop mechanism, which lives in other skills."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill documentation focuses on design logic and requires no specific tool permissions to implement."
+        "reason": "the shown text and frontmatter request no tool access, and its task is design and review only."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:18.953Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.508Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain guidance without role-play or step-by-step crutches, but it leans on bold emphasis, repeated must and iron-rule framing, and assumptions about machine weaknesses such as a loop that will not stop to ask."
+        "reason": "Mostly written as reasoning rather than commands, but it leans on capitalised emphasis such as NOT and bold warnings, plus a feed-forward premise about models. Those habits are dated for current models."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The core logic holds together, but the fourth goal-framework point 'Goal is layered' is never explained, and full cron automation sits uneasily with the red line against automatic authority."
+        "answer": "yes",
+        "reason": "The steps, loop types, skeletons and failure modes agree with each other and with the description. No rule conflicts were found."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The human-judgment principle is restated across the premise, red lines and closing, and the worked example, lineage and analogies add bulk that could move to a separate file."
+        "reason": "The text repeats points such as the self-check and the failure modes across sections. The long worked example and lineage note could move to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as designing or checking an agent loop, and the skill adds specific gotchas like Goodhart gaming and independent judges that an agent would not apply unprompted."
+        "reason": "The description names concrete triggers such as designing or checking an agent loop. It adds a decidable goal framework and boundary rules that an agent would not apply by default."
       }
     }
   }

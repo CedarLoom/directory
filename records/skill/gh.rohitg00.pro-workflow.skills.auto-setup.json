@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
   "name": "auto-setup",
   "links": {
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 210,
+    "installs": 220,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -92,13 +92,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 82.2,
+    "total": 82.26,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.97,
+        "points": 1.03,
         "max": 10
       },
       {
@@ -234,7 +234,7 @@
     "sourceHash": "7c2701c77c2d93bd0994f4d8e77561e37c1b6f5487213656d84af885465bc696",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "489c5ed6b14264380a767b550bad2664ad864014",
   "sinceLastRating": {
     "commit": "86d5f2770bd8e1695e40888e4242841eb7cbad4f",
@@ -322,23 +322,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:40.581Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.552Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural wording with no capitalised shouting, threats, role-play preamble or step-by-step crutches. Its only firm rule is a single Never line about overwriting settings."
+        "reason": "The text gives plain procedural steps without capitals, repeated commands, role-play or threats. It has no crutches or workarounds for past model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 2 says to use the project's configured runner, yet it hardcodes ruff, mypy and tsc for every project. Step 4 writes settings directly while the Rules say never overwrite without asking and the description promises hooks that no step configures."
+        "reason": "Step 2 says to use the project's configured runner yet hardcodes npx and bare commands. Step 4 promises hook configuration but gives no hook format, and the gate JSON is not a settings structure."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Four full language config blocks and a long output template add bulk that could sit in a separate reference file. The rules list and detection step are short and useful."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The trigger wording about starting a new project or onboarding a codebase is specific enough for an agent to match. Much of the body, such as checking tool versions and listing detected files, is generic practice the agent would likely do anyway."
+        "reason": "The description names onboarding a new codebase, which a task would match. The gate commands are mostly standard tooling the agent already knows, so the added value is modest."
       }
     }
   }

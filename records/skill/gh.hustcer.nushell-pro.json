@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.hustcer.nushell-pro",
   "name": "nushell-pro",
   "links": {
@@ -60,12 +60,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for Nushell development to the agent by offering version-aware guidance and code review patterns."
+    "reason": "Adds Nushell-specific coding rules and a review checklist, while the plugin supplies session rules, risk classes and a fresh-subagent review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.65,
     "parts": [
@@ -169,20 +169,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides a structured workflow and a set of conventions for writing, auditing, debugging, and refactoring Nushell scripts.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Gives agents Nushell scripting idioms, security cautions and code review steps for writing, debugging, migrating and converting Bash scripts to Nu. It routes each task to a matching reference file.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "f32b795f3321b4cfd1edceb948dcebd406a0e94c2edfe872641205597699b69d",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "81f2cdc2799696bbf6d5cd1948242bba7b018146",
   "instructionHash": "1368778cb511d64ff0f2cf04fc9d4073bd57f65f512078cf0312d04a16dea52e",
   "kind": "skill",
@@ -246,28 +271,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it defines specific task types such as debugging, auditing, and migration for which the skill is intended."
+        "reason": "The description and opening section list the tasks it covers, such as review, debugging, migration and Bash conversion."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it lists a procedure for identifying tasks, checking environment versions, and loading the relevant reference material."
+        "reason": "The Operating Workflow gives a numbered procedure from identifying the task through reporting findings."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it includes code snippets for version checking and specific syntax patterns for data types and external command execution."
+        "answer": "partly",
+        "reason": "Short code snippets appear inline, but the full text beyond the first 8000 bytes is not shown, so any fuller examples cannot be confirmed."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it identifies potential issues with older Nushell versions and explains how to handle missing references or diagnostic text."
+        "reason": "It names version-specific defects, says to report when a reference file is unavailable, and sets security boundaries before approving commands."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it instructs the agent to read local files and environment configurations to perform its tasks."
+        "reason": "It asks for no extra tool access beyond reading project files and running the Nu version command."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.578Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written for current Nushell releases without model-era habits. Capitals and repeated MUST rules are absent, and the version notes describe software behavior rather than past model generations."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Workflow, validation, guardrails and review order agree with each other and with the description. No instruction found conflicts with another rule in the text."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core workflow and guardrails earn their place. Much version-specific detail on YAML flags and XML namespaces repeats the migration references and could move to separate files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as Bash conversion, dotenv and YAML tasks. It adds Nushell-specific pitfalls like record spreads and namespace loss that an agent would not apply unprompted."
       }
     }
   }

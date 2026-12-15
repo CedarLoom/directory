@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
   "name": "design-postgres-tables",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1900,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 120,
     "sentiment": 0.55,
@@ -91,7 +91,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -233,7 +233,7 @@
     "sourceHash": "8ca7fd871cd8b7a386fba1777bdf2f7b3e527c9530df30b1c3b774279e583bd5",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "973ba41773a676669857252c3d84e650e66fcf4b",
   "instructionHash": "997c9c1465be1757c57aaaad99947fabd5f6652e0b8668ffd380ac594ff4b36f",
   "kind": "skill",
@@ -305,24 +305,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:18.772Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.555Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most content is current and PostgreSQL specific. It still leans on capitalised DO NOT lists and emphatic MUST and Never wording that current models do not need."
+        "reason": "It relies on capitalised DO NOT and MUST style rules and repeated emphasis. Such dated habits are not needed by current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Rules and examples mostly agree. The partial index claim that any query filtering on the value can use the index overstates how partial indexes match, and the users example repeats email uniqueness twice."
+        "reason": "The natural key advice for insert heavy tables says many need no primary key, which clashes with the core rule. The ONLY use JSON rule also sits oddly beside the list of types not to use."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "It is a long comprehensive reference covering every data type, extension and index kind in detail. Much of it could live in separate files the agent reads only when needed."
+        "reason": "It is very long with repeated points such as foreign key indexing and NULL handling plus a long extensions list. Much reference material could live in a separate file read on demand."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description has concrete trigger phrases and the PostgreSQL specific gotchas add real value. Many core rules restate general database practice an agent would apply anyway."
+        "reason": "The trigger list names clear tasks and some specific tuning such as HOT fillfactor and NULLS NOT DISTINCT adds value. Much of the rest restates general PostgreSQL practice that a capable agent already applies."
       }
     }
   }

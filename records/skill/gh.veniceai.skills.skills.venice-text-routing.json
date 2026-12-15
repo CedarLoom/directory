@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.veniceai.skills.skills.venice-text-routing",
   "name": "venice-text-routing",
   "links": {
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 120,
+    "installs": 130,
     "testsShipped": false,
     "readMinutes": 29,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds a decision-making layer that helps agents select the right remote model based on specific user constraints."
+    "reason": "Adds model selection for Venice API calls, which none of the plugin's capabilities cover, and sits beside its session and review workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 74.3,
+    "total": 74.4,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.24,
+        "points": 0.34,
         "max": 10
       },
       {
@@ -179,20 +179,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides logic to route a prompt to an appropriate Venice text model by evaluating privacy, modality, and capability requirements.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill helps a local agent decide whether to answer a prompt itself or send it to Venice, and if so which Venice text model to call. It filters by privacy tier, input type, required capabilities, uncensored needs and cost, using a cached model snapshot that refreshes after 30 days.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "c6b0d114a82711c287b4138b8a6d84df695f39cdda89245a51a4456d61f1df4a",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8c2c26b101fb1f366fd5e1b20241cf277c05bb2a",
   "instructionHash": "0a85dac10e04a3ae472eece44e928081e38e7002a665c71bd3a49b0c0bff02af",
   "kind": "skill",
@@ -300,29 +325,26 @@
     "commit": "8c2c26b101fb1f366fd5e1b20241cf277c05bb2a"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.065Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "the skill clearly defines scenarios for choosing a text model based on prompt needs and local model limitations."
+        "reason": "Written for current models with plain directive wording and no role-play, capital-letter shouting or step-by-step crutches. Its dated model names are catalog data rather than habits from older generations."
       },
-      "steps": {
-        "answer": "yes",
-        "reason": "it provides a clear procedure for fetching model snapshots and applying filtering logic to select the correct model."
+      "consistent": {
+        "answer": "partly",
+        "reason": "The privacy values conflict, since the text says the field has only two values yet the snapshot labels tee and e2ee. The E2EE rules also clash with the agent loop requirement for function calling."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "the documentation includes a detailed privacy tier ladder that serves as an example for how to filter models."
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Far too long for a routing decision, with a full TEE attestation verification section and large tables that belong in separate reference files. Pricing and catalog detail also repeats content across sections."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it notes constraints regarding API rate limits, the requirement for periodic snapshot refreshes, and specific E2EE mode limitations."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it only requires read access to model discovery endpoints to build its routing matrix."
+        "reason": "The description names concrete triggers such as privacy tier, image input and local versus Venice escalation that a task would match. It adds a specific decision procedure and cost ladder the agent would not apply as well unaided."
       }
     }
   }

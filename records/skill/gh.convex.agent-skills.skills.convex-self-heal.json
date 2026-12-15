@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-self-heal",
   "name": "convex-self-heal",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the build, review and fix flow with the directory capabilities while adding specialized validation against real deployment data."
+    "reason": "shares the pull request, check and fix flow and audit-driven fixes with the listed capabilities, and adds production error capture and a post-merge recurrence check."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill manages a production error by triaging, diagnosing, repairing and validating a fix before proposing it in a pull request for human review.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Turns a production error in a Convex deployment into a triaged, root-caused and repaired fix, checked by a type check, a schema rehearsal and a replay of the failing input, then opened as a pull request for a human to merge.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "04e6b0acfb1015d34036234db9181780462de6099a9585b97fe074f71098abea",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "acffb55c1845c4befc16749678a295dac368839a498821f7a766f75f0dda00e8",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-self-heal",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it handles production errors when they are captured by a monitoring tool."
+        "reason": "The text states it applies when a production error recurs and needs a fix."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed workflow ranging from error triage and root cause analysis to fix proposal and post-deployment confirmation."
+        "reason": "It gives a numbered workflow from guard and capture through triage, repair, checks, proposal and recurrence confirmation."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes a process but provides no code examples of the skill in action."
+        "reason": "It includes no worked example, only the workflow steps and rules."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly defines constraints such as never auto-merging and stopping if a root cause is unclear."
+        "reason": "It names clear limits, such as never auto-merging, deferring destructive changes and stopping when the root cause is unclear."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs read access to production data, branch writes and pull request creation, which go beyond a read-only task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Relies on capitalised emphasis such as NEVER, STOP and MUST plus repeated warnings, a dated style for current models. The steps otherwise avoid role-play preambles and step-by-step crutches."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "It requires access to deployment logs and monitoring tools to perform its analysis and testing tasks."
+        "reason": "The auto-prep scope from the opening consent matches the bounded class list, and promotion asks for fresh consent. No step or rule visibly conflicts with another or with the description."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The Rules section restates the workflow almost point for point, and the long intro adds a comparison with other tools. Much of this could be trimmed without losing any operating instruction."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names production errors and the merge gate in words a debugging task would match. The steps add a concrete triage and repair sequence that an agent would not follow as well unaided."
       }
     }
   }

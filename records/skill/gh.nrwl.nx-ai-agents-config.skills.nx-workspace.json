@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.nrwl.nx-ai-agents-config.skills.nx-workspace",
   "name": "nx-workspace",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T11:10:32Z",
+    "pushedAt": "2026-12-15T17:20:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "774bfa4c3c4c2e629f2a85d171d3183179731696"
+    "headSha": "011c01b96b8c767bcae0c2f235b6fb7e1e1a0f8a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/23692104?v=4",
   "itemLastCommit": "2026-10-06",
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds tools for inspecting and querying the internal structure of an Nx workspace that agents can use to debug or understand project settings."
+    "reason": "Adds a focused way to inspect Nx projects and targets, which sits beside the session rules and build flow rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 75.87,
     "parts": [
@@ -175,7 +175,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -194,7 +194,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -205,14 +205,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides read-only commands to explore Nx workspace projects, their configurations, available targets, and dependencies.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explores Nx workspaces in read-only mode, listing projects, showing resolved project configuration and targets, reading the workspace config and project graph, and diagnosing task configuration errors when Nx commands fail.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "28db7a13532c95cab519f2bbc5b2f9e65e6bfcc8a18e4f7dd4bf28efaa690b58",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "774bfa4c3c4c2e629f2a85d171d3183179731696",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "011c01b96b8c767bcae0c2f235b6fb7e1e1a0f8a",
   "instructionHash": "4a2a8aa5ec50736b3e984e1fe09e1c893613223d608501465a0c20b065efb402",
   "kind": "skill",
   "frontmatterFields": [
@@ -521,53 +521,55 @@
   "copyFrom": {
     "repository": "nrwl/nx-ai-agents-config",
     "path": "skills/nx-workspace",
-    "commit": "774bfa4c3c4c2e629f2a85d171d3183179731696"
+    "commit": "011c01b96b8c767bcae0c2f235b6fb7e1e1a0f8a"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation lists specific scenarios for investigating workspace structure, project configuration, and task failures."
+        "reason": "The description names clear triggers, such as questions about projects and tasks and failed Nx commands, with example prompts."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "the skill provides specific command sequences and patterns for gathering workspace data."
+        "answer": "partly",
+        "reason": "Each question has a set of command recipes, but there is no ordered procedure beyond a short troubleshooting section."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes numerous code snippets for listing projects, checking configurations, and parsing output with command line tools."
+        "reason": "Many runnable shell commands and sample JSON outputs cover each area of the workspace."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it notes the necessity of prefixing commands based on the package manager and warns about reading files directly versus using commands."
+        "answer": "partly",
+        "reason": "It describes itself as read-only and notes the package runner prefix, but it does not spell out other risks or failure cases."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it focuses on read-only exploration tasks using existing workspace commands and standard processing utilities."
+        "answer": "partly",
+        "reason": "It mostly needs Nx and jq, yet it suggests nx sync and nx reset, which change state beyond read-only exploration."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:04:57.687Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.578Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The instructions are plain and procedural with no role-play, threats or step-by-step crutches. The capitalised trigger phrases are only light emphasis in the description."
+        "reason": "The text is plain and instructional with no role-play, threats or model-era workarounds. Some capitalised emphasis remains, such as NOT and Always."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The skill calls the nx schema file a project schema although it covers workspace settings. It also says to always use json flags while many examples omit them."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The Programmatic Answers section repeats many of the same commands already shown earlier in the skill. The long jq example lists could be moved to a separate reference file."
+        "reason": "Long sample outputs and repeated command lists restate earlier sections in the Programmatic Answers part. Much of this length could move to a separate file read on demand."
       },
       "distinctUse": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "The description names concrete trigger tasks such as failed nx commands and target lookups. It adds specific tips, such as avoiding direct reads of partial config files."
       }
     }
   }

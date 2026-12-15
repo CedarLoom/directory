@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.nyldn.claude-octopus._2eclaude.skills.extract-skill",
   "name": "skill-extract",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:27:42Z",
+    "pushedAt": "2026-12-15T21:24:48Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v11.36.0",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "9474beb576a447529c90b83ad8287a81e4271760"
+    "headSha": "9b91230a7b54852d0db68861575c217539081397"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4805949?u=dcdfea9bb3750fadaffebf830e964f34904be9d8&v=4",
   "itemLastCommit": "2026-11-23",
@@ -57,7 +57,7 @@
     "stepCount": 15,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 100,
+    "installs": 110,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -87,13 +87,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 70.86,
+    "total": 70.98,
     "parts": [
       {
         "signal": "installs",
-        "points": 0,
+        "points": 0.12,
         "max": 10
       },
       {
@@ -194,7 +194,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -213,7 +213,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         }
       ]
@@ -229,8 +229,8 @@
     "sourceHash": "f69915f307559689010263c0bb62740a249b81846fe56a75587458d012c70e18",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "9474beb576a447529c90b83ad8287a81e4271760",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "9b91230a7b54852d0db68861575c217539081397",
   "instructionHash": "4e25e7b0fe438ae1ebb922ab979e170b48fc67685754f5743fd40710021337ad",
   "kind": "skill",
   "frontmatterFields": [
@@ -316,7 +316,7 @@
   "copyFrom": {
     "repository": "nyldn/claude-octopus",
     "path": ".claude/skills/extract-skill",
-    "commit": "9474beb576a447529c90b83ad8287a81e4271760"
+    "commit": "9b91230a7b54852d0db68861575c217539081397"
   },
   "flagLines": [],
   "review": {
@@ -347,24 +347,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:47:47.460Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.546Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text is a spec and status document rather than prompting, with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches."
+        "reason": "Written in plain descriptive prose without capitals, repeated MUST rules, role-play preambles or step crutches. Its only dated touch is a year tag on the research sources."
       },
       "consistent": {
         "answer": "no",
-        "reason": "The status section lists URL extraction and the storybook scaffold as planned while the usage examples present them as working. The quality gates say fail below consensus, yet the consensus section says a resolver picks a winner when no vote data exists."
+        "reason": "The skill claims URL support, yet URL extraction is listed as planned and the skeleton has no working pipeline. The consensus rule says to fail below the threshold but also says a resolver picks a winner when no vote data exists."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Much of the text is roadmap, contributing phases, research links, performance targets, status emojis and a long output tree that adds little for an agent doing the task."
+        "reason": "The long output tree, performance table, phase schedule, research links and contributing notes add bulk that could live in separate files. Much of the body describes planned features rather than instructions."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names a clear trigger for reverse-engineering tokens and components, but the body mostly describes unimplemented pipelines and generic practice, giving little procedure the agent would not already apply."
+        "answer": "no",
+        "reason": "The description names the task well, but the body is mostly a roadmap of unbuilt features with little procedure an agent could follow. It adds little beyond general practice a capable agent would apply anyway."
       }
     }
   }

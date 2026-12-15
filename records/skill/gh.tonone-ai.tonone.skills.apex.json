@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.tonone-ai.tonone.skills.apex",
   "name": "apex",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:38:25Z",
+    "pushedAt": "2026-12-15T13:20:32Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.22.0",
-      "date": "2026-12-14"
+      "tag": "v1.23.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "4d5d11937dab0435788748f9aa3d63f670bc4e47"
+    "headSha": "c23332fb243d5a4ef109e278d497b9b3e6252364"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/252718527?v=4",
   "itemLastCommit": "2026-08-07",
@@ -87,7 +87,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 56.55,
     "parts": [
@@ -194,11 +194,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -229,8 +229,8 @@
     "sourceHash": "902ced2ddcd9d494050f0c12f0d153ab82c546a2b24c95546c96f353f7c817f5",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "4d5d11937dab0435788748f9aa3d63f670bc4e47",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c23332fb243d5a4ef109e278d497b9b3e6252364",
   "instructionHash": "ed2b1c77591ec6a1db7a693d9e58133177c846c8871bbeed83407987e3e1d827",
   "kind": "skill",
   "frontmatterFields": [
@@ -287,7 +287,7 @@
   "copyFrom": {
     "repository": "tonone-ai/tonone",
     "path": "skills/apex",
-    "commit": "4d5d11937dab0435788748f9aa3d63f670bc4e47"
+    "commit": "c23332fb243d5a4ef109e278d497b9b3e6252364"
   },
   "flagLines": [],
   "review": {
@@ -318,24 +318,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:18.270Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The body uses plain direct instructions without capitals, repeated MUST or NEVER, threats or step-by-step crutches. The one persona line is mild and does not rely on an expert role-play."
+        "answer": "partly",
+        "reason": "The skill is short and avoids capitals and role-play, but it leans on a placeholder argument and an imperative Invoke now. Its routing is simple and fits current models well enough."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The body requires invoking a skill with the Skill tool, but the allowed-tools list does not include Skill. That mismatch could block the core routing step."
+        "reason": "The description says it routes new features and planning, which matches the table. Yet the body says to invoke a skill with the Skill tool while allowed-tools omits Skill, leaving the routing mechanism unclear."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is short and its routing table is the core content the agent needs. There is no filler or long reference material."
+        "reason": "The body is brief, with a compact routing table and a single default rule. Nothing is padded or buried in long reference material."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names task types such as planning, reviews, status and takeovers, so it is matchable. However, the skill mostly routes to sibling skills and adds little procedure of its own."
+        "reason": "The description names concrete task types such as planning, reviews and takeovers, so an agent could match it. However it is mainly a dispatcher whose value depends on the sub-skills it points to."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -37,11 +37,12 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.karanb192.awesome-claude-code-mods.finder",
@@ -50,11 +51,11 @@
       "owner": "karanb192",
       "repo": "awesome-claude-code-mods",
       "score": 70.77,
-      "stars": 1151,
+      "stars": 1153,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:54:18Z",
+      "pushedAt": "2026-12-15T17:06:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -74,11 +75,12 @@
         "mods",
         "plugins"
       ],
-      "summary": "This plugin provides tools to search and retrieve metadata about Claude Code mods from a local catalogue.",
-      "fitReason": "It enables users to discover and filter available Claude Code extensions based on their functionality and documented access permissions.",
+      "summary": "Mod Finder is a Claude Code plugin that searches a catalogue of Claude Code mods by function and reported access, returning matches with source links. Its local server is read-only and keeps the catalogue out of model context.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds a catalogue search for finding third-party mods, which sits beside the session rules, risk classes and repository setup without overlapping their workflow."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code",
@@ -87,11 +89,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 70.9,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -116,12 +118,13 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "The plugin manages large tool outputs for coding agents by keeping full data in a local database and sending only the relevant portions to the context window.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "summary": "Local plugin for 11 coding agents that keeps large tool output in a sandbox and SQLite index, so only the part the agent asks for enters its context window. Usage data stays on the machine.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -159,12 +162,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.xiaobei930.cc-best._.cc-best",
@@ -203,10 +206,11 @@
         "workflow-automation"
       ],
       "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.aannoo.hcom.skills.hcom-agent-messaging",
@@ -214,8 +218,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 77.12,
-      "stars": 709,
+      "score": 77.14,
+      "stars": 715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -245,13 +249,13 @@
         "terminal"
       ],
       "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
-      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -281,13 +285,13 @@
         "opencode-skills"
       ],
       "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
-      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
@@ -326,13 +330,13 @@
         "transparency-log"
       ],
       "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
-      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -371,13 +375,13 @@
         "transparency-log"
       ],
       "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
-      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-academic-writing",
@@ -386,11 +390,11 @@
       "owner": "first-fluke",
       "repo": "oh-my-agent",
       "score": 77.1,
-      "stars": 1512,
+      "stars": 1515,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T11:41:51Z",
+      "pushedAt": "2026-12-15T17:44:38Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -411,13 +415,13 @@
         "slash-commands"
       ],
       "summary": "Drafts, revises and audits academic English prose against a rubric, evidence and citation requirements. It covers essays, reports, literature reviews and academic style audits.",
-      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-architecture",
@@ -426,11 +430,11 @@
       "owner": "first-fluke",
       "repo": "oh-my-agent",
       "score": 70.14,
-      "stars": 1512,
+      "stars": 1515,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T11:41:51Z",
+      "pushedAt": "2026-12-15T17:44:38Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -451,13 +455,13 @@
         "slash-commands"
       ],
       "summary": "Evaluates system boundaries and architectural tradeoffs, producing diagnoses, option comparisons, ADRs and optional structural diagrams for design reviews and architecture decisions.",
-      "fitReason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -496,13 +500,13 @@
         "developer-tools"
       ],
       "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -541,13 +545,13 @@
         "developer-tools"
       ],
       "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.context-preservation",
@@ -576,13 +580,13 @@
         "unmaintained"
       ],
       "summary": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
-      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.decide",
@@ -611,13 +615,13 @@
         "unmaintained"
       ],
       "summary": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
-      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -630,7 +634,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -647,13 +651,13 @@
         "software-engineering"
       ],
       "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
-      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -666,7 +670,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -683,13 +687,13 @@
         "software-engineering"
       ],
       "summary": "Lists, searches and shows the architecture decision records (AgDRs) kept across every managed project, so a session can check whether a decision was already made.",
-      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them."
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -697,12 +701,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 69.7,
-      "stars": 40164,
+      "score": 69.8,
+      "stars": 41107,
       "licenseClass": "source-available",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -728,13 +732,13 @@
         "zed-extension"
       ],
       "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
-      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -743,11 +747,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.43,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -773,13 +777,13 @@
         "zed-extension"
       ],
       "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
-      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -788,11 +792,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.5,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -818,13 +822,13 @@
         "zed-extension"
       ],
       "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
-      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -833,7 +837,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 66.85,
-      "stars": 3960,
+      "stars": 3962,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -852,13 +856,13 @@
         "mcp"
       ],
       "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
-      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
@@ -867,7 +871,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 61.87,
-      "stars": 3960,
+      "stars": 3962,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -886,13 +890,13 @@
         "mcp"
       ],
       "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
-      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
     }
   ]
 }

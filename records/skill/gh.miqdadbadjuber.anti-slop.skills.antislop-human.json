@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-human",
   "name": "antislop-human",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds accessibility depth to broader interface design rules by focusing on color ratios, keyboard navigation, and focus management."
+    "reason": "Loads beside the core rules as an add-on, and its UI review sits apart from the core's audit pass for instructions and code, while its contrast checker is extra."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 79.37,
     "parts": [
@@ -216,16 +216,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Antislop human provides guidelines and a contrast checking utility to ensure user interfaces remain accessible to people with various visual and motor needs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Human and accessibility skill for UI work that covers contrast, keyboard use, focus, states and mobile details, with a contrast checker that computes WCAG ratios by formula, reference table or script.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "706a8e1f0228c83a29cae194761ee87af3ee738a9f9f4ebaa8373fa39ecfbb77",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "aa201b2cd3c1e528d2496d372a6293104b6953dbd481e2a44b98968c78ece550",
   "kind": "skill",
@@ -284,51 +285,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text explicitly advises loading the skill whenever a task involves building or editing user interfaces."
+        "reason": "The description and opening section say to load it whenever a task builds or edits UI, together with the core file."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the file provides clear procedures for checking contrast, correcting keyboard accessibility issues, and managing focus states."
+        "reason": "Each entry gives a Tell, Why and Fix, and the contrast section gives a numbered formula with clear calculation steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a detailed reference table of common color pairings and specific code patterns to avoid or implement."
+        "reason": "The text gives hex color examples, a sample script call with output, and a reference table of computed pairings."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "the skill identifies its scope as primarily UI-focused, excluding general coding tasks and requiring manual oversight for edge cases."
+        "answer": "partly",
+        "reason": "It notes that the script is optional and that near-threshold pairings need the formula, but the visible text does not state wider limits or risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it requests only the bash, read, write, edit, glob, and grep permissions needed to perform contrast checks and file updates."
+        "answer": "partly",
+        "reason": "Python execution and file reads fit the contrast checker, but Write and Edit are broader than a review skill strictly needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:08.456Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.537Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text states its rules plainly without capitals, threats, role-play preambles or outdated model workarounds. It targets current CSS, ARIA and WCAG practice."
+        "reason": "The text uses plain declarative rules without capitals, repeated MUST or role-play preambles. It cites current techniques such as focus-visible styles and prefers-reduced-motion."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The contrast, focus, cursor and state rules agree with each other and with the description. The checker instructions do not conflict with the never-assert rule."
+        "reason": "No rule clearly conflicts with another or with the description. Cross references between the core rules and the checklist line up with the sections they point to."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The full WCAG formula, the reference table and the closing checklist repeat material already covered in the body. Much of that depth could sit in a separate file read on demand."
+        "reason": "The contrast formula, reference table and WCAG pointers are useful but long for the main file. The closing checklist repeats points already made in earlier sections."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names the contrast checker and the UI topics but gives no task words like button, form or page. The Tailwind cursor reset and the contrast checker add knowledge an agent would not apply on its own."
+        "reason": "The description names the domain but gives few concrete task triggers such as forms, buttons or dialogs. The body does add non-obvious knowledge, such as the grey-on-grey trap and the preflight cursor reset."
       }
     }
   }

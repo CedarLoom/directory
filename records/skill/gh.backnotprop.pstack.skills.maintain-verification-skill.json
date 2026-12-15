@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.maintain-verification-skill",
   "name": "maintain-verification-skill",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It performs maintenance passes and audits docs and code which aligns with the capability to run maintenance passes and apply findings."
+    "reason": "The item's source-wave audit and maintenance pass resemble CedarLoom's audit and maintenance capability, though it targets verification skills and feature maps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.53,
+    "total": 80.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill performs a periodic review of a project verification skill to align feature documentation with current application behavior.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "maintain-verification-skill is a periodic upkeep skill that audits a project's verification skill and feature map. It runs parallel read-only source reviews per feature, drives every feature live, and ships at most one pull request of proven doc or harness fixes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "34ae8a6f179d05e9da9d4fb06cbd1effaac4dc925456c0b7681aefe199bf5bb4",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "a4354033c7235b6f4c3fd27415831fd5d09d5626ee8e53fcb50743a3dad37458",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/maintain-verification-skill",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly states it should be used to maintain a project-local verification skill and its associated feature map."
+        "reason": "The description states it runs for the maintain-verification-skill command or a request to audit the verify skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed six-step procedure covering indexing, source analysis, reconciliation, live testing, triage, and shipping."
+        "reason": "The pass lists numbered steps from locating the target through triage and shipping or stopping."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes the process and outcomes but does not provide concrete examples of the skill in use."
+        "reason": "The text gives no worked examples of inputs or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It restricts edits to the verification skill directory and forbids modifying product code during a run."
+        "reason": "It names outcomes clean, changed and blocked, limits edits to the skill directory, and forbids product code changes."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It mandates read-only subagents for source analysis and restricts driving actions to the verification skill's own launch model."
+        "answer": "partly",
+        "reason": "It edits only the skill directory but drives the app live and spawns subagents, which needs broad execution access."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:48.857Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The procedure is written in plain prose without capitalized commands, repeated MUST or NEVER, role-play framing or step-by-step crutches. It targets the current workflow rather than past model limits."
+        "reason": "The text avoids capitals, repeated MUST, threats and role-play preambles and fits current models. Its strict invariants read as explicit process rules rather than dated habits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description promises one live session driving every feature, but the Launch section may use a fresh session per drive for short-lived CLIs. The step 4 invariants do acknowledge that case, so the conflict is minor."
+        "reason": "The description promises one live session driving every feature, but step 4 lets the launch model choose fresh sessions per drive. The outcome labels also include a blocked status with rules that the outcomes list does not fully define."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most steps carry necessary rules, but step 4 is very long and dense with invariants and edge cases. Some of that detail could move to a separate reference file."
+        "reason": "Most parts pull their weight, but the invariants and the outcome and ship rules repeat across sections. The dense step 4 could move to a reference file the agent reads only when driving."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description gives concrete trigger phrases such as the slash command and audit the verify skill. The body adds a specific maintenance loop with coverage rules and an edit scope an agent would not follow by default."
+        "reason": "The description names task phrases such as audit the verify skill and the steps add a specific drift and live proof procedure. An agent would not apply this loop as well without it."
       }
     }
   }

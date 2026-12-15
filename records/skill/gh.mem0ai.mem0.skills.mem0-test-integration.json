@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.mem0ai.mem0.skills.mem0-test-integration",
   "name": "mem0-test-integration",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 70000,
+    "stars": 71000,
     "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 8400,
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.04,
     "parts": [
@@ -196,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -210,7 +210,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -232,7 +232,7 @@
     "sourceHash": "0bfe4dba93ecc7c7021ded8b82ea90a147e9fdacf89fb5978d6f64fca9619f2b",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "54a03cc7217c22afdc6153a9e61cc6413416001f",
   "instructionHash": "9fc5d5a57e49d7c5031e970426d5059e3daf0db13f9ccd86957a9c1ae3eaeb16",
   "kind": "skill",
@@ -350,23 +350,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:57.079Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.517Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedural prose, but it leans on bold emphasis, capitalised DO NOT and NEVER, and absolute hard fail rules where plain reasoning would do."
+        "reason": "Mostly written for current models with no role play or threats. It still leans on capitalised words such as ALL and on repeated Never and Must emphasis."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Largely coherent across the passes and exit codes. Small slips remain, such as the smoke snippet using os without importing it and exit code 4 being tied only to Pass B."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The core pipeline earns its place, but the full sample scorecard JSON, exit code table and artifacts table are reference material that could live in a separate file."
+        "answer": "no",
+        "reason": "It carries a long example scorecard, several tables and a full exit code list that could sit in a separate file. Much of the body is reference detail rather than instructions needed on every run."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases like verify and test the integration. The two-pass feature-flag check and eager-init scan add Mem0-specific procedure an agent would not apply by default."
+        "reason": "The description names concrete trigger phrases and a clear do not trigger case. The two pass non-invasiveness contract and eager-init check add procedure an agent would not apply unprompted."
       }
     }
   }

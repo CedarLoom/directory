@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-docs",
   "name": "convex-docs",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -62,25 +62,25 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a fresh source of truth for version specific API details to the existing agent knowledge."
+    "reason": "Shares the dependency and version-awareness focus of reading tool changelogs and releases, but adds a Convex-specific docs lookup beside CedarLoom's rules and workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This tool fetches live documentation for the specific version of Convex installed in a project to ensure coding accuracy.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "convex-docs pins the project's installed Convex and component versions, then fetches current docs or reads the installed package's types to get the exact API for that version. It prefers a served docs tool, then markdown pages, then general web search, and hands the code back to convex-expert.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "672c797ee8810e01379366899ab79e2f4c768fa3f44f40ae72b020f120521507",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "c0df061b5af211b084ab546b417976f2902d44918dd0447874e6664c51cc3efc",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-docs",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The instructions describe exactly when to check the docs instead of relying on memory."
+        "reason": "The skill says it applies when a Convex API might be stale or a version-mismatch build error appears, which makes the trigger clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for verifying the installed version and hierarchy for fetching data."
+        "reason": "It gives a numbered workflow covering pinning the version, following the freshness hierarchy, verifying types and applying the fact."
       },
       "examples": {
-        "answer": "no",
-        "reason": "There are no concrete code examples provided in the text."
+        "answer": "partly",
+        "reason": "It shows a node command and a package path for pinning and checking types, but has no full worked example."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It identifies version mismatch and potential staleness as key challenges."
+        "answer": "partly",
+        "reason": "It notes that general web results are unverified and that installed types outrank docs, but does not list clear scope limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill relies on local file access and web requests appropriate for its task."
+        "reason": "It needs only file reads of package metadata, a docs lookup and a fetch of docs pages, which fits the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Heavy use of capitals and repeated emphasis such as PIN, NOT and Never reads like dated prompting style. The content itself names no past model limits or role-play preambles."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps and rules agree with each other and with the description. The markdown preference and the freshness order are stated the same way throughout."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The rules section largely repeats the workflow steps and the intro about convex-expert is filler. Some of the length could move to a separate reference file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers like pinning a version and writing an API from memory that a task would match. The pinning and freshness order add a procedure an agent would not apply by default."
       }
     }
   }

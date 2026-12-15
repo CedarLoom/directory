@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.obra.superpowers",
   "name": "superpowers",
   "links": {
@@ -16,7 +16,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T00:33:23Z",
+    "pushedAt": "2026-12-15T22:05:07Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -51,17 +51,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 664,
     "alwaysOnComponents": 15,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.73,
     "hasEvals": true,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.73
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -85,7 +85,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 93.37,
     "parts": [
@@ -177,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 0,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -186,7 +186,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -196,7 +196,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -208,33 +208,33 @@
     "github"
   ],
   "summary": {
-    "text": "Superpowers provides a development framework that prompts coding agents to clarify requirements before generating implementation plans.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Superpowers is a software development methodology plugin for coding agents, built from composable skills that guide planning, test driven development and subagent driven work on tasks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "d66d1c26bc8583eeabc07d09116c66e79799d71a335af4b6b5c2eae84076434c",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:12.933Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.463Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The files lean on capitals, repeated MUST and NEVER, Iron Law framing and dramatic warnings about costly failures, habits that current models do not need. They also add role framing such as telling the agent it is very good at building."
+        "reason": "Files use heavy capitals, repeated MUST and NEVER, the Iron Law framing and threats like deleting code, plus role-style preambles. These are dated habits that current models no longer need."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "The executing-plans skill says never pause for approval while the brainstorming and diagnosing skills require approval gates. The dispatching-parallel-agents skill orders parallel dispatch while subagent-driven-development forbids parallel implementers."
+        "answer": "partly",
+        "reason": "The brainstorming skill says ask one question at a time while others require multi-step work, and executing-plans forbids pausing while the brainstorm flow asks for approval. Several cross-file references also point to different sub-skills and review flows."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long rationalization tables and near-identical ledger and ruling rules repeat across executing-plans and subagent-driven-development. Much of this process text fills the context without adding new guidance."
+        "reason": "Files are very long with repeated rules restated in tables, red flags and rationalization lists. Much of this material repeats across skills and sits in the main files rather than in files read only when needed."
       },
       "distinctComponents": {
-        "answer": "no",
-        "reason": "The executing-plans and subagent-driven-development skills cover the same plan execution job with overlapping review and ruling rules. The code review skills also overlap with the review steps in both."
+        "answer": "partly",
+        "reason": "Brainstorming, writing-plans style flows, executing-plans and subagent-driven-development overlap heavily in process and ledger handling. Several skills restate the same review and finish steps instead of covering a distinct task."
       }
     }
   },
@@ -279,7 +279,8 @@
   "agents": [
     "claude-code",
     "codex",
-    "antigravity"
+    "antigravity",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

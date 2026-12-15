@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.backgwa.agentic-structure.plugins",
@@ -10,7 +10,7 @@
       "score": 55,
       "stars": 3,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-01-06T01:58:04Z",
       "archived": true,
@@ -23,11 +23,12 @@
         "vibe-coding",
         "workflow"
       ],
-      "summary": "This plugin implements a prompting framework designed to facilitate collaboration between human users and agents during programming tasks.",
-      "fitReason": "It focuses on structured communication and feedback cycles to improve agent performance during coding sessions.",
+      "summary": "A plugin that provides a collaboration-first prompting framework, so the agent and the user exchange feedback to make programming work more efficient.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares CedarLoom's session rules and its habit of asking the owner questions, and adds a stronger focus on the feedback loop between user and agent."
     },
     {
       "id": "gh.rohitg00.pro-workflow._.pro-workflow",
@@ -36,7 +37,7 @@
       "owner": "rohitg00",
       "repo": "pro-workflow",
       "score": 66.61,
-      "stars": 2989,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -65,10 +66,11 @@
         "worktrees"
       ],
       "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
-      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -77,7 +79,7 @@
       "owner": "rohitg00",
       "repo": "pro-workflow",
       "score": 77.7,
-      "stars": 2989,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -106,13 +108,13 @@
         "worktrees"
       ],
       "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -120,8 +122,8 @@
       "name": "auto-setup",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 82.2,
-      "stars": 2989,
+      "score": 82.26,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -150,13 +152,630 @@
         "worktrees"
       ],
       "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.agent-browser-debug",
+      "kind": "skill",
+      "name": "agent-browser-debug",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 72.4,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Experimental skill that drives a local web app through the agent-browser CLI, using private sessions, mocked routes and element refs, and returns console, error, network and screenshot evidence. It runs only when the user invokes it by name.",
+      "hotChange24h": 9,
+      "hotRank": 229,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds browser-based evidence gathering for web apps, which the plugin lacks, and hands results back to the debug method rather than replacing the plugin's review and build flow."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.commit-all",
+      "kind": "skill",
+      "name": "commit-all",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 67.56,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Commits all current changes on the current branch in one commit with a generated message, and can optionally push and open or refresh a pull request.",
+      "hotChange24h": 11,
+      "hotRank": 162,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the pull request step with the capability that opens and tracks GitHub pull requests, and adds a one-shot commit of every current change with a generated message."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.cross-review",
+      "kind": "skill",
+      "name": "cross-review",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 67.24,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "may-conflict",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Hands a plan or finished implementation to other agent CLIs, by default the opposite one plus Antigravity, for an independent read-only review. The host builds a self-contained brief, runs the reviewers and passes their results to review intake as claims to check.",
+      "hotChange24h": 11,
+      "hotRank": 176,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "A skill for review."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.dashfix",
+      "kind": "skill",
+      "name": "dashfix",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 68.84,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Dashfix keeps project text free of typographic dashes by allowing only the plain hyphen in any language, and it can audit, count and clean up dashes in the files it edits.",
+      "hotChange24h": 11,
+      "hotRank": 183,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "it shares the document audit and cleanup work of the maintenance passes, but adds a narrow rule for dash characters that those passes do not cover."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.frontend-craft",
+      "kind": "skill",
+      "name": "frontend-craft",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 74.61,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Guides the design and coding of user-facing interfaces in HTML, CSS and frameworks like React or Vue. It routes each request to the matching reference for creating, redesigning, reviewing or polishing pages, forms and components.",
+      "hotChange24h": 5,
+      "hotRank": 386,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds design and UI review rules beside CedarLoom's review and audit flow, sharing only the idea of checking a change before it ships."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.gh-switch",
+      "kind": "skill",
+      "name": "gh-switch",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 66.59,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "hotChange24h": 11,
+      "hotRank": 142,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ]
+    },
+    {
+      "id": "gh.sentimony.skills.skills.maintain-agents-md",
+      "kind": "skill",
+      "name": "maintain-agents-md",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 72.45,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Audits and maintains a repository's agent instruction files, such as the agents file, the Claude file and conditional rules, for stale, duplicated or conflicting content and context cost. It stays read-only until the user approves each change.",
+      "hotChange24h": 11,
+      "hotRank": 182,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the audit and maintenance of agent instructions with the repository audit and setup capabilities, and adds a read-only phase model with approval gates and scoped updates."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.negafix",
+      "kind": "skill",
+      "name": "negafix",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 75.05,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "negafix is a Claude Code skill that bans the 'it's not just X, it's Y' sentence shape in project prose and rewrites it. It can audit a project for the construction, score the result, and check a single edited file.",
+      "hotChange24h": 11,
+      "hotRank": 187,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "it shares the audit and cleanup of project docs and copy with the maintenance and audit capabilities, but adds a focused writing-style check that none of the listed capabilities cover."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.playwright-debug",
+      "kind": "skill",
+      "name": "playwright-debug",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 66.6,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Captures browser evidence for local web apps by writing Python Playwright scripts that record DOM state, console and network output, navigation and screenshots.",
+      "hotChange24h": 6,
+      "hotRank": 361,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Supplies browser and runtime evidence for the root-cause method in debug and does not overlap with CedarLoom's session, review, GitHub or repository setup capabilities."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.prose-craft",
+      "kind": "skill",
+      "name": "prose-craft",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 69.51,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Edits prose to suit its reader by cutting padding, inflation and generic conclusions while keeping every claim intact. It works in rewrite, audit or explain modes and leaves dash and negative parallelism checks to sibling skills.",
+      "hotChange24h": 10,
+      "hotRank": 202,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds prose editing for clarity, tone and audience fit, which none of the listed capabilities cover, and does not touch sessions, repositories or the GitHub flow."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.received-review",
+      "kind": "skill",
+      "name": "received-review",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 78.51,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "may-conflict",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "The skill checks review feedback for technical validity before any fix is made, giving each finding an assessment and a disposition such as accept, reject, partial, defer or escalate. It keeps no persistent state and checks each resolution before re-review.",
+      "hotChange24h": 11,
+      "hotRank": 189,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "A skill for review."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.request-review",
+      "kind": "skill",
+      "name": "request-review",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 78.91,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "may-conflict",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Prepares a Git diff or commit range for review, gathers the requirements a reviewer needs, and requests a structured review from a separate reviewer that reports verdicts and findings without making fixes.",
+      "hotChange24h": 17,
+      "hotRank": 29,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "A skill for review."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.reverse-cross-review",
+      "kind": "skill",
+      "name": "reverse-cross-review",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 67.3,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "may-conflict",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Runs Codex and Claude Code on the same task in separate git worktrees, then has a third CLI, Antigravity, review both patches through a read-only profile. The owner then decides which changes, if any, to apply.",
+      "hotChange24h": 9,
+      "hotRank": 225,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "A skill for review."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.secret-hygiene",
+      "kind": "skill",
+      "name": "secret-hygiene",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 74,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "hotChange24h": 11,
+      "hotRank": 161,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
+    },
+    {
+      "id": "gh.sentimony.skills.skills.session-learnings",
+      "kind": "skill",
+      "name": "session-learnings",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 77.85,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "hotChange24h": 11,
+      "hotRank": 149,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
+    },
+    {
+      "id": "gh.sentimony.skills.skills.skill-crafting",
+      "kind": "skill",
+      "name": "skill-crafting",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 73.17,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "hotChange24h": 5,
+      "hotRank": 384,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
+    },
+    {
+      "id": "gh.sentimony.skills.skills.transfer-context",
+      "kind": "skill",
+      "name": "transfer-context",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 53.45,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Saves a checkpoint of the current work, project state and context usage so a later session can resume it. It also checks whether the saved state still matches the repository before the work resumes.",
+      "hotChange24h": 11,
+      "hotRank": 184,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds save, resume and usage checks for session checkpoints, which the plugin's session start rules and worktree flow do not provide."
+    },
+    {
+      "id": "gh.sentimony.skills.skills.typescript",
+      "kind": "skill",
+      "name": "typescript",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 77.34,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "not-assessed",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "hotChange24h": 5,
+      "hotRank": 389,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ]
+    },
+    {
+      "id": "gh.sentimony.skills.skills.vitest",
+      "kind": "skill",
+      "name": "vitest",
+      "owner": "sentimony",
+      "repo": "skills",
+      "score": 70.19,
+      "stars": 8,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-13T11:55:59Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "development",
+        "sdlc",
+        "skills",
+        "workflow"
+      ],
+      "summary": "Vitest skill for setting up, writing, debugging, migrating and auditing Vitest tests in JavaScript and TypeScript projects. It inspects project config and runs tests through the detected package manager, with helper scripts that limit which package scripts can run.",
+      "hotChange24h": 5,
+      "hotRank": 388,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It shares the code audit capability and the repository setup checks, but adds Vitest runner mechanics such as configuration, environments, mocks and a helper script for test runs."
     }
   ]
 }

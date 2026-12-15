@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.thedotmack.claude-mem",
@@ -8,11 +8,11 @@
       "owner": "thedotmack",
       "repo": "claude-mem",
       "score": 64,
-      "stars": 122909,
+      "stars": 123021,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:54Z",
+      "pushedAt": "2026-12-15T21:31:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,12 +37,13 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Claude-Mem provides persistent memory for Claude Code sessions by summarizing tool usage and agent activity for retrieval in later interactions.",
-      "fitReason": "It adds a storage and recall system that maintains project knowledge across separate agent sessions.",
+      "summary": "claude-mem is a persistent memory plugin that captures what an agent does in each session, compresses it with AI and injects relevant context into later sessions across several coding agents. It also offers search tools and a web viewer for past observations.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds session-start context injection and memory search, which overlaps with the plugin's session rule injection, though claude-mem stores and compresses past tool activity rather than working rules."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -80,12 +81,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.claude-code-plugin-reference",
@@ -94,11 +95,11 @@
       "owner": "athola",
       "repo": "claude-night-market",
       "score": 72.76,
-      "stars": 359,
+      "stars": 360,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:51:19Z",
+      "pushedAt": "2026-12-15T05:22:41Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -124,13 +125,13 @@
         "test-driven-development"
       ],
       "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
-      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -139,11 +140,11 @@
       "owner": "athola",
       "repo": "claude-night-market",
       "score": 77.88,
-      "stars": 359,
+      "stars": 360,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:51:19Z",
+      "pushedAt": "2026-12-15T05:22:41Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -168,14 +169,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This skill acts as a reference document for the load-bearing design decisions, architectural invariants, and known limitations of the marketplace plugin ecosystem.",
-      "fitReason": "It provides the knowledge base for developers to ensure that new code and skills adhere to the constraints required for plugin stability and compatibility.",
+      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
     },
     {
       "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
@@ -183,12 +184,12 @@
       "name": "community-sweep",
       "owner": "thedotmack",
       "repo": "claude-mem",
-      "score": 83.77,
-      "stars": 122909,
+      "score": 83.8,
+      "stars": 123021,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:54Z",
+      "pushedAt": "2026-12-15T21:31:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -213,14 +214,14 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Community-sweep manages open pull requests and issues by triaging them against a set of merge rules, finishing partial work, and attributing contributions to the original authors.",
-      "fitReason": "This skill automates the end-to-end processing and merging of community contributions to maintain project momentum.",
+      "summary": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.nidhinjs.prompt-master",
   "name": "prompt-master",
   "links": {
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -218,7 +218,7 @@
     "sourceHash": "2ab923326f61ee4f148606e4b734744c8b04f8482295a3e449616a895b46a01e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b9f82f6173b93bc6a2663c131262aa49150ca045",
   "instructionHash": "5900c83e2b207916da77ff484aac78b61a06b53c79826ef3bb941738abb047c1",
   "kind": "skill",
@@ -289,23 +289,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:45.760Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.535Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "no",
+        "reason": "Uses capitals and repeated MUST and NEVER throughout, plus dated model-era advice such as tuned CoT warnings and claims about outdated generations. Some guidance is current, but the overall text is not clean for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says to output one prompt block but also requires two blocks for ComfyUI and multiple setup notes. It also says to confirm the tool before output yet allows building with the closest category when the tool is unknown."
+        "reason": "Several conflicts appear, such as Claude Code saying to avoid verifiers while Claude routes allow them, and a Gemini grounding line contradicting the reasoning and output rules. Some rules also clash with the description's narrow scope."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long and carries full model catalogs, per-tool tables and template-level detail that belong in the reference files. Much of this is loaded into context on every activation."
+        "reason": "The file is very long and packs per-model catalogs, tables and repeated warnings into the main context. Much of this reference material belongs in separate files that are read only when needed."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description gives clear trigger wording, and the per-tool quirks add knowledge an agent would not otherwise apply. Large parts, however, restate general prompt-writing practice that a capable model already follows."
+        "reason": "The description names clear trigger words and a scope boundary, so an agent would match it to prompt requests. Much of the body restates general prompting practice an agent already applies well."
       }
     }
   }

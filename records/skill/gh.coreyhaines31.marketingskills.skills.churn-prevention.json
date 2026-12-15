@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coreyhaines31.marketingskills.skills.churn-prevention",
   "name": "churn-prevention",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 9900,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill provides specialized domain knowledge for SaaS retention that extends the general task management capabilities of coding agents."
+    "reason": "It covers subscription retention marketing, which the other capabilities do not address, and shares only the general idea of guided multi-step workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 95.18,
     "parts": [
@@ -197,7 +197,33 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
@@ -205,13 +231,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps agents design and refine customer retention strategies including cancellation flows, exit surveys, and dunning processes to reduce churn.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides SaaS churn reduction through cancel flows, exit surveys, matched save offers and dunning for failed payments, with a check that cancellation stays available to the customer.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "6c1955ed46a48ab6083559abc76a31a335e4f2abfadb0b80e1a20848e798d311",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "913b9028f33948979784d5fe012f604d42eb9b7c",
   "sinceLastRating": {
     "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
@@ -283,28 +309,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly defines its purpose in helping reduce both voluntary and involuntary churn."
+        "reason": "the text states it applies when the user wants to reduce churn or asks why customers cancel."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a structured sequence for cancel flows, exit surveys, and dynamic save offers."
+        "reason": "it gives a clear cancel flow sequence from trigger through post-cancel, plus three setup modes with their own steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes tables mapping cancellation reasons to specific save offers and describes UI patterns."
+        "reason": "it includes an offer-to-reason mapping table and a cancel flow interface mockup."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It highlights the difference between voluntary and involuntary churn and notes constraints like B2B vs B2C."
+        "answer": "partly",
+        "reason": "it notes the need for business approval of offers and that some regulations require easy cancellation, but it names no firm limits on scope."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill asks for access to relevant product marketing context files but does not require excessive permissions."
+        "reason": "the text asks for no tool access or permissions and works from the user's described context."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.518Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill speaks plainly to a capable model without shouted rules or role-play preambles. It avoids past model-era crutches and gives conditional guidance instead."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Voluntary churn is given as 50-70 percent and involuntary as 30-50 percent, which overlap in the stated split. The cancel step says to confirm only when complete yet also treats offers as optional, which leaves the rule loose."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The core guidance is useful, but the file is long, with ASCII mockups, several tool registries and a dense legal note in common mistakes. Those parts could move to a separate file read on demand."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as cancel requests, discounts, pauses and failed payments that a task would match. It gives a specific flow, dunning schedule and health score procedure beyond general advice."
       }
     }
   }

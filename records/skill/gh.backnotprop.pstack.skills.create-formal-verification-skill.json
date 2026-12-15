@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.create-formal-verification-skill",
   "name": "create-formal-verification-skill",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 16000,
+    "installs": 17000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a framework for persistent verification that other agents can use to validate changes against specific properties."
+    "reason": "Adds a formal verification generator beside the plugin's review and maintenance flows, and hands off to a statechart skill and a maintenance skill for the verification it creates."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.23,
+    "total": 75.37,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.67,
+        "points": 6.75,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill creates a project-specific instruction file that enables future agents to perform formal verification on critical code sections using model checkers or proof assistants.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "The create-formal-verification-skill skill generates a project-local skill that checks the code where a bug costs the most, using a model checker, proof assistant or other verifier chosen to fit the question. It also tests that the check fails on a broken variant before handing off.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "557c4d1b7c9b64bc41d189897da2670a12a1fec667a584c66a9fcefc69d37af1",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "60f75e88ce69061b9921b5abc0a0d3e1ee407d0a545c0a4933443b7b96267cc3",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/create-formal-verification-skill",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly defines criteria such as concurrency, state machines, and code areas where failures are costly."
+        "reason": "The description and body name the triggers, such as concurrency, retries, state machines, parsers, unsafe code and requests to model-check a race or prove an invariant."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for choosing a target, selecting a tool, generating the skill, and performing a hand-off."
+        "reason": "The body gives an ordered procedure covering target choice, tool choice, skill generation, a scratch-change run and the hand-off to the user."
       },
       "examples": {
-        "answer": "no",
-        "reason": "While it offers guidelines, it does not provide concrete examples of the verification code or the final skill structure."
+        "answer": "partly",
+        "reason": "It gives trigger phrases such as model-check this race and prove this invariant, but no full worked example of a generated check."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It emphasizes the importance of stating the scope, bounds, and assumptions of the verification clearly."
+        "reason": "It states the bounds and assumptions of a pass, that a pass covers only the model, and that product code is not changed unless the user asks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It focuses on guiding the generation of instructions rather than requiring persistent high-level tool access."
+        "reason": "It needs to read the code, run the chosen checker and write the generated skill files, which matches the task and no broader access is requested."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:33.879Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "It states its requirements in plain prose with few capitals or repeated absolutes and has no role-play preamble or step-by-step crutch. It reads as written for current models."
+        "reason": "The text is written in plain prose without capitals, repeated MUST, threats or role-play preambles. It avoids dated model-era habits and suits current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says not to change product code unless the user asks, yet the prove step requires a scratch change to the real code. The skill should say the scratch change is the one allowed exception."
+        "reason": "Most steps agree with each other and with the description. The stray word pstack before the statechart reference is confusing, and the advice to prefer a repo tool sits loosely beside choosing the lowest cost tool."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "Every section gives the next agent a procedure, a standard or a hand-off point. Nothing is filler, and no long reference material is inlined."
+        "answer": "partly",
+        "reason": "Much of the text is useful, but some points repeat, such as the sync commit guidance and the scope advice. The long list of qualities could be shortened or moved to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete task phrases such as model-check this race and prove this invariant, plus named triggers. It adds a specific workflow for choosing a tool and generating a reusable verify skill."
+        "reason": "The description lists concrete trigger phrases such as model-check this race and prove this invariant. The body gives a tool selection procedure and a scratch change test that an agent would not apply unprompted."
       }
     }
   }

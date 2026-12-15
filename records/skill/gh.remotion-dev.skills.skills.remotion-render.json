@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-render",
   "name": "remotion-render",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 590000,
+    "installs": 600000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds media production and export capabilities that the core plugin does not cover."
+    "reason": "Adds video export know-how for Remotion projects, which the CedarLoom workflow, review and repository capabilities do not provide on their own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.91,
+    "total": 71.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides commands to render videos, still images, and timelines from Remotion projects.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Exports Remotion videos, stills, numbered frame images and editable OpenTimelineIO timelines through the Remotion command line and its bundled browser.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "f5b78103b46b57b7a62d66841a798c64d3d2d44d09dcbc036da383cc471c9595",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -270,28 +296,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text describes when to render videos, stills, or timelines."
+        "reason": "The skill states when to use it, namely for render, still, frame export or timeline export requests."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides command lines for different rendering outputs."
+        "reason": "It gives ordered commands for rendering videos, stills and frames, plus the timeline export workflow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes code snippets for commands and passing props."
+        "reason": "It includes command lines with composition IDs, props as inline JSON or files and frame options."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it notes the need for a license key and risks of billing for test renders."
+        "reason": "It names constraints such as using the bundled browser, passing license keys only when available and prerendering unsupported timeline elements."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill only requests the access needed to run render commands in the terminal."
+        "reason": "It only calls Remotion commands for rendering, so it asks for no broader tool access than that task needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain imperative style without capitals, threats or model-generation references. Browser and license guidance reflects current tooling."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description matches the three outputs covered in the body. Rules about browsers, license keys and frame naming do not conflict with each other."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "Each section gives specific commands or flags the agent would need. Long option lists are linked out rather than copied in."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names video, still and timeline export tasks a user would phrase directly. The body adds non-obvious rules such as frame filename padding and license flags."
       }
     }
   }

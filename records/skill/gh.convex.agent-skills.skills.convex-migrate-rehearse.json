@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-migrate-rehearse",
   "name": "convex-migrate-rehearse",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a structured workflow for data validation and schema transitions that integrates with existing migration tools."
+    "reason": "It covers Convex schema rehearsal on preview copies, which none of the plugin's capabilities do, though it shares the owner's explicit approval before production changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill facilitates testing schema changes and data migrations on a temporary preview environment using production snapshots before applying them to a live database.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Rehearses a Convex schema change and data backfill on a preview deployment seeded from a production snapshot, checks that the change passes, then applies the same steps to production with the snapshot kept for rollback.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "d8c55a02ed1797a691f82783f95ad4b18f8c22a4dbbb594ff0774b5439031f7a",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "986591874d9001f4a28a8a7d0dc1105af908793b40228e862bc3390ec523c66c",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-migrate-rehearse",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be used for schema changes and data backfills to prevent production failures."
+        "reason": "the skill states it is for rehearsing a live-app schema change with a backfill and points plain migration guidance to another skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed seven step process for creating, testing, and promoting migrations."
+        "reason": "it lists numbered steps from preconditions through snapshot, preview rehearsal, verification, promotion and cleanup."
       },
       "examples": {
-        "answer": "no",
-        "reason": "While it describes the workflow, it provides no concrete command line examples to copy or run."
+        "answer": "partly",
+        "reason": "it shows command lines for each step but has no separate worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly warns that snapshot restoration on production causes loss of data written after the snapshot."
+        "reason": "it names the paid preview feature, the data lost on a snapshot restore, the preview expiry and the handling of sensitive exports."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs deploy keys, production deploys and export of real data, which the task requires but which is broad."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "It relies on capitals for emphasis such as FAILS, BEFORE and NOT in several steps. Otherwise the steps suit current Convex tooling."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The dev fallback in step zero clashes with the rule that every rehearsal push targets a preview. Otherwise the commands and order agree."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The Rules section largely restates the numbered workflow, adding repetition. Long command detail could sit in a separate file."
+      },
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It performs necessary read and write operations on deployments via the provided command sequences."
+        "reason": "The description names the rehearse and promote task in words a matching task would use. It adds the preview key requirement and the import flag quirk that an agent would not know."
       }
     }
   }

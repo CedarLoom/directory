@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.oh-my-mermaid.oh-my-mermaid._.oh-my-mermaid",
   "name": "oh-my-mermaid",
   "links": {
@@ -50,17 +50,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 147,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.67,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.67
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -76,14 +76,13 @@
     "mermaid"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It provides a documentation generation feature that is not currently part of the CedarLoom capability set."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 82.5,
     "parts": [
@@ -175,7 +174,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -184,7 +183,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -203,34 +202,32 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "This tool generates architecture documentation and visual diagrams from a codebase.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "6976be0dc6fea4c08b8c0cc1639bc82ff9d605735ff43704cb3668a67a9eb946",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "6976be0dc6fea4c08b8c0cc1639bc82ff9d605735ff43704cb3668a67a9eb946"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:26:51.294Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.485Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The scan skill leans on emphatic framing such as no exceptions and bold must-do rules, and the push skill uses capitalised NOT and repeated Always. There is no role-play or threat, but these habits are dated."
+        "reason": "Files lean on capitalised emphasis such as Do NOT and repeated Always rules. Those habits suit older models that needed heavy prompting."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The three skills agree on the omm CLI commands, the install fallback, and the viewer and scan handoff. No instruction in one file conflicts with another."
+        "answer": "partly",
+        "reason": "The viewer refers to classes while the scan skill speaks of elements and perspectives. Otherwise the steps and rules agree with each other."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The scan skill is long, with a full perspective catalog, a worked recursion example and styling tables that could be trimmed or moved to reference files. The push and view skills restate their purpose sections with some filler."
+        "reason": "The scan skill carries a long catalog, a worked example and a styling table that could move into reference files. The other skills are short and focused."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "Each skill covers a separate task, pushing to the cloud, scanning the codebase, or opening the viewer. Each description states when to use it, and none overlap."
+        "reason": "Each skill covers one task, push, scan or view, with a description saying when to use it. None duplicates another."
       }
     }
   },
@@ -264,7 +261,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

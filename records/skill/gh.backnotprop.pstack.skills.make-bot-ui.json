@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.make-bot-ui",
   "name": "make-bot-ui",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 19000,
+    "installs": 20000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -78,23 +78,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a specialized workflow for integrating external web interfaces with bot routines which is not included in the existing capabilities."
+    "reason": "Adds a guide for wiring a custom page to a Grok Bot webhook and Tailscale, which none of CedarLoom's capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.46,
+    "total": 76.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.9,
+        "points": 6.97,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -204,7 +204,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -220,14 +220,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a procedure for creating a custom web interface that sends data to a bot via a webhook, including instructions for secure key handling and network exposure on Tailscale.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Skill for building a custom web page on this computer that POSTs JSON to a Grok Bot webhook routine, keeping the sender key on the server and exposing the page over Tailscale.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "ecb6e26f7bd2f6b7d06542cb4273125fab5b22927471d856de26298a4db2df24",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "ee384ba77c74867838ea40d090b363c437f021d0ded922132164cabac37eb64d",
   "kind": "skill",
   "frontmatterFields": [
@@ -292,54 +292,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/make-bot-ui",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text states it is for building custom user interfaces like pages or dashboards that trigger a bot."
+        "reason": "The description states the triggers clearly, covering custom UIs, webhook sender keys and Tailscale exposure."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a detailed procedure for creating the routine, managing keys, hosting the server, and setting up Tailscale."
+        "reason": "It gives a numbered procedure from creating the routine through hosting the server and joining the tailnet."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it provides command line examples for Tailscale setup and code block examples for secret requests."
+        "answer": "partly",
+        "reason": "It shows the URL shape, header names and install and login commands, but no complete worked example of a UI."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it includes specific constraints on key handling, server binding, and data format to maintain security."
+        "answer": "partly",
+        "reason": "It warns not to paste the sender key in chat and to use HTTP, but it does not name the risks of exposing the page on the tailnet."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it correctly limits its scope to managing routines and user secrets without requesting unnecessary permissions."
+        "answer": "partly",
+        "reason": "It needs shell and sudo for installing Tailscale and reads a connector credential file, which is broader than the page setup alone needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:53.100Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill is plain procedural prose with no capitals, role-play preamble, or step-by-step crutches. Its repeated Do not phrasing is firm but not a dated habit."
+        "reason": "Plain imperative steps with no capitals, MUST or NEVER rules, threats, role-play preamble or old model workarounds. It reads as written for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It tells the user to copy the sender key from the routine panel, yet also says the user must not paste it and that the agent gets it only through a secret request. The key-handling path is therefore muddled."
+        "reason": "The skill tells the user to copy the sender key yet also says the user must never paste it and the agent gets it from a credential file. These two routes for obtaining the key conflict."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Most steps are needed, but the sender-key warning is repeated several times and the Tailscale section is long. Some of that could be trimmed or moved to a reference file."
+        "answer": "yes",
+        "reason": "Most sections carry needed procedure with little filler. Some Tailscale and UI click steps are long but remain specific to this task."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names building a UI that wakes a bot over a webhook using words a task would match. It adds platform specific steps for secrets and Tailscale that an agent would not apply by default."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.gokayfem.shader-skills.skills.shader-art-coding",
   "name": "shader-art-coding",
   "links": {
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 1100,
+    "stars": 1200,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 76,
+    "adoption": 86,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 420,
+    "installs": 440,
     "testsShipped": false,
     "readMinutes": 292,
     "toolClasses": 0
@@ -89,23 +89,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides specialized tools for shader development, including a library of functions, a dependency bundler and a validation checker."
+    "reason": "It adds a graphics domain skill with a shader library, bundler and preview, which the plugin's session rules, review and GitHub workflow do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 77.59,
+    "total": 77.78,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.88,
+        "points": 1.94,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.76,
+        "points": 6.89,
         "max": 10
       },
       {
@@ -198,19 +198,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "This skill assists in creating, debugging and optimizing procedural GLSL fragment shaders for Shadertoy and WebGL2 environments.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Shader art coding skill for writing, debugging, optimizing, porting and explaining procedural GLSL fragment shaders for Shadertoy and WebGL2, with a function library, bundler, checker and offline preview.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "f42cdd2f5b764b7518db7c97093cbd84557f96d7b2a197bc89f2e8fd9435051a",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "6b5b79a60355a65126fede68501b22306bfc43be",
   "sinceLastRating": {
     "commit": "c6b9cbd0deab5a3ccc1bdc62285e6c07d9669e60",
@@ -357,28 +383,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill specifies using it for procedural fragment shaders, including SDF raymarching, generative graphics and lighting."
+        "reason": "The text names the file types, tasks and subjects it covers and lists what it excludes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a defined workflow from choosing a representation and finding code to reviewing images and measuring changes."
+        "reason": "The text gives a numbered workflow and the commands to bundle, check and preview a shader."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The repository includes a bundled example set, a showcase catalog and references to external GLSL studies."
+        "answer": "partly",
+        "reason": "A shell block shows the commands, and the reference files named in the text are not shown, so further examples cannot be confirmed."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It explicitly excludes HLSL, Unity ShaderLab, CSS-only graphics and non-graphics compute tasks."
+        "reason": "The text names its exclusions and notes that the checker only lints without a compiler and that standalone mode stops silent additions."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses Python 3 scripts to manage shader bundling, linting and preview generation within the assigned directory."
+        "reason": "It asks only for local Python 3 scripts from its own folder, using the standard library, which fits the task of building and previewing shaders."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.558Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text uses plain imperative style with no shouted rules, role-play preamble or model-generation limits. Its pitfall notes on NaN guards and hash choice still apply to current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The workflow, conventions and portability rules agree with one another and with the description. The preserve-uniforms note is framed for ports, so it does not clash with the Shadertoy omission rule."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The routing table pushes deep reference material into separate files, which is good. The body still repeats pointers and carries wordy sentences that could be trimmed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as GLSL fragment files, SDF raymarching, water and clouds. It adds project-specific conventions and a checker workflow that an agent would not apply unprompted."
       }
     }
   }

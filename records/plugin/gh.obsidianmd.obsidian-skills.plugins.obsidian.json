@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian",
   "name": "obsidian",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 466,
     "alwaysOnComponents": 7,
     "hasComponents": true,
+    "componentWhenShare": 0.86,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.86,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -86,13 +86,13 @@
   ],
   "cedarloomFit": {
     "label": "complements",
-    "reason": "It adds capabilities to interact with local note databases and specific file formats that the core CedarLoom agent does not manage.",
-    "tags": []
+    "tags": [],
+    "reason": "It adds file format and Obsidian skills beside the directory's workflow, review and maintenance capabilities, and shares none of them."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 90.02,
     "parts": [
@@ -181,12 +181,68 @@
         "points": 5,
         "max": 5
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctComponents",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "changedAt": "2026-12-14",
+  "summary": {
+    "text": "Skills that teach a coding agent to work with Obsidian vaults, Markdown, Bases, JSON Canvas, web extraction and templates. It adds no servers or hooks, and the CLI skill needs the desktop app running.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "1019f53a16a677eb681e0829d900f37f77ca64a2f755ccf7e57d6f6c521d6a68",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
+  },
+  "changedAt": "2026-12-15",
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.476Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with no role-play, threats or step-by-step crutches. Capitalised labels such as IMPORTANT and WRONG remain, and some CLI notes work around tool limits."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The files agree on link handling, quoting rules and file targeting. No instruction conflicts with another instruction or with a description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Reference material is mostly split into separate files and descriptions are short. However the same data-handling note is repeated across several skills, and the Bases file carries long repeated troubleshooting text."
+      },
+      "distinctComponents": {
+        "answer": "yes",
+        "reason": "Each skill covers a separate tool or file format and its description says when to use it. The Defuddle and Knap skills touch the same pipeline but each does a distinct job."
+      }
+    }
+  },
   "ratedCommit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
   "flagLines": [],
   "kind": "plugin",
@@ -223,7 +279,8 @@
   "agents": [
     "claude-code",
     "codex",
-    "antigravity"
+    "antigravity",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,
@@ -236,12 +293,5 @@
       "name": "obsidian-skills",
       "plugin": "obsidian"
     }
-  ],
-  "summary": {
-    "text": "This plugin provides tools to manage notes and vaults within Obsidian and to work with files in formats such as Markdown and JSON Canvas.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 7,
-    "sourceHash": "1019f53a16a677eb681e0829d900f37f77ca64a2f755ccf7e57d6f6c521d6a68",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
-  }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.mralexivy.automode._.automode",
@@ -8,9 +8,9 @@
       "owner": "mralexivy",
       "repo": "AutoMode",
       "score": 75.76,
-      "stars": 278,
+      "stars": 277,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T04:12:18Z",
       "archived": false,
@@ -35,11 +35,12 @@
         "reasoning-effort",
         "self-learning"
       ],
-      "summary": "AutoMode is a routing extension for Claude Code that dynamically selects the optimal model and effort level for each prompt based on task complexity. It manages session workflows by implementing automated plan, build, and review cycles for risky changes.",
-      "fitReason": "This plugin introduces automated model routing and session-based learning to optimize cost and performance for Claude Code tasks.",
+      "summary": "AutoMode is a Claude Code plugin that routes each prompt to Haiku, Sonnet or Opus and sets effort to match. It learns from your own sessions, keeps long chats cache-warm, and adds risk floors with an independent review for risky changes.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the risk classification, independent review and per-prompt routing of the item's capabilities, but it adds model and effort switching that the Directory's listed capabilities do not cover."
     },
     {
       "id": "gh.mralexivy.automode._2eclaude.skills.growth",
@@ -48,7 +49,7 @@
       "owner": "mralexivy",
       "repo": "AutoMode",
       "score": 77.76,
-      "stars": 278,
+      "stars": 277,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -76,13 +77,13 @@
         "self-learning"
       ],
       "summary": "Weekly growth routine that takes a metrics snapshot, checks each submission in a registry, finds new lists and directories, and drafts the week's promotional posts in one pull request. Use it to promote the project, draft posts, submit to lists or report stars and traffic.",
-      "fitReason": "It adds a marketing routine for metrics, outreach and posts that none of the listed capabilities cover, though it delivers its work through a pull request as the change flow does.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a marketing routine for metrics, outreach and posts that none of the listed capabilities cover, though it delivers its work through a pull request as the change flow does."
     },
     {
       "id": "gh.mralexivy.automode._2eclaude.skills.publish-results",
@@ -91,7 +92,7 @@
       "owner": "mralexivy",
       "repo": "AutoMode",
       "score": 68.76,
-      "stars": 278,
+      "stars": 277,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -119,13 +120,13 @@
         "self-learning"
       ],
       "summary": "This skill tells maintainers to update every page that shows a benchmark result whenever a public number changes or a release is about to merge. A CI test checks that the pages match the committed rows.",
-      "fitReason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover."
     }
   ]
 }

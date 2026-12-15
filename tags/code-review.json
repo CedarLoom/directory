@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.alibaba.open-code-review.plugins.open-code-review.claude-code",
@@ -8,11 +8,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 86.1,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -23,11 +23,11 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool performs automated code reviews using a combination of deterministic pipelines and artificial intelligence to provide line level feedback. It evaluates code across multiple programming languages for potential security and logic issues.",
-      "fitReason": "Skills or commands for review.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.garrytan.gstack.plugins.gstack",
@@ -36,11 +36,11 @@
       "owner": "garrytan",
       "repo": "gstack",
       "score": 84,
-      "stars": 144015,
+      "stars": 144193,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:26:39Z",
+      "pushedAt": "2026-12-15T21:58:18Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -50,11 +50,12 @@
         "code-review",
         "codex"
       ],
-      "summary": "This plugin installs and verifies the gstack toolset for Claude Code by managing binary dependencies and linking local skills.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "This plugin installs the gstack toolkit for Claude Code. A session start check reports whether its compiled tools and linked skills are in place, and an installer command clones gstack into the user skills folder and runs its setup.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -92,11 +93,12 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
@@ -105,7 +107,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.34,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -134,13 +136,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This plugin provides a suite of specialized skills and agent workflows designed to improve code generation and bug resolution outcomes.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges.",
+      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
       "agents": [
         "claude-code",
         "codex",
-        "antigravity"
-      ]
+        "antigravity",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges."
     },
     {
       "id": "gh.morganlinton.beautifulrust._.beautiful-rust",
@@ -149,7 +152,7 @@
       "owner": "morganlinton",
       "repo": "BeautifulRust",
       "score": 86.76,
-      "stars": 2311,
+      "stars": 2322,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -168,12 +171,13 @@
         "rust",
         "style-guide"
       ],
-      "summary": "Beautiful Rust provides agent skills and lint configurations to help coding agents write, review, and port Rust code according to idiomatic practices. It uses guidance from industry standards to improve code quality and maintainability.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Plugin with three agent skills that guide writing, reviewing and porting idiomatic Rust code, plus a clippy lint configuration that enforces the machine-checkable rules in CI.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.navox-labs.agents._.navox-agents",
@@ -211,11 +215,12 @@
         "software-architecture",
         "software-development"
       ],
-      "summary": "This plugin orchestrates a team of specialized AI agents to execute full software development sprints from project planning to pull request creation. It automates technical tasks like architecture design, code review, quality assurance testing, and security auditing within a Claude Code session.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Navox Agents is a Claude Code plugin of 19 agent prompts that runs a full sprint, from strategy and spec through design, build, review, QA, security and shipping, ending with a retrospective. A Python SDK can run the same team headless.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.rjmurillo.ai-agents.src.claude",
@@ -228,7 +233,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -253,11 +258,12 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This toolkit provides various agents and workflows to assist with project management and code reviews. It includes tools for automating security checks and managing development tasks.",
-      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges.",
+      "summary": "Project-toolkit is an open source plugin for Claude Code and GitHub Copilot CLI that bundles 30 agents for planning, building, reviewing and shipping work, with review and security gates and a plugin marketplace.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review",
@@ -266,11 +272,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -281,16 +287,14 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This skill provides a code review pipeline that analyzes workspace changes, commits, and pull requests to produce line-level findings and impact explanations.",
-      "hotChange24h": 2,
-      "hotRank": 127,
-      "fitReason": "A skill for review.",
+      "summary": "Runs Alibaba's open code review CLI on workspace changes, commits, branch comparisons or GitHub pull requests, using a separately configured model provider. It returns line-level findings and behavior analysis, and fixes code only when asked.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
@@ -299,11 +303,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -315,15 +319,13 @@
         "repository-level-context"
       ],
       "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
-      "hotChange24h": 1,
-      "hotRank": 409,
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.claude-code-plugin-reference",
@@ -332,11 +334,11 @@
       "owner": "athola",
       "repo": "claude-night-market",
       "score": 72.76,
-      "stars": 359,
+      "stars": 360,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:51:19Z",
+      "pushedAt": "2026-12-15T05:22:41Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -362,13 +364,13 @@
         "test-driven-development"
       ],
       "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
-      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -377,11 +379,11 @@
       "owner": "athola",
       "repo": "claude-night-market",
       "score": 77.88,
-      "stars": 359,
+      "stars": 360,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:51:19Z",
+      "pushedAt": "2026-12-15T05:22:41Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -406,14 +408,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "This skill acts as a reference document for the load-bearing design decisions, architectural invariants, and known limitations of the marketplace plugin ecosystem.",
-      "fitReason": "It provides the knowledge base for developers to ensure that new code and skills adhere to the constraints required for plugin stability and compatibility.",
+      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -452,13 +454,13 @@
         "developer-tools"
       ],
       "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -497,13 +499,13 @@
         "developer-tools"
       ],
       "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -516,7 +518,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -533,13 +535,13 @@
         "software-engineering"
       ],
       "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
-      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -552,7 +554,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -569,13 +571,13 @@
         "software-engineering"
       ],
       "summary": "Lists, searches and shows the architecture decision records (AgDRs) kept across every managed project, so a session can check whether a decision was already made.",
-      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -584,7 +586,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -614,13 +616,13 @@
         "pstack"
       ],
       "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -629,7 +631,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -659,13 +661,13 @@
         "pstack"
       ],
       "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
     },
     {
       "id": "gh.millionco.react-doctor.skills.improve-react",
@@ -674,7 +676,7 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 58.29,
-      "stars": 15318,
+      "stars": 15322,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -689,13 +691,13 @@
         "skill"
       ],
       "summary": "Surveys a React codebase using React Doctor scan results as evidence, then produces a ranked audit and self-contained fix plans for other agents to carry out. It does not edit source code itself.",
-      "fitReason": "Shares the code audit capability, but stays read-only and writes plans for other agents rather than applying the chosen findings.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the code audit capability, but stays read-only and writes plans for other agents rather than applying the chosen findings."
     },
     {
       "id": "gh.millionco.react-doctor.skills.react-doctor",
@@ -704,7 +706,7 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 72.81,
-      "stars": 15318,
+      "stars": 15322,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -719,13 +721,13 @@
         "skill"
       ],
       "summary": "Scans React code for lint, accessibility, bundle size and architecture issues and gives a 0 to 100 health score. It checks changed code for regressions, and it can run a focused UI design audit or a runtime performance trace.",
-      "fitReason": "It shares the code audit and fix loop with the audit and maintenance capability, but adds React specific lint, accessibility, bundle and runtime performance scans.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the code audit and fix loop with the audit and maintenance capability, but adds React specific lint, accessibility, bundle and runtime performance scans."
     },
     {
       "id": "gh.modem-dev.hunk._2eagents.skills.hunk-review",
@@ -734,11 +736,11 @@
       "owner": "modem-dev",
       "repo": "hunk",
       "score": 74.74,
-      "stars": 10029,
+      "stars": 10047,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T17:00:33Z",
+      "pushedAt": "2026-12-14T23:31:34Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -754,13 +756,13 @@
         "tui"
       ],
       "summary": "Drives a live Hunk terminal diff review session through its CLI, covering focus, file and line navigation, reloads, inline comments and attention marks on character ranges. Its full instructions are loaded from the installed Hunk CLI.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.obendidi.skills.skills.ambition",
@@ -795,13 +797,13 @@
         "ui-design"
       ],
       "summary": "Read-only pre-flight skill that reframes a task, spec or research goal through three lenses (goal beyond the goal, expert depth and methods borrowed from adjacent fields), then lets the owner pick how far to stretch scope before handing off.",
-      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins."
     },
     {
       "id": "gh.obendidi.skills.skills.pr",
@@ -835,14 +837,14 @@
         "technical-writing",
         "ui-design"
       ],
-      "summary": "The pr skill manages the lifecycle of a GitHub pull request, including creation, interaction with review threads and automated monitoring of build checks.",
-      "fitReason": "This skill overlaps with the CedarLoom capability to open, watch, and fix pull requests until they are merged or handed off.",
+      "summary": "Opens, comments on and babysits GitHub pull requests, covering filing rules, prefixed agent comments, CI watching and limits on merging. Works through T3 Code tools or the gh command line.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares pull request filing, CI watching and review thread handling with the GitHub capabilities, and adds comment prefix rules and fork-specific filing steps."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
@@ -855,7 +857,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -881,13 +883,13 @@
         "subagents"
       ],
       "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
-      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -900,7 +902,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 5,
       "tags": [
@@ -926,13 +928,13 @@
         "subagents"
       ],
       "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
-      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -941,7 +943,7 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 81.92,
-      "stars": 726,
+      "stars": 727,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -966,13 +968,13 @@
         "subagents"
       ],
       "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
-      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -981,7 +983,7 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 73.04,
-      "stars": 726,
+      "stars": 727,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1006,13 +1008,13 @@
         "subagents"
       ],
       "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
-      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
     }
   ]
 }

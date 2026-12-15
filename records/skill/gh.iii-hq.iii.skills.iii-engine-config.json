@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.iii-hq.iii.skills.iii-engine-config",
   "name": "iii-engine-config",
   "links": {
@@ -10,14 +10,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:03:38Z",
+    "pushedAt": "2026-12-15T20:54:08Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "iii/v0.28.0",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "f0c1cd3b53ab328fcd14cfe63d9b8d28bebd3cad"
+    "headSha": "8da9b57c841826aecbce8f8423226f9a5188bd91"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/258310054?v=4",
   "itemLastCommit": "2026-11-17",
@@ -54,7 +54,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6700,
+    "installs": 6800,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -82,13 +82,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 78.49,
+    "total": 78.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.53,
+        "points": 5.55,
         "max": 10
       },
       {
@@ -189,7 +189,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -203,7 +203,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -224,8 +224,8 @@
     "sourceHash": "c08611b4ff0b75c9ce0fee3a84613d907f25b22268770dac9423d52e49fb491e",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c1cd3b53ab328fcd14cfe63d9b8d28bebd3cad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8da9b57c841826aecbce8f8423226f9a5188bd91",
   "instructionHash": "a1b439e4ee5c5780ffae45cbec60c1953a48b251a939017e0e52b7943c0d2d94",
   "kind": "skill",
   "frontmatterFields": [
@@ -294,7 +294,7 @@
   "copyFrom": {
     "repository": "iii-hq/iii",
     "path": "skills/iii-engine-config",
-    "commit": "f0c1cd3b53ab328fcd14cfe63d9b8d28bebd3cad"
+    "commit": "8da9b57c841826aecbce8f8423226f9a5188bd91"
   },
   "flagLines": [],
   "review": {
@@ -325,23 +325,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:40:36.174Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.532Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The file uses plain directive language with few capitals or repeated MUST and NEVER, and has no role-play preamble, step-by-step crutches or outdated model workarounds."
+        "reason": "The text is written for current models with plain direct rules. It has no capitals, threats, role-play preamble or step-by-step scaffolding."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Compose url uses the dash form of default expansion while engine workers and direct config use the form without a dash, and the list of engine-owned worker types differs between the managed and direct sections."
+        "reason": "Two different variable default syntaxes are used for engine settings, which may confuse readers. Otherwise the two modes, restart rules and RBAC guidance agree with each other."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The full observer defaults, metric catalogue and RBAC hook details are long reference material that could move to a separate file the agent reads only when needed."
+        "answer": "no",
+        "reason": "The observer section holds a long list of default keys and metric names that is reference material. It could live in a separate file the agent reads only when needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as engine ports, RBAC and migrating engine worker blocks. It supplies engine specific rules such as sandbox binding and observer limits that an agent would not infer alone."
       }
     }
   }

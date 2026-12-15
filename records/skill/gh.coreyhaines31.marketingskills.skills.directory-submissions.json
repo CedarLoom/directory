@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coreyhaines31.marketingskills.skills.directory-submissions",
   "name": "directory-submissions",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 9900,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a structured process and tracking system for directory outreach to support discovery and lead generation."
+    "reason": "Adds directory listing and link building guidance that none of the plugin's repository, review or watcher capabilities cover, though it could pair with repository setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 87.97,
     "parts": [
@@ -197,7 +197,33 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
@@ -205,13 +231,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill manages submissions of software products to various business, SaaS, and AI directories to improve search visibility and search engine optimization.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides a user to list a software product in startup, SaaS, AI, MCP and review directories, in a set order, with tailored positioning and a submission tracker.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "7715781b8be73eaa701e495bed9ba47e162c0b34d6239dc18e848481b53ee53f",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "913b9028f33948979784d5fe012f604d42eb9b7c",
   "sinceLastRating": {
     "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
@@ -283,28 +309,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The documentation explicitly defines when to assess readiness and perform submissions based on launch phases."
+        "reason": "It states it applies when a user wants to list a product or asks which directories are worth it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed multi-step workflow for evaluating product readiness and choosing submission tiers."
+        "reason": "It gives a readiness check, a tiered submission order and a set of hard rules to follow."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It offers clear examples of target directories and positioning strategies for different types of platforms."
+        "answer": "partly",
+        "reason": "It includes a positioning table and tier counts, but few worked examples of actual listings."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes that directories are only a foundation and requires specific landing page content to generate meaningful results."
+        "answer": "partly",
+        "reason": "It says directories alone will not produce leads and must link to destination pages, but it names few other risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The task focus remains on marketing data and submission tracking without needing excessive system permissions."
+        "reason": "It asks for no tools beyond reading an optional product context file, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.053Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with plain instructions and no role-play preamble. Heavy emphasis labels such as Hard Rules and Critical, plus repeated Never warnings, still appear throughout."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Most steps agree with each other and with the description. Minor gaps exist, such as Rule 2 requiring a self-written roundup post and 3 to 5 alternative pages while Step 1 omits the roundup."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the body is long catalogue material, such as the full tier table, social channel tactics and subreddit lists. Some of it could sit in a separate file and be read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names the task triggers in plain words, such as listing a product in startup or MCP directories. The body adds a tiered directory order, positioning variants and a backlink inspection procedure that an agent would not apply as well unaided."
       }
     }
   }

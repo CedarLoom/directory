@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-interactivity",
   "name": "remotion-interactivity",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -63,14 +63,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends code structure to enable visual control of layers and styles without replacing existing agent tasks."
+    "reason": "Adds a Remotion-specific markup skill, which none of the listed workflow, review, watcher or repository setup capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 69.75,
+    "total": 69.76,
     "parts": [
       {
         "signal": "installs",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -172,20 +172,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides components and schema helpers to make React elements editable within Remotion Studio.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Structures Remotion markup so layers, timing and styles stay editable in Remotion Studio, using typed schema fields and inline values.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "ec40e6ef5ace2c59b5dafd0c476ff99559214bd615ac481aaa33cece9e3acb33",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -287,28 +313,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly guides the user to use it for new compositions or when restructuring markup to improve editing capabilities."
+        "reason": "It states clearly that it applies when writing a new composition or restructuring existing markup."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides clear procedures for element wrapping, schema configuration, and inline style management."
+        "answer": "partly",
+        "reason": "It gives ordered rules and a reading sequence, but not a numbered procedure for each task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets for interactive elements, schema definitions, and proper naming conventions."
+        "reason": "It includes several tsx examples showing good and bad inline styling, naming and interactive elements."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that computed children, complex logic, and external data are not natively supported as editable controls."
+        "reason": "It names parts that stay programmatic, notes that nested markup is read-only and flags text-content as deprecated."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It focuses on modifying code patterns and structure within the repository without requiring external system access."
+        "reason": "The shown text asks for no tools and only shapes how markup is written."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text states its rules plainly without capitals, role-play, threats or step-by-step crutches. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "It says to use a prop only when text is dynamic or reused, yet the schema section pushes exposing content as editable fields. Other rules align."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The long field type table and several code examples could move to a separate file. Some sections repeat the inline rule several times."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names writing new compositions or restructuring markup, which a task would match. The rules cover Studio editability details a model would not apply well unprompted."
       }
     }
   }

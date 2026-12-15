@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.larksuite.cli.skills.lark-sheets",
   "name": "lark-sheets",
   "links": {
@@ -74,9 +74,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 88.94,
+    "total": 87.44,
     "parts": [
       {
         "signal": "installs",
@@ -95,7 +95,7 @@
       },
       {
         "signal": "itemAge",
-        "points": 6,
+        "points": 4.5,
         "max": 6
       },
       {
@@ -181,11 +181,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -217,7 +217,7 @@
     "sourceHash": "20abcb9b0fcf53e9b7d9c4f0e66baa6d2925bc7e19b501ebfb3b83d6fee2dc77",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "ff082c6f67c47f135f7c3b700c5ea29402ec4a848c205f37a6d9101a2be613a3",
   "kind": "skill",
@@ -315,23 +315,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:19.673Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.534Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Written with many capitalised warnings such as CRITICAL and MUST plus repeated prohibitions that current models may not need. Most content is task procedure rather than role play or step by step crutches."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Principle 3 allows downgrading to static values after three failed tries, which sits uneasily with its own rule that static values must never replace formulas. The AI formula rules also mix a per row independence test with batch guidance that reads as a partial exception."
+        "reason": "The fallback to static values after three failed tries conflicts with the rule that computed results must come from formulas and not Python. The minimal change rule also sits awkwardly with the instruction to freeze header rows in tidy-up tasks."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The body is very long and includes large flag tables, shell quoting tables and a full reference index that could live in separate files. Much of this is loaded even when a task needs only one small procedure."
+        "reason": "The file is very long with a large reference table and repeated rules on verification and flags. Much of the flag and shell detail could sit in separate files that are read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger tasks such as creating sheets, formulas, charts and imports, and routes Feishu Base requests elsewhere. It adds specific procedures like formula verification and high-risk confirmation gates that an agent would not apply by default."
+        "reason": "The description names many concrete trigger phrases and routes related requests to sibling skills. It adds specific procedures for formulas, verification and sheet operations that an agent would not apply as well unprompted."
       }
     }
   }

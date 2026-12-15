@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.celigo.ai.skills.configuring-imports",
   "name": "configuring-imports",
   "links": {
@@ -13,13 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:50Z",
+    "pushedAt": "2026-12-15T16:20:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "headSha": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -47,15 +47,15 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 83,
-    "bodyTokens": 20446,
+    "bodyTokens": 20516,
     "whenToUse": true,
     "exampleBlocks": 6,
     "stepCount": 41,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 5100,
+    "installs": 5200,
     "testsShipped": false,
-    "readMinutes": 60,
+    "readMinutes": 61,
     "toolClasses": 0
   },
   "flags": [
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides specific implementation procedures for Celigo import resources, which are a separate component from the CedarLoom plugin architecture."
+    "reason": "Covers Celigo import steps in depth, a domain area the workflow capabilities of CedarLoom do not touch, so it sits beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 65.17,
+    "total": 65.19,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -181,29 +181,65 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides guidelines and configurations for setting up Celigo import steps that write data to external systems.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides configuring Celigo import steps, the destination that writes records to external systems, covering adaptor types, lookups, upsert and exactly-once writes, file imports and the execution pipeline.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "885ecd50913dcf96f5e928e2841cd4d75055f26e3110473198a445985638bce8",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0",
-  "instructionHash": "391e650cf85debeea41f827d4f09819178b7dc27467c53733445011c4ce6420b",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c04be137824c0997ed85a436387a8189d79f02e9",
+  "sinceLastRating": {
+    "commit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 2,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "13ba9e14bdb2d643bbc08c3099d9930262943e68a8bc4346f3f2c1417cf1ce8a",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 501,
-  "words": 11996,
+  "words": 12035,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -547,7 +583,7 @@
   },
   "tokens": {
     "metadata": 88,
-    "body": 20446
+    "body": 20516
   },
   "allowedTools": [],
   "agents": [
@@ -564,7 +600,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/configuring-imports",
-    "commit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "commit": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "flagLines": [
     {
@@ -573,29 +609,26 @@
       "line": 6
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.579Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It clearly specifies that the skill applies when creating or editing Celigo import steps or choosing their adaptor types."
+        "reason": "Written for current platform behaviour with no role play, step by step crutches or capitalised threats. It relies on precise rules instead of model-era habits."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "It outlines the sequence of the import execution pipeline, from input filtering to response mapping."
+        "reason": "Rules, steps and examples agree with each other and with the description. The guidance on composite imports and lookups stays aligned across sections."
       },
-      "examples": {
+      "earnsContext": {
         "answer": "no",
-        "reason": "It provides configuration concepts and pipeline details but lacks concrete code block examples."
+        "reason": "The file is very long, with large tables, a full error catalogue and extensive reference detail. Much of that could move to separate files read only when needed."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It identifies constraints such as mapping versions, hook limitations, and template evaluation behaviors."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It describes configuration logic without requiring any external tool access or system privileges."
+        "reason": "The description names concrete tasks such as creating imports, lookups, upsert and file imports that a task would match. The body adds platform specific procedures and pitfalls an agent would not apply unaided."
       }
     }
   }

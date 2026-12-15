@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-list-issues",
   "name": "sonar-list-issues",
   "links": {
@@ -56,7 +56,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3600,
+    "installs": 3800,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 2
@@ -75,13 +75,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.36,
+    "total": 72.43,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.71,
+        "points": 4.78,
         "max": 10
       },
       {
@@ -217,7 +217,7 @@
     "sourceHash": "3970684ae9b030fe621f31667d2f47d3a84d8a93d4207d2cc1c0fbeac6ad8c11",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "dd029146e280247526089c5e4150415211974332",
   "instructionHash": "70fbc50d566748009bb3be8051d94fa65afdef12fb8b819ef00c468bb5a24af2",
   "kind": "skill",
@@ -313,24 +313,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:48.148Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.574Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Heavy bold emphasis and repeated always and do not rules, such as the project key being mandatory, are stated many times. Modern models need far fewer of these emphatic restatements."
+        "reason": "Written in plain imperative style without model-era shouting or role-play. Heavy bold emphasis and repeated always statements read as overemphasis for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The usage example runs against the current project with no key, while Step 1 forbids running without a resolved key. The allowed tools omit the MCP tool that Step 2 tells the agent to inspect, and the Step 6 link text is malformed."
+        "reason": "Mostly consistent with the description and steps. A pointer in the final step has a broken placeholder and the project key rule is restated in several places."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The validation tables, severity icon list and full example output table are long reference material that could sit in a separate file. Some of the step text also repeats the same rules."
+        "reason": "Much of the content is useful but the project key requirement is repeated across several sections. The full sample output and the long validation table could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like project, branch and pull request searches. It adds CLI-specific knowledge, such as the mandatory project flag and the limited flag set, that the agent would not otherwise apply."
+        "reason": "The description names the search and filter task with terms a user would type. It adds the CLI-only project key rule and flag mapping that an agent would not know otherwise."
       }
     }
   }

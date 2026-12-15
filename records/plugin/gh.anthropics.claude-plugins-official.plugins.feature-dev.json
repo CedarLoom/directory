@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.feature-dev",
   "name": "feature-dev",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-10-26",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 189,
     "alwaysOnComponents": 4,
     "hasComponents": true,
+    "componentWhenShare": 0.25,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 0.25,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -65,14 +65,13 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "tags": [],
-    "reason": "It shares the build, review and fix approach by using specialized agents to explore code, propose architectures and conduct quality audits."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 81.15,
     "parts": [
@@ -168,12 +167,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -193,38 +192,36 @@
     "official-marketplace",
     "github"
   ],
-  "summary": {
-    "text": "The feature development plugin orchestrates a seven phase workflow to research, design, implement and review new code features.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "b1a64acd2c446bb1054c0098e300cee713a413bce1bd1c9902e9d1decb98def3",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "b1a64acd2c446bb1054c0098e300cee713a413bce1bd1c9902e9d1decb98def3"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:18.631Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.471Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The feature dev command leans on shouty emphasis such as CRITICAL and DO NOT SKIP and DO NOT START WITHOUT USER APPROVAL. The agent files are otherwise written in a modern plain style."
+        "answer": "no",
+        "reason": "The files rely on shouting emphasis such as CRITICAL and DO NOT SKIP and DO NOT START WITHOUT USER APPROVAL, which are dated habits. Otherwise the prompts are plain instructions."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "The architect agent says to pick one approach and commit without offering options, but the feature dev command asks for several approaches and asks the user to choose. The agent also says to make confident choices rather than presenting options."
+        "answer": "partly",
+        "reason": "The architect file says to make confident choices rather than present multiple options, yet the feature-dev command asks code-architect agents for several competing approaches. Otherwise the files agree."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The agent files are compact and the command is focused. Some repeated phrasing across the explorer and architect output guidance adds bulk without new content."
+        "reason": "Each agent repeats the same tool list and boilerplate output guidance, and the command has some filler lines. The core content is focused and no reference material is loaded unnecessarily."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Explorer and architect both start with codebase pattern analysis and overlap in scope. None of the descriptions says when to use the component, only what it does."
+        "reason": "The explorer, architect, reviewer and command cover separate tasks without duplication. However the descriptions say what each does rather than when to use it."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.1",
@@ -260,7 +257,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

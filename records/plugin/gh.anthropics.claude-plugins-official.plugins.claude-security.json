@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.claude-security",
   "name": "claude-security",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-11-25",
@@ -46,17 +46,17 @@
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 1420,
     "alwaysOnComponents": 23,
     "hasComponents": true,
+    "componentWhenShare": 0.13,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.13,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -77,7 +77,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 71.47,
     "parts": [
@@ -169,11 +169,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -199,37 +199,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin performs security research on codebases by scanning architecture and components for vulnerabilities and generating suggested patches.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Runs a team of agents as security researchers over a codebase or a branch's changes, verifies each finding independently, and can turn confirmed findings into suggested patch files for the owner to review.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "c30e940db58875c436a361252ec1d03dcdce1cfc95f3e715e64fbcc461c3959b",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:09.264Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.470Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Capitals and repeated emphasis such as ONLY, NOT and DO NOT, a roleplay preamble, and a default REJECT stance are dated habits for current models."
+        "answer": "partly",
+        "reason": "Files use many capitals, repeated MUST and NEVER and heavy emphasis such as ALL CAPS warnings. Some dated habits remain, though the content is mostly modern agent design."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Mostly coherent, but some rules conflict, such as ask no questions against asking at the start, and the orchestrator agent routes jobs differently from the front-desk skill."
+        "reason": "The attack-surface stage file says no Bash interpreter is run while the agent is told to run the results script. Some rules conflict across files, such as who may write reports."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Rules are repeated across the skill, stage agents and verifier, and long templates and style guides load far more text than the task needs."
+        "reason": "The files are very long, with repeated rules restated in many places and extensive inline procedure. Much of it could live in files read only when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Most components have their own task, but the orchestrator agent duplicates the claude-security skill, and ci-review overlaps its scan changes job."
+        "reason": "Scan-codebase, scan-changes and the claude-security skill overlap heavily, and the ci-review command repeats recipes. Several components have distinct purposes with clear descriptions."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [
     {
       "flag": "hidden-html-comment",
@@ -291,7 +291,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

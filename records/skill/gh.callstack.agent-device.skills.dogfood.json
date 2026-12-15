@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.callstack.agent-device.skills.dogfood",
   "name": "dogfood",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:29:27Z",
+    "pushedAt": "2026-12-15T22:03:06Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.22.4",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "headSha": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-11",
@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 5700,
-    "starTrend": 0.01,
+    "stars": 5800,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 460,
     "sentiment": 0.9,
@@ -86,14 +86,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds mobile app exploratory testing through agent-device, which none of the plugin's repository, review, release or watcher flows cover."
+    "reason": "Adds mobile app exploratory testing with device snapshots and screenshots, a task none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73.67,
+    "total": 73.7,
     "parts": [
       {
         "signal": "installs",
@@ -102,7 +102,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.17,
+        "points": 9.2,
         "max": 10
       },
       {
@@ -198,7 +198,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -212,30 +212,29 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Explores a mobile app on iOS or Android through agent-device, looking for bugs, usability problems and accessibility findings from runtime behavior. It captures evidence per issue, runs an accessibility audit on each new screen and closes the session cleanly.",
+    "text": "Explores and tests a mobile app on iOS and Android through the agent-device CLI, finding bugs, UX problems and accessibility findings from runtime behavior and recording evidence for each issue.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "17cf20c18568fe15077fa7094eb9125f37925e032a65779f6105509f9bbcfbac",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "3732465b1fcc50b12072e4f94c86784bc3967b0f4c5198d602b51cb6bef5bfe6",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6bbe304bbb0bece034bfee102b273b724db2ade1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
   "instructionHash": "37b4fdec327155fbe896e8bc8b4bb98ab0a747476ef97cdf7732b13dfae8d768",
   "kind": "skill",
   "frontmatterFields": [
@@ -292,7 +291,7 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/dogfood",
-    "commit": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "flagLines": [
     {
@@ -303,50 +302,50 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body name clear triggers such as dogfood, QA, bug hunt and testing a mobile app."
+        "reason": "The description lists trigger phrases such as dogfood, QA, bug hunt and test this app on mobile."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives a run loop and setup commands but defers the exact report shape and evidence steps to the help topic."
+        "answer": "yes",
+        "reason": "It gives a loop of open, screenshot, explore, capture evidence per issue and close, with a setup check first."
       },
       "examples": {
         "answer": "no",
-        "reason": "It shows only command snippets for version checks and help, with no worked example of a test session."
+        "reason": "The text contains no worked examples or sample inputs and outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states its limits, including the minimum agent-device version, no autonomous installs and findings drawn only from runtime behavior."
+        "reason": "It names limits such as a minimum agent-device version, a required target app and a ban on autonomous npm upgrades."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It allows only agent-device and npx agent-device, which matches the task of driving the app on devices."
+        "reason": "Allowed tools are restricted to agent-device and npx agent-device commands, which matches the exploration task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:46:44.630Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.543Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain direct instructions with no capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It also has no references to older model generations."
+        "reason": "The text uses calm plain instructions with no capitals, threats or role-play preamble. It leans on the CLI help rather than older model crutches."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The version gate, restricted allowed tools, close behavior, and report guidance do not conflict with each other or with the description. Deferring report shape to the help topic is stated once and kept consistent."
+        "reason": "Version gating, upgrade rules and the tool restriction agree with each other and with the description. No step conflicts with another."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The file is short and mostly routes to help dogfood, which is good. However, the detailed close and emulator shutdown behavior repeats guidance that the CLI help topic is meant to supply."
+        "answer": "yes",
+        "reason": "The file is short and defers report shape and workflow detail to the help command instead of repeating reference material. Each line sets a rule the agent needs."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description lists clear trigger words such as dogfood, QA, and bug hunt, so an agent would match it. Much of the body only points to the CLI help, though the audit step and accessibility framing add some value."
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases such as dogfood, QA and bug hunt. It adds specific rules like version gating, restricted tools and emulator shutdown behavior that an agent would not know."
       }
     }
   }

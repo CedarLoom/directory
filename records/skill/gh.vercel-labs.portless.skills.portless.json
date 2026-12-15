@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel-labs.portless.skills.portless",
   "name": "portless",
   "links": {
@@ -56,7 +56,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 6500,
+    "installs": 6600,
     "testsShipped": false,
     "readMinutes": 59,
     "toolClasses": 0
@@ -73,13 +73,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73.49,
+    "total": 73.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.49,
+        "points": 5.51,
         "max": 10
       },
       {
@@ -180,16 +180,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -215,7 +215,7 @@
     "sourceHash": "27cdd57038bdca547cf10d45f932eede8476bbf68d1dc168c086162fc12fc80e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "3c0b980c9122a5dd987aa1fc35cb775a0952b0a4",
   "instructionHash": "880c4d9a64902562059df3314b8b1bbf881d18bef955e52cd89cfcb40043c046",
   "kind": "skill",
@@ -752,22 +752,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:57.304Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.056Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Most of the text is plain instructions, but it uses capitals such as Do NOT and carries many version specific edge case details. Some of this reads as workaround material for tooling quirks rather than guidance for current models."
+        "answer": "yes",
+        "reason": "Written as plain reference with neutral wording and no role-play or step-by-step crutches. Only one capitalized instruction appears and the rest describes current features."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "Instructions and descriptions largely agree across the setup, proxy and troubleshooting sections. No direct conflict stood out on re-reading."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is far too long for a context window, with large environment variable and CLI tables and exhaustive edge case detail. Much of this belongs in separate reference files the agent could read only when needed."
+        "reason": "Very long, with large environment variable and CLI tables and deep edge case detail. Much of this could sit in separate reference files and is not needed for most tasks."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers like localhost domains and port conflicts that a task would match. The body adds tool specific procedures an agent would not know otherwise."
       }
     }
   }

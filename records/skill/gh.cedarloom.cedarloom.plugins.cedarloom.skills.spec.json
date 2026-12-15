@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cedarloom.cedarloom.plugins.cedarloom.skills.spec",
   "name": "spec",
   "links": {
@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:28:19Z",
+    "pushedAt": "2026-12-15T22:02:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.38.0",
-      "date": "2026-12-14"
+      "tag": "v0.40.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "7e3e7669c478f9c2778665df4e3fa03c741db585"
+    "headSha": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -41,19 +41,19 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.11,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 92,
+    "descriptionLength": 134,
     "bodyLines": 10,
     "licenseField": false,
     "noDatedModels": true,
-    "listingTokens": 24,
-    "bodyTokens": 393,
-    "whenToUse": false,
+    "listingTokens": 35,
+    "bodyTokens": 398,
+    "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 5,
     "limits": false,
@@ -77,9 +77,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 61,
+    "total": 67,
     "parts": [
       {
         "signal": "installs",
@@ -158,7 +158,7 @@
       },
       {
         "signal": "whenToUse",
-        "points": 0,
+        "points": 6,
         "max": 6
       },
       {
@@ -187,26 +187,26 @@
     "github"
   ],
   "summary": {
-    "text": "This skill helps the user define the goal, scope, risk and acceptance criteria for a development task by creating a specification file.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Settles a task with the user through questions and writes one spec file outside the repository, covering goal, scope, risk, steps and acceptance criteria. It edits nothing in the repository and handles both interactive and away sessions with questions queued.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "5081be558c9d4a165f19cf3b2bfc2cf87125d447e31730a73fa6a30270c6b544",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "a69cb5a92f795ec701433b80f12f132e19ec4373dc1919ee0017e6ba56e71fdd",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469",
   "sinceLastRating": {
-    "commit": "c5b386999ba5af1d161616835785cca1f22b81ec",
+    "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 1,
-        "removed": 2,
+        "added": 3,
+        "removed": 4,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "ff4475ee38d9a5a186c4d762b2731edded2d090cdf1f927c908c32b2880b5fbc",
+  "instructionHash": "f88fa6297b5fa9b427c76554985f765ad9901bd21e0e2c14041e452335300c7b",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -215,7 +215,7 @@
     "metadata"
   ],
   "bodyLines": 10,
-  "words": 328,
+  "words": 313,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -227,8 +227,8 @@
     "lines": []
   },
   "tokens": {
-    "metadata": 122,
-    "body": 393
+    "metadata": 100,
+    "body": 398
   },
   "allowedTools": [],
   "agents": [
@@ -245,33 +245,34 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/spec",
-    "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585"
+    "commit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill text explains it should be used for tasks where the goal, scope or risk is currently open."
+        "reason": "It states that it applies when a task's goal, scope or risk is still open."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure covering investigation, discussion, writing the spec and conclusion."
+        "reason": "It gives five ordered steps covering questions, read-only exploration, settling the spec, writing the file and ending with the open questions."
       },
       "examples": {
         "answer": "no",
-        "reason": "The instructions describe the content to include in the file but do not provide a concrete example of a completed spec."
+        "reason": "It includes no worked examples of a spec or of the questions it asks."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It specifies that the skill edits nothing in the repository and handles simple routine tasks by only defining the risk line."
+        "reason": "It edits nothing in the repository, skips spec writing for small routine changes and stops when the task is missing without questions allowed."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It performs only read operations during the exploration phase to avoid unintended changes to the project."
+        "answer": "partly",
+        "reason": "It asks for read-only exploration and commands that change nothing, plus writing a spec file, and may write an issue in the tracker when away from the terminal."
       }
     }
-  }
+  },
+  "category": "workflow"
 }

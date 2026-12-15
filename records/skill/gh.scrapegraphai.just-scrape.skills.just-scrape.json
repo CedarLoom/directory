@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.scrapegraphai.just-scrape.skills.just-scrape",
   "name": "just-scrape",
   "links": {
@@ -37,7 +37,7 @@
     "stars": 78,
     "starTrend": 0,
     "starsGained30d": 0,
-    "adoption": 15,
+    "adoption": 14,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -91,7 +91,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 66.77,
     "parts": [
@@ -234,7 +234,7 @@
     "sourceHash": "fed1243d2d91d9df8b8d3a8a6871b7def247a5e1349fda64052e54694202b236",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "a3d179ffe2695c5bb7aacffec2c6018d3d9f056e",
   "instructionHash": "b1e0a697545537100e30cebf9ce702cc4dc39b8d4e1bc6e247bca377c454e543",
   "kind": "skill",
@@ -817,23 +817,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:36.049Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain procedural guidance with no capitalized shouting, threats, role-play preamble or step-by-step crutches. Its cautions on context size and secrets are reasonable for current models."
+        "reason": "The file is written in plain imperative style without capitals, repeated MUST rules, role-play preambles or threats. It has no workarounds for weaknesses that current models no longer have."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The escalation order, scrape versus extract guidance, output location rules and parallelization limits agree with each other and with the description."
+        "reason": "Commands, options and the escalation order agree with the description and with each other. Only a minor tension exists, since the prerequisites say the tool must be installed while a step installs it if missing."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Full command lists, the environment variable table and legacy alias notes repeat what the help output provides and could move to a separate reference file. The jq examples also overlap with the output handling section."
+        "reason": "The file carries a long command catalogue, an environment variable table and repeated output and jq sections that largely duplicate the CLI help. Much of this reference could move to a separate file read on demand."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names many concrete tasks a user would phrase, such as scrape a webpage or check credits. It adds the escalation order, output conventions and scrape versus extract guidance that an agent would not apply by default."
       }
     }
   }

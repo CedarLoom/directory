@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dbpolito.skills.skills.review-pr",
   "name": "review-pr",
   "links": {
@@ -10,10 +10,10 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:51:16Z",
+    "pushedAt": "2026-12-14T21:03:46Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51f977c03de65434c9df1adc1633ac88ea1e5019"
+    "headSha": "9219862bfd4a9d03775f8c187907f2f3606b926f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/347400?u=d4827035f604e4b3b937c1bd1ade725e94f383f1&v=4",
   "itemLastCommit": "2026-12-14",
@@ -50,7 +50,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5900,
+    "installs": 6000,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -68,13 +68,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 54.12,
+    "total": 54.14,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.36,
+        "points": 5.38,
         "max": 10
       },
       {
@@ -172,21 +172,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill performs automated reviews of GitHub pull requests by comparing code changes against a base revision and publishing findings.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reviews a pinned GitHub pull request unattended in CI and publishes one formal review with evidence-backed findings and a grade.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "847abbcf49daedbf5e654b97ef621ac8767f6bb1020f0533a35deb473085bcca",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "51f977c03de65434c9df1adc1633ac88ea1e5019",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "9219862bfd4a9d03775f8c187907f2f3606b926f",
   "instructionHash": "c2d3d48becc7ddb4260063fed15b0c15ad5291892d4ffb7bfb3f64d5461c6e55",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "dbpolito/skills",
     "path": "skills/review-pr",
-    "commit": "51f977c03de65434c9df1adc1633ac88ea1e5019"
+    "commit": "9219862bfd4a9d03775f8c187907f2f3606b926f"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides clear criteria for choosing between a follow-up, base-update, or full review based on the repository history."
+        "reason": "It states it reviews a pinned PR in CI and explains how follow-up reviews differ from full passes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines a complete five-step procedure from pinning revisions and selecting scope to reconciliation and reporting."
+        "reason": "It gives numbered stages (pin, select scope, investigate, reconcile, compose) with specific actions in each."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text describes the output format and JSON structure but lacks concrete scenario examples for user guidance."
+        "answer": "partly",
+        "reason": "It shows one JSON state comment template, but no worked review example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies boundaries regarding GitHub write operations, test execution permissions, and reliance on pinned revisions."
+        "reason": "It stops on closed or draft PRs, refuses merges and dismissals, and limits test runs to explicit requests."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits interaction to specific Git and GitHub commands and requires the review skill for investigation."
+        "reason": "It limits GitHub writes to one review or failure comment and allows test execution only with explicit permission."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.583Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written in plain imperative prose without capitals, threats or role-play preambles. Its many rules and state bookkeeping are heavy but not model-era habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Mostly coherent, but the rule that missing history alone does not make coverage incomplete sits awkwardly beside the full pass rule for missing history. Required check handling also reads unclearly next to skipping CI checks."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The text is long and repetitive, with many cross references and an embedded state template that could live in a separate file. The core procedure is valuable but the bulk slows reading."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names reviewing a pinned PR in CI and publishing findings, which a matching task would fit. The baseline, delta and structured state procedures add knowledge an agent would not apply unaided."
       }
     }
   }

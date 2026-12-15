@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amd.skills.skills.local-ai-app-integration",
   "name": "local-ai-app-integration",
   "links": {
@@ -15,7 +15,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:16:22Z",
+    "pushedAt": "2026-12-15T09:43:25Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "4a2db88c434c4698c14c915fb70f260af4fd4963"
@@ -38,9 +38,9 @@
   ],
   "signals": {
     "stars": 540,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
-    "adoption": 62,
+    "adoption": 63,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -55,7 +55,7 @@
     "stepCount": 19,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 1900,
+    "installs": 2000,
     "testsShipped": true,
     "readMinutes": 19,
     "toolClasses": 0
@@ -70,13 +70,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 78.76,
+    "total": 78.82,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.87,
+        "points": 3.93,
         "max": 10
       },
       {
@@ -177,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -191,7 +191,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -213,7 +213,7 @@
     "sourceHash": "e9df702f57c2961a16f7048e377c8f603e8bba7f9ae63abecccadbee2b99b1d7",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "d4417422312c82d4761d3255b69bfcd411147cf3",
   "instructionHash": "4f6c0a65e10c2ec37c11ce76c9068cd9e2848c41d5c6874e7adb44ef2ccc5679",
   "kind": "skill",
@@ -424,24 +424,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:46.709Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.568Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Leans on emphatic framing such as required not optional, mandatory, Do not deviate and Never ship every backend. It also carries workaround-style hard rules that current models may not need."
+        "reason": "The skill leans on bold emphasis, repeated required and mandatory wording and many Do not warnings. Its core steps target current Lemonade endpoints and model names rather than past model generations."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The text says never call load at startup, yet its recovery table tells the agent to retry load on a 404. The Ollama row uses an api v0 base while everything else uses v1, and the kill and terminate shutdown guidance differs by platform."
+        "reason": "Shutdown advice splits between terminate and kill by platform while a verification item expects no leftover process. The rule against calling load at startup also sits beside a recovery row that calls load."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The file repeats the same points several times, including logging, silent empty results and the checklist restating the steps. Its model and backend tables and long setup scripts could move to the reference file."
+        "answer": "no",
+        "reason": "Much of the text repeats the 120 second timeout, lifecycle logging and silent empty failure points across several sections. Long model tables, layout trees and a checklist add bulk that could sit in a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as local LLM, offline AI and replacing a cloud API. The skill gives a specific Lemonade procedure for launcher, timeout and model pull that an agent would not reliably apply unaided."
+        "reason": "The description names concrete triggers like local LLM, embeddings and offline AI that a task would match. It adds Embeddable Lemonade specifics such as the port, the 120 second timeout and pulling weights before inference."
       }
     }
   }

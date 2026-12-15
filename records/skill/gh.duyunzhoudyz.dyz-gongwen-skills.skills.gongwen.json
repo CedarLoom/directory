@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.duyunzhoudyz.dyz-gongwen-skills.skills.gongwen",
   "name": "gongwen",
   "links": {
@@ -88,13 +88,14 @@
     "xinchuang"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds Chinese government writing routes and document type guidance, which the plugin's risk classes and session modes do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 62.26,
     "parts": [
@@ -198,17 +199,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Entry point for Chinese government document writing that takes vague requests, judges the unit, role, document type and direction, plans a route to the right specialist skill and sets up a short profile, but drafts nothing.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "419cd925e2553fd85763989798a66ed511f6becc251c399c7c0daa95418522fa"
+    "sourceHash": "419cd925e2553fd85763989798a66ed511f6becc251c399c7c0daa95418522fa",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "9e7ff93b467ac7fc54a3baa981457c593cf27458",
   "sinceLastRating": {
     "commit": "635ea7215f192476ae871bb5bf90962d460c391e",
@@ -318,5 +347,54 @@
       "file": "SKILL.md",
       "line": 23
     }
-  ]
+  ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies to unclear requests, first use, capability questions and tasks that need several skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered entry flow with checks, identification of four dimensions and a routing table."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives sample user phrases and a routing table, but no worked example of a finished route or handoff card."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, saying it drafts and edits nothing, hands off drafting to other skills and states its red lines."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It may run a local Python secret check and read profile files, which suits its screening task but goes beyond a plain router."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.559Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain rules without capitals or role-play preambles, but it leans on heavy prohibition lists and workarounds for readers who cannot open reference files. These add bulk rather than reflect model-era habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Routing mostly lines up, but the mandatory review gate for strict mode clashes with the instruction to keep routes short and skip unneeded steps. The review mode says never ask while the first-turn rules still allow questions."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Far too long for a context window, with the red line table, routing tables and self check list repeating the same points. Reference lists and a duplicated table could live in separate files read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete task phrases such as preparing for an inspection and what to write recently. It adds a real routing map across a family of writing skills that an agent would not know without it."
+      }
+    }
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.mempalace.mempalace.skills.mempalace-recall",
   "name": "mempalace-recall",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T08:43:48Z",
+    "pushedAt": "2026-12-15T11:53:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v3.12.0",
@@ -79,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 87.15,
     "parts": [
@@ -186,11 +186,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -221,7 +221,7 @@
     "sourceHash": "6425cf4f683206963b7a6ec2541bc3bf3a370e007e94bcf63cb2eb391f9b36a8",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "bcfca4e6cfe6f060912d5cd87ca771d5e7babe7a",
   "instructionHash": "3932d19558d36385120c7cdd9882464850f9e33b89d62b1facb65521fc77749e",
   "kind": "skill",
@@ -342,23 +342,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:15.664Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "It opens with a role-play persona claiming decades of experience as a senior engineer. It also repeats hard Never and Do not rules in the anti-patterns list."
+        "answer": "partly",
+        "reason": "The Identity section opens with a role-play persona of a senior engineer with decades of experience, a dated habit. Otherwise the wording avoids capitals and repeated MUST rules."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The recall triggers, the search-before-answer steps, the unhappy-path handling and the anti-patterns agree with one another. The description matches the body."
+        "reason": "The steps, tool table and unhappy paths agree on which tool handles each case. No conflicting rules were found."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The supersede, invalidate and add rules are repeated in step six and again in the unhappy paths. The long index repair section and the reference links add bulk that could sit in a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete recall triggers such as what was decided or who someone is. The MemPalace tool routing and the KG supersede and invalidate rules add knowledge an agent would not apply on its own."
+        "reason": "The description names concrete triggers such as what was decided and who someone is. The body adds MemPalace specific tool routing and verbatim quoting rules an agent would not know otherwise."
       }
     }
   }

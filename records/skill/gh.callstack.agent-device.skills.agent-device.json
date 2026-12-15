@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.callstack.agent-device.skills.agent-device",
   "name": "agent-device",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T17:29:27Z",
+    "pushedAt": "2026-12-15T22:03:06Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.22.4",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "headSha": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-12",
@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 5700,
-    "starTrend": 0.01,
+    "stars": 5800,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 460,
     "sentiment": 0.9,
@@ -82,16 +82,15 @@
     "xcuitest"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It automates phone and TV apps, which none of the plugin's capabilities cover, though it shares the idea of checking each step before moving on."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 81.1,
+    "total": 81.13,
     "parts": [
       {
         "signal": "installs",
@@ -100,7 +99,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.17,
+        "points": 9.2,
         "max": 10
       },
       {
@@ -222,18 +221,15 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "summary": {
-    "text": "Drives Apple, Android, HarmonyOS and Amazon Vega TV apps on devices and simulators through the agent-device command line tool, covering app launch, taps, typing, scrolling, screenshots and UI snapshots.",
+  "droppedSummary": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "72c736f4231485911bc6740670e4d8f8b8764f8c9f72df563c0370a21b7550da",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "eddac4d26310c571d3c6c2fc18287d5e70ad98d2a9179552b64d90e9700ea483"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6bbe304bbb0bece034bfee102b273b724db2ade1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
   "instructionHash": "c2ea6d321dd454d3d9a25d9547c16bfaa6968b8af31d2cd4029b5899fcfe4ae9",
   "kind": "skill",
   "frontmatterFields": [
@@ -277,55 +273,29 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/agent-device",
-    "commit": "6bbe304bbb0bece034bfee102b273b724db2ade1"
+    "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The description and body name the platforms, the task types and the install and uninstall commands that trigger the skill."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives a numbered loop of open, act, verify with a read-only command, then close, plus fallbacks for slow results."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It includes concrete command lines for opening an app, waiting for text, scrolling to an element and reaching a React Native value."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as invalid refs on sparse snapshots, device lock errors, the ban on chained commands and the rule against killing daemon processes."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell access to run the tool, and it also covers booking cloud devices, stopping emulators and releasing device locks, which go beyond a single app-driving task."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:46:40.087Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.543Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text gives plain procedural guidance without capitals, repeated MUST or NEVER, role-play preambles, or step-by-step crutches. It does not rely on workarounds for past model weaknesses."
+        "reason": "The text gives direct task steps without capitals, repeated MUST or role-play preambles. It avoids dated model-era habits and reads as written for current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The start-immediately rule, the close behavior for booted versus already-running emulators, and the ref rules do not conflict with each other or with the description."
+        "reason": "No instruction conflicts with another or with the description. The steps on close, snapshots and refs agree throughout the body."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core loop is worth keeping, but the cloud booking, React DevTools, daemon lock and shutdown policy details are long edge-case material that could move to the help topics it already points to."
+        "reason": "The body packs many edge cases and cloud, React Native and remote capture details into one long file. Cloud booking and error handling could move to separate help files the agent reads only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as tapping, snapshots, TV remotes and installing binaries. The body adds CLI-specific sequencing and error handling an agent would not know unaided."
+        "reason": "The description lists concrete task triggers and the body adds specific CLI knowledge such as ref formats and close semantics. An agent would not reliably apply these without it."
       }
     }
   }

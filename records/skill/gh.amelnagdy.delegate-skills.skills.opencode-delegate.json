@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
   "name": "opencode-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -79,14 +79,14 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It enables a workflow where an orchestrating agent offloads implementation to a secondary tool while retaining full control over verification and final commits."
+    "reason": "Shares the delegate, diff review and commit-by-owner flow of the plugin's implementer loop, but targets the OpenCode CLI rather than Claude Code's own workers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,20 +190,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill allows an agent to delegate specific coding tasks to the OpenCode command line tool, then review and commit the resulting changes manually.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Hands a coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent review the diff and commit the result itself. Includes a helper script that runs OpenCode and writes a structured result file.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "0e2584680abe11d9e2a9cbdf73c0741b5053d8f3a9db0c51f1b767cd31ea6d96",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "0bc24eadb9e70718f5923087916788f8c1ffea3608c69fe84ba37eae048f4191",
   "kind": "skill",
@@ -315,28 +340,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation provides specific criteria for when to delegate work versus handling it inline."
+        "reason": "The description names trigger phrasings, a clear use case and explicit cases where it should not be used."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the manual outlines a clear five step procedure for writing a brief, dispatching the task, and reviewing the output."
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing the change."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes examples of shell commands to initiate the delegation process."
+        "reason": "It includes bash command examples with flags and notes on how to run the helper."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly describes when delegation is inappropriate, such as for small tasks or when the tool is not installed."
+        "reason": "It lists prerequisites, when not to use it, model selection constraints and the risk of metered models."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requires only standard shell access and file reading capabilities as stated in the requirements."
+        "reason": "It needs only shell commands and file reads, which the delegation loop requires, and the writing happens inside OpenCode's own session."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain instructions for current models. It still leans on capitalised emphasis such as DO NOT USE and heavy bold warnings."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, authorization section and autonomy notes agree on who commits and which agent runs. No conflicting rules were found."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The model choice and autonomy sections repeat points, and the body is long for a skill file. Some detail is already offloaded to reference files, which helps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete phrasings a task would match. The body adds OpenCode specific facts, such as having no default model and the auto approve rules for read-only runs."
       }
     }
   }

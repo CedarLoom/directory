@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-deploy-guard",
   "name": "convex-deploy-guard",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-10-13",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -62,25 +62,25 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "This skill shares the risk management and deployment protection goals of the CedarLoom plugin."
+    "reason": "adds a deployment-target check that CedarLoom does not have, while sharing its rule that consequential steps need the owner's own explicit yes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 64,
+    "total": 64.04,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill guards Convex deployments by classifying the target environment and requiring explicit user consent before any action that modifies production data or settings.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Before any command that affects a Convex deployment, this skill identifies and announces the target, requires a fresh explicit yes for production actions, and can enforce a read-only mode for the rest of the session.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "df576a10cebb1135e55a985dc61be5c1eef8bf5c6bce4845e32177774ca9ea44",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "68507ac2b1a080be6057ed9de7f2f32d9f3848d64eeebfafb0fe0d0a54e39d6b",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-deploy-guard",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It instructs the agent to apply this check before every command that might affect a Convex deployment."
+        "reason": "the skill states that it applies before any deployment-affecting command and names the read-only trigger phrases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed seven step process for identifying, announcing, and confirming deployment targets."
+        "reason": "the skill gives a numbered procedure for identifying, announcing, gating prod actions and diagnosing a wrong target."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes an example of an announcement line to use before running commands."
+        "answer": "partly",
+        "reason": "it includes one sample announcement line and MCP flag examples, but no worked end-to-end scenario."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that the skill is not a deployment tool itself and relies on identifying the correct target via environment files."
+        "reason": "the skill states it is a guard that other steps run first, not a deploy tool, and that consent does not carry across targets or sessions."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "it reads config files and may start the MCP with production flags, which goes beyond the reading that the guard itself needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Written in heavy capitals with many absolute words such as NEVER and MUST, a habit earlier models needed. The consent and identification logic itself is substantive and still useful."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Step four lets a read-only prod audit use one prod flag by default, yet the rules say both prod flags are user-spoken-only. Step three also demands a fresh yes before any prod MCP start, which sits awkwardly with that default."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The rules section largely repeats the workflow steps. Long prose could be trimmed or the detailed flag handling moved into a separate file read only when prod work starts."
+      },
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It restricts tool access by defining read-only modes and limiting mutation flags to specific user requests."
+        "reason": "The description names deploy and prod consent triggers that a deployment task would match. It adds Convex-specific target classification and flag handling that an agent would not apply reliably unaided."
       }
     }
   }

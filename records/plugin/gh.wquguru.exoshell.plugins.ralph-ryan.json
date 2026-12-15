@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.wquguru.exoshell.plugins.ralph-ryan",
   "name": "ralph-ryan",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 74,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 0,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command"
@@ -68,14 +68,14 @@
     "developer-tools"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the ability to run worker sessions and track tasks through multiple iterations until completion."
+    "reason": "It shares the idea of parallel work on separate branches, but it drives PRD stories in a loop rather than one worker per issue in its own worktree, and it adds no risk classes or review subagent."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 61.38,
     "parts": [
@@ -167,7 +167,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -186,7 +186,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -196,32 +196,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin manages autonomous development loops by breaking tasks into individual stories and running them as a series of isolated sessions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Runs an autonomous loop of fresh Claude Code sessions that work through PRD stories one by one, committing each and tracking progress, with commands to draft, prepare, check and run several PRDs in parallel.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "01126e79421995365c4ded664ad3b8295f8f6ee8cbac1ddbd8e7a0e7c9fd6f9c",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:51.867Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.497Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain routing tables and neutral wording with no capitalised commands, repeated MUST or NEVER, threats, role-play or step by step crutches."
+        "reason": "The file uses plain instructions without capitals, threats, promised rewards or role-play. It names no past model generations and has no workarounds for old model weaknesses."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The routing table, quick reference and shared configuration agree on paths, commands and branch rules. No step or description contradicts another."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The routing and shared configuration are lean, but the session isolation and file tracking explanations and the directory tree are reference detail that could load only when needed. The quick reference also repeats the command list from the description."
+        "reason": "A directory tree, a quick reference and a file tracking note repeat command descriptions already given in the header. Long reference material sits in this file rather than in files read only when needed."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "The four sub-commands cover separate tasks of create, prepare, execute and report status. Each has its own keywords and routing target, so none duplicates another."
+        "answer": "partly",
+        "reason": "The skill routes four tasks and its description says when to use it, but the header repeats the command list. Overlap with the separate command files cannot be fully judged from this file alone."
       }
     }
   },
@@ -255,7 +256,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

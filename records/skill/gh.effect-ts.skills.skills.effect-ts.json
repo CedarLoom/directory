@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.effect-ts.skills.skills.effect-ts",
   "name": "effect-ts",
   "links": {
@@ -60,14 +60,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds instructions and dependency configuration for a specific library that the core directory capabilities do not cover."
+    "reason": "Shares the setup of agent instructions for a repository with the setup capability, but adds Effect library installation and a fixed instruction note."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 76.43,
     "parts": [
@@ -171,20 +171,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill assists in the initial setup and configuration of projects that use the Effect Typescript library.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Sets up a repository that uses the Effect TypeScript library by installing the package with the preferred package manager and adding a fixed note to the agent instructions that points agents to the library guide and source.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "334e9b9a0ec6d88a33c46bb8dfdfc24eeb9a2c34cbeb3bfadf12d896f4db8074",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "155c50c911f9c99c294ef8a4461981c5bbe6453e",
   "instructionHash": "c56c039fcf2f4dac46a6cd74dcb0ca681a748d6958637439c11feb34faddf7ee",
   "kind": "skill",
@@ -227,28 +252,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use the skill when setting up a repository that uses the Effect library."
+        "reason": "The description states clearly that it applies when setting up a repository that uses the Effect TypeScript library."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides clear steps to install the package and update agent instructions."
+        "reason": "It gives two numbered steps, installing the package and then updating the agent instructions with a provided block."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes code snippets for package installation and file updates."
+        "answer": "partly",
+        "reason": "It includes command and instruction snippets, but no worked example of a complete repository setup."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not mention the constraints or risks associated with using this library."
+        "reason": "It names no limits, risks or cases where the steps should not be applied, such as an existing Effect version."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires only standard package management and file modification permissions."
+        "reason": "It needs only package installation and editing of the agent instructions, which fits the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.574Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text gives plain steps without capitals, repeated MUST or NEVER, or dated model habits. The only emphasis is one bold word, which current models do not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The first install command adds a regular dependency, while the monorepo branch asks for a dev dependency at the root. This mismatch leaves the install step unclear."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The file is short, and the template block is the only sizable part, which tells the agent where the guide lives. Nothing is filler or duplicated."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names a concrete setup task, so it would match well. The pointer to the library source and guide adds some knowledge, but the install steps are generic."
       }
     }
   }

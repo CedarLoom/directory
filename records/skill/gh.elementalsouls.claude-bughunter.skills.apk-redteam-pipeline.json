@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.elementalsouls.claude-bughunter.skills.apk-redteam-pipeline",
   "name": "apk-redteam-pipeline",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T04:36:07Z",
+    "pushedAt": "2026-12-15T21:50:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1",
       "date": "2026-06-05"
     },
     "archived": false,
-    "headSha": "3ee03991e41ce4b38e2219fe9969d8da62c5631b"
+    "headSha": "30c37dbc9110933dd830a939fa17c9314469a680"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
   "itemLastCommit": "2026-05-18",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 38000,
-    "starTrend": 0.63,
+    "stars": 39000,
+    "starTrend": 0.61,
     "starsGained30d": 0,
     "adoption": 3600,
-    "sentiment": 0.65,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 662,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 840,
+    "installs": 860,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -86,20 +86,19 @@
     "web-security"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It extends automated reconnaissance and vulnerability scanning capabilities to include mobile application targets and reverse engineering."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 67.31,
+    "total": 67.34,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.79,
+        "points": 2.82,
         "max": 10
       },
       {
@@ -200,11 +199,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -219,7 +218,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -228,15 +227,13 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "This skill automates the acquisition, decompilation, and security analysis of Android application packages.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "d95ed15ab6ba3d93d433f5b1f6368394c3151e38a65b6acc5f0768527e633f37",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "12b95f18ef7ae0e3c77ba18db635b7ad908be54c439319d5d716c8057666056d"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3ee03991e41ce4b38e2219fe9969d8da62c5631b",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "30c37dbc9110933dd830a939fa17c9314469a680",
   "instructionHash": "bc77806b884a58c415ba562bf24b86f11d63623aa9899fa20d0daa2876f83971",
   "kind": "skill",
   "frontmatterFields": [
@@ -777,7 +774,7 @@
   "copyFrom": {
     "repository": "elementalsouls/Claude-BugHunter",
     "path": "skills/apk-redteam-pipeline",
-    "commit": "3ee03991e41ce4b38e2219fe9969d8da62c5631b"
+    "commit": "30c37dbc9110933dd830a939fa17c9314469a680"
   },
   "flagLines": [
     {
@@ -788,24 +785,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:17.298Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.526Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain procedural text without role-play or step-by-step crutches. It still leans on all-caps DO NOT labels and bold Don't warnings that current models do not need."
+        "answer": "yes",
+        "reason": "Written in plain imperative prose with no capitalised rules, repeated MUST or NEVER, role-play preamble or model-era crutches. Its anti-pattern notes are concrete engineering advice rather than workarounds for old model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description lists Play Store apkpure and apkmirror but the stages order and emphasis differ from it. A placeholder jadx version and a reference to an unshown mirror chain also leave steps unclear."
+        "reason": "The text promises a 60-pattern catalog but lists only about twenty grep patterns. Otherwise the steps and the description line up with each other."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The 60-pattern secret catalog, full Frida scripts, tooling install notes and bridge sections are long reference material. Much of it could move to separate files read only when needed."
+        "reason": "Stage sections, long catalogs, several tables and the anonymised report template with bridge lists make the file very long. Much of the grep catalog and report material could move to separate files read on demand."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete triggers such as Play Store developer pages and stealer log package IDs. Many stages, though, restate standard jadx, grep and Frida usage an agent would already apply well."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as a Play Store developer page or a hosted APK file. The procedure adds APK split handling and Firebase and pinning checks that an agent would not reliably apply unaided."
       }
     }
   }

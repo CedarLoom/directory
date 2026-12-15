@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-docs",
   "name": "remotion-docs",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -60,16 +60,15 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds the ability to query external documentation sources to aid in coding tasks."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.91,
+    "total": 76.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +77,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +170,44 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill allows an agent to search and retrieve Remotion documentation in Markdown format to assist with development.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "6be1c163c87060325c001c7198c389d3225ec7277b764b47ff1e5faa62d65041",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "6be1c163c87060325c001c7198c389d3225ec7277b764b47ff1e5faa62d65041"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -259,29 +282,26 @@
     "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.056Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It instructs to use this when documentation is needed or when the agent lacks current knowledge."
+        "reason": "The text is written in plain neutral language with no capitals, repeated MUST rules or dated model habits. It simply points the agent to current docs over memorized knowledge."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for searching, selecting and fetching documentation content."
+        "reason": "The body fits the description and the fallback to the other Remotion skill is coherent. No step or rule conflicts with another."
       },
-      "examples": {
+      "earnsContext": {
         "answer": "yes",
-        "reason": "It gives code snippets for API queries and file paths for accessing documentation."
+        "reason": "The file is short and lean with one search recipe and one fetch recipe. The example URLs are brief and add little bulk."
       },
-      "limits": {
-        "answer": "no",
-        "reason": "It does not mention potential issues such as rate limits or unexpected search results."
-      },
-      "toolAccess": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It specifies the exact network calls needed to perform the required searches and fetches."
+        "reason": "The description names a documentation search task and the body adds the Algolia query and the markdown suffix trick. These details are not general knowledge the agent would apply without them."
       }
     }
   }

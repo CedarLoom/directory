@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.recall",
   "name": "recall",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -76,14 +76,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a method for gathering state across multiple sessions and external tracking sources to resume work efficiently."
+    "reason": "It shares the idea of reading past chat sessions with the mishap log, but adds a briefing of recent work joined to the shared record of reports and fixes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.53,
+    "total": 80.59,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Recall rebuilds a working context by summarizing recent chat history and shared records to brief an agent on active tasks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Rebuilds your recent working context from your chat history, live git and GitHub state, and the shared record of user reports, prior fixes and incidents, then returns a short current-state brief with a next step.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "bc8d7710b2fd9005c15e3d1b8061caab162d518d57f82bb1b253f0d3b42abf6f",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "66e21bbf2cc1f84c2d273c39c328beae71eb47ac122882284bcf5458fa777e30",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/recall",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using this skill before starting or resuming work to reconstruct the current state."
+        "reason": "Names trigger phrases such as catch me up and where did I leave off, and says to use it before starting or resuming work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure involving scoping, parallel history mining, shared record sweeping, and state verification."
+        "reason": "Gives numbered steps covering scope, parallel mining of chats, a sweep of the shared record, live checks and the brief's output contract."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The document outlines a structured output contract but lacks a concrete example of a generated brief."
+        "answer": "partly",
+        "reason": "Lists trigger phrases and transcript path patterns for several harnesses, but includes no sample brief or worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names risks such as reading irrelevant project transcripts and notes that it must skip unavailable tools."
+        "reason": "Limits the scope to the active workspace and the named topic, skips other projects' transcripts and notes unavailable tools."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It restricts tool access by requiring subagents to use readonly mode and limits searches to active workspaces."
+        "answer": "partly",
+        "reason": "Needs git, gh, MCP sources, subagents and transcript folders across several harnesses, which is broader than a recap strictly requires."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:33.419Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written in plain procedure without role-play or step crutches. It still leans on heavy emphasis such as this is the default not a judgment call and repeated never rules, which current models do not need."
+        "reason": "Mostly written for current models with plain procedure and no role-play preamble. Some emphatic phrasing like Never and not a judgment call remains and a few rules are stated as firm absolutes."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 1 says to skip the mining when the user already gave a full capsule, but step 4 says the shared-record sweep is mandatory whenever a topic is named. The skip rules for the sweep are not reconciled with that."
+        "reason": "The description invites matching on phrases like catch me up but the disable-model-invocation flag stops the model from loading it automatically. Otherwise the steps and the output contract agree with each other."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The five-harness transcript path list is long reference material that could sit in a separate file and be read only when needed. The rest of the procedure and output contract is lean and earns its place."
+        "answer": "no",
+        "reason": "The list of harness transcript paths and their slug rules is long reference material that could sit in a separate file. The sweep steps and output contract are dense but are needed on every run."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as recall my work on X, catch me up and where did I leave off. It adds a specific procedure for mining chat history and the shared record that an agent would not apply as well unprompted."
+        "reason": "The description names concrete trigger phrases like recall my work and catch me up. It adds a specific procedure for mining chat history and sweeping the shared record that an agent would not apply on its own."
       }
     }
   }

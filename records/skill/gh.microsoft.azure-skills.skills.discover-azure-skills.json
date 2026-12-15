@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.discover-azure-skills",
   "name": "discover-azure-skills",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-11-03",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 370000,
+    "installs": 380000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -74,7 +74,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.4,
     "parts": [
@@ -181,7 +181,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -190,7 +190,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -217,8 +217,8 @@
     "sourceHash": "1c5dbe531c3d5cb6097897759caf5202f9f573ab6d0e0d6484820a9a6f152610",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "c9739e7beeabccb75b16cfb5f23c70f14f5b21b3b94a92d2b887bb0434e0c6b1",
   "kind": "skill",
   "frontmatterFields": [
@@ -279,7 +279,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/discover-azure-skills",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -310,24 +310,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:52:05.048Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.062Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain numbered steps without capitals, repeated MUST or NEVER, threats, role-play, or model-generation references. Its procedure is ordinary task guidance."
+        "reason": "The skill uses plain numbered steps without capitals, repeated MUST rules, threats or role-play preamble. Nothing in it depends on the limits of past model generations."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps flow in order and the description matches the discovery task. The only gap is that it never says how the agent identifies its own client before picking an install file."
+        "answer": "partly",
+        "reason": "Steps run in a clear order and the description matches the procedure. Step five refers to the agent client without saying how to identify it, a small gap."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The text is short and every step is needed for catalog lookup. The install references are kept in separate files and loaded only when needed."
+        "reason": "The body is short and each step does work, with only API endpoints and three install links as reference material. Nothing is filler or repeated from the description."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names Azure tasks in terms a request would match. It gives a catalog lookup route and the useful detail that plugin names can differ from directory names, which an agent would not know otherwise."
+        "reason": "The description names a clear trigger, any Azure task with no loaded skill covering it. The procedure of browsing the catalog and mapping directory names to plugin names adds knowledge an agent would not have."
       }
     }
   }

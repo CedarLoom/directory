@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-shorts",
   "name": "shorts",
   "links": {
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 830,
-    "starTrend": 0.1,
+    "stars": 850,
+    "starTrend": 0.17,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -83,9 +83,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 56.58,
+    "total": 56.61,
     "parts": [
       {
         "signal": "installs",
@@ -94,7 +94,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.35,
+        "points": 6.38,
         "max": 10
       },
       {
@@ -225,7 +225,7 @@
     "sourceHash": "f48aba7be5c0d8b266f72bc85b04d7c03604f57bcf5fe6b49395b9eb459a8603",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "a369fad9d84287edbb8fa3ab515f268e770f683b",
   "instructionHash": "5d19cbf5d3fdefd20fa9ab1b17e112a13972c1b95a965245bee59ed0774f1cc7",
   "kind": "skill",
@@ -613,23 +613,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:56.750Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.561Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly procedural without role-play or threats, but uses many ALL CAPS and bold MUST-style rules like Always and Never. It also contains a stale fallback path style and an explicit legacy-looking bash preamble."
+        "reason": "Written with capitals, repeated Always and NEVER style rules, and a role preamble casting Claude as a producer. Current models need far less of this emphasis."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Step 4 limits segments to 15 to 55 seconds, while snapping allows 5 to 60 and validation accepts 3 to 90. These ranges do not line up cleanly."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The pipeline is useful, but the full caption style table, configurable parameters table and long bash scaffolding add bulk that could sit in separate reference files. The rendering and export details repeat the platform specs already in other sections."
+        "reason": "The file carries a long shell preflight, several tables and a full error section that could move to separate files. The core pipeline steps earn their place."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases like shorts and tiktok from video, and the skill encodes a specific multi-script pipeline with scoring and boundary snapping an agent would not know on its own."
+        "reason": "The description lists concrete trigger phrases, and the pipeline adds project specific scripts and settings an agent would not know. It gives a clear procedure."
       }
     }
   }

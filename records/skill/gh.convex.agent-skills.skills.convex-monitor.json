@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-monitor",
   "name": "convex-monitor",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,25 +62,25 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This tool adds event-based monitoring and automated reaction flows for specific application events that are not included in the core plugin set."
+    "reason": "Like the watcher that acts on alerts and starts ready issues, this waits for incoming events and reacts to them, but only for Convex errors and Sentinel production rows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 60.5,
+    "total": 60.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill monitors a Convex application to detect development errors, production issues, or new feature requests and initiates the appropriate response.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Blocks until the next dev or prod error or feature request fires in a Convex app, then returns that typed event so the agent can fix it or build it, or a quiet heartbeat if nothing happens.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "552baa78b509d7aace2fc8ccd9a3d66c0c081ec9c09e12f60b5686e2b980e0ca",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "71b240dacda1076e05a9e92dd1ecc87853694894396caecb053254806bf210f9",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-monitor",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation identifies when to use the skill for errors and feature requests."
+        "reason": "It states it is for waiting on the next dev or prod error or feature request in a Convex app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a clear three-step workflow for handling various event types."
+        "reason": "It gives a numbered workflow that calls the wait tool and routes each returned event kind to a fix, a build or a loop."
       },
       "examples": {
         "answer": "no",
-        "reason": "it lacks concrete code examples of how to invoke or implement the tool."
+        "reason": "It names the event kinds but includes no worked example of a call or its result."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it notes the dependency on a deployed cloud app and specific monitoring tools for production events."
+        "answer": "partly",
+        "reason": "It notes that prod events need a deployed cloud app plus Sentinel and gives a poll fallback, but names no other risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the documentation describes the tool requirements appropriately for its intended task."
+        "reason": "It needs only one blocking wait tool call, with a poll loop used only where blocking is not available."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text has no shouting, threats, role-play or step-by-step crutches and reads as a plain workflow. Its polling fallback is a tool limitation rather than a model-era habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps and rules agree with each other and with the description. Nothing in the workflow contradicts the prod requirement or the harness note."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The body is short, but the generated banner comment is noise for the agent. Terms such as Sentinel and the pack are used without any explanation."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names events in general terms rather than the phrases a user would type for this task. The blocking tool procedure is specific enough that an agent would not guess it unaided."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.mattpocock.skills.skills.engineering.implement-spec",
   "name": "implement-spec",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:37:47Z",
+    "pushedAt": "2026-12-15T13:20:28Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
+    "headSha": "4cf254eb8ad1036500595515332f8b3030c25cce"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-09-24",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 350000,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
-    "adoption": 29000,
+    "adoption": 30000,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 79,
     "parts": [
@@ -179,16 +179,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -217,7 +217,7 @@
     "sourceHash": "889cbcedc064de6a6a3cedca17d8b24594ed1179b4888e7fa7f6ee87264c3127",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "fd3953d2acecfb4d4388c2dd8b6a877b65bc9fd41c4e6d0529e0e357c6f48c24",
   "kind": "skill",
@@ -288,24 +288,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:56.744Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.505Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Uses no capitals or threats, but relies on emphasis such as bold and an unexplained concurrency rule. It also gives a procedure that may be more rigid than current models need."
+        "answer": "yes",
+        "reason": "The skill is written in plain procedural prose without shouted rules, role-play preamble, or step-by-step crutches. It does not target weaknesses of past model generations."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "Step 3 opens a draft PR only after the first merge, while the integration branch step 8 says to mark it ready. The step 8 fallback also conflicts with the tracker-closure wording in step 3."
+        "answer": "yes",
+        "reason": "The steps follow one coherent flow from reading the spec through merging, review, and cleanup. The optional PR branch in step 3 is handled consistently again in step 8."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is short and every step describes a distinct action. The task graph and frontier explanation are brief and needed to run the workflow."
+        "reason": "The skill is compact and each step carries workflow-specific information the agent would not otherwise know. No long reference material or repeated content is present."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names the spec and tickets workflow, and the skill adds a specific orchestration of worktrees, subagents and a integration branch. An agent would not coordinate this on its own without it."
+        "reason": "The description names a concrete task that a matching request would contain. The body adds a specific orchestration procedure with worktrees, merger subagents, and a frontier of tickets that the agent would not infer alone."
       }
     }
   }

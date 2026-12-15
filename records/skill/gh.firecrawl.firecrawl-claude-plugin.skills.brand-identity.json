@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.firecrawl.firecrawl-claude-plugin.skills.brand-identity",
   "name": "brand-identity",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T20:18:25Z",
+    "pushedAt": "2026-12-14T21:02:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5124649fa8203fde58e042aa6c0f713efdd24cb2"
+    "headSha": "34288c05f7079f8d5e5ffdb3f8ab3f68935e1f0f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/135057108?v=4",
   "itemLastCommit": "2026-11-03",
@@ -78,7 +78,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 63.61,
     "parts": [
@@ -185,7 +185,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -194,7 +194,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -222,8 +222,8 @@
     "sourceHash": "98573e29365a7e43b50fe437fd4e736d896ccacfc4eded4d068dd720b3da7c01",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5124649fa8203fde58e042aa6c0f713efdd24cb2",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "34288c05f7079f8d5e5ffdb3f8ab3f68935e1f0f",
   "instructionHash": "2f15018dab27bc09278029510c01edcada6c524d328c906ebfdb969f26f008d3",
   "kind": "skill",
   "frontmatterFields": [
@@ -261,7 +261,7 @@
   "copyFrom": {
     "repository": "firecrawl/firecrawl-claude-plugin",
     "path": "skills/brand-identity",
-    "commit": "5124649fa8203fde58e042aa6c0f713efdd24cb2"
+    "commit": "34288c05f7079f8d5e5ffdb3f8ab3f68935e1f0f"
   },
   "flagLines": [],
   "review": {
@@ -292,24 +292,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:57:15.314Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.571Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural wording with no capitals, repeated MUST or NEVER, role-play preamble, or threats. It names no past model generations."
+        "reason": "The text uses plain instructions without capitals, threats, role-play or named past model limits. It targets current tooling such as a live scrape tool schema."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "Scrape-first, search-only-when-domain-missing, and use-supplied-assets-when-adequate rules agree with each other and with the description. Nothing conflicts."
+        "answer": "partly",
+        "reason": "The description promises asset gathering even without a request to search, while the body says to respect no-browse requests. The other rules about supplied assets and sourcing agree with each other."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The body is compact and holds no long tables or examples. The closing line about user instructions and policies is generic but short."
+        "reason": "Most lines carry a distinct step, such as the asset reference format or the evidence rule. A few lines restate ideas about unknown fields and sourcing that could be merged."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as matching a company website or finding brand hex codes. The body adds a specific Firecrawl branding-format procedure and evidence-labelling rules an agent would not apply unprompted."
+        "reason": "The description lists concrete triggers such as matching a website for a slide and finding hex codes. The body adds a specific retrieval procedure for palette, font and logo data that an agent would not apply unprompted."
       }
     }
   }

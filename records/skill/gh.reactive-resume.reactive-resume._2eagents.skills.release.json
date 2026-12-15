@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
   "name": "release",
   "links": {
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 83,
     "parts": [
@@ -189,7 +189,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -198,7 +198,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -224,7 +224,7 @@
     "sourceHash": "f5f37e5382ea00e464ea7c918a2cb795d7b51c2e761753b587084eff15d50f51",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "649d04bc5e832822f12f6603e1c0ca8187254ea3",
   "instructionHash": "9a8596f9110ff3d47202e01678722cb4f1f96503a7c06b4ed3872f9d0fed9a46",
   "kind": "skill",
@@ -330,23 +330,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:53.468Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.054Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "Written as plain imperative steps with no role-play preamble, shouting, threats or step-by-step crutches. Its strong wording is project rules rather than model-era habits."
+        "reason": "Plain numbered steps with no capital shouting, role-play preamble or model-era workarounds. Instructions are direct and suit current models."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps, the example template, the Common Mistakes table and the description agree on the version bump, the changelog placement and tagging the merged commit on main. No conflicts found."
+        "answer": "partly",
+        "reason": "Most steps agree with the description and each other. The claim that the changelog entry and release body are the same text sits slightly at odds with the body dropping the outer block."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The Common Mistakes table and the example block repeat rules already stated in the steps. The long changelog template could move to a separate reference file."
+        "reason": "The full changelog template and the mistakes table repeat points already made in the steps. A long example block could sit in a separate file that the agent reads only when needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names tasks such as cutting a release and bumping the version in words a request would match. The steps add project rules such as the root version field and the store build exception."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-migrate-callers-then-delete-legacy-apis",
   "name": "principle-migrate-callers-then-delete-legacy-apis",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It complements the CedarLoom audit and maintenance capabilities by providing a structured workflow for performing coordinated breaking changes in a repository."
+    "reason": "It adds a specific refactoring principle beside the working rules and the build and review flow, without repeating their session setup or review steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill manages the transition from old to new internal interfaces by updating callers and removing legacy code in one process.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guidance for adding a new internal API while old callers remain. It says to migrate the callers, update tests to the new contract and delete the old API in one change instead of keeping compatibility layers.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "127824e0d83cb04fbc3ba17894eebd5a090a6c853ed8bd71b6bbb088a0b394dc",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "6b37221621dab5c458ebd3abf32d35602123ee60aa93383659357130739be61d",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-migrate-callers-then-delete-legacy-apis",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies that it applies when there are no external users and the project can handle coordinated breaking changes."
+        "reason": "It states that it applies when a new internal API is introduced while old callers still exist, and lists the conditions."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It outlines a clear procedure for updating tests and deleting code to complete the migration."
+        "answer": "partly",
+        "reason": "It gives one core rule and a test instruction but no numbered procedure to follow."
       },
       "examples": {
         "answer": "no",
-        "reason": "The document lacks concrete code examples to illustrate the migration process."
+        "reason": "It includes no examples of a migration or of the tests to update."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies the key constraint that external dependencies must not exist for this approach to be suitable."
+        "reason": "It names the conditions under which it applies, such as no external users depending on backward compatibility."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill does not request extra permissions beyond the standard requirements for its task."
+        "reason": "It asks for no tool access and only shapes how the agent changes code and tests."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:15.405Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative bullets with no capitals, repeated MUST or NEVER, role-play, or model-generation references. It reads as suited to current models."
+        "reason": "It contains no shouted rules, role-play preamble or step crutches. It reads as plain guidance suited to current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The when-this-applies conditions match the description and the migrate-then-delete rule. The test bullet sits loosely under the heading but does not conflict with anything."
+        "reason": "The description and the when-this-applies list agree with the single action line. Nothing in the short body conflicts with another part."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is short with no filler, repetition, or long reference material. Every line states a rule or condition."
+        "reason": "The file is short and has no filler or long reference material. Every line serves the single principle it states."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names a concrete trigger, which an agent would match. The body is thin and mostly restates general refactoring practice, so it adds little beyond what an agent would already do."
+        "reason": "The description names a concrete trigger, introducing a new API while old callers exist. The body mostly restates general refactoring practice with little procedure an agent would not already follow."
       }
     }
   }

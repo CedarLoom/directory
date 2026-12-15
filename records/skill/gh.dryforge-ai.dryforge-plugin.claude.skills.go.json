@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
   "name": "go",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 450,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 41,
     "sentiment": 0.5,
@@ -93,7 +93,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.49,
     "parts": [
@@ -200,11 +200,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -235,7 +235,7 @@
     "sourceHash": "4fe46cea7edc9975d23c5f897c91bd7ab95dd83d68f7cf2067500dbe5e9db95a",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "07f092a54ad90f56d994bb902fa2a2394e0f14d0",
   "instructionHash": "532eb7c315d87399417dcd4415134816f296f011af66183c7e41bf4a80134794",
   "kind": "skill",
@@ -325,24 +325,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:27.466Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.569Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The skill leans on capitals, bold emphasis and repeated MUST and NEVER rules, such as the triage rule and the rule against narrating steps. It has no role-play preamble or step-by-step crutch, but the emphasis style is a dated habit."
+        "answer": "no",
+        "reason": "The text leans on bolded capitals, repeated MUST and NEVER style rules, and warnings about how an LLM drifts. These are dated habits that current models do not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The frontmatter limits tools to Read, Grep and Glob, yet the workflow needs writing files, running git and dispatching subagents. Some rules also pull against each other, such as scaffold being inline versus possibly dispatched as an implementer."
+        "reason": "The allowed-tools line only permits Read, Grep and Glob, yet the procedure requires editing, running commands and dispatching subagents. The ordering of direct and dispatched work also shifts between sections."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The same rules recur many times, including the user-language rule, the report-results rule and the completion evidence rules. The length is large for a procedure that could be tightened or split into reference files."
+        "reason": "The skill is very long and repeats its rules in several places, such as the narration limits, the evidence floor and the final-review warning. Large reference-like material could move to separate files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names the trigger plainly, which is the user invoking go after ready. The skill gives a specific multi-wave procedure with harness and gate steps that an agent would not reliably apply unaided."
+        "reason": "The description names a clear trigger, invoking the go skill after ready. The body adds a specific wave-based procedure with merge gates and harness steps that an agent would not apply as well unaided."
       }
     }
   }

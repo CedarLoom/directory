@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.chromedevtools.chrome-devtools-mcp.skills.chrome-devtools",
   "name": "chrome-devtools",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T10:00:19Z",
+    "pushedAt": "2026-12-15T17:58:09Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "chrome-devtools-mcp-v1.16.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "111def7863257b7a41e67f84f6a59dbb005f639a"
+    "headSha": "57eb74e3c917bbd9965a556230a962f35d92e49a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "itemLastCommit": "2026-09-24",
@@ -83,7 +83,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 76.18,
     "parts": [
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -209,7 +209,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -227,7 +227,7 @@
     "sourceHash": "5f3f9391a958121e6b4328e7cb15b384fda409f83517ba8584a69a614138e133",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "a878bcad39584337e055778353246820deafa7c0",
   "instructionHash": "6b6ec537c7d15da56bcec339aedced049cb2476458514dd2106aca6244697eba",
   "kind": "skill",
@@ -293,23 +293,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:12.291Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text is written in plain calm prose with no capitals, repeated MUST or NEVER, threats, role-play preamble or step-by-step crutches. It has no workarounds for past model weaknesses."
+        "reason": "The text uses plain instructions without capitals, repeated MUST or threats, and has no role-play preamble or model-generation references. It reads as written for current models."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "partly",
+        "reason": "Most steps agree with each other and with the description. The extension step tells the agent to omit args without any earlier mention of that parameter, a small loose end."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most content is brief and useful. The JSON config block and the repeated pageId and serviceWorkerId notes add length that could be trimmed or moved to a reference file."
+        "reason": "Most sections are task relevant but the troubleshooting links and the tool selection list repeat general guidance. The inline JSON configuration block could sit in a separate file."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names debugging, browser automation, performance analysis and network inspection, which match common tasks. The body covers only tool mechanics and has no guidance for performance or network work, so much of it restates what the tool schemas already say."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as debugging web pages and inspecting network requests that a task would match. The body adds tool specific steps like pageId targeting and uid snapshots the agent would not know otherwise."
       }
     }
   }

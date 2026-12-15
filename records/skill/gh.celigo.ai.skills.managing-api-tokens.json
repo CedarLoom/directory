@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.celigo.ai.skills.managing-api-tokens",
   "name": "managing-api-tokens",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:50Z",
+    "pushedAt": "2026-12-15T16:20:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "headSha": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
   "itemLastCommit": "2026-10-22",
@@ -53,7 +53,7 @@
     "stepCount": 23,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 4800,
+    "installs": 4900,
     "testsShipped": false,
     "readMinutes": 25,
     "toolClasses": 0
@@ -73,18 +73,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It clarifies the distinction between inbound API tokens and outbound connection OAuth tokens to prevent integration errors."
+    "reason": "Covers Celigo account credentials for inbound automation, a separate domain from the repository workflow, review and release rules that this plugin adds."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 68.8,
+    "total": 68.82,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.09,
+        "points": 5.11,
         "max": 10
       },
       {
@@ -182,21 +182,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides guidance on creating, scoping, rotating, and deleting Celigo API tokens for authenticating machine-to-machine requests.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to create, scope, rotate, revoke and delete Celigo API tokens that authenticate calls into the Celigo REST API, custom APIs and MCP servers, and how they differ from connection OAuth tokens.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "980e9abc4b9529317adcb211181e030c239dfeb64a4dce955eabe5f2ed8bc6f3",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c04be137824c0997ed85a436387a8189d79f02e9",
   "instructionHash": "49d294f0a3fd6452fb8359c7a646fb70d6978d0dc8f544e1d097029e83560095",
   "kind": "skill",
   "frontmatterFields": [
@@ -260,7 +285,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/managing-api-tokens",
-    "commit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "commit": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "flagLines": [
     {
@@ -270,28 +295,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it explains when to create tokens for CI, CD, monitoring, and custom API access."
+        "reason": "The description states the situations to use it, such as creating, scoping, rotating, revoking or deleting tokens, or telling them apart from OAuth tokens."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it describes the required lifecycle including generating, scoping, revoking, and deleting."
+        "answer": "partly",
+        "reason": "The lifecycle of generate, revoke and then delete is laid out in order, but most of the shown text is reference material rather than a procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it differentiates between personal access tokens and account API tokens with clear use cases."
+        "reason": "It gives sample requests such as a token for a script or a CI pipeline, and contrasts a PAT with an account token for shared automation."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it details expiry defaults, scoping restrictions, and secret handling requirements."
+        "reason": "It names the 90-day default PAT expiry, the 30-day limit on account token expiry, the masked token value and the rule that a PAT is tied to its creator."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it focuses on administrative guidance rather than automated tool execution."
+        "reason": "The shown text asks for no tools or permissions beyond its reference task, so the tool access it needs is minimal."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.579Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Plain direct instructions with no shouting, role-play preamble or step crutches. It reads as written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The access model, expiry limits and revoke-before-delete rules agree across the description, steps, matrix and gotchas. No conflicting instructions were found."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Very long with heavy repetition across the intro, quick reference, gotchas, checklist and error table. Large reference tables could move to a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases and the skill adds platform specific rules such as PAT expiry and revoke before delete. An agent would not apply these without it."
       }
     }
   }

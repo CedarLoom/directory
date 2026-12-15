@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code",
@@ -8,11 +8,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 70.9,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,12 +37,13 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "The plugin manages large tool outputs for coding agents by keeping full data in a local database and sending only the relevant portions to the context window.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "summary": "Local plugin for 11 coding agents that keeps large tool output in a sandbox and SQLite index, so only the part the agent asks for enters its context window. Usage data stays on the machine.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.docker.skills.skills.docker-build-strategies",
@@ -72,15 +73,13 @@
         "skills"
       ],
       "summary": "Gives rules for writing, reviewing and optimizing Dockerfiles, including multi-stage builds, layer caching, build secrets and SSH mounts, ignore files and non-root users. It aims to cut image size and build time.",
-      "hotChange24h": 1,
-      "hotRank": 388,
-      "fitReason": "Covers container image build rules, which CedarLoom's workflow and review capabilities do not include.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Covers container image build rules, which CedarLoom's workflow and review capabilities do not include."
     },
     {
       "id": "gh.docker.skills.skills.docker-compose-patterns",
@@ -110,13 +109,13 @@
         "skills"
       ],
       "summary": "Guides creating, reviewing and debugging Docker Compose files, covering service definitions, health checks, dependency ordering, volumes, networks, environment variables and development overrides. It also requires confirmation before commands that delete volumes.",
-      "fitReason": "Adds Docker Compose domain rules that none of the plugin's own capabilities provide, while the plugin's session rules and repository setup stay separate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Docker Compose domain rules that none of the plugin's own capabilities provide, while the plugin's session rules and repository setup stay separate."
     },
     {
       "id": "gh.docker.skills.skills.docker-destructive-guardrails",
@@ -146,13 +145,13 @@
         "skills"
       ],
       "summary": "Guardrail skill that makes the agent state what a destructive Docker command would delete and get confirmation first, with a narrow exception for low-risk container removal. It also indexes destructive commands owned by other Docker skills.",
-      "fitReason": "It adds a Docker-specific policy for destructive commands that CedarLoom's risk classes and owner confirmation rules do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a Docker-specific policy for destructive commands that CedarLoom's risk classes and owner confirmation rules do not cover."
     },
     {
       "id": "gh.docker.skills.skills.docker-docs",
@@ -182,13 +181,13 @@
         "skills"
       ],
       "summary": "Answers questions about Docker products by searching current Docker documentation instead of relying on memory, and cites the pages it reads. When no search tool is available, it falls back to the documentation index and per-page text pages.",
-      "fitReason": "It adds current Docker product documentation lookup, a function that none of the plugin's workflow, review, or watcher capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds current Docker product documentation lookup, a function that none of the plugin's workflow, review, or watcher capabilities cover."
     },
     {
       "id": "gh.docker.skills.skills.docker-project-foundations",
@@ -218,13 +217,13 @@
         "skills"
       ],
       "summary": "Guides an agent in setting up a project for containerized local development, creating the build definition, the Compose stack and the build context ignore list, with databases and caches run as containers rather than host installs.",
-      "fitReason": "Adds Docker-specific project scaffolding that the repository setup capability does not cover, while sharing its goal of preparing a repository for work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Docker-specific project scaffolding that the repository setup capability does not cover, while sharing its goal of preparing a repository for work."
     },
     {
       "id": "gh.feiskyer.claude-code-settings.skills.brainstorming",
@@ -233,7 +232,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 73.35,
-      "stars": 1696,
+      "stars": 1697,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -254,13 +253,13 @@
         "vibe-coding"
       ],
       "summary": "Guides a collaborative dialogue that turns a rough idea into a written design spec before any code is written. It asks one question at a time, proposes options, and waits for the owner's approval before moving on to implementation.",
-      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests."
     },
     {
       "id": "gh.feiskyer.claude-code-settings.skills.codex-skill",
@@ -269,7 +268,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 66.09,
-      "stars": 1696,
+      "stars": 1697,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -290,13 +289,13 @@
         "vibe-coding"
       ],
       "summary": "codex-skill delegates coding, code review and plan review to the OpenAI Codex CLI in non-interactive mode, choosing a sandbox level for each run. It keeps reviews advisory and asks the user before applying fixes.",
-      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions."
     },
     {
       "id": "gh.leonardomso.rust-skills",
@@ -304,8 +303,8 @@
       "name": "rust-skills",
       "owner": "leonardomso",
       "repo": "rust-skills",
-      "score": 77.95,
-      "stars": 844,
+      "score": 77.97,
+      "stars": 849,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -328,13 +327,13 @@
         "rust-language"
       ],
       "summary": "Rule set of 268 Rust guidelines for writing, reviewing and refactoring Rust code, covering ownership, errors, memory, unsafe code, async and performance.",
-      "fitReason": "Adds Rust-specific coding rules and review checks, which the session rules and reviews of CedarLoom do not cover by language.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Rust-specific coding rules and review checks, which the session rules and reviews of CedarLoom do not cover by language."
     },
     {
       "id": "gh.mksglu.context-mode._2eclaude.skills.release",
@@ -342,12 +341,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 69.7,
-      "stars": 40164,
+      "score": 69.8,
+      "stars": 41107,
       "licenseClass": "source-available",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -373,13 +372,13 @@
         "zed-extension"
       ],
       "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
-      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -388,11 +387,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.43,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -418,13 +417,13 @@
         "zed-extension"
       ],
       "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
-      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -433,11 +432,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.5,
-      "stars": 40164,
+      "stars": 41107,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:10Z",
+      "pushedAt": "2026-12-15T21:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -463,13 +462,13 @@
         "zed-extension"
       ],
       "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
-      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.banner-design",
@@ -477,12 +476,12 @@
       "name": "banner-design",
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
-      "score": 83.99,
-      "stars": 163717,
+      "score": 84.01,
+      "stars": 164118,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -507,14 +506,14 @@
         "windsurf-ai"
       ],
       "summary": "banner-design designs social, ad, web hero and print banners as HTML and CSS, offering several art direction options with optional supplied or generated visuals and PNG export. It stays within banner work and does not cover video, full sites or print production.",
-      "installs24h": 863,
-      "fitReason": "The skill is a single-purpose design aid and does not share any of the listed CedarLoom capabilities such as session rules, risk classes, reviews or GitHub operations.",
+      "installs24h": 928,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The skill is a single-purpose design aid and does not share any of the listed CedarLoom capabilities such as session rules, risk classes, reviews or GitHub operations."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.brand",
@@ -522,12 +521,12 @@
       "name": "brand",
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
-      "score": 84.58,
-      "stars": 163717,
+      "score": 84.6,
+      "stars": 164118,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -552,14 +551,14 @@
         "windsurf-ai"
       ],
       "summary": "Provides brand voice, visual identity, messaging and asset guidance for consistent branded content. It syncs a brand guidelines document into design token files and checks assets and colors against the palette.",
-      "installs24h": 845,
-      "fitReason": "Adds brand identity and design token tooling beside the session rules, change review and repository setup capabilities.",
+      "installs24h": 912,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds brand identity and design token tooling beside the session rules, change review and repository setup capabilities."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.design",
@@ -567,12 +566,12 @@
       "name": "design",
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
-      "score": 85.21,
-      "stars": 163717,
+      "score": 85.23,
+      "stars": 164118,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -597,14 +596,14 @@
         "windsurf-ai"
       ],
       "summary": "Design skill covering brand identity, design tokens, UI styling with shadcn and Tailwind, logos, corporate identity mockups, HTML slide decks, banners, social photos and SVG icons, with scripts that build briefs and generate images.",
-      "installs24h": 837,
-      "fitReason": "Adds design generation for brands, logos, decks and icons, which none of the plugin's session rules, review, GitHub or repository setup capabilities cover.",
+      "installs24h": 908,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design generation for brands, logos, decks and icons, which none of the plugin's session rules, review, GitHub or repository setup capabilities cover."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.design-system",
@@ -612,12 +611,12 @@
       "name": "design-system",
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
-      "score": 90.67,
-      "stars": 163717,
+      "score": 90.69,
+      "stars": 164118,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -642,14 +641,14 @@
         "windsurf-ai"
       ],
       "summary": "Design token skill that sets out a three-layer CSS variable system, component state specs and brand-compliant slide generation with a chart library and Node and Python helper scripts.",
-      "installs24h": 884,
-      "fitReason": "It adds design token architecture, component specifications and slide generation, which none of the listed plugin capabilities cover.",
+      "installs24h": 950,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds design token architecture, component specifications and slide generation, which none of the listed plugin capabilities cover."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.slides",
@@ -657,12 +656,12 @@
       "name": "slides",
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
-      "score": 78.06,
-      "stars": 163717,
+      "score": 78.08,
+      "stars": 164118,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -687,14 +686,14 @@
         "windsurf-ai"
       ],
       "summary": "Creates strategic HTML presentations with chart library graphs, design tokens, responsive layouts and copywriting formulas. It routes a create subcommand to reference guides for layouts, templates and slide strategies.",
-      "installs24h": 856,
-      "fitReason": "Adds presentation slide creation, which CedarLoom does not cover.",
+      "installs24h": 907,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds presentation slide creation, which CedarLoom does not cover."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.ui-styling",
@@ -702,12 +701,12 @@
       "name": "ui-styling",
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
-      "score": 80.54,
-      "stars": 163717,
+      "score": 80.56,
+      "stars": 164118,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -732,14 +731,14 @@
         "windsurf-ai"
       ],
       "summary": "Helps build accessible interfaces with shadcn components, Tailwind CSS styling and canvas based visual designs. It covers setup commands, theming, dark mode, responsive layouts and helper scripts for adding components and generating config.",
-      "installs24h": 864,
-      "fitReason": "Adds interface styling guidance and component setup, which CedarLoom does not cover.",
+      "installs24h": 934,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds interface styling guidance and component setup, which CedarLoom does not cover."
     },
     {
       "id": "gh.nextlevelbuilder.ui-ux-pro-max-skill._2eclaude.skills.ui-ux-pro-max",
@@ -748,11 +747,11 @@
       "owner": "nextlevelbuilder",
       "repo": "ui-ux-pro-max-skill",
       "score": 91.91,
-      "stars": 163717,
+      "stars": 164118,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:05:51Z",
+      "pushedAt": "2026-12-15T19:05:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -776,10 +775,10 @@
         "uikit",
         "windsurf-ai"
       ],
-      "summary": "This skill provides design intelligence and accessibility guidelines for building interfaces across web, mobile, and desktop platforms.",
-      "installs": 512373,
-      "installs24h": 2231,
-      "fitReason": "It provides searchable UI and UX design rules and implementation patterns to guide visual and functional component development.",
+      "installs": 515036,
+      "installs24h": 2371,
+      "hotChange24h": 6,
+      "hotRank": 303,
       "agents": [
         "claude-code",
         "codex",
@@ -793,12 +792,12 @@
       "name": "skill-extract",
       "owner": "nyldn",
       "repo": "claude-octopus",
-      "score": 70.86,
-      "stars": 4574,
+      "score": 70.98,
+      "stars": 4581,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:27:42Z",
+      "pushedAt": "2026-12-15T21:24:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -816,13 +815,13 @@
         "ollama"
       ],
       "summary": "Recovers design tokens, components and product architecture from an existing codebase. Several parts, such as URL extraction and Storybook generation, are still planned rather than built.",
-      "fitReason": "Shares the multi-AI consensus idea of the repository but adds design token and architecture extraction beside CedarLoom's review and audit capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the multi-AI consensus idea of the repository but adds design token and architecture extraction beside CedarLoom's review and audit capabilities."
     },
     {
       "id": "gh.nyldn.claude-octopus._2eclaude.skills.flow-define",
@@ -831,11 +830,11 @@
       "owner": "nyldn",
       "repo": "claude-octopus",
       "score": 73.87,
-      "stars": 4574,
+      "stars": 4581,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:27:42Z",
+      "pushedAt": "2026-12-15T21:24:48Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -853,13 +852,13 @@
         "ollama"
       ],
       "summary": "Scopes requirements for a task by running several external AI providers during the Define phase and synthesizing their answers into agreed requirements. It asks the owner clarifying questions first and records the resulting decisions in the project state.",
-      "fitReason": "It adds a requirements scoping phase run across several external providers, while CedarLoom covers risk-classed building, subagent review and the pull request flow beside it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a requirements scoping phase run across several external providers, while CedarLoom covers risk-classed building, subagent review and the pull request flow beside it."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.minimax-h3",
@@ -868,11 +867,11 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 71.3,
-      "stars": 87600,
+      "stars": 88589,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:41:17Z",
+      "pushedAt": "2026-12-15T17:20:17Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -896,14 +895,14 @@
         "video-generation",
         "video-production"
       ],
-      "summary": "Generates MiniMax H3 (Hailuo 3) video clips of 4 to 15 seconds through hosted providers or local open weights in ComfyUI. Covers first and last frame animation and video generation conditioned on image, video or audio references.",
-      "fitReason": "Adds a provider-specific video generation skill beside the pipeline and orchestration capabilities, with no overlap in its generation routes.",
+      "summary": "Generates short 4 to 15 second 2K videos with the MiniMax H3 model through several hosted services or a local ComfyUI setup, covering text, first and last frame, and reference based prompts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds video generation through MiniMax H3 beside the listed capabilities, which cover session rules, change risk and repository upkeep rather than video output."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.motion-graphics",
@@ -912,11 +911,11 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 78.71,
-      "stars": 87600,
+      "stars": 88589,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:41:17Z",
+      "pushedAt": "2026-12-15T17:20:17Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -940,14 +939,14 @@
         "video-generation",
         "video-production"
       ],
-      "summary": "Makes short, design-led motion graphics with no narration, such as kinetic type, stat count-ups, charts, logo stings and lower-thirds, rendered to MP4 or a transparent overlay. Longer, narrated or product pieces are routed to other skills.",
-      "fitReason": "Adds a separate video production pipeline that CedarLoom's repository and session workflow does not cover, with a similar plan, build and verify flow run by subagents.",
+      "summary": "Makes short unnarrated motion graphics such as kinetic type, count-up stats, charts, logo stings and lower thirds. It sources assets first, then designs, builds and renders an MP4 or transparent overlay.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a video production workflow for short motion graphics, which the Directory's coding-workflow capabilities do not cover."
     }
   ]
 }

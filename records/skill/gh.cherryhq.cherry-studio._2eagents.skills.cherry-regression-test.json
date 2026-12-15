@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cherryhq.cherry-studio._2eagents.skills.cherry-regression-test",
   "name": "cherry-regression-test",
   "links": {
@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:28:55Z",
+    "pushedAt": "2026-12-15T22:00:51Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "b16ccf0464fc91565ba7b3a90f1373bbb000c4b6"
+    "headSha": "7f1a72194fd9d7eff82467003630c5fa333ed4f4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "itemLastCommit": "2026-11-16",
@@ -85,7 +85,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 83,
     "parts": [
@@ -192,7 +192,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -206,7 +206,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -227,8 +227,8 @@
     "sourceHash": "daf0c40e5b4a48514a9fbcca33fffbefbb00e64f7355c42ed7b93c8bbcb6c2f5",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "b16ccf0464fc91565ba7b3a90f1373bbb000c4b6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "7f1a72194fd9d7eff82467003630c5fa333ed4f4",
   "instructionHash": "5bdc85d6e3f6334ebf75477beff351412e3ba8a7aef8df852b16ab99414241d2",
   "kind": "skill",
   "frontmatterFields": [
@@ -297,7 +297,7 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/cherry-regression-test",
-    "commit": "b16ccf0464fc91565ba7b3a90f1373bbb000c4b6"
+    "commit": "7f1a72194fd9d7eff82467003630c5fa333ed4f4"
   },
   "flagLines": [],
   "review": {
@@ -328,24 +328,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:35.746Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.524Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain declarative instructions with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It reads as written for current models."
+        "reason": "The skill uses plain imperative steps without capitals, repeated MUST rules or role-play preambles. It reads as written for current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The continue-after-failure rule agrees with the rule that executor errors block a passing verdict. The enumeration note about the run directory is consistent with the focused execution steps."
+        "reason": "The steps, rules and description agree on the GitHub runner workflow and the focused commands. No conflicting instruction was found."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The CI contract list and the verification commands are useful procedure. The long organization and workflow detail could be moved into a separate reference file that is read only when needed."
+        "answer": "yes",
+        "reason": "Most content is procedure and commands the agent needs. Long reference material is delegated to linked README files instead of being repeated here."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as full regression, release acceptance, and development-branch validation. The body adds repository-specific steps like the run-phase command and the list-only enumeration that an agent would not know otherwise."
+        "reason": "The description names full regression, release acceptance and named tasks in words a request would match. The skill adds a specific controller workflow and run commands an agent would not know."
       }
     }
   }

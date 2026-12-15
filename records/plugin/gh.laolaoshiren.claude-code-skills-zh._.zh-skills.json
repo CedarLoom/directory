@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.laolaoshiren.claude-code-skills-zh._.zh-skills",
   "name": "zh-skills",
   "links": {
@@ -44,22 +44,22 @@
     "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 120,
-    "sentiment": 0.7,
+    "sentiment": 0.65,
     "release": true,
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 931,
     "alwaysOnComponents": 22,
     "hasComponents": true,
+    "componentWhenShare": 0.09,
+    "componentExampleShare": 0.5,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 0.09,
-    "componentExampleShare": 0.5
+    "readmeUsage": true
   },
   "flags": [
     "pipe-to-shell",
@@ -95,7 +95,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 51.88,
     "parts": [
@@ -187,7 +187,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -196,7 +196,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -216,32 +216,33 @@
     "github"
   ],
   "summary": {
-    "text": "This repository provides a curated collection of plugins, agents, and skills for coding assistants with documentation and interfaces adapted for Chinese-speaking developers.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Installs a set of 22 original Chinese-language skills for Claude Code that trigger on tasks such as translating English skill files, reviewing code diffs, writing README files, testing APIs, refactoring and profiling performance.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "e72cb2c4cfe16bcf53d1c5c179ddd48d0d72ddc86dcd7bf503f14f83d7a218db",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:44.973Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.490Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Many files lean on heavy emphasis with repeated must and never style bans and bold warnings on nearly every step. Current models need far fewer of these emphatic blocks, though no role-play or step-by-step crutches appear."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The ai video producer skill asks the user to pick a direction before continuing yet also lets the agent fill defaults for beginners. The skill translator file is also cut off mid sentence."
+        "answer": "yes",
+        "reason": "The skills agree on their read-only defaults, confirmation gates and cross-references to sibling skills. No step or rule clearly contradicts another in the same or a different file."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Several skills are very long and repeat the same security and authorization boundaries in many places. Some long reference material such as the video pipeline and the audit report templates could sit in separate files read on demand."
+        "reason": "Several files are very long and repeat the same read-only, authorization and security boundary text across many skills. Framework templates and long reference material sit inline in the main files instead of separate files read only when needed."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "Each skill has a clear trigger scope with explicit exclusions pointing to the right neighbour. The overlap between the log analyzer and the error translator is small and handled by cross references."
+        "reason": "Each skill states when to use it and names neighbouring skills for out-of-scope tasks, so most tasks are covered once. Hardcoded secret checks appear in both the security and environment skills, but their boundaries are stated."
       }
     }
   },
@@ -288,7 +289,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

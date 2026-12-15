@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.alibaba.open-code-review.plugins.open-code-review.claude-code",
@@ -8,11 +8,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 86.1,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -23,11 +23,11 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool performs automated code reviews using a combination of deterministic pipelines and artificial intelligence to provide line level feedback. It evaluates code across multiple programming languages for potential security and logic issues.",
-      "fitReason": "Skills or commands for review.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -65,11 +65,12 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review",
@@ -78,11 +79,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -93,16 +94,14 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This skill provides a code review pipeline that analyzes workspace changes, commits, and pull requests to produce line-level findings and impact explanations.",
-      "hotChange24h": 2,
-      "hotRank": 127,
-      "fitReason": "A skill for review.",
+      "summary": "Runs Alibaba's open code review CLI on workspace changes, commits, branch comparisons or GitHub pull requests, using a separately configured model provider. It returns line-level findings and behavior analysis, and fixes code only when asked.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
@@ -111,11 +110,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -127,15 +126,13 @@
         "repository-level-context"
       ],
       "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
-      "hotChange24h": 1,
-      "hotRank": 409,
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -174,13 +171,13 @@
         "developer-tools"
       ],
       "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -219,13 +216,13 @@
         "developer-tools"
       ],
       "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     }
   ]
 }

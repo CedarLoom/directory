@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.fission-ai.openspec.skills.openspec-verify-change",
   "name": "openspec-verify-change",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:29:14Z",
+    "pushedAt": "2026-12-15T17:01:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "headSha": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
   "itemLastCommit": "2026-12-11",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 77000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 5300,
     "sentiment": 0.9,
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 84.62,
     "parts": [
@@ -224,8 +224,8 @@
     "sourceHash": "fa40b62f5fc95495ca9baec55ee4e50289caa474e7010f69d119d6b05cdc8b1b",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c26a9584064f615d520e5589d070adaaaafc78",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
     "files": [
@@ -306,28 +306,28 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-verify-change",
-    "commit": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:35.416Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.516Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedural prose without role-play or step-by-step crutches. It still leans on repeated MUST and rigid branching for edge cases that current models handle without it."
+        "reason": "Uses many capitalised warnings and repeated MUST and NEVER style rules, such as the You MUST prompt and Never report a REMOVED requirement. Its structure is otherwise tuned to current agents rather than older model habits."
       },
       "consistent": {
         "answer": "partly"
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Store selection, project root checks and lifecycle handling take up much of the context without helping verification. Long git recovery rules and the report template could sit in separate reference files."
+        "reason": "The text is very long, with dense nested branches for stores, root handling, removed and renamed requirements, and git history recovery. Much of this detail could live in separate reference files loaded only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as verify before archiving and opsx verify. The workflow gives OpenSpec-specific checks an agent would not apply as well on its own."
+        "reason": "The description names clear trigger phrases such as verify before archiving and opsx verify. The procedure adds OpenSpec-specific checks like inverted REMOVED handling and baseline recovery that an agent would not apply unprompted."
       }
     }
   }

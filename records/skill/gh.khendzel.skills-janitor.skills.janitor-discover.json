@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
   "name": "janitor-discover",
   "links": {
@@ -42,7 +42,7 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0.17,
+    "starTrend": 0.16,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -59,7 +59,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 76,
+    "installs": 78,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 2
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 73.61,
     "parts": [
@@ -196,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -205,7 +205,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -231,7 +231,7 @@
     "sourceHash": "80555bc886ec112fba28bc070c75c7ec5ca9487b2c69c8727ddbdcaf866a88b7",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4b42f391fd537b791d1c09c7825be0bc641fd41c",
   "instructionHash": "d0042e3360ffea3f52b07f4a66ceea0bdf397062e036f55aa4ff0a2a8048dc01",
   "kind": "skill",
@@ -342,23 +342,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:24.545Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The instructions are written in plain procedural prose without shouting, role-play preambles, or step-by-step crutches. The version history note is minor and does not reflect model-era workarounds."
+        "reason": "Written in plain imperative prose without shouting, role-play or model-era workarounds. Bold emphasis and a few always rules are mild rather than dated."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The modes, security scope rules, verdict labels and error handling agree with each other and with the description. The script path is written two different ways, but both point to the same plugin."
+        "answer": "partly",
+        "reason": "Most steps agree, but the script paths differ between the prerequisites and the dispatch step. The listed plugin scripts also do not fully match the referenced security and compare calls."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The mode table, the examples and the resources list partly repeat the step instructions. The error handling and examples sections could move to a separate reference file."
+        "reason": "The overview and output sections restate the mode table and the security scope table repeats earlier prose. The long examples and resources list could sit in a separate reference file."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as searching for skills and checking a URL before installing. It adds a dual overlap and security procedure with a specific output format that an agent would not apply by default."
       }
     }
   }

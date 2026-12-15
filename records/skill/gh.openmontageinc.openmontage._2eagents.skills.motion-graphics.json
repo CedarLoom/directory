@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openmontageinc.openmontage._2eagents.skills.motion-graphics",
   "name": "motion-graphics",
   "links": {
@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:41:17Z",
+    "pushedAt": "2026-12-15T17:20:17Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "f0daa67bde51d5b018c095a0ebb175379cf3cc15"
+    "headSha": "5e978c76d30dd8f209f27ef332be02099ec2807e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-09-30",
@@ -34,8 +34,8 @@
     }
   ],
   "signals": {
-    "stars": 88000,
-    "starTrend": 0.01,
+    "stars": 89000,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a separate video production pipeline that CedarLoom's repository and session workflow does not cover, with a similar plan, build and verify flow run by subagents."
+    "reason": "It adds a video production workflow for short motion graphics, which the Directory's coding-workflow capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.71,
     "parts": [
@@ -196,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -215,7 +215,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -225,14 +225,14 @@
     "github"
   ],
   "summary": {
-    "text": "Makes short, design-led motion graphics with no narration, such as kinetic type, stat count-ups, charts, logo stings and lower-thirds, rendered to MP4 or a transparent overlay. Longer, narrated or product pieces are routed to other skills.",
+    "text": "Makes short unnarrated motion graphics such as kinetic type, count-up stats, charts, logo stings and lower thirds. It sources assets first, then designs, builds and renders an MP4 or transparent overlay.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "15adde5cc6f3f36b6aad1287d8a2e76c44d3cc057a2beb5a96a08ed58d3e0edc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 7,
+    "sourceHash": "c5ae52ef26b6e210c9bf5802be8669ca86426540d1f7083ca041197db4ea4b18",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0daa67bde51d5b018c095a0ebb175379cf3cc15",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "5e978c76d30dd8f209f27ef332be02099ec2807e",
   "instructionHash": "10fa8440c87f6c3017d14dbe7e1069fd983d81041ad28640ff59b3f7ef0d625d",
   "kind": "skill",
   "frontmatterFields": [
@@ -327,55 +327,55 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/motion-graphics",
-    "commit": "f0daa67bde51d5b018c095a0ebb175379cf3cc15"
+    "commit": "5e978c76d30dd8f209f27ef332be02099ec2807e"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states clearly when to use the skill, lists the content types it covers and names the skills to use for longer or narrated pieces."
+        "reason": "the skill states that it fits short, motion-first pieces under about 10 seconds and names longer, narrated or live-action cases for other skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a phase table and a numbered Step 0 that sets up the project folder and runs the render and verify phases."
+        "reason": "the skill gives a phase table and a numbered Step 0 with exact initialization commands and constraints."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names many content categories and their intents, but the visible text shows no worked example of an input and its output."
+        "reason": "the category tables show intents and build sources, but the visible text has no worked example of a complete run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its out-of-scope cases, such as live data and footage it cannot capture, and lists platform prerequisites and fallbacks when API keys are missing."
+        "reason": "the skill names out-of-scope cases, routes them to other skills and says which features degrade without API keys."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs Bash, subagents, npx and optional API keys, which goes beyond a pure writing task but fits a skill that renders video."
+        "reason": "it needs Bash, subagents and optional image and search keys, which fits rendering but is broader than a single video task strictly needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:16.318Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.515Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural steps without shouting, threats, role-play preambles or step-by-step crutches. It has no dated model-era habits that I can see."
+        "reason": "Written in plain imperative prose without all-caps rules, threats or role-play preambles. It names no past model generations and adds no workaround crutches for old weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description allows up to about 30s while the body says under 10s, and the table sends plan straight to design while Step 2 is described as conditional. These are small but real mismatches."
+        "reason": "The description says up to about 30s while the body treats under 10s as the norm. Step 1 also places asset strategy in planning while the asset-first rule puts sourcing before design."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The phase table repeats the Flow steps, and the maintainer design notes say execution never reads them. Long directory layouts and registration details could sit in separate files."
+        "reason": "Maintainer design notes, directory layout, registration advice and a resume table sit in the file the agent loads on every run. Much of this is filler that could live in separate reference files."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as kinetic typography, lower-third and count-up. The asset-first and category-split procedure gives the agent guidance it would not apply unprompted."
+        "answer": "partly",
+        "reason": "The description names many concrete triggers and routes neighbouring tasks to other skills. The body adds a staged pipeline with specific commands, but much of its substance is delegated to other files."
       }
     }
   }

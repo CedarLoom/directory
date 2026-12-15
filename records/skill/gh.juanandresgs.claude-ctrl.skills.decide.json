@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.juanandresgs.claude-ctrl.skills.decide",
   "name": "decide",
   "links": {
@@ -80,7 +80,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 37.1,
     "parts": [
@@ -196,7 +196,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -206,7 +206,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -222,7 +222,7 @@
     "sourceHash": "2c7dcfa30a2956b1eb46d77126aeae76ff223415eec106f53881ccd6e5b39b2f",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "dfbdd82b35e329be918c731ea0a9c026b62800f7",
   "instructionHash": "1ef0acf13683d8285b9b38ed0e9568685c64fe930b3cb73f595cfc12af4cfc2c",
   "kind": "skill",
@@ -443,24 +443,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:14.472Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.572Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It leans on capitalized labels such as CRITICAL and MANDATORY and bold required emphasis, a habit suited to older models. It also stacks many rigid must-do steps rather than giving judgment-based guidance."
+        "reason": "It relies on capitalised emphasis such as CRITICAL and MANDATORY along with repeated required wording. Prompting habits like these are unnecessary for current models."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The refinement workflow reruns the build with open and without the serve flag, which conflicts with the rule that serving is required for Confirm to save decisions. The clipboard-only description of the open mode also clashes with its use in refinement."
+        "answer": "no",
+        "reason": "The notes promise no server and no build tools, yet the main flow requires a Python server started by a build script. The refinement step also uses a file mode without the server that the main flow calls required."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Inline fixture JSON and a full schema reference repeat material that already lives in separate fixture and schema files. This bulk fills the context on every invocation when it could be read only when needed."
+        "reason": "Large inline fixtures and schema notes repeat the separate fixture files, and the decisions JSON appears several times. This bulk could move to reference files that are read only when needed."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names research and plan inputs plus trade-off and cost comparison, so an agent can match it to relevant tasks. The build flow, config patterns and DEC-ID integration add procedure an agent would not apply as well alone, though it lacks explicit trigger phrases."
+        "answer": "yes",
+        "reason": "The description names research and plan analysis as triggers, and the skill gives a specific Planner round trip. Its configurator procedure is tool specific rather than general practice."
       }
     }
   }

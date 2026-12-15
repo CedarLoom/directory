@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.chrismccoy.forge._.forge",
   "name": "forge",
   "links": {
@@ -43,17 +43,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": false,
     "noDatedModels": true,
+    "instructionsRead": false,
     "listingTokens": 0,
     "alwaysOnComponents": 123,
     "hasComponents": true,
+    "componentWhenShare": 0,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 0,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [
     "injection-phrase"
@@ -77,7 +77,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 32.4,
     "parts": [
@@ -170,11 +170,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -199,33 +199,32 @@
     "github"
   ],
   "summary": {
-    "text": "Forge provides a large library of specialized commands for building, auditing, and modernizing WordPress projects including themes and plugins.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Forge is a Claude Code plugin with 111 commands and 12 category pickers for WordPress work, covering building, reviewing, documenting, formatting and modernizing plugins and themes. Each command loads its own procedure only when typed, so nothing triggers on its own.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "6c815467a946a1498a7470a27e1e27af5f7778c9e7797919e0f97c77f9ff33dc",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:18.962Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.504Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Nearly every file leans on capitalized NEVER and ALWAYS rule lists and repeated mandatory wording, a habit from older model generations. Many rules also guard against weaknesses current models no longer show."
+        "answer": "partly",
+        "reason": "Most files avoid dated habits, but many use heavy capitals and repeated NEVER and ALWAYS rules, and some stress hard constraints. The explain-regex file is cut off mid-sentence."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "One command lists only Read and git tools in its allowed tools yet its execution step runs a Bash script. Another forbids commentary outside its sections while also requiring a disclaimer line."
+        "answer": "partly"
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most files repeat the same load first preamble and restate hard rules that appear in their procedures. Several descriptions run long, and large reference material is kept mostly in files the agent reads on demand."
+        "reason": "Many commands restate the procedure and repeat long hard-rule lists already in the skill file. The reference-loading structure is sound, though, and descriptions are reasonably short."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Some commands overlap, such as the prompt explainer and prompt analyzer, and the two docblock rewriters, though several pairs point to each other to separate scope. Most other commands cover clearly distinct tasks with descriptions that say when to use them."
+        "reason": "Several commands overlap heavily, such as explain-code, explain-my-code, code-teacher and explain-prompt, and blueprint versus blueprint-forge. Each does say when to use it, and the scope refusals point to siblings."
       }
     }
   },
@@ -272,7 +271,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.sneg55.agent-starter.skills.commit",
   "name": "commit",
   "links": {
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 65.21,
     "parts": [
@@ -224,7 +224,7 @@
     "sourceHash": "0013ed152348433bb4f1dd37da734e8bc0dd790a04439637a539e26bccf5e708",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "f9c1707c9bec60fa5c8220f3b7c520adb92b2600",
   "instructionHash": "de170d554f9b99beff312d767c70f29559046180796969bb48e5984257b706a3",
   "kind": "skill",
@@ -314,23 +314,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:39.489Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It leans on capitalised NEVER, ALWAYS and CRITICAL rules, the dated emphasis style that current models do not need."
+        "reason": "Relies on capitalised ALWAYS, NEVER and CRITICAL markers with repeated NEVER rules, which are dated habits. Current models follow plain wording, so these emphasis markers add little."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says to analyze all staged changes but the context diffs staged and unstaged work, and the allowed tools omit the diff, log and branch commands it runs."
+        "reason": "Allowed tools cover only add, status and commit, yet the context step runs diff, branch and log. It also says to stage relevant files while the task first analyzes all staged changes."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The git rules and HEREDOC example are mostly useful, but several lines restate general practice. The closing line about doing nothing else adds little."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description matches commit requests well, but most of the body restates standard commit conventions an agent would already apply."
+        "reason": "The description names a matching task of creating a commit from current changes. Much of the body restates standard commit practice that an agent would already apply well."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.agents-sdk",
   "name": "agents-sdk",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-10-27",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 84,
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 80.12,
     "parts": [
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -216,8 +216,8 @@
     "sourceHash": "317b3a81c48d2c8c995a1615100d232a75ddf139bc814c1a61d54a54cd29ea07",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "instructionHash": "6b9b9277204e27f578146502c9293dbf66bf244d1539d147a42a8bb084e9a7e9",
   "kind": "skill",
   "frontmatterFields": [
@@ -441,7 +441,7 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/agents-sdk",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "review": {
@@ -472,24 +472,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:48:37.139Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.548Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models and asks for retrieval over memory. But it leans on capitalized NOT and Never warnings in the gotchas list, a dated emphasis habit."
+        "reason": "Uses capitalised NEVER and DO NOT style warnings in gotchas, and a knowledge-may-be-outdated preamble. Much of the content is current API guidance rather than dated habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, routing examples, API table and client examples agree with each other. No instruction conflicts with another."
+        "reason": "The routing, configuration and API sections agree with each other and with the description. No instruction visibly conflicts with another."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core API table and the agent example are useful. The long retrieval URL table, the capabilities list and the reference index repeat each other and could move to separate files."
+        "reason": "The long retrieval table and the capabilities list repeat topics that the reference files already cover. The skill file itself carries a lot of reference material that could sit in separate files."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names the agents package and the build, debug and review tasks, so a matching task would trigger it. Much of the body mostly points to docs rather than adding procedure the agent would not already apply."
+        "answer": "yes",
+        "reason": "The description names the agents package and the Cloudflare Agents SDK, so tasks would match. The file adds specific API names, routing rules and migration gotchas that an agent would not know by default."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.kar2phi.video-lens.skills.video-lens",
   "name": "video-lens",
   "links": {
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
@@ -56,7 +56,7 @@
     "stepCount": 25,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3600,
+    "installs": 3700,
     "testsShipped": false,
     "readMinutes": 184,
     "toolClasses": 3
@@ -84,13 +84,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 63.39,
+    "total": 63.42,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.71,
+        "points": 4.74,
         "max": 10
       },
       {
@@ -191,7 +191,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -200,12 +200,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -217,7 +217,8 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
     "text": "video-lens fetches a YouTube transcript and writes an executive summary, key points and a timestamped outline as an HTML report. It can fall back to local Whisper transcription and create an unlisted share link on request.",
@@ -226,7 +227,7 @@
     "sourceHash": "6044578d2041b5b4469007b1986cb3ff72bc22a661d3488d288d28b9d563ee94",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
   "instructionHash": "a7a4b1f46d4737002586fff48f906ee62f26fca3e6e87f5915c3728cbc2af459",
   "kind": "skill",
@@ -566,24 +567,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:29.020Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Heavy use of capitals such as CRITICAL and Do NOT plus many Never rules and hold these lines, which current models do not need. Plainer wording would do."
+        "reason": "Mostly written for current models but leans on capitalised emphasis such as CRITICAL and repeated Do NOT and Never warnings. It also carries long forceful rule lists that a capable model would not need."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps, length table, payload rules, error table and sharing rules agree with each other and with the description. No clear conflicts found."
+        "answer": "partly",
+        "reason": "Largely coherent across the steps and the payload rules. Minor tension exists between the two-sentence length table and the wider sentence ranges, and between the final message rules and the exceptions list."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The payload field table, the full error table and the sharing rules are long reference material that could sit in separate files. Some of the step prose also repeats rules stated elsewhere."
+        "answer": "no",
+        "reason": "Far too long for a context window, with a full sharing protocol, error table, bundled script list and detailed style rules. Much of this reference material could sit in separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as summarize this video and share this report. The skill adds a specific pipeline with renderer, index and sharing steps the agent would not know otherwise."
+        "reason": "The description names many concrete trigger phrases a user would type. The skill adds a specific renderer pipeline and payload contract that an agent would not follow as well unaided."
       }
     }
   }

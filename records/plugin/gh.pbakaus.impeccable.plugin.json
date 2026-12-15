@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.pbakaus.impeccable.plugin",
   "name": "impeccable",
   "links": {
@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:32:09Z",
+    "pushedAt": "2026-12-15T22:08:40Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "engine-v0.1.50",
-      "date": "2026-12-14"
+      "tag": "engine-v0.1.53",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "18e651c0df336f40b6950aac4f59471803ee5161"
+    "headSha": "04ece43ee66a3f8af5c7d4ddb409767d827ccbfe"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/43004?u=a2129579fad3fa98301c2d64da926bbb5fb6b129&v=4",
-  "itemLastCommit": "2026-12-10",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -44,22 +44,22 @@
     "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 7700,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 251,
     "alwaysOnComponents": 6,
     "hasComponents": true,
+    "componentWhenShare": 0,
+    "componentExampleShare": 0.17,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0,
-    "componentExampleShare": 0.17
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 79.05,
     "parts": [
@@ -202,40 +202,40 @@
     "github"
   ],
   "summary": {
-    "text": "Impeccable provides a system of design vocabulary and critique tools to refine code quality and improve the output of coding agents.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Adds a design vocabulary to a coding agent, with commands to steer visual polish and boldness, review a design through critique and audit, and catch generic AI styled output before it ships.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "821941b8ca876499c343c713e902d103a798aa4207c57ff3ad2feb6eecb73e39",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:59.950Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.473Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Heavy use of absolute wording such as Never and Do not, plus long warnings about past live sessions, reads like patches for older model habits."
+        "reason": "The files lean on heavy repeated Never and Do not emphasis and long scaffolding of rules that seem aimed at weaker models. Several sections add numbered checks and turn ceilings meant to offset model shortcomings."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree across files, but some conflict, such as the motion reviewer returning two sections while keeping a five section contract, and the asset producer forbidding redesign while demanding full fidelity renders."
+        "reason": "Most rules agree across the files. A few tensions remain, such as the asset producer returning one line in decision mode while its other sections ask for notes and blockers."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The agent files are very long and repeat the same warnings about redesign, evidence and output format many times, though deep material sits in separate reference files."
+        "reason": "The agent files repeat the same warnings many times and carry long prose on rules already stated. Reference material is correctly moved into separate files that load only when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The five agents each cover a separate job, but skill commands such as polish, quieter, distill and layout overlap in purpose, and the documenter partly duplicates the document command."
+        "reason": "The five agents cover separate jobs with little overlap. Their descriptions say what each produces but few state when to use them."
       }
     }
   },
-  "ratedCommit": "18e651c0df336f40b6950aac4f59471803ee5161",
+  "ratedCommit": "04ece43ee66a3f8af5c7d4ddb409767d827ccbfe",
   "flagLines": [],
   "kind": "plugin",
-  "version": "4.13.8",
+  "version": "4.13.16",
   "components": {
     "skills": 1,
     "agents": 5,
@@ -273,7 +273,8 @@
     "agentInheritsAllTools": true
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

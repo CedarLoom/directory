@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop",
   "name": "antislop",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -85,7 +85,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -192,7 +192,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 12.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -201,7 +201,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -218,7 +218,8 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
     "text": "Antislop gives an AI coding agent design rules for UI, web pages, user-facing copy and code comments, so generated work looks crafted rather than generic. It asks or reads a saved preference for whether to apply the rules during the project or audit after it.",
@@ -227,7 +228,7 @@
     "sourceHash": "4c5ff58a17d0949799142011952cee68947132b777e3cf16c7594846a9b2f2e1",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "sinceLastRating": {
     "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
@@ -338,24 +339,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:04.794Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.536Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "Relies on heavy capitals and repeated FORBIDDEN and REQUIRED labels across dozens of rules. It also carries long mandatory checklists that current models do not need spelled out this way."
+        "reason": "Written as a rigid checklist of capitalised FORBIDDEN and REQUIRED absolutes with repeated Never style warnings that suit older models. It also relies on heavy gate ceremony that current models do not need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "R-21 asks the agent to build a toggle while R-37 and the mode gate require asking first. Part 1 flags gradients as slop while R-01 allows them with a written reason."
+        "answer": "no",
+        "reason": "The skill asks the agent to ask the mode question yet also to apply its rules whatever the mode. The gate says any yes answer blocks delivery while Block 3 requires every answer to be yes."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long, with full tables, an update routine unrelated to building UI, and a Delivery Gate that restates the rules. Much of it could live in separate reference files."
+        "reason": "Far too long, with repeated rules and a full install and plugin command list that belongs in separate files. Much of Part 1 and the gate restate the same points."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description clearly names UI, web, copy and comment tasks. Much of the body restates general design practice, though the mode prompt and gate procedure add some value."
+        "reason": "The description names UI, web copy and comment tasks, so an agent can match it. Much of the content is general design advice, though the specific gate and mode rules add real procedure."
       }
     }
   }

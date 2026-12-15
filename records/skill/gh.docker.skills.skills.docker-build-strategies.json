@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.docker.skills.skills.docker-build-strategies",
   "name": "docker-build-strategies",
   "links": {
@@ -42,7 +42,7 @@
     "stars": 680,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 44,
+    "adoption": 45,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 24,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 3400,
+    "installs": 3500,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -87,13 +87,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.63,
+        "points": 4.67,
         "max": 10
       },
       {
@@ -194,7 +194,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -203,7 +203,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -220,8 +220,7 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
     "text": "Gives rules for writing, reviewing and optimizing Dockerfiles, including multi-stage builds, layer caching, build secrets and SSH mounts, ignore files and non-root users. It aims to cut image size and build time.",
@@ -230,7 +229,7 @@
     "sourceHash": "3a29eccf6df8449d82cf7d374b084d317aa670f638ab7050d7186e33f91abe5e",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
   "instructionHash": "dd26ac520694c56f64eab19450d9bf82cd4544e4d630506bafc15e2bea044f7b",
   "kind": "skill",
@@ -343,24 +342,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:02.324Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.566Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Heavy use of all caps Do NOT and repeated Always and never imperatives in the secrets and non-root sections reads like the older emphatic style. Most of the rest is current Docker guidance."
+        "reason": "The text is written for current Docker tooling but leans on emphatic capitals such as Do NOT and repeated Always rules. That shouting style is a dated habit that current models do not need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The description and the when to use section say to use it for any new Dockerfile, but the do not use section excludes first-pass scaffolding of a project with no Docker setup. Those two rules conflict."
+        "answer": "yes",
+        "reason": "The instructions agree with each other across the stages, caching, secrets and non-root sections and with the description. Only minor tension appears where an ssh-keyscan fallback follows strict host key rules."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The long secrets section with its full list of credential files and the per-language notes are heavy for the main file. Much of that detail could move to the references folder and be read only when needed."
+        "reason": "The long credential lists and the multi-paragraph ssh and buildx walkthrough take up a lot of context. These secret details could move to a reference file, as the per-language patterns already have."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as a large image, a slow build, or hardening for production. It adds specific procedures like cache mounts and secret mounts that an agent would not apply by default."
+        "reason": "The description names concrete tasks such as slow builds, large images and hardening a container. The body adds BuildKit secret, ssh and cache mount specifics that an agent would not reliably apply on its own."
       }
     }
   }

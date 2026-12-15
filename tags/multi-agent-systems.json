@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.othmanadi.planning-with-files._.planning-with-files",
@@ -8,11 +8,11 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 70.42,
-      "stars": 28576,
+      "stars": 28595,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T10:26:35Z",
+      "pushedAt": "2026-12-15T15:24:29Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -37,12 +37,13 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "This tool maintains a project plan across AI agent sessions by recording status, findings and steps in dedicated Markdown files.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning.",
+      "summary": "Planning with Files keeps three project files that record the next step, the reasoning behind it and the last check run, so an agent can resume a long task after a context reset. It works across many coding agents and can restore planning context when a session starts.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning."
     },
     {
       "id": "gh.rjmurillo.ai-agents.src.claude",
@@ -55,7 +56,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -80,11 +81,12 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This toolkit provides various agents and workflows to assist with project management and code reviews. It includes tools for automating security checks and managing development tasks.",
-      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges.",
+      "summary": "Project-toolkit is an open source plugin for Claude Code and GitHub Copilot CLI that bundles 30 agents for planning, building, reviewing and shipping work, with review and security gates and a plugin marketplace.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges."
     },
     {
       "id": "gh.23blocks-os.ai-maestro._2eagents.skills.agent-browser",
@@ -123,13 +125,13 @@
         "tmux"
       ],
       "summary": "Browser automation skill that points agents to a command line tool for navigating pages, filling forms, clicking, taking screenshots, extracting data and testing web apps. Specialized guides cover Electron apps, Slack and cloud browsers.",
-      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover."
     },
     {
       "id": "gh.othmanadi.planning-with-files._2eagents.skills.planning-with-files",
@@ -138,11 +140,11 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 74.37,
-      "stars": 28576,
+      "stars": 28595,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T10:26:35Z",
+      "pushedAt": "2026-12-15T15:24:29Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -167,14 +169,14 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "planning-with-files keeps task goals, findings and progress in Markdown files on disk so multi-step agent work can resume after a context reset or handoff. It also runs lifecycle hooks that inject selected planning context and offers explicit session-catchup reads.",
-      "fitReason": "A skill for planning.",
+      "summary": "Keeps the goal, progress and findings of multi-step agent work in Markdown planning files on disk so the work can resume after a context reset or handoff. Lifecycle hooks add selected planning context to sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for planning."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
@@ -187,7 +189,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -213,13 +215,13 @@
         "subagents"
       ],
       "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
-      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -232,7 +234,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 5,
       "tags": [
@@ -258,13 +260,13 @@
         "subagents"
       ],
       "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
-      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     }
   ]
 }

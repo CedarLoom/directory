@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.figure-it-out",
   "name": "figure-it-out",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a framework for planning and logging experimental workflows that ensures auditability across multi-part engineering tasks."
+    "reason": "Shares risk-based rigor and build, review and fix gates with the change classification and review flow, but adds a hypothesis loop and a decision log for designing new workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a structured method for designing and executing custom, high-rigor workflows for complex tasks that lack a predefined playbook.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Designs a custom multi-phase playbook for large or ambitious tasks that no narrower playbook covers. It scales rigor to the risk, runs a hypothesis loop against a falsifiable predicate, and keeps a decision log for later review.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "9fb166aba0e4e8be45a3dcdc0168bafe03c057d772b783fc247b7fdc9470915d",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "e832f5693f1fed1905438f0597e42979d8abb54aeb992a6761e326afc8a46d0a",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/figure-it-out",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be used for large migrations, ambitious changes, or work that requires human review."
+        "reason": "The description and body state it applies when no narrower playbook fits, and give the trigger phrase."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a five-phase procedure for framing, designing, running, logging, and verifying the work."
+        "reason": "The body gives five ordered phases, from framing through design, the run loop, logging and hand-back."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes the process in abstract terms without providing concrete examples of a full playbook."
+        "reason": "It gives a trigger phrase but no worked example of a playbook or a run."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It specifies that users should avoid over-engineering and warns against relying on self-reports for verification."
+        "answer": "partly",
+        "reason": "It names rigor gates and a checkpoint for long runs, but has no section stating what the skill cannot do."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It does not request excessive permissions and focuses on managing the task workflow through existing principles."
+        "answer": "partly",
+        "reason": "It sets no explicit tool list, and it asks for worktrees, subagent fan-out and committed logs, which exceed what planning alone needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:38.686Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain phased prose without capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It reads as written for current models."
+        "reason": "The text uses no shouted rules, role-play preamble or model-era crutches. It reads as suited to current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Phase A says to present the framing and wait at a checkpoint, but Phase B says to execute the design right after writing the phase list. The timing of human review is unclear."
+        "reason": "Start says the phases go into the todolist, but Phase B adds steps between the Phase C and Phase D entries, which is muddled. The log is said to be woven in row by row, yet Phase D also says to commit the trail for the PR."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The body is compact, but much of it cross-references other skills and restates general practice. Some lines add little beyond the referenced skills."
+        "answer": "yes",
+        "reason": "Most lines carry a procedure or gate with little filler and no long reference tables. Cross references to other skills add some indirection but stay short."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete triggers such as a large migration and the phrase figure it out, so an agent can match it. Much of the procedure, such as hypothesis loops, atomic units and baselines, is general practice an agent would apply anyway."
+        "reason": "The description names concrete triggers such as large migrations and reviews after stepping away. Much of the body restates general practice like small reversible steps and inspecting outputs, so the added value is thin."
       }
     }
   }

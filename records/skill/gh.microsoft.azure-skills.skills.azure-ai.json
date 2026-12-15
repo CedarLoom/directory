@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-ai",
   "name": "azure-ai",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-01",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 890000,
+    "installs": 900000,
     "testsShipped": false,
     "readMinutes": 363,
     "toolClasses": 0
@@ -77,7 +77,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 62.4,
     "parts": [
@@ -220,8 +220,8 @@
     "sourceHash": "23e14619932500e7d9a661544e891a2ad1e15c4ab51e0a8d56f581cc452fa52e",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "4e976d7f91fa275af05d06778f26e55a459ca735c76a55bbe84125a2ac396349",
   "kind": "skill",
   "frontmatterFields": [
@@ -407,7 +407,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-ai",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [
     {
@@ -444,24 +444,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:31.832Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.555Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text has no capitalized commands, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. Its instructions are routing tables and a plain answer contract that suit current models."
+        "reason": "The text uses plain instructions without shouting, threats, role-play or model-generation limits. It reads as written for modern models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Routing rows, the Stay in azure-ai rules and the retirement row agree with each other and with the description. The Foundry and OpenAI boundary is clear enough that no rule conflicts."
+        "reason": "Routing rules, the answer contract and the reference table do not conflict with each other or the description. Each request scope has one clear owner."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The routing and diagnostic tables are needed up front. The SDK quick reference list and the long run of service documentation links could move to a separate file the agent reads only when needed."
+        "reason": "The routing and diagnostic tables are useful, but the long link lists and dense keyword description add bulk. Some reference material could move into separate files read on demand."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete task terms such as indexer, session ID, TTS, OCR and 401 RBAC that a matching task would use. The routing rules and the Verify requirement add procedure an agent would not apply on its own."
+        "reason": "The description lists concrete trigger terms such as vector search, transcription and 401 errors. The file adds routing rules, a verify step contract and reference pointers the agent would not otherwise know."
       }
     }
   }

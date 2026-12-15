@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.chromedevtools.chrome-devtools-mcp",
   "name": "chrome-devtools-mcp",
   "links": {
@@ -16,14 +16,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T10:00:19Z",
+    "pushedAt": "2026-12-15T17:58:09Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "chrome-devtools-mcp-v1.16.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "111def7863257b7a41e67f84f6a59dbb005f639a"
+    "headSha": "57eb74e3c917bbd9965a556230a962f35d92e49a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "itemLastCommit": "2026-10-15",
@@ -51,17 +51,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 491,
     "alwaysOnComponents": 7,
     "hasComponents": true,
+    "componentWhenShare": 0.86,
+    "componentExampleShare": 0.14,
     "hasEvals": true,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.86,
-    "componentExampleShare": 0.14
+    "readmeUsage": true
   },
   "flags": [
     "remote-instruction"
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a dedicated interface for browser interaction which is not covered by existing CedarLoom workflow management tools."
+    "reason": "It adds browser control, inspection and performance analysis that CedarLoom's workflow, review and GitHub steps do not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 78.32,
     "parts": [
@@ -176,7 +176,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -185,7 +185,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -207,33 +207,33 @@
     "github"
   ],
   "summary": {
-    "text": "This tool connects AI agents to a browser to enable automated testing, debugging and performance analysis through the Model Context Protocol.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Lets a coding agent control and inspect a live Chrome browser over MCP, with performance traces, network and console checks, screenshots and automation. Usage statistics are on by default and can be switched off.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "7852b2177d649652c956991324c65ec9c30adb1807ca3e99f6fbe7a4a0b9d3c1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:38.823Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.469Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The troubleshooting file opens with a wizard role-play framing and the memory file opens with expert guidance. Several files also lean on capitals and emphasis such as CRITICAL, Do NOT and bold Never."
+        "reason": "The files lean on capitals and emphatic words such as CRITICAL and Never, and the troubleshooting file opens with a role-play preamble. Dated habits like these add noise that current models do not need."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The files agree on tool names, flags, page targeting and cleanup steps. I found no instruction that conflicts with another instruction in the set."
+        "answer": "partly",
+        "reason": "Most instructions agree across the files. The troubleshooting file mixes browser-url and browserUrl spellings while the CLI file uses camelCase flags, which may confuse the agent."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The CLI skill carries a very long inline command catalogue and repeats much of the MCP skill. Some troubleshooting prose could move into reference files read only when needed."
+        "reason": "The CLI skill inlines a long command catalogue in its main file instead of a reference file. Several skills also repeat the page targeting notes and tool lists."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The CLI skill largely duplicates the MCP skill, and the LCP, memory and cookie skills reuse the same network, performance and heap tools. Each description does state when to use it, so the overlap is one of content rather than purpose."
+        "reason": "The chrome-devtools and chrome-devtools-cli skills overlap heavily in covering the same tools and workflow. Other skills such as cookie and LCP debugging have distinct scopes and clear triggers."
       }
     }
   },
@@ -282,7 +282,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

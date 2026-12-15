@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -29,11 +29,12 @@
         "python",
         "skiils"
       ],
-      "summary": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process.",
+      "summary": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -64,13 +65,13 @@
         "skiils"
       ],
       "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -101,13 +102,13 @@
         "skiils"
       ],
       "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
     }
   ]
 }

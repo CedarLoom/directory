@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.abullard1.claude-bionify.plugins.claude-bionify",
@@ -35,11 +35,12 @@
         "speed-reading",
         "terminal"
       ],
-      "summary": "This plugin modifies the appearance of text in terminal sessions by applying bold formatting to the leading portion of words.",
-      "fitReason": "It improves readability of agent outputs through visual styling without changing the underlying content.",
+      "summary": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the text is quicker to read, with settings for strength, word length and skipping code, URLs and headings.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a display-only reply styling hook with live on, off and set commands, a function none of the listed workflow, review, GitHub and repository setup capabilities cover."
     },
     {
       "id": "gh.conorluddy.xclaude-plugin._.xclaude-plugin",
@@ -76,11 +77,12 @@
         "xcode",
         "xcodebuild"
       ],
-      "summary": "This plugin provides modular tools for managing iOS development workflows, including building, testing, and UI automation within Xcode and the iOS Simulator.",
-      "fitReason": "It adds specialized tools for interacting with Apple developer environments that are not part of the core plugin set.",
+      "summary": "xClaude Plugin is a deprecated Claude Code plugin that groups iOS build, simulator, UI automation and testing tools into eight modular MCP servers, so users can enable only the ones they need. The author no longer maintains it.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares the Claude Code plugin format with CedarLoom but adds iOS build, simulator and UI tooling that CedarLoom does not cover."
     },
     {
       "id": "gh.costiash.claude-code-docs.plugin",
@@ -93,7 +95,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:17:01Z",
+      "pushedAt": "2026-12-15T21:17:52Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -118,11 +120,12 @@
         "mcp",
         "prompt-engineering"
       ],
-      "summary": "This plugin provides access to documentation and educational courses for the Claude platform directly within the development environment.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Fetches Claude documentation live from Anthropic's servers on demand without storing or redistributing the content. It offers an auto-discovery skill, quick search, interactive HTML courses, and reports on documentation changes.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.guinacio.claude-image-gen._.media-pipeline",
@@ -130,8 +133,8 @@
       "name": "media-pipeline",
       "owner": "guinacio",
       "repo": "claude-image-gen",
-      "score": 82.6,
-      "stars": 84,
+      "score": 82.62,
+      "stars": 85,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -146,11 +149,12 @@
         "claude-skills",
         "mcp-server"
       ],
-      "summary": "This plugin enables image generation within Claude Code by integrating Google Gemini and OpenAI models. It supports various aspect ratios, reference images, and inpainting features through a CLI or an MCP server.",
-      "fitReason": "This plugin adds external AI image generation capabilities to the Claude Code environment.",
+      "summary": "Generates images from text prompts using Google Gemini or OpenAI models, offered as a Claude Code skill with a CLI and an MCP server that save files to a configured output folder.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds image generation as its own capability, sharing only plugin packaging and an MCP server setup with the listed workflow tools."
     },
     {
       "id": "gh.kylehughes.the-unofficial-swift-concurrency-migration-skill._.migrating-to-swift-concurrency-skill",
@@ -182,10 +186,10 @@
         "watchos"
       ],
       "summary": "Packages the Swift Concurrency Migration Guide as a Claude skill that supplies its full articles and Swift code examples as reference material.",
-      "fitReason": "It supplies migration reference documentation for Swift concurrency and adds nothing to the plugin's workflow, review, release or GitHub capabilities.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "It supplies migration reference documentation for Swift concurrency and adds nothing to the plugin's workflow, review, release or GitHub capabilities."
     },
     {
       "id": "gh.kylehughes.the-unofficial-swift-programming-language-skill._.programming-swift-skill",
@@ -217,10 +221,10 @@
         "watchos"
       ],
       "summary": "Packages the full text of the Swift programming language reference book as a skill that gives Claude the language guide in a structured format. It is refreshed nightly to match the upstream documentation.",
-      "fitReason": "Supplies reference content for Swift code rather than acting on sessions, repositories or GitHub, so it adds knowledge beside the capabilities listed.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "Supplies reference content for Swift code rather than acting on sessions, repositories or GitHub, so it adds knowledge beside the capabilities listed."
     },
     {
       "id": "gh.nostrband.servicegraph._.servicegraph",
@@ -249,11 +253,12 @@
         "openapi",
         "seo-backlinks"
       ],
-      "summary": "ServiceGraph provides a collection of agent skills to query and filter structured business datasets including service firms, product directories, and newsletters.",
-      "fitReason": "It adds specialized data retrieval capabilities for business research and lead generation that do not overlap with the standard repository maintenance tasks of CedarLoom.",
+      "summary": "ServiceGraph Agent Skills give an agent a generic way to discover ServiceGraph business datasets, filter and rank them, and unlock contact and metric detail with credits. Extra skills target agency and product directory searches for founders.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds lookup of external business datasets for founders, which the CedarLoom plugin's own rules, review, release and maintenance capabilities do not cover."
     },
     {
       "id": "gh.openfabriq.openfabriq.packages.cli.plugin",
@@ -281,11 +286,12 @@
         "self-hosted",
         "software-factory"
       ],
-      "summary": "Openfabriq manages software development tasks by deploying agents to triage, implement, review, and fix issues within a repository. It provides automated workflows for software maintenance and pull request management.",
-      "fitReason": "It shares the ability to automate repository workflows including triage, implementation, and code review with the CedarLoom plugins.",
+      "summary": "Openfabriq is a plugin that sets up AI agents to triage, implement, review and fix issues in a GitHub repository. The agents are defined in readable files and run with Claude Code or OpenCode on a local machine or a team server.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares issue triage, implementation, review and fix work on GitHub repositories with CedarLoom, but adds agents defined in readable files that also run under OpenCode."
     },
     {
       "id": "gh.sethgammon.citadel._.citadel",
@@ -311,12 +317,12 @@
         "developer-tools",
         "mcp"
       ],
-      "summary": "Citadel maintains project state and workflow progress across multiple agent sessions to enable complex task management.",
-      "fitReason": "Skills or commands for review and merges.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review and merges."
     },
     {
       "id": "gh.spobi.context-carwash.plugin",
@@ -324,8 +330,8 @@
       "name": "carwash",
       "owner": "Spobi",
       "repo": "context-carwash",
-      "score": 72.36,
-      "stars": 73,
+      "score": 72.38,
+      "stars": 74,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -354,11 +360,12 @@
         "handover",
         "statusline"
       ],
-      "summary": "This tool manages the session context by providing size visibility, clearing features, and selective persistence.",
-      "fitReason": "It tracks cache expiration and memory usage to help manage session tokens and storage space.",
+      "summary": "Carwash is a Claude Code plugin that shows the full size of the session context and how long until the prompt cache expires. It lets you clear the session without losing the context you choose to carry into the next one.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a live view of context size and cache expiry, which CedarLoom does not show, and lets you choose which context carries over a clear."
     },
     {
       "id": "gh.video-db.pair-programmer._.pair-programmer",
@@ -385,11 +392,11 @@
         "real-time",
         "videodb"
       ],
-      "summary": "Pair Programmer captures your screen, voice, and system audio to provide context for AI coding assistants. It allows agents to search and recall past activities during a coding session.",
-      "fitReason": "It adds multimodal session awareness by recording and indexing user activity to inform AI interactions.",
+      "summary": "Pair Programmer is a skill that records the screen, microphone and system audio during a coding session, makes the recordings searchable through a VideoDB account, and lets the agent answer questions about them or act on what was said.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "it adds live screen, voice and audio capture with plain English search, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.wquguru.exoshell.plugins.ralph-ryan",
@@ -400,7 +407,7 @@
       "score": 61.38,
       "stars": 37,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-01-29T18:58:46Z",
       "archived": true,
@@ -412,11 +419,12 @@
         "claude-plugins",
         "developer-tools"
       ],
-      "summary": "This plugin manages autonomous development loops by breaking tasks into individual stories and running them as a series of isolated sessions.",
-      "fitReason": "It shares the ability to run worker sessions and track tasks through multiple iterations until completion.",
+      "summary": "Runs an autonomous loop of fresh Claude Code sessions that work through PRD stories one by one, committing each and tracking progress, with commands to draft, prepare, check and run several PRDs in parallel.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares the idea of parallel work on separate branches, but it drives PRD stories in a loop rather than one worker per issue in its own worktree, and it adds no risk classes or review subagent."
     },
     {
       "id": "gh.wunderlandmedia.launchworthy._.launchworthy",
@@ -444,11 +452,12 @@
         "supabase",
         "vibe-coding"
       ],
-      "summary": "Launchworthy is a Claude Code skill that performs production readiness audits on web applications by checking their security, operations, and infrastructure. It provides a scored report with specific fixes for identified issues across five key domains.",
-      "fitReason": "This skill provides a structured audit and verification framework that extends the capabilities of the agent in preparing an application for public use.",
+      "summary": "Audits AI-built apps across five domains and produces a scored scorecard with a prioritized punch list and copy-paste fixes for each gap.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a production readiness audit covering code, data, security, deployment and recovery, which the session rules and branch review flows do not cover."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-consultancy",
@@ -478,13 +487,13 @@
         "seo-backlinks"
       ],
       "summary": "Finds, shortlists and enriches US AI, ML and data consulting firms by querying a paid firm catalog, with contact details unlocked for credits on a 30-day basis.",
-      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-directories",
@@ -514,13 +523,13 @@
         "seo-backlinks"
       ],
       "summary": "find-ai-directories is a skill that uses the ServiceGraph API to find and rank directories where an AI tool, agent or agent skill can be submitted for backlinks and discovery. It ranks results by Domain Rating for free and unlocks submission notes and traffic for a credit cost.",
-      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset."
     }
   ]
 }

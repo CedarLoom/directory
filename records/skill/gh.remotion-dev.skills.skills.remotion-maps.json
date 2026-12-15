@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-maps",
   "name": "remotion-maps",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 550000,
+    "installs": 560000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specialized knowledge for integrating map services and libraries into media projects which is not covered by the base plugin capabilities."
+    "reason": "Adds domain knowledge for Remotion map animations, a topic the plugin's workflow, review, repository setup and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 65.91,
+    "total": 65.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides guides and techniques for creating geographic map animations using the Remotion framework.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent to choose one Remotion map animation technique, such as a static satellite image, Mapbox, MapLibre, MapTiler or CesiumJS, and load only that technique's instructions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "ca5383ac87a5c53fa62db488d1642eed547c14b89fba59c80f41c49a4c98dce4",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -239,28 +265,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The text specifies selecting a technique based on the intended animation shot."
+        "answer": "partly",
+        "reason": "It says to choose one technique from the intended shot, but it gives no explicit conditions for when the skill applies."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It instructs the user to choose a technique and load the corresponding documentation file."
+        "answer": "partly",
+        "reason": "It sets out a two-step selection of one technique and then loading its file, but no procedure for building the animation itself."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes methods for map integration but does not provide functional code samples."
+        "reason": "The text lists technique notes but includes no worked examples or sample usage."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It outlines constraints such as the need for API keys or the absence of three dimensional features."
+        "answer": "partly",
+        "reason": "It names per-technique requirements and gaps, such as a Mapbox key and no 3D buildings in MapLibre, but no general limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill instructions do not require access to external tools or agent permissions."
+        "reason": "The skill asks for no tools, only reading its own technique files, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The file uses no capitalised commands, repeated MUST rules or role-play preamble. It reads as plain guidance suited to current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "No instruction conflicts with another or with the description. The one-technique rule matches the separate technique files listed."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The file is short and each bullet is a brief note on a technique. No long tables or examples are embedded in the main file."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description is a vague label and does not say when to use the skill in task words. The bullets do help pick a technique by key requirements and style."
       }
     }
   }

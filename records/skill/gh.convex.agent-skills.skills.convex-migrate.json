@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-migrate",
   "name": "convex-migrate",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,25 +62,24 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds support for executing schema migrations and data backfills while maintaining application uptime."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +172,44 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "summary": {
-    "text": "This tool assists in updating the database schema and transforming existing data for live Convex applications.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "401f8c293a8c4d6b95665b00d4beac31071c31adb8aa8edf684088b26f5fec09",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "401f8c293a8c4d6b95665b00d4beac31071c31adb8aa8edf684088b26f5fec09"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "06c104cc56919b4101a9c7b0cd1ca6543de6d8e9c47cde87c4ccdc3749c40719",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +247,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-migrate",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -234,29 +256,26 @@
       "line": 6
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.065Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "The text specifies that it is for changing schemas without breaking existing data on a deployed application."
+        "reason": "Written as plain imperative steps without capitals, threats or role-play framing. Nothing points to dated model habits."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "It provides a clear four step workflow to guide the user through the migration and backfill process."
+        "reason": "The workflow and rules agree on optional first, then backfill, then required. The description matches the body."
       },
-      "examples": {
-        "answer": "no",
-        "reason": "The documentation describes the process but does not provide concrete code snippets or execution examples."
-      },
-      "limits": {
+      "earnsContext": {
         "answer": "yes",
-        "reason": "It explicitly warns that tightening a validator before backfilling completes will break the application."
+        "reason": "The file is short and focused with no filler or long reference material. The generated comment line is minor metadata."
       },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It only requires access to the migration environment to run the data transformation tasks."
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the task in plain words, so a migration request would match. The body gives only a generic procedure an agent could largely follow unaided."
       }
     }
   }

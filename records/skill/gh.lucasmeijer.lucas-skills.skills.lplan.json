@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.lucasmeijer.lucas-skills.skills.lplan",
   "name": "lplan",
   "links": {
@@ -32,10 +32,10 @@
     }
   ],
   "signals": {
-    "stars": 86,
+    "stars": 94,
     "starTrend": 0,
     "starsGained30d": 0,
-    "adoption": 1,
+    "adoption": 3,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 240,
+    "installs": 310,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -60,23 +60,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill provides a formal negotiation framework for task planning that agents can use to reach decisions with owners."
+    "reason": "Adds a planning dialogue before coding, while CedarLoom's capabilities focus on running, reviewing and merging changes once the work has started."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 58.19,
+    "total": 58.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.15,
+        "points": 1.48,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 3.04,
+        "points": 3.16,
         "max": 10
       },
       {
@@ -169,20 +169,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill manages project alignment by presenting structured proposals and alternatives to the user before code changes begin.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent to align with the user on a task before any code changes by presenting numbered proposals, each paired with a collapsible background section listing rationale and lettered alternatives.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "f5c62145248b36bb1130fc22bff5528071b4855ab4559e3cb540afbbcff2e433",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "fef030e782c9acc4304d5bbbf185610fb03f0bd9",
   "instructionHash": "9ba53c658f1e50a4901bc2f26bb108f2c3aced9f938274b961a913caf3591ea5",
   "kind": "skill",
@@ -225,28 +250,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The instructions explicitly specify that it is for use when the user requests an lplan."
+        "reason": "It states it applies when the user asks for an lplan, a named trigger."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text defines a clear iterative process for researching, presenting, and managing proposals."
+        "reason": "It gives a clear sequence covering research, writing proposals, reading feedback, tallying open items and presenting the results."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It provides a table format for user responses and describes how to handle alternative choices."
+        "answer": "partly",
+        "reason": "It shows the reply forms the user can send, but it includes no worked example of a proposal round."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It covers how to address user pushback and how to manage the number of proposals per round."
+        "answer": "no",
+        "reason": "It sets counts such as 4 to 10 proposals per round, but it names no risks or boundaries for its use."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs to read the codebase and write a temporary HTML file, which goes beyond pure dialogue but fits the planning task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text is mostly plain modern prose without capitals or threats. It still leans on heavy rigid formatting rules and fallback workarounds for folded presentation that current models may not need."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The table is required only the first time, yet the skill also demands a status line and tally that clash with the open ended round rules. Its two presentation options and the ban on HTML sit awkwardly with the preferred inline visualization."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Several rules are stated twice, such as the background section and alternatives bullets, and the two presentation techniques add long conditional text. The markdown table and fallback instructions could move to a separate file."
+      },
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It requires no external tools and focuses entirely on the communication flow between agent and owner."
+        "reason": "The description names a specific trigger phrase so an agent would match it when the user asks for an lplan. It adds a defined alignment workflow with numbered proposals and lettered alternatives that an agent would not follow by default."
       }
     }
   }

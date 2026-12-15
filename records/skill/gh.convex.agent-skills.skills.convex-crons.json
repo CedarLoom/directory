@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-crons",
   "name": "convex-crons",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a procedure for setting up scheduled jobs while the plugin focuses on broader agentic workflows and repository maintenance."
+    "reason": "Adds scheduled background jobs for Convex apps, a stack CedarLoom does not cover, beside its repository checks and workflow rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 60.5,
+    "total": 60.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill defines and manages recurring background tasks within a Convex application.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Adds recurring scheduled jobs to a Convex app by defining cron jobs that run internal functions with small, idempotent handlers.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "e0191070d6da24c3e49f332c71f98c8c9c3e1c7f388b948421ec02f965c1236c",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "67e130f485227b8ebc28af224fedc751378816e876daa047f32c41404154b41d",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-crons",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The documentation explicitly instructs users to create a schedule for recurring jobs."
+        "answer": "partly",
+        "reason": "The description names the task of adding crons, but it does not say when a developer should choose this approach."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow section provides clear numbered actions for setting up the file and functions."
+        "reason": "The workflow gives four numbered steps, from creating the crons file to verifying the schedule in the dashboard."
       },
       "examples": {
         "answer": "no",
-        "reason": "The documentation lacks code snippets or concrete examples of how to define a job."
+        "reason": "The skill includes no code samples or worked examples of a cron definition."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It warns against using tight polling intervals and specifies which function types to avoid."
+        "answer": "partly",
+        "reason": "The rules name constraints such as using internal functions and avoiding tight polling, but there is no dedicated limits section."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The instructions are conceptual and do not require specific file system or execution permissions."
+        "reason": "The skill declares no tool access, and its task only involves writing the crons file and checking the dashboard."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text is plain and free of shouting, threats, role-play or model-era crutches. It reads as a short procedure suited to current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The workflow and rules agree on scheduling internal functions and keeping handlers small. The description matches the body without conflicts."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The file is short and direct with no repetition or long reference material. The generated header line is minor and does not waste much context."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the task in words a user would say. Much of the body is generic practice, though the internal function rule and Convex specifics add some value."
       }
     }
   }

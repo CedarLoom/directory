@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.alchaincyf.darwin-skill",
   "name": "darwin-skill",
   "links": {
@@ -83,14 +83,13 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds a framework for autonomous improvement and benchmarking of agent instructions through iterative testing cycles and empirical validation."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 61.83,
     "parts": [
@@ -225,14 +224,12 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "Darwin skill automates the testing and refinement of repository skills by evaluating their performance against task outcomes rather than documentation.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "400ac5b3cc611ff1df6ec25b69d8190cb2522723664daf75cf5582aedcfb9fd1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "400ac5b3cc611ff1df6ec25b69d8190cb2522723664daf75cf5582aedcfb9fd1"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "92669bde044441ad025b7ea223ae5523b84642b9",
   "sinceLastRating": {
     "commit": "58ec983f095378868c77b28df5f72aad3a74c8c8",
@@ -361,24 +358,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:22.814Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Much of the text is written for current models, but it leans on capitalised markers such as CHECKPOINT and STOP, repeated prohibitions, and heavy scaffolding for runtimes and grading rounds that may be unnecessary."
+        "reason": "Mostly written as a procedural experiment loop rather than shouted rules. Still leans on heavy STOP and CHECKPOINT markers and many repeated absolute prohibitions that current models may not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree, but the tie-break rules differ between the keep and revert logic and the blacklist, and the end-of-evaluation routing is stated in more than one place."
+        "reason": "Mostly coherent across phases, but a few details clash, such as a sample scorecard showing a fractional dimension 8 score while the rule rounds to whole numbers. Judge counts also vary between steps without a clear reason."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The body carries long tables, a results file example, a cost formula, an evidence summary, a version check and author notes that are not needed for every run and could live in separate files."
+        "reason": "Far too much material sits in the always loaded file, including an evidence summary, a full results log format, a cost formula, a version check and author notes. Much of this could live in separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases for optimising and scoring skills, and the procedure of baseline runs with blind judging adds method an agent would not apply unprompted."
+        "reason": "The description lists concrete trigger phrases a user would say, and the blind paired judging with git rollback procedure adds know-how an agent would not apply on its own. The stated modes for checking, evaluating and optimizing make routing clear."
       }
     }
   }

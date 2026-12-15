@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.alexgreensh.attention-span.plugins.attention-span",
@@ -8,7 +8,7 @@
       "owner": "alexgreensh",
       "repo": "attention-span",
       "score": 68.28,
-      "stars": 1658,
+      "stars": 1659,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -28,11 +28,12 @@
         "output-style",
         "skills"
       ],
-      "summary": "This plugin provides output styles for Claude to prioritize direct answers and minimize filler text.",
-      "fitReason": "It introduces custom formatting and summarization commands that improve readability without interacting with the core agent workflows.",
+      "summary": "Adds output styles that make Claude answer first, skip filler and format replies so they are quick to skim, plus a skill for each style and a short briefing command for long texts. It is text only, with no hooks or network calls.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds output styles and reply formats for shorter answers, a area the listed capabilities do not cover, while sharing only the session setup of the working rules."
     },
     {
       "id": "gh.leonxlnx.taste-skill._.taste-skill",
@@ -41,11 +42,11 @@
       "owner": "Leonxlnx",
       "repo": "taste-skill",
       "score": 91,
-      "stars": 129260,
+      "stars": 129644,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:49:27Z",
+      "pushedAt": "2026-12-15T21:45:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -61,12 +62,12 @@
         "ui-design",
         "web-design"
       ],
-      "summary": "Taste Skill is an agent tool that generates professional company websites by applying design systems, specific layout rules, and media assets.",
-      "fitReason": "It adds high-fidelity visual design and layout enforcement capabilities to existing coding agent workflows.",
+      "summary": "Taste Skill is an agent skill that guides coding agents to build professional company websites with plain copy, one design system, real photographs and a browser check before the page is handed over.",
       "agents": [
         "claude-code",
         "codex"
-      ]
+      ],
+      "fitReason": "It shares the session rules, the risk-based build and fix flow and the checker gate, but adds a focus on visual design taste for company websites."
     },
     {
       "id": "gh.pbakaus.impeccable",
@@ -75,11 +76,11 @@
       "owner": "pbakaus",
       "repo": "impeccable",
       "score": 81.7,
-      "stars": 126510,
+      "stars": 126918,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:09Z",
+      "pushedAt": "2026-12-15T22:08:40Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -89,11 +90,12 @@
         "design",
         "slop"
       ],
-      "summary": "Impeccable provides a collection of commands and design rules to help AI agents refine frontend user interfaces and maintain design consistency. It includes automated audit checks and specialized prompts to improve visual quality and user experience.",
-      "fitReason": "This plugin adds a suite of design-focused commands to manage UI development, accessibility audits, and visual polish within an AI coding session.",
+      "summary": "Impeccable gives coding agents design guidance for frontend work, with one skill, 23 commands for critiquing, polishing and restyling interfaces, and 59 rules that flag common AI generated design patterns.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds frontend design commands and detector rules that CedarLoom does not cover, while its audit command resembles CedarLoom's checklist-style reviews."
     },
     {
       "id": "gh.pbakaus.impeccable.plugin",
@@ -102,11 +104,11 @@
       "owner": "pbakaus",
       "repo": "impeccable",
       "score": 79.05,
-      "stars": 126510,
+      "stars": 126918,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:09Z",
+      "pushedAt": "2026-12-15T22:08:40Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -116,11 +118,12 @@
         "design",
         "slop"
       ],
-      "summary": "Impeccable provides a system of design vocabulary and critique tools to refine code quality and improve the output of coding agents.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Adds a design vocabulary to a coding agent, with commands to steer visual polish and boldness, review a design through critique and audit, and catch generic AI styled output before it ships.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.leonxlnx.taste-skill.skills.taste-skill",
@@ -129,11 +132,11 @@
       "owner": "Leonxlnx",
       "repo": "taste-skill",
       "score": 74.26,
-      "stars": 129260,
+      "stars": 129644,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:49:27Z",
+      "pushedAt": "2026-12-15T21:45:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -150,13 +153,13 @@
         "web-design"
       ],
       "summary": "Frontend design skill that guides Claude to build company and product websites with real photographs, one section per screen, a hero entrance and a browser checker that gates the finished page. Works in static HTML or common frameworks.",
-      "fitReason": "It adds page design craft and a browser check gate that the working rules and review flow do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds page design craft and a browser check gate that the working rules and review flow do not cover."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop",
@@ -165,7 +168,7 @@
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
       "score": 74,
-      "stars": 11409,
+      "stars": 11470,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -185,13 +188,15 @@
         "ui-design"
       ],
       "summary": "Antislop gives an AI coding agent design rules for UI, web pages, user-facing copy and code comments, so generated work looks crafted rather than generic. It asks or reads a saved preference for whether to apply the rules during the project or audit after it.",
-      "fitReason": "It shares the during or after audit choice and the session mode switch with the audit and session capabilities, but adds design rules for UI and copy.",
+      "hotChange24h": 6,
+      "hotRank": 358,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the during or after audit choice and the session mode switch with the audit and session capabilities, but adds design rules for UI and copy."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-code",
@@ -200,9 +205,9 @@
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
       "score": 77.95,
-      "stars": 11409,
+      "stars": 11470,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-13T01:38:11Z",
       "archived": false,
@@ -219,14 +224,16 @@
         "design-rules",
         "ui-design"
       ],
-      "summary": "This skill cleans code by removing generic or redundant AI-generated comments while preserving documentation that explains business intent and complex logic.",
-      "fitReason": "This tool adds a specialized filtering mechanism to improve the quality of code comments by identifying patterns often used by automated systems.",
+      "summary": "antislop-code is a skill that trims generic AI-style code comments, such as decorative banners, restated code, step narration and empty labels, while keeping comments that explain reasons, constraints and non-obvious behavior. It never edits executable code.",
+      "hotChange24h": 3,
+      "hotRank": 520,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The skill's comment-cleanup work is a narrow code editing task, while CedarLoom's core rules, audits and maintenance passes cover broader code and instruction checks."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-copywriting",
@@ -235,7 +242,7 @@
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
       "score": 79.28,
-      "stars": 11409,
+      "stars": 11470,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -254,14 +261,16 @@
         "design-rules",
         "ui-design"
       ],
-      "summary": "This skill provides instructions for identifying and rewriting marketing copy and prose that displays common machine-generated patterns.",
-      "fitReason": "It adds specific editorial guidelines for refining the tone and clarity of text produced by an agent to help ensure it sounds human and remains grounded in facts.",
+      "summary": "Copy and text skill for antislop that adds depth on headlines, tone and CTAs, with before and after rewrites that remove AI-style phrasing and invented claims.",
+      "hotChange24h": 3,
+      "hotRank": 502,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds copy-specific pattern guidance beside the core rules, sharing their anti-slop aim, but adds no session, review or GitHub steps."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-human",
@@ -270,7 +279,7 @@
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
       "score": 79.37,
-      "stars": 11409,
+      "stars": 11470,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -289,14 +298,16 @@
         "design-rules",
         "ui-design"
       ],
-      "summary": "Antislop human provides guidelines and a contrast checking utility to ensure user interfaces remain accessible to people with various visual and motor needs.",
-      "fitReason": "This skill adds accessibility depth to broader interface design rules by focusing on color ratios, keyboard navigation, and focus management.",
+      "summary": "Human and accessibility skill for UI work that covers contrast, keyboard use, focus, states and mobile details, with a contrast checker that computes WCAG ratios by formula, reference table or script.",
+      "hotChange24h": 3,
+      "hotRank": 505,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Loads beside the core rules as an add-on, and its UI review sits apart from the core's audit pass for instructions and code, while its contrast checker is extra."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-layoutmobile",
@@ -304,8 +315,8 @@
       "name": "antislop-layoutmobile",
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
-      "score": 77.56,
-      "stars": 11409,
+      "score": 77.67,
+      "stars": 11470,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -324,14 +335,14 @@
         "design-rules",
         "ui-design"
       ],
-      "summary": "This skill provides rules and checklists to ensure web layouts reflow correctly across screen sizes, preventing desktop-only designs on mobile devices.",
-      "fitReason": "it adds a specialized set of responsive design constraints and evaluation criteria to existing agent coding rules.",
+      "summary": "Mobile layout skill for the antislop rules that checks whether responsive designs reflow from phone to desktop, covering breakpoints, scale, grids, overflow and tap targets. It loads alongside the core file and flags layouts that merely shrink the desktop view.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds mobile layout depth to the core antislop rules and its own checklist, while the Directory's session, workflow and GitHub capabilities stay separate."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-pixel",
@@ -339,8 +350,8 @@
       "name": "antislop-pixel",
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
-      "score": 81.8,
-      "stars": 11409,
+      "score": 81.87,
+      "stars": 11470,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -359,14 +370,14 @@
         "design-rules",
         "ui-design"
       ],
-      "summary": "Antislop-pixel extracts design specifications or reconstructs web interfaces from screenshots, recordings, or live links.",
-      "fitReason": "This tool adds capabilities for visual analysis and precise UI reproduction based on existing design assets.",
+      "summary": "Reproduces a web UI pixel by pixel from screenshots, a live link or a screen recording, or extracts a measured design spec from them, with preflight checks and pixel and zoom checks along the way.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a visual reproduction workflow from screenshots and recordings that the rules and review flow do not cover, though its checks echo the change review steps."
     },
     {
       "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-ui",
@@ -374,8 +385,8 @@
       "name": "antislop-ui",
       "owner": "miqdadbadjuber",
       "repo": "anti-slop",
-      "score": 76.77,
-      "stars": 11409,
+      "score": 76.86,
+      "stars": 11470,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -394,14 +405,16 @@
         "design-rules",
         "ui-design"
       ],
-      "summary": "This skill provides design rules for web interfaces to avoid generic patterns and improve visual hierarchy.",
-      "fitReason": "It adds specific visual and UI design guidelines to the system's existing risk and process management capabilities.",
+      "summary": "Antislop UI is a skill that guides an AI coding agent building interfaces to avoid generic AI styling in color, glass effects, radius, shadows, glow, grids and page layout. It asks for a design direction first and points to the core rules for the final gate.",
+      "hotChange24h": 5,
+      "hotRank": 380,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "it adds UI design rules beside the core governance, risk classes and build and review flow, rather than repeating them."
     },
     {
       "id": "gh.pbakaus.impeccable._2eagents.skills.impeccable",
@@ -410,11 +423,11 @@
       "owner": "pbakaus",
       "repo": "impeccable",
       "score": 74.08,
-      "stars": 126510,
+      "stars": 126918,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:09Z",
+      "pushedAt": "2026-12-15T22:08:40Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -425,15 +438,15 @@
         "slop"
       ],
       "summary": "Adds a set of frontend design commands that critique, audit, polish, harden and restyle user interfaces, with reference guides for typography, color, motion and layout.",
-      "installs": 486806,
-      "installs24h": 2760,
-      "fitReason": "Adds frontend design commands and craft guidance for UI work, which CedarLoom does not cover beyond its general code and docs audit.",
+      "installs": 490083,
+      "installs24h": 2836,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds frontend design commands and craft guidance for UI work, which CedarLoom does not cover beyond its general code and docs audit."
     },
     {
       "id": "gh.pbakaus.impeccable._2eclaude.skills.impeccable",
@@ -442,11 +455,11 @@
       "owner": "pbakaus",
       "repo": "impeccable",
       "score": 71.58,
-      "stars": 126510,
+      "stars": 126918,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:09Z",
+      "pushedAt": "2026-12-15T22:08:40Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -457,13 +470,13 @@
         "slop"
       ],
       "summary": "Design skill for a coding agent that guides building, redesigning, critiquing and polishing frontend interfaces through commands such as shape, audit, polish and animate. It covers websites, dashboards, forms and design systems but not backend-only work.",
-      "fitReason": "It adds frontend design guidance and commands for typography, color, motion and layout beside the plugin's review and build flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds frontend design guidance and commands for typography, color, motion and layout beside the plugin's review and build flow."
     },
     {
       "id": "gh.pbakaus.impeccable.plugin.skills.impeccable",
@@ -472,11 +485,11 @@
       "owner": "pbakaus",
       "repo": "impeccable",
       "score": 77.5,
-      "stars": 126510,
+      "stars": 126918,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:32:09Z",
+      "pushedAt": "2026-12-15T22:08:40Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -486,14 +499,14 @@
         "design",
         "slop"
       ],
-      "summary": "A skill for designing, redesigning, critiquing, auditing, polishing and animating frontend work such as websites, app screens and design systems. It offers commands for polish, critique, audit and related passes, and it checks results by looking at the rendered page.",
-      "fitReason": "Shares review and audit work with CedarLoom, but targets frontend design quality rather than branch diffs or repository maintenance.",
+      "summary": "Design skill for building, redesigning, critiquing and polishing frontends such as websites, dashboards, app screens and design systems, with modes, commands and quality checks for each task.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "shares the review and quality-pass focus of the plugin's critique and audit steps, and adds a frontend design vocabulary and command set beside them."
     }
   ]
 }

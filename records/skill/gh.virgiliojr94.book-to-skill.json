@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.virgiliojr94.book-to-skill",
   "name": "book-to-skill",
   "links": {
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.07,
     "parts": [
@@ -196,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -205,7 +205,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -231,7 +231,7 @@
     "sourceHash": "5989c1578533e883b355f55f20d2fcbebd34d7da67fb5c3bc45177124969ff8d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "9b81bceb3ea9637e1aaadc600957753a462c0054",
   "instructionHash": "0abcb2c13294f63cde5109b3d921f59fdde70c33955f3c9cc3a67fab3fd9f90f",
   "kind": "skill",
@@ -783,24 +783,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:09.535Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.525Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Much of the text is procedural and avoids old model habits, but it leans on capitalised emphasis such as STOP and DO NOT and on heavy mandatory gating language."
+        "reason": "It leans on capitalised emphasis such as STOP and Do NOT and on long rule lists typical of older models. Much of the rest is written for current agents."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "The Hermes and OpenCode paragraphs are duplicated and the skill root list repeats numbers 11 and 12. Mode 4 says to skip steps that Step 2 and Step 5 still route through, and Claude Code root rules disagree with the table."
+        "answer": "partly",
+        "reason": "Step numbering repeats 11 and 12 and the Hermes paragraph appears twice. Scope rules conflict, saying never ask a scope question yet selection rule 6 asks which agent is in use."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Large host tables, a long duplicated Hermes passage and a very long shell candidate list take up context that belongs in separate reference files loaded only when needed."
+        "reason": "A huge inline shell script and long host tables fill the context with reference material. The Hermes paragraph is duplicated and much of this could move into separate files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete inputs such as PDF and EPUB files and a search command that a task would match. The extraction and framework synthesis pipeline is a procedure an agent would not reproduce well unaided."
+        "reason": "The description names local formats, MCP search and the hosts, and gives study or apply use cases. It adds a book to skill procedure that an agent would not apply well by default."
       }
     }
   }

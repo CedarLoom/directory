@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.wunderlandmedia.launchworthy._.launchworthy",
@@ -27,11 +27,12 @@
         "supabase",
         "vibe-coding"
       ],
-      "summary": "Launchworthy is a Claude Code skill that performs production readiness audits on web applications by checking their security, operations, and infrastructure. It provides a scored report with specific fixes for identified issues across five key domains.",
-      "fitReason": "This skill provides a structured audit and verification framework that extends the capabilities of the agent in preparing an application for public use.",
+      "summary": "Audits AI-built apps across five domains and produces a scored scorecard with a prioritized punch list and copy-paste fixes for each gap.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a production readiness audit covering code, data, security, deployment and recovery, which the session rules and branch review flows do not cover."
     },
     {
       "id": "gh.supabase.agent-skills.skills.supabase",
@@ -40,7 +41,7 @@
       "owner": "supabase",
       "repo": "agent-skills",
       "score": 74,
-      "stars": 3238,
+      "stars": 3241,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -54,15 +55,17 @@
         "supabase"
       ],
       "summary": "Guides AI agents through any Supabase task, covering products, client libraries, auth and row level security, CLI and MCP use, migrations and troubleshooting. It adds checklists of Supabase specific pitfalls and a rule to verify each fix.",
-      "installs": 390950,
-      "installs24h": 719,
-      "fitReason": "Adds Supabase specific domain guidance on auth, RLS, migrations and logs, which sits beside the general working rules, review flow and session handling.",
+      "installs": 391768,
+      "installs24h": 705,
+      "hotChange24h": 9,
+      "hotRank": 212,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Supabase specific domain guidance on auth, RLS, migrations and logs, which sits beside the general working rules, review flow and session handling."
     },
     {
       "id": "gh.supabase.agent-skills.skills.supabase-postgres-best-practices",
@@ -71,7 +74,7 @@
       "owner": "supabase",
       "repo": "agent-skills",
       "score": 74,
-      "stars": 3238,
+      "stars": 3241,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -85,15 +88,15 @@
         "supabase"
       ],
       "summary": "Postgres guidance from Supabase covering queries, indexes, schema design, migrations, row-level security and connections. Loaded before changing a Postgres database or diagnosing slow queries.",
-      "installs": 520296,
-      "installs24h": 970,
-      "fitReason": "Supplies Postgres domain rules that the plugin's risk classes and review flow can apply to database changes, adding guidance the plugin does not provide itself.",
+      "installs": 521524,
+      "installs24h": 1049,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Supplies Postgres domain rules that the plugin's risk classes and review flow can apply to database changes, adding guidance the plugin does not provide itself."
     }
   ]
 }

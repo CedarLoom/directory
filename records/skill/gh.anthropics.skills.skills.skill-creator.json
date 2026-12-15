@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.anthropics.skills.skills.skill-creator",
   "name": "skill-creator",
   "links": {
@@ -38,7 +38,7 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 24000,
     "sentiment": 0.35,
@@ -67,14 +67,14 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It provides a structured methodology for creating and optimizing the skill definitions that govern agent tasks."
+    "reason": "Shares the skill authoring and improvement theme with CedarLoom's repository setup and audit capabilities, but adds a focus on evaluating and benchmarking skills."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 85.58,
     "parts": [
@@ -181,11 +181,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -195,12 +195,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This tool assists users in designing, developing, testing and refining custom agent skills through iterative feedback and performance benchmarking.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "skill-creator is a skill for creating new skills, improving existing ones, running evals and benchmarks, and tuning skill descriptions for reliable triggering. It walks users through intent, drafting, testing and iteration.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "226351e9358aa49e51ec6396b1ffa7e5e232bff346254f15fc7fbca5a063a855",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "0e074ce9348acc3aff2c2666bed7e3f87001dab3bf35cc208d732c1ed188941c",
   "kind": "skill",
@@ -451,50 +451,26 @@
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text explicitly lists scenarios like creating a skill from scratch or optimizing existing ones."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear, step-by-step workflow for capturing intent, interviewing, and writing skill documentation."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "The document contains structural templates and patterns but lacks complete, real-world examples of functional skills."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It identifies the risks of over-triggering and explicitly prohibits the creation of malicious or deceptive content."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It focuses on guiding the user and managing the development process without requiring excessive permissions."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:59.579Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.049Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "The text leans on all caps and repeated MUST and NEVER, plus an all caps emphasis line about generating the viewer. It also works around undertriggering with pushy wording, which is a habit from older model generations."
+        "answer": "partly",
+        "reason": "It uses dated habits such as all caps shouting and repeated MUST and ALWAYS style emphasis in places. It also contains rigid workarounds like urging the agent to generate a viewer before evaluating outputs."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Some guidance conflicts, such as the claim that the description should hold all when-to-use info while the body repeats trigger advice. The baseline rules also differ between creating and improving a skill."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "no",
+        "reason": "The text is very long and repeats points about the viewer, feedback and assertions across several sections. Large procedural material such as the description optimization steps could sit in separate files."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers like creating a skill, running evals, and optimizing a description, which a task would match. It also supplies specific tooling and a viewer and benchmark procedure the agent would not know on its own."
+        "answer": "partly",
+        "reason": "The description names clear triggers such as creating skills, running evals and optimizing descriptions. Much of the body restates general good practice about writing skills that a capable agent would already apply."
       }
     }
   }

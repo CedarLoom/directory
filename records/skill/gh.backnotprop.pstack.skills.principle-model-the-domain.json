@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-model-the-domain",
   "name": "principle-model-the-domain",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It focuses on code architecture and design patterns rather than the automated workflow, monitoring or GitHub integration handled by the directory capabilities."
+    "reason": "It adds a code design principle for modelling state and branching, which the workflow, review and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill offers a systematic approach to refactoring code by replacing complex branching logic and loose state variables with robust data structures and state machines.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides an agent to encode domain logic in data structures such as state machines, typed models, maps and discriminated unions instead of scattered conditionals, while avoiding needless abstraction.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "2015b4189f1b8128e3110dee169f2d30c4e453498796a628f1d7c9b66c2a0c9c",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "70f9c13d5c364bf3dacb8f8cae20cb78948d1d73a293d80b3b9ceb4cae4a0c1a",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-model-the-domain",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to apply the skill when writing stateful logic or when code branches repeatedly and repeats shape assumptions across files."
+        "reason": "The description states it applies when writing stateful logic or when code branches heavily or repeats shape assumptions across files."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It suggests replacing scattered conditionals with specific patterns like state machines, typed models, discriminated unions and reducers."
+        "answer": "partly",
+        "reason": "It names which structure to prefer for each situation but gives no ordered procedure to follow."
       },
       "examples": {
         "answer": "no",
-        "reason": "It provides general conceptual examples but lacks concrete code blocks showing the transition from poor to improved code structures."
+        "reason": "The text contains no worked examples or sample code."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It advises against forcing these abstractions for simple, local or stable code that does not benefit from added indirection."
+        "reason": "It says not to force the pattern and to keep simple code when the shape is clear and unlikely to grow."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It disables model invocation and relies on applying design principles to existing code without requiring additional tool access."
+        "reason": "The skill requests no tools and only gives design guidance, which fits its task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:18.069Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text is plain guidance with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for past model limits. It reads as written for current models."
+        "reason": "The skill is short and plain with no capitals, repeated MUST rules, role-play preamble or model-generation references. It reads as written for current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, the advice to use structures over branches, and the do not force it caveat all point the same way. Nothing conflicts."
+        "reason": "The advice to encode the domain in data is balanced by the caveat to keep boring code when the shape is clear. The description matches the body."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short with no filler, repetition, or long reference material. Every line states a pattern or a warning sign."
+        "reason": "Every paragraph does distinct work, covering the approach, the structures to prefer, the limit on over-abstraction and a warning sign. Nothing is padded or repeated."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names triggers such as branching and shape assumptions across files, which is useful. The body mostly restates general design advice a model already applies, and disable-model-invocation limits automatic use."
+        "reason": "The description names concrete triggers such as stateful logic and long branching chains that a task would match. The body mostly restates general software design advice an agent already applies."
       }
     }
   }

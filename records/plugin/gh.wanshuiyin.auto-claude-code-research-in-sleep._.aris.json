@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep._.aris",
   "name": "aris",
   "links": {
@@ -15,17 +15,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T06:20:38Z",
+    "pushedAt": "2026-12-15T06:31:35Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.4.28",
       "date": "2026-09-28"
     },
     "archived": false,
-    "headSha": "676f77f0b4bb0d6e76a9188517f550d60fe4b1e6"
+    "headSha": "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76990859?u=47e4174e214fa861d3cbca3df404deb29bbc6117&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -50,17 +50,17 @@
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 6907,
-    "alwaysOnComponents": 89,
+    "alwaysOnComponents": 90,
     "hasComponents": true,
+    "componentWhenShare": 0.92,
+    "componentExampleShare": 0.9,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.93,
-    "componentExampleShare": 0.9
+    "readmeUsage": true
   },
   "flags": [
     "hidden-unicode",
@@ -98,9 +98,9 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
-    "total": 54.21,
+    "total": 54.14,
     "parts": [
       {
         "signal": "stars",
@@ -179,7 +179,7 @@
       },
       {
         "signal": "componentWhenShare",
-        "points": 6.51,
+        "points": 6.44,
         "max": 7
       },
       {
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 12.5,
+      "total": 0,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -219,36 +219,37 @@
     "github"
   ],
   "summary": {
-    "text": "ARIS is a collection of Markdown-based workflows for automating research tasks and experiment management across various artificial intelligence agents. It uses cross-model review loops to oversee autonomous code execution and research project tasks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "ARIS is a set of plain text skills for autonomous machine learning research, covering cross-model review loops, idea discovery and experiment automation. It runs with Claude Code, Codex, OpenClaw or other LLM agents without a framework.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "732c9330d344a612dba54723c3e465595317cc9c8e87c4e681e30a2bed5dd061",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:25:51.082Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.479Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "Files lean on capitalised CRITICAL and MUST labels, repeated Do NOT rules and a role-play reviewer preamble. They also carry round-count and model-generation habits tied to older workflows."
+        "reason": "Files lean on capitalised emphasis such as NEVER, CRITICAL and Do NOT, plus role-play openers like you are a senior ML reviewer. Several prompts demand brutally honest tone, which reads as dated prompting style."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "no",
+        "reason": "The paper improvement loop fixes MAX ROUNDS at 2 yet its typical progression table shows a Round 3. The LLM review loop states its stop rule with or in one place and with and elsewhere."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Large blocks such as the reviewer independence rules, reviewer routing text, output protocols and review tracing are repeated across several files. Long inline prompts are duplicated rather than kept in reference files."
+        "reason": "Several files are very long, with repeated protocol boilerplate, duplicated steps and large inline scripts loaded every time. The paper improvement loop repeats its reviewer prompt and restates whitelist rules many times."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "The three auto review loop skills and the paper improvement loop cover nearly the same review fix recompile cycle. Their descriptions overlap, so the components are not distinct."
+        "reason": "The three auto review loop variants share nearly identical workflows and differ mainly in the API backend. The paper improvement loop also duplicates review and adversarial check steps that other skills already cover."
       }
     }
   },
-  "ratedCommit": "676f77f0b4bb0d6e76a9188517f550d60fe4b1e6",
+  "ratedCommit": "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96",
   "flagLines": [
     {
       "flag": "hidden-html-comment",
@@ -263,7 +264,7 @@
   ],
   "kind": "plugin",
   "components": {
-    "skills": 87,
+    "skills": 88,
     "agents": 1,
     "commands": 1,
     "hooksByEvent": {},
@@ -308,7 +309,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.math-proof",
   "name": "math-proof",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-09-30",
@@ -46,17 +46,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 209,
     "alwaysOnComponents": 5,
     "hasComponents": true,
+    "componentWhenShare": 0,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It introduces specialized multi-agent orchestration and structured logging for mathematical proof generation that fall outside the standard plugin capabilities."
+    "reason": "Shares the fresh sub-agent pattern with the branch review capability but adds a mathematics problem solver that the rest of the list does not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 74.6,
     "parts": [
@@ -194,37 +194,37 @@
     "github"
   ],
   "summary": {
-    "text": "This tool provides two methods for solving complex mathematical problems by either executing a single long reasoning session or running multiple rounds of independent subagents.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Plugin with two skills that attack research-level math problems, either solo in one session or through a multi-agent siege of fresh sub-agent rounds, ending in a self-contained proof write-up.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "360ce92e1cf6e9b489efee308ac70340b5450a1fe99f2994a7941cd06dde5d49",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:32.884Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.472Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The siege files rely on heavy capitals, repeated never and do not rules, and long workarounds for output cut offs. Some of this scaffolding targets weaknesses that current models may no longer have."
+        "reason": "The siege skill uses many MUST-style capital rules, repeated NEVER and extremely long briefs with escalation tactics for models; the worker and judge agents are plainer. Much of the protocol targets engine limits of past generations."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Settings, round rules and agent names mostly agree across the skill and agent files. Overlapping tail rules and the worker descriptions make the whole set hard to keep fully consistent."
+        "reason": "The skill's plan brief, settings and tail rules are intricate and several clauses interact, such as the FLOOR rule and resume logic, with some ambiguity. The solo skill and siege skill also differ on the model's role, though both are consistent in their own scope."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The siege skill is extremely long and repeats the same rules across the protocol and the briefs. Much of this reference material is not split into files that are read only when needed."
+        "reason": "The siege skill is enormous, with heavy repetition of rules across the orchestration, briefs and rules sections. Much long protocol text is loaded into every run rather than kept in files read only when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The two worker agents differ mainly in effort level and round, so they largely duplicate each other. The siege and solo skills both solve one problem and their descriptions overlap."
+        "reason": "The siege and solo skills cover distinct tasks with clear descriptions of when to use each. The judge and deep worker agents overlap heavily with the standard worker, differing mainly in effort setting."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "components": {
@@ -261,7 +261,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

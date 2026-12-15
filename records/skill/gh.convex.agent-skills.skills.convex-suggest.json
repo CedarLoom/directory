@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-suggest",
   "name": "convex-suggest",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-11-30",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds specialized framework knowledge to the agent to optimize database and backend patterns using built-in library components."
+    "reason": "Adds Convex component suggestions that the CedarLoom capabilities do not cover, beside its repository setup and audit work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73,
+    "total": 73.04,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill identifies when user code duplicates existing Convex component patterns and suggests the appropriate replacement after the current task finishes.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Suggests one matching Convex component when a user hand-rolls a pattern it already solves, such as crons, counters, rate limiting or storage. It stays passive, offers a single suggestion after the task, and installs only with the user's consent.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "a66a8b2040f856c753dc521cca68a8359c9282a370c4aaf338de698217e1a7e9",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "5c3c0b473da133aa4fe373243bf152b578feebe3252665dd3c57f0cd4e44a520",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-suggest",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it specifies that it identifies patterns such as cron jobs or search indexing during development."
+        "reason": "The skill names its trigger clearly, a hand-rolled pattern that a Convex component already solves, and says to raise it only after the task."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a clear workflow for observing code, matching patterns, and offering suggestions."
+        "reason": "A numbered workflow runs from passive observation through matching, one offer, install on yes, and dropping the idea on no."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it provides a specific example of how to cite the user code when suggesting a component for shared counters."
+        "answer": "partly",
+        "reason": "It gives one quoted example about a likes counter and a list of pattern-to-component pairs, but no full worked case."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly forbids interrupting tasks, installing without consent, or suggesting more than one item."
+        "reason": "It states limits plainly, including no interruption, one suggestion at a time, no install without consent, and no reaction to unrelated coding questions."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it asks only for permission to observe and offer a suggestion, which is minimal for its function."
+        "reason": "It requests no tool grant of its own and only reads the code in view, with installation happening only after the user agrees."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Relies on capitalised emphasis such as ONE and AFTER and repeated Never rules typical of older prompting. Current models need only a plain statement of the rule."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The description names only some components while the rules list others such as resend and aggregate. It also points to a detector file that is not provided, so the installHint is undefined."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The generated comment and the detector file pointer add little for the agent. The rules section repeats parts of the workflow steps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks like cron jobs and file storage that a task would match. The component mapping gives Convex specific knowledge the agent would not apply by default."
       }
     }
   }

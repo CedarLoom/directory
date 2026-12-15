@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.artifacts",
   "name": "artifacts",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-11-24",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 274,
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 19000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -73,13 +73,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 77.37,
+    "total": 77.44,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 6.9,
         "max": 10
       },
       {
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -189,7 +189,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -216,8 +216,8 @@
     "sourceHash": "2e86c98e613122898008f73855dbec72e59e53f13e718a2037263b9939ee2038",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "instructionHash": "8c499337b5f31565493c124787af2ef7e8d6a26c84453ffd1b98c91c5d26f87f",
   "kind": "skill",
   "frontmatterFields": [
@@ -326,29 +326,29 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/artifacts",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:48:39.289Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.548Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "It points the agent to current docs and generated types rather than old model habits. It uses no capitals-shouting, repeated MUST, role-play preamble or step-by-step crutch."
+        "reason": "Written for current models with retrieval first and no capital letter shouting or repeated MUST rules. It contains no role-play preamble or step-by-step crutches."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "Guidance on module-scope caching, short token TTLs, error handling and creating repositories agrees throughout. The description matches the body's scope."
+        "answer": "partly",
+        "reason": "Rules agree with each other and with the description. The verify section refers to routes the skill never defines, a small loose end."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The docs table and Gotchas are mostly specific and useful. The generic Git concurrency and application caching bullets and the Verify section repeat general practice the agent already knows."
+        "reason": "The docs table and the long gotcha list hold reference detail that could move to a separate file. Most of the content is still needed on every task, so the skill is mostly lean."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like the Artifacts binding, repo tokens and pushing commits from a Worker. The body adds Artifacts-specific steps such as reading the generated binding types and minting a write token before pushing."
+        "reason": "The description names the binding, forking, import and token tasks in words a task would match. The skill adds token TTL handling, get versus info, and error code matching that an agent would not apply by default."
       }
     }
   }

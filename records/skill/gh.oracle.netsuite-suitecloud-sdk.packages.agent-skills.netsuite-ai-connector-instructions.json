@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-ai-connector-instructions",
   "name": "netsuite-ai-connector-instructions",
   "links": {
@@ -14,7 +14,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T21:29:20Z",
+    "pushedAt": "2026-12-15T16:18:36Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "25488efa43523be7dccb9fe6bbefdbd8ae7a5806"
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 61.4,
     "parts": [
@@ -224,7 +224,7 @@
     "sourceHash": "8f5bfb780779c29aff5f78010ec8b765b136a580b439e152171805ca95beda05",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "d0069ddee009765d04e1afbe6ac5dde8b6b263cf",
   "instructionHash": "54e998fdff6b993637ec02a6e44f58e74d76d48e98bcf64f8192f61ba226f249",
   "kind": "skill",
@@ -352,24 +352,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:42.569Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.570Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It opens with a SYSTEM INSTRUCTION block demanding every rule apply with no exceptions and relies on many capitalised ALWAYS and NEVER rules. These are dated habits for current models."
+        "reason": "Relies on capitalised ALWAYS and NEVER rules and a shouted Execute immediately opener typical of older models. The no exceptions style of repeated emphasis is not needed for current models."
       },
       "consistent": {
         "answer": "no",
-        "reason": "It says to show reasoning throughout but also forbids revealing internal deliberation. It also says execute immediately while requiring confirmation before queries and creates."
+        "reason": "Conflicts include the rule to never retry a failed record create against the recovery table that retries once. The number table also maps the same raw value to two different outputs."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long reference tables for record types, navigation paths, number formats and field names repeat across sections and a quick reference. Much of this could sit in separate files read only when needed."
+        "reason": "Large tables of field names, UI paths, URL patterns and schema lists fill the context window with reference material. Much of it could move to separate files that the agent reads only when needed."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The NetSuite specific SuiteQL rules and field names add real value a general agent would miss. The description, however, is broad and does not name concrete task phrasing for when to use it."
+        "reason": "The description names NetSuite and a connector session but gives few task phrases to match. Much of the body restates general accounting and SQL practice, though the tool order and NetSuite specific rules add some value."
       }
     }
   }

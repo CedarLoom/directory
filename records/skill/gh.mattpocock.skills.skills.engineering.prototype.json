@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.mattpocock.skills.skills.engineering.prototype",
   "name": "prototype",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T16:37:47Z",
+    "pushedAt": "2026-12-15T13:20:28Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "665a2d04a818b88e57e5f535f958794134857c25"
+    "headSha": "4cf254eb8ad1036500595515332f8b3030c25cce"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-08-19",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 350000,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
-    "adoption": 29000,
+    "adoption": 30000,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -65,14 +65,13 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It focuses on exploratory design validation rather than the automated workflow, maintenance or repository management tasks handled by the plugin."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 85.5,
     "parts": [
@@ -179,7 +178,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -198,7 +197,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -210,14 +209,12 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill generates experimental throwaway code to verify design logic or interface layouts.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "14f8b069b0c002bad1bff9f1354fd14d768c981fb090bc28e09617f4d7c135b4",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "14f8b069b0c002bad1bff9f1354fd14d768c981fb090bc28e09617f4d7c135b4"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "41bcda41710f21c327730d23e96645691fe5bdca257f3ecdfd63439949fe371c",
   "kind": "skill",
@@ -259,52 +256,26 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It clearly defines the purpose of verifying design questions or logic models."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear procedure for choosing a prototype branch and following set implementation rules."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It includes examples of logic versus interface prototypes and how to structure them."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It describes the throwaway nature and scope limitations of the code produced."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It advises keeping the code simple and avoids suggesting access to production systems or permanent storage."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:59.740Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.506Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural language with no capitals, repeated MUST or NEVER, threats, role-play, or step-by-step crutches. It targets no past model generation."
+        "reason": "The text uses plain instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation limits. It reads as written for current agents."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The two branches are mutually exclusive by question type, and the fallback rule for ambiguity matches the branch definitions. Rules apply cleanly to both branches."
+        "reason": "The branch choice, the routing rule, the persistence default and the capture steps agree with each other and with the description. No step contradicts another."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The body is short and points to separate LOGIC and UI files for branch-specific detail. Each rule is brief and not repeated."
+        "reason": "The text is compact and moves the branch-specific detail into separate files. Each rule is short and adds guidance without filler or repetition."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names clear trigger phrases, but several rules such as throwaway naming and no persistence are general practice. The branch split and capture workflow add some specific value."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as sanity-checking a state model or exploring a UI look. The fallback branch rule and the capture-as-primary-source procedure are specific guidance an agent would not infer alone."
       }
     }
   }

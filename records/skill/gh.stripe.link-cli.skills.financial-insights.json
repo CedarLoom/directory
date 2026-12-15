@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.stripe.link-cli.skills.financial-insights",
   "name": "financial-insights",
   "links": {
@@ -34,7 +34,7 @@
   ],
   "signals": {
     "stars": 950,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 200,
     "sentiment": 0.7,
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds the ability for an agent to query and summarize private financial data for a user."
+    "reason": "Adds reading of linked financial data, which CedarLoom does not cover, and shares only the rule of acting within the owner's own steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -176,7 +176,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -185,12 +185,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -202,16 +202,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "This skill allows agents to retrieve financial data such as transaction history, account balances, and spending patterns from linked accounts.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Reads a user's linked Link financial data, such as transactions, balances, wallet sources and precomputed shopping insights, so agents can answer spending questions. All commands are read-only and do not move money.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "d364136372a666206f4ea041379010062f03686f2fdf6314c048dd92aea8da90",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "1e2d0da6355628f624aaed139217e1f0e5148644",
   "instructionHash": "873455e00b93e3b5093c0425eaf96991d193815c2cd5f3a9f6eafbc0af1efe76",
   "kind": "skill",
@@ -412,50 +413,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific triggers like checking balances or spending to determine when the skill should be invoked."
+        "reason": "the description lists the phrases and questions that trigger it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines the procedures for checking authentication status and performing login or upgrade flows for required permissions."
+        "reason": "it gives an authentication check, a command table and an output format procedure to follow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It provides clear command examples for different user queries and authentication scenarios."
+        "reason": "it maps sample user questions to the specific commands to run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It highlights the read-only nature of the tool and restricts data access to what is necessary for each specific request."
+        "reason": "it states that commands are read-only, require authentication and must not expose sensitive identifiers."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It correctly requests only the Bash command-line interface tools required to interact with the Link service."
+        "answer": "partly",
+        "reason": "it allows all link-cli subcommands and a global npm install, which is broader than a read-only task strictly needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:36.040Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.560Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill has no all caps commands, forced MUST or NEVER wording, threats, role-play preamble or step-by-step crutches. Its rules are stated as plain operational guidance for a current model."
+        "reason": "The text uses plain imperative prose without capitals, repeated MUST rules, role-play or step-by-step crutches. It does not work around weaknesses that current models no longer have."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The upgrade rules for optional insights are reconciled by the purchase-specific carve-out. The four-action default and opt-out paths match across the authentication, error handling and guardrail sections."
+        "answer": "partly",
+        "reason": "The skill says all commands are read-only, yet the login and upgrade flows change session access. The error handling also suggests retrying with a narrower login, which sits awkwardly with the default four-action rule."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "no",
+        "reason": "Privacy, pagination and insight rules are repeated in several sections and the guardrails restate them again. Large tables and JSON examples could move to separate reference files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases like check my balance and how much did I spend. It adds CLI specific procedures for scoped consent, insight status handling and sign and minor-unit rules that an agent would not apply reliably unaided."
+        "reason": "The description lists concrete user phrases that a task would match, such as check my balance and summarize my spending. The Link CLI procedures for scopes, insight status and pagination add tool-specific knowledge an agent would not apply without it."
       }
     }
   }

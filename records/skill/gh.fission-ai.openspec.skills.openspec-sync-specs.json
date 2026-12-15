@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.fission-ai.openspec.skills.openspec-sync-specs",
   "name": "openspec-sync-specs",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:29:14Z",
+    "pushedAt": "2026-12-15T17:01:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "headSha": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
   "itemLastCommit": "2026-12-11",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 77000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 5300,
     "sentiment": 0.9,
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 84.86,
     "parts": [
@@ -224,8 +224,8 @@
     "sourceHash": "05b2681a43165f658a748ff935e2b26da3b7c8f4f0138597689f1d8f85b72833",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c26a9584064f615d520e5589d070adaaaafc78",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
     "files": [
@@ -301,7 +301,7 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-sync-specs",
-    "commit": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
   "review": {
@@ -332,24 +332,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:34.565Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.516Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Uses several capitalised MUST and Never rules plus heavy bold emphasis and stacked Do not warnings, a habit older models needed. Much of the procedure is still written as strict rule lists rather than goals."
+        "reason": "Relies on capitalised emphasis and repeated NEVER and MUST style rules such as ALL of these hold. Much of the rigid rule layering reads as a crutch for older models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Mostly coherent, but the new-capability rules are split between step 4b and step 4d and the REMOVED-only handling reads differently in each. Stop versus continue outcomes for the same case are not always clearly aligned."
+        "reason": "Mostly coherent but the project check says to read JSON even on a non-zero exit while later steps stop on non-zero specs output. Retirement and new spec rules also overlap in places."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Very long, with store-selection boilerplate, detailed retirement conditions, output templates and guardrails that repeat earlier steps. Much of this reference material could sit in separate files read on demand."
+        "reason": "Very long with store handling, project checks and guardrails repeating points already made in the steps. Long format references and an example could sit in a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as openspec sync and opsx sync and a sync without archiving. It encodes OpenSpec-specific merge rules and delta handling that an agent would not apply reliably unaided."
+        "reason": "The description names concrete trigger phrases and a specific merge procedure that the agent would not apply as well unaided. It states when to use it in task terms."
       }
     }
   }

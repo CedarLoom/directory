@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.larksuite.cli.skills.lark-slides",
   "name": "lark-slides",
   "links": {
@@ -74,7 +74,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 92,
     "parts": [
@@ -217,7 +217,7 @@
     "sourceHash": "006be6d1bb6a8572e20e1f0564472c71740508d6422f197f63528a70e707dfc7",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "73ac6063a4d89ef3f71a4e3b1126d7ffa56d19c5479c3a12228567f3d968d8bf",
   "kind": "skill",
@@ -790,23 +790,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:24.449Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.056Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "no",
+        "reason": "Relies on shouted capitals and repeated MUST and CRITICAL markers plus threat style prohibitions typical of older models. It also tells the agent to read the document twice as a crutch."
       },
       "consistent": {
         "answer": "no",
-        "reason": "The design section makes card edge strips optional while the rules forbid edge strips on any page. The rule about whether decorative lines may appear is also stated in conflicting ways."
+        "reason": "Card style allows edge strips while a rule bans edge strips on any page edge. Background guidance also varies between light and dark themes without a clear priority."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The same rules are repeated across the authority list, quick reference and core rules, and long reference content is embedded instead of kept in separate files. This adds a lot of context the agent does not need up front."
+        "reason": "Much of the text repeats the same XML rules across the authority section, quick reference and core rules. Long tables and protocol detail could move to separate reference files read on demand."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as creating slides, reading or editing a page, and slides URLs with a token. It also adds Lark-specific procedures for the slides CLI that an agent would not apply well unaided."
+        "reason": "The description names concrete tasks such as creating decks, reading slides and editing single pages that a request would match. It adds a specific XML and tool workflow the agent would not know otherwise."
       }
     }
   }

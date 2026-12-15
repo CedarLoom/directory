@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.backgwa.agentic-structure.plugins",
@@ -10,7 +10,7 @@
       "score": 55,
       "stars": 3,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-01-06T01:58:04Z",
       "archived": true,
@@ -23,89 +23,12 @@
         "vibe-coding",
         "workflow"
       ],
-      "summary": "This plugin implements a prompting framework designed to facilitate collaboration between human users and agents during programming tasks.",
-      "fitReason": "It focuses on structured communication and feedback cycles to improve agent performance during coding sessions.",
+      "summary": "A plugin that provides a collaboration-first prompting framework, so the agent and the user exchange feedback to make programming work more efficient.",
       "agents": [
-        "claude-code"
-      ]
-    },
-    {
-      "id": "gh.egonex-ai.understand-anything",
-      "kind": "plugin",
-      "name": "understand-anything",
-      "owner": "Egonex-AI",
-      "repo": "Understand-Anything",
-      "score": 67.5,
-      "stars": 96402,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:53:50Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "antigravity-skills",
-        "business-knowledge",
         "claude-code",
-        "claude-skills",
-        "codebase-analysis",
-        "codex",
-        "codex-skills",
-        "developer-tools-ai-agent",
-        "gemini-cli-skills",
-        "karpathy-llm-wiki",
-        "knowledge-base",
-        "knowledge-graph",
-        "memory",
-        "opencode-skills",
-        "pi-agent",
-        "understandcode",
-        "vibe-coding"
+        "copilot-cli"
       ],
-      "summary": "Understand Anything creates an interactive knowledge graph from codebases and documentation to help users visualize project structure and dependencies.",
-      "fitReason": "It adds a visual exploration tool and mapping capabilities that assist with understanding large systems beyond standard agent workflows.",
-      "agents": [
-        "claude-code"
-      ]
-    },
-    {
-      "id": "gh.egonex-ai.understand-anything.understand-anything-plugin",
-      "kind": "plugin",
-      "name": "understand-anything",
-      "owner": "Egonex-AI",
-      "repo": "Understand-Anything",
-      "score": 66.43,
-      "stars": 96402,
-      "licenseClass": "permissive",
-      "fit": "may-conflict",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:53:50Z",
-      "archived": false,
-      "flagCount": 1,
-      "tags": [
-        "antigravity-skills",
-        "business-knowledge",
-        "claude-code",
-        "claude-skills",
-        "codebase-analysis",
-        "codex",
-        "codex-skills",
-        "developer-tools-ai-agent",
-        "gemini-cli-skills",
-        "karpathy-llm-wiki",
-        "knowledge-base",
-        "knowledge-graph",
-        "memory",
-        "opencode-skills",
-        "pi-agent",
-        "understandcode",
-        "vibe-coding"
-      ],
-      "summary": "This tool converts source code into an interactive knowledge graph for exploration and query purposes. It allows users to visualize and search through complex project structures.",
-      "fitReason": "Hooks that always run on SessionStart.",
-      "agents": [
-        "claude-code"
-      ]
+      "fitReason": "It shares CedarLoom's session rules and its habit of asking the owner questions, and adds a stronger focus on the feedback loop between user and agent."
     },
     {
       "id": "gh.ericjujianzou.rederive._.rederive",
@@ -114,7 +37,7 @@
       "owner": "EricJujianZou",
       "repo": "rederive",
       "score": 84.63,
-      "stars": 2569,
+      "stars": 2592,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -136,11 +59,12 @@
         "technical-interview",
         "vibe-coding"
       ],
-      "summary": "Rederive is a skill that guides users to understand a codebase by asking them to solve design problems from first principles.",
-      "fitReason": "It adds a learning tool that prompts the user to derive architectural decisions through a series of guided questions.",
+      "summary": "rederive is a skill that asks you how you would build each part of a repo, so you work out its design decisions yourself. It also works on open source repos you want to learn, and it keeps its notes out of your commits.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares the idea of reading code and its history, but adds a question-led learning flow that the plugin does not offer."
     },
     {
       "id": "gh.haydenschmitty.floorplan._.floorplan",
@@ -149,9 +73,9 @@
       "owner": "haydenschmitty",
       "repo": "floorplan",
       "score": 66.67,
-      "stars": 8250,
+      "stars": 8335,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-16T16:57:59Z",
       "archived": false,
@@ -170,12 +94,93 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "Floorplan generates an interactive, plain English map of a codebase to visualize file connections, web requests, and component structures.",
-      "fitReason": "It provides a visual overview of application architecture and recent changes to help developers understand and verify their codebase.",
+      "summary": "Floorplan is a plugin for Claude Code and Codex that reads your codebase and draws an interactive, plain-English map of its parts, files, connections and web requests. It also offers a health check for common security mistakes, a view of recent AI changes and blueprints for planned apps.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the Health check idea with the security alert and checks parts of the CedarLoom Directory plugin, but its main job is mapping and diagrams, which CedarLoom does not cover."
+    },
+    {
+      "id": "gh.knowifylab.understand-anything",
+      "kind": "plugin",
+      "name": "understand-anything",
+      "owner": "KnowifyLab",
+      "repo": "Understand-Anything",
+      "score": 67.5,
+      "stars": 96552,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:27:13Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent",
+        "gemini-cli-skills",
+        "karpathy-llm-wiki",
+        "knowledge-base",
+        "knowledge-graph",
+        "memory",
+        "opencode-skills",
+        "pi-agent",
+        "understandcode",
+        "vibe-coding"
+      ],
+      "summary": "Understand Anything is a plugin that turns a codebase, knowledge base or docs into an interactive knowledge graph. It lets you explore, search and ask questions about files, functions and dependencies, with a dashboard for business logic and guided tours.",
+      "agents": [
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the multi-agent codebase analysis and dashboard side of CedarLoom's reading and setup work, but adds visual graph exploration, knowledge base analysis and diff impact views that CedarLoom does not cover."
+    },
+    {
+      "id": "gh.knowifylab.understand-anything.understand-anything-plugin",
+      "kind": "plugin",
+      "name": "understand-anything",
+      "owner": "KnowifyLab",
+      "repo": "Understand-Anything",
+      "score": 66.01,
+      "stars": 96552,
+      "licenseClass": "permissive",
+      "fit": "may-conflict",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:27:13Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent",
+        "gemini-cli-skills",
+        "karpathy-llm-wiki",
+        "knowledge-base",
+        "knowledge-graph",
+        "memory",
+        "opencode-skills",
+        "pi-agent",
+        "understandcode",
+        "vibe-coding"
+      ],
+      "summary": "Turns any code into an interactive knowledge graph that you can explore, search and ask questions about, across several coding agents including Claude Code, Codex, Cursor and Gemini CLI.",
+      "agents": [
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.mhfed.vn-law-check.plugins.vn-law-check",
@@ -210,11 +215,12 @@
         "vietnam",
         "vietnam-law"
       ],
-      "summary": "This skill audits website or mobile application code against current Vietnamese legal requirements regarding data privacy and digital commerce.",
-      "fitReason": "This tool adds specialized regulatory compliance checking and risk assessment for local Vietnamese laws which are not covered by standard automated project management.",
+      "summary": "vn-law-check is a skill for preliminary legal review of websites and mobile apps against Vietnamese rules on personal data, e-commerce, cyber security and AI transparency. It reads site code and text and reports findings by risk level, citing each legal document.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a legal compliance review for websites and apps, a topic the plugin does not cover, and its findings could feed the branch review flow."
     },
     {
       "id": "gh.nexu-io.open-design.plugins.open-design",
@@ -223,11 +229,11 @@
       "owner": "nexu-io",
       "repo": "open-design",
       "score": 77.6,
-      "stars": 112235,
+      "stars": 112349,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:05:01Z",
+      "pushedAt": "2026-12-15T18:05:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -252,11 +258,12 @@
         "ui-generator",
         "vibe-coding"
       ],
-      "summary": "This plugin provides a shared workspace for teams to build digital projects and visual media using artificial intelligence.",
-      "fitReason": "It adds a collaborative environment for design tasks that falls outside the maintenance and automation capabilities of CedarLoom.",
+      "summary": "Open Design is a local-first, open source workspace where a team and AI agents create motion, prototypes, websites, apps, dashboards, presentations, images and videos, then share work, exchange feedback and iterate together.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds a design workspace for visual and media work with agents, beside CedarLoom's build, review and repository flows rather than repeating them."
     },
     {
       "id": "gh.wunderlandmedia.launchworthy._.launchworthy",
@@ -284,11 +291,12 @@
         "supabase",
         "vibe-coding"
       ],
-      "summary": "Launchworthy is a Claude Code skill that performs production readiness audits on web applications by checking their security, operations, and infrastructure. It provides a scored report with specific fixes for identified issues across five key domains.",
-      "fitReason": "This skill provides a structured audit and verification framework that extends the capabilities of the agent in preparing an application for public use.",
+      "summary": "Audits AI-built apps across five domains and produces a scored scorecard with a prioritized punch list and copy-paste fixes for each gap.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a production readiness audit covering code, data, security, deployment and recovery, which the session rules and branch review flows do not cover."
     },
     {
       "id": "gh.xiaobei930.cc-best._.cc-best",
@@ -327,10 +335,11 @@
         "workflow-automation"
       ],
       "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.zarazhangrui.frontend-slides.plugins.frontend-slides",
@@ -339,7 +348,7 @@
       "owner": "zarazhangrui",
       "repo": "frontend-slides",
       "score": 85,
-      "stars": 34489,
+      "stars": 34557,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -358,179 +367,12 @@
         "slides",
         "vibe-coding"
       ],
-      "summary": "This plugin enables the generation of web based slide presentations through the use of frontend development skills.",
-      "fitReason": "It provides a tool for creating visual presentation content that is distinct from the core repository and agent management functions of the directory.",
+      "summary": "Builds presentation slides as web pages using a coding agent's frontend skills, producing styled slides that can be opened in a browser.",
       "agents": [
-        "claude-code"
-      ]
-    },
-    {
-      "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand",
-      "kind": "skill",
-      "name": "understand",
-      "owner": "Egonex-AI",
-      "repo": "Understand-Anything",
-      "score": 64.94,
-      "stars": 96402,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:53:50Z",
-      "archived": false,
-      "flagCount": 1,
-      "tags": [
-        "antigravity-skills",
-        "business-knowledge",
         "claude-code",
-        "claude-skills",
-        "codebase-analysis",
-        "codex",
-        "codex-skills",
-        "developer-tools-ai-agent",
-        "gemini-cli-skills",
-        "karpathy-llm-wiki",
-        "knowledge-base",
-        "knowledge-graph",
-        "memory",
-        "opencode-skills",
-        "pi-agent",
-        "understandcode",
-        "vibe-coding"
+        "copilot-cli"
       ],
-      "summary": "Analyzes a codebase and builds an interactive knowledge graph of its architecture, components and relationships, with options for full rebuilds, automatic updates and output in several languages.",
-      "fitReason": "Adds codebase mapping that none of the listed capabilities provides, while the Directory items cover workflow and repository upkeep.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand-chat",
-      "kind": "skill",
-      "name": "understand-chat",
-      "owner": "Egonex-AI",
-      "repo": "Understand-Anything",
-      "score": 80.67,
-      "stars": 96402,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:53:50Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "antigravity-skills",
-        "business-knowledge",
-        "claude-code",
-        "claude-skills",
-        "codebase-analysis",
-        "codex",
-        "codex-skills",
-        "developer-tools-ai-agent",
-        "gemini-cli-skills",
-        "karpathy-llm-wiki",
-        "knowledge-base",
-        "knowledge-graph",
-        "memory",
-        "opencode-skills",
-        "pi-agent",
-        "understandcode",
-        "vibe-coding"
-      ],
-      "summary": "Answers questions about a codebase by searching a previously built knowledge graph and reading only the matching nodes and their connections. It also warns when the graph may be out of date compared with recent project changes.",
-      "fitReason": "Answers code questions from a prebuilt knowledge graph, a function none of the listed capabilities provides, though it checks graph freshness against Git changes.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand-dashboard",
-      "kind": "skill",
-      "name": "understand-dashboard",
-      "owner": "Egonex-AI",
-      "repo": "Understand-Anything",
-      "score": 80.17,
-      "stars": 96402,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:53:50Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "antigravity-skills",
-        "business-knowledge",
-        "claude-code",
-        "claude-skills",
-        "codebase-analysis",
-        "codex",
-        "codex-skills",
-        "developer-tools-ai-agent",
-        "gemini-cli-skills",
-        "karpathy-llm-wiki",
-        "knowledge-base",
-        "knowledge-graph",
-        "memory",
-        "opencode-skills",
-        "pi-agent",
-        "understandcode",
-        "vibe-coding"
-      ],
-      "summary": "Launches an interactive web dashboard that visualizes the knowledge graph of the current project or a given project path. It runs a prebuilt viewer for the installed plugin version, or falls back to building and starting a local dev server, then reports a tokenized local URL.",
-      "fitReason": "Adds a visual dashboard of the knowledge graph, which none of the session, review, repository or maintenance capabilities provide.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand-diff",
-      "kind": "skill",
-      "name": "understand-diff",
-      "owner": "Egonex-AI",
-      "repo": "Understand-Anything",
-      "score": 83.61,
-      "stars": 96402,
-      "licenseClass": "permissive",
-      "fit": "overlaps",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:53:50Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "antigravity-skills",
-        "business-knowledge",
-        "claude-code",
-        "claude-skills",
-        "codebase-analysis",
-        "codex",
-        "codex-skills",
-        "developer-tools-ai-agent",
-        "gemini-cli-skills",
-        "karpathy-llm-wiki",
-        "knowledge-base",
-        "knowledge-graph",
-        "memory",
-        "opencode-skills",
-        "pi-agent",
-        "understandcode",
-        "vibe-coding"
-      ],
-      "summary": "Analyzes git diffs or pull requests against a project's knowledge graph to show changed and affected components, layers and risks, then writes a diff overlay file for the dashboard.",
-      "fitReason": "Shares the change review and risk classification idea with the diff review and risk tiers in CedarLoom, but works from a generated code graph rather than running a build, review and fix flow.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
+      "fitReason": "Adds web slide-deck creation, a task none of CedarLoom's workflow, review, repository setup and maintenance capabilities covers."
     },
     {
       "id": "gh.ericjujianzou.rederive.skills.rederive",
@@ -539,7 +381,7 @@
       "owner": "EricJujianZou",
       "repo": "rederive",
       "score": 84.33,
-      "stars": 2569,
+      "stars": 2592,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -562,13 +404,13 @@
         "vibe-coding"
       ],
       "summary": "Teaches a codebase by having the user re-derive its design decisions through Socratic questions instead of receiving explanations. Works on your own repo or an open source repo given as a local path or git URL.",
-      "fitReason": "It adds a learning flow for understanding a codebase, which sits beside the audit and maintenance capabilities rather than repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a learning flow for understanding a codebase, which sits beside the audit and maintenance capabilities rather than repeating them."
     },
     {
       "id": "gh.erkamyaman.unslop-anything.skills.unslop-anything",
@@ -576,12 +418,12 @@
       "name": "unslop-anything",
       "owner": "erkamyaman",
       "repo": "unslop-anything",
-      "score": 79.27,
-      "stars": 3889,
+      "score": 79.42,
+      "stars": 3949,
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:30:25Z",
+      "pushedAt": "2026-12-14T20:48:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -607,6 +449,8 @@
         "vibe-coding"
       ],
       "summary": "Finds and fixes AI-generated or template-looking UI and UX in mobile and web apps, with review, treat, style, scan, chart and follow-up commands.",
+      "hotChange24h": 4,
+      "hotRank": 424,
       "agents": [
         "claude-code",
         "codex",
@@ -621,7 +465,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 73.35,
-      "stars": 1696,
+      "stars": 1697,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -642,13 +486,13 @@
         "vibe-coding"
       ],
       "summary": "Guides a collaborative dialogue that turns a rough idea into a written design spec before any code is written. It asks one question at a time, proposes options, and waits for the owner's approval before moving on to implementation.",
-      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests."
     },
     {
       "id": "gh.feiskyer.claude-code-settings.skills.codex-skill",
@@ -657,7 +501,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 66.09,
-      "stars": 1696,
+      "stars": 1697,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -678,13 +522,13 @@
         "vibe-coding"
       ],
       "summary": "codex-skill delegates coding, code review and plan review to the OpenAI Codex CLI in non-interactive mode, choosing a sandbox level for each run. It keeps reviews advisory and asks the user before applying fixes.",
-      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions."
     },
     {
       "id": "gh.haydenschmitty.floorplan.skills.floorplan",
@@ -692,8 +536,8 @@
       "name": "floorplan",
       "owner": "haydenschmitty",
       "repo": "floorplan",
-      "score": 55.07,
-      "stars": 8250,
+      "score": 55.1,
+      "stars": 8335,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -715,13 +559,181 @@
         "vibe-coding"
       ],
       "summary": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
-      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them."
+    },
+    {
+      "id": "gh.knowifylab.understand-anything.understand-anything-plugin.skills.understand",
+      "kind": "skill",
+      "name": "understand",
+      "owner": "KnowifyLab",
+      "repo": "Understand-Anything",
+      "score": 64.83,
+      "stars": 96552,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:27:13Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent",
+        "gemini-cli-skills",
+        "karpathy-llm-wiki",
+        "knowledge-base",
+        "knowledge-graph",
+        "memory",
+        "opencode-skills",
+        "pi-agent",
+        "understandcode",
+        "vibe-coding"
+      ],
+      "summary": "Analyzes a codebase to build a knowledge graph of its architecture, components and relationships, saved as a JSON file that powers an interactive dashboard, with options for full rebuilds, auto updates and language choice.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Builds a code structure map beside the session rules, change workflow and watcher, which do not map how the code fits together."
+    },
+    {
+      "id": "gh.knowifylab.understand-anything.understand-anything-plugin.skills.understand-chat",
+      "kind": "skill",
+      "name": "understand-chat",
+      "owner": "KnowifyLab",
+      "repo": "Understand-Anything",
+      "score": 80.67,
+      "stars": 96552,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:27:13Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent",
+        "gemini-cli-skills",
+        "karpathy-llm-wiki",
+        "knowledge-base",
+        "knowledge-graph",
+        "memory",
+        "opencode-skills",
+        "pi-agent",
+        "understandcode",
+        "vibe-coding"
+      ],
+      "summary": "This skill answers questions about a codebase by searching its saved knowledge graph for matching components, their connections and layers. It warns when project files have changed since the graph was built and suggests a refresh.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds codebase question answering from a knowledge graph, which none of the listed capabilities cover, though it shares the habit of checking project state before acting."
+    },
+    {
+      "id": "gh.knowifylab.understand-anything.understand-anything-plugin.skills.understand-dashboard",
+      "kind": "skill",
+      "name": "understand-dashboard",
+      "owner": "KnowifyLab",
+      "repo": "Understand-Anything",
+      "score": 70.19,
+      "stars": 96552,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:27:13Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent",
+        "gemini-cli-skills",
+        "karpathy-llm-wiki",
+        "knowledge-base",
+        "knowledge-graph",
+        "memory",
+        "opencode-skills",
+        "pi-agent",
+        "understandcode",
+        "vibe-coding"
+      ],
+      "summary": "Launches a local web dashboard that visualizes a project's knowledge graph, trying a prebuilt viewer first and falling back to a local build.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a browser view of a project's knowledge graph, which none of the listed capabilities provides, while sharing the same plugin install."
+    },
+    {
+      "id": "gh.knowifylab.understand-anything.understand-anything-plugin.skills.understand-diff",
+      "kind": "skill",
+      "name": "understand-diff",
+      "owner": "KnowifyLab",
+      "repo": "Understand-Anything",
+      "score": 83.64,
+      "stars": 96552,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T20:27:13Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent",
+        "gemini-cli-skills",
+        "karpathy-llm-wiki",
+        "knowledge-base",
+        "knowledge-graph",
+        "memory",
+        "opencode-skills",
+        "pi-agent",
+        "understandcode",
+        "vibe-coding"
+      ],
+      "summary": "Analyzes git diffs or pull requests against a project knowledge graph to list changed and affected components, affected layers and risks, then writes a diff overlay for the dashboard.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the diff review and change risk assessment of CedarLoom, but adds a knowledge graph lookup of affected components and architectural layers."
     },
     {
       "id": "gh.nexu-io.open-design._2eclaude.skills.od-contribute",
@@ -730,11 +742,11 @@
       "owner": "nexu-io",
       "repo": "open-design",
       "score": 67.54,
-      "stars": 112235,
+      "stars": 112349,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:05:01Z",
+      "pushedAt": "2026-12-15T18:05:23Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -760,13 +772,13 @@
         "vibe-coding"
       ],
       "summary": "Guides a non-coder through a one-click contribution to the OpenDesign project, validating a Skill, Design System, translation, docs fix or bug report and then opening a GitHub pull request or issue.",
-      "fitReason": "Opens a GitHub pull request or issue for a contribution, which matches CedarLoom's pull request handling, while adding type-specific validators for users without coding background.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Opens a GitHub pull request or issue for a contribution, which matches CedarLoom's pull request handling, while adding type-specific validators for users without coding background."
     },
     {
       "id": "gh.nexu-io.open-design.skills.8-bit-orbit-video-template",
@@ -775,11 +787,11 @@
       "owner": "nexu-io",
       "repo": "open-design",
       "score": 84.63,
-      "stars": 112235,
+      "stars": 112349,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:05:01Z",
+      "pushedAt": "2026-12-15T18:05:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -805,13 +817,13 @@
         "vibe-coding"
       ],
       "summary": "Template skill that builds a retro 8-bit pixel style Hyperframes video deck as one self-contained HTML file with three scenes and a three-second limit per scene. It also ships a default showcase and a checklist to validate the output.",
-      "fitReason": "The skill is a video template, which none of the listed capabilities provide, so it adds a new output type beside the Directory's workflow, review and repository tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The skill is a video template, which none of the listed capabilities provide, so it adds a new output type beside the Directory's workflow, review and repository tools."
     },
     {
       "id": "gh.nexu-io.open-design.skills.ad-creative",
@@ -819,12 +831,12 @@
       "name": "ad-creative",
       "owner": "nexu-io",
       "repo": "open-design",
-      "score": 72.05,
-      "stars": 112235,
+      "score": 72.09,
+      "stars": 112349,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:05:01Z",
+      "pushedAt": "2026-12-15T18:05:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -850,13 +862,13 @@
         "vibe-coding"
       ],
       "summary": "Generates and iterates ad creative such as headlines, descriptions and primary text for paid social and search ads. It is a catalogue entry that points to an upstream marketing skills bundle for the full workflow.",
-      "fitReason": "It shares no capability with the CedarLoom development workflow and adds marketing copy generation beside it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the CedarLoom development workflow and adds marketing copy generation beside it."
     },
     {
       "id": "gh.nexu-io.open-design.skills.after-hours-editorial-template",
@@ -865,11 +877,11 @@
       "owner": "nexu-io",
       "repo": "open-design",
       "score": 84.55,
-      "stars": 112235,
+      "stars": 112349,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:05:01Z",
+      "pushedAt": "2026-12-15T18:05:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -895,13 +907,13 @@
         "vibe-coding"
       ],
       "summary": "After Hours Editorial Template is a skill that produces a self-contained dark luxury HTML motion artifact with three short cinematic pages, serif typography and chapter transitions. It follows a checklist before output.",
-      "fitReason": "It adds a creative design template for motion pages, which the Directory's workflow, review and repository tools do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a creative design template for motion pages, which the Directory's workflow, review and repository tools do not cover."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.agent-browser",
@@ -910,11 +922,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 70.82,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -940,13 +952,13 @@
         "vibe-coding"
       ],
       "summary": "Browser automation skill that drives a command line browser to open pages, fill forms, click elements, take screenshots and extract page data.",
-      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
@@ -955,11 +967,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 77.01,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -985,13 +997,13 @@
         "vibe-coding"
       ],
       "summary": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
-      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide."
     },
     {
       "id": "gh.zarazhangrui.frontend-slides.plugins.frontend-slides.skills.frontend-slides",
@@ -1000,7 +1012,7 @@
       "owner": "zarazhangrui",
       "repo": "frontend-slides",
       "score": 82.3,
-      "stars": 34489,
+      "stars": 34557,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1020,13 +1032,13 @@
         "vibe-coding"
       ],
       "summary": "Creates animation-rich HTML presentations from scratch or from PowerPoint files, using a fixed 16 by 9 stage and visual previews to help users find a style. Each deck is a single browser-ready file with inline CSS and JavaScript.",
-      "fitReason": "It adds a slide-building skill, which none of the listed workflow, review, repository or maintenance capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a slide-building skill, which none of the listed workflow, review, repository or maintenance capabilities cover."
     }
   ]
 }

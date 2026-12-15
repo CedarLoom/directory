@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.anthropics.skills.skills.xlsx",
   "name": "xlsx",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 24000,
     "sentiment": 0.35,
@@ -74,7 +74,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -181,11 +181,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -218,7 +218,7 @@
     "sourceHash": "7c06c207120ac86168e977afb6c60478e75e91282cce0aa13c541be651947799",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "2fecb84f1a3c660058247a016d43a3ca2b5beb5d7ee6710f6ec83905dc600781",
   "kind": "skill",
@@ -350,23 +350,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:32:04.275Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.509Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written as plain procedure for current models. It still leans on heavy bold warnings and capitalised NEVER and Do NOT emphasis that current models do not need."
+        "answer": "yes",
+        "reason": "Written for current tooling with plain imperative steps and no capitalised rules, role-play or step-by-step crutches. Its function and recalc warnings address real library limits rather than old model habits."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "Rules agree with each other, including the recalc exception for functions LibreOffice cannot evaluate. The description matches the body, though the body centres on workbooks and says little about plain csv conversion."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow is useful, but the long function lists, colour codes and gotcha catalogue could move to a separate reference file. Some of this material is only needed for particular tasks."
+        "reason": "The file is long and dense, with a full financial model colour guide and many chart and openpyxl edge cases that could sit in separate reference files. Core rules on recalculation and formula choice do earn their place."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as xlsx csv and tsv files, cleaning messy tabular data, and format conversion. The body adds tool specific knowledge such as recalc behaviour and LibreOffice limits that an agent would not apply unaided."
+        "reason": "The description lists many concrete trigger phrases and exclusions a task would match. The body adds non-obvious know-how such as the recalc workflow and prefix rules that an agent would not apply unprompted."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel.next_2ejs.skills.next-cache-components-adoption",
   "name": "next-cache-components-adoption",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:21:15Z",
+    "pushedAt": "2026-12-15T21:57:49Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.1",
-      "date": "2026-12-10"
+      "tag": "v16.5.2",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "5de43cc0db275f11c57d0e154ae3ebd6f350c94f"
+    "headSha": "e9070165fcb602f19f7307a4c648bae850a8c1ce"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-09",
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74.56,
     "parts": [
@@ -196,11 +196,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -222,7 +222,8 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
     "text": "Guides adoption of Cache Components in a Next app, sequencing the work and clearing the routes that block the build. It covers the codemod, the choice to opt routes out or fix them in place, and a dev loop checked in a browser.",
@@ -231,8 +232,8 @@
     "sourceHash": "398083ddc0f6ace5d8437714a1f9c792341beace46df635dddd2315d419a371d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5de43cc0db275f11c57d0e154ae3ebd6f350c94f",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "e9070165fcb602f19f7307a4c648bae850a8c1ce",
   "instructionHash": "42778498884ff65e9bb7408dec8065f50b2a8383b4ffa9c29eb395032cf7ff5a",
   "kind": "skill",
   "frontmatterFields": [
@@ -371,7 +372,7 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-cache-components-adoption",
-    "commit": "5de43cc0db275f11c57d0e154ae3ebd6f350c94f"
+    "commit": "e9070165fcb602f19f7307a4c648bae850a8c1ce"
   },
   "flagLines": [
     {
@@ -408,24 +409,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:32:32.061Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.510Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "Written in plain imperative prose without capitals, repeated MUST or NEVER, threats, or role-play preambles. It names no past model generations and adds no step by step scaffolding."
+        "answer": "partly",
+        "reason": "The skill is written for current models but leans on heavy scaffolding with repeated absolute rules such as Never and Don't plus long mandated checklists. Those habits add weight without helping a capable model."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Mostly coherent, but the step 3 rule to check in after every feature conflicts with the later rule letting trivial features skip the check-in. The install guidance also says to install before starting yet only with user consent."
+        "reason": "Step 3 asks for a check-in after every feature, while another rule lets trivial features skip it. The install rules also clash, since next-dev-loop is to be installed before the loop yet only with consent."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long inline material repeats the build and browser checks across several sections. The route glyph discussion and the four verification tiers could move to a separate file read on demand."
+        "reason": "The text is very long and restates the same loop, verification and check-in rules across several sections. Much of this detail could move into separate reference files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as the cacheComponents flag and the codemod name. The body adds specific ordering rules, like removing opt-outs top-down, that an agent would not apply unprompted."
+        "reason": "The description names concrete triggers such as enable, migrate, the cacheComponents flag and the codemod that a task would match. The body adds a sequenced procedure and specific pitfalls that an agent would not apply as well unaided."
       }
     }
   }

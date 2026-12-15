@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.dryforge-ai.dryforge-plugin.claude",
   "name": "dryforge",
   "links": {
@@ -42,7 +42,7 @@
   ],
   "signals": {
     "stars": 450,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 41,
     "sentiment": 0.5,
@@ -50,17 +50,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 0,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -86,14 +86,14 @@
     "spec-driven-development"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It provides a harness for autonomous agent tasks that works alongside existing project management and flow control plugins."
+    "reason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 80.54,
     "parts": [
@@ -189,7 +189,7 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -204,7 +204,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -214,32 +214,33 @@
     "github"
   ],
   "summary": {
-    "text": "Dryforge is a framework that helps autonomous agents move from defined goals to completed tasks by providing a structured execution environment. It manages the transition from project planning to active development.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "5d212ca10eeda21fa844c4a7dc57ddb42ccdfbfc4439e42f543565c3f07deabf",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:07.111Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.492Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "The files are full of capitalized emphasis, repeated MUST and NEVER rules and heavy reward-hacking warnings typical of older model eras. Current models need far less of this shouting."
+        "answer": "partly",
+        "reason": "The files use many capitals and repeated emphasis such as MUST, NEVER and bold warnings, plus a reward-hacking framing that suits older models. Some of these habits remain useful, so the files are only partly written for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The three skills mostly fit together, but some rules are worded differently across files, such as subagent dispatch limits in go versus ready and migration. That overlap leaves room for conflicting readings."
+        "reason": "The ready skill says the 3-doc gate is silent insurance and the final review exists, yet go says review findings are execution failures. Ready also says the foundation is written at SPEC while HANDOFF assembles it, which is a loose fit with the first-cycle rules."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Each file repeats the language rule and the silent-narration rule at length, and the completion gate restates earlier principles. Much of the text is filler that uses context without adding new guidance."
+        "reason": "The files are very long and repeat the same rules about silence, language, and internal tokens across all three skills. Much of the text is filler and repetition that would crowd the context window."
       },
       "distinctComponents": {
-        "answer": "yes"
+        "answer": "partly",
+        "reason": "The three skills cover distinct stages, ready for intent, go for execution and migration for existing projects. Ready and migration both carry elicitation and harness-writing machinery, so some overlap remains."
       }
     }
   },
@@ -275,7 +276,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

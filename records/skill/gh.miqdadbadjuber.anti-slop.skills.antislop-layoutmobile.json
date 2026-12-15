@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-layoutmobile",
   "name": "antislop-layoutmobile",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 12000,
+    "installs": 13000,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 2
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "it adds a specialized set of responsive design constraints and evaluation criteria to existing agent coding rules."
+    "reason": "It adds mobile layout depth to the core antislop rules and its own checklist, while the Directory's session, workflow and GitHub capabilities stay separate."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 77.56,
+    "total": 77.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.29,
+        "points": 6.4,
         "max": 10
       },
       {
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -209,7 +209,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -219,13 +219,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides rules and checklists to ensure web layouts reflow correctly across screen sizes, preventing desktop-only designs on mobile devices.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Mobile layout skill for the antislop rules that checks whether responsive designs reflow from phone to desktop, covering breakpoints, scale, grids, overflow and tap targets. It loads alongside the core file and flags layouts that merely shrink the desktop view.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f0fe7c0a3035ad6a3a8fc664966e0041c343bf06a185532133aff4bf75de6663",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "4b0111011b9e6ccd5c24b304182e6af36d37465960dc5448beae913f449212e4",
   "kind": "skill",
@@ -278,51 +278,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it specifies that this skill should be loaded whenever the task involves mobile or responsive layout work."
+        "reason": "the skill states that it loads for mobile or responsive layout work alongside the core file."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it outlines a structured approach to identifying common layout errors and defines corrective patterns for each case."
+        "answer": "partly",
+        "reason": "each pattern gives a tell, a why and a fix, and it sets a viewport-narrowing test, but it has no full step-by-step procedure."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it provides numerous examples of poor responsive design patterns paired with clear instructions on how to improve them."
+        "answer": "partly",
+        "reason": "it names concrete patterns and CSS units such as clamp and dvh, but gives few worked examples in the text shown."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it explicitly mentions that the skill is part of a broader system and should be read alongside the core instructions."
+        "answer": "partly",
+        "reason": "it says it is a supplement to the core Delivery Gate and cites core rules, but the shown text does not state its own limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the requested tools are restricted to reading and editing files necessary for layout implementation and refactoring."
+        "reason": "it asks for read, write, edit, file search and content search tools, which fit reviewing and fixing layout code."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:11.431Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.537Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses calm, reasoned guidance with no capitals shouting, threats, role-play preambles or model-generation caveats. Its rules are stated as design concerns rather than dated workarounds."
+        "reason": "Written in plain modern terms with no shouted rules, role play or model generation limits. Rules are stated with reasons and concrete checks."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The entries, the three-state breakpoint advice and the checklist agree with each other and with the description. No rule contradicts another."
+        "reason": "The rules, steps and checklist agree with each other and with the description. Breakpoint, sizing and tap target guidance do not conflict."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The checklist restates the Tell and Fix points from the entries, and the long catalogue of patterns could be split into a reference file. Some of the length is repetition rather than needed guidance."
+        "reason": "Much of the length is repeated Tell Why Fix scaffolding and a checklist that restates earlier rules. Some reference detail could move to a separate file."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names layout reflow, grids, overflow and tap targets, which a matching task would contain. Much of the content is still general responsive design practice that a capable agent would largely apply anyway."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as grids, overflow and tap targets. The file gives specific reflow states, sizes and navigation patterns an agent would not apply as well unaided."
       }
     }
   }

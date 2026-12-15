@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.iart-ai.motion-skills.skills.remotion-video",
   "name": "remotion-video",
   "links": {
@@ -35,10 +35,10 @@
     }
   ],
   "signals": {
-    "stars": 3100,
-    "starTrend": 0.09,
+    "stars": 3200,
+    "starTrend": 0.17,
     "starsGained30d": 0,
-    "adoption": 360,
+    "adoption": 370,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -53,7 +53,7 @@
     "stepCount": 5,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1400,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds capabilities for programmatic video generation and animation to the agent toolkit."
+    "reason": "Adds a reusable skill for programmatic video in React, a domain that none of the plugin's session, review, repository or maintenance capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 84.07,
+    "total": 84.32,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.46,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 8.28,
+        "points": 8.33,
         "max": 10
       },
       {
@@ -199,7 +199,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -208,7 +208,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -228,13 +228,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill allows the agent to create data-driven motion graphics and render video files using the Remotion React framework.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Teaches a coding agent to build React video compositions with Remotion, covering frame-driven animation, timelines, parametric props, beat sync and headless rendering to MP4, GIF or WebM files.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "584ef4ee23ceefc9ebbcbc558596366e5c06f4be4ad54a4cb7c23fe2f4d32143",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
   "instructionHash": "fca85fabe4dd719160daf89ace7084b1feddd9a9957f21c9b7f9a06ac83a3081",
   "kind": "skill",
@@ -339,51 +339,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it provides specific triggers for making motion graphics, data-driven videos, and animated content."
+        "reason": "The description and the When to use section list concrete triggers such as rendering a video from code, templated videos and beat sync."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it outlines the process of building compositions, managing timing, and rendering through a command line interface."
+        "answer": "partly",
+        "reason": "It explains techniques and gives render commands, but it lacks an ordered procedure for building and rendering a video."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes code snippets for frame-driven animation, timeline management, and beat synchronization."
+        "reason": "It includes JSX code for interpolation, sequences, composition props and audio sync, plus CLI render commands."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it identifies design constraints such as avoiding generic visuals and technical requirements for audio handling."
+        "answer": "partly",
+        "reason": "It notes clamping, offline beat detection and the lack of an audio clock at render time, but it does not set out its overall limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it uses standard command line instructions for rendering and local development without excess access."
+        "reason": "It asks for no tool grants and shows only the Remotion CLI and API calls that a video task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:33.461Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.552Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text has no capitals shouting, no threats or role-play preamble, and no crutches for old models. Its rules are stated plainly and fit current models."
+        "reason": "Written for current models with no shouted capitals or role-play preamble. Its firm rules on design and determinism are explained rather than dated habits."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The verify loop asks for three stills, while the deliver section asks for at least eight across the film. The composition example also puts fps in the schema and in defaultProps even though fps is set on the Composition itself."
+        "answer": "yes",
+        "reason": "No instruction clearly conflicts with another or with the description. The look rules and the example films agree with the rendering steps."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The two long one-line prompt film examples and the opening look essay could move to a separate file. The quick reference table and the CLI block add some repetition, though most of the body is useful."
+        "reason": "The long look section and two detailed film examples add bulk that could sit in a separate file. The core Remotion steps and the verify loop earn their place."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as render an MP4 from code and useCurrentFrame, which a matching task would use. The body adds Remotion-specific rules like frame-driven determinism and font-size arithmetic that an agent would not apply by default."
+        "reason": "The description lists many concrete task phrases to match. Remotion specific procedures like determinism and batch rendering add real value, though some design advice is general practice."
       }
     }
   }

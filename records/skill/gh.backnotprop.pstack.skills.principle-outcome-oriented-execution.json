@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-outcome-oriented-execution",
   "name": "principle-outcome-oriented-execution",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -74,16 +74,16 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a decision framework for managing code stability that guides how the agent structures its development phases."
+    "reason": "Shares the planning and verification side of the plugin's risk-based build and review flow, but adds a migration-specific stance on intermediate breakage that the plugin does not describe."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 69.53,
+    "total": 69.59,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill guides the agent to prioritize the final target state during large code migrations and rewrites rather than maintaining compatibility code.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Converges a planned rewrite or migration on its target architecture, accepting planned and reversible intermediate breakage instead of keeping throwaway compatibility code, with checks at explicit phase boundaries.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "37e7c51d40b5e349d1c43fe55ad92cd08f94b674ce34bfbd6ecb66bb894afe45",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "34b0531944a40c6b4b2ded55be3e3fb2fd90f44e906dc94f83b97f5c3c473f25",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-outcome-oriented-execution",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly specifies that it is for use during planned rewrites and migrations with clear phase boundaries."
+        "reason": "The description and body state it applies to planned rewrites and migrations with explicit phase boundaries."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a core rule set and guardrails to follow when executing tasks that involve architectural changes."
+        "answer": "partly",
+        "reason": "The body gives a core rule and guardrails but no numbered procedure for running a migration."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text describes principles and guardrails but lacks concrete examples of how to apply them to specific code."
+        "reason": "The skill includes no worked examples or sample migrations."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It defines the scope of application and identifies that intermediate breakage is allowed only when planned and reversible."
+        "reason": "The guardrails name limits, including declaring where breakage is acceptable and requiring full verification at completion."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It does not require any tool access as it is a set of instructions for the agent to follow during its reasoning process."
+        "reason": "The skill is guidance only and asks for no tool access beyond what the task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:20.964Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text is short and plain with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for outdated model limits. It states its rules directly."
+        "reason": "The text uses calm plain instructions with no capitals, repeated MUST or NEVER, role-play preamble or model-generation references. It suits current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, core rule and guardrails all point the same way, accepting planned breakage while requiring verification at plan completion. No instruction contradicts another."
+        "reason": "The description and body agree that planned temporary breakage is acceptable. No step or guardrail conflicts with another rule."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The Why paragraph largely repeats the description and core rule. The rest is brief and useful as a checklist."
+        "reason": "The file is short and has no tables or long examples. The opening line and core rule repeat the same end state idea, so some text adds little."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names a clear trigger of planned rewrites and migrations with phase boundaries. The guidance itself, accepting reversible breakage and verifying at the end, is fairly general practice an agent would likely apply anyway."
+        "reason": "The description names planned rewrites and migrations, which a task would match. The advice to converge and drop compatibility code is general practice an agent would likely apply anyway."
       }
     }
   }

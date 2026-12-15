@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.entra-agent-id",
   "name": "entra-agent-id",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-07-28",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 16,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 660000,
+    "installs": 670000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -219,8 +219,8 @@
     "sourceHash": "1f92b98ae8f67bffeb3eaaec5c1da8dc36881dab911e993c75e4622923ded85b",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "917fe63e7a08911d951366bdec182fdff74c4fa7252fe44c0dd5fc9e232d89bb",
   "kind": "skill",
   "frontmatterFields": [
@@ -361,7 +361,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/entra-agent-id",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -392,23 +392,23 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:52:09.861Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.062Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Relies on emphatic MUST and NEVER wording, bold warnings and a Mandatory label, though it has no role-play preamble or step-by-step crutches. Most content is API facts that current models need."
+        "reason": "The text repeats capitalised MUST and NEVER and leans on Always and Mandatory emphasis. Current models need far less of this shouting than older ones did."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says Azure CLI tokens are hard rejected and never to use them, yet the workflow calls az for the user id and az for admin consent. The auth section also says Connect-MgGraph while the code uses client credentials, which is confusing."
+        "reason": "Rules on sponsors, credentials, tenants and scopes agree with each other and with the description. A mild tension exists between Azure CLI calls in the snippets and the warning against Azure CLI tokens."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The file packs a long API table, a permissions table, a troubleshooting table and external links into the main text. Some of this could move to a separate file that the agent reads only when needed."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as Agent Identity Blueprint, fmi path token exchange and agent OBO. It adds non-obvious procedure, including the mandatory BlueprintPrincipal step, sponsor rules and the two-step token exchange."
+        "answer": "yes"
       }
     }
   }

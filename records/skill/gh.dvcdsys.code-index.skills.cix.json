@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dvcdsys.code-index.skills.cix",
   "name": "cix",
   "links": {
@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 31,
-    "starTrend": 0,
+    "stars": 32,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 3,
     "sentiment": 0.6,
@@ -92,9 +92,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 67.91,
+    "total": 67.95,
     "parts": [
       {
         "signal": "installs",
@@ -103,7 +103,7 @@
       },
       {
         "signal": "stars",
-        "points": 1.57,
+        "points": 1.61,
         "max": 10
       },
       {
@@ -199,11 +199,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -234,7 +234,7 @@
     "sourceHash": "fec11ffa24eef57f6e55df300152ae1819221382b50ee83949f79f405a1b2c21",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "87b6bfff8bca24cb29d9b4439f9ada92188e539f",
   "instructionHash": "8ce6941b32bb618c8e3b74cc526aeef02ee8ee9ee72bab9ecd5d930e92517c65",
   "kind": "skill",
@@ -651,24 +651,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:15.836Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.578Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill uses plain guidance with no capitals, repeated MUST or NEVER, threats, role-play preamble or step-by-step crutches. It does not depend on past model limits."
+        "answer": "partly",
+        "reason": "Mostly written with plain guidance for current models. Still leans on habits such as retry loops and repeated fallback rules that current models do not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description says to use cix when no pointer exists, yet the body says to use cix def and refs for known names. The file and tree commands are also said to be for external repos only while the skill tells agents to skip cix for local reads."
+        "reason": "The fallback rule says one query then grep while the tips allow one attempt plus a retry. The search flags list omits the kind option used in an example."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Much of the body is reference material such as workspace management, server configuration and indexing commands that belong in a separate file. The fallback-to-grep and do-not-loop advice is repeated several times."
+        "reason": "The file is very long, with server setup, workspace management and full command tables. Most of this reference material could sit in a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as search, definitions, references and symbols. The skill gives CLI-specific knowledge and a cost-aware procedure that an agent would not know by default."
+        "reason": "The description names tasks like finding an entry point or tracing callers. The body gives a cheap-first lookup procedure that an agent would not apply on its own."
       }
     }
   }

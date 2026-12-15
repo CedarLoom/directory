@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.strategic-compact",
   "name": "strategic-compact",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-10-30",
@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8600,
+    "installs": 8700,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -74,20 +74,20 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It handles the management of context by suggesting manual compaction intervals to preserve important information during multi-phase tasks."
+    "reason": "Adds compaction timing guidance and a context size hook, which sit beside the plugin's session rules and phase based risk flow without overlapping them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 85.74,
+    "total": 85.75,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.86,
+        "points": 5.87,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Strategic-compact suggests when to manually compact the chat session context at logical task boundaries to manage token limits effectively.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Suggests manual context compaction at task phase boundaries, using context size and tool call counts as signals, so compaction happens at logical points instead of mid-task.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "4cf5f2f4b37169e4c2a375267bebe053760467c15d0591c2f7589123a5518dfc",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "6b2d642a93ed4b2970c3111fd5d6978388544693f7a132f0e5b594d054c8a6ae",
   "kind": "skill",
   "frontmatterFields": [
@@ -269,54 +269,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/strategic-compact",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It provides specific criteria such as approaching context limits, completing milestones, or switching tasks to trigger a compaction."
+        "reason": "the skill lists specific activation situations, such as long sessions nearing context limits and natural breaks between task phases."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It explains how to check context usage and tool call counts, and provides instructions for installation and setup."
+        "answer": "partly",
+        "reason": "it gives a phase transition decision table and a write the plan to a file first rule, but no numbered procedure."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a decision guide table detailing when to compact based on different workflow phases."
+        "answer": "partly",
+        "reason": "it includes a phase transition table and a file first example, but no worked session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns that compaction may lose reasoning and that task lists may not persist depending on enabled tools."
+        "reason": "it names what survives compaction, notes that the task list may be missing, and explains window detection caveats."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It reads session transcripts and environment variables but does not request broad file or system access."
+        "reason": "the skill itself asks for no tools, and the hook it registers only reads the session transcript for token counts."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:27.470Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.508Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The skill names past and specific model generations and a 200K window limit, and it adds workarounds tied to one Claude Code release. Its core guidance on compacting at task boundaries does not depend on model era."
+        "reason": "The text names past model generations, fixed window sizes and version-bound tool removals that will date quickly. It avoids capitals and threats but leans heavily on model-era detail."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The window thresholds and hook setup agree with each other. The Maybe row and the claim about the task list sit awkwardly with the practice list."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long env variable and window precedence details, a Stop-hook scheduler note, hook install steps and a generic token optimization section with outside tools do not earn their place. Much of this could live in a separate reference file."
+        "reason": "Long environment variable notes, a repeated decision summary and generic token tips add bulk. Much of this could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description uses task-matching words like context limit and compact, and the phase table and write-before-compacting rule add some useful procedure. Much of the rest restates general context management practice."
+        "reason": "The description names a clear trigger about nearing a context limit at a task boundary. Much of the body is general compaction advice an agent would apply anyway, though the hook details add some specific knowledge."
       }
     }
   }

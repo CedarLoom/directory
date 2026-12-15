@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-markup",
   "name": "remotion-markup",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides specific implementation rules for Remotion media components and animations that fall outside the general agent capabilities."
+    "reason": "Adds domain rules for writing Remotion video compositions, a different area from the session rules, review flow and GitHub steps listed for CedarLoom."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.79,
+    "total": 71.8,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 37.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides conventions and instructions for writing React components within the Remotion framework to ensure compatibility with its studio and rendering pipeline.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guidance for writing Remotion React Markup, covering frame-driven inline animations, fps-based timing, media components, visual effects and links to deeper Remotion reference files. It points to the broader Remotion skill when this one does not fit.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "27d0d88452818c122bc48261d7cb9bbdf312eed0c226ce247edb56518acf20a3",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -245,28 +271,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly states to load it when working on Remotion React markup and provides a fallback to another skill if not relevant."
+        "reason": "the skill states it applies to writing Remotion React Markup and names the other skill to load when it does not."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides specific coding procedures for components, asset handling, and animation techniques."
+        "answer": "partly",
+        "reason": "it gives ordered rules and a sequence for choosing structure, but no numbered procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets demonstrating the correct use of interpolations, effects, and media imports."
+        "reason": "it includes tsx code samples contrasting preferred and discouraged patterns."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It clearly identifies technical constraints such as the need to avoid CSS transitions and certain animation classes."
+        "answer": "partly",
+        "reason": "it names when to load another skill, but it does not list risks or limits of its own."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires no specific tool access, as it provides static guidance for the agent to follow while editing code."
+        "reason": "it asks for no tool grants and only points to reference files for reading."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with modern guidance on interpolate and inline styles. Still uses capitalised MUST and SHOULD labels and warnings about CSS animations that read as workarounds for old weaknesses."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Two separate Maps sections repeat the same reference with different wording. Otherwise the rules and examples do not conflict with each other."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The long effects list and many one line link sections pad the context with reference material. Much of this could sit in separate files read only when needed."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description is a vague phrase that does not name the tasks that would match it. The body adds some specific Remotion procedures an agent might not apply well alone."
       }
     }
   }

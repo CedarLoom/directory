@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
   "name": "ai-doc-gen",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 337,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process."
+    "reason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 74.99,
     "parts": [
@@ -201,33 +201,33 @@
     "github"
   ],
   "summary": {
-    "text": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "c15fd979ed6db33c6c32f48ef03cba4f05bd8579b8ff380cae9be2f18c4842b6",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:44.659Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.490Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skills use plain step by step instructions with only light bold emphasis. They have no role play preamble, threats, capitalized commands or crutches for older models."
+        "reason": "The instructions are plain modern prose without shouted capitals, repeated musts or role-play preambles. Nothing is aimed at limits of past model generations."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The three skills agree on output targets, line limits and how analysis documents are handed off. No rule conflicts with another."
+        "reason": "Line limits, output names and the analyzer table agree across the three skills. No instruction contradicts another."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The files are lean and the long analyzer instructions sit in separate reference files. The check for existing analysis documents is repeated across two skills, which is a minor cost."
+        "reason": "Descriptions are focused and the bulky analyzer instructions sit in separate reference files read only when needed. A few guidelines repeat earlier points, a small cost."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "Each skill covers a separate task with its own output. Each description says when to use it and the skills overlap little."
+        "reason": "Each of the three skills has its own task and a description saying when to use it. One analyzes the repository, one writes agent rules and one writes the README, so they do not overlap."
       }
     }
   },
@@ -261,7 +261,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.morluto.rea._2eagents.skills.rea-bug-fix",
   "name": "rea-bug-fix",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:19:13Z",
+    "pushedAt": "2026-12-15T22:06:24Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.1.0",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "8484551fbb1d00cafe77460425f727d003ccb4d3"
+    "headSha": "6b57f9db6fe5759f647cffbe530482c48df1c6f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "itemLastCommit": "2026-12-01",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 560,
+    "installs": 600,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -93,13 +93,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 79.26,
+    "total": 79.35,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.26,
+        "points": 2.35,
         "max": 10
       },
       {
@@ -226,7 +226,8 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
     "text": "Fixes a reproduced REA defect at the boundary that produces the wrong fact, then removes the copies the fix makes redundant, with an independent regression test written first.",
@@ -235,8 +236,8 @@
     "sourceHash": "44d1af398b5c35114bbbdbd84945fef41d66de3873c3c30f7977e52d162039fc",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "8484551fbb1d00cafe77460425f727d003ccb4d3",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "6b57f9db6fe5759f647cffbe530482c48df1c6f8",
   "instructionHash": "f85a8f5a6d1cae1ca1ee040427124051af32e56c9cc26fd495d773021a1fec72",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,7 +275,7 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-bug-fix",
-    "commit": "8484551fbb1d00cafe77460425f727d003ccb4d3"
+    "commit": "6b57f9db6fe5759f647cffbe530482c48df1c6f8"
   },
   "flagLines": [],
   "review": {
@@ -305,24 +306,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:40.305Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.505Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses no capitals, repeated MUST or NEVER, threats, role-play preamble or step-by-step crutches. It gives procedural guidance without referencing past model limits."
+        "reason": "The skill avoids capitalised commands, role-play, step crutches and model-generation limits. It gives procedural guidance that suits current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The boundaries, sibling search, oracle and simplicity rules fit together without conflicting. The description matches the body's scope of reproduced defects and excludes features and suite audits."
+        "reason": "Its steps agree with each other and with the description. The fix-first and keep-it-simple rules do not conflict with the regression-first rule."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The body is dense and procedural with no filler. Some general practice, such as the report checklist and the oracle guidance, could be trimmed or moved to the linked guides."
+        "reason": "Most sections carry procedure. The six-item boundary list and the guide links add some reference material that could sit in a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as a wrong tool, contract, recovery, lifecycle or result. The body adds a specific owner-tracing and sibling-check procedure that an agent would not apply as well unaided."
+        "reason": "The description names triggers a task would match, such as a wrong tool, contract, recovery, lifecycle or result. The sibling search and oracle rules add project-specific procedure beyond general practice."
       }
     }
   }

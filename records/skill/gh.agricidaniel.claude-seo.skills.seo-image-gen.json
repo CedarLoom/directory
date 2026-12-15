@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-seo.skills.seo-image-gen",
   "name": "seo-image-gen",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T14:50:57Z",
+    "pushedAt": "2026-12-15T13:17:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.7.1",
-      "date": "2026-12-01"
+      "tag": "v3.0.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "headSha": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-01",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,10 +40,10 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4600,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 501,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds an image generation workflow for SEO assets, which the CedarLoom plugin does not cover, and points to a separate audit agent for image analysis."
+    "reason": "Adds AI image generation for SEO assets, which the plugin's capabilities do not cover, though it fits beside its audit and maintenance flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 88.7,
     "parts": [
@@ -216,15 +216,26 @@
     "github"
   ],
   "summary": {
-    "text": "SEO image generation skill that creates OG previews, blog heroes, product shots, infographics and favicons through Gemini via the banana extension, with SEO defaults and a post-generation checklist.",
+    "text": "Generates SEO images such as OG previews, blog heroes, product photos and infographics using Gemini through the banana MCP server, with size presets and a checklist for alt text, WebP files and schema markup.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "f2e542fe3a42cb87de3dfbbb938872750f370353cbce3f59dbf2ac95be5a248c",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "751c7882460473f1264ce989123a3bbc32e72764e01f82c9b6b031815692514d",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
-  "instructionHash": "1ed5cbadf9e0a39a56dbbb2ec92c311eaeac6bc082a4cdb9cb24c0b79e90696d",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b",
+  "sinceLastRating": {
+    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "dcef9bcbbef0f1361d5ef78fef75add6625734c321bea79f3a134dc55a9a3393",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -297,29 +308,29 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-image-gen",
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "commit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:58.588Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.528Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain instructions for current models, but it uses capitals for emphasis such as Do NOT load and SPECIFIC and VISCERAL. It also includes some dated free tier rate limit details."
+        "reason": "It uses capitalised emphasis such as Be SPECIFIC and VISCERAL and Do NOT load all at startup. It otherwise avoids threats, role-play preambles and model-generation limits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The cross skill and agent notes agree, but the OG row says 1200x630 while the ratio is 16 9, and the favicon row uses 512 where other rows use 1K. A bash block is a placeholder with no real command."
+        "reason": "The 1200x630 OG size is paired with a sixteen to nine ratio, which does not match those dimensions. Otherwise the defaults and tables agree with each other."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The SEO use case table, the checklist and the response format are useful. However, the model routing, error handling and cost tables plus the many-line examples add bulk that could sit in the reference files the skill already points to."
+        "reason": "The file repeats checklist content in the response format section and lists many reference files and cost notes inline. Long tables and code snippets could move to the reference files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as OG image, hero image and pinterest pin. The skill adds SEO specific mode, ratio and resolution defaults plus an SEO post-generation checklist that an agent would not apply as well alone."
+        "reason": "The description lists concrete SEO trigger phrases such as OG image and hero image. The skill adds specific ratio and resolution mappings plus an SEO checklist that an agent would not apply as well unaided."
       }
     }
   }

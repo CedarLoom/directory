@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.elementalsouls.claude-bughunter.skills.web2-recon",
   "name": "web2-recon",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T04:36:07Z",
+    "pushedAt": "2026-12-15T21:50:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1",
       "date": "2026-06-05"
     },
     "archived": false,
-    "headSha": "3ee03991e41ce4b38e2219fe9969d8da62c5631b"
+    "headSha": "30c37dbc9110933dd830a939fa17c9314469a680"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
   "itemLastCommit": "2026-11-29",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 38000,
-    "starTrend": 0.63,
+    "stars": 39000,
+    "starTrend": 0.61,
     "starsGained30d": 0,
     "adoption": 3600,
-    "sentiment": 0.65,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 433,
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 870,
+    "installs": 890,
     "testsShipped": false,
     "readMinutes": 17,
     "toolClasses": 0
@@ -87,18 +87,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds security reconnaissance tooling beside CedarLoom's build, review and repository workflow, sharing no capability with it."
+    "reason": "Adds a security recon and bug hunting workflow beside the repository work, audits and watcher duties, sharing only the idea of structured checks and steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.84,
+        "points": 2.87,
         "max": 10
       },
       {
@@ -199,16 +199,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,7 +218,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -228,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a web2 reconnaissance pipeline that finds subdomains, live hosts, crawled URLs, fuzzable directories and secrets in JavaScript, then ranks targets for bug hunting.",
+    "text": "Skill that gives a step by step web2 recon pipeline for bug hunting, covering subdomain enumeration, live host checks, URL crawling, directory fuzzing, JavaScript analysis and target scoring.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "049455d91a486657a3b798eb6745a1f5b7da020b4ec4871b89ad9550909077ac",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 7,
+    "sourceHash": "a9b834c3633ba64e128c62c4f6336892fe2bf4bf550cdd9f1a31946d0b14c169",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3ee03991e41ce4b38e2219fe9969d8da62c5631b",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "30c37dbc9110933dd830a939fa17c9314469a680",
   "instructionHash": "3d3c6a6b079d6057b509d3798bc9823cc0b73078f9a7e454928e4b87bed54997",
   "kind": "skill",
   "frontmatterFields": [
@@ -775,29 +775,55 @@
   "copyFrom": {
     "repository": "elementalsouls/Claude-BugHunter",
     "path": "skills/web2-recon",
-    "commit": "3ee03991e41ce4b38e2219fe9969d8da62c5631b"
+    "commit": "30c37dbc9110933dd830a939fa17c9314469a680"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the opening section say when to run it, such as starting recon on a web2 target or asset discovery questions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered pipeline stages with ordered commands from passive discovery through URL triage and scoring."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes many runnable shell command examples for each tool and stage."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It gives kill signals and score cutoffs but names no authorization or scope limits for scanning third-party hosts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs many external tools and several service API keys, and some steps run active fuzzing and scanning beyond passive recon."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:22.686Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.526Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Most of it is tool recipes without model-era crutches, but it leans on capitalized headings and repeated always and do not style rules, and some notes are dated to specific years."
+        "answer": "yes",
+        "reason": "Written as a tool and procedure guide with no role-play preamble or step by step crutches. Some capitalised emphasis and internal phase labels remain though."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps, thresholds and scoring agree with one another. The only mismatch is minor, such as head 50 in one JS loop and head 100 in another."
+        "answer": "partly",
+        "reason": "The five minute move on rule clashes with the always test every path advice in the spec section. Some steps also overlap or disagree on what to run first."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The long swagger path wordlist, the stack tables and the operator anecdotes are reference material that belongs in separate files. Some notes are also filler or restate general practice."
+        "reason": "The long swagger path wordlist and the lengthy operator notes are reference material that could sit in separate files. Much of the rest repeats tool install and command lists."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete triggers and the pipeline gives a specific command sequence. Much of the rest is generic recon practice that an agent would already apply well."
+        "answer": "yes",
+        "reason": "The description names recon and asset discovery tasks a hunter would match. The stack to bug class map and specific discovery tips add knowledge beyond general practice."
       }
     }
   }

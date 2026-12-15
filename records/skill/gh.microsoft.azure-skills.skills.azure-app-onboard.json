@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-app-onboard",
   "name": "azure-app-onboard",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-01",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -219,8 +219,8 @@
     "sourceHash": "d61309399f0009bbf5bbb8c34e869eb2f6f07d320dfc067bae29a0a64e85e14d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "5b78bf7ed30c57756393878f69cde7b6e9e99e103db156ce655a170203a2648e",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,7 +281,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-app-onboard",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -312,24 +312,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:32.987Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.555Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The skill leans on capitals, repeated MUST and NEVER, and heavy warning banners such as 'no exceptions' and 'YOUR NEXT ACTION MUST be'. These are habits that current models do not need."
+        "reason": "Relies on capitalised warnings and repeated MUST and NEVER rules along with emphasis markers that current models do not need. These habits suit older models and make the text harder to follow."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The Quick Reference calls the skill self-contained with no external skill calls, yet step 3 invokes another skill and the handoff mentions a separate plugin. The description also says it covers readiness checks but routes those to a different skill."
+        "reason": "The skill claims to be self-contained with no external skill calls yet Step 3 invokes another skill. The description also promises one-click deploy while every run must pass several approval gates."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The workflow table and reference pointers are useful, but the post-scaffold and deploy-recovery rules are repeated in several places. Some of the banner text could be trimmed without losing guidance."
+        "answer": "no",
+        "reason": "Long workflow tables and repeated gate warnings appear in the header, the table and the reference lists. Much of this material could move into separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists many concrete trigger phrases a user would type, such as bring your app to Azure and what Azure services do I need. It adds a multi-phase procedure with approval gates that an agent would not follow unaided."
+        "reason": "The description lists many concrete trigger phrases and clearly scopes what it does not cover. It adds a multi-phase pipeline with approval gates that an agent would not reproduce unaided."
       }
     }
   }

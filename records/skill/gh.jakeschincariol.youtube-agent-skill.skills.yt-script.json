@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.jakeschincariol.youtube-agent-skill.skills.yt-script",
   "name": "yt-script",
   "links": {
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "stars": 10000,
-    "starTrend": 0.08,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 2700,
     "sentiment": 0.3,
@@ -53,7 +53,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3000,
+    "installs": 3100,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -68,13 +68,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 79.97,
+    "total": 80.01,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.47,
+        "points": 4.51,
         "max": 10
       },
       {
@@ -175,11 +175,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -189,7 +189,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -210,7 +210,7 @@
     "sourceHash": "6259501f2551677017fd565862dabfa79cba9cdd6d7652a141b661d37b010275",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
   "instructionHash": "829a05fefea4e78b3822addae2a2ee8fdce17d19a64042ebac9abb00e4dedcd7",
   "kind": "skill",
@@ -291,23 +291,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:25.619Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.537Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain instructions without role-play or step-by-step crutches, but it uses capitals for emphasis (Never, ON SCREEN, The first 15 seconds) and absolute phrasing like Never hand over one hook. Those habits are dated for current models."
+        "answer": "yes",
+        "reason": "Plain imperatives with no capitalised rules, threats or role-play preamble. Tool use and checks are framed as ordinary steps that current models can follow."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The closing rule says the last line of every run is a question but the hand-back list ends on a formula line. Otherwise the steps agree with the description."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The body is tight and points to a separate hooks file for the 21 formulas, which is good. However, the repeated 'the first 15 seconds' framing and the gate paragraph restate ideas already covered."
+        "answer": "yes",
+        "reason": "The lean body keeps the 21 formulas in a separate file as intended. Each section does a distinct job with little repetition."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like video script, hook, opening line and about to record, which a user would match. It adds a scored hook workflow with a runnable tool the agent would not apply by default."
+        "reason": "The description lists concrete trigger phrases such as write my next video and a request for an opening line. It adds a scoring tool and a voice profile step an agent would not apply unaided."
       }
     }
   }

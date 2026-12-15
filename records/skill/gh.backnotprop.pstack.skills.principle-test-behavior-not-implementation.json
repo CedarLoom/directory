@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-test-behavior-not-implementation",
   "name": "principle-test-behavior-not-implementation",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a specific testing philosophy to improve the robustness of code against internal changes."
+    "reason": "Adds a testing principle that the session rules and review flows can apply, sharing only their aim of rigorous engineering rather than any listed workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill guides the AI to design tests that focus on observable outcomes rather than internal code structure.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides writing, changing and keeping tests so they assert what users can observe through an interface, failing when that behavior breaks and passing when only internals change. Gives two imagined edits for judging each test.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "2b782859edba39c92462d74291bc2599f3be4c2f9828df4b7db63895e7be0c5b",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "afb940971603df3b63f9cbc2b50e58e60d594bef65b4d2c3be213b1f7c60878e",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-test-behavior-not-implementation",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly instructs to use it when writing, changing, or keeping a test."
+        "reason": "It says plainly to apply it when writing, changing or keeping a test."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure to judge tests against behavior breaks and internal changes."
+        "reason": "It gives a procedure of two imagined edits, then keep, rewrite or delete, with concrete inputs and derived expected values."
       },
       "examples": {
         "answer": "no",
-        "reason": "It describes the testing principle but provides no concrete code examples."
+        "reason": "It describes test judgment in general terms and includes no worked example or sample test."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explains that tests pinning internals will fail when the code changes even if behavior remains."
+        "answer": "partly",
+        "reason": "It names causes of weak tests such as loose assertions, but it states no explicit scope limits or risks of its own."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires no tool access as it is a reasoning principle for the agent."
+        "reason": "It requests no tools and is set to be invoked by the owner rather than by the model, which fits its task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:25.837Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses no capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It states principles plainly and fits current models."
+        "reason": "Written in plain prose without capitals, repeated MUST or threats. It names no past model generations and uses no step by step crutches."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The two imagined edits and the advice to keep, rewrite or delete tests follow one line of reasoning. Nothing in the text conflicts with itself or with the description."
+        "reason": "No instruction conflicts with another or with the description. The two imagined edits and the keep or rewrite rule agree."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short and dense, with no filler, tables or long examples. Every sentence adds a distinct guideline."
+        "reason": "The text is short and each paragraph adds a distinct rule. No long reference material or examples are included."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description says when to use it, writing or changing tests. Much of the body restates general testing practice that an agent would likely apply anyway."
+        "reason": "The description names concrete tasks such as writing or changing a test. The procedure is useful but mostly restates general testing practice."
       }
     }
   }

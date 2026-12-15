@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.timescale.pg-aiguide._.pg",
   "name": "pg",
   "links": {
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 1900,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 120,
     "sentiment": 0.55,
@@ -49,17 +49,17 @@
     "manifestFields": 0,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 2323,
     "alwaysOnComponents": 11,
     "hasComponents": true,
+    "componentWhenShare": 0.91,
+    "componentExampleShare": 0.82,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.91,
-    "componentExampleShare": 0.82
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -88,7 +88,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 79.1,
     "parts": [
@@ -184,7 +184,7 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -194,7 +194,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -215,27 +215,27 @@
     "sourceHash": "b8efda2203b1377e11aceae98bc34cd52d6960d7016229c1001a236642a818eb",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:18.888Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.488Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Files lean on capitals and repeated must and never style, such as ASK USER PERMISSION, CRITICAL and many DO NOT lists. They also carry legacy workarounds for old PostgreSQL releases that current setups no longer need."
+        "answer": "partly",
+        "reason": "Several files lean on capitals and repeated DO NOT, ONLY and IMPORTANT emphasis, a dated prompting habit. The reference content itself is largely neutral about model generations."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The data type rules say avoid varchar and char and prefer identity keys, yet the hypertable candidate examples use varchar, char and serial keys. The PostGIS guide says never use geography for complex analysis, while its own examples mix geometry and geography casts."
+        "reason": "Most rules agree across the files, but the blue-green steps repeat step number four. The last file is cut off mid-sentence, so its rules cannot be fully checked."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Several guides repeat the same points, such as SQL injection notes and index rules, and include long tables and examples that could be trimmed. The migration guide does move detailed material into separate reference files, which is good."
+        "answer": "no",
+        "reason": "The skill files are very long and restate rules across several sections. Much of the reference material could sit in separate files that load only when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The two table design skills overlap heavily on data types, constraints and indexing, and the migration skill repeats index advice. The hypertable candidate and migration skills have clearly separate triggers."
+        "reason": "Several skills overlap, such as the PostGIS and general table design guides and the pgvector and hybrid search guides. Each still names a clear task with a usage trigger."
       }
     }
   },

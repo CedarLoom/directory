@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-guard-the-context-window",
   "name": "principle-guard-the-context-window",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the goal of optimizing interaction patterns and managing resource limits with the session maintenance and subagent management capabilities."
+    "reason": "It shares the subagent delegation idea with the review step, but adds a focused rule for managing context size during long tasks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         }
       ]
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides guidelines for managing context window usage during AI sessions to maintain reasoning quality and prevent overflow.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides an agent to keep its context window from overflowing by sending bulk output and long file reads to subagents, keeping only summaries in the main thread, and capping each phase's file count and turn budget.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "42ac8c793d266db30c29aef2d7356a2c963a07f310071b24394b5b197b5faf1a",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "e806c5e184afafc7e4115102ae64532b172e9f343100eded9cd46c7cd8f19dde",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-guard-the-context-window",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly identifies scenarios such as large outputs or repeated reads where this skill should be applied."
+        "reason": "The description states clearly that it applies when context is filling up, such as large outputs, long files, repeated reads or fan-out planning."
       },
       "steps": {
-        "answer": "no",
-        "reason": "It provides general patterns rather than a specific set of procedures or steps to follow."
+        "answer": "partly",
+        "reason": "The pattern gives two guidance points about sizing phases and capping scope, but it does not lay out a full step-by-step procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It does not include concrete examples of how to apply the guidelines in a real scenario."
+        "reason": "The skill includes no examples of splitting work, sizing a phase or routing output to a subagent."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It clearly explains that the primary risk is context overflow which degrades reasoning and stalls agent progress."
+        "answer": "no",
+        "reason": "The text explains why context overflow matters but does not name limits, risks or cases where the approach does not apply."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires no tool access and specifically restricts model invocation to ensure the guardrails remain effective."
+        "reason": "The skill names no tools and asks for no access beyond what its guidance on managing context needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:12.047Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses no capitals, repeated MUST or NEVER, role-play preamble, or model-generation references. It reads as plain guidance for current models."
+        "reason": "The text uses no capitals, repeated MUST, role-play preamble or model-generation limits. It reads as plain guidance suited to current models."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The description to route bulk work to subagents and keep summaries in the main thread matches the body. Nothing in the text conflicts."
+        "answer": "partly",
+        "reason": "The disable-model-invocation flag stops automatic loading, which clashes with the description asking the agent to apply it whenever context fills. The steps themselves do not conflict."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is very short and has no filler, tables or long examples. Every line it contains is relevant to the skill."
+        "reason": "The file is short with no filler or long reference material. Nothing in it would need to sit in a separate file."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete triggers such as large outputs and repeated reads. The body is a thin, generic two-bullet procedure that adds little an agent would not already apply."
+        "answer": "no",
+        "reason": "The description names concrete triggers such as large outputs and repeated reads. The body is generic advice, such as sizing phases and capping scope, that an agent already applies well."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-separate-before-serializing-shared-state",
   "name": "principle-separate-before-serializing-shared-state",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -76,14 +76,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a design methodology to ensure data integrity without complex locking mechanisms."
+    "reason": "Adds a design principle for concurrent writes to shared state, which none of the listed capabilities covers, though it resembles the per-worktree workers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.59,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a principle for managing shared state by advocating for independent data structures over serialization.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides an agent to avoid shared write targets when concurrent actors might touch the same file, branch, key or state object. It favors giving each actor its own state, and adds a lock or single writer only when a shared write is a real invariant.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "da55b98749dd8fab3e66ba082c13c56d63db31fefcfffa22e30f6bfffe013f82",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "5e1ae41559594a467f3ae2bc63d97c2b912e066dbdc9e582fedbc417f997b7a5",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-separate-before-serializing-shared-state",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The document explains that it applies when concurrent actors might write to the same file or state object."
+        "reason": "The description and body state clearly that it applies when concurrent actors might write the same target."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear procedure to favor independent storage and only use serialization when absolutely required."
+        "answer": "partly",
+        "reason": "It gives a guiding question and a default choice, but no numbered procedure to follow."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text discusses the logic of shared mutation but does not provide concrete examples of the implementation."
+        "reason": "The skill includes no examples of separated state or of serialization."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It identifies the risk of treatng instructions as concurrency control and mentions the smell of needing a lock."
+        "answer": "partly",
+        "reason": "It says serialization applies only to real invariants and that instructions are no concurrency control, but names no limits of its own."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It sets the model invocation to false and requires no external tools to apply the logic."
+        "reason": "It requests no tools and is set to run only when the owner invokes it, so it asks for no extra access."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:25.293Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain declarative guidance with no capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It is written for current models."
+        "reason": "The text gives a short principle without capitals, repeated MUST or NEVER, role-play or step crutches. It reads as current guidance with no dated model-era habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description and body state the same rule. Separate state first and serialize only when one shared writer is a real invariant."
+        "reason": "The description, the default of separating state and the exception for real invariants agree. Nothing in the body conflicts with the other parts."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short with no filler, repetition, or long reference material. Every sentence adds a decision rule."
+        "reason": "The skill is brief and every sentence adds a distinct point. No filler, repetition or long reference material appears."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names a clear trigger about concurrent writers to a shared file or key. However, much of the advice to avoid shared mutation and use locks is general engineering practice."
+        "reason": "The description names concrete triggers like files, branches and keys that a task would match. The advice to separate state before locking is sound but fairly general engineering practice."
       }
     }
   }

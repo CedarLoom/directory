@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.antonbabenko.terraform-skill.skills.terraform-skill",
   "name": "terraform-skill",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 2500,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 230,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 9000,
+    "installs": 9100,
     "testsShipped": false,
     "readMinutes": 13,
     "toolClasses": 0
@@ -85,13 +85,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.91,
+        "points": 5.93,
         "max": 10
       },
       {
@@ -192,7 +192,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -201,12 +201,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -227,7 +227,7 @@
     "sourceHash": "87af7b73c7abac95863afc63a623b17e0594a317a1c2d4facf81946cbb372b84",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "f5a195992d84c8fb075b0176d666967cd07d2081",
   "instructionHash": "cab4f1c4c3e7466cbb130a96c5a978bee68af74873d8d97d1b7b926ddc6f39c7",
   "kind": "skill",
@@ -310,23 +310,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:57.048Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.554Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Mostly written for current runtimes with few capitals or threats. Still leans on absolute Never and Always rules and an LLM-mistake checklist aimed at older model habits."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "Version floors and rules broadly agree, but it requires Terraform MCP schema checks without defining that tool and the response contract is mandatory even for narrow questions."
+        "answer": "yes",
+        "reason": "The rules on destroy, apply and state backends agree with each other and with the description. No step or example found conflicts with another."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "The core file repeats summaries of the reference files and includes many large tables and examples that could live in separate files loaded on demand."
+        "answer": "partly",
+        "reason": "The core file is long and carries large tables and a full feature guard matrix that could sit in reference files. Some points, such as the lock note and the security dont list, repeat across sections."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like modules, tests, CI, scans and state ops, and the file adds specific procedures such as the destroy protocol and version guards."
+        "reason": "The description names concrete triggers such as Terraform, OpenTofu, state ops and scans. It adds specific procedures like the plan destroy protocol and version floor guards rather than generic advice."
       }
     }
   }

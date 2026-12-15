@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp",
@@ -8,11 +8,11 @@
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
       "score": 78.32,
-      "stars": 63627,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": true,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -25,12 +25,13 @@
         "mcp-server",
         "puppeteer"
       ],
-      "summary": "This tool connects AI agents to a browser to enable automated testing, debugging and performance analysis through the Model Context Protocol.",
-      "fitReason": "It provides a dedicated interface for browser interaction which is not covered by existing CedarLoom workflow management tools.",
+      "summary": "Lets a coding agent control and inspect a live Chrome browser over MCP, with performance traces, network and console checks, screenshots and automation. Usage statistics are on by default and can be switched off.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds browser control, inspection and performance analysis that CedarLoom's workflow, review and GitHub steps do not cover."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser.claude-code-plugin",
@@ -39,11 +40,11 @@
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
       "score": 76.41,
-      "stars": 5394,
+      "stars": 5400,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:01:17Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -58,11 +59,12 @@
         "terminal",
         "web"
       ],
-      "summary": "This plugin enables a web browser to run inside the terminal by using the kitty graphics protocol. It provides a command and an API to display and interact with web pages within the Claude Code interface.",
-      "fitReason": "It adds the capability to render graphical browser content directly in the terminal interface for agent sessions.",
+      "summary": "Terminal-browser is a Claude Code plugin that displays a real web browser inside a split pane in the terminal using the kitty graphics protocol, and it offers an API so other plugins can open URLs.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds an in-terminal browser pane that none of the listed capabilities provide, though it also relies on the session hook mechanism that the plugin uses at session start."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp.skills.a11y-debugging",
@@ -70,12 +72,12 @@
       "name": "a11y-debugging",
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
-      "score": 85.24,
-      "stars": 63627,
+      "score": 85.27,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -89,13 +91,13 @@
         "puppeteer"
       ],
       "summary": "Accessibility debugging skill that drives Chrome DevTools MCP to run Lighthouse audits, read browser issues, check headings, labels, focus order, keyboard navigation, tap target sizes and color contrast.",
-      "fitReason": "Shares the audit and check flow of the Directory's review and maintenance passes, but adds browser-driven accessibility testing that CedarLoom does not perform itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the audit and check flow of the Directory's review and maintenance passes, but adds browser-driven accessibility testing that CedarLoom does not perform itself."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp.skills.chrome-devtools",
@@ -104,11 +106,11 @@
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
       "score": 76.18,
-      "stars": 63627,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -122,13 +124,13 @@
         "puppeteer"
       ],
       "summary": "Guides an agent to debug web pages, automate browser actions, analyze performance and inspect network requests through the Chrome DevTools MCP server. It covers page targeting, element snapshots and extension testing.",
-      "fitReason": "Drives a live browser through an MCP server for debugging and automation, a task the Directory's session, repository and release capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Drives a live browser through an MCP server for debugging and automation, a task the Directory's session, repository and release capabilities do not cover."
     },
     {
       "id": "gh.chromedevtools.chrome-devtools-mcp.skills.chrome-devtools-cli",
@@ -137,11 +139,11 @@
       "owner": "ChromeDevTools",
       "repo": "chrome-devtools-mcp",
       "score": 83.17,
-      "stars": 63627,
+      "stars": 63733,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T10:00:19Z",
+      "pushedAt": "2026-12-15T17:58:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -155,13 +157,13 @@
         "puppeteer"
       ],
       "summary": "Chrome DevTools CLI skill for driving the browser from the terminal. It covers page listing, snapshots, clicks, form fills, navigation, emulation, performance traces, heap snapshots and network inspection.",
-      "fitReason": "Shares the browser automation and DevTools debugging ground of the Directory's capabilities, but it is a standalone CLI reference rather than a workflow or agent orchestration layer.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the browser automation and DevTools debugging ground of the Directory's capabilities, but it is a standalone CLI reference rather than a workflow or agent orchestration layer."
     },
     {
       "id": "gh.vercel.next_2ejs.skills.next-bundle-optimizer",
@@ -169,12 +171,12 @@
       "name": "next-bundle-optimizer",
       "owner": "vercel",
       "repo": "next.js",
-      "score": 88.39,
-      "stars": 144022,
+      "score": 88.4,
+      "stars": 144035,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:21:15Z",
+      "pushedAt": "2026-12-15T21:57:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -194,13 +196,13 @@
         "vercel"
       ],
       "summary": "Audits a Next app's browser initial-load work, reporting oversized client bundles, duplicate dependencies and features that can wait for interaction, and changing source only when the owner asks for fixes.",
-      "fitReason": "Shares the plugin's habit of separating audit from fix and checking changes against risk, but adds a focused analysis workflow for Next client bundles.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the plugin's habit of separating audit from fix and checking changes against risk, but adds a focused analysis workflow for Next client bundles."
     },
     {
       "id": "gh.vercel.next_2ejs.skills.next-cache-components-adoption",
@@ -209,11 +211,11 @@
       "owner": "vercel",
       "repo": "next.js",
       "score": 74.56,
-      "stars": 144022,
+      "stars": 144035,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:21:15Z",
+      "pushedAt": "2026-12-15T21:57:49Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -233,13 +235,14 @@
         "vercel"
       ],
       "summary": "Guides adoption of Cache Components in a Next app, sequencing the work and clearing the routes that block the build. It covers the codemod, the choice to opt routes out or fix them in place, and a dev loop checked in a browser.",
-      "fitReason": "Adds a guided migration workflow for one framework feature, which sits beside the general build, review and fix flow.",
+      "installs24h": 736,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a guided migration workflow for one framework feature, which sits beside the general build, review and fix flow."
     },
     {
       "id": "gh.vercel.next_2ejs.skills.next-cache-components-optimizer",
@@ -248,11 +251,11 @@
       "owner": "vercel",
       "repo": "next.js",
       "score": 86.56,
-      "stars": 144022,
+      "stars": 144035,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:21:15Z",
+      "pushedAt": "2026-12-15T21:57:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -272,13 +275,13 @@
         "vercel"
       ],
       "summary": "Guides an agent to make the meaningful UI of a Next route commit immediately on a first load or client navigation, by writing a failing Playwright instant test, working it to green, and keeping it as a regression guard.",
-      "fitReason": "It shares the test-driven, verify-then-ship approach of the session rules and PR flow, but adds Next-specific rendering and Suspense optimization that those capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the test-driven, verify-then-ship approach of the session rules and PR flow, but adds Next-specific rendering and Suspense optimization that those capabilities do not cover."
     },
     {
       "id": "gh.vercel.next_2ejs.skills.next-partial-prefetching-adoption",
@@ -287,11 +290,11 @@
       "owner": "vercel",
       "repo": "next.js",
       "score": 78.39,
-      "stars": 144022,
+      "stars": 144035,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:21:15Z",
+      "pushedAt": "2026-12-15T21:57:49Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -311,15 +314,13 @@
         "vercel"
       ],
       "summary": "Guides turning on Partial Prefetching in a Next app and working through the insights it raises, with a production test suite that checks prefetched UI is preserved before the flag is switched on.",
-      "hotChange24h": 2,
-      "hotRank": 223,
-      "fitReason": "adds a framework-specific adoption sequence for Partial Prefetching, beside the repository setup and audit passes it shares with the plugin.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "adds a framework-specific adoption sequence for Partial Prefetching, beside the repository setup and audit passes it shares with the plugin."
     },
     {
       "id": "gh.vercel.next_2ejs.skills.next-performance",
@@ -327,12 +328,12 @@
       "name": "next-performance",
       "owner": "vercel",
       "repo": "next.js",
-      "score": 77.91,
-      "stars": 144022,
+      "score": 78.02,
+      "stars": 144035,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:21:15Z",
+      "pushedAt": "2026-12-15T21:57:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -352,13 +353,13 @@
         "vercel"
       ],
       "summary": "Diagnoses slow or intermittent Next app routes, browser startup and navigation, and heavy client JavaScript, starting from the app's local request insights before any self-run measurements. It edits only on request.",
-      "fitReason": "Adds a focused performance diagnosis workflow for Next apps, while the Directory plugin provides session rules, risk classes and repository audits that this skill does not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a focused performance diagnosis workflow for Next apps, while the Directory plugin provides session rules, risk classes and repository audits that this skill does not cover."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser._2eclaude.skills.verify",
@@ -367,11 +368,11 @@
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
       "score": 72.6,
-      "stars": 5394,
+      "stars": 5400,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:01:17Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -387,13 +388,13 @@
         "web"
       ],
       "summary": "Drives an engine app headlessly in a pseudo terminal, records every frame as a video, and builds a summary page with a timeline and checks.",
-      "fitReason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover."
     }
   ]
 }

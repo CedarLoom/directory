@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x",
   "name": "100x",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T21:16:32Z",
+    "pushedAt": "2026-12-15T21:55:48Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 7000,
-    "starTrend": 0.16,
+    "stars": 7300,
+    "starTrend": 0.31,
     "starsGained30d": 0,
     "adoption": 530,
     "sentiment": 0.6,
@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 920,
+    "installs": 950,
     "testsShipped": false,
     "readMinutes": 18,
     "toolClasses": 0
@@ -86,25 +86,25 @@
     "windsurf"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a structured, time-managed workflow for rapid prototyping and iterative refinement to the agent's capabilities."
+    "reason": "Shares the build, review and fix flow and the overnight run with the plugin, but adds a visual polish thread that ends in a screenshot-checked prototype."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 78.62,
+    "total": 78.72,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.91,
+        "points": 2.95,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.48,
+        "points": 9.54,
         "max": 10
       },
       {
@@ -229,13 +229,13 @@
     "github"
   ],
   "summary": {
-    "text": "100x creates a single thread to develop and polish a prototype from a prompt through iterative builds, testing, and reviews.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Runs one build thread from a brief to a finished prototype, with polish passes, screenshot checks, a review and a report. Sibling modes cover mockups, judge rounds, overnight runs, status and setup.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "b5c0fa3ad6749a15a680c0862507f3fad49a1ed93252d2f44d11805d7df22292",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "09aefcb502e00eb500818ca362036ba99d082f98",
   "sinceLastRating": {
     "commit": "f4a6d31a0edfcf9095dc4094be9dc0b3f4611bde",
@@ -328,51 +328,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly defines that a brief starting with 100x triggers the build process."
+        "reason": "It states that the owner calls it by typing 100x with or without a brief, or by asking for a prototype worth keeping."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides specific modes and numbered phrases to control the duration, versioning, and judging process."
+        "answer": "partly",
+        "reason": "The visible text gives run stances, number phrases and mode choices, but the full build procedure falls past the cut."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes examples of how to format briefs and command calls in different environments."
+        "reason": "It gives examples such as 100x a status page and how number phrases set the run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes risks such as potential rework, the need for external tools, and rules for when to stop or ask questions."
+        "reason": "It names limits such as asking one question when unsure, skipping checks only on request, and mockups ending unreviewed."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requests standard access to build, test, and browser tools required to complete the specified tasks."
+        "reason": "It needs the 100x command line tool and browser checks for its task, and the agent itself installs nothing."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:06.284Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models, but it leans on many NEVER and must-style rules and includes workaround advice such as the background job note for dev servers. Those parts read as habits from earlier model generations."
+        "reason": "Written with capital state labels such as NO RULE and UNREVIEWED and many repeated Never rules. It also includes dated workaround detail, like running a dev server as a background job, that current models rarely need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The pre-flight is capped at twelve lines, yet its seven fixed lines plus assumptions, call lines and a model line can exceed that. The voice rule of at most three points also sits awkwardly with the seven-line pre-flight."
+        "reason": "Mostly coherent, with the modes, judge rules and question rules lining up across sections. Some round counts and stage ordering are spread over many cross references that are hard to confirm."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The mode table, the number phrase tables and the judge rules repeat across the description and body. Long tables and command lists could live in reference files that the agent reads only when needed."
+        "reason": "Far too long for one context load, with large tables, a long command list and many pointers that belong in separate files read on demand. Much of the stance and reply text repeats the same rules."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names the trigger word and a concrete run from brief to a reviewed, screenshot-proven prototype. That staged procedure with judges and a report is something an agent would not apply as well unprompted."
+        "reason": "The description names concrete trigger words like typing 100x and asking for a prototype worth keeping. It adds a full pipeline, judge loops and ledger rules that an agent would not apply as well unaided."
       }
     }
   }

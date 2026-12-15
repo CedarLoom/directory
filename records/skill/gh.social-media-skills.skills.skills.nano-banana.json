@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.social-media-skills.skills.skills.nano-banana",
   "name": "nano-banana",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 580,
+    "stars": 590,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 110,
@@ -85,14 +85,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds image prompting capabilities for social media workflows that are not among the current CedarLoom agent functions."
+    "reason": "Adds image prompt writing for social posts, which CedarLoom does not cover, while sharing a brand-profile and post-publishing flow with its scheduling and review work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.25,
+    "total": 76.28,
     "parts": [
       {
         "signal": "installs",
@@ -101,7 +101,7 @@
       },
       {
         "signal": "stars",
-        "points": 5.82,
+        "points": 5.85,
         "max": 10
       },
       {
@@ -194,20 +194,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill crafts prompts for the Gemini image generation model to create social media content with specific branding and layout requirements.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Teaches writing natural-language prompts for the Nano Banana Gemini image model to make social media images, with brand grounding, legible text, consistent reference images, aspect ratios and AI disclosure.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "9ac4aecfb81762adc814eade6c92c778d6c56fdfc0244420806c739c0cee8af7",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
   "instructionHash": "c74fbaa8b2b163e9fe8a8a189134c640df052b0ac990b572b2a0f40f66220716",
   "kind": "skill",
@@ -252,28 +277,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies which social media tasks and image types this skill supports."
+        "reason": "The skill states when to run it, namely for Nano Banana or Gemini image prompts and AI images for social posts or edits."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The guide outlines a logical flow from reading brand profiles to verifying outputs and shipping."
+        "reason": "The skill gives numbered steps from reading the brand and job through writing the prompt, picking a recipe, and verifying and shipping."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The skill refers to specific recipes and documentation for effective prompt patterns."
+        "answer": "partly",
+        "reason": "A separate examples file holds weak to strong prompts, but the main text itself gives few concrete examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It clearly defines the boundaries regarding model fit, prohibited content and the need for manual verification of text."
+        "reason": "It names its limits, including SynthID and AI disclosure, no real people or copyrighted characters, verifying text and data, and a fast-moving model landscape."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It focuses on prompting logic and directs actual API integration to a separate dedicated file."
+        "reason": "The text asks for no tool access of its own and only reads the brand profile while pointing to an integration guide for API work."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.567Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written for current Gemini image models using natural language without capital letter commands or repeated MUST rules. The only dated-looking note is a reminder to re-verify model names quarterly."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The routing to other models, brand loading and aspect ratio guidance agree across the description and the steps. No instruction contradicts another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The description and body repeat the strengths and routing points, and the quality bar and edge cases restate earlier steps. Long reference material is already moved into separate files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete jobs such as quote graphics, carousels and thumbnails that a task would match. It adds model-specific guidance on text-first copy, reference consistency and platform ratios."
       }
     }
   }

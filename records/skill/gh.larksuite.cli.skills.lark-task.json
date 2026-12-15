@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.larksuite.cli.skills.lark-task",
   "name": "lark-task",
   "links": {
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 90,
     "parts": [
@@ -180,11 +180,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -216,7 +216,7 @@
     "sourceHash": "f7c2e58a05d2a6fecfd8a1295d6c6863312ed46d77bb93b09ffd84aed19b051b",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "ce7c042aa31d1ec712546adc62434c34bcb6f415564531edfefba580de49a1cc",
   "kind": "skill",
@@ -309,23 +309,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:25.588Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.534Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Relies on capitalised CRITICAL and repeated MUST and forbidden style rules typical of older models. Otherwise the steps target the current CLI and its help output directly."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The routing rules, shortcut preferences and field-confirmation guidance do not conflict with each other or with the description. The search and list guidance is coherent."
+        "reason": "Routing rules for search, list and member operations agree with each other and with the description. Overlapping guidance does not produce direct conflicts."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The full shortcut table, the API resource list and the permission table are long reference material that could sit in a separate file. Much of the routing prose also repeats itself."
+        "reason": "The full resource list and permission table are long reference material that could move to a separate file. Much of the routing text also repeats points made in other sections."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete task triggers such as creating to-dos, tracking progress and assigning tasks. The body adds specific routing against lark-meeting and Task GUID rules that an agent would not apply by default."
+        "reason": "The description names many concrete task phrases, and the skill adds non-obvious rules such as GUID versus display number and the split from meeting todos. An agent would not reliably apply these without it."
       }
     }
   }

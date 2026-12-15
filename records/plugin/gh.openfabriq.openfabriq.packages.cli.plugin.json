@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.openfabriq.openfabriq.packages.cli.plugin",
   "name": "openfabriq",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 146,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [
     "remote-instruction"
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the ability to automate repository workflows including triage, implementation, and code review with the CedarLoom plugins."
+    "reason": "Shares issue triage, implementation, review and fix work on GitHub repositories with CedarLoom, but adds agents defined in readable files that also run under OpenCode."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 63.99,
     "parts": [
@@ -176,11 +176,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -205,33 +205,33 @@
     "github"
   ],
   "summary": {
-    "text": "Openfabriq manages software development tasks by deploying agents to triage, implement, review, and fix issues within a repository. It provides automated workflows for software maintenance and pull request management.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Openfabriq is a plugin that sets up AI agents to triage, implement, review and fix issues in a GitHub repository. The agents are defined in readable files and run with Claude Code or OpenCode on a local machine or a team server.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "5ac15e91e957c1316e17f585c1fa386b3e2f64e11698b3e46b7c0646b3cfee08",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:40.095Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.495Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The instructions use plain prose and mostly lowercase directives without shouting or role-play preambles. They name no past model generations and add no step-by-step crutches."
+        "answer": "partly",
+        "reason": "Mostly written for current models with plain instructions and few capitals or threats. Some repeated Never rules and long prescriptive step lists remain."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The setup skill says five questions is the norm but then lists six. Otherwise the two skills agree on commands, the maintainers rule and the rule that only the person runs apply, start or connect."
+        "reason": "The setup skill says five questions is the norm yet lists six. Otherwise the two skills agree on the engine rules and the security limits."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The setup skill is very long and restates security rules and the never run commands warning in several places. The diagnose skill is tighter, and the format reference is kept in a separate file."
+        "reason": "Both skills are long and repeat rules, such as never running apply or start, in several places. Some detailed reference material is moved to a separate file read on demand."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "Diagnose only reads and explains why a run did or did not happen, while setup creates and changes the factory files. Each description says when to use it and the two do not overlap."
+        "reason": "The diagnose and setup skills cover distinct tasks and each description says when to use it. Neither duplicates the other."
       }
     }
   },
@@ -274,7 +274,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

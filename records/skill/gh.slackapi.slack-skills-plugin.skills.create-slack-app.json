@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.slackapi.slack-skills-plugin.skills.create-slack-app",
   "name": "create-slack-app",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:16Z",
+    "pushedAt": "2026-12-15T10:06:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "headSha": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-12-07",
@@ -57,7 +57,7 @@
     "stepCount": 10,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 3700,
+    "installs": 3800,
     "testsShipped": false,
     "readMinutes": 16,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds specific project initialization workflows that integrate with the Slack command line toolset."
+    "reason": "Scaffolds a new Slack Bolt project from a template, a setup task that none of the plugin's repository, review or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.74,
+        "points": 4.78,
         "max": 10
       },
       {
@@ -185,21 +185,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill automates the setup, scaffolding, and local configuration of Slack applications using the Slack command line interface.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides a developer through creating a new Slack app or agent with the Slack CLI, covering prerequisites, login, choosing a workspace such as a developer sandbox, and scaffolding a local Bolt JS or Python project from a template.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "50ad483a4f8e5aa4faa955d63d4786e80ac7aa97b5cfbe4eaabf0c14f384d8ac",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef",
   "instructionHash": "e336ee18903f4ac613a5dc2692902e5e934fc52f43dd689399f19148fbdeccf3",
   "kind": "skill",
   "frontmatterFields": [
@@ -354,32 +379,55 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/create-slack-app",
-    "commit": "3e0c9d7e1d90be1823c92ffc5cd63ee33bede5cb"
+    "commit": "42f8d41190c350adcc8096bf4830d7a8dc5b7bef"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text defines clear triggers and scenarios for starting a new app or working with an existing one."
+        "reason": "It names clear trigger phrases such as create a Slack app and new Bolt app, and says when the existing app hand-off applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a comprehensive procedure covering prerequisites, authentication, workspace selection, and project creation."
+        "reason": "Numbered steps cover checking prerequisites, authenticating, choosing an install target and scaffolding the project."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it includes code blocks and tables for CLI commands, template arguments, and workspace target options."
+        "answer": "partly",
+        "reason": "It gives sample arguments and CLI commands for sandbox listing and creation, but no full worked session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it highlights constraints like Slack CLI version requirements, sandbox inactivity policies, and authentication steps."
+        "reason": "It states the basic sandbox limits, the CLI version needed for passwordless sandbox creation, and the rule not to collect passwords."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs shell commands and login flows for the Slack CLI, which is wider than reading files, though it stays within app setup."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.573Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it instructs the agent to use the existing slack-cli skill and avoids asking for sensitive credentials like passwords."
+        "reason": "Written for current models with plain imperative steps and no role-play or capital letter commands. A few repeated Do not and Never lines appear but they state real limits rather than shouting."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Steps and notes agree on framework handling, sandbox creation without a password and the env set flow. No contradiction found between the description and the body."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Useful content but long, with full template and provider tables plus detailed sandbox and approval guidance that could sit in separate reference files. Some repetition appears between Step 3 and the Notes section."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases and the flags a handoff passes. It adds specific procedures such as sandbox creation and hidden key entry that an agent would not get right unaided."
       }
     }
   }

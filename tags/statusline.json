@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.gwittebolle.claude-carbon._.claude-carbon",
@@ -8,11 +8,11 @@
       "owner": "gwittebolle",
       "repo": "claude-carbon",
       "score": 52.71,
-      "stars": 277,
+      "stars": 279,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:32:56Z",
+      "pushedAt": "2026-12-15T16:43:10Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -37,11 +37,12 @@
         "statusline",
         "sustainability"
       ],
-      "summary": "Claude Carbon tracks the carbon emissions of Claude Code sessions by calculating estimates based on local token usage. It displays the footprint in the terminal status line and provides a dashboard in the Claude desktop app for viewing usage history and generating summary reports.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "claude-carbon is a Claude Code plugin that estimates the CO2 of each session from local token usage, shows it in the status line and desktop app, and keeps a local history with reports.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.spobi.context-carwash.plugin",
@@ -49,8 +50,8 @@
       "name": "carwash",
       "owner": "Spobi",
       "repo": "context-carwash",
-      "score": 72.36,
-      "stars": 73,
+      "score": 72.38,
+      "stars": 74,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -79,11 +80,12 @@
         "handover",
         "statusline"
       ],
-      "summary": "This tool manages the session context by providing size visibility, clearing features, and selective persistence.",
-      "fitReason": "It tracks cache expiration and memory usage to help manage session tokens and storage space.",
+      "summary": "Carwash is a Claude Code plugin that shows the full size of the session context and how long until the prompt cache expires. It lets you clear the session without losing the context you choose to carry into the next one.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a live view of context size and cache expiry, which CedarLoom does not show, and lets you choose which context carries over a clear."
     },
     {
       "id": "gh.gwittebolle.claude-carbon.skills.carbon-badge",
@@ -92,11 +94,11 @@
       "owner": "gwittebolle",
       "repo": "claude-carbon",
       "score": 63.76,
-      "stars": 277,
+      "stars": 279,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:32:56Z",
+      "pushedAt": "2026-12-15T16:43:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -122,13 +124,13 @@
         "sustainability"
       ],
       "summary": "Runs a bundled script that finds the Claude Carbon install and prints a Markdown badge snippet and image link showing the user's Claude Code carbon footprint for a README. The badge is a static monthly figure for one developer.",
-      "fitReason": "Adds a carbon footprint badge beside CedarLoom, which reports on tool and skill use but not on energy or emissions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a carbon footprint badge beside CedarLoom, which reports on tool and skill use but not on energy or emissions."
     },
     {
       "id": "gh.gwittebolle.claude-carbon.skills.carbon-card",
@@ -137,11 +139,11 @@
       "owner": "gwittebolle",
       "repo": "claude-carbon",
       "score": 61.76,
-      "stars": 277,
+      "stars": 279,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:32:56Z",
+      "pushedAt": "2026-12-15T16:43:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -167,13 +169,13 @@
         "sustainability"
       ],
       "summary": "Generates shareable PNG report cards of the carbon footprint of your Claude Code sessions. It saves the cards to a folder and opens that folder, falling back to an HTML page when no browser can draw the PNGs.",
-      "fitReason": "It adds carbon footprint report cards that none of the listed capabilities cover, running beside the rules, workflow and watcher features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds carbon footprint report cards that none of the listed capabilities cover, running beside the rules, workflow and watcher features."
     }
   ]
 }

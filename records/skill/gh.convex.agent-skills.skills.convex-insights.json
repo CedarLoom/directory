@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-insights",
   "name": "convex-insights",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -62,25 +62,24 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "This skill adds operational observability and diagnostic reporting to the existing repository management and build flow capabilities."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +172,44 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "summary": {
-    "text": "This skill enables coding agents to query logs and performance health for Convex applications using natural language.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "a78d1316c39a4768865c65556baa7fec123389eadf7b3679143efdc158bcc938",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "a78d1316c39a4768865c65556baa7fec123389eadf7b3679143efdc158bcc938"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "8f74e419b60d0b3d0c0894d22056fc7e4525476f1a3130fa38304e7ef2c05380",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +247,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-insights",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -234,29 +256,26 @@
       "line": 6
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the text explicitly guides the agent to use this skill for failure, health and trace inquiries."
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Heavy capitals such as GUARD, DISCOVER and NO, plus repeated never rules, read as dated emphasis that current models need less of. The body could state the same limits in plain sentences."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "the text provides a detailed multi-step procedure for gathering and filtering data."
+        "reason": "The steps and rules agree on read only scope, client side filtering and handing perf and cost fixes to advisor. Nothing in the body conflicts with the description."
       },
-      "examples": {
-        "answer": "no",
-        "reason": "the text describes the output structure but does not include concrete example interactions."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The opening paragraph about an observability surface in the wild is filler, and the generated comment adds nothing. The tool limit notes repeat across steps and rules and could move to a separate file."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it clearly identifies limitations regarding tool filters and the scope of log data."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it specifies which read-only tools are required and mandates a read-only execution policy."
+        "reason": "The description names concrete triggers such as failures, slow functions and deploy causality that a task would match. The procedure on tool limits and client side filtering adds knowledge an agent would not apply on its own."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.emilkowalski.skills.skills.interrupt-ui",
   "name": "interrupt-ui",
   "links": {
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 65000,
+    "stars": 66000,
     "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -53,7 +53,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 11000,
+    "installs": 14000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This adds procedures to test and fix animation responsiveness that fall outside the automated maintenance and audit tasks."
+    "reason": "Adds a focused check of UI animations for interruptions, which the general maintenance audits and review flows do not cover on their own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 83.08,
+    "total": 83.4,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.18,
+        "points": 6.5,
         "max": 10
       },
       {
@@ -182,11 +182,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps developers detect and repair user interface animations that fail to respond correctly when interrupted.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Checks that every animation in an app can be interrupted halfway, finds ones that jump, restart, ignore clicks or block the page, and fixes their causes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "9a1bad8878b62ad915a90fe1eca34ad3a74f64216bc96b9ce82e74482a777b5e",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
@@ -278,51 +278,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it explains when to use the skill to address jumpy animations, ignored clicks or blocking UI elements."
+        "reason": "It lists clear triggers, such as jumps on quick clicks or menus that cannot close while opening, and names other skills for other cases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a detailed process for identifying, interrupting, fixing and retesting animations."
+        "reason": "It gives four numbered workflow steps, from listing the animations through interrupting them, fixing the causes and checking again."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a table of common UI issues with specific causes and fixes."
+        "reason": "It includes a table mapping symptoms to fixes and a sample output table with two filled rows."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it defines the scope of using springs versus keyframes and references other skills for drag or easing tasks."
+        "reason": "It forbids removing animations or making users wait, limits clicking to demo data, and notes that keyframes suit only irreversible motion and that real phones need a physical check."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "the task requires local browser interaction and file modification which is appropriate for UI debugging."
+        "answer": "partly",
+        "reason": "It needs a browser, DevTools and screen recording to click through the app, which goes beyond the code reading a code-only review would require."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:36:54.570Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.523Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Hard Rules lean on heavy emphatic Always and Never phrasing and the Initial Response forces a scripted reply with a name-drop. The fixes themselves target current APIs without legacy workarounds."
+        "answer": "yes",
+        "reason": "The skill targets modern tools such as CSS transitions and starting style rather than dated habits. It has no capital letter commands, threats, role-play preamble or model-generation limits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The rules, workflow and fix table agree with each other and with the description. The only small mismatch is the halfway wording against the 30 and 70 percent interrupt points."
+        "reason": "Its hard rules, workflow steps, fix table and output format agree with one another and with the description. Keyframes are allowed only for cases that cannot be reversed, which fits the rest of the text."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The fix table and procedure earn their place. The scripted opening line, the sample output table and the closing link add length that could move to a separate file."
+        "reason": "The fix table and interruption checklist are dense and useful. The canned reply required on a bare invocation and the closing pointer to outside docs add little to the working context."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers a task would match, such as a dialog that cannot close while opening. It gives specific fixes like starting-style, popLayout and pointer-events that an agent would not reliably apply unaided."
+        "reason": "The description names concrete triggers an agent would match, such as a menu that cannot close while opening or clicks ignored during an animation. The body adds a specific interruption procedure and cause-to-fix mapping that an agent would not apply unprompted."
       }
     }
   }

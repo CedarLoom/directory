@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-create-component",
   "name": "convex-create-component",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-15",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a procedure for structuring backend modules and enforcing boundary patterns in Convex applications."
+    "reason": "Covers Convex component design, while the plugin provides session rules, risk-based build and review flows and GitHub pull request handling for any change in a repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -80,7 +80,7 @@
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,47 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps developers build and wire reusable Convex components with isolated tables and backend APIs.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent in building reusable Convex components that own isolated tables and backend functions, exposing a small API that the app calls through its own wrapper functions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "0f372b0f810411a8986533df365866e4cf6f4ea483f787a50ba191df94125ba2",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "88e082748949c4b7f7e563213aeed290fb7b499546dc47c7d31ab8aec2905223",
   "kind": "skill",
   "frontmatterFields": [
@@ -236,32 +262,55 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-create-component",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text lists specific scenarios for component creation and extraction of logic."
+        "reason": "It states clearly when to use it, listing new components, reusable backend modules, integrations and component boundary work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the workflow provides a sequence of actions from planning to implementation and wiring."
+        "reason": "A numbered workflow walks through choosing the shape, planning tables and functions, wiring the app and running codegen."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the text includes a full skeleton for a notification component and app-side wrappers."
+        "reason": "It includes a full component skeleton with schema, functions, app wiring and a wrapper, plus good and bad patterns."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it outlines critical rules regarding auth, environment access, and ID handling across boundaries."
+        "reason": "It has a When Not to Use list and Critical Rules covering auth, env access, ID types, HTTP routes and pagination."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks the agent to run npx convex dev and create files, but it does not state any explicit tool grant or limit on what the agent may touch."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.065Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "it requires only standard coding access to manage project files and execute local dev commands."
+        "reason": "The skill uses plain instructions without capitals, repeated MUST or role-play preambles. Its workarounds for paginate and auth boundaries reflect real platform limits rather than old model habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Most rules agree with the skeleton and checklist. The app wrapper myUnread omits a returns validator although a rule requires one for all public functions, and the reference file is said to be read both before and after user confirmation."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The workflow and rules are dense and useful. The full skeleton and the repeated sendNotification wrapper in the patterns section add length that could move to a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists task-matching triggers such as new components and integrations. The skill adds Convex-specific boundary rules and a decision tree that an agent would not reliably apply without it."
       }
     }
   }

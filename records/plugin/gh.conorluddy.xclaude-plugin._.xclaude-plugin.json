@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.conorluddy.xclaude-plugin._.xclaude-plugin",
   "name": "xclaude-plugin",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 533,
     "alwaysOnComponents": 8,
     "hasComponents": true,
+    "componentWhenShare": 0.88,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.88,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "weakens-guardrails",
@@ -89,12 +89,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specialized tools for interacting with Apple developer environments that are not part of the core plugin set."
+    "reason": "It shares the Claude Code plugin format with CedarLoom but adds iOS build, simulator and UI tooling that CedarLoom does not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 69.67,
     "parts": [
@@ -186,11 +186,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -215,32 +215,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin provides modular tools for managing iOS development workflows, including building, testing, and UI automation within Xcode and the iOS Simulator.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "xClaude Plugin is a deprecated Claude Code plugin that groups iOS build, simulator, UI automation and testing tools into eight modular MCP servers, so users can enable only the ones they need. The author no longer maintains it.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "74ccc465a5c35bf64f29a5df2594fd5382e0db70aa60d4c3481cb2896da66517",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:19.906Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.494Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "The simulator skill uses a CRITICAL banner, capitals and repeated NEVER and MUST rules. The other files are mostly neutral but share some of the same emphatic framing."
+        "answer": "partly",
+        "reason": "The simulator skill uses capitalised emphasis such as CRITICAL, NEVER and MUST repeatedly and the testing skills contain a few dated habits. Most content is written for current tools though."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The simulator skill bans bash for simulator tasks but also lists a booted target that only some tools accept. Several files also mix tool names and CLI commands without a clear rule for when each applies."
+        "reason": "The accessibility skill says contrast applies to large text at 18pt in one place and mismatched AAA ratios appear. The simulator skill also says bash is never allowed yet mentions a bash loop."
       },
       "earnsContext": {
-        "answer": "no"
+        "answer": "no",
+        "reason": "The skills are very long with extensive repetition, filler and generic code samples. Reference material is embedded in the main files rather than kept in separate files read on demand."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Crash debugging, performance profiling and simulator workflows cover clearly separate tasks. Accessibility testing and iOS testing patterns both cover UI tests and CI checks, so their scope overlaps."
+        "reason": "The skills have distinct domains, but accessibility, testing and crash debugging overlap on UI test failures and the simulator skill duplicates workflow steps from others. Descriptions do say when to use them."
       }
     }
   },
@@ -296,7 +297,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

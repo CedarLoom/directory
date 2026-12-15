@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cedarloom.cedarloom.plugins.cedarloom.skills.away",
   "name": "away",
   "links": {
@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:28:19Z",
+    "pushedAt": "2026-12-15T22:02:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.38.0",
-      "date": "2026-12-14"
+      "tag": "v0.40.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "7e3e7669c478f9c2778665df4e3fa03c741db585"
+    "headSha": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -41,19 +41,19 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.11,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 187,
+    "descriptionLength": 275,
     "bodyLines": 12,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 344,
-    "whenToUse": false,
+    "bodyTokens": 348,
+    "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 0,
     "limits": false,
@@ -77,9 +77,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 56,
+    "total": 62,
     "parts": [
       {
         "signal": "installs",
@@ -158,7 +158,7 @@
       },
       {
         "signal": "whenToUse",
-        "points": 0,
+        "points": 6,
         "max": 6
       },
       {
@@ -186,27 +186,25 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "This skill restricts agent sessions to autonomous work by disabling human interaction requests for a set duration or until turned off.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "02dedd68a226f2862ce66b6884a9fc174b265a86f916508a300dbb21d7a9f561",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "d54134cb5cae234bd3051b5c2c3dfb795b953a8cde9972cab49b9c90e24caadd"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469",
   "sinceLastRating": {
-    "commit": "c5b386999ba5af1d161616835785cca1f22b81ec",
+    "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 1,
-        "removed": 1,
+        "added": 5,
+        "removed": 6,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "44039d5dd119c1f5c3695eaf57a805205d06a1c6dd743bb72e9dc098f2d345d7",
+  "instructionHash": "843882a1bbdd4f62c1e025af3e5ed474a3d88210a16354051d483ea4c1e83c55",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -216,7 +214,7 @@
     "metadata"
   ],
   "bodyLines": 12,
-  "words": 421,
+  "words": 404,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -228,8 +226,8 @@
     "lines": []
   },
   "tokens": {
-    "metadata": 245,
-    "body": 344
+    "metadata": 222,
+    "body": 348
   },
   "allowedTools": [],
   "agents": [
@@ -240,39 +238,14 @@
   ],
   "files": {
     "scripts": 0,
-    "references": 0,
+    "references": 1,
     "assets": 0
   },
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/away",
-    "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585"
+    "commit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It states to use this when you leave the terminal or need to force the agent to work independently."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It explains how to set the mode, specify a duration or end the autonomous period with the off command."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It provides specific argument formats such as 30m, 2h or a time for the duration."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It mentions the risk of refusing questions and notes that off only processes a limited number of queued items."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It only accesses the necessary files to store the state and update issue labels or comments."
-      }
-    }
-  }
+  "category": "workflow"
 }

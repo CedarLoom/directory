@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
   "name": "pi-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -79,14 +79,14 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This skill adds a workflow for orchestrating external coding agents rather than executing tasks directly through the current agent session."
+    "reason": "Shares the build, review and fix flow and diff review, but the implementer here is the external Pi CLI and the orchestrator commits directly instead of opening pull requests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,20 +190,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "The pi-delegate skill allows an agent to dispatch coding tasks to an external command line interface and manages the process of reviewing and committing the resulting changes.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Delegates a coding task to the Pi coding agent CLI as a background implementer, then has the orchestrator review the diff and commit the result itself. It covers writing the brief, dispatching it through a bundled relay script and checking the gates.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "1c780605a74fa559f996f123e99d37c0a22029cde0cf4d0c295e354e818adaea",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "17dc6aa147fbe6b9a07d7720c87d061b7cd1c7f4ac96d55780fbeaed258a35b4",
   "kind": "skill",
@@ -324,28 +349,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill text provides specific instructions on when to delegate tasks versus performing them inline."
+        "reason": "The skill names the phrasings that trigger it and states when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The document outlines a five step procedure for writing a brief, dispatching, waiting, reviewing, and committing the code."
+        "reason": "It gives a five-step loop covering brief, dispatch, wait, review and landing."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text includes a clear code block showing how to use the relay script with various command line arguments."
+        "answer": "partly",
+        "reason": "It shows relay command lines with flags but no complete worked brief or session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies risks related to agent autonomy and lack of sandboxing while noting task size restrictions."
+        "reason": "It names when not to use it, the missing sandbox and the unprompted write runs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires only shell and file system access to manage the external agent and its output files."
+        "reason": "It needs only a shell command and file access, which matches its task of dispatching and reviewing."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The skill is mostly plain modern prose without role-play, step crutches or model-generation references. It still leans on capitalised emphasis such as DO NOT USE in the description and bolded warnings in the body."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "No instruction conflicts with another, and the description matches the scope of the body. The timeout default and the read-only limits agree across sections."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Most sections carry procedure, but the sandbox caveat repeats between the not-to-use list and the autonomy section. The flag list and reference pointers are useful but add bulk to the always-loaded body."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrasings such as have Pi implement X, which a matching task would hit. The body adds Pi specific flags, relay behaviour and review steps that an agent would not know by default."
       }
     }
   }

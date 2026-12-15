@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.correct",
   "name": "correct",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 19000,
+    "installs": 20000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the ability to perform maintenance passes and address agent errors by improving repository instructions and checks."
+    "reason": "It shares the audit and mishap review work of the CedarLoom plugin but adds turning each repeated correction into an enforced check."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.46,
+    "total": 80.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.9,
+        "points": 6.97,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -192,7 +192,7 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This tool helps prevent repetitive agent errors by modifying the repository architecture, type system, or testing suite to make mistakes impossible.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Finds mistakes agents repeat in a repo and makes each one hard to repeat, preferring architecture first, then types, lints, tests and docs last. Each fix is proven against a real past mistake and recorded in a rule table.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "79c87f8055b1c3bea8b04c08e6881870463ce84acd608f1943ce3595ca693399",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "0901a9de9096baad1186af90f15bcd09f3d6bdab14d1fe54644aab0a2cf1edbd",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,54 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/correct",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using this skill when an operator repeatedly corrects agents for the same mistakes in the repository."
+        "reason": "It states it runs after each operator correction and when the same mistakes recur, so the trigger is clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure to identify mistake classes and fix them using architecture, types, tests, or documentation."
+        "reason": "It gives an ordered procedure covering finding classes, fixing at the highest level, proving each check and keeping the rule table."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text describes a methodology but does not provide specific code examples of how to implement the fixes."
+        "answer": "partly",
+        "reason": "It refers to past mistakes and a reply format but includes no worked example of a class, check or lint."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It identifies the hierarchical levels of fixes and explains that documentation is the least effective way to prevent errors."
+        "answer": "partly",
+        "reason": "It requires a reason, an expiry date and human approval for exceptions, but it does not name other limits or risks of its changes."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The tool requires access to repository history, commits, and project files to identify patterns and implement structural changes."
+        "reason": "It declares no tool list and its work needs only reading history and editing and checking the repo."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:34.022Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "It avoids capitals, threats and role-play, but it frames agents as shortcut-taking copiers who see only opened files, a weakness framing that current models may not need."
+        "answer": "yes",
+        "reason": "The text avoids capitals, repeated MUST and role-play preambles and suits current models. It asks for architecture and checks rather than dated workarounds."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "A class must happen twice before it counts, yet the rule table says each operator correction should add a rule right away. The two triggers conflict."
+        "reason": "The description promises to make each mistake impossible yet the text allows exceptions and fails common patterns only on added lines. A class also needs two occurrences while the correction step applies after one."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is brief and each section gives a distinct step, with no long reference material or repeated guidance."
+        "reason": "Most lines carry a distinct step and the length stays modest for a skill file. The rule table and reply format are short enough to stay in context."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "partly",
+        "reason": "The description names the trigger of a correction and the command so matching is clear. The fix ladder is mostly general practice an agent could apply without this text."
       }
     }
   }

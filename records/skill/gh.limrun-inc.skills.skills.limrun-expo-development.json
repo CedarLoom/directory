@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.limrun-inc.skills.skills.limrun-expo-development",
   "name": "limrun-expo-development",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T14:00:28Z",
+    "pushedAt": "2026-12-15T22:02:22Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.5.10",
-      "date": "2026-12-14"
+      "tag": "v0.5.13",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "headSha": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
   "itemLastCommit": "2026-12-14",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds specialized workflows for Expo development builds and Metro tunneling to the general mobile app testing capabilities of the Limrun agent ecosystem."
+    "reason": "Adds Expo-specific build and Metro tunnel steps for running apps on Limrun devices, a workflow the plugin's capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 75.87,
     "parts": [
@@ -189,7 +189,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -198,7 +198,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides instructions for coding agents to develop and test Expo and React Native applications using remote iOS simulators and Android emulators on the Limrun platform.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides Expo and React Native apps through Limrun dev-client setup, reusable Debug builds, Metro tunnels and hot reload on remote iOS simulators and Android emulators.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "1fc20e2dc556f62c2aa88c459a6b805079168125e0fca4bf5f28ece47d49d184",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "02d426caabf4bfa9248e3222117a595b642e3db1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "a47c86aa237d4ed051db84961d745fd818fba19b",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
     "files": [
@@ -687,55 +687,55 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-expo-development",
-    "commit": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "commit": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text states to use this when developing Expo or React Native apps that require dev-client iteration on remote devices."
+        "reason": "The description and opening section name the Expo dev build, Metro tunnel and remote device situations where it applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text provides detailed procedures for verifying configurations, building assets, and managing device tunnels."
+        "reason": "It gives ordered steps for checking the app, building the Debug asset, creating devices and starting Metro."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the documentation includes bash commands and code snippets for each stage of the development process."
+        "reason": "It includes runnable shell commands for each stage, such as lim ios create and expo start."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it specifies the need to avoid local tooling and notes that native configuration changes require a fresh build of the app asset."
+        "reason": "It names limits such as stale assets after native changes and the ban on local Xcode, simulators and emulators."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it focuses on using Limrun commands and standard Expo tools to interact with remote infrastructure."
+        "answer": "partly",
+        "reason": "It calls the lim CLI, npx, git and adb, which fit the build and device task, though it also sends feedback reports to Limrun."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:01:42.550Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.581Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text gives plain procedural steps without capitalised shouting, repeated MUST or NEVER, role-play preambles, or step-by-step crutches. It targets current tooling and CLI versions."
+        "reason": "The skill uses plain prose and no capitalised rules, role-play preamble or model-era workarounds. Its guidance on tunnels, builds and asset reuse targets current Limrun tooling."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The asset naming, instance ID handling and rebuild rules agree across sections. The description matches the iOS and Android workflows the body covers."
+        "answer": "partly",
+        "reason": "Rebuild rules, asset reuse and the Android instance ID rule agree throughout. The gotcha about creating a fresh target sits a little awkwardly beside the retry advice for stale native graphs."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The rule that native changes require a fresh Debug build is repeated several times. The legacy iOS reverse tunnel and the Expo tunnel fallback could move to a separate reference file."
+        "reason": "The Android instance ID rule, dev-client URL steps and element tree advice repeat across several sections. The legacy reverse tunnel and Expo Go install details could move to separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as Expo dev build, Metro tunnel, hot reload and running an Expo app on a remote simulator. The body adds Limrun-specific dev-client URL, tunnel and asset-reuse procedures an agent would not know by default."
+        "reason": "The description names concrete triggers such as Expo dev builds, Metro tunnels and hot reload that a task would match. It adds Limrun-specific procedures like attaching a simulator to a remote Xcode build and reusing Debug assets."
       }
     }
   }

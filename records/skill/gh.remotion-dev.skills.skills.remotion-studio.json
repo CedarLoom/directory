@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-studio",
   "name": "remotion-studio",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 540000,
+    "installs": 550000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a specialized interface for visual feedback that is not covered by the current capabilities of the agent."
+    "reason": "It adds a video preview step for Remotion projects, which CedarLoom does not cover, beside its build, review and fix flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.91,
+    "total": 71.92,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a command to launch the Remotion Studio interface for previewing video projects.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Opens the Remotion Studio preview for a video project so the owner can see and steer changes, with flags for log level, port and starting another instance.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "b60481fe8c385b6864e30d734cb3b1a81af36fb66cb173322f3b43f4b7fdad12",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -250,28 +276,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text states to use it when creating or editing a video project."
+        "reason": "It states that Studio should be opened when a video is created or edited once the project can run."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives the specific command to run and instructions on how to handle the browser opening."
+        "reason": "It gives the exact commands and the sequence for the browser choice, including when to use the no-open flag."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it provides code blocks with the command and various flags for customizing the process."
+        "answer": "partly",
+        "reason": "It shows command lines and a flag table but no worked session from start to finish."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it explains the behavior when the process is already running and the requirement for an in-app browser."
+        "answer": "partly",
+        "reason": "It notes that the no-open flag needs an in-app browser and lists flag effects, but names no real risks or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it only requires access to run a terminal command for the preview server."
+        "reason": "It needs only the Studio command and an in-app browser, which matches the task of previewing a video."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text uses an emphasised capital SHOULD and a conditional warning about the browser, a dated emphasis habit. The rest of the steps are plain and suit current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps agree with each other and with the description. The Grok Build and other client branches do not conflict."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "Each step is needed and the text is short. The flag table is small enough to stay in context."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description is only three words and does not say when a task calls for it. The browser and Studio procedure adds some know-how beyond general practice."
       }
     }
   }

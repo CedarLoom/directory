@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-quotas",
   "name": "azure-quotas",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-14",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 790000,
+    "installs": 800000,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 0
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 87,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -192,12 +192,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,8 +219,8 @@
     "sourceHash": "cdadb7d5a5e262a0952e86ed7c967b36749415fb306c19a7c4393651740e709f",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "instructionHash": "650e3e7dbd59fbdb90febf143db213e16c72b5acc8057360c13d1d861559d791",
   "kind": "skill",
   "frontmatterFields": [
@@ -481,7 +481,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-quotas",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -512,23 +512,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:53.080Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.556Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It relies on capitals and repeated ALWAYS, NEVER, MUST and CRITICAL markers plus an AUTHORITATIVE GUIDANCE preamble, which are dated habits for current models."
+        "reason": "The text uses shouting capitals such as AUTHORITATIVE GUIDANCE and ALWAYS plus repeated NEVER and MUST rules typical of older models. Those emphatic habits belong to a dated style."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "It says CLI must be used first and always, yet the scripts section calls the scripts the primary path and workflow 1 starts with them. The REST and MCP guidance also varies in strength across sections."
+        "answer": "yes",
+        "reason": "The instructions to use the CLI first and treat the Portal as a fallback are broadly aligned across sections. Only minor wording differences appear in the adjustability notes."
       },
       "earnsContext": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Key rules such as use the CLI first and avoid the MCP server are repeated many times across sections. Long tables and inline script loops could move to the reference files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases like quota exceeded and vCPU limit. The body adds specific knowledge such as the quota name mapping workflow and which providers the quota API does not support."
+        "reason": "The description lists concrete trigger phrases such as check quotas and vCPU limit that a task would match. The skill adds Azure specific quota name mapping and CLI workflow knowledge an agent would not know unaided."
       }
     }
   }

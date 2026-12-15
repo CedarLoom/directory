@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-seo.skills.seo-shopify",
   "name": "seo-shopify",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T14:50:57Z",
+    "pushedAt": "2026-12-15T13:17:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.7.1",
-      "date": "2026-12-01"
+      "tag": "v3.0.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "headSha": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-01",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,10 +40,10 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4600,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 368,
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a signed, sitemap-complete crawl step for Shopify stores and leaves the audit, scoring and reporting to the seo-audit skill it sits beside."
+    "reason": "Adds a Shopify-specific crawl step beside the SEO audit pipeline, reusing its scoring and reports without changing them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -189,11 +189,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -218,15 +218,26 @@
     "github"
   ],
   "summary": {
-    "text": "Crawls a Shopify storefront the user administers without the usual page cap, using a Crawler Access signature from a project config, then feeds the results into the standard SEO audit pipeline.",
+    "text": "Extends the SEO audit for Shopify storefronts the user administers by running an uncapped crawl that covers the full sitemap, using a Crawler Access signature kept in a local env file. Without a valid signature, it falls back to the plain SEO audit.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "a7e22afe9b62ef2cc42d9911d586a29ae4015b8ba506b0ca9cf2db5d34dbf5f1",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "940e78d2214ef97612beaae75e7a0321ac029599c8a8bff7aca29f562ec6f017",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
-  "instructionHash": "011c037216aa13c09f76a1168c864856301cd355b12d47ca0ae8af7c1c76919a",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b",
+  "sinceLastRating": {
+    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "fc05401839ca92837570c6097889b7bc47df49122fdd771ce9bc8443819f569f",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -296,55 +307,28 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-shopify",
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "commit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the description and trigger phrases state clearly when the skill applies."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "the skill gives a numbered procedure with a precheck, crawl, audit and report stage."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "it shows command forms and routing table entries but no worked run with real output."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it lists hard limits on store ownership, host binding, signature expiry and checkout exclusion."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it needs shell access to run its scripts and read the crawl artifacts, which matches the task."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:39:16.876Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.528Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The skill leans on repeated never and do not warnings about robots and signatures. Otherwise it is a plain procedural flow with no role-play or step by step crutches."
+        "answer": "yes",
+        "reason": "Written in plain imperative prose without shouting capitals or role-play preambles. Its rules state concrete limits and reasons rather than repeated MUST or NEVER threats."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "Steps, exit codes, fallback rules and security notes agree with each other and with the description. No contradiction was found."
+        "answer": "yes"
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The defaults paragraph, fallback list and security section repeat points made earlier. Long flag lists and sitemap bounds could move to a reference file."
+        "reason": "The core procedure is lean, but the defaults list and flag catalogue could move to a separate reference file. Robots and signature warnings repeat across steps and the security section, adding length."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description gives concrete trigger phrases and the skill adds a specific signed crawl procedure with a precheck and exit code handling. A generic audit would not apply these as well."
+        "reason": "The description lists concrete phrases a Shopify audit request would contain. The body adds a signed crawl procedure with fallbacks that an agent would not know without it."
       }
     }
   }

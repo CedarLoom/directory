@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.latent-spaces.brag._.brag",
   "name": "brag",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 202,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.5,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.5
+    "readmeUsage": false
   },
   "flags": [
     "missing-file"
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This item adds video generation capabilities to the agent environment."
+    "reason": "Adds a creative launch-video skill beside the listed capabilities, which cover session rules, risk classes, pull requests and repository upkeep rather than video production."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 79.5,
     "parts": [
@@ -176,12 +176,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -201,31 +201,33 @@
     "github"
   ],
   "summary": {
-    "text": "Brag generates a short promotional launch video for a software project using motion, music, and text.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Turns a newly created project into a short, shareable launch video with music, motion and share copy, run from one command through the Hyperframes renderer.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f6e90bff7b1f9d210061f219522f015bb15a099687710626865e0118f959cf3d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:25:44.863Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.478Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Most of the text uses plain current wording without shouting or role-play. The model name check that hands off to named model generations is a dated habit."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The two skills hand off to each other on the same model list, which is coherent. However brag-slim asks for a polished slick feel in every tone while its chaotic and deadpan presets call for very different energy."
+        "answer": "no",
+        "reason": "The two skills claim the same trigger phrases, and brag points to a slim file that is not bundled. Brag relies on Hyperframes while brag-slim says it uses only tools already on the machine."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Both files carry long rule sections that repeat each other, such as the privacy and show the thing text. Much of the detail is useful, but the bulk could be trimmed."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "brag and brag-slim share the same trigger phrases and the same task of making a launch video. Their descriptions overlap so much that the split is mainly a model check."
+        "reason": "The two skills cover the same launch video task with near identical inputs and outputs. Their descriptions overlap on the same trigger phrases, so one largely duplicates the other."
       }
     }
   },
@@ -259,7 +261,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

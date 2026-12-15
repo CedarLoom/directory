@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-create",
   "name": "remotion-create",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 580000,
+    "installs": 590000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -63,14 +63,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a project generation workflow that integrates with other video editing skills to streamline the development of media compositions."
+    "reason": "Adds Remotion video creation steps, a domain skill that sits beside the plugin's own repository setup and build flow, and hands follow-up work to other Remotion skills."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 61.91,
+    "total": 61.92,
     "parts": [
       {
         "signal": "installs",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -172,20 +172,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill guides the creation of a new Remotion video project by scaffolding files and setting up dependencies.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides an agent through scaffolding a new Remotion video project, opening Remotion Studio for preview, and building the composition, with pointers to related Remotion skills for follow-up work.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "7a23551da2c2427a7b43e44094dd4fa3881e72b2132d777b960ee2b555614620",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -261,29 +287,26 @@
       "line": 27
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "The skill specifies exactly when to create a new project and when to skip this process if a folder is not empty or already configured."
+        "reason": "Written in plain imperative steps without forceful capitals or role play. It has no workarounds for old model limits."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "It provides command line instructions and logical steps for folder management and project initialization."
+        "reason": "The empty folder and non-empty folder branches agree with the skip rule for existing projects. No step contradicts another or the description."
       },
-      "examples": {
+      "earnsContext": {
         "answer": "yes",
-        "reason": "The skill includes specific command line snippets for scaffolding projects in empty or existing directories."
+        "reason": "Most of the text is short pointers to other skills and steps that each earn their place. No long reference material sits inline."
       },
-      "limits": {
-        "answer": "yes",
-        "reason": "It identifies constraints regarding folder content and dependency installation errors."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires minimal access to run command line tools and file operations for project creation."
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the task plainly but the body mostly routes to other skills. The scaffold command and metadata rules add some useful specifics."
       }
     }
   }

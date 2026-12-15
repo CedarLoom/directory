@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.obra.superpowers.skills.using-superpowers",
   "name": "using-superpowers",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T00:33:23Z",
+    "pushedAt": "2026-12-15T22:05:07Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -74,14 +74,13 @@
     "superpowers"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds a requirement to process information using specific framework skills before taking action or asking questions."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82,
     "parts": [
@@ -188,7 +187,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +201,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,14 +218,12 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill mandates that the agent identifies and invokes relevant pre-defined procedures before starting any task or communication.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "b6ec03eb4404b442c1dd5912aacf9071940b242f0be06d06fb2c834c52b78e99",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "b6ec03eb4404b442c1dd5912aacf9071940b242f0be06d06fb2c834c52b78e99"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "a78f8daa5bc295e19399330df3f3c555c46a5704613e2559d9ce804578912b7c",
   "kind": "skill",
@@ -268,50 +265,26 @@
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The documentation explicitly requires using this skill at the start of any conversation or task."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear procedure for identifying and invoking appropriate skills."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It lists common scenarios like building features or fixing bugs to illustrate the process."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It explains that subagents should ignore the skill and user instructions override its requirements."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires no special tool access to enforce its mandatory invocation rule."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:30:50.282Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.048Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "no",
+        "reason": "Relies on capitalised emphasis, repeated MUST style commands and pressure phrases such as not negotiable. Such habits are dated and unnecessary for current models."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "It says invoking a skill is mandatory, yet also says a skill can be dropped if it proves wrong. These two rules pull against each other."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "The red flags table and the repeated restatements of the invoke first rule add filler. The platform file list and long rhetorical blocks could live in separate files loaded only when needed."
+        "answer": "partly",
+        "reason": "The long red flags table and the platform file list take much space and could live in separate files. Some framing repeats the invoke before acting rule."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description says when to use it in words a task would match, but starting any conversation is very broad. Most of the content restates general practice of checking for skills rather than adding a specific procedure."
+        "reason": "The description gives a plain trigger, but starting any conversation is very broad. Much of the body only tells the agent to check for skills, which a capable agent would largely do anyway."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.blader.humanizer._.humanizer",
   "name": "humanizer",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 154,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a specialized language processing skill to the agent's toolkit for adjusting the tone and style of documentation or communications."
+    "reason": "It is a writing editor with no overlap with the workflow, review, GitHub or configuration features, so it works alongside them."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 86,
     "parts": [
@@ -177,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -191,7 +191,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -206,32 +206,33 @@
     "github"
   ],
   "summary": {
-    "text": "Humanizer edits drafts to remove patterns of AI-generated prose and align the writing style with the user.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Editing skill that rewrites English prose to remove signs of AI-generated writing, checking 26 writing patterns and matching a sample voice when one is given.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "a98c4690085d0d9132f2c319b61370257696f7ec88286c76cdd9a010e5c904ff",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:25:13.996Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.475Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain guidance with no capitals, repeated MUST or NEVER, threats, role-play preamble or step-by-step crutches. It does not depend on past model limits."
+        "reason": "The text avoids capitals, threats, role-play preambles and step-by-step crutches, and its checks suit current models. Its pattern list is driven by writing topics rather than by past model generations."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Most rules agree, but the editing step allows adding facts absent from the draft, which strains the rule to keep claims and numbers. The return rules also clash, since pasted text should return only the writing while the file rules ask for a count of sections reviewed."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "The same long skill appears twice, which is pure repetition. Its 26 pattern sections with many examples are all loaded at once rather than split into files read on demand."
+        "answer": "partly",
+        "reason": "Most content earns its place through concrete before and after examples. However, one long file repeats the protection rules and loads all twenty six patterns at once, with no reference material split out for reading only when needed."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "There is only one distinct task, and it appears in two identical copies that duplicate each other. The duplicate copy adds no separate component."
+        "reason": "There is one skill, and its two copies are identical, so the same task is covered twice. The duplicate copy adds overlap without adding any distinct component."
       }
     }
   },
@@ -264,7 +265,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

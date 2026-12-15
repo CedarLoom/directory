@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.hookify",
   "name": "hookify",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-10-26",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 205,
     "alwaysOnComponents": 6,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.83,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.83
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -77,7 +77,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 83.55,
     "parts": [
@@ -169,7 +169,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 12.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -183,12 +183,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "distinctComponents",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         }
       ]
@@ -199,37 +199,37 @@
     "github"
   ],
   "summary": {
-    "text": "Hookify allows users to define custom rules that monitor conversation patterns or specific events to warn them or block particular actions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Hookify creates custom hooks from short markdown rule files that match patterns in shell commands, file edits, prompts or stop events, then show a warning or block the action. It can also draft rules from corrections in the conversation.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "d62208a5afd6a0a48daad11c23982517f784089e593dfd2a46807278e586040d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:25.367Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.471Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The files lean on all caps emphasis such as IMPORTANT and FIRST and repeated must style directives. Otherwise they avoid role play, threats and step by step crutches."
+        "reason": "Most instructions are plain and direct. Still several passages lean on shouting style emphasis such as capitalised FIRST and IMPORTANT and a capitalised NOT."
       },
       "consistent": {
         "answer": "no",
-        "reason": "The skill is called writing-hookify-rules but commands load it as hookify writing-rules. The hookify command says it launches the conversation-analyzer agent but actually starts a general-purpose agent with its own prompt, and the help text names a rule file that does not match its own example."
+        "reason": "The hookify command hands the analysis to a general purpose agent with its own prompt instead of the conversation analyzer agent it is meant to use. The help file says the action must be set while the skill calls it optional."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The help command repeats much of the skill's format and pattern material, and the skill carries generic regex primers. Core rule syntax is useful but the duplication costs context."
+        "answer": "no",
+        "reason": "The no restart needed point and the event type lists are repeated across the skill, help and hookify command. Help also duplicates much of the skill reference material instead of pointing to it."
       },
       "distinctComponents": {
-        "answer": "partly",
-        "reason": "List, configure and the conversation analyzer have clear separate tasks. The hookify command duplicates the analysis job of the conversation analyzer and the help command overlaps with the skill's format guidance."
+        "answer": "no",
+        "reason": "The help command largely restates the skill and the hookify command duplicates the analysis steps of the conversation analyzer agent. The list and configure commands are narrow and distinct."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [
     {
       "flag": "weakens-guardrails",
@@ -277,7 +277,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

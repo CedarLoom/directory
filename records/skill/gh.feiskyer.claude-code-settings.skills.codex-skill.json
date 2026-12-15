@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.feiskyer.claude-code-settings.skills.codex-skill",
   "name": "codex-skill",
   "links": {
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 66.09,
     "parts": [
@@ -189,7 +189,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -203,7 +203,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -224,7 +224,7 @@
     "sourceHash": "bcc92e4f8536ad3854580f2281030ebd352cf213fb359ffa0d69cf2063fe033e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ca920a07d9f39415894d1744a7be6be9dde314d2",
   "instructionHash": "5ecc0f673c0f080d75254a310c8e52d3d0cf24e0eaf99b41e2ff74dad5ba2aa8",
   "kind": "skill",
@@ -321,24 +321,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:52:18.126Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.557Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The file leans on capitals and repeated emphasis such as CRITICAL, STOP, strictly forbidden, NEVER and Do NOT, which older model habits called for and current models do not need."
+        "reason": "Uses heavy capitals and repeated Never and Do NOT emphasis plus STOP and CRITICAL markers typical of older models. Current models need far less of this shouting."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Autonomous execution says to proceed without pausing, while other sections require stopping to ask on destructive, ambiguous or review-fix decisions. The model flag rule also says not to pass a model flag yet to pass flags through opaquely."
+        "reason": "Mostly coherent but the read-only default sits awkwardly beside the advice to use workspace-write for coding. Passing flags through opaquely also sits uneasily with the rule not to pass a model flag unless asked."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Reference material is already split into separate files, which is good. But the sandbox and danger-full-access rules are repeated across several sections, and the security preamble and output template add bulk to the main file."
+        "answer": "no",
+        "reason": "Much of the text repeats the sandbox and consent warnings across several sections and restates general guidance. Long inline material could move to the reference files instead."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases for delegating to Codex and second-opinion reviews. The body adds Codex-specific procedure such as sandbox choice, background runs with stdin redirected, and session resume that an agent would not reliably apply unaided."
+        "reason": "The description lists concrete trigger phrases and tasks in several languages. The body adds Codex specific handling such as stdin hang avoidance and session resume that the agent would not know otherwise."
       }
     }
   }

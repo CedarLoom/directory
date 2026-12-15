@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.emilkowalski.skills.skills.pick-ui-library",
   "name": "pick-ui-library",
   "links": {
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 65000,
+    "stars": 66000,
     "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a decision-making layer for library selection that guides the agent toward specific dependencies."
+    "reason": "It adds library choice guidance for frontend tasks, which the plugin's workflows and session rules do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This tool helps users select frontend libraries for specific tasks from a curated list of components, styling, and state management utilities.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Lookup skill that maps a frontend task, such as toasts, drawers, charts, drag and drop, state or styling, to one library from a fixed list, and checks the project's package file first.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "dc35ff1cb246537a47c89ed91bd47796f020b209b72aef3773a6c5b5f75792a0",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
@@ -380,23 +380,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:36:56.702Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.523Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain directive language without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It reads as written for current models."
+        "reason": "The text uses plain calm instructions with no capitals shouting, threats or role-play. It has no workarounds for past model weaknesses."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The steps, the one-library rule and the not-covered fallback fit together. The chart and styling splits do not conflict with the list."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The long library tables are reference material that could sit in a separate file. The common mismatches section also repeats what the tables already say."
+        "reason": "The long curated tables and link lists are reference material that could sit in a separate file. The common mismatches section partly repeats the list."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete task words like toasts, drawers, drag and drop and charts that an agent would match. The curated picks are specific choices the agent would not make on its own."
+        "reason": "The description names many concrete tasks an agent would match, such as toasts or drag and drop. The curated picks and split rules add knowledge the agent would not apply by default."
       }
     }
   }

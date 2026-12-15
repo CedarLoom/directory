@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.nostrband.servicegraph._.servicegraph",
   "name": "servicegraph",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 4674,
     "alwaysOnComponents": 18,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.94,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.94
+    "readmeUsage": true
   },
   "flags": [
     "mcp-remote",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specialized data retrieval capabilities for business research and lead generation that do not overlap with the standard repository maintenance tasks of CedarLoom."
+    "reason": "Adds lookup of external business datasets for founders, which the CedarLoom plugin's own rules, review, release and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 71.01,
     "parts": [
@@ -174,7 +174,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -193,7 +193,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -203,33 +203,33 @@
     "github"
   ],
   "summary": {
-    "text": "ServiceGraph provides a collection of agent skills to query and filter structured business datasets including service firms, product directories, and newsletters.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "ServiceGraph Agent Skills give an agent a generic way to discover ServiceGraph business datasets, filter and rank them, and unlock contact and metric detail with credits. Extra skills target agency and product directory searches for founders.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f969d1de7622de5112e35792f739e33a993d23142eacd388d83775780bef9db7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:48.783Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.496Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The files use plain instructional prose without shouting, role-play preambles or threats. Their bolded always-rules are ordinary guidance rather than dated habits."
+        "reason": "The files use plain imperative steps with no shouted rules, role-play preambles or step-by-step crutches. They show no limits of past model generations and no workarounds for old weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The cybersecurity skill says to always pin one service tag, then says to pin both the industry and service tags. The marketing skill is also cut off in its metadata block."
+        "reason": "Most rules agree across the skills and their routing is clear. One design skill says rating gates are a poor quality proxy, yet its own recipe applies a rating of four or more."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Auth steps, error tables, cost models and pin rules are copied nearly verbatim into every skill. Long bodies are not split into reference files that load only when needed."
+        "reason": "The seven files repeat the same API table, auth block, cost model, error table and gotchas nearly word for word. Much of this boilerplate could be shared or trimmed."
       },
       "distinctComponents": {
-        "answer": "partly",
-        "reason": "Each skill covers a different vertical and says when to use it. Branding work is claimed by both the design and marketing skills, so their scopes overlap."
+        "answer": "yes",
+        "reason": "Each skill targets a separate firm industry and says when to use it. Overlaps such as marketing versus design are handled by explicit routing to sibling skills."
       }
     }
   },
@@ -274,7 +274,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

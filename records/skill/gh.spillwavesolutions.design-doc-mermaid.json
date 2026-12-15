@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.spillwavesolutions.design-doc-mermaid",
   "name": "design-doc-mermaid",
   "links": {
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds capabilities for visualizing system architecture and documenting design processes within a coding environment."
+    "reason": "Adds diagram and design document generation beside the plugin's workflow, review and repository setup features, sharing no core capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill generates Mermaid diagrams and technical documentation templates from text and source code.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Creates Mermaid diagrams such as flowcharts, sequence, class, ER, state and architecture views from text or source code, with guides and design document templates for wiki and Confluence documentation.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "991a7fd5a49ed468ac46c8c88805fa99a0acf9251223b92ef7e288a1a17281dc",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "c36d83503d2ba9c1e51638dc2d8a34758a377dea",
   "instructionHash": "fc84093a260933645bb3c5db5b14650da6646ba34bd3f1bb53de88a3f7f17f61",
   "kind": "skill",
@@ -367,51 +367,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill provides a decision tree and clear criteria for when to load specific guides based on the user request."
+        "reason": "the description lists triggers such as asking to create a diagram, generate mermaid, document architecture or convert code."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines a defined procedure from intent analysis and guide loading to diagram generation and validation."
+        "reason": "a decision tree routes each request to a guide, then generates, validates and outputs the result."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The text includes comprehensive examples for code-to-diagram conversion and design document templates."
+        "reason": "the guide tables give sample requests such as show checkout flow and create K8s diagram."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly notes format limitations for tools like Confluence and identifies fallback strategies for rendering issues."
+        "answer": "partly",
+        "reason": "it names fallbacks and defaults, such as flowchart when C4 fails and PNG for Confluence, but states no clear risks or boundaries."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It limits its interaction to specific Python scripts and documentation files necessary for its functions."
+        "answer": "partly",
+        "reason": "it runs Python scripts and mmdc validation, which goes beyond writing text, and the visible text does not state a permission scope."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:04:09.532Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.572Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "It relies on all-caps directives such as CRITICAL, ALL diagrams MUST and NEVER add a diagram, which are dated habits for current models."
+        "reason": "It relies on capitalised CRITICAL and ALL MUST and NEVER rules that current models do not need. It also keeps dated pattern scaffolding and rigid mandates."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Validation is described as optional in the decision tree and workflow summary but mandatory under the resilient workflow. The file tree also lists the same legacy reference guide twice."
+        "reason": "The description says PlantUML is only for leftover types while the body treats it as opt-in for several types. The file tree also lists the references folder twice and the always use Unicode rule sits oddly with the guides."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "It is very long, with a table of contents, a repeated decision tree, duplicated mapping tables and a full file tree that add little for the agent to act on. Much of it could move to separate files."
+        "reason": "Much of the text is padding such as a long table of contents, a repeated file tree, a learning path and many long examples. Reference material like the symbol list and template catalogue could live in separate files."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names concrete trigger phrases like create a diagram and generate mermaid, and the GitHub wiki versus Confluence split is useful. Much of the rest restates general Mermaid syntax and styling that an agent already applies well."
+        "reason": "The description names concrete triggers and the Confluence image rule adds knowledge an agent would not otherwise apply. Much of the body still restates general diagram advice such as single responsibility and token efficiency."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.noluyorabi.claude-code-recap.skills.recap",
   "name": "recap",
   "links": {
@@ -91,7 +91,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 51.56,
     "parts": [
@@ -198,7 +198,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -207,12 +207,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -233,7 +233,7 @@
     "sourceHash": "27dec970b52b7c55bb49591cfe75f3ab1d0523ca364d6657c1c9d88abfed27df",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "62dbf26b8da037e085bd6f014c31b2b3ffd12f61",
   "instructionHash": "cadb2ebe8d331b4e85d83a3c07daf70d198d0d3e2cf54de755a333bb49f93c5c",
   "kind": "skill",
@@ -350,24 +350,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:21.276Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.578Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most instructions are plain but it uses shouted caps such as ALWAYS and EVERY and emphatic rules that current models do not need."
+        "reason": "Uses capitalised emphasis such as ALWAYS and ONE in places. Otherwise it is a plain tool guide with no role play, threats or dated workarounds."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The rules on when to use open dirty and smart agree with the flag table, the examples and the description."
+        "answer": "partly",
+        "reason": "The description says it reads only local files and is offline, but the body makes the optional smart flag a network call. Otherwise the rules agree."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The flag table and examples are useful, but the long data sources section with implementation details and repeated flag explanations could be trimmed or moved to a separate file."
+        "answer": "no",
+        "reason": "The long flag table, many examples and the lengthy data sources section with implementation detail could live in a separate file. Much of it is reference rather than working guidance."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists many concrete trigger phrases, and the skill wraps a specific script with flags an agent would not know otherwise."
+        "reason": "The description lists concrete trigger phrases a user would say. The body adds specific procedures for opening tabs, grep and dirty checks that an agent would not apply as well unaided."
       }
     }
   }

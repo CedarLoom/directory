@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.kimi-delegate",
   "name": "kimi-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -79,14 +79,14 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It provides a structured workflow for delegating work to a separate coding agent while keeping the main agent in the orchestrator role."
+    "reason": "It shares the delegate, review and commit flow with the per-issue worker and fresh diff review, but adds a headless Kimi relay with session resume for rework."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,20 +190,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill allows an agent to hand off coding tasks to an external tool for implementation while retaining control over review and submission.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff, reruns the gates and commits the work itself.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "fded3ee3aaef621b1eee37e276733bdbdb4363ee6e45d6094ac5491da6075d7d",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "2a42c9bf9e0d007f0a77424cfe566ac80127d9d4d7194df9d9d9274bc78f2f26",
   "kind": "skill",
@@ -319,28 +344,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists scenarios where the skill should be used and where it should not."
+        "reason": "The description and body list trigger phrasings and also name the cases where delegation is not wanted."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure with five distinct steps to manage the delegation loop."
+        "reason": "The loop has five numbered steps covering brief, dispatch, waiting, review and landing."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes bash command examples for relaying tasks and choosing model aliases."
+        "answer": "partly",
+        "reason": "It gives shell command lines for dispatch and option choices but no full worked example run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies constraints such as the lack of read-only mode and the need for human verification."
+        "reason": "It names when not to use the skill, the need for an installed and authenticated CLI, and the lack of a read-only mode."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and file access plus commit rights, which fit the task, but it also launches an external CLI with full write permission in auto mode."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text is mostly written for current models with no role-play preamble or step crutches. Its all-caps DO NOT USE line and bold emphasis are mild dated habits."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "It asks for minimal shell command and file access required to drive the delegation process."
+        "reason": "The flags, exit codes and timeout guidance agree with the loop and the references. The 30m default is explained as too short for implementation briefs, so no real conflict remains."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "The body stays lean and pushes detailed material into reference files read on demand. Only minor overlap appears between the authorization section and the review steps."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrasings and exclusions for small tasks. The body adds relay flags, exit codes and auto permission behaviour that an agent would not know otherwise."
       }
     }
   }

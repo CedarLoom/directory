@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.deadinternetstudios.100x-engineer-skill.skills.100x-grind",
   "name": "100x-grind",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T21:16:32Z",
+    "pushedAt": "2026-12-15T21:55:48Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.8",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 7000,
-    "starTrend": 0.16,
+    "stars": 7300,
+    "starTrend": 0.31,
     "starsGained30d": 0,
     "adoption": 530,
     "sentiment": 0.6,
@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 890,
+    "installs": 910,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -93,18 +93,18 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 79.18,
+    "total": 79.27,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.87,
+        "points": 2.9,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.48,
+        "points": 9.54,
         "max": 10
       },
       {
@@ -200,11 +200,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -235,7 +235,7 @@
     "sourceHash": "c11d93320e3878250b1b1f8be0ff834204e23c627181799a6198a20109c0634c",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "09aefcb502e00eb500818ca362036ba99d082f98",
   "instructionHash": "f4549b76b68c9c852418bd61bba2accfee5e4032ab14ebc5cd58e5c434dc3e6b",
   "kind": "skill",
@@ -314,24 +314,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:14.104Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill gives plain procedural steps with no capitals, MUST or NEVER shouting, role-play preamble, threats or step-by-step crutches. It reads as written for current models."
+        "answer": "partly",
+        "reason": "The skill uses capitals for Never and emphasis such as The yes has to come from a fresh judge, but it avoids role-play and step-by-step crutches. Its many tool-specific commands and stage numbering are workflow rules rather than model-era habits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The stop rules match across the description and steps. However the reply section says no questions while the message rules ask for one question last, and step 1 asks the owner for a brief."
+        "reason": "Step 1 says a run that already finished is ground and finished again, while step 6 covers the same case. Step 7 says the stall rule counts blockers first, which matches, but the stop conditions are spread across several steps."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most lines carry a needed rule or command. Some passages repeat the stop conditions and the triage and finish logic, and the frontmatter compatibility text is long for the context window."
+        "reason": "The skill is fairly dense but mostly procedural. The compatibility field and the long lists of tool commands and output formats add length that could move to reference files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names trigger phrases a user would type, such as grind it and keep going until ready to ship. The body adds a specific round, ship test and stall procedure that a plain review would not follow."
+        "reason": "The description names concrete trigger phrases and clearly separates grinding from an ordinary test-driven task. It adds a specific procedure with a ship-test green light and stall rules that an agent would not apply by default."
       }
     }
   }

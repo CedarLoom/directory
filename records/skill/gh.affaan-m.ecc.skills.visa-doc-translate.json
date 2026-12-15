@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.visa-doc-translate",
   "name": "visa-doc-translate",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-09-27",
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7500,
+    "installs": 7600,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -74,19 +74,20 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds a document translation workflow that none of the listed capabilities cover, though it shares the habit of running steps without pausing for the owner."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 88.65,
+    "total": 88.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.67,
+        "points": 5.69,
         "max": 10
       },
       {
@@ -187,11 +188,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -215,13 +216,15 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Translates visa paperwork images, such as bank deposit, employment, income and retirement documents, into English using OCR, then builds a PDF pairing the original image with a formatted translation.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "a7d5dece98e02100775bef51b392dec9329a8832bc466ffcd414aab16d1676e1"
+    "sourceHash": "a7d5dece98e02100775bef51b392dec9329a8832bc466ffcd414aab16d1676e1",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "a991b86f2a9619cf046e1923b148c1a17c3f0977212d23ae541f72f227241634",
   "kind": "skill",
   "frontmatterFields": [
@@ -305,29 +308,29 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/visa-doc-translate",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:29.781Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.049Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Key rules are shouted in capitals such as AUTOMATICALLY and DO NOT, which current models do not need. The rest is plain procedure without role-play or step crutches."
+        "answer": "no",
+        "reason": "Capitalised commands such as AUTOMATICALLY and DO NOT plus repeated imperatives are dated habits. The role preamble also reads as an old model era pattern."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The rotation step says EXIF orientation 6 means rotate counterclockwise, which conflicts with the standard meaning of that tag. The skill also says keep names in original language yet asks for pinyin for Chinese names."
+        "reason": "The supported document list reaches beyond the bank, employment, income and retirement scope named in the description. The name rule asks for English in parentheses yet the pinyin rule for Chinese names pulls another way."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The supported document list, install commands, example invocations and output example repeat material the agent does not need on every run. The OCR setup details could sit in a separate file read only when needed."
+        "reason": "Installation commands, example invocations and an output section repeat the steps and could live in a separate file. The supported document list is long reference material that adds little for the agent."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names specific visa document types and file formats a task would match. It adds a specific workflow for rotation, bilingual PDF layout and name formatting that a generic agent would not apply the same way."
+        "reason": "The description names concrete triggers like visa application and immigration paperwork. The bilingual PDF workflow with rotation and OCR fallbacks adds procedure an agent would not apply by default."
       }
     }
   }

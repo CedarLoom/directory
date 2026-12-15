@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
   "name": "night-market-architecture-contract",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:51:19Z",
+    "pushedAt": "2026-12-15T05:22:41Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.10.6",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 360,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 47,
     "sentiment": 0.75,
@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides the knowledge base for developers to ensure that new code and skills adhere to the constraints required for plugin stability and compatibility."
+    "reason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 77.88,
     "parts": [
@@ -199,7 +199,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -213,7 +213,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -228,13 +228,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill acts as a reference document for the load-bearing design decisions, architectural invariants, and known limitations of the marketplace plugin ecosystem.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "d98b7a034a0a8a22d10205031928bf44bd2f799c790c7c2731522958896eddc1",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "43ac7a87f2fa0dc4fac8621c6465899bb587cba4",
   "sinceLastRating": {
     "commit": "4393b011612f216fffba90f53d5bac871d78ca63",
@@ -354,51 +354,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill is intended for review before proposing architectural changes or adding new functionality to the repository."
+        "reason": "The description states it applies when judging a design change and names the skill to use for gating instead."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it provides instructions to verify citations against ADR files or repository commits before relying on any architectural claim."
+        "answer": "partly",
+        "reason": "It gives a citation check and a practical extraction test, but no full step-by-step procedure for judging a change."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it lists specific examples for cross-plugin dependencies, hook compatibility constraints, and versioning protocols."
+        "answer": "partly",
+        "reason": "It cites concrete commits, ADRs and commands from the repository's history, but shows no worked example of applying the contract to a change."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it identifies specific weak points and failure modes, such as the silent impact of exceeding the skill discovery context budget."
+        "reason": "It names its accepted weak points, such as a stale validator figure and gates that cover only some plugins, so readers know what is known to be incomplete."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "the skill acts as a static documentation resource and requires no external tool access to perform its primary function."
+        "answer": "partly",
+        "reason": "It asks for read-only git and rg checks, but also points to a version bumper script that rewrites many files, which goes beyond verification."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:58.973Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.570Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "Written as a plain reference with no capitalised shouting, role-play preamble or step-by-step crutches. Its imperatives are sparse and tied to concrete repo facts."
+        "reason": "It is written as repo facts and rules rather than model-era prompting habits. Its firm Never and Do not wording targets real constraints, with no capitals-driven shouting, role-play or step-by-step crutches."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Mostly coherent, but it is dated 2026-07-02 yet cites entries dated August 2026 and a 07-03 figure."
+        "reason": "Its shell example has a malformed path and the 16,000 fallback sits beside a 90,000 ceiling without a clear link. Otherwise the decisions, invariants and weak points mostly agree with each other."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Core invariants and weak points earn their place, but long incident histories, commit trails and tables could move to separate reference files."
+        "answer": "no",
+        "reason": "Long tables, commit histories, an ADR digest pointer and a provenance block load every session. Much of this is reference material that could live in separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names design changes as the trigger and the body adds repo specific decisions and invariants an agent would not know on its own."
+        "reason": "The description names judging a design change, a phrase a matching task would use. The body holds repo specific invariants and past outages that an agent would not know otherwise."
       }
     }
   }

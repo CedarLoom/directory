@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-best-practices",
   "name": "remotion-best-practices",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -63,14 +63,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It organizes workflows by loading specialized skills for tasks like rendering, documentation lookup, deployment and dependency management."
+    "reason": "Adds Remotion-specific routing beside the listed capabilities, sharing only the idea of standing instructions the agent loads for a task."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 61.91,
+    "total": 61.92,
     "parts": [
       {
         "signal": "installs",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -172,20 +172,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill acts as a router that directs tasks to specific Remotion tools based on user requests for video creation, editing or configuration.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Routes requests about the Remotion video framework to specialized guides for creating videos, markup, Studio previews, rendering, captions, maps, upgrades and deployment. It also tells the agent to preserve edits the owner makes outside the conversation.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "7138726424a11e0c0aaf71d5b57a8049c50428fe8a74e1a18f2b759a5ad16e21",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -272,28 +298,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text defines clear conditions for routing requests to other skills based on user intent."
+        "reason": "The skill states which guide to load for each kind of Remotion request, such as creating a video or starting Studio."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it provides specific commands and procedural rules for handling video projects and studio operations."
+        "answer": "partly",
+        "reason": "It lists which guide to load for each task but gives few ordered steps of its own."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "the skill includes shell commands and usage patterns for common tasks like starting the studio or rendering."
+        "answer": "partly",
+        "reason": "It includes command examples for Studio and rendering but no worked example of a complete task."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it instructs the agent to ask for confirmation when it detects external changes and to wait for explicit requests to render."
+        "answer": "partly",
+        "reason": "It names some rules, such as rendering only on explicit request and not overwriting user edits, but does not state the skill's own limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requires minimal access because it primarily acts as a dispatcher for other specialized skills."
+        "reason": "The commands it directs the agent to run, such as Studio, render and bundle, match the Remotion tasks it routes."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Most steps are plain and current. Capitalized SHOULD and the very explicit emphasis on rendering still read as emphatic instruction habits."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The creation and new project entries point to the same file. The render section says to prefer the preview but still gives the command line route in the same breath."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the text is a routing index with repeated Studio launch variants and vendor specific steps. Those details could move to separate files read only when needed."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The routing entries name concrete task types and file targets that help matching. The description itself is generic and gives little task wording for a clear match."
       }
     }
   }

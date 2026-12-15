@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.teach",
   "name": "teach",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 19000,
+    "installs": 20000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a teaching and synthesis layer to existing analysis skills rather than performing raw code inspection itself."
+    "reason": "It adds guided explanation of code and changes beside the directory's workflow, review and maintenance capabilities, since it reads and explains without making edits."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.46,
+    "total": 80.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.9,
+        "points": 6.97,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides plain spoken explanations of code and subsystems by running other analysis skills and weaving the findings into a clear narrative.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Teach explains a body of work in plain language by running the how and why skills and merging their findings into one account pitched at the person's level. It changes nothing in the code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "1096f78961bbb93180228910cdc81718a3e13e27801deedb59e33e9ecd043246",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "f01b7a8fb3532a04d7e054cb331b44198921a19ae5e31f3b574a85d21947fdf3",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/teach",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use this skill for requests to explain changes, subsystems or concepts to help a person understand a body of work."
+        "reason": "It names clear trigger phrases such as teach me this and explain this change or subsystem to me."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a five step procedure including how to use other skills and how to structure the explanation for the user."
+        "reason": "It gives a numbered procedure covering choosing key points, running how and why, building the explanation and drawing diagrams."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It gives a concrete example of target density and clarity for an explanation."
+        "answer": "partly",
+        "reason": "It gives trigger phrases and one sample sentence of target density, but no worked example of a full explanation."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It specifies that the goal is understanding rather than changing code and requires keeping confidence language from other findings."
+        "answer": "partly",
+        "reason": "It sets its goal and pacing rules, but it does not name failure cases or where an explanation could mislead."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It explicitly asks to invoke the how and why skills and use the image generator when diagrams are needed."
+        "answer": "partly",
+        "reason": "It reads code and asks for an image tool and a debugger, which goes beyond reading but serves the teaching task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:50.882Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "It avoids all-caps emphasis, repeated MUST rules, role-play openers and model-generation limits. Its prohibitions are mostly style rules that current models can follow."
+        "reason": "The text avoids shouted rules, role-play preambles and model-generation limits. It reads as instructions written for present models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 3 says give the smallest complete answer first and then stop, but the Reply section asks for a full account with threads to chase. The one-shot and conversational guidance is otherwise coherent."
+        "reason": "Giving the smallest complete answer then stopping clashes with the demand for diagram series and layered replies. Running how and why in parallel also sits awkwardly with reading the code first."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Several rules repeat the same point about framing labels, pacing theater and offers to go deeper. The long style and density guidance could be trimmed or moved to a separate file."
+        "reason": "Many rules about pacing, labels and diagrams are repeated across several steps. The long style section could live in a separate file read only when needed."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as teach me this and help me really understand X. The procedure of running how and why and then building diagrams step by step adds guidance an agent would not apply on its own."
+        "answer": "partly",
+        "reason": "The description names clear trigger phrases and the chaining of how and why adds real procedure. Much of the teaching advice is general practice an agent would apply anyway."
       }
     }
   }

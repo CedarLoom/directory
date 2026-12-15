@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-owasp-secure-coding",
   "name": "netsuite-owasp-secure-coding",
   "links": {
@@ -14,7 +14,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T21:29:20Z",
+    "pushedAt": "2026-12-15T16:18:36Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "25488efa43523be7dccb9fe6bbefdbd8ae7a5806"
@@ -54,7 +54,7 @@
     "stepCount": 13,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 920,
+    "installs": 930,
     "testsShipped": false,
     "readMinutes": 63,
     "toolClasses": 0
@@ -85,13 +85,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 39.65,
+    "total": 39.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.91,
+        "points": 2.93,
         "max": 10
       },
       {
@@ -192,7 +192,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -211,7 +211,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -228,7 +228,7 @@
     "sourceHash": "41e83a83f60a7439509e5db1f7a6a4c6077a29667899afbcf89c430ec3f3c67e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "d0069ddee009765d04e1afbe6ac5dde8b6b263cf",
   "instructionHash": "38d545bdac95efeb277f7162c7ed464755651115d1c32c241b94b7278f163256",
   "kind": "skill",
@@ -422,24 +422,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:44.408Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.570Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written as plain guidance but leans on emphatic caps and mandatory wording such as EXTREMELY VULNERABLE, Never auto-deploy and Mandatory Security Review Checklist. Those habits add little for current models."
+        "reason": "Mostly written for modern models with no role play or step by step crutches. It still leans on capitalised emphasis such as EXTREMELY VULNERABLE and several Never rules."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The CSP policy differs between the Suitelet template and the setSecurityHeaders template, for example frame-ancestors is self in one and self plus netsuite in the other. The skill also describes companion references as both optional and needed in different places."
+        "reason": "Several parts drift apart, such as helpers defined but unused in examples and a CSP list that differs between the catalog and the templates. The description calls the skill platform agnostic while its content is NetSuite specific."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long, with 48 full BAD and GOOD code pairs, repeated encoding helpers and a checklist that overlaps the appendices. Much of this reference material belongs in separate files loaded only when needed."
+        "reason": "Far too long for a context window, with the same escaping helper repeated across many examples and full reference tables. Much of the 48 pitfall catalog could live in separate files loaded only when needed."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names OWASP, SuiteScript and many matching keywords, so tasks would trigger it. Much of the content, such as CSRF tokens, basic encoding and input validation, restates general practice an agent already applies well."
+        "answer": "yes",
+        "reason": "The description lists many concrete keywords and code patterns that a security review task would match. The NetSuite specific pitfalls and SuiteQL and deployment checks add knowledge beyond general practice."
       }
     }
   }

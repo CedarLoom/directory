@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-ci-gate",
   "name": "fingerprint-ci-gate",
   "links": {
@@ -87,7 +87,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 69.49,
     "parts": [
@@ -194,7 +194,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -203,7 +203,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -230,7 +230,7 @@
     "sourceHash": "dff1cf76b8b2da596749873c97684a8a262fc5c4386c30f58ccbf1cb5af80699",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4068c79209753c74f895a4a5a6d117fcde8d94d1",
   "instructionHash": "acf551bf12ffc1cfc3ecb051d78e81293aec335489d5736e16ef1b2897230f83",
   "kind": "skill",
@@ -332,24 +332,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:52.637Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.580Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain direct instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation caveats. It reads as written for current models."
+        "reason": "The text uses plain instructional prose with no shouted rules, role-play, or step crutches. It pins versions and explains why each choice matters, which suits current models."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The body says an absolute floor fails every run where some checks can never pass, yet the GitHub example applies a fixed min-score floor in the same CI job. The description also leads with a floor while the body prefers the diff."
+        "answer": "yes",
+        "reason": "The absolute floor and the baseline diff are presented as complementary, and the examples match the stated exit codes. Headless baselines are taken in the same mode as the job, so no rules conflict."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The content is compact and each section covers a distinct need such as the two gating mechanisms, runner setup, network behaviour and pinning. Longer recipes are already moved to a reference file."
+        "reason": "Most content is short and task specific, and the longer CI variants are moved to a separate reference file. The runner and related work notes are brief but still useful."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as adding a fingerprint check to GitHub Actions or GitLab CI and tracking score changes across commits. It adds specific know-how like diffing baselines, pinning versions and refreshing baselines in their own commit."
+        "reason": "The description names concrete triggers such as GitHub Actions, GitLab CI and tracking score changes across commits. The body adds non-obvious know-how, such as preferring diffs over floors where some checks can never pass."
       }
     }
   }

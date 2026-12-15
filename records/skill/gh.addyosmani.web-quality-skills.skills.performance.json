@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.addyosmani.web-quality-skills.skills.performance",
   "name": "performance",
   "links": {
@@ -36,7 +36,7 @@
   ],
   "signals": {
     "stars": 3300,
-    "starTrend": 0.02,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 280,
     "sentiment": 0.5,
@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the goal of auditing code for quality but adds specific workflows for optimizing web loading speed and user experience metrics."
+    "reason": "Adds domain guidance on page speed that the audit and maintenance capabilities could apply, without its own repository setup or merge flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 81.88,
     "parts": [
@@ -184,21 +184,21 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
           "points": 25,
           "max": 25
         },
         {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -210,16 +210,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a structured method for analyzing and improving web performance using real user data and browser traces.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides web performance work by measuring real-user and lab data, tracing the browser, and changing only the code tied to measured bottlenecks. Covers loading, rendering, JavaScript, images, fonts and resource budgets.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "1d6c4979c9bd358392f12d50f67614d3496e91b075a4e557b5bbd8e371374f9b",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
   "instructionHash": "f6e763b5efa5220b52eb7890c94f49ced2e4bf86a43ff4a10156e4c208273d4e",
   "kind": "skill",
@@ -304,52 +305,26 @@
     "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "it explicitly lists phrases like speed up my site or performance audit as triggers for using the skill."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "the skill provides a clear sequence involving measurement, trace analysis, bottleneck remediation and verification."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes code patterns for resource loading, JavaScript splitting, image formatting and font handling."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it highlights that measurements are only hypotheses without a live page and notes that field verification takes time."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it instructs users to prefer trace tools and does not request excessive permissions for its operations."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:06.214Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.551Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for current browsers and tools, but it keeps dated habits such as a full lodash import example, an onload hack for deferred CSS, and fixed browser support percentages."
+        "answer": "yes",
+        "reason": "The text targets current browsers and modern APIs such as Speculation Rules and fetchpriority. It avoids capitalised commands, repeated mandatory wording and role-play framing."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The budgets, measurement routing and hypothesis rules agree with each other and with the description. No step or example directly conflicts with another."
+        "answer": "partly",
+        "reason": "The responsive picture example marks the hero image as lazy while the LCP section asks for an eager above-fold LCP image. Otherwise the budgets and steps agree."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "Much of the body is generic web knowledge such as debounce, layout thrashing, service worker and cache header examples that the model already knows. Those long samples could move to a separate reference file."
+        "answer": "partly",
+        "reason": "Many long code blocks, a cache header table and a service worker sample could sit in separate files. Some general advice such as debouncing and compression is standard knowledge that adds bulk."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description has clear trigger phrases and the measurement workflow and budgets add useful procedure. Many other sections restate common practice the agent would apply anyway."
+        "reason": "The description lists concrete trigger phrases and the trace and measurement workflow adds real value. Much of the body restates general web performance practice an agent already applies well."
       }
     }
   }

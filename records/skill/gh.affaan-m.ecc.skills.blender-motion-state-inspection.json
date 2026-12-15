@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.blender-motion-state-inspection",
   "name": "blender-motion-state-inspection",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-11-01",
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 9000,
+    "installs": 9100,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This adds the capability to perform technical analysis of animated 3D assets beyond visual inspection in the CedarLoom environment."
+    "reason": "Adds a Blender-specific inspection procedure that none of the listed plugin capabilities cover, sharing only the general habit of gathering evidence before changing anything."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 85.83,
+    "total": 85.85,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.91,
+        "points": 5.93,
         "max": 10
       },
       {
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill inspects three dimensional character data in Blender to diagnose animation and rigging issues by extracting structured spatial facts.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides a coding agent to inspect Blender characters, rigs and animations by extracting structured facts such as bones, bounding boxes, ground contact and facing direction before judging screenshots. Returns a report that separates confirmed findings from suspicions and required fixes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "158fb61614d4f22c75c181de98a1863db398fd18a9786fa0fedc1ef10a5d9304",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "0238f7fb236d9a5cd1e2c7d250959b8139ad6fb15a451085b430500674cd2c96",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,55 +266,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/blender-motion-state-inspection",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text explicitly lists scenarios where a character appears distorted, offset, or incorrectly imported."
+        "reason": "It lists clear triggers such as twisted or foot-sliding characters, retargeting questions and cases where screenshots are not enough."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a logical procedure starting from scene inventory and ending with a formal inspection report."
+        "reason": "It gives a numbered seven-step workflow running from scene inventory through diagnosis to a structured report."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it covers walk cycles with foot sliding and backwards imported characters to illustrate the inspection process."
+        "reason": "It includes two worked scenarios with tables of extracted facts and a verdict for each."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it notes practical thresholds and defines specific anti-patterns to avoid during the inspection."
+        "answer": "partly",
+        "reason": "It offers practical thresholds and anti-patterns, but it does not say when its Blender scripts may fail or where its checks stop being reliable."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it only requests standard file and shell tools necessary to run scripts and read project data."
+        "answer": "partly",
+        "reason": "It requests Write, Edit and Bash, which go beyond a read-only inspection, though repair work may need them."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:01.212Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain declarative guidance without capitals, repeated MUST or NEVER, role-play preambles or threats. It contains no workarounds for outdated model weaknesses."
+        "reason": "The text uses calm plain instructions without capitals, threats, role-play or model-generation limits. Its repeated Do not phrasing is mild."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The workflow, anti-patterns, thresholds and both worked examples agree with each other and with the description. The rule to preserve the original mesh matches the repair exception stated in the workflow."
+        "reason": "No instruction conflicts with another or with the description. The repair exception and the rule against changing proportions fit together."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The fixed report template and two long worked examples with tables take up a lot of context. They could move to a separate reference file that the agent reads only when writing a report."
+        "reason": "The long report template and two worked examples add bulk that could sit in separate files. The core workflow and thresholds are useful."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete triggers such as rigs, retargeting, foot sliding and facing direction that a task would match. The skill adds Blender-specific checks and numeric thresholds that an agent would not apply as well unaided."
+        "reason": "The description names Blender rigs, retargeting and ground contact in words a task would use. It gives a specific capture and diagnosis procedure beyond general animation advice."
       }
     }
   }

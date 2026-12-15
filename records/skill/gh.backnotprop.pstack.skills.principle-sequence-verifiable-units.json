@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-sequence-verifiable-units",
   "name": "principle-sequence-verifiable-units",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -74,16 +74,16 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It matches the capability that runs the build, review and fix flow that the risk class of a change sets by enforcing verifiable progress."
+    "reason": "It adds a method for ordering sweeps and commit stacks, which the risk-based build and review flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 69.53,
+    "total": 69.59,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill organizes engineering tasks into small steps that each reach a checkable state before the next phase begins.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "This skill tells an agent to split multi-step work, such as sweeps, migrations and runs of similar edits, into small units that each end in a checkable state. It also says to order commits and pull requests so each step proves itself to a reviewer.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "404f08e3a474cf5e91b7140b3f666922c2a558ac3af0b40e9e14fcedd2e384df",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "6a87b7a0defaa4f859fc171cff2a98df0cf4f16d286c96ef77f4768d9a88403a",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-sequence-verifiable-units",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly identifies multi-step work, migrations and commit stacking as the appropriate times to apply this principle."
+        "reason": "the description says to apply it to multi-step work and to how commits and pull requests are stacked."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure to bracket work between known states and verify each change before advancing."
+        "reason": "it gives an ordered procedure of known-good state, one change, check, then proceed, plus a delivery order for commits."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It illustrates the principle using examples like delivering a failing test before a fix or a baseline before a treatment."
+        "answer": "no",
+        "reason": "the text gives only general ordering patterns and no worked example of a sweep or migration."
       },
       "limits": {
         "answer": "no",
-        "reason": "It does not discuss the constraints or potential risks of applying this sequence to complex development tasks."
+        "reason": "the text names no limits, such as work that cannot be split or cases where a check is missing."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It is a logical principle that does not require any tool access to function."
+        "reason": "it requests no tool access in its header and only describes how to order work."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:26.394Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative prose with no capitals, repeated MUST or NEVER, role-play, or workarounds for old model weaknesses."
+        "reason": "The text gives plain procedural guidance with no capitals, repeated MUST, threats, role-play or step crutches. It assumes nothing about outdated model limits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description and body agree on scope covering multi-step sweeps, migrations, and commit or PR ordering, with no conflicting rules."
+        "reason": "The description, the sequencing rule and the examples of delivery order all point the same way. No instruction conflicts with another."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The file is short with no filler, repetition, or long reference material that would belong in a separate file."
+        "answer": "partly",
+        "reason": "The body is short and focused, but the description repeats the same idea as the body. The three delivery examples could be trimmed without losing much."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names clear triggers, but the body mostly restates general engineering practice such as small verifiable steps that a capable agent would already apply."
+        "reason": "The description names multi-step sweeps, migrations and commit stacking, which tasks would match. The advice to check each unit is general practice that an agent would likely follow anyway."
       }
     }
   }

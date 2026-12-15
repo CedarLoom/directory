@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel.next_2ejs.skills.next-partial-prefetching-adoption",
   "name": "next-partial-prefetching-adoption",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:21:15Z",
+    "pushedAt": "2026-12-15T21:57:49Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.1",
-      "date": "2026-12-10"
+      "tag": "v16.5.2",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "5de43cc0db275f11c57d0e154ae3ebd6f350c94f"
+    "headSha": "e9070165fcb602f19f7307a4c648bae850a8c1ce"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-09",
@@ -88,7 +88,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.39,
     "parts": [
@@ -195,11 +195,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -221,8 +221,7 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
     "text": "Guides turning on Partial Prefetching in a Next app and working through the insights it raises, with a production test suite that checks prefetched UI is preserved before the flag is switched on.",
@@ -231,8 +230,8 @@
     "sourceHash": "d2dcac8adb732739429a75e60c3b584dd2e62e180bc7c099c4a7928b534fcd56",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5de43cc0db275f11c57d0e154ae3ebd6f350c94f",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "e9070165fcb602f19f7307a4c648bae850a8c1ce",
   "instructionHash": "a23bb6319de953cffd8d6a64e1a1dc1f1b157a0fc14d91fc0c50ed28d1f17bc0",
   "kind": "skill",
   "frontmatterFields": [
@@ -406,7 +405,7 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-partial-prefetching-adoption",
-    "commit": "5de43cc0db275f11c57d0e154ae3ebd6f350c94f"
+    "commit": "e9070165fcb602f19f7307a4c648bae850a8c1ce"
   },
   "flagLines": [
     {
@@ -417,24 +416,24 @@
   ],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:32:34.218Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.510Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "It avoids capitals, role-play and step-by-step crutches, but leans on heavy bold emphasis and repeated do not gating rules that suggest older model habits."
+        "answer": "yes",
+        "reason": "The text is written in plain procedural language without capital letter commands, role play preambles or stacked MUST and NEVER rules. It targets the current flag, route export and codemod directly."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The flag-off and dev-versus-production guidance is mostly coherent, but the keep going instruction in step 5 conflicts with the ask the user checkpoints elsewhere. The no user available defaults also sit awkwardly with the many ask first rules."
+        "reason": "Several rules conflict. The flag is kept off during the audit yet the description says to turn it on, and the sweep says never stall or ask while other steps require asking the user first."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The same points are restated many times, such as the preservation gate, the dev-only insight caveats and the quiet-log explanation. Long reference-style content could move to separate files."
+        "reason": "The text is far too long and repeats the same gates, verification steps and user check ins many times. Codemod details and long insight guidance could live in separate reference files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like the flag, the opt-in route export and Link prefetch audits. The body adds a specific sequenced procedure an agent would not follow as reliably unaided."
+        "reason": "The description names concrete triggers such as the flag, the route export and the insight names. The body adds a sequenced adoption procedure and specific pitfalls that an agent would not apply well unaided."
       }
     }
   }

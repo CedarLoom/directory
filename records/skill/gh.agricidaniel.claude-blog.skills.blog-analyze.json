@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-blog.skills.blog-analyze",
   "name": "blog-analyze",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:26:17Z",
+    "pushedAt": "2026-12-15T13:38:27Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.4.0",
-      "date": "2026-12-02"
+      "tag": "v2.4.1",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "3bb50bcca2e96dbee5dd8edcb7745df818fe4319"
+    "headSha": "c513e548d083446c50807536ca6bdf907c127ce1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
   "itemLastCommit": "2026-11-28",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 3100,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 520,
+    "adoption": 530,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -93,7 +93,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82.08,
     "parts": [
@@ -200,11 +200,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -214,7 +214,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -236,8 +236,8 @@
     "sourceHash": "e7d15867193f51e001bd605e59045fd3a76e6ac51a6ae3e5f34bd1d72f1e4e8d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3bb50bcca2e96dbee5dd8edcb7745df818fe4319",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c513e548d083446c50807536ca6bdf907c127ce1",
   "instructionHash": "e970424b0a7a1b919ff62fbfb692db501db87cee65060a13711999a64219588f",
   "kind": "skill",
   "frontmatterFields": [
@@ -299,29 +299,29 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-blog",
     "path": "skills/blog-analyze",
-    "commit": "3bb50bcca2e96dbee5dd8edcb7745df818fe4319"
+    "commit": "c513e548d083446c50807536ca6bdf907c127ce1"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:16.017Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.552Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill uses plain procedural wording without capitals, threats, role-play preambles or step-by-step crutches. Version labels are present but do not depend on past model limits."
+        "answer": "partly",
+        "reason": "Mostly plain directive prose without capitals, role-play or threats. It still leans on a long phrase blocklist and many Do not rules that suit older model habits."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The category sub-scores add up to the stated maxima and the description matches the body. However the JSON export promises unchanged analyzer output while adding fields, and the rules say not to restate band numbers yet repeat them."
+        "reason": "Sub-scores sum correctly to 100 and the rating logic is coherent. The argument hint is malformed and the linking rule gives a fixed range while the text elsewhere rejects fixed quotas."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The inline scoring tables, phrase list and full report template largely repeat the reference files that the skill already points to. Much of this could move out of the main file."
+        "answer": "no",
+        "reason": "Much of the text is long reference material such as full scoring tables, a long phrase list and a complete report template. These could move to separate files read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as analyze blog and rate this post, and separates it from the site-wide blog-audit skill. The analyzer-first procedure adds value an agent would not apply on its own."
+        "reason": "The description names concrete trigger phrases and separates this skill from the site-wide audit. It adds a specific analyzer workflow and scoring procedure an agent would not apply as well unaided."
       }
     }
   }

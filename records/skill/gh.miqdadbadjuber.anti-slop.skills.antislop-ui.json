@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-ui",
   "name": "antislop-ui",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 14000,
+    "installs": 15000,
     "testsShipped": false,
     "readMinutes": 29,
     "toolClasses": 2
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specific visual and UI design guidelines to the system's existing risk and process management capabilities."
+    "reason": "it adds UI design rules beside the core governance, risk classes and build and review flow, rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.77,
+    "total": 76.86,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.5,
+        "points": 6.59,
         "max": 10
       },
       {
@@ -204,28 +204,29 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides design rules for web interfaces to avoid generic patterns and improve visual hierarchy.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Antislop UI is a skill that guides an AI coding agent building interfaces to avoid generic AI styling in color, glass effects, radius, shadows, glow, grids and page layout. It asks for a design direction first and points to the core rules for the final gate.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "dd98cf06bbd16abe98ed2c8a98416c58534b01d99b368215185d8d858b9178f6",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "7922008b5f8a79942ca1e09cc4fd0a8bb47bfeebb6232be34433f4a8270f9cb7",
   "kind": "skill",
@@ -283,51 +284,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly states to load it whenever the task involves building or editing a website or any user interface."
+        "reason": "The skill says to load it whenever a task builds or edits a website, web app or any interface, alongside the core file."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure for checking design direction, evaluating interface elements, and applying specific fixes."
+        "reason": "Each entry gives a Tell, Why and Fix, and a direction section lays out the order of checks and questions before building."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes descriptive examples of common UI defaults and specific alternatives to avoid generic AI-generated styles."
+        "answer": "partly",
+        "reason": "Entries describe typical patterns in words, but the visible text includes no code or worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It clearly defines the scope of visual concerns it covers and notes that its result is a draft when no design direction is provided."
+        "reason": "It states that work without direction is only a draft, that the reference-based tool runs only when the user agrees, and that reference-direct redesign is not supported."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requests only the standard file manipulation tools necessary to read existing designs and edit project files."
+        "reason": "Read, Write, Edit, Glob and Grep match the work of reading and editing interface files, and no broader access is requested."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:14.917Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.537Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models, but it leans on capitalised absolutes like FORBIDDEN and FAIL and repeated must-style rules. Those are dated habits that current models do not need."
+        "reason": "Mostly written for current models but relies on shouted words such as FORBIDDEN and FAIL. Several rules target generic design habits rather than real model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Some rules pull against each other, such as Lucide icons being a free visual choice versus using no icons when generic. The checklist also says all answers must be yes while the entries allow exceptions."
+        "reason": "Largely coherent with the core rules. It bans heavily yet says the fix is never more bans, and it calls page basics optional while the checklist demands every answer be yes."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the file is useful, but many entries repeat the same rule pattern and the checklist restates earlier sections. Long catalogues of patterns could move to a separate reference file."
+        "answer": "no",
+        "reason": "Far too long, with glow, status dots, nested boxes and rule codes restated across many sections. Font rosters and long reference material could move to separate files read on demand."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names interface work in general terms and gives concrete procedures like fix steps and an app-screen shell. It uses internal jargon like load with the core and does not name common task words such as landing page or dashboard."
+        "answer": "yes",
+        "reason": "The description names build and edit tasks in words a UI request would match. The body gives concrete dashboard and motion procedures and anti-patterns beyond general practice."
       }
     }
   }

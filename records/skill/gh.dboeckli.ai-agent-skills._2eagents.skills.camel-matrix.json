@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dboeckli.ai-agent-skills._2eagents.skills.camel-matrix",
   "name": "camel-matrix",
   "links": {
@@ -78,7 +78,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.42,
     "parts": [
@@ -220,7 +220,7 @@
     "sourceHash": "db6460826302615c14d2efa7016b7b745a5423d8511ad9c456a76d059a8ad6dc",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "89799468686d28492e194a47798d4bd67ffbfdc493592a86f71ae5450759470b",
   "kind": "skill",
@@ -356,24 +356,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:02:03.934Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.066Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain direct steps with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for past model weaknesses."
+        "reason": "Plain numbered steps with no capitals, repeated MUST rules, threats or role-play preamble. Nothing reflects an older model generation."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The fallback path uses a dot for the current directory, but the text says scripts resolve next to the skill, so outside the plugin the path would point at the project instead. The default range is also set in two places that could drift."
+        "reason": "The default range and argument handling match the description. The fallback run path assumes the working directory is the skill folder, which conflicts with writing output to the project directory."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short and every section covers arguments, the run command, or the report to give, with no filler or long reference material."
+        "reason": "Short and focused with no filler, repetition or bulky reference material. Each section covers arguments, the run command and the report."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases like generate the Camel compatibility matrix, and the bundled script and default range are knowledge the agent would not otherwise have."
+        "reason": "The description names clear trigger phrases such as generate the Camel compatibility matrix. It wraps a bundled script with a set default range, knowledge an agent would not have otherwise."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.wecomteam.wecom-cli.skills.wecomcli-sheet",
   "name": "wecomcli-sheet",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T03:25:03Z",
+    "pushedAt": "2026-12-15T04:16:56Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "53445acfa1e3938658e57de9bd42101932c3c04f"
+    "headSha": "e65c6a09421a5c24d6d539f104c5ea08c229d44f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/89206810?v=4",
   "itemLastCommit": "2026-10-28",
@@ -70,7 +70,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 70.21,
     "parts": [
@@ -177,11 +177,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -212,8 +212,8 @@
     "sourceHash": "83f9b68aa8cd7316d0bd0b719817654b63298810994aba4c8576ae144a5fe41c",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "53445acfa1e3938658e57de9bd42101932c3c04f",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "8dbb3c8615bf3ddc78bc0ffb7669536dc83d77ed1dbaecf6b50b601db5759582",
   "kind": "skill",
   "frontmatterFields": [
@@ -293,7 +293,7 @@
   "copyFrom": {
     "repository": "wecomteam/wecom-cli",
     "path": "skills/wecomcli-sheet",
-    "commit": "53445acfa1e3938658e57de9bd42101932c3c04f"
+    "commit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f"
   },
   "flagLines": [],
   "review": {
@@ -324,23 +324,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:49:54.117Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.551Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "partly",
+        "reason": "Relies heavily on mandatory and prohibition wording such as repeated must and forbidden rules plus a retry cap workaround. Current models need fewer hard commands, so this emphasis is dated."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Rule 5 says not to assume new rows inherit neighbouring styles, then says they inherit automatically from adjacent rows. The rest of the routing and interaction rules agree with each other."
+        "reason": "Mostly coherent but the rule to set a number format on every written cell can clash with the rule to keep existing styles unchanged. The export refusal and local file delivery rules also sit awkwardly together."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The routing table and operating rules are useful, but the file repeats the scope list and carries long rule text. Some reference-type material could move into separate files."
+        "reason": "The routing table and scope lists repeat the same sheet topics and the document id rules are long for a context file. Several sections could move to separate files to keep the main file lean."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases, file types and URL patterns a user would write. It also adds Tencent-specific procedures such as docid extraction and routing to sibling skills that an agent would not apply by default."
+        "reason": "The description names many concrete trigger phrases such as online sheet, Excel or CSV files and sheet links. The body adds specific procedures like locating cells through search and refusing exports that an agent would not apply by default."
       }
     }
   }

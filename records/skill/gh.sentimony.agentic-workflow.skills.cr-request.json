@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 18,
+  "id": "gh.sentimony.agentic-workflow.skills.cr-request",
+  "name": "cr-request",
+  "links": {
+    "source": "https://github.com/sentimony/agentic-workflow/tree/HEAD/skills/cr-request"
+  },
+  "container": "gh.sentimony.agentic-workflow",
+  "listedIn": [],
+  "license": {
+    "spdx": "MIT",
+    "source": "frontmatter",
+    "class": "permissive"
+  },
+  "maintenance": {
+    "pushedAt": "2026-12-12T12:49:46Z",
+    "recentCommits": "5+",
+    "latestRelease": {
+      "tag": "v0.0.40",
+      "date": "2026-12-12"
+    },
+    "archived": false,
+    "headSha": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92"
+  },
+  "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
+  "itemLastCommit": "2026-12-12",
+  "popularity": [
+    {
+      "signal": "stars",
+      "ref": "gh.sentimony.agentic-workflow",
+      "scope": "repository",
+      "source": "github"
+    },
+    {
+      "signal": "starsGained30d",
+      "ref": "gh.sentimony.agentic-workflow",
+      "scope": "repository",
+      "source": "github"
+    }
+  ],
+  "signals": {
+    "stars": 4,
+    "starTrend": 0,
+    "starsGained30d": 0,
+    "adoption": 0,
+    "sentiment": 0.45,
+    "release": true,
+    "nameValid": true,
+    "descriptionLength": 253,
+    "bodyLines": 401,
+    "licenseField": true,
+    "noDatedModels": true,
+    "listingTokens": 66,
+    "bodyTokens": 6336,
+    "whenToUse": true,
+    "exampleBlocks": 4,
+    "stepCount": 20,
+    "limits": true,
+    "progressiveDisclosure": true,
+    "installs": 4200,
+    "testsShipped": false,
+    "readMinutes": 164,
+    "toolClasses": 0
+  },
+  "flags": [
+    "scripts-present",
+    "credential-access"
+  ],
+  "tags": [],
+  "cedarloomFit": {
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Shares the review and verdict flow with the plugin's branch review capability, though it adds fingerprint pinning and a read-only reviewer launched through an owner adapter."
+  },
+  "score": {
+    "rubric": {
+      "kind": "skill",
+      "version": "5.3.0"
+    },
+    "total": 69.73,
+    "parts": [
+      {
+        "signal": "installs",
+        "points": 4.91,
+        "max": 10
+      },
+      {
+        "signal": "stars",
+        "points": 0,
+        "max": 10
+      },
+      {
+        "signal": "starsGained30d",
+        "points": 0,
+        "max": 4
+      },
+      {
+        "signal": "itemAge",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "recentCommits",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "release",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "license",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "nameValid",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "descriptionLength",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "bodyLines",
+        "points": 2,
+        "max": 2
+      },
+      {
+        "signal": "listingTokens",
+        "points": 1,
+        "max": 1
+      },
+      {
+        "signal": "bodyTokens",
+        "points": 1.82,
+        "max": 2
+      },
+      {
+        "signal": "readMinutes",
+        "points": 0,
+        "max": 1
+      },
+      {
+        "signal": "toolClasses",
+        "points": 1,
+        "max": 1
+      },
+      {
+        "signal": "safety",
+        "points": 15,
+        "max": 25
+      },
+      {
+        "signal": "whenToUse",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "exampleBlocks",
+        "points": 6,
+        "max": 6
+      },
+      {
+        "signal": "stepCount",
+        "points": 5,
+        "max": 5
+      },
+      {
+        "signal": "progressiveDisclosure",
+        "points": 3,
+        "max": 3
+      },
+      {
+        "signal": "limits",
+        "points": 3,
+        "max": 3
+      }
+    ]
+  },
+  "provenance": [
+    "github",
+    "skills-sh"
+  ],
+  "summary": {
+    "text": "Pins a change and its tree fingerprint, then dispatches a read-only reviewer for separate verdicts and evidence-backed findings, without fixing anything. Its scope covers target selection, intent gathering, and intake of the reviewer's report.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "a7b293959db9810faef0f4e43fce450107c8a7e7e4ddd7f8086d866a35a8d724",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
+  },
+  "changedAt": "2026-12-15",
+  "ratedCommit": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92",
+  "instructionHash": "1c2befdb1a5c161df514b9e212d561acc2d2fa231be174b0baf37f1a47b9d19a",
+  "kind": "skill",
+  "frontmatterFields": [
+    "name",
+    "description",
+    "argument-hint",
+    "metadata",
+    "license"
+  ],
+  "bodyLines": 401,
+  "words": 3932,
+  "scriptLines": 2886,
+  "instructions": {
+    "counts": {
+      "command": 0,
+      "url": 0,
+      "file-write": 166,
+      "tool-request": 0
+    },
+    "lines": [
+      {
+        "type": "file-write",
+        "path": "scripts/owner_adapter.py",
+        "line": 67
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/owner_adapter.py",
+        "line": 760
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/owner_adapter.py",
+        "line": 796
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/owner_adapter.py",
+        "line": 804
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/owner_adapter.py",
+        "line": 965
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/owner_adapter.py",
+        "line": 968
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 90
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 94
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 95
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 126
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 131
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 147
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 158
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 183
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 184
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 186
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 194
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 197
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 198
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 207
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 240
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 241
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 263
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 270
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 271
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 272
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 273
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 296
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 297
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 312
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 322
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 342
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 356
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 363
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 378
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 396
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 397
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 399
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 402
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 424
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 437
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 439
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 464
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 479
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 510
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 521
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 522
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 537
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 538
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 539
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 540
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 576
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 583
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 607
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 614
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 634
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 635
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 712
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 714
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 729
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 735
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 736
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 747
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 748
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 750
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 751
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 752
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 782
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 783
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 789
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 790
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 796
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 798
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 806
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 807
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 825
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 833
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 851
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 871
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 903
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 904
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 915
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 917
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 933
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 939
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 940
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 942
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 952
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 953
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 954
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 962
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 964
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 974
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 977
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 979
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 986
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 988
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 992
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 1017
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/test_owner_adapter.py",
+        "line": 1018
+      }
+    ]
+  },
+  "tokens": {
+    "metadata": 108,
+    "body": 6336
+  },
+  "allowedTools": [],
+  "agents": [
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode"
+  ],
+  "files": {
+    "scripts": 8,
+    "references": 0,
+    "assets": 0
+  },
+  "copyFrom": {
+    "repository": "sentimony/agentic-workflow",
+    "path": "skills/cr-request",
+    "commit": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92"
+  },
+  "flagLines": [
+    {
+      "flag": "credential-access",
+      "file": "scripts/owner_adapter.py",
+      "line": 352
+    }
+  ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the opening section state that it applies when a finished task, branch, pull request, uncommitted work or a spec or plan needs independent review."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered workflow (target, intent, risk, brief, review, verdicts, record) and numbered adapter commands."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command forms and argument patterns, but no worked end-to-end example appears in the visible text."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that the reviewer reports and never fixes, that a run with a self-written brief stays external, and that missing adapters cannot count as a valid review."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and adapter commands to pin targets and run the launcher, a reasonable need for its task, but it also reaches for launcher and subagent dispatch."
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.backgwa.agentic-structure.plugins",
   "name": "agentic-structure",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 75,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -71,14 +71,14 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It focuses on structured communication and feedback cycles to improve agent performance during coding sessions."
+    "reason": "It shares CedarLoom's session rules and its habit of asking the owner questions, and adds a stronger focus on the feedback loop between user and agent."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 55,
     "parts": [
@@ -174,12 +174,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -199,33 +199,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin implements a prompting framework designed to facilitate collaboration between human users and agents during programming tasks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "A plugin that provides a collaboration-first prompting framework, so the agent and the user exchange feedback to make programming work more efficient.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "96ffe5a8cdb911bd5cf67db34d5002aaefee9dfec2ee7f2fcaaf9cf5a5433f95",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:30.537Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.504Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The file avoids most dated habits but leans on a rigid priority hierarchy and forceful Must and Always phrasing. Its quick reference also restates many rules that current models follow without such emphasis."
+        "answer": "yes",
+        "reason": "Written in calm plain prose without role-play, threats, or all caps rules. Its repeated Must wording is mild and suits current models."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The priority order, the matrix and the collection note agree with each other. The examples match the stated conflict rules."
+        "answer": "partly",
+        "reason": "The priority list ranks commenting lowest, yet its example lets comments override a discouraging guideline, which reads oddly. The referenced guideline files are not supplied, so cross file consistency cannot be fully checked."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The file is a compact index of pointers to the guideline documents, which suits lazy loading. The matrix, the Use X for Y list and the conflict section repeat much of the same guidance."
+        "reason": "The description is fairly long and ends with filler about applying to all tasks. The conflict section and the matrix repeat the same guideline pointers, while detailed guidance sits in separate files read on demand."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "The plugin contains a single skill with a description stating when to use it. No other component exists that could overlap with it."
+        "reason": "This single skill covers one distinct task, an index of coding guidelines, and its description says when to use it. No other component in this plugin overlaps with it."
       }
     }
   },
@@ -259,7 +259,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

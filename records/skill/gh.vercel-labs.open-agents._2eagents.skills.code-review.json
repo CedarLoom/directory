@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel-labs.open-agents._2eagents.skills.code-review",
   "name": "code-review",
   "links": {
@@ -52,7 +52,7 @@
     "stepCount": 11,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 930,
+    "installs": 940,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -72,13 +72,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 76.16,
+    "total": 76.17,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.93,
+        "points": 2.94,
         "max": 10
       },
       {
@@ -179,11 +179,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -214,7 +214,7 @@
     "sourceHash": "8b13264dbc38c57fd61d5e56762da72d6e6809ec2756d6d26440b5e35e7c5809",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "71cac9f3874b3fcd0082a3f3db7ce63db87feafd",
   "instructionHash": "37ac3ab0568dc721132c23eb3e6f5d03c03b310aa0fd2693120182abf42d4944",
   "kind": "skill",
@@ -284,24 +284,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:59.041Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.543Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The instructions are mostly plain and procedural with no shouted rules, role-play preamble, or step-by-step crutches. Emphasis is limited to a few bolded lead-ins."
+        "answer": "partly",
+        "reason": "The file mostly uses plain instructions without capitals or threats. It opens with a mild role line and some emphatic bold headings that current models do not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The rule to review only the changes conflicts somewhat with the instruction to read entire modified files and trace boundaries. The rule to flag only certain bugs also sits uneasily with treating changed code as hostile by default."
+        "reason": "Input routing overlaps, since a branch name and a short commit hash can look alike and the order of checks is left to judgement. Some guidance pulls in different directions, such as assuming hostile input everywhere versus not inventing hypothetical problems."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The tone and anti-flattery rules are repeated across sections and the output section restates earlier guidance. Much of the general review checklist could be moved to a separate reference file."
+        "reason": "Several sections repeat the same points about certainty, style restraint and output tone. The long list of security categories could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description lists clear trigger phrases such as review this PR and code review, and the git command mapping for each input type is useful. Much of the bug and security checklist restates general review practice that an agent would apply anyway."
+        "reason": "The description lists concrete trigger phrases and the skill maps input types to specific git and gh commands. Much of the review checklist restates general good practice an agent would apply anyway."
       }
     }
   }

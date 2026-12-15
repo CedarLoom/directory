@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.larksuite.cli.skills.lark-skill-maker",
   "name": "lark-skill-maker",
   "links": {
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 83,
     "parts": [
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -189,7 +189,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -216,7 +216,7 @@
     "sourceHash": "dec37e195169ba1536950152c69ad026e287c39292439e4e99340bf60d0195a8",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "dc7d18e577b819d4d86ada9b293c6b1acad26cfa822173beacfa0e53283e498f",
   "kind": "skill",
@@ -354,23 +354,23 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:41:21.433Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.534Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain procedural instructions with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It does not rely on workarounds for old model limits."
+        "reason": "The skill uses plain instructions without capitals, repeated MUST or threats, and has no role-play preamble. It names no past model generations and adds no crutches for old model weaknesses."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "partly",
+        "reason": "The priority order, discovery steps and description agree with each other. The template code fences are escaped, so the example would render broken, which is a small mismatch with the format it teaches."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The full template and the permission table are useful but fairly long. The template example could move to a separate reference file that is read only when needed."
+        "answer": "partly"
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names a clear trigger about wrapping Feishu API operations into a reusable skill. It adds CLI-specific steps such as the priority order, the discovery commands and the scope mapping that an agent would not know on its own."
+        "reason": "The description names a clear trigger about wrapping Feishu API operations into reusable skills that a task would match. It adds lark-cli specific discovery steps and a permission table layout an agent would not apply the same way unaided."
       }
     }
   }

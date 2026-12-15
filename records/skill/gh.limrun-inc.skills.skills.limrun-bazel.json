@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.limrun-inc.skills.skills.limrun-bazel",
   "name": "limrun-bazel",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T14:00:28Z",
+    "pushedAt": "2026-12-15T22:02:22Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.5.10",
-      "date": "2026-12-14"
+      "tag": "v0.5.13",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "headSha": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
   "itemLastCommit": "2026-12-14",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It integrates specialized cloud build capabilities into the Bazel workflow alongside the agent's general maintenance and build tools."
+    "reason": "Adds remote Bazel builds for Limrun, which none of the plugin's own capabilities cover, alongside its repository setup and pull request flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -191,7 +191,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -205,7 +205,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -220,14 +220,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill configures Bazel workspaces to perform remote builds and testing on the Limrun cloud infrastructure.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Builds iOS and Android targets of a Bazel workspace on Limrun's remote build plane, with a shared remote cache and a credential helper for authentication.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "b0f63c5b6575542679f7aea26a0665871fd092c712404989912dc911db6a8749",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "02d426caabf4bfa9248e3222117a595b642e3db1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "a47c86aa237d4ed051db84961d745fd818fba19b",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
     "files": [
@@ -309,54 +309,29 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-bazel",
-    "commit": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "commit": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text specifies that it applies to Bazel workspaces using Apple or Android rules."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides clear procedures for setup, authentication, CI integration, and running builds."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "The documentation includes command examples for setup, building, and deploying to simulators."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It outlines dependencies like Bazel 8, specific rules, and transient build plane capacity."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires access to the terminal to run commands and to the repository root for config file management."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:01:36.847Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.066Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text gives plain procedural steps with no capitals, repeated MUST or NEVER, role-play preamble, or workarounds for old model weaknesses."
+        "reason": "The text is written in plain imperative prose for current models without shouting, role-play, step-by-step crutches or workarounds for past weaknesses. It names only current tools and commands."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "Setup, CI, and build steps agree with each other and with the description's scope, including the split from the legacy flow."
+        "reason": "The description, the auth notes, the setup rules and the build steps agree with one another. The legacy flow is limited to the cases the description names."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The skill is compact and each section covers setup, build, run, or failure handling that the agent needs for this task."
+        "answer": "partly",
+        "reason": "Most sections carry Bazel specific procedure. The generic feedback reporting block and the console and CI overview could be shortened or moved to a separate file."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as a Bazel workspace with Apple or Android rules and a failing config limrun build. The body adds Limrun specific setup and credential steps that an agent would not know."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.juliusbrussee.caveman",
   "name": "caveman",
   "links": {
@@ -14,7 +14,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-08T21:35:11Z",
+    "pushedAt": "2026-12-15T21:34:20Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v5.1.0",
@@ -49,17 +49,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 917,
     "alwaysOnComponents": 15,
     "hasComponents": true,
+    "componentWhenShare": 0.67,
+    "componentExampleShare": 0.27,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.67,
-    "componentExampleShare": 0.27
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -85,7 +85,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 73.69,
     "parts": [
@@ -177,11 +177,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -207,33 +207,33 @@
     "github"
   ],
   "summary": {
-    "text": "Caveman is a plugin for coding agents that reduces the number of output tokens in responses by condensing natural language prose while keeping technical content and code intact.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Caveman is a plugin and skill that makes a coding agent answer in terse caveman-style prose, cutting output tokens while keeping code, commands and errors exact. It also adds commit, review and stats commands, plus a local proxy that shrinks tool output.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "d8786e956fc2da61041d007afe9aea83fbcfca159edb607601567ec87f8a2665",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:23.878Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.467Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Files lean on capitals and repeated absolute wording such as ALWAYS, NEVER, CRITICAL RULE and ACTIVE EVERY RESPONSE, plus crutches aimed at older model habits. Current models do not need this emphasis."
+        "answer": "partly",
+        "reason": "Files lean on capitals and repeated NEVER and ALWAYS rules plus a CRITICAL RULE banner in the compress file. Several guards look like workarounds for weaknesses that current models no longer have."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The caveman help card asks for tables over prose in ultra mode, while the core caveman skill forbids decorative tables. The commit command also says lowercase after type while the commit skill says match project convention."
+        "reason": "The help card says tables over prose while the full level bans decorative tables. The savings figures also differ between 46 percent, 60 percent and 65 percent across files."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The same rules and auto-clarity text repeat across the caveman skill, its sub-skills, the commands and the cavecrew agents. Long wenyan examples and a full stats narrative add weight that is rarely needed in context."
+        "reason": "Rules are restated across the Rules and Intensity sections and the help card repeats the mode list. The cavecrew skill also repeats agent output details already stated in the agent files."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "Several components duplicate each other, such as the caveman-commit skill and its command, and the caveman-review skill, its command and the cavecrew-reviewer agent. The caveman mode skill and the caveman command also overlap heavily."
+        "reason": "The commands caveman-commit, caveman-review and caveman-stats duplicate skills with the same trigger and purpose. These pairs overlap completely instead of covering distinct tasks."
       }
     }
   },
@@ -287,7 +287,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

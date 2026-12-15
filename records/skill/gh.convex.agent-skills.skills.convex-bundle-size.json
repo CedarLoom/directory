@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-bundle-size",
   "name": "convex-bundle-size",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-12-04",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8500,
+    "installs": 9200,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "it adds specialized analysis of Convex bundles and code footprint management which is not covered by the listed capabilities."
+    "reason": "It adds a focused Convex bundle size workflow beside the plugin's general audit and maintenance passes, sharing only the habit of checking code before editing it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 61.5,
+    "total": 61.62,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.84,
+        "points": 5.94,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill identifies and reduces the size of a Convex deployment bundle by analyzing dependencies and module usage to resolve deployment failures or cold start performance issues.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Diagnoses and shrinks a Convex deployment's code bundle with the bundle analyzer, finding duplicate packages, Node-only code leaking into the Convex runtime and dev or test files in deployed code, then measures before and after each fix.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "0770b7c4a4e9313952acee9e0eb126bffd42999c8636800e4163f58bc1f14169",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "139f5ae83b1110221f392a24dd711520f377e1ac7ee4b3ea7c97a0b7d1243e57",
   "kind": "skill",
   "frontmatterFields": [
@@ -231,7 +256,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-bundle-size",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -241,28 +266,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies triggers including module size limits, memory issues during pushes and slow cold starts."
+        "reason": "The description lists exact triggers such as the ModulesTooLarge error, out-of-memory pushes, slow Node cold starts and questions about large bundles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text provides a clear sequence of operations starting from prerequisites to reporting results after fixes."
+        "reason": "The workflow gives numbered steps from prerequisites and baseline measurement through ranked planning, one fix at a time and a final push check."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It describes commands to run but lacks concrete examples of input and output data."
+        "answer": "partly",
+        "reason": "It gives exact analyzer commands and flags with sample module and file fragments, but no full worked example of input and output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It excludes slow queries and spend issues and warns that insights only trigger above specific thresholds."
+        "reason": "It names what the skill does not cover, that insight savings are estimates, that limits change over time and that package and Node changes need the user's approval first."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It focuses on bundle analysis and file edits within the project."
+        "reason": "It needs a shell to run the analyzer, codegen and a push, and asks before setting up a deployment, which matches the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The skill gives a measured workflow with no capitals, repeated MUST or NEVER, role-play or step-by-step crutches. It avoids model-generation specifics and workarounds for old model weaknesses."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The rules say to present a plan before editing, while the workflow asks for a go-ahead only once. The source maps note on upgrading is also a specific claim that sits oddly with the general advice."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The workflow is dense and useful, but the analyzer subcommand listing and the file-path examples could be shortened. The generated-file comment and repeated before and after reporting add some bulk."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as ModulesTooLarge, out-of-memory during push and slow use node cold starts. It adds a specific analyzer procedure an agent would not know unprompted."
       }
     }
   }

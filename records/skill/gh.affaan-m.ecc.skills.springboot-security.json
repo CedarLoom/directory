@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.springboot-security",
   "name": "springboot-security",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -76,14 +76,14 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds specialized security review logic and structural patterns for Spring Boot services to the agent."
+    "reason": "It shares the code review side of the Audits capability, but adds Spring Boot specific security conventions and code examples that the plugin does not list."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill provides guidelines and patterns for implementing authentication, authorization, validation, and security configurations in Java Spring Boot applications.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "This skill is a Spring Boot security review guide with conventions and code examples for authentication, authorization, input validation, CSRF, secrets, headers, CORS, rate limiting and dependency checks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "e1b30edd176a79055f7955af8a9aea15e9b7d33d8c5c73fa6612b6793bec69db",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "cb26cdf8b1c81c71d271978edc16950bbeee4585945f3f0c754b023eec77774f",
   "kind": "skill",
   "frontmatterFields": [
@@ -276,55 +276,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/springboot-security",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly lists scenarios like adding authentication, validating inputs, and managing secrets for activation."
+        "reason": "The description and opening line state that it applies when reviewing auth, validation, CSRF, secrets, headers or rate limiting."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides logical steps and procedural guidance for tasks like configuring filters, method security, and rate limiting."
+        "answer": "partly",
+        "reason": "It groups guidance into sections and ends with a release checklist, but gives no ordered procedure to follow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The text includes multiple code snippets and configurations showing correct implementations for various security requirements."
+        "reason": "Most sections include Java, YAML or BAD and GOOD code samples for the topic."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes risks such as avoiding string concatenation in SQL and provides examples of poor practices to identify."
+        "answer": "partly",
+        "reason": "It notes when CSRF may be disabled for pure token APIs, but it does not state limits or risks of the guide itself."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It focuses on providing review and implementation patterns without requesting additional tool access permissions."
+        "reason": "It asks for no tool access; it only gives guidance text for the agent to follow."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:25.151Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.508Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "It uses no capitals, role-play, step-by-step crutches or threats. The BAD and GOOD code pairs are a reasonable teaching format for current models."
+        "reason": "The text avoids capitals, role-play preambles and step-by-step crutches and reads as current guidance. It has few absolute rules and no references to past model generations."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The rate limit section says per-endpoint limiting but the filter applies one bucket per client IP across all requests. The description says reviewing while the body says adding features, which is a small mismatch."
+        "answer": "yes",
+        "reason": "Its rules and examples agree with each other and with the description. Minor overlaps such as sanitizing HTML alongside validation do not actually conflict."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Much of the file is long generic code for well-known Spring APIs that the model already knows. The long examples and checklist could move to a separate reference file."
+        "reason": "Long full code blocks such as the complete CORS and header setup could move to a separate file. Some general material like password hashing and parameterized queries is padded beyond what the agent needs."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description lists concrete triggers such as authn, authz, CSRF and rate limiting that a task would match. Most of the body restates standard Spring Security practice rather than adding project-specific procedure."
+        "reason": "The description names concrete triggers like reviewing CSRF or rate limiting that a task would match. Much of the body restates general Spring practice an agent already knows, though the CSRF and Bucket4j guidance adds some value."
       }
     }
   }

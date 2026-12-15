@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-billing",
   "name": "convex-billing",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds functionality to handle external billing flows which the core agent capabilities do not cover."
+    "reason": "Covers a Convex app's payment setup and access gating, which CedarLoom does not offer; it shares only the general idea of setting up a repository with agent instructions and checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 68.5,
+    "total": 68.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill connects a project to the Stripe payment service by installing a specific component for subscription management, webhooks, and access gating.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Adds Stripe billing to a Convex app through the Stripe component, with a checkout action, a webhook route that handles payment events, and a server-side query that checks whether a user has an active subscription.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "8eae02ea1cdde076dd6b012cc41e7d9ca183c17f2d7cfd96104c6278a9f2e3ff",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "05368e9bed745fec94cb400cd8fd723d6b8378c49937a653829ac2db72691590",
   "kind": "skill",
   "frontmatterFields": [
@@ -251,7 +276,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-billing",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -261,28 +286,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text describes precisely when to use the skill to add Stripe billing to a Convex application."
+        "reason": "The description and steps state plainly that the skill applies when adding Stripe billing or payments to a Convex app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the procedure outlines installation, file creation, key configuration and dashboard setup."
+        "reason": "A numbered workflow walks through installing the component, configuring routes, storing keys, creating functions and setting up the Stripe webhook."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the text includes code blocks for configuration, routing and billing logic."
+        "reason": "It includes complete code for the config file, the HTTP route file and the billing functions."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it specifies required versions and extension naming conventions for the bundler."
+        "answer": "no",
+        "reason": "It names no limits or risks of its own, and its rules cover coding choices rather than known constraints or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it correctly uses specific component functions for subscription and webhook management."
+        "reason": "It asks only for a package install, a Convex dev push and the env power that storing the Stripe keys needs."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models without old workarounds. It still leans on capitalised emphasis such as NOT in the rules, which is a dated habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, workflow steps and rules agree with each other. No instruction conflicts with another part of the text."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Full inline code listings for the config, http and billing files could move to a separate reference file. The workflow and rules themselves are concise and useful."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names the task in terms a request would match, such as Stripe billing, checkout, webhook and gating. It adds component specific setup and a server side gating query that an agent would not reproduce as well unaided."
       }
     }
   }

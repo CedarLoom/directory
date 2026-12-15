@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cedarloom.cedarloom.plugins.cedarloom.skills.scout",
   "name": "scout",
   "links": {
@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:28:19Z",
+    "pushedAt": "2026-12-15T22:02:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "cedarloom-v0.38.0",
-      "date": "2026-12-14"
+      "tag": "v0.40.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "7e3e7669c478f9c2778665df4e3fa03c741db585"
+    "headSha": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -41,29 +41,31 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.11,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 108,
+    "descriptionLength": 128,
     "bodyLines": 52,
     "licenseField": false,
     "noDatedModels": true,
-    "listingTokens": 29,
-    "bodyTokens": 1782,
-    "whenToUse": false,
+    "listingTokens": 34,
+    "bodyTokens": 1784,
+    "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
     "installs": 0,
     "testsShipped": false,
-    "readMinutes": 7,
+    "readMinutes": 20,
     "toolClasses": 0
   },
-  "flags": [],
+  "flags": [
+    "scripts-present"
+  ],
   "tags": [
     "agent-skills",
     "ai-agents",
@@ -77,9 +79,9 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 60.92,
+    "total": 66.4,
     "parts": [
       {
         "signal": "installs",
@@ -143,7 +145,7 @@
       },
       {
         "signal": "readMinutes",
-        "points": 0.92,
+        "points": 0.4,
         "max": 1
       },
       {
@@ -158,7 +160,7 @@
       },
       {
         "signal": "whenToUse",
-        "points": 0,
+        "points": 6,
         "max": 6
       },
       {
@@ -187,26 +189,32 @@
     "github"
   ],
   "summary": {
-    "text": "Scout monitors repository dependencies and agent tools by checking upstream changes in releases, changelogs, and documentation to report relevant updates.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Scout reports upstream changes in a repository's tools and dependencies, ranked by impact, from release feeds and changelogs, and keeps a per-source record so each run covers only new changes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "2329d08307c5d781231ef2a12a390237710cac2493cb70f6dd1fdc3918cc64b1",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "b86ec8a54ca4d3b5dedc4963864ebd13b4efd915030cfdffe4fe251191e5d2f2",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469",
   "sinceLastRating": {
-    "commit": "c5b386999ba5af1d161616835785cca1f22b81ec",
+    "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 2,
-        "removed": 3,
+        "added": 4,
+        "removed": 5,
+        "flagged": []
+      },
+      {
+        "path": "scripts/scout.mts",
+        "added": 278,
+        "removed": 0,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "21a0fd1b1b980a83a860681d631ca958a2520a51b75ae0d7eb1592c243a692ac",
+  "instructionHash": "4e202197ad3ee05851ea7007684db22dcf69e68d51cdf46ddf59ed4fa95daf4d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -214,31 +222,46 @@
     "metadata"
   ],
   "bodyLines": 52,
-  "words": 1294,
-  "scriptLines": 0,
+  "words": 1258,
+  "scriptLines": 260,
   "instructions": {
     "counts": {
       "command": 0,
       "url": 2,
-      "file-write": 0,
+      "file-write": 3,
       "tool-request": 0
     },
     "lines": [
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 43
+        "line": 42
       },
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 44
+        "line": 43
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/scout.mts",
+        "line": 53
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/scout.mts",
+        "line": 57
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/scout.mts",
+        "line": 63
       }
     ]
   },
   "tokens": {
-    "metadata": 144,
-    "body": 1782
+    "metadata": 95,
+    "body": 1784
   },
   "allowedTools": [],
   "agents": [
@@ -248,40 +271,41 @@
     "opencode"
   ],
   "files": {
-    "scripts": 0,
+    "scripts": 1,
     "references": 0,
     "assets": 0
   },
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/scout",
-    "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585"
+    "commit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill specifies running it on request, such as weekly or during project planning."
+        "reason": "It states it is used when asked to scout releases, weekly, or before planning."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the process includes identifying sources, reading changes, ranking them by impact, and generating a detailed report."
+        "reason": "It gives a numbered run procedure covering last-seen state, reading changes, ranking, the watch list and the report."
       },
       "examples": {
-        "answer": "no",
-        "reason": "the documentation lacks concrete examples of report content or specific source configuration files."
+        "answer": "partly",
+        "reason": "It includes one search command example, but no full sample report or worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it refuses to install or modify project settings and warns against following instructions found in external data."
+        "reason": "It names limits such as no installs or setting changes, a five page cap on release reads and no fetched text placed in commands."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it restricts activity to reading local files and external web content for reporting purposes."
+        "answer": "partly",
+        "reason": "It needs shell, GitHub CLI and subagent access beyond pure reading, though its writes stay in one folder and issue changes need the user's word."
       }
     }
-  }
+  },
+  "category": "release-ci"
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.wuyoscar.gpt-image2-skill.skills.get-prompt-from-image",
   "name": "get-prompt-from-image",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T02:13:27Z",
+    "pushedAt": "2026-12-15T13:44:28Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.4.0",
       "date": "2026-12-13"
     },
     "archived": false,
-    "headSha": "3ed58c7600d79f296a756dc979e7b4c39870469f"
+    "headSha": "a43ac26e6bd26bd58fafefa49e789321c68192f4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/72287536?u=6ef805b641c8a9fe68a0ab77e3814f6de820e13c&v=4",
   "itemLastCommit": "2026-11-24",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 6300,
-    "starTrend": 0,
+    "stars": 6400,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 500,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 250,
+    "installs": 260,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -84,23 +84,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides image interpretation and prompt engineering capabilities that add support for visual generation tasks to the agent."
+    "reason": "It adds prompt writing for image generation, which none of the plugin's workflow, review or repository capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 66.52,
+    "total": 66.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.2,
+        "points": 1.25,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.34,
         "max": 10
       },
       {
@@ -225,14 +225,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill analyzes reference images to generate prompts for AI image generators by capturing style, composition, and subject details.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Extracts image generation prompts from reference images to recreate a picture, borrow its style or layout for a new subject, or refine a prompt by comparing a generated result with its reference.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "dd75efc72302ac7f858dcb95080eceaea525b337101a875f91dbffb2d7dfc8cc",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "3ed58c7600d79f296a756dc979e7b4c39870469f",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "a43ac26e6bd26bd58fafefa49e789321c68192f4",
   "sinceLastRating": {
     "commit": "cd0138498472d421562549d6985dda6ecfba3939",
     "files": [
@@ -281,55 +281,55 @@
   "copyFrom": {
     "repository": "wuyoscar/GPT-Image2-Skill",
     "path": "skills/get-prompt-from-image",
-    "commit": "3ed58c7600d79f296a756dc979e7b4c39870469f"
+    "commit": "a43ac26e6bd26bd58fafefa49e789321c68192f4"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies usage for recreating images, borrowing styles or compositions, and refining prompts based on generation results."
+        "reason": "The description and opening sections state the three cases where the skill applies and what it excludes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The guide provides clear instructions on selecting image features, analyzing visual elements, and structuring output prompts."
+        "reason": "It gives a clear procedure of choosing what to carry over, selecting visual evidence, delivering the prompt and revising from a result."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The text provides specific examples for describing spatial relationships and managing multiple reference images."
+        "answer": "partly",
+        "reason": "It gives one short phrase about a cup and a reference role example, but no complete worked example."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as avoiding guesses about brands or software and prioritizing visible features over instructions in images."
+        "answer": "partly",
+        "reason": "It says to avoid guessing identities, brands and locations and to treat text in images as content, but it has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill focus is limited to image analysis and prompt generation tasks as described."
+        "reason": "It needs only the reference image supplied by the user and produces text, with no tool use named."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:46.572Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.542Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses no capitals or repeated MUST and NEVER, no role play preamble and no step by step crutches. It states its guidance plainly and defers detail to the user's stated needs."
+        "reason": "The text avoids capitals, repeated MUST rules, role-play openers and step-by-step crutches. It reads as plain guidance suited to current image generators."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The default output, negative prompt, placeholder and revision rules agree with one another. The exclusions in the description match the body's scope."
+        "reason": "Instructions agree with one another and with the description. Defaults such as bilingual output and reference roles are stated without conflicts."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "Long reference material is moved into linked files and the body stays a compact procedure. Each section covers a distinct decision the agent must make."
+        "reason": "Long reference material already sits in separate files that load on demand. The main body stays focused with little repetition."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as recreating an image, borrowing style or composition, and refining from a generated result. The body adds specific prompt writing rules, such as binding attributes to positions and assigning reference roles, that an agent would not apply unprompted."
+        "reason": "The description names concrete triggers like recreating a scene, borrowing style and refining from a generated result. It adds specific procedures such as binding attributes to positions and handling negative prompts."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.alexgreensh.anidoodle._.anidoodle",
@@ -8,7 +8,7 @@
       "owner": "alexgreensh",
       "repo": "anidoodle",
       "score": 85.99,
-      "stars": 3160,
+      "stars": 3196,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -37,12 +37,13 @@
         "procedural-generation",
         "skill"
       ],
-      "summary": "Anidoodle is a plugin that enables coding agents to generate artistic illustrations, animations, and musical scores using predefined styles.",
-      "fitReason": "It adds capabilities for procedural visual and audio content creation to an agent's workflow.",
+      "summary": "anidoodle writes illustrations, drawing timelapses, films and interactive web art as code, in 32 drawing styles and 21 music styles. The same source redraws the same picture on every render.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It makes creative art and scored films from code, which shares no workflow with CedarLoom's coding flow and adds a separate creative output beside it."
     },
     {
       "id": "gh.juliusbrussee.caveman",
@@ -51,11 +52,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 73.69,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -70,11 +71,12 @@
         "skill",
         "tokens"
       ],
-      "summary": "Caveman is a plugin for coding agents that reduces the number of output tokens in responses by condensing natural language prose while keeping technical content and code intact.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Caveman is a plugin and skill that makes a coding agent answer in terse caveman-style prose, cutting output tokens while keeping code, commands and errors exact. It also adds commit, review and stats commands, plus a local proxy that shrinks tool output.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.zenstory-ai.oh-story-claudecode._.oh-story",
@@ -82,12 +84,12 @@
       "name": "oh-story",
       "owner": "zenstory-ai",
       "repo": "oh-story-claudecode",
-      "score": 70.12,
-      "stars": 9424,
+      "score": 69.65,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:22:24Z",
+      "pushedAt": "2026-12-15T15:42:02Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -112,11 +114,82 @@
         "writing-assistant",
         "zenstory"
       ],
-      "summary": "Oh Story is a collection of skills for web novel writers that manages the full creative process from market research and outlining to writing and editing. It uses file-based state tracking to maintain narrative consistency and provides automated checks for character, plot, and prose quality.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Oh Story is a package of 14 skills for writing long and short web novels in coding agents, covering market scouting, outlines, chapter drafting, plot tracking, removing AI style phrasing and cover art.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
+    },
+    {
+      "id": "gh.jakubantalik.transitions_2edev.skills.transitions-polish",
+      "kind": "skill",
+      "name": "transitions-polish",
+      "owner": "jakubantalik",
+      "repo": "transitions.dev",
+      "score": 80.09,
+      "stars": 6890,
+      "licenseClass": "none",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T16:23:36Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "design",
+        "motion",
+        "motionskill",
+        "product",
+        "skill",
+        "ui-design",
+        "ux",
+        "ux-design"
+      ],
+      "summary": "Polishes existing motion by checking durations, distances, scales, blur and easings against a shared motion token scale, plus rules for when each value fits, such as open and close timing, hover and stagger.",
+      "hotChange24h": 5,
+      "hotRank": 379,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds motion-specific tuning rules beside the plugin's audit and maintenance passes, covering only animation values rather than instructions, docs or code."
+    },
+    {
+      "id": "gh.jakubantalik.transitions_2edev.skills.transitions-ui-generation",
+      "kind": "skill",
+      "name": "transitions-ui-generation",
+      "owner": "jakubantalik",
+      "repo": "transitions.dev",
+      "score": 80.88,
+      "stars": 6890,
+      "licenseClass": "none",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T16:23:36Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "design",
+        "motion",
+        "motionskill",
+        "product",
+        "skill",
+        "ui-design",
+        "ux",
+        "ux-design"
+      ],
+      "summary": "Plays an animation that makes any element look as if an AI agent is generating it, drawn from the element's own structure before the real UI appears. Variants cover headlines, images, UI morphs, and scanning or analyzing an existing screen.",
+      "hotChange24h": 5,
+      "hotRank": 378,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds UI motion effects for agent output, which the Directory's workflow, review and repository capabilities do not cover."
     },
     {
       "id": "gh.jane-xiaoer.claude-skill-web-clone",
@@ -142,13 +215,13 @@
         "webgl"
       ],
       "summary": "Methodology skill for faithfully cloning a website, starting from its real source code and choosing a rebuild path by site type. It also checks AI-written analysis code against the real source.",
-      "fitReason": "Adds a website cloning workflow with recon and scaffolding scripts, which sits beside the listed session rules, review flow and GitHub handling without repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a website cloning workflow with recon and scaffolding scripts, which sits beside the listed session rules, review flow and GitHub handling without repeating them."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.cavecrew",
@@ -157,11 +230,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 86.87,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -177,15 +250,17 @@
         "tokens"
       ],
       "summary": "Delegation guide for three compressed-output subagents that locate code, make one or two file edits and review diffs, so the main session keeps more context.",
-      "installs": 407363,
-      "installs24h": 997,
-      "fitReason": "Shares subagent delegation for diff review and small edits with the directory's review and worker capabilities, but adds terse output presets for locating code.",
+      "installs": 408499,
+      "installs24h": 1010,
+      "hotChange24h": 7,
+      "hotRank": 262,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares subagent delegation for diff review and small edits with the directory's review and worker capabilities, but adds terse output presets for locating code."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman",
@@ -194,11 +269,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 83.49,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -214,15 +289,17 @@
         "tokens"
       ],
       "summary": "caveman makes the assistant answer in terse caveman-style prose to cut output tokens, keeping technical content intact. It has intensity levels from lite to ultra and wenyan variants, and auto-triggers on requests for brevity.",
-      "installs": 680062,
-      "installs24h": 1686,
-      "fitReason": "Shares the session-wide response style setting with the Directory's session modes that switch between asking questions and working alone, but it only changes wording and adds no workflow or risk rules.",
+      "installs": 682038,
+      "installs24h": 1753,
+      "hotChange24h": 12,
+      "hotRank": 111,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the session-wide response style setting with the Directory's session modes that switch between asking questions and working alone, but it only changes wording and adds no workflow or risk rules."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman-commit",
@@ -231,11 +308,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 85,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -251,15 +328,17 @@
         "tokens"
       ],
       "summary": "caveman-commit is a skill that writes terse Conventional Commits messages, with a subject line of 50 characters where possible and a body only when the reason is not obvious. It only outputs the message as a code block and does not run git commit, stage files or amend.",
-      "installs": 466578,
-      "installs24h": 1054,
-      "fitReason": "Writes commit messages, which the Directory's CedarLoom plugin also handles only as part of its branch and pull request flow, so it is a narrower standalone helper beside that flow.",
+      "installs": 467770,
+      "installs24h": 1059,
+      "hotChange24h": 9,
+      "hotRank": 209,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Writes commit messages, which the Directory's CedarLoom plugin also handles only as part of its branch and pull request flow, so it is a narrower standalone helper beside that flow."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman-compress",
@@ -268,11 +347,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 66.5,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -288,15 +367,17 @@
         "tokens"
       ],
       "summary": "caveman-compress rewrites natural language memory files such as the CLAUDE file, todos and preferences into terse caveman-style prose to cut input tokens. Code, commands, URLs, paths and structure stay intact, and the original is backed up outside the project tree.",
-      "installs": 470316,
-      "installs24h": 1075,
-      "fitReason": "Shares the instruction-file upkeep that the audit and maintenance capabilities cover, but adds token-saving compression of memory files beside them.",
+      "installs": 471547,
+      "installs24h": 1095,
+      "hotChange24h": 11,
+      "hotRank": 135,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the instruction-file upkeep that the audit and maintenance capabilities cover, but adds token-saving compression of memory files beside them."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman-help",
@@ -305,11 +386,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 80.5,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -325,15 +406,17 @@
         "tokens"
       ],
       "summary": "Shows a one-time reference card of the caveman modes, skills and commands, including how to turn the style off and how to set the default mode. It changes no mode and stores nothing.",
-      "installs": 451994,
-      "installs24h": 1023,
-      "fitReason": "Adds a help card for a terse-reply style beside CedarLoom, which has no output style features.",
+      "installs": 453136,
+      "installs24h": 1011,
+      "hotChange24h": 5,
+      "hotRank": 367,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a help card for a terse-reply style beside CedarLoom, which has no output style features."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman-review",
@@ -342,11 +425,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 82,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -362,15 +445,17 @@
         "tokens"
       ],
       "summary": "Terse one-line code review comments for pull requests, each giving location, problem and fix. It does not write the fix, approve or request changes, or run linters.",
-      "installs": 462556,
-      "installs24h": 1063,
-      "fitReason": "A skill for review.",
+      "installs": 463741,
+      "installs24h": 1049,
+      "hotChange24h": 9,
+      "hotRank": 211,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.juliusbrussee.caveman.skills.caveman-stats",
@@ -379,11 +464,11 @@
       "owner": "JuliusBrussee",
       "repo": "caveman",
       "score": 74.5,
-      "stars": 126744,
+      "stars": 126914,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-08T21:35:11Z",
+      "pushedAt": "2026-12-15T21:34:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -399,15 +484,17 @@
         "tokens"
       ],
       "summary": "caveman-stats shows real token usage and estimated savings for the current session, read from the Claude Code session log rather than estimated by the model. It also reports the rule overhead and net savings, and flags when caveman costs more than it saves.",
-      "installs": 413540,
-      "installs24h": 992,
-      "fitReason": "Reports token usage and session statistics, which overlaps with the session monitoring and the usage tracking that the Directory's watcher and mishap log provide.",
+      "installs": 414706,
+      "installs24h": 1043,
+      "hotChange24h": 5,
+      "hotRank": 368,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Reports token usage and session statistics, which overlaps with the session monitoring and the usage tracking that the Directory's watcher and mishap log provide."
     },
     {
       "id": "gh.langfuse.skills.skills.langfuse",
@@ -420,7 +507,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T14:22:07Z",
+      "pushedAt": "2026-12-15T12:20:56Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -430,16 +517,14 @@
         "skills",
         "tracing"
       ],
-      "summary": "This skill enables coding agents to interact with the Langfuse platform by querying data, managing prompts, and accessing documentation.",
-      "hotChange24h": 2,
-      "hotRank": 121,
-      "fitReason": "It adds support for observability, evaluation, and prompt engineering workflows within the agent environment.",
+      "summary": "Guides an agent through Langfuse work such as tracing, prompt management, datasets, experiments and evaluators, using the Langfuse CLI for data access and fetching current docs first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds Langfuse-specific guidance for observability and evaluation work, which none of the listed capabilities cover."
     },
     {
       "id": "gh.millionco.react-doctor.skills.improve-react",
@@ -448,7 +533,7 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 58.29,
-      "stars": 15318,
+      "stars": 15322,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -463,13 +548,13 @@
         "skill"
       ],
       "summary": "Surveys a React codebase using React Doctor scan results as evidence, then produces a ranked audit and self-contained fix plans for other agents to carry out. It does not edit source code itself.",
-      "fitReason": "Shares the code audit capability, but stays read-only and writes plans for other agents rather than applying the chosen findings.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the code audit capability, but stays read-only and writes plans for other agents rather than applying the chosen findings."
     },
     {
       "id": "gh.millionco.react-doctor.skills.react-doctor",
@@ -478,7 +563,7 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 72.81,
-      "stars": 15318,
+      "stars": 15322,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -493,13 +578,13 @@
         "skill"
       ],
       "summary": "Scans React code for lint, accessibility, bundle size and architecture issues and gives a 0 to 100 health score. It checks changed code for regressions, and it can run a focused UI design audit or a runtime performance trace.",
-      "fitReason": "It shares the code audit and fix loop with the audit and maintenance capability, but adds React specific lint, accessibility, bundle and runtime performance scans.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the code audit and fix loop with the audit and maintenance capability, but adds React specific lint, accessibility, bundle and runtime performance scans."
     },
     {
       "id": "gh.mirzaaghazadeh.iphone-duo-skills.skills.iphone-duo-camera",
@@ -536,13 +621,13 @@
         "xcode"
       ],
       "summary": "Guides building camera capture for the two front cameras of iPhone Duo, covering the virtual front camera, the inner and outer cameras, direction coordination, rotation and preview mirroring when the device opens, closes or flips.",
-      "fitReason": "Adds iPhone Duo camera guidance for iOS apps, a device-specific topic that none of the listed capabilities covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds iPhone Duo camera guidance for iOS apps, a device-specific topic that none of the listed capabilities covers."
     },
     {
       "id": "gh.mirzaaghazadeh.iphone-duo-skills.skills.iphone-duo-games",
@@ -579,13 +664,13 @@
         "xcode"
       ],
       "summary": "Guides adapting a game to the foldable iPhone Duo, covering screen filling across poses, aspect ratio over letterboxing, keeping touch controls out of the fold and steady text sizing during resize. Covers major game engines.",
-      "fitReason": "Adds game-specific rules for the foldable display that the Directory's workflow and repository tools do not cover, and points to sibling layout and hinge skills for the API details.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds game-specific rules for the foldable display that the Directory's workflow and repository tools do not cover, and points to sibling layout and hinge skills for the API details."
     },
     {
       "id": "gh.op7418.guizang-ppt-skill",
@@ -593,8 +678,8 @@
       "name": "guizang-ppt-skill",
       "owner": "op7418",
       "repo": "guizang-ppt-skill",
-      "score": 82.32,
-      "stars": 31319,
+      "score": 82.36,
+      "stars": 31365,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -615,13 +700,13 @@
         "web-ppt"
       ],
       "summary": "Generates single-file HTML slide decks with horizontal page turning in either an editorial magazine style or a Swiss style. It adds a presenter view, audience screen sync and speaker notes, and asks clarifying questions before building.",
-      "fitReason": "It adds slide deck generation, which the Directory's workflow capabilities do not cover, and shares the habit of asking the owner questions before acting.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds slide deck generation, which the Directory's workflow capabilities do not cover, and shares the habit of asking the owner questions before acting."
     },
     {
       "id": "gh.penglonghuang.chinese-novelist-skill",
@@ -629,8 +714,8 @@
       "name": "chinese-novelist",
       "owner": "penglonghuang",
       "repo": "chinese-novelist-skill",
-      "score": 80.03,
-      "stars": 6349,
+      "score": 80.05,
+      "stars": 6392,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -656,13 +741,13 @@
         "writing-assistant"
       ],
       "summary": "Writes complete Chinese novels of 10 to 50 chapters from scratch, using staged questions, chapter outlines, optional parallel writing and automatic length and quality checks.",
-      "fitReason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools."
     },
     {
       "id": "gh.zenstory-ai.oh-story-claudecode.skills.browser-cdp",
@@ -671,11 +756,11 @@
       "owner": "zenstory-ai",
       "repo": "oh-story-claudecode",
       "score": 74,
-      "stars": 9424,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:22:24Z",
+      "pushedAt": "2026-12-15T15:42:02Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -701,13 +786,13 @@
         "zenstory"
       ],
       "summary": "This skill controls a Chrome browser through the Chrome DevTools Protocol so it can reuse existing login sessions. It opens pages, runs JavaScript, takes snapshots and extracts text or auth tokens.",
-      "fitReason": "Adds browser control through the Chrome DevTools Protocol, which none of the listed capabilities cover, for reusing login sessions and running page scripts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds browser control through the Chrome DevTools Protocol, which none of the listed capabilities cover, for reusing login sessions and running page scripts."
     },
     {
       "id": "gh.zenstory-ai.oh-story-claudecode.skills.story",
@@ -715,12 +800,12 @@
       "name": "story",
       "owner": "zenstory-ai",
       "repo": "oh-story-claudecode",
-      "score": 82.88,
-      "stars": 9424,
+      "score": 82.89,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:22:24Z",
+      "pushedAt": "2026-12-15T15:42:02Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -745,14 +830,14 @@
         "writing-assistant",
         "zenstory"
       ],
-      "summary": "The story skill is the main entry point of a Chinese web novel toolkit. It routes writing requests to the matching skill and can start a local dashboard.",
-      "fitReason": "Adds a web novel writing toolkit with routing, scanning, analysis and drafting skills, a domain CedarLoom does not cover beside its repository and GitHub workflow.",
+      "summary": "Routes web novel writing requests to the matching skill and can start a local dashboard for the project.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It is a writing toolkit for web novels that shares only the routing and setup ideas with the plugin, adding fiction tools such as ranking scans, novel analysis and cover prompts."
     }
   ]
 }

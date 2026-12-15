@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.google.agents-cli.skills.google-agents-cli-publish",
   "name": "google-agents-cli-publish",
   "links": {
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 6600,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 760,
+    "adoption": 770,
     "sentiment": 0.8,
     "release": true,
     "nameValid": true,
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 95.39,
     "parts": [
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,12 +197,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -224,7 +224,7 @@
     "sourceHash": "7dbe4852c3f773e35d8f3072406d48dbe0196a628fc2abe7b2160d2e13730bf3",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "50c4828e6063cfe63ccb780abd711ed0a0feb796f762b08e7c24da896aa96c5b",
   "kind": "skill",
@@ -305,24 +305,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:41.075Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.057Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain procedural steps with no capitalised MUST or NEVER rules, no role-play preamble and no step-by-step crutches. It targets the current CLI and platform behaviour."
+        "reason": "The text uses plain imperative steps with no capitals, repeated MUST rules, role-play preamble or model-generation limits. It reads as written for current models."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The text says every scaffolded agent serves A2A, yet also says Live and voice agents have no A2A card. The prerequisites say the agent must be deployed while the optional step is described as after a deploy, which is compatible but loosely worded."
+        "answer": "yes",
+        "reason": "The card paths, registration types and default adk behaviour agree across sections. The description matches the publishing steps that follow."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The per-language card path list, env var list and Agent Registry detail are useful. The prerequisites partly repeat the Agent Runtime and CI notes, and some detail could move to a reference file."
+        "answer": "yes",
+        "reason": "Each section gives specific publishing facts, such as flags, card paths and registry limits. The short troubleshooting table holds only the failure fixes an agent needs."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as publishing to Gemini Enterprise, registering over A2A and managing Agent Registry entries. The body adds specifics the agent would not reliably know, like card path formats per language and the Cloud Run invoker grant."
+        "reason": "The description names concrete triggers such as publishing to Gemini Enterprise or registering over A2A. It adds procedure and details an agent would not infer from general practice."
       }
     }
   }

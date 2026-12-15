@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
   "name": "pstack",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 4134,
     "alwaysOnComponents": 73,
     "hasComponents": true,
+    "componentWhenShare": 0.79,
+    "componentExampleShare": 0.05,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 0.79,
-    "componentExampleShare": 0.05
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -96,7 +96,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 62.34,
     "parts": [
@@ -217,33 +217,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin provides a suite of specialized skills and agent workflows designed to improve code generation and bug resolution outcomes.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "da94a22da6f36a6070ba6954c4dcb116c283a9af6e3a00d63542d59140e7522d",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:26:40.314Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.484Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most files use plain operational steps suited to current models. Some still rely on heavy emphasis such as capitalised NOT and repeated Never rules in the hard rules sections."
+        "reason": "Most files avoid dated habits, but several use all caps and repeated MUST and NEVER, plus a bro skill and Dont-do-X style rules. Some workarounds for old models remain."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most files agree with each other. Ketchup asks for a reply under 100 words yet also says never cut items, and it borrows bro's voice while bro asks for no jargon, so the length rule clashes with the completeness rule."
+        "reason": "Several files say to ask the user versus proceed unattended, and the no-prose file is cut off mid-sentence. Some conflicts between skills like ketchup and bro appear."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long files repeat the same platform mapping lines and the same reasoning effort paragraph across arena, interrogate and no-comments. Several skills add long rule lists that restate each other."
+        "reason": "Many files are long and repeat the same platform mapping paragraphs and model reasoning effort sections. Much filler and repetition appears across skills like ketchup and create-verification-skill."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Most skills have clear triggers and distinct jobs. Ketchup and ketchup-video overlap by design, interrogate reuses the arena fan-out, and bro overlaps with in-your-own-words."
+        "reason": "Several skills overlap heavily, such as deslop, no-comments and no-prose, and fix-ci with babysit. Some descriptions are vague and a few skills only restate simple steps."
       }
     }
   },
@@ -293,7 +293,8 @@
   "agents": [
     "claude-code",
     "codex",
-    "antigravity"
+    "antigravity",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

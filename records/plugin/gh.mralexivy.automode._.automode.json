@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.mralexivy.automode._.automode",
   "name": "automode",
   "links": {
@@ -41,25 +41,25 @@
   ],
   "signals": {
     "stars": 280,
-    "starTrend": 0.05,
+    "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 14,
+    "adoption": 13,
     "sentiment": 0.7,
     "release": true,
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 539,
     "alwaysOnComponents": 9,
     "hasComponents": true,
+    "componentWhenShare": 0.44,
+    "componentExampleShare": 0,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.44,
-    "componentExampleShare": 0
+    "readmeUsage": true
   },
   "flags": [
     "mod-module",
@@ -86,14 +86,14 @@
     "self-learning"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This plugin introduces automated model routing and session-based learning to optimize cost and performance for Claude Code tasks."
+    "reason": "Shares the risk classification, independent review and per-prompt routing of the item's capabilities, but it adds model and effort switching that the Directory's listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 75.76,
     "parts": [
@@ -214,33 +214,33 @@
     "github"
   ],
   "summary": {
-    "text": "AutoMode is a routing extension for Claude Code that dynamically selects the optimal model and effort level for each prompt based on task complexity. It manages session workflows by implementing automated plan, build, and review cycles for risky changes.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "AutoMode is a Claude Code plugin that routes each prompt to Haiku, Sonnet or Opus and sets effort to match. It learns from your own sessions, keeps long chats cache-warm, and adds risk floors with an independent review for risky changes.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "e10cfe53227f5e2ff922af1546646d28f3137488e2a47876b4e87d5936dbaaf7",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:14.125Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.493Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The files use plain instructions with few capitals or threats. They contain no role-play preambles, step-by-step crutches or workarounds for old model limits."
+        "reason": "The files use plain imperative wording and current model tiers with no capital shouting, role play preambles, threats or step by step crutches. Their rules fit present day agent workflows."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The implementer says to edit only owned files but also allows touching other files. The diagnoser description says it may run on Sonnet, but its frontmatter fixes Haiku."
+        "reason": "Most rules agree across agents, but the explorer asks for pointers rather than file contents while also allowing quoted snippets. Otherwise the lens, summary and escalation rules are coherent."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The same list of forbidden git commands is repeated across the builder, implementer and verifier files. Some descriptions and rules are wordy and could be shorter."
+        "reason": "The list of forbidden git commands is copied into three agent files and the citation rules repeat within the explorer. Most descriptions are short, but the reviewer description runs long."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The builder and implementer agents largely duplicate each other in role and rules. The verifier also overlaps with both in running checks and fixing failures."
+        "reason": "Builder and implementer cover nearly the same job of implementing and testing with the same rules, so they overlap. The other agents have distinct roles with descriptions that say when to use them."
       }
     }
   },
@@ -284,7 +284,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

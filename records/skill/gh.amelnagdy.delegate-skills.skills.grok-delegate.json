@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.grok-delegate",
   "name": "grok-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -79,14 +79,13 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "This tool adds a workflow for externalizing implementation tasks to a secondary agent while maintaining manual oversight and final verification."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -190,20 +189,43 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "summary": {
-    "text": "This skill enables an orchestrating agent to delegate coding tasks to the Grok Build CLI, review the generated changes, and commit the results manually.",
-    "model": "gemini-3.1-flash-lite",
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "994c400b807e3ab673995aa6bcad4585c59dea4ad63044e881b6a8adc29b99a2",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "994c400b807e3ab673995aa6bcad4585c59dea4ad63044e881b6a8adc29b99a2"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "633214418f24293c48197db4df148e8d80ae4e86ab7f00b52ff954e139b89c5c",
   "kind": "skill",
@@ -299,29 +321,26 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the text describes specific triggers for delegation and situations where this skill should not be used."
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text leans on capitals and emphatic repeats such as DO NOT USE and bold warnings. It also carries a long hedge about sandbox behaviour that reads as a workaround for weaknesses."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "the text outlines a clear five-step procedure covering brief preparation, dispatch, monitoring, review, and committing."
+        "reason": "The steps, autonomy table and authorization notes agree with the description and with each other. The read-only profile is called enforced yet not total, which is explained rather than contradicted."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "the text provides command-line examples for using the relay script with different configuration flags."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the body is long prose on sandbox caveats and autonomy details that could move to a reference file. The core loop itself is lean and useful."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "the text specifies prerequisites, dependency requirements, and the necessity of manual verification of all work."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it requires only standard shell execution and file reading permissions to manage the Grok CLI process."
+        "reason": "The description lists many concrete trigger phrases a user would say. The skill adds a specific delegate and review loop with an autonomy profile a bare agent would not apply by itself."
       }
     }
   }

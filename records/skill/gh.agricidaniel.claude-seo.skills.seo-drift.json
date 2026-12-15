@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-seo.skills.seo-drift",
   "name": "seo-drift",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T14:50:57Z",
+    "pushedAt": "2026-12-15T13:17:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.7.1",
-      "date": "2026-12-01"
+      "tag": "v3.0.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "headSha": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-01",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,10 +40,10 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4600,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 364,
@@ -57,7 +57,7 @@
     "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 8100,
+    "installs": 8200,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Tracks live web page SEO over time, which is separate from the plugin's repository, branch and GitHub workflows, and adds page monitoring beside them."
+    "reason": "It adds a separate SEO baseline and comparison tool that none of the listed capabilities cover, though its before and after checks could sit beside deployment and pull request work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 85.74,
+    "total": 85.75,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.78,
+        "points": 5.79,
         "max": 10
       },
       {
@@ -187,7 +187,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -196,7 +196,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -216,15 +216,26 @@
     "github"
   ],
   "summary": {
-    "text": "SEO drift monitor that captures baselines of on-page SEO elements, compares later page states against them to flag regressions by severity, and stores the history locally in SQLite. Scans cover titles, meta tags, headings, schema, Open Graph tags, Core Web Vitals and status codes.",
+    "text": "SEO drift monitor skill that captures baselines of on-page SEO elements for a URL, including titles, canonicals, headings, schema, Open Graph tags and Core Web Vitals. It later compares the page against that baseline to flag regressions by severity and stores the results locally.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "4de824b4217098487169d74703fbc824bf5fe90d888bc91b9384d29f0a1a2881",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "b465eb3bd7f6288d85e1d6cc0a957cc2c5e026871cca068502e26007320c0749",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
-  "instructionHash": "73fb64a46281a11b9039a37e95ddbed21efc3fe392139212eb834f5e18c0ba4b",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b",
+  "sinceLastRating": {
+    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "743a734d057a09a2d3d334d68af37fb1daecba459fb44e5ddb307a4c5bc44ffc",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -366,55 +377,55 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-drift",
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "commit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases and states when to run each command, such as before and after a deployment or while investigating a traffic drop."
+        "reason": "the skill lists trigger phrases and clearly names the situations where it applies, such as before and after a deployment."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each command has numbered steps, from validating the URL through fetching, parsing, hashing and storing the snapshot."
+        "reason": "each command has numbered steps and a stated execution sequence from validation through storage and output."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Typical workflows show deployment checks, ongoing monitoring and investigating a traffic drop, with exact commands."
+        "reason": "it gives typical workflows for pre and post deployment checks, ongoing monitoring and investigating a traffic drop."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "An error handling table covers unreachable URLs, missing baselines, blocked private addresses and missing speed data keys."
+        "answer": "partly",
+        "reason": "it lists error handling cases and notes that Core Web Vitals need an API key, but it does not state its scope limits in full."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It sets no allowed tools list and runs shell commands to fetch pages and write the local database, which goes beyond simple reading."
+        "answer": "yes",
+        "reason": "it runs only the project's bundled scripts and fetch pipeline, and it forbids direct HTTP calls such as curl."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:50.741Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.527Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural steps with no role-play, capitals, threats or step-by-step crutches. Its few hard rules, such as never bypass SSRF blocks, are justified constraints rather than outdated habits."
+        "reason": "Written in plain imperative style without dated model-era crutches or shouted rules. Severity labels and a few never phrases are ordinary wording."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps, commands, severity levels and error handling agree with each other. The only gap is that the compare steps do not mention the optional skip-cwv flag that the baseline steps include."
+        "answer": "partly",
+        "reason": "Mostly coherent across commands and error handling. URL validation is described differently in the baseline steps and the security notes, a minor mismatch."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most sections are useful, but the cross-skill mapping table, the full field table and the security list add length that could move to a separate reference file. The storage and URL normalization details are also only needed occasionally."
+        "reason": "Tables and the cross-skill list add useful structure but the command sections repeat the same invocations. The full rule set is already offloaded to a reference file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as baseline, did anything break and deployment check that a user would plausibly say. It also gives a specific baseline and compare workflow with a local SQLite store that an agent would not reproduce unaided."
+        "reason": "Trigger phrases in the description match natural drift and regression requests. It adds concrete fields, severity levels and a baseline compare workflow the agent would not know otherwise."
       }
     }
   }

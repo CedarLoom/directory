@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-agent",
   "name": "convex-agent",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-12-03",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for durable message history, vector search, and model connectivity using the Convex gateway."
+    "reason": "Adds an AI agent backend to a Convex app, a separate task from the plugin's session rules, review flow and GitHub automation, so it extends them with a new domain."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62,
+    "total": 62.04,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill integrates a persistent backend for AI agents and retrieval augmented generation into Convex applications.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Adds the Convex agent component to a Convex app for durable chat threads, message history, tool calls and vector search based retrieval behind an in-app AI agent. Models are called through the Convex AI Gateway, so no provider key needs to be stored in the app.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "a4a6ef66f64dda027a2d1509ab0fcea32d39fcdb971c44d4264478ad709fbf14",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "f0cda26dbb8eaf2926cbec4c01c32a607a7bf173e92b93b8936e68ab309351e6",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-agent",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "it states that it is for adding an agent backend and retrieval capabilities to Convex applications."
+        "answer": "partly",
+        "reason": "the description names the goal of adding an AI agent or RAG backend but gives no explicit trigger conditions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a sequential procedure for installation, agent definition, message handling, and retrieval setup."
+        "reason": "the workflow lists numbered steps from installing the packages through the fallback path."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it shows how to use the convex gateway for models and embedding models within the agent configuration."
+        "answer": "partly",
+        "reason": "short inline code shows how to define the model and embedding model, but there is no full worked example."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it notes that certain gateway features require specific versioning, a paid plan, and cloud or linked deployment."
+        "answer": "partly",
+        "reason": "it names the plan, version and deployment requirements and the cases where the gateway is unavailable, but not the risks of model calls."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the instructions keep operations within the Convex environment and advise against exposing keys client side."
+        "reason": "it asks only for package installs, a config edit, model calls through the gateway and the env micro power, with no extra access named."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written for current models with no shouted capitals or role-play preamble. The gateway-first default is a current workflow rather than a model-era workaround."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The gateway fallback is described the same way in the workflow and the rules. The description matches the body."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The gateway fallback is restated across the workflow and two rules. The generated comment and install notes add little beyond the rules."
+      },
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names the package and RAG but gives few task words such as chat or retrieval. The gateway-first default and embedding model choice add specific knowledge."
       }
     }
   }

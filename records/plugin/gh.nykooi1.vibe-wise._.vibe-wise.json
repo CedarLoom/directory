@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.nykooi1.vibe-wise._.vibe-wise",
   "name": "vibe-wise",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 4500,
-    "starTrend": 0.03,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 180,
     "sentiment": 0.6,
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 0,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 0,
+    "componentExampleShare": 0.5,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 0,
-    "componentExampleShare": 0.5
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 73.09,
     "parts": [
@@ -194,33 +194,33 @@
     "github"
   ],
   "summary": {
-    "text": "VibeWise is a plugin for Claude Code that guides users through a structured planning and implementation process to support learning during software development.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "VibeWise is a Claude Code and Codex plugin that makes you design first. The AI asks for your approach, helps weigh tradeoffs, waits for your confirmation, then writes the code and explains what changed.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "a5654ce0ba0970070566753dfe64fe925b03cc044b957bdbe274489dcd6c54c8",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:26:43.029Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.484Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The instructions are calm and direct with no capitals, threats, or role-play preamble. Only a minor leftover caution about tool reads hints at an older model weakness."
+        "reason": "The files avoid capitals, repeated MUST and role-play preambles and read as written for current models. Their procedural detail is heavy but no outdated habits appear."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The learn and reset instructions agree on onboarding, the confirmation gate, and state lookup rules. No step contradicts another."
+        "reason": "No conflicting instructions appear between the learn and reset files or their descriptions. The steps about confirmation and onboarding agree across both files."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The learn skill packs long state lookup rules and tool caveats into its main body. Some of this could move into a reference file to save context."
+        "reason": "Much of the learn file is useful but its shell check and read guidance paragraphs repeat points and could be trimmed. The reset file keeps its detail tied to the steps that need it."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "The two skills cover separate jobs, each with a description saying when to use it. Neither duplicates the other."
+        "reason": "The learn skill sets up and resumes learning while the reset skill backs up notes after confirmation, so their tasks differ. Each description says when it applies."
       }
     }
   },
@@ -256,7 +256,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

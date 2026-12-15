@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.google.agents-cli.skills.google-agents-cli-adk-code",
   "name": "google-agents-cli-adk-code",
   "links": {
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 6600,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 760,
+    "adoption": 770,
     "sentiment": 0.8,
     "release": true,
     "nameValid": true,
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 86.39,
     "parts": [
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -224,7 +224,7 @@
     "sourceHash": "af47ad8b22e3fc03a973d2621839ebf13877cbbb0d89ec3831ade0673967b877",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "ffc0f3f2e2ebab46f51f48c25f3d6c28eeb9ffbfdee9cb929c7edf91d34efa85",
   "kind": "skill",
@@ -306,24 +306,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:32.233Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.541Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain procedural steps and done conditions without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It also avoids workarounds for old model limits."
+        "reason": "The text uses plain imperative steps with no capitalised commands, repeated MUST or role-play preamble. It targets a current ADK line and has no workarounds for old model weaknesses."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The stage routing, language layout and Live restrictions agree with each other and with the description. The Python-only Live scope is stated the same way in both places."
+        "reason": "The rules on where tools and the App live match the layout steps and the reference table. The description matches the scope of the body."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The body holds routing and rules, while long per-language and per-stage material is pushed into a reference table. The only inline content is short and directly used on every ADK task."
+        "answer": "partly",
+        "reason": "The routing table and the four language branches add bulk that could sit in separate files. Most of the steps are still needed in the main file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete task phrases such as adding a tool, connecting MCP or restructuring into sub-agents. The file adds routing, version checks and language-specific layout that an agent would not infer on its own."
+        "reason": "The description names concrete tasks such as adding a tool or connecting an MCP server. The body adds project specific steps and routing to recipes and references that an agent would not know alone."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.artokun.comfyui-mcp.plugin",
   "name": "comfy",
   "links": {
@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T09:24:25Z",
+    "pushedAt": "2026-12-15T21:39:01Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.52.208",
-      "date": "2026-12-12"
+      "tag": "v0.52.210",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "f1ed0484a573814207c077b33a83b5660c636583"
+    "headSha": "078a8cbfad5d6c8aa2a231c041fc94d1d015d9c0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7666455?u=b66c0f08a18d87f69a94b29e54ceac3ecfc2b208&v=4",
   "itemLastCommit": "2026-11-18",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 1000,
-    "starTrend": 0.01,
+    "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.75,
@@ -49,17 +49,17 @@
     "manifestFields": 4,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 3858,
     "alwaysOnComponents": 57,
     "hasComponents": true,
+    "componentWhenShare": 0.53,
+    "componentExampleShare": 0.6,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.53,
-    "componentExampleShare": 0.6
+    "readmeUsage": true
   },
   "flags": [
     "hook-shell-command",
@@ -95,12 +95,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds capabilities for generative media workflows and direct graph manipulation that fall outside the current automation and management features of the directory."
+    "reason": "It adds ComfyUI image, video and audio generation, a domain the CedarLoom capabilities do not cover, while sharing the idea of an agent that works inside a session."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 46.62,
     "parts": [
@@ -192,11 +192,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -221,36 +221,37 @@
     "github"
   ],
   "summary": {
-    "text": "This tool provides a control plane for ComfyUI that enables users to manage image, video and audio generation through natural language commands. It includes an MCP server and sidebar agent to author workflows and edit live graphs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Local-first control plane for ComfyUI that generates images, video and audio, builds and runs workflows, and edits a live graph in plain language across several LLM providers.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "5a362e5014c1d40012aa3b5b55bbc0d951528145aa105944559a199dfcdd63e9",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:35.030Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.489Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Most files use current model guidance, but civitai and comfyui-core rely on ALWAYS and NEVER style absolutes and several files carry stale version-specific workarounds."
+        "answer": "no",
+        "reason": "Several files use capital words such as ALWAYS, NEVER and MUST and issue rigid commands. These dated habits suit older models less well than plain, reasoned guidance."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Most instructions agree, but the trainer file presents parameter tables as firm defaults while also flagging them as unverified. The anima file says a negative prompt is used, yet sets its turbo mode to CFG 1, where a negative prompt has little effect."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The anima-base and ai-toolkit files are very long and inline reference tables, param lists and recipes that could live in separate files read on demand, with repeated install and model details."
+        "reason": "The files are very long and repeat caveats, sources and install steps across sections, with large inline JSON and tables. Much of this material could move to reference files that the agent loads only when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Anima generation and anima training and ComfyUI core and launch flags are mostly distinct, but CivitAI model download guidance overlaps with the core model management section."
+        "reason": "Most skills cover separate tasks, but the Civitai skill duplicates model download guidance held in the core skill. The launch flags skill also repeats restart and monitoring steps from the core skill."
       }
     }
   },
-  "ratedCommit": "f1ed0484a573814207c077b33a83b5660c636583",
+  "ratedCommit": "078a8cbfad5d6c8aa2a231c041fc94d1d015d9c0",
   "flagLines": [
     {
       "flag": "hidden-html-comment",
@@ -331,7 +332,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

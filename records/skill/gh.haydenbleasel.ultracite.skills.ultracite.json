@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.haydenbleasel.ultracite.skills.ultracite",
   "name": "ultracite",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T20:48:05Z",
+    "pushedAt": "2026-12-15T03:14:52Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ab4f905dd54d4fe2ecba4eec671107128334fc86"
+    "headSha": "fc4b2f599bc9052c39bea6c1d97c25145e7023f7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4142719?u=2271ee0201b40d7ea8d939b3e72090797a461a0f&v=4",
   "itemLastCommit": "2026-12-13",
@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It manages code quality standards and configuration to support the automated maintenance tasks performed by coding agents."
+    "reason": "It adds linter setup and check and fix guidance for JavaScript and TypeScript projects, which sits beside the Directory's change-risk, review, and repository-maintenance capabilities without sharing their workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 77.61,
     "parts": [
@@ -211,18 +211,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Ultracite is a tool for managing linting and formatting presets across JavaScript and TypeScript projects by using linter backends such as Oxlint, Biome, or ESLint.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Teaches agents how to set up, run, and troubleshoot Ultracite, a zero-config linting and formatting preset for JavaScript and TypeScript projects that supports Oxlint, Biome, and ESLint backends.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "06edafbf1bd2025895c33f96d97c69cd70d2a885eeaed939bbf8e1ee1263ff98",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab4f905dd54d4fe2ecba4eec671107128334fc86",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "fc4b2f599bc9052c39bea6c1d97c25145e7023f7",
   "sinceLastRating": {
     "commit": "8507103e6ca9dbbb2d23d81aa8a6bea328eb8c87",
     "files": [
@@ -317,7 +316,7 @@
   "copyFrom": {
     "repository": "haydenbleasel/ultracite",
     "path": "skills/ultracite",
-    "commit": "ab4f905dd54d4fe2ecba4eec671107128334fc86"
+    "commit": "fc4b2f599bc9052c39bea6c1d97c25145e7023f7"
   },
   "flagLines": [
     {
@@ -327,51 +326,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation lists specific scenarios for project setup, maintenance, and troubleshooting."
+        "reason": "The description lists six specific triggers, including init, check, fix, upgrade, and mentions of lint or format in a project with Ultracite installed."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides clear CLI commands for checking, fixing, and initializing configurations."
+        "reason": "It gives ordered commands for check, fix, doctor, and init, plus detection steps for finding the active linter."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes code snippets and command flag combinations for various project types."
+        "reason": "It includes a CI init command with flags and sample config files for Biome, ESLint, and Oxlint."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it identifies that specific presets and plugins only apply to certain linters or environments."
+        "reason": "It names limits such as presets that add no plugin rules on some linters and the need for a Vite plus setup to avoid conflicting configs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requires only the standard terminal permissions necessary to read and edit project configuration files."
+        "reason": "It runs package manager commands and writes config files, which the setup and linting tasks need, and it does not ask for broader access."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:04.014Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.551Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural instructions with no shouted rules, role-play preamble, step-by-step crutches or workarounds for past model weaknesses."
+        "reason": "The text uses plain guidance with no shouted capitals, repeated MUST or NEVER, or role-play preamble. It describes current linter backends and tools without dated model-era habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The detection, init, migration and upgrade sections agree with each other and with the description. The Vite-plus precedence rule matches the detection order."
+        "reason": "Instructions and presets agree with the description and with each other. The advice to respect the repository's formatter settings does not clash with the rules listed."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow earns its place, but the full flag lists, preset catalogues and niche notes on gdp and typed-javascript are long reference material that could move to a separate file."
+        "reason": "Long flag lists, the preset catalogue and the lengthy typed-javascript paragraph could move to separate reference files. The core workflow and detection rules earn their place."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as ultracite init, lint, format and biome or eslint. It also adds specific knowledge an agent would not reliably apply on its own, such as Vite-plus detection and the CLI flags."
+        "reason": "The description names concrete triggers such as init, check, fix and doctor that a task would match. It adds Ultracite specific detection, flags and fixes that an agent would not know otherwise."
       }
     }
   }

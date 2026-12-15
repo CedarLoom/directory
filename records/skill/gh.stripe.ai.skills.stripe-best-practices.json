@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.stripe.ai.skills.stripe-best-practices",
   "name": "stripe-best-practices",
   "links": {
@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:27:07Z",
+    "pushedAt": "2026-12-15T16:17:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2c5e8d1399858616374230fc16ab912d628af6ca"
+    "headSha": "43ac9d1a33de484379ccd7fd9700fc38060667b4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/856813?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -78,7 +78,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -221,8 +221,8 @@
     "sourceHash": "2ad9148772bab3704519a09c88c63be41a1c3c05afa62246e2809eefc167c1aa",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "2c5e8d1399858616374230fc16ab912d628af6ca",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "43ac9d1a33de484379ccd7fd9700fc38060667b4",
   "instructionHash": "aba11eb4863e7b82b97df7d5f982c58342da87e74ea1fda405cbd511aa5967ff",
   "kind": "skill",
   "frontmatterFields": [
@@ -301,7 +301,7 @@
   "copyFrom": {
     "repository": "stripe/ai",
     "path": "skills/stripe-best-practices",
-    "commit": "2c5e8d1399858616374230fc16ab912d628af6ca"
+    "commit": "43ac9d1a33de484379ccd7fd9700fc38060667b4"
   },
   "flagLines": [],
   "review": {
@@ -332,23 +332,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:06.960Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.555Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models without capitals or repeated MUST. Still leans on heavy absolute Always and Never rules and emphatic italic warnings that current models do not need."
+        "reason": "Relies on heavy Always and Never directives and a dated SDK version table that will go stale. Most guidance otherwise targets current Stripe APIs and dynamic payment methods."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "Rules on sandboxes, payment method parameters and key permissions agree with each other and with the description. No contradiction was found in the text."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The SDK version table is reference material that goes stale and could sit in a separate file. The sandbox CLI details and the long routing table also add bulk to the main context."
+        "reason": "The SDK version table and long description repeat material that could sit in a separate file. The routing table and critical rules justify their space."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete tasks like accepting payments, collecting sales tax and creating connected accounts. It adds specific defaults such as separate sandboxes and restricted keys that an agent would not apply on its own."
+        "reason": "The description names concrete tasks like sales tax, subscriptions and Connect setup that an agent would match. It adds specific procedures such as the sandbox default and webhook fulfillment rules."
       }
     }
   }

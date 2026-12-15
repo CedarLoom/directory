@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.maintain-formal-verification-skill",
   "name": "maintain-formal-verification-skill",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -74,16 +74,16 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It extends the automated agent logic by specifically targeting the maintenance of formal proofs and verification models which are often excluded from standard test suites."
+    "reason": "it shares CedarLoom's maintenance pass idea of auditing and applying accepted findings, but it is narrow to formal verification drift after code changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.15,
+    "total": 80.21,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,12 +197,12 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill updates project formal verification models and harnesses to align with recent code changes, reruns the checks, and identifies whether failures represent verification drift or actual bugs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Keeps a project's formal verification in step with its code after merges and refactors by finding commits that touched covered code, updating the model or property files, rerunning checks, and separating verification drift from real code bugs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "790f49f097ec8dd726287ca37a6d3817e6d93c5a177b3b334c04ab3c72a0277a",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "fc0ce4a1744ea4b93df8f8a391eb9858ac86fe7cac3f10aa5cb9d47c3559777c",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,29 +264,29 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/maintain-formal-verification-skill",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:46.290Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text uses plain procedural steps with no capitals, threats, role-play preamble, or step-by-step crutches. Its few firm rules are stated once and explained."
+        "reason": "Written for current models with plain steps and no capitals, threats or role-play preamble. It has no past model generation limits or workarounds for old weaknesses."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The edit scope, the sync commit handling, and the separate-change rule agree with each other and with the description. No step conflicts with another."
+        "answer": "partly",
+        "reason": "Step five asks for a deliberate break in new product code, while the edit scope forbids editing product code during a run. The other rules agree with each other."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "Every section covers a needed part of the upkeep loop, with no reference tables or long examples. The report section restates some earlier points, but only slightly."
+        "answer": "partly",
+        "reason": "The outcomes and report sections restate points already made in the pass steps. The opening explanation of formal proofs could be shorter, though no long tables or examples appear."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as merges, refactors, and the phrase about whether the model is still true to the code. The skill adds a drift-versus-bug procedure an agent would not apply on its own."
+        "reason": "The description names the slash command and phrases a user would type, such as after merges or refactors. The body adds rules that separate drift from bugs, which an agent would not apply on its own."
       }
     }
   }

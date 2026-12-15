@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.nexu-io.openmotion.skills.openmotion",
   "name": "openmotion",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T12:56:14Z",
+    "pushedAt": "2026-12-15T15:39:08Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.2.1",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 20000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 2000,
     "sentiment": 0.6,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8900,
+    "installs": 9000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -94,13 +94,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.9,
+        "points": 5.91,
         "max": 10
       },
       {
@@ -201,7 +201,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -215,19 +215,20 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
     "text": "OpenMotion connects the agent to a hosted cloud service for building playable browser games with OpenGame or creating and editing videos, then hands off to the matching specialist workflow.",
@@ -236,7 +237,7 @@
     "sourceHash": "a863a2d2a444a4ae04f1e5e401eb8a98ef8819838867b5cb902b255232e15274",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "e71c2b6c21e99085bcd6e338b6f3af7a5b37a18c",
   "instructionHash": "6792f4a47a649965016cd255d054a9fe43aa57522eea919181c9fcf725493ec1",
   "kind": "skill",
@@ -317,23 +318,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:40:31.026Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.531Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "It has no role-play preamble or step-by-step crutches, but it leans on bold emphasis and many stacked Do not and Never rules that current models do not need spelled out this heavily."
+        "reason": "Mostly plain prose without capitals or role-play, but it uses some emphatic framing such as bold text and repeated Never and Do not warnings. It also has a long procedural setup that leans on defensive rules."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The description promises game and video routing, while the body says to skip onboarding on game tasks yet still asks for setup checks. Some setup steps read as conflicting, such as keeping existing registrations versus replacing same-name conflicts with consent."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The routing table and handoff rules are useful, but the long update and installation-host guidance repeats points and could move to a separate file read only when needed."
+        "answer": "no",
+        "reason": "Much of the text covers update mechanics, browser cookie handling and detailed install rules that an agent rarely needs in context. The routing table is useful but the rest could live in a separate setup file."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete game and video tasks, and the body adds routing to specific workflow resources that an agent would not know without it."
+        "answer": "partly",
+        "reason": "The description names concrete triggers such as game building and video editing, and gives a routing table to specialist workflows. Much of the body, however, restates general setup practice rather than adding procedure the agent would not already apply."
       }
     }
   }

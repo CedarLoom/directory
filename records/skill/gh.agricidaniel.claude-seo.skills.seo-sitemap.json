@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.agricidaniel.claude-seo.skills.seo-sitemap",
   "name": "seo-sitemap",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T14:50:57Z",
+    "pushedAt": "2026-12-15T13:17:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.7.1",
-      "date": "2026-12-01"
+      "tag": "v3.0.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "headSha": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-01",
+  "itemLastCommit": "2026-12-14",
   "popularity": [
     {
       "signal": "stars",
@@ -40,10 +40,10 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4600,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 200,
@@ -57,7 +57,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 9900,
+    "installs": 10000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a domain specific SEO check for sitemaps, which the plugin's own audit and maintenance passes do not cover."
+    "reason": "Adds SEO sitemap analysis and generation, a domain that the Directory's session rules, change risk classes and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 89,
+    "total": 89.01,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.04,
+        "points": 6.05,
         "max": 10
       },
       {
@@ -216,15 +216,26 @@
     "github"
   ],
   "summary": {
-    "text": "Analyzes existing XML sitemaps for format, URL limits, lastmod accuracy and image, video and news subtypes, or generates new sitemaps from industry templates with a sitemap index when needed.",
+    "text": "Analyzes existing XML sitemaps for format, URL limits, date accuracy, duplicates and extension tags, and generates new sitemaps from industry templates with split index files.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "169fa4fd595eb5702441f77199d0ddfefe2056edf4e46512b05921acee4f4819",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 7,
+    "sourceHash": "e5b8c04c737ab08cb08da1d83765d03b4e1297d3bc3fc3ccfd1c89fa0e7dc21a",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
-  "instructionHash": "067a2396224846e820cdfbea9d405fa733e355b6145392311e62cf7b9cdc89b0",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b",
+  "sinceLastRating": {
+    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "5559fe0ad09334e5fe9213a3b8d2c941bedd6dcda90b4e7013017595b3e41cda",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -311,54 +322,55 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-sitemap",
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6"
+    "commit": "56bf97ddef1c700f92da6c7b2b1662ac77bd261b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the trigger phrases such as sitemap, generate sitemap and XML sitemap."
+        "reason": "The skill names its trigger phrases, such as sitemap, generate sitemap and XML sitemap, and it lists the two modes it serves."
       },
       "steps": {
         "answer": "yes",
-        "reason": "both modes give a numbered process, with discovery, validation, quality gates and output generation in order."
+        "reason": "It gives a numbered generation process and a discovery and validation sequence for analysis, using a bundled helper."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a standard sitemap and a sitemap index as XML examples."
+        "reason": "It includes a standard sitemap and a sitemap index example in XML, plus tables of checks and common issues."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states the script cannot judge lastmod accuracy, that extension tag removals need rechecking, and it sets page count quality gates."
+        "reason": "It notes that the script cannot judge some checks, sets limits of 50,000 URLs and 50MB, and sets quality gates for location pages."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it runs only its bundled helper script and fetches sitemap URLs, which the analysis task needs."
+        "reason": "It needs only the bundled helper and fetches of sitemap and page URLs, which matches the analysis task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:39:21.449Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.528Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural instructions without all-caps commands, role-play preambles, step-by-step crutches or references to past model generations. Its emphasis is limited to some bold text."
+        "reason": "The skill uses plain procedural wording without shouting or role-play. It names no past model generations and adds no workarounds for old model weaknesses."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The per-file limits, split rule, lastmod checks and quality gates agree with each other across both modes. The helper output rules and the do-not-status-check rule are also consistent."
+        "reason": "No instruction or rule conflicts with another or with the description. The split limits and lastmod rules agree across both modes."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Long tables, the extension subtype rules and the programmatic page lists could move to a separate file read on demand. The core checks are needed in context."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names trigger phrases like sitemap and XML sitemap that a task would match. The skill adds a specific helper workflow and validation fields the agent would not otherwise apply."
+        "reason": "The description names trigger phrases a sitemap task would match. The helper script and Google-specific limits add knowledge the agent would not apply unaided."
       }
     }
   }

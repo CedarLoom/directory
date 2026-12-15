@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.abullard1.claude-bionify.plugins.claude-bionify",
@@ -35,11 +35,12 @@
         "speed-reading",
         "terminal"
       ],
-      "summary": "This plugin modifies the appearance of text in terminal sessions by applying bold formatting to the leading portion of words.",
-      "fitReason": "It improves readability of agent outputs through visual styling without changing the underlying content.",
+      "summary": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the text is quicker to read, with settings for strength, word length and skipping code, URLs and headings.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a display-only reply styling hook with live on, off and set commands, a function none of the listed workflow, review, GitHub and repository setup capabilities cover."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills._.bitwize-music",
@@ -48,11 +49,11 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 58.96,
-      "stars": 769,
+      "stars": 772,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T18:31:36Z",
+      "pushedAt": "2026-12-15T00:05:58Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -77,12 +78,13 @@
         "suno-ai",
         "sunoai"
       ],
-      "summary": "This plugin provides a suite of skills for managing full music production workflows from concept development and lyric writing to audio mastering and release preparation.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for review.",
+      "summary": "A Claude Code plugin that turns a conversation into a music album pipeline, covering concept planning, lyrics, Suno prompts, audio mastering and release prep, using 63 skills.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for review."
     },
     {
       "id": "gh.costiash.claude-code-docs.plugin",
@@ -95,7 +97,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:17:01Z",
+      "pushedAt": "2026-12-15T21:17:52Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -120,11 +122,12 @@
         "mcp",
         "prompt-engineering"
       ],
-      "summary": "This plugin provides access to documentation and educational courses for the Claude platform directly within the development environment.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Fetches Claude documentation live from Anthropic's servers on demand without storing or redistributing the content. It offers an auto-discovery skill, quick search, interactive HTML courses, and reports on documentation changes.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude",
@@ -133,9 +136,9 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 80.54,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T04:29:51Z",
       "archived": false,
@@ -162,11 +165,12 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Dryforge is a framework that helps autonomous agents move from defined goals to completed tasks by providing a structured execution environment. It manages the transition from project planning to active development.",
-      "fitReason": "It provides a harness for autonomous agent tasks that works alongside existing project management and flow control plugins.",
+      "summary": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
     },
     {
       "id": "gh.ds1.probe._.probe",
@@ -201,11 +205,12 @@
         "slash-commands",
         "socratic-method"
       ],
-      "summary": "Probe provides Claude Code commands to analyze and critique decisions, proposals, and concepts from six different perspectives using specialized parallel agents.",
-      "fitReason": "It adds analytical evaluation tools that focus on reasoning and logic to a workspace, rather than managing repository workflows or build tasks.",
+      "summary": "Claude Code plugin with six lens commands that examine a decision, proposal or set of notes from angles such as hidden assumptions, evidence quality and alternative viewpoints, then synthesize a verdict.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It analyzes written proposals and ideas with independent lens agents, while CedarLoom reviews code diffs and runs repository workflows, sharing only the idea of fresh subagent review."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin._.firecrawl",
@@ -214,11 +219,11 @@
       "owner": "firecrawl",
       "repo": "firecrawl-claude-plugin",
       "score": 73.12,
-      "stars": 281,
+      "stars": 282,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": true,
-      "pushedAt": "2026-12-09T20:18:25Z",
+      "pushedAt": "2026-12-14T21:02:42Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -230,11 +235,12 @@
         "web-scraping",
         "web-search"
       ],
-      "summary": "This plugin connects Claude Code to an external search and web scraping service to retrieve information from websites, documents, and research papers. It provides tools for performing web searches, site mapping, and gathering structured data for analysis.",
-      "fitReason": "Skills or commands for planning.",
+      "summary": "This plugin connects Claude to Firecrawl's hosted MCP search tools to search the web, read pages, query structured data providers and research developer docs, government publications and scientific papers.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning."
     },
     {
       "id": "gh.jaypokale.chisle._.chisle",
@@ -243,7 +249,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 78.04,
-      "stars": 1363,
+      "stars": 1366,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -272,12 +278,13 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle provides a set of agent instructions designed to reduce token usage by encouraging concise code and minimizing verbose output from coding assistants.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Chisle is a plugin that cuts token use for coding agents such as Claude Code through terse answers, YAGNI-first code and compressed tool output, with published benchmarks.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -315,11 +322,12 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review.",
+      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for review."
     },
     {
       "id": "gh.khendzel.skills-janitor._.skills-janitor",
@@ -330,7 +338,7 @@
       "score": 52.04,
       "stars": 163,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-30T06:42:07Z",
       "archived": false,
@@ -349,11 +357,11 @@
         "productivity",
         "tui"
       ],
-      "summary": "This plugin manages Claude Code extensions by auditing usage, identifying duplicates, removing unused skills and servers, and scanning for security risks.",
-      "fitReason": "It provides automated maintenance and security analysis for the environment and configuration of Claude Code agents.",
+      "summary": "Skills Janitor is a Claude Code plugin that finds duplicate, broken and unused skills, subagents and MCP servers that take up context, and lets you swipe to keep or delete them. It also runs a heuristic scan for prompt injection patterns in skill text.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "Shares skill and subagent usage reporting and instruction audits with the Directory's capabilities, and adds swipe-style deletion, duplicate detection and a prompt injection scan."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh._.zh-skills",
@@ -362,7 +370,7 @@
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
       "score": 51.88,
-      "stars": 942,
+      "stars": 943,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -391,11 +399,12 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "This repository provides a curated collection of plugins, agents, and skills for coding assistants with documentation and interfaces adapted for Chinese-speaking developers.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Installs a set of 22 original Chinese-language skills for Claude Code that trigger on tasks such as translating English skill files, reviewing code diffs, writing README files, testing APIs, refactoring and profiling performance.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
@@ -404,7 +413,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.34,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -433,13 +442,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This plugin provides a suite of specialized skills and agent workflows designed to improve code generation and bug resolution outcomes.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges.",
+      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
       "agents": [
         "claude-code",
         "codex",
-        "antigravity"
-      ]
+        "antigravity",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap._.claude-code-recap",
@@ -450,7 +460,7 @@
       "score": 66.33,
       "stars": 30,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-08T13:40:56Z",
       "archived": false,
@@ -477,11 +487,12 @@
         "session-resume",
         "terminal"
       ],
-      "summary": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-      "fitReason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs.",
+      "summary": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
     },
     {
       "id": "gh.nonlinear-xyz.factory-kit._.factory-kit",
@@ -505,12 +516,13 @@
         "developer-tooling",
         "dotfiles"
       ],
-      "summary": "Factory Kit provides a collection of standardized skills, specialist workflows, and automated command adapters for Claude.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Factory Kit is a portable playbook of about 47 skills, commands and specialist agents for Claude and Codex, covering stack knowledge, Linear ticket flows, pull request submission, releases and repository conformance checks.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.nostrband.servicegraph._.servicegraph",
@@ -539,11 +551,12 @@
         "openapi",
         "seo-backlinks"
       ],
-      "summary": "ServiceGraph provides a collection of agent skills to query and filter structured business datasets including service firms, product directories, and newsletters.",
-      "fitReason": "It adds specialized data retrieval capabilities for business research and lead generation that do not overlap with the standard repository maintenance tasks of CedarLoom.",
+      "summary": "ServiceGraph Agent Skills give an agent a generic way to discover ServiceGraph business datasets, filter and rank them, and unlock contact and metric detail with credits. Extra skills target agency and product directory searches for founders.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds lookup of external business datasets for founders, which the CedarLoom plugin's own rules, review, release and maintenance capabilities do not cover."
     },
     {
       "id": "gh.othmanadi.planning-with-files._.planning-with-files",
@@ -552,11 +565,11 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 70.42,
-      "stars": 28576,
+      "stars": 28595,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T10:26:35Z",
+      "pushedAt": "2026-12-15T15:24:29Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -581,12 +594,13 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "This tool maintains a project plan across AI agent sessions by recording status, findings and steps in dedicated Markdown files.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning.",
+      "summary": "Planning with Files keeps three project files that record the next step, the reasoning behind it and the last check run, so an agent can resume a long task after a context reset. It works across many coding agents and can restore planning context when a session starts.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning."
     },
     {
       "id": "gh.rohitg00.pro-workflow._.pro-workflow",
@@ -595,7 +609,7 @@
       "owner": "rohitg00",
       "repo": "pro-workflow",
       "score": 66.61,
-      "stars": 2989,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -624,10 +638,11 @@
         "worktrees"
       ],
       "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
-      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart, UserPromptSubmit and PreToolUse; skills or commands for planning and worktrees."
     },
     {
       "id": "gh.toruai.toru-claude-agents._.toru-claude-agents",
@@ -656,11 +671,12 @@
         "subagents",
         "workflow-automation"
       ],
-      "summary": "Toru Claude Agents provides a suite of specialized AI agents and workflow commands for Claude Code to automate development, security audits, and testing. It uses a structured dev cycle to ensure tasks meet quality and security standards before finalization.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Toru Claude Agents is a Claude Code plugin with seven AI specialists that run a dev workflow where work must pass tests, lint and build, then a security audit, before it counts as done.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep._.aris",
@@ -668,12 +684,12 @@
       "name": "aris",
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
-      "score": 54.21,
-      "stars": 20857,
+      "score": 54.14,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 4,
       "tags": [
@@ -698,12 +714,13 @@
         "paper-writing",
         "research-automation"
       ],
-      "summary": "ARIS is a collection of Markdown-based workflows for automating research tasks and experiment management across various artificial intelligence agents. It uses cross-model review loops to oversee autonomous code execution and research project tasks.",
-      "fitReason": "Skills or commands for planning and review.",
+      "summary": "ARIS is a set of plain text skills for autonomous machine learning research, covering cross-model review loops, idea discovery and experiment automation. It runs with Claude Code, Codex, OpenClaw or other LLM agents without a framework.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning and review."
     },
     {
       "id": "gh.xiaobei930.cc-best._.cc-best",
@@ -742,10 +759,11 @@
         "workflow-automation"
       ],
       "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.zenstory-ai.oh-story-claudecode._.oh-story",
@@ -753,12 +771,12 @@
       "name": "oh-story",
       "owner": "zenstory-ai",
       "repo": "oh-story-claudecode",
-      "score": 70.12,
-      "stars": 9424,
+      "score": 69.65,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:22:24Z",
+      "pushedAt": "2026-12-15T15:42:02Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -783,11 +801,12 @@
         "writing-assistant",
         "zenstory"
       ],
-      "summary": "Oh Story is a collection of skills for web novel writers that manages the full creative process from market research and outlining to writing and editing. It uses file-based state tracking to maintain narrative consistency and provides automated checks for character, plot, and prose quality.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Oh Story is a package of 14 skills for writing long and short web novels in coding agents, covering market scouting, outlines, chapter drafting, plot tracking, removing AI style phrasing and cover art.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.23blocks-os.ai-maestro._2eagents.skills.agent-browser",
@@ -826,13 +845,13 @@
         "tmux"
       ],
       "summary": "Browser automation skill that points agents to a command line tool for navigating pages, filling forms, clicking, taking screenshots, extracting data and testing web apps. Specialized guides cover Electron apps, Slack and cloud browsers.",
-      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover."
     },
     {
       "id": "gh.alchaincyf.darwin-skill",
@@ -841,9 +860,9 @@
       "owner": "alchaincyf",
       "repo": "darwin-skill",
       "score": 61.83,
-      "stars": 7296,
+      "stars": 7316,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T09:08:38Z",
       "archived": false,
@@ -864,8 +883,6 @@
         "self-improving",
         "skills"
       ],
-      "summary": "Darwin skill automates the testing and refinement of repository skills by evaluating their performance against task outcomes rather than documentation.",
-      "fitReason": "It adds a framework for autonomous improvement and benchmarking of agent instructions through iterative testing cycles and empirical validation.",
       "agents": [
         "claude-code",
         "codex",
@@ -879,8 +896,8 @@
       "name": "huashu-art-motion",
       "owner": "alchaincyf",
       "repo": "huashu-art-motion",
-      "score": 47.8,
-      "stars": 8701,
+      "score": 47.81,
+      "stars": 8755,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -902,13 +919,13 @@
         "video"
       ],
       "summary": "Art and video animation skill that recreates animations in code, offering many art styles and explainer motion grammars rendered into short clips.",
-      "fitReason": "It adds art style rendering and explainer video generation, which none of the workflow capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds art style rendering and explainer video generation, which none of the workflow capabilities cover."
     },
     {
       "id": "gh.alchaincyf.huashu-design",
@@ -917,7 +934,7 @@
       "owner": "alchaincyf",
       "repo": "huashu-design",
       "score": 59.35,
-      "stars": 32274,
+      "stars": 32339,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -947,13 +964,13 @@
         "ui-design"
       ],
       "summary": "Designs HTML-based visual outputs such as web and app prototypes, App Store images, slide decks, animations and infographics. Each new design starts with three draft directions for the owner to choose from, and the chosen one is then built.",
-      "fitReason": "Adds visual design production, which none of the listed workflow, review, repository or session capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds visual design production, which none of the listed workflow, review, repository or session capabilities cover."
     },
     {
       "id": "gh.alchaincyf.huashu-motion.skills.huashu-motion",
@@ -962,7 +979,7 @@
       "owner": "alchaincyf",
       "repo": "huashu-motion",
       "score": 66.46,
-      "stars": 3682,
+      "stars": 3717,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -985,13 +1002,13 @@
         "video"
       ],
       "summary": "Creates motion graphics, launch films and explainers as editable HTML and GSAP code, rendered frame by frame, with the user pointing at frames to request changes.",
-      "fitReason": "It adds a film making workflow with its own studio, rendering and sound tools, which none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a film making workflow with its own studio, rendering and sound tools, which none of the listed capabilities cover."
     },
     {
       "id": "gh.alchaincyf.nuwa-skill",
@@ -1000,7 +1017,7 @@
       "owner": "alchaincyf",
       "repo": "nuwa-skill",
       "score": 59.41,
-      "stars": 40442,
+      "stars": 40520,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1030,13 +1047,13 @@
         "skills"
       ],
       "summary": "Builds a runnable persona skill that imitates how a named person thinks, from research on their writings and talks. It extracts their mental models, decision heuristics and speaking style, and can also suggest a thinking approach for a vague need.",
-      "fitReason": "It covers skill creation from web and local research, which the Directory's setup and audit capabilities do not, and adds persona distillation beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It covers skill creation from web and local research, which the Directory's setup and audit capabilities do not, and adds persona distillation beside them."
     },
     {
       "id": "gh.alchaincyf.zhangxuefeng-skill",
@@ -1075,13 +1092,13 @@
         "skills"
       ],
       "summary": "Adopts the thinking style of Chinese education adviser Zhang Xuefeng, based on his public statements, to advise on college choice, careers and social mobility. It asks for family background and checks employment data before answering.",
-      "fitReason": "Adds a persona based advisory skill for education and career choices, which no other CedarLoom capability provides.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a persona based advisory skill for education and career choices, which no other CedarLoom capability provides."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.agy-delegate",
@@ -1089,8 +1106,8 @@
       "name": "agy-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 72.59,
-      "stars": 2781,
+      "score": 72.61,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1115,13 +1132,13 @@
         "skills-sh"
       ],
       "summary": "Delegates a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and make the commit itself.",
-      "fitReason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.aider-delegate",
@@ -1130,7 +1147,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1155,15 +1172,13 @@
         "skills-sh"
       ],
       "summary": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
-      "hotChange24h": 1,
-      "hotRank": 316,
-      "fitReason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.commandcode-delegate",
@@ -1172,7 +1187,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 71.62,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1196,16 +1211,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Command code-delegate allows an agent to hand a coding task to the Command Code CLI, review the generated diff and finalize the work.",
-      "hotChange24h": 2,
-      "hotRank": 136,
-      "fitReason": "It adds a mechanism to orchestrate external coding agents for specific tasks while retaining full oversight and control over the implementation and final commit.",
+      "summary": "Hands a coding task to the Command Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds delegation to an external Command Code CLI, while its diff review step resembles the fresh subagent review that CedarLoom already runs on branches."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.copilot-delegate",
@@ -1214,9 +1227,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -1238,10 +1251,6 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill enables an orchestrator agent to delegate specific coding tasks to the GitHub Copilot command line tool while retaining control over review and final code submission.",
-      "hotChange24h": 2,
-      "hotRank": 124,
-      "fitReason": "It provides a mechanism to offload implementation work to an external agent tool which the orchestrator then verifies, mirroring the separation of duties in complex agent workflows.",
       "agents": [
         "claude-code",
         "codex",
@@ -1256,9 +1265,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 72.1,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -1280,16 +1289,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill allows an agent to delegate specific coding tasks to the Cursor Agent CLI while maintaining control as the primary reviewer and committer.",
-      "hotChange24h": 2,
-      "hotRank": 135,
-      "fitReason": "It extends agent orchestration by integrating external CLI tools into a manual review and commit workflow.",
+      "summary": "Delegates a coding task to the Cursor Agent CLI as a background implementer, then has the orchestrator review the diff and commit it. Covers writing the brief, dispatch, polling, review gates and read-only second opinions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the delegate, review and commit flow with the plugin's worker and fresh subagent review, and adds dispatch to the Cursor Agent CLI."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.delegate-setup",
@@ -1298,7 +1305,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 85.64,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1322,16 +1329,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegate-setup configures a map of lanes that assign specific coding agent command line tools to different types of tasks.",
-      "hotChange24h": 2,
-      "hotRank": 131,
-      "fitReason": "This skill manages the configuration files that determine which implementer handles which workflow lane.",
+      "summary": "Configures which installed coding agent CLI handles each kind of work, with optional model and effort dials. It discovers the CLIs, proposes a lane map, and writes global or project config only after the owner gives an explicit yes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "adds lane setup for separate implementer CLIs, a delegation configuration step that CedarLoom's own worker and watcher flows do not cover."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.devin-delegate",
@@ -1339,8 +1344,8 @@
       "name": "devin-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 67.02,
-      "stars": 2781,
+      "score": 67.26,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1364,16 +1369,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill delegates specific coding tasks to the Devin command line tool, allowing the primary agent to review the generated output and apply the changes manually.",
-      "hotChange24h": 2,
-      "hotRank": 120,
-      "fitReason": "This skill adds the ability to offload complex implementation work to an external coding agent while maintaining the primary agent as the reviewer and final decision maker.",
+      "summary": "Hands a bounded coding task to the Devin CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself. Includes a helper script that runs Devin and writes a structured result file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the one-implementer-per-task idea with the per-issue worker, but adds delegation to the external Devin CLI with its own permission modes and relay script."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.grok-delegate",
@@ -1382,9 +1385,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -1406,10 +1409,6 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill enables an orchestrating agent to delegate coding tasks to the Grok Build CLI, review the generated changes, and commit the results manually.",
-      "hotChange24h": 2,
-      "hotRank": 138,
-      "fitReason": "This tool adds a workflow for externalizing implementation tasks to a secondary agent while maintaining manual oversight and final verification.",
       "agents": [
         "claude-code",
         "codex",
@@ -1424,385 +1423,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to hand off coding tasks to an external tool for implementation while retaining control over review and submission.",
-      "hotChange24h": 2,
-      "hotRank": 126,
-      "fitReason": "It provides a structured workflow for delegating work to a separate coding agent while keeping the main agent in the orchestrator role.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
-      "kind": "skill",
-      "name": "mcode-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill lets an agent delegate coding tasks to the MiniMax Code CLI, which executes the work while the orchestrator acts as a reviewer who verifies and commits the changes.",
-      "hotChange24h": 2,
-      "hotRank": 139,
-      "fitReason": "It enables collaborative coding workflows by separating the implementation and review stages across different agents.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
-      "kind": "skill",
-      "name": "muse-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 64.82,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 1,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to delegate coding tasks to the Muse Code CLI for implementation while the agent remains responsible for reviewing and committing the results.",
-      "hotChange24h": 2,
-      "hotRank": 129,
-      "fitReason": "It extends the agent capabilities by integrating an external implementer into the development workflow to handle specific tasks.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.omp-delegate",
-      "kind": "skill",
-      "name": "omp-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill delegates specific coding tasks to the Oh My Pi agent by providing a brief, running the tool via a relay, and handling the subsequent review and commit process manually.",
-      "hotChange24h": 2,
-      "hotRank": 122,
-      "fitReason": "It shares the approach of using dedicated subagents or tools for isolated tasks while adding support for the specific Oh My Pi command line interface.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
-      "kind": "skill",
-      "name": "opencode-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to delegate specific coding tasks to the OpenCode command line tool, then review and commit the resulting changes manually.",
-      "hotChange24h": 2,
-      "hotRank": 137,
-      "fitReason": "It enables a workflow where an orchestrating agent offloads implementation to a secondary tool while retaining full control over verification and final commits.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
-      "kind": "skill",
-      "name": "pi-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "The pi-delegate skill allows an agent to dispatch coding tasks to an external command line interface and manages the process of reviewing and committing the resulting changes.",
-      "hotChange24h": 2,
-      "hotRank": 134,
-      "fitReason": "This skill adds a workflow for orchestrating external coding agents rather than executing tasks directly through the current agent session.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
-      "kind": "skill",
-      "name": "qoder-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to delegate specific coding tasks to an external tool for implementation while retaining review and commit responsibilities.",
-      "hotChange24h": 2,
-      "hotRank": 132,
-      "fitReason": "It adds a structured process for delegating tasks to a specialized agent while ensuring the orchestrator agent verifies all changes.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
-      "kind": "skill",
-      "name": "trae-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill delegates specific coding tasks to the TRAE CLI, allowing the primary agent to review the generated changes and commit them to the repository.",
-      "hotChange24h": 2,
-      "hotRank": 140,
-      "fitReason": "It adds a workflow to coordinate work between a primary agent and a secondary CLI implementer, complementing the delegation and review capabilities of the CedarLoom environment.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.vibe-delegate",
-      "kind": "skill",
-      "name": "vibe-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill delegates specific coding tasks to the Mistral Vibe command line interface, allows the user to review the generated output, and manages the final commit process.",
-      "hotChange24h": 2,
-      "hotRank": 125,
-      "fitReason": "It provides a mechanism for an orchestrator agent to hand off work to an external coding tool while maintaining human oversight.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.warp-delegate",
-      "kind": "skill",
-      "name": "warp-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1826,27 +1447,65 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Warp delegate allows a coding agent to offload implementation tasks to the Warp Agent command line interface while remaining in control of the review and commit process.",
-      "hotChange24h": 2,
-      "hotRank": 128,
-      "fitReason": "It shares the ability to start independent worker agents for specific tasks and manage their output within the repository workflow.",
+      "summary": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff, reruns the gates and commits the work itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the delegate, review and commit flow with the per-issue worker and fresh diff review, but adds a headless Kimi relay with session resume for rework."
     },
     {
-      "id": "gh.amelnagdy.delegate-skills.skills.zcode-delegate",
+      "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
       "kind": "skill",
-      "name": "zcode-delegate",
+      "name": "mcode-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 69.74,
-      "stars": 2781,
+      "score": 74,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a bounded coding task to the MiniMax Code command line tool as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It shares CedarLoom's delegation of work to a separate worker and its diff review before landing, but it sends the work to MiniMax Code rather than CedarLoom's own workers."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
+      "kind": "skill",
+      "name": "muse-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 64.87,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -1868,16 +1527,380 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill enables the orchestration of a secondary coding agent by offloading specific tasks to an external CLI tool while retaining manual control over review and commit processes.",
-      "hotChange24h": 2,
-      "hotRank": 133,
-      "fitReason": "It extends the workflow by allowing integration with external specialized coding agents to execute tasks while the primary agent acts as a supervisor.",
+      "summary": "Delegates a bounded coding task to the Muse Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the work itself. Not for tasks small enough to do inline.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the build, review and land flow with the plugin's review and fix steps, but hands the implementation to an external Muse CLI run rather than a subagent."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.omp-delegate",
+      "kind": "skill",
+      "name": "omp-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a bounded coding task to the Oh My Pi omp CLI as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It shares CedarLoom's delegate, review and land flow for per-issue workers and fresh-subagent diff review, but drives the omp CLI instead of Claude Code subagents."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
+      "kind": "skill",
+      "name": "opencode-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent review the diff and commit the result itself. Includes a helper script that runs OpenCode and writes a structured result file.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the delegate, diff review and commit-by-owner flow of the plugin's implementer loop, but targets the OpenCode CLI rather than Claude Code's own workers."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
+      "kind": "skill",
+      "name": "pi-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a coding task to the Pi coding agent CLI as a background implementer, then has the orchestrator review the diff and commit the result itself. It covers writing the brief, dispatching it through a bundled relay script and checking the gates.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the build, review and fix flow and diff review, but the implementer here is the external Pi CLI and the orchestrator commits directly instead of opening pull requests."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
+      "kind": "skill",
+      "name": "qoder-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a bounded coding task to the Qoder CLI as a background implementer, then has the orchestrator review the diff, re-run the gates and make the commit itself. Suited to queued coding tasks where the orchestrator keeps the review.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the diff review before commit and the one-task-per-worker split, but adds dispatch to an external Qoder CLI as the implementer."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
+      "kind": "skill",
+      "name": "trae-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a coding task to the TRAE CLI (traecli) as a background implementer, then re-runs the project gates, reads the diff against the brief, and commits the change itself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the delegate, review and land loop with CedarLoom's worker and review flow, but targets an external TRAE CLI rather than fresh subagents or its own pull requests."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.vibe-delegate",
+      "kind": "skill",
+      "name": "vibe-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "vibe-delegate hands a bounded coding task to the Mistral Vibe CLI as a background implementer, then reviews its diff and commits the result itself. It covers the brief, dispatch, polling, review and landing steps for each task.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It delegates coding work to a separate agent and reviews the diff before committing, which shares ground with the worker-per-issue and pull request flow."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.warp-delegate",
+      "kind": "skill",
+      "name": "warp-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a bounded coding task to the Warp Agent CLI as a headless background implementer, then reviews its diff, re-runs the project gates and commits the result yourself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Like the plugin's per-issue workers, it hands a task to a separate implementer and reviews the diff before committing, but it drives the external Warp Agent CLI instead of local subagents."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.zcode-delegate",
+      "kind": "skill",
+      "name": "zcode-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 69.74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a bounded coding task to the ZCode command line agent as a background implementer, then has the orchestrating agent review the diff and make the commit itself. It covers writing the brief, dispatch, waiting and a review checklist.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Like the one-worker-per-issue capability, it hands implementation to a separate worker, but it leaves review and commits to the orchestrating agent rather than a fresh subagent."
+    },
+    {
+      "id": "gh.arvindrk.extract-design-system.skills.extract-design-system",
+      "kind": "skill",
+      "name": "extract-design-system",
+      "owner": "arvindrk",
+      "repo": "extract-design-system",
+      "score": 78.71,
+      "stars": 398,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-09-05T00:23:05Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "automation",
+        "brand-audit",
+        "claude-code-skills",
+        "claude-skills",
+        "cli",
+        "css",
+        "cursor-skills",
+        "design-md",
+        "design-ops",
+        "design-system",
+        "design-tokens",
+        "developer-experience",
+        "frontend",
+        "mcp",
+        "nodejs",
+        "playwright",
+        "skills-sh",
+        "token-extractor",
+        "ui-audit"
+      ],
+      "summary": "Extracts colors, fonts, spacing and shadow scales from a public website into starter token files for a local project. Output is a starting point for review, not a complete design system.",
+      "installs": 133237,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds website design token extraction, which none of the listed capabilities covers, and it runs beside the rules and change flow."
     },
     {
       "id": "gh.avijit07x.claude-db.skills.catchup",
@@ -1907,13 +1930,13 @@
         "claude-skills"
       ],
       "summary": "Answers where the user stopped on a project by running the claude-db catchup command and replying with three short groups, done, open and next, drawn from the last chat, to-dos, handoff note and git.",
-      "fitReason": "Recaps past work from memory and git for a returning user, whereas CedarLoom tracks work through pull requests and a mishap log.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Recaps past work from memory and git for a returning user, whereas CedarLoom tracks work through pull requests and a mishap log."
     },
     {
       "id": "gh.avijit07x.claude-db.skills.cdb-scan",
@@ -1943,13 +1966,13 @@
         "claude-skills"
       ],
       "summary": "Maps the codebase into project memory by building a code graph of symbols and their links, then writing a prose profile of stack, layout, conventions, workflows and architecture. Re-runnable to refresh the stored notes in place.",
-      "fitReason": "Builds a code graph and stored project profile notes, which the CedarLoom capabilities do not cover, though it shares the goal of recording how a repository is organized.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Builds a code graph and stored project profile notes, which the CedarLoom capabilities do not cover, though it shares the goal of recording how a repository is organized."
     },
     {
       "id": "gh.baidu-netdisk.bdpan-storage.skills.baidu-drive",
@@ -1957,8 +1980,8 @@
       "name": "baidu-drive",
       "owner": "baidu-netdisk",
       "repo": "bdpan-storage",
-      "score": 74.35,
-      "stars": 401,
+      "score": 74.42,
+      "stars": 403,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1983,13 +2006,13 @@
         "skills"
       ],
       "summary": "Manages files in Baidu Netdisk for an agent, covering upload, download, transfer, sharing, file and text search, full-text reading, moving, copying, renaming and folder creation. It also checks storage quota and can back up or restore agent memory files on supported Claw hosts.",
-      "fitReason": "It adds Baidu Netdisk file storage and memory backup that none of the listed capabilities cover, so it sits beside the workflow and repository tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds Baidu Netdisk file storage and memory backup that none of the listed capabilities cover, so it sits beside the workflow and repository tools."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills.skills.about",
@@ -1997,12 +2020,12 @@
       "name": "about",
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
-      "score": 68.04,
-      "stars": 769,
+      "score": 68.09,
+      "stars": 772,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T18:31:36Z",
+      "pushedAt": "2026-12-15T00:05:58Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2028,13 +2051,13 @@
         "sunoai"
       ],
       "summary": "Shows the version of the bitwize-music plugin along with a short note about its creator and links to its website and online community.",
-      "fitReason": "It adds a simple information display that none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a simple information display that none of the listed capabilities cover."
     },
     {
       "id": "gh.bitwize-music-studio.claude-ai-music-skills.skills.album-art-director",
@@ -2043,11 +2066,11 @@
       "owner": "bitwize-music-studio",
       "repo": "claude-ai-music-skills",
       "score": 68.26,
-      "stars": 769,
+      "stars": 772,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T18:31:36Z",
+      "pushedAt": "2026-12-15T00:05:58Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -2073,13 +2096,13 @@
         "sunoai"
       ],
       "summary": "Creates visual concepts and AI art prompts for album covers and, when set to Codex or Suno in config, has the user's image tool generate the artwork.",
-      "fitReason": "Adds album cover art direction for music releases, which none of the plugin's listed session, review, repository and release capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds album cover art direction for music releases, which none of the plugin's listed session, review, repository and release capabilities cover."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -2109,13 +2132,13 @@
         "opencode-skills"
       ],
       "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
-      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
@@ -2124,7 +2147,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 71.49,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -2154,13 +2177,13 @@
         "spec-driven-development"
       ],
       "summary": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
-      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
@@ -2169,7 +2192,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 72.25,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -2199,13 +2222,13 @@
         "spec-driven-development"
       ],
       "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
-      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin.skills.brand-identity",
@@ -2214,11 +2237,11 @@
       "owner": "firecrawl",
       "repo": "firecrawl-claude-plugin",
       "score": 63.61,
-      "stars": 281,
+      "stars": 282,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T20:18:25Z",
+      "pushedAt": "2026-12-14T21:02:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2231,13 +2254,13 @@
         "web-search"
       ],
       "summary": "Collects an organization's existing logo, color palette, fonts and homepage messaging from its website for use in a document. It reports sourced asset links and observed styling without inventing a brand.",
-      "fitReason": "It adds website-based gathering of brand assets, which none of the listed capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds website-based gathering of brand assets, which none of the listed capabilities provide."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin.skills.business-contact-research",
@@ -2246,11 +2269,11 @@
       "owner": "firecrawl",
       "repo": "firecrawl-claude-plugin",
       "score": 68.76,
-      "stars": 281,
+      "stars": 282,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T20:18:25Z",
+      "pushedAt": "2026-12-14T21:02:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2263,13 +2286,13 @@
         "web-search"
       ],
       "summary": "Finds published business email addresses, contact pages and shared phone numbers for companies using the Firecrawl MCP, citing each source and leaving unfound fields empty. It excludes named employees' private details and sends no outreach.",
-      "fitReason": "Adds web research on business contacts beside CedarLoom, which focuses on code changes and pull requests rather than sourcing business information.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds web research on business contacts beside CedarLoom, which focuses on code changes and pull requests rather than sourcing business information."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-auto",
@@ -2282,7 +2305,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2308,13 +2331,13 @@
         "ui"
       ],
       "summary": "The khe-auto skill routes a request to the one or two skills in this collection that own it, runs them in order, and reports what could not be checked. It covers UI, design tokens, SVG, diagrams, sound, launch films and linked engineering skills.",
-      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-brain-benji",
@@ -2327,7 +2350,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:47:43Z",
+      "pushedAt": "2026-12-15T03:18:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2353,13 +2376,13 @@
         "ui"
       ],
       "summary": "Answers design and product questions from Benji Taylor's published writing and public skills, naming each cited piece and saying when he has not written about a topic.",
-      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface."
     },
     {
       "id": "gh.jangviktor-web.nihaixia",
@@ -2368,7 +2391,7 @@
       "owner": "jangviktor-web",
       "repo": "nihaixia",
       "score": 67.84,
-      "stars": 4552,
+      "stars": 4559,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -2394,13 +2417,13 @@
         "traditional-chinese-medicine-healthcare"
       ],
       "summary": "A Claude Code skill that answers traditional Chinese medicine questions in the voice of the teacher Ni Haixia. Before answering, it runs a retrieval script over a local set of classic texts, case records and lecture notes.",
-      "fitReason": "It adds a domain knowledge base and a speaking style for medicine questions beside the plugin's working rules, review flow and GitHub handling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a domain knowledge base and a speaking style for medicine questions beside the plugin's working rules, review flow and GitHub handling."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle",
@@ -2409,7 +2432,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 75.26,
-      "stars": 1363,
+      "stars": 1366,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -2439,13 +2462,13 @@
         "token-optimization"
       ],
       "summary": "Terse working mode for coding agents that cuts prose and code down to the essentials, applies a YAGNI-first ladder to code changes and limits the tool output the agent rereads each turn.",
-      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle-audit",
@@ -2454,7 +2477,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 74.24,
-      "stars": 1363,
+      "stars": 1366,
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
@@ -2528,13 +2551,13 @@
         "developer-tools"
       ],
       "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -2573,13 +2596,13 @@
         "developer-tools"
       ],
       "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
     },
     {
       "id": "gh.juneyaooo.gpt-image2-ppt-skills",
@@ -2587,12 +2610,12 @@
       "name": "gpt-image2-ppt",
       "owner": "JuneYaooo",
       "repo": "gpt-image2-ppt-skills",
-      "score": 63.07,
-      "stars": 1555,
+      "score": 63.14,
+      "stars": 1556,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-11-30T02:36:42Z",
+      "pushedAt": "2026-12-15T16:31:55Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -2608,13 +2631,13 @@
         "pptx-templater"
       ],
       "summary": "Generates slide images with OpenAI gpt-image-2 in many bundled visual styles, or copies the layout of a supplied PPTX template, then packs the pages into a 16 by 9 deck. It works as a Claude Code skill.",
-      "fitReason": "Builds slide decks from an outline and a chosen visual style, a separate task from the session rules, checks and GitHub flow that CedarLoom covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Builds slide decks from an outline and a chosen visual style, a separate task from the session rules, checks and GitHub flow that CedarLoom covers."
     },
     {
       "id": "gh.juneyaooo.nihaisha-nishi-tcm",
@@ -2623,7 +2646,7 @@
       "owner": "JuneYaooo",
       "repo": "nihaisha-nishi-tcm",
       "score": 71.27,
-      "stars": 2335,
+      "stars": 2337,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -2645,13 +2668,13 @@
         "traditional-chinese-medicine-healthcare"
       ],
       "summary": "Study aid for Ni Haisha TCM course material that covers formula patterns, acupoints, lesson review and screenshot evidence lookups. It is for education only and does not give diagnosis or treatment.",
-      "fitReason": "It offers course study and reference lookups for TCM material and does not share the repository, session, or GitHub workflow capabilities of the Directory.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It offers course study and reference lookups for TCM material and does not share the repository, session, or GitHub workflow capabilities of the Directory."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
@@ -2682,13 +2705,13 @@
         "tui"
       ],
       "summary": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
-      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-fix",
@@ -2719,13 +2742,13 @@
         "tui"
       ],
       "summary": "Previews and then applies repairs to broken frontmatter in your own user, project and Codex skill files, and can prune broken symlinks, empty skill folders and orphaned skill copies after asking for confirmation.",
-      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.ai-video-producer",
@@ -2734,7 +2757,7 @@
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
       "score": 67.53,
-      "stars": 942,
+      "stars": 943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -2764,13 +2787,13 @@
         "zh-cn"
       ],
       "summary": "Turns a topic or script into a publishable AI video in Chinese, covering research, proposal, script, storyboard, assets, editing, subtitles and multi-platform export. It covers talking-head, explainer, product demo and short drama formats.",
-      "fitReason": "It runs a staged video production pipeline for Chinese short-form content, which none of the CedarLoom capabilities cover, though its stage gates resemble the review flow of a change.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It runs a staged video production pipeline for Chinese short-form content, which none of the CedarLoom capabilities cover, though its stage gates resemble the review flow of a change."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.api-tester",
@@ -2779,7 +2802,7 @@
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
       "score": 70.53,
-      "stars": 942,
+      "stars": 943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -2809,13 +2832,13 @@
         "zh-cn"
       ],
       "summary": "API tester skill for designing and running HTTP, REST, GraphQL and gRPC interface tests and contract checks from OpenAPI specs, route code and existing tests. It separates test generation from running against local or remote environments, and leaves pure logic tests to another skill.",
-      "fitReason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.browser-fingerprint-audit",
@@ -2851,15 +2874,15 @@
         "web-scraping"
       ],
       "summary": "Runs the liarjs CLI to scan a browser for contradictions between its canvas, WebGL, audio, font and WebRTC data and the network view of the same request. Launches a throwaway Chrome by default.",
-      "installs": 158677,
-      "installs24h": 1141,
-      "fitReason": "Adds a browser fingerprint scanner with its own scoring, which shares only the audit idea with the Directory's instruction, doc and code audit pass.",
+      "installs": 159984,
+      "installs24h": 1153,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a browser fingerprint scanner with its own scoring, which shares only the audit idea with the Directory's instruction, doc and code audit pass."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-ci-gate",
@@ -2895,15 +2918,15 @@
         "web-scraping"
       ],
       "summary": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
-      "installs": 158502,
-      "installs24h": 1124,
-      "fitReason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover.",
+      "installs": 159827,
+      "installs24h": 1166,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-failure-triage",
@@ -2939,15 +2962,15 @@
         "web-scraping"
       ],
       "summary": "Attributes each failing check in a liarjs browser fingerprint report to the component that produced it, such as launch flags, page-modifying layers, network path or machine image, and marks which failures are inherent to headless or datacenter setups.",
-      "installs": 158485,
-      "installs24h": 1137,
-      "fitReason": "Interprets liarjs scan results by check id, where the audit skill that runs the scan and the CI gate skill that holds results steady sit beside it, and it adds no change-risk or review flow.",
+      "installs": 159798,
+      "installs24h": 1153,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Interprets liarjs scan results by check id, where the audit skill that runs the scan and the CI gate skill that holds results steady sit beside it, and it adds no change-risk or review flow."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.playwright-stealth-verify",
@@ -2983,15 +3006,15 @@
         "web-scraping"
       ],
       "summary": "Measures whether an automated Playwright, Puppeteer, Selenium or CDP driven browser shows a consistent fingerprint, using liarjs against the live page without modifying the browser. Covers webdriver flags, headless tokens, worker identity and GPU naming.",
-      "installs": 158581,
-      "installs24h": 1141,
-      "fitReason": "Adds a fingerprint measurement skill for test harnesses, which sits beside the plugin's audit and review flows without duplicating them.",
+      "installs": 159912,
+      "installs24h": 1173,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a fingerprint measurement skill for test harnesses, which sits beside the plugin's audit and review flows without duplicating them."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -3004,7 +3027,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3021,13 +3044,13 @@
         "software-engineering"
       ],
       "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
-      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -3040,7 +3063,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3057,13 +3080,13 @@
         "software-engineering"
       ],
       "summary": "Lists, searches and shows the architecture decision records (AgDRs) kept across every managed project, so a session can check whether a decision was already made.",
-      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -3072,7 +3095,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -3102,13 +3125,13 @@
         "pstack"
       ],
       "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -3117,7 +3140,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -3147,13 +3170,13 @@
         "pstack"
       ],
       "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap.skills.recap",
@@ -3192,13 +3215,13 @@
         "terminal"
       ],
       "summary": "Lists recent Claude Code sessions across all projects with project path, summary, stopping point, branch, model and a resume command. It can search sessions, flag uncommitted or unpushed work and reopen a set of sessions in new terminal tabs.",
-      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-consultancy",
@@ -3228,13 +3251,13 @@
         "seo-backlinks"
       ],
       "summary": "Finds, shortlists and enriches US AI, ML and data consulting firms by querying a paid firm catalog, with contact details unlocked for credits on a 30-day basis.",
-      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds external firm discovery through a catalog API, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.nostrband.servicegraph.skills.find-ai-directories",
@@ -3264,13 +3287,13 @@
         "seo-backlinks"
       ],
       "summary": "find-ai-directories is a skill that uses the ServiceGraph API to find and rank directories where an AI tool, agent or agent skill can be submitted for backlinks and discovery. It ranks results by Domain Rating for free and unlocks submission notes and traffic for a credit cost.",
-      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the directory-listing and submission-discovery purpose of the Directory's listing and launch skills, but is scoped to AI tools, agents and skills and reads a paid external dataset."
     },
     {
       "id": "gh.othmanadi.planning-with-files._2eagents.skills.planning-with-files",
@@ -3279,11 +3302,11 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 74.37,
-      "stars": 28576,
+      "stars": 28595,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T10:26:35Z",
+      "pushedAt": "2026-12-15T15:24:29Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -3308,14 +3331,14 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "planning-with-files keeps task goals, findings and progress in Markdown files on disk so multi-step agent work can resume after a context reset or handoff. It also runs lifecycle hooks that inject selected planning context and offers explicit session-catchup reads.",
-      "fitReason": "A skill for planning.",
+      "summary": "Keeps the goal, progress and findings of multi-step agent work in Markdown planning files on disk so the work can resume after a context reset or handoff. Lifecycle hooks add selected planning context to sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for planning."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -3324,7 +3347,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 66.85,
-      "stars": 3960,
+      "stars": 3962,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -3343,13 +3366,13 @@
         "mcp"
       ],
       "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
-      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
@@ -3358,7 +3381,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 61.87,
-      "stars": 3960,
+      "stars": 3962,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -3377,13 +3400,13 @@
         "mcp"
       ],
       "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
-      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
     },
     {
       "id": "gh.rebelytics.one-skill-to-rule-them-all.skills.task-observer",
@@ -3391,12 +3414,12 @@
       "name": "task-observer",
       "owner": "rebelytics",
       "repo": "one-skill-to-rule-them-all",
-      "score": 79.7,
-      "stars": 4189,
+      "score": 79.76,
+      "stars": 4196,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T17:08:25Z",
+      "pushedAt": "2026-12-15T09:08:03Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3419,14 +3442,14 @@
         "skill-management",
         "skills"
       ],
-      "summary": "Task observer monitors coding sessions to capture repeated workflows, user corrections, and decision logic for development into new skill files.",
-      "fitReason": "This tool adds a structured feedback loop to record and refine agent capabilities through persistent logs and periodic reviews of work history.",
+      "summary": "Turns corrections, repeated workflows and judgement calls from work sessions into evidenced skill updates and new skill candidates, each logged with its source and staged for owner approval before any skill changes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the audit-and-apply pattern for instructions and the logging of observations, but adds session-start triggers, checkpoints and staged approval of skill updates."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.brainstorming",
@@ -3456,13 +3479,13 @@
         "scientific-papers"
       ],
       "summary": "Guides Claude through an intent, requirements and design exploration step before creative work such as experiments, hypotheses, features or architecture decisions. It asks clarifying questions and compares at least two approaches before implementation begins.",
-      "fitReason": "It adds a design exploration step before implementation, which the listed capabilities do not cover, while the risk classification and build flow stay separate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a design exploration step before implementation, which the listed capabilities do not cover, while the risk classification and build flow stay separate."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.claim-extraction",
@@ -3492,13 +3515,13 @@
         "scientific-papers"
       ],
       "summary": "Guides evidence extraction from research papers, with exact quotes, DOIs, page locations and justified confidence scores for each claim. Use it when reviewing literature so that every claim keeps its provenance.",
-      "fitReason": "Adds literature evidence extraction for scientific review, which the coding workflow capabilities do not cover, while sharing a focus on checked and justified outputs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds literature evidence extraction for scientific review, which the coding workflow capabilities do not cover, while sharing a focus on checked and justified outputs."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -3507,7 +3530,7 @@
       "owner": "rohitg00",
       "repo": "pro-workflow",
       "score": 77.7,
-      "stars": 2989,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -3536,13 +3559,13 @@
         "worktrees"
       ],
       "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -3550,8 +3573,8 @@
       "name": "auto-setup",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 82.2,
-      "stars": 2989,
+      "score": 82.26,
+      "stars": 2992,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -3580,13 +3603,13 @@
         "worktrees"
       ],
       "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.agent-browser",
@@ -3595,11 +3618,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 70.82,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -3625,13 +3648,13 @@
         "vibe-coding"
       ],
       "summary": "Browser automation skill that drives a command line browser to open pages, fill forms, click elements, take screenshots and extract page data.",
-      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
@@ -3640,11 +3663,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 77.01,
-      "stars": 69888,
+      "stars": 70434,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:34:11Z",
+      "pushedAt": "2026-12-15T06:33:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3670,13 +3693,13 @@
         "vibe-coding"
       ],
       "summary": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
-      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide."
     },
     {
       "id": "gh.shifulegend.claude-ready.skills.claude-ready",
@@ -3709,13 +3732,13 @@
         "developer-tools"
       ],
       "summary": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
-      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.00-andruia-consultant",
@@ -3724,11 +3747,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 78.2,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3754,13 +3777,13 @@
         "skill-library"
       ],
       "summary": "Diagnoses a new or existing AI project from its files and constraints, then proposes existing skills and drafts a task list and implementation plan in Spanish. It asks the owner questions first and keeps the outputs as local markdown files.",
-      "fitReason": "Adds a project diagnosis and Spanish planning workflow that the Directory's listed capabilities do not cover, though it shares the repository setup of agent instructions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a project diagnosis and Spanish planning workflow that the Directory's listed capabilities do not cover, though it shares the repository setup of agent instructions."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.007",
@@ -3769,11 +3792,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 59.3,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -3799,13 +3822,13 @@
         "skill-library"
       ],
       "summary": "007 is a security skill for authorized targets. It covers audits, hardening, threat modeling with STRIDE and PASTA, OWASP checks, code review and incident response, and starts with read-only local analysis.",
-      "fitReason": "It shares the code review and security audit work of the CedarLoom audit and maintenance passes, but adds threat modeling, Red and Blue Team work and incident response beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the code review and security audit work of the CedarLoom audit and maintenance passes, but adds threat modeling, Red and Blue Team work and incident response beside them."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.10-andruia-skill-smith",
@@ -3814,11 +3837,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 77.61,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3844,13 +3867,13 @@
         "skill-library"
       ],
       "summary": "Guides the creation or improvement of a skill by defining its inputs and outputs, drafting its instruction file with examples and limits, running the repository checks and preparing a pull request.",
-      "fitReason": "It shares the pull request preparation and repository checks with the Directory's capabilities for opening pull requests and setting up repositories, but adds the drafting of skill instruction files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the pull request preparation and repository checks with the Directory's capabilities for opening pull requests and setting up repositories, but adds the drafting of skill instruction files."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.bash-linux",
@@ -3859,11 +3882,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 86.87,
-      "stars": 51500,
+      "stars": 51557,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:16:55Z",
+      "pushedAt": "2026-12-15T21:56:37Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3889,13 +3912,13 @@
         "skill-library"
       ],
       "summary": "Bash and Linux terminal reference covering command chaining, file and process tasks, text processing, environment variables, network commands, script templates and error handling.",
-      "fitReason": "Adds shell command reference patterns for macOS and Linux, a scope the plugin does not cover, while the plugin's own rules govern how sessions and changes are handled.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds shell command reference patterns for macOS and Linux, a scope the plugin does not cover, while the plugin's own rules govern how sessions and changes are handled."
     },
     {
       "id": "gh.tonone-ai.tonone.skills.apex",
@@ -3908,7 +3931,7 @@
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:38:25Z",
+      "pushedAt": "2026-12-15T13:20:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -3944,7 +3967,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:38:25Z",
+      "pushedAt": "2026-12-15T13:20:32Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -3962,13 +3985,13 @@
         "solo-founder"
       ],
       "summary": "Keeps an append-only log of settled project decisions and learnings in a committed JSONL file, shown at session start. Adds, supersedes, redacts and looks up entries through a Node CLI.",
-      "fitReason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules."
     },
     {
       "id": "gh.vincentwei1021.video-shotcraft",
@@ -3977,7 +4000,7 @@
       "owner": "Vincentwei1021",
       "repo": "video-shotcraft",
       "score": 86.59,
-      "stars": 27070,
+      "stars": 27264,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -4001,13 +4024,15 @@
         "video-production"
       ],
       "summary": "Creates cinematic product promo videos with Remotion from real page captures, with 124 shot recipe cards, a finished Ink Press template, beat sync and sound effect search. It also handles single shot effects and sound design for existing videos.",
-      "fitReason": "Adds a video production toolkit with shot recipes, sound effect sourcing and a staged workflow, which none of the listed capabilities cover.",
+      "hotChange24h": 3,
+      "hotRank": 492,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a video production toolkit with shot recipes, sound effect sourcing and a staged workflow, which none of the listed capabilities cover."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.ablation-planner",
@@ -4016,11 +4041,11 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 82.95,
-      "stars": 20857,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4046,13 +4071,13 @@
         "research-automation"
       ],
       "summary": "Plans ablation studies for a paper once main results pass a result-to-claim check. Codex drafts the ablation list as a reviewer would, then Claude Code checks compute and feasibility and runs the experiments.",
-      "fitReason": "A skill for planning.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for planning."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.alphaxiv",
@@ -4061,11 +4086,11 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 87.6,
-      "stars": 20857,
+      "stars": 20909,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T06:20:38Z",
+      "pushedAt": "2026-12-15T06:31:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4091,13 +4116,13 @@
         "research-automation"
       ],
       "summary": "Quick single-paper reader that fetches an AlphaXiv LLM-optimized summary of an arXiv paper, falling back to full markdown and then LaTeX source. Not meant for broad literature search.",
-      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits."
     },
     {
       "id": "gh.zebbern.claude-code-guide.skills.academic-paper-reviewer",
@@ -4106,11 +4131,11 @@
       "owner": "zebbern",
       "repo": "claude-code-guide",
       "score": 69.81,
-      "stars": 4745,
+      "stars": 4748,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T00:42:22Z",
+      "pushedAt": "2026-12-15T00:42:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4136,13 +4161,13 @@
         "vscode-extension"
       ],
       "summary": "Simulates academic peer review of a paper across originality, methodology, results and writing, giving a major or minor revision verdict with actionable feedback. Triggers when the user asks to review a paper or simulate peer review.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.zebbern.claude-code-guide.skills.active-directory-attacks",
@@ -4151,11 +4176,11 @@
       "owner": "zebbern",
       "repo": "claude-code-guide",
       "score": 74,
-      "stars": 4745,
+      "stars": 4748,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T00:42:22Z",
+      "pushedAt": "2026-12-15T00:42:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4181,13 +4206,13 @@
         "vscode-extension"
       ],
       "summary": "Explains offensive techniques against Microsoft Active Directory, including BloodHound and PowerView enumeration, Kerberoasting, DCSync, Golden Ticket forgery and NTLM relay, for red team and penetration testing work.",
-      "fitReason": "Shares no capability with the plugin's session rules, checks or repository tools, and adds offensive Windows domain attack techniques that the plugin does not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares no capability with the plugin's session rules, checks or repository tools, and adds offensive Windows domain attack techniques that the plugin does not cover."
     },
     {
       "id": "gh.zenstory-ai.drama-skills.skills.short-drama",
@@ -4195,12 +4220,12 @@
       "name": "short-drama",
       "owner": "zenstory-ai",
       "repo": "drama-skills",
-      "score": 80.31,
-      "stars": 5781,
+      "score": 80.34,
+      "stars": 5837,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T07:38:45Z",
+      "pushedAt": "2026-12-15T11:50:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4223,14 +4248,14 @@
         "video-prompts",
         "zenstory"
       ],
-      "summary": "Routes AI short-drama projects through setup, global config, production form choice, visual style, stage handoffs, a local dashboard and delivery packaging. Single-stage writing, prompts, storyboards and edits go to specialist sub-skills.",
-      "fitReason": "It manages short-drama creative production, not repository workflow, and shares only project scaffolding and config editing with the listed capabilities.",
+      "summary": "Routes short drama and motion comic projects across writing, character settings, storyboards, image and video prompts and editing. It sets up projects and global config, picks the production form, coordinates visual style, and runs a local dashboard and packaging for delivery.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It covers short drama production and shares only the idea of setting up a project and routing work, while CedarLoom covers software repositories."
     },
     {
       "id": "gh.zenstory-ai.drama-skills.skills.short-drama-assets",
@@ -4238,12 +4263,12 @@
       "name": "short-drama-assets",
       "owner": "zenstory-ai",
       "repo": "drama-skills",
-      "score": 78.31,
-      "stars": 5781,
+      "score": 78.34,
+      "stars": 5837,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T07:38:45Z",
+      "pushedAt": "2026-12-15T11:50:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4267,13 +4292,13 @@
         "zenstory"
       ],
       "summary": "Breaks a short drama script into character, costume, location and prop designs, plus voice and continuity locks, and writes them into a visual settings file. It does not write image or video prompts or review other documents.",
-      "fitReason": "Adds a script-to-visual-settings workflow for short dramas, which CedarLoom does not cover beside its session rules, build and review flow, and GitHub handling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a script-to-visual-settings workflow for short dramas, which CedarLoom does not cover beside its session rules, build and review flow, and GitHub handling."
     },
     {
       "id": "gh.zenstory-ai.drama-skills.skills.short-drama-storyboard",
@@ -4282,11 +4307,11 @@
       "owner": "zenstory-ai",
       "repo": "drama-skills",
       "score": 78.49,
-      "stars": 5781,
+      "stars": 5837,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T07:38:45Z",
+      "pushedAt": "2026-12-15T11:50:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4309,14 +4334,14 @@
         "video-prompts",
         "zenstory"
       ],
-      "summary": "This item helps creators break down dramatic scripts and visual settings into detailed shot lists and frame prompts for short dramas.",
-      "fitReason": "It focuses on the specialized creation of cinematic storyboards and prompts for visual content production.",
+      "summary": "Breaks a short drama script and visual settings into a storyboard with shot-by-shot framing, blocking and first and last frame prompts, or quickly drafts a single scene's shots and first frame prompts. It does not generate media or run an independent continuity review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Covers creative storyboarding for short dramas, which sits beside the coding workflow, review and repository capabilities of the directory plugin rather than sharing them."
     },
     {
       "id": "gh.zenstory-ai.oh-story-claudecode.skills.browser-cdp",
@@ -4325,11 +4350,11 @@
       "owner": "zenstory-ai",
       "repo": "oh-story-claudecode",
       "score": 74,
-      "stars": 9424,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:22:24Z",
+      "pushedAt": "2026-12-15T15:42:02Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -4355,13 +4380,13 @@
         "zenstory"
       ],
       "summary": "This skill controls a Chrome browser through the Chrome DevTools Protocol so it can reuse existing login sessions. It opens pages, runs JavaScript, takes snapshots and extracts text or auth tokens.",
-      "fitReason": "Adds browser control through the Chrome DevTools Protocol, which none of the listed capabilities cover, for reusing login sessions and running page scripts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds browser control through the Chrome DevTools Protocol, which none of the listed capabilities cover, for reusing login sessions and running page scripts."
     },
     {
       "id": "gh.zenstory-ai.oh-story-claudecode.skills.story",
@@ -4369,12 +4394,12 @@
       "name": "story",
       "owner": "zenstory-ai",
       "repo": "oh-story-claudecode",
-      "score": 82.88,
-      "stars": 9424,
+      "score": 82.89,
+      "stars": 9456,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:22:24Z",
+      "pushedAt": "2026-12-15T15:42:02Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -4399,14 +4424,14 @@
         "writing-assistant",
         "zenstory"
       ],
-      "summary": "The story skill is the main entry point of a Chinese web novel toolkit. It routes writing requests to the matching skill and can start a local dashboard.",
-      "fitReason": "Adds a web novel writing toolkit with routing, scanning, analysis and drafting skills, a domain CedarLoom does not cover beside its repository and GitHub workflow.",
+      "summary": "Routes web novel writing requests to the matching skill and can start a local dashboard for the project.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It is a writing toolkit for web novels that shares only the routing and setup ideas with the plugin, adding fiction tools such as ranking scans, novel analysis and cover prompts."
     }
   ]
 }

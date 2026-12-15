@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.celigo.ai.skills.writing-scripts",
   "name": "writing-scripts",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:18:50Z",
+    "pushedAt": "2026-12-15T16:20:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "headSha": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
   "itemLastCommit": "2026-10-31",
@@ -53,7 +53,7 @@
     "stepCount": 33,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 5100,
+    "installs": 5300,
     "testsShipped": false,
     "readMinutes": 37,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds domain-specific expertise for customizing data processing steps within an external integration platform."
+    "reason": "Adds Celigo integration domain knowledge that the plugin's workflow rules do not cover, such as hook point choice and data shapes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 68.21,
+    "total": 68.26,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.22,
         "max": 10
       },
       {
@@ -181,21 +181,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides guidelines and logic patterns for authoring JavaScript hook scripts used in Celigo data pipeline integrations.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Explains how to write Celigo JavaScript hook scripts, covering which hook point fits each stage, the input and output data shapes, and how to debug script behavior without changing anything until the owner asks.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "8c6ff03c19aff09b52623598aa150a31b799336d2d2096aac7ec23a6ce493c8d",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "c04be137824c0997ed85a436387a8189d79f02e9",
   "instructionHash": "c15aa7d272b0559513888b0a674b8132294ef9fd4942f0886b0d52a9ce94a974",
   "kind": "skill",
   "frontmatterFields": [
@@ -384,7 +409,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/writing-scripts",
-    "commit": "4f0fcbfb2a26fca0a3864c8c454c683ba9ddf3d0"
+    "commit": "c04be137824c0997ed85a436387a8189d79f02e9"
   },
   "flagLines": [
     {
@@ -394,28 +419,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly defines scenarios for script usage including complex conditionals, cross-record calculations and custom routing."
+        "reason": "the description and opening text state clearly that it applies when creating or editing scripts, choosing a hook point or debugging behavior."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It outlines procedures for hook implementation, including input and output contracts and data handling requirements."
+        "answer": "partly",
+        "reason": "the hook tables and rules guide the work in order, but the text gives no numbered procedure to follow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It provides code snippets demonstrating how to map and modify response data in pipeline hooks."
+        "reason": "it includes a complete JavaScript function showing how to rewrite response errors in a postSubmit hook."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It details specific risks such as silent record skipping, page-level failures and potential for duplicate records upon retries."
+        "reason": "it names risks such as duplicate records on retry, whole-page failures from a throw, and edits to a shared script reaching every hook that uses it."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires only read access to existing scripts and no additional privileges to function."
+        "reason": "it names no tools and asks for none, and it separates read-only diagnosis from changes made only when the user asks."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.580Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with plain instructions and no role-play or step-by-step crutches. Some capitals and repeated MUST and NOT emphasis remain in places."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The hook contracts, wiring rules and gotchas agree with each other and with the description. No instruction found conflicts with another one."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "The file repeats hook contracts across tables, prose and the gotchas list and carries long error tables and CLI blocks. Much of that reference material could move to separate files read on demand."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks such as choosing a hook point and debugging behavior. The file adds platform specific return rules and response shapes that an agent would not guess."
       }
     }
   }

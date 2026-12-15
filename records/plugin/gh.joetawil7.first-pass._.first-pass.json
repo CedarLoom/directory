@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.joetawil7.first-pass._.first-pass",
   "name": "first-pass",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 110,
-    "starTrend": -0.03,
+    "starTrend": -0.02,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 890,
     "alwaysOnComponents": 11,
     "hasComponents": true,
+    "componentWhenShare": 0.91,
+    "componentExampleShare": 0.55,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.91,
-    "componentExampleShare": 0.55
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -91,7 +91,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 75.7,
     "parts": [
@@ -183,7 +183,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -212,33 +212,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin enforces a verification process for coding agents by requiring pre-task analysis, fresh-context reviews by a secondary agent, and proven test results before a change is marked complete.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "c56aaf79f886a446debaa6a13eca8b82355c08c0c8411d61b418be8c044c41e1",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:32.439Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.495Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The files mostly state rules plainly without capitals, but they repeat Never and must style demands and rigid step lists that current models do not need."
+        "reason": "Files are largely written for current models with proof-oriented checks. Several still use repeated capitals, emphasis and dated scaffolding such as heavy MUST-style rules and sharp absolutes."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree, but habit-words and review allow only read tools while their steps run shell commands for node, git and gh."
+        "reason": "Mostly coherent across skills, but review and quick mode disagree on which checks run, and some rules about hooks and file writes overlap in conflicting ways. The sharpen file is also cut off mid-table."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The review and setup files are very long and repeat scope and check text across skills, with inline command detail that could sit in reference files."
+        "reason": "Files are very long with heavy repetition, detailed shell recipes and lengthy catalogues loaded into every session. Much reference material could sit in files read only when needed."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "Each skill covers its own task, such as bug class fixing, scope lifting, prompt sharpening or setup, and each description says when to use it."
+        "answer": "partly",
+        "reason": "Skills cover distinct tasks like review, premortem and fix-the-class. However, sharpen, premortem and the breaker overlap in asking the same pre-mortem style questions, and habit-words overlaps with sharpen's word mapping."
       }
     }
   },
@@ -291,7 +291,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

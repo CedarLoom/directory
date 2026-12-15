@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -29,11 +29,12 @@
         "python",
         "skiils"
       ],
-      "summary": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process.",
+      "summary": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -64,13 +65,13 @@
         "skiils"
       ],
       "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -101,26 +102,26 @@
         "skiils"
       ],
       "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
       "kind": "skill",
-      "name": "skill-builder",
+      "name": "skill-seekers",
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
-      "score": 74.28,
-      "stars": 15506,
+      "score": 83,
+      "stars": 15509,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-07T16:05:33Z",
+      "pushedAt": "2026-12-15T18:29:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -143,14 +144,14 @@
         "python",
         "web-scraping"
       ],
-      "summary": "Converts documentation sites, GitHub repos, PDFs and other sources into AI skills by detecting the source type and running the matching Skill Seekers MCP tools.",
-      "fitReason": "Shares the skill-building focus of the Directory's skill-creation tooling but adds source type detection and scraping through Skill Seekers MCP tools, which the listed capabilities do not cover.",
+      "summary": "Skill Seekers builds reusable agent skills from local docs, websites, repositories and PDFs, and can look up facts in local Markdown guides. It also installs generated skills for Codex, with the install step and MCP tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the skill building and installation work with the Directory's setup and maintenance capabilities, but adds document conversion and local Markdown fact lookup."
     }
   ]
 }

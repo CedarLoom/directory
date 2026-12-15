@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.alexgreensh.attention-span.plugins.attention-span",
   "name": "attention-span",
   "links": {
@@ -50,17 +50,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 0,
     "alwaysOnComponents": 5,
     "hasComponents": true,
+    "componentWhenShare": 0.2,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 0.2,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [
     "hidden-html-comment"
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It introduces custom formatting and summarization commands that improve readability without interacting with the core agent workflows."
+    "reason": "Adds output styles and reply formats for shorter answers, a area the listed capabilities do not cover, while sharing only the session setup of the working rules."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 68.28,
     "parts": [
@@ -207,33 +207,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin provides output styles for Claude to prioritize direct answers and minimize filler text.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Adds output styles that make Claude answer first, skip filler and format replies so they are quick to skim, plus a skill for each style and a short briefing command for long texts. It is text only, with no hooks or network calls.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "12d31b51c5b54bcb2ea82adafdbac19006ec30d9a80879564a0742d0baede623",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:26.764Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.488Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The attention-kind, spartan and rundown skills lean on capitals and heavy emphasis such as SUSPENDED, NEVER and Read that twice, a habit current models do not need. The tldr skill and the style command are written plainly."
+        "reason": "Heavy capitals and absolute words such as NEVER, NOT and SUSPENDED recur across the style files. Framing like Read that twice and talk of a real human not an LLM reads as dated preamble."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The style command allows only Glob and Read, yet its steps need Write and AskUserQuestion. The three answer styles also set conflicting tone rules, such as warm versus no warmth, though each is a separate choice."
+        "reason": "The attention-kind file asks for short bullets in one rule but bans bullets in its format rules. The command lists Glob and Read as allowed tools yet also writes files and asks a popup question."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The attention-kind, spartan and rundown files repeat the same arguments about attention and brevity at length. Much of that text is filler a model does not need to read more than once."
+        "reason": "The three style files repeat the same rules on numbers, depth requests and warnings at length. The attention-kind file in particular is very long with much restated guidance."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "The three answer style skills all change reply tone for the rest of the chat, so their jobs and descriptions overlap heavily. Only the tldr skill and the style command have a clearly separate task."
+        "reason": "The attention-kind and spartan skills both set a terse reply style for the rest of the chat and overlap almost entirely. Their descriptions name a style rather than say when to use it."
       }
     }
   },
@@ -276,7 +276,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

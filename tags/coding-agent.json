@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
@@ -8,7 +8,7 @@
       "owner": "cocoindex-io",
       "repo": "cocoindex-code",
       "score": 86.88,
-      "stars": 3009,
+      "stars": 3014,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,12 +37,13 @@
         "rust",
         "tree-sitter"
       ],
-      "summary": "CocoIndex Code provides an abstract syntax tree based semantic search engine for codebases to improve agent retrieval efficiency.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.morganlinton.beautifulrust._.beautiful-rust",
@@ -51,7 +52,7 @@
       "owner": "morganlinton",
       "repo": "BeautifulRust",
       "score": 86.76,
-      "stars": 2311,
+      "stars": 2322,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -70,12 +71,13 @@
         "rust",
         "style-guide"
       ],
-      "summary": "Beautiful Rust provides agent skills and lint configurations to help coding agents write, review, and port Rust code according to idiomatic practices. It uses guidance from industry standards to improve code quality and maintainability.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Plugin with three agent skills that guide writing, reviewing and porting idiomatic Rust code, plus a clippy lint configuration that enforces the machine-checkable rules in CI.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap._.claude-code-recap",
@@ -86,7 +88,7 @@
       "score": 66.33,
       "stars": 30,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-08T13:40:56Z",
       "archived": false,
@@ -113,11 +115,12 @@
         "session-resume",
         "terminal"
       ],
-      "summary": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-      "fitReason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs.",
+      "summary": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
     },
     {
       "id": "gh.othmanadi.planning-with-files._.planning-with-files",
@@ -126,11 +129,11 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 70.42,
-      "stars": 28576,
+      "stars": 28595,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T10:26:35Z",
+      "pushedAt": "2026-12-15T15:24:29Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -155,12 +158,13 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "This tool maintains a project plan across AI agent sessions by recording status, findings and steps in dedicated Markdown files.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning.",
+      "summary": "Planning with Files keeps three project files that record the next step, the reasoning behind it and the last check run, so an agent can resume a long task after a context reset. It works across many coding agents and can restore planning context when a session starts.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit; skills or commands for planning."
     },
     {
       "id": "gh.superdesigndev.superdesign-skill._.superdesign",
@@ -168,10 +172,10 @@
       "name": "superdesign",
       "owner": "superdesigndev",
       "repo": "superdesign-skill",
-      "score": 75.61,
-      "stars": 1147,
+      "score": 75.77,
+      "stars": 1158,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": true,
       "pushedAt": "2026-08-21T05:23:23Z",
       "archived": false,
@@ -191,11 +195,10 @@
         "ui-design",
         "ux-design"
       ],
-      "summary": "Superdesign is a plugin that provides design judgment to coding agents for creating and refining user interfaces, presentations, and graphics.",
-      "fitReason": "It adds high-level product design capabilities and style guidance to the existing agent workflow.",
       "agents": [
         "claude-code",
-        "codex"
+        "codex",
+        "copilot-cli"
       ]
     },
     {
@@ -234,12 +237,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.agy-delegate",
@@ -247,8 +250,8 @@
       "name": "agy-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 72.59,
-      "stars": 2781,
+      "score": 72.61,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -273,13 +276,13 @@
         "skills-sh"
       ],
       "summary": "Delegates a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and make the commit itself.",
-      "fitReason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.aider-delegate",
@@ -288,7 +291,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -313,15 +316,13 @@
         "skills-sh"
       ],
       "summary": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
-      "hotChange24h": 1,
-      "hotRank": 316,
-      "fitReason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.commandcode-delegate",
@@ -330,7 +331,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 71.62,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -354,16 +355,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Command code-delegate allows an agent to hand a coding task to the Command Code CLI, review the generated diff and finalize the work.",
-      "hotChange24h": 2,
-      "hotRank": 136,
-      "fitReason": "It adds a mechanism to orchestrate external coding agents for specific tasks while retaining full oversight and control over the implementation and final commit.",
+      "summary": "Hands a coding task to the Command Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds delegation to an external Command Code CLI, while its diff review step resembles the fresh subagent review that CedarLoom already runs on branches."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.copilot-delegate",
@@ -372,9 +371,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -396,10 +395,6 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill enables an orchestrator agent to delegate specific coding tasks to the GitHub Copilot command line tool while retaining control over review and final code submission.",
-      "hotChange24h": 2,
-      "hotRank": 124,
-      "fitReason": "It provides a mechanism to offload implementation work to an external agent tool which the orchestrator then verifies, mirroring the separation of duties in complex agent workflows.",
       "agents": [
         "claude-code",
         "codex",
@@ -414,9 +409,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 72.1,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -438,16 +433,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill allows an agent to delegate specific coding tasks to the Cursor Agent CLI while maintaining control as the primary reviewer and committer.",
-      "hotChange24h": 2,
-      "hotRank": 135,
-      "fitReason": "It extends agent orchestration by integrating external CLI tools into a manual review and commit workflow.",
+      "summary": "Delegates a coding task to the Cursor Agent CLI as a background implementer, then has the orchestrator review the diff and commit it. Covers writing the brief, dispatch, polling, review gates and read-only second opinions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the delegate, review and commit flow with the plugin's worker and fresh subagent review, and adds dispatch to the Cursor Agent CLI."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.delegate-setup",
@@ -456,7 +449,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 85.64,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -480,16 +473,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegate-setup configures a map of lanes that assign specific coding agent command line tools to different types of tasks.",
-      "hotChange24h": 2,
-      "hotRank": 131,
-      "fitReason": "This skill manages the configuration files that determine which implementer handles which workflow lane.",
+      "summary": "Configures which installed coding agent CLI handles each kind of work, with optional model and effort dials. It discovers the CLIs, proposes a lane map, and writes global or project config only after the owner gives an explicit yes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "adds lane setup for separate implementer CLIs, a delegation configuration step that CedarLoom's own worker and watcher flows do not cover."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.devin-delegate",
@@ -497,8 +488,8 @@
       "name": "devin-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 67.02,
-      "stars": 2781,
+      "score": 67.26,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -522,16 +513,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill delegates specific coding tasks to the Devin command line tool, allowing the primary agent to review the generated output and apply the changes manually.",
-      "hotChange24h": 2,
-      "hotRank": 120,
-      "fitReason": "This skill adds the ability to offload complex implementation work to an external coding agent while maintaining the primary agent as the reviewer and final decision maker.",
+      "summary": "Hands a bounded coding task to the Devin CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself. Includes a helper script that runs Devin and writes a structured result file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the one-implementer-per-task idea with the per-issue worker, but adds delegation to the external Devin CLI with its own permission modes and relay script."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.grok-delegate",
@@ -540,9 +529,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -564,10 +553,6 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill enables an orchestrating agent to delegate coding tasks to the Grok Build CLI, review the generated changes, and commit the results manually.",
-      "hotChange24h": 2,
-      "hotRank": 138,
-      "fitReason": "This tool adds a workflow for externalizing implementation tasks to a secondary agent while maintaining manual oversight and final verification.",
       "agents": [
         "claude-code",
         "codex",
@@ -582,385 +567,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to hand off coding tasks to an external tool for implementation while retaining control over review and submission.",
-      "hotChange24h": 2,
-      "hotRank": 126,
-      "fitReason": "It provides a structured workflow for delegating work to a separate coding agent while keeping the main agent in the orchestrator role.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
-      "kind": "skill",
-      "name": "mcode-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill lets an agent delegate coding tasks to the MiniMax Code CLI, which executes the work while the orchestrator acts as a reviewer who verifies and commits the changes.",
-      "hotChange24h": 2,
-      "hotRank": 139,
-      "fitReason": "It enables collaborative coding workflows by separating the implementation and review stages across different agents.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
-      "kind": "skill",
-      "name": "muse-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 64.82,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 1,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to delegate coding tasks to the Muse Code CLI for implementation while the agent remains responsible for reviewing and committing the results.",
-      "hotChange24h": 2,
-      "hotRank": 129,
-      "fitReason": "It extends the agent capabilities by integrating an external implementer into the development workflow to handle specific tasks.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.omp-delegate",
-      "kind": "skill",
-      "name": "omp-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill delegates specific coding tasks to the Oh My Pi agent by providing a brief, running the tool via a relay, and handling the subsequent review and commit process manually.",
-      "hotChange24h": 2,
-      "hotRank": 122,
-      "fitReason": "It shares the approach of using dedicated subagents or tools for isolated tasks while adding support for the specific Oh My Pi command line interface.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
-      "kind": "skill",
-      "name": "opencode-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to delegate specific coding tasks to the OpenCode command line tool, then review and commit the resulting changes manually.",
-      "hotChange24h": 2,
-      "hotRank": 137,
-      "fitReason": "It enables a workflow where an orchestrating agent offloads implementation to a secondary tool while retaining full control over verification and final commits.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
-      "kind": "skill",
-      "name": "pi-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "The pi-delegate skill allows an agent to dispatch coding tasks to an external command line interface and manages the process of reviewing and committing the resulting changes.",
-      "hotChange24h": 2,
-      "hotRank": 134,
-      "fitReason": "This skill adds a workflow for orchestrating external coding agents rather than executing tasks directly through the current agent session.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
-      "kind": "skill",
-      "name": "qoder-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill allows an agent to delegate specific coding tasks to an external tool for implementation while retaining review and commit responsibilities.",
-      "hotChange24h": 2,
-      "hotRank": 132,
-      "fitReason": "It adds a structured process for delegating tasks to a specialized agent while ensuring the orchestrator agent verifies all changes.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
-      "kind": "skill",
-      "name": "trae-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill delegates specific coding tasks to the TRAE CLI, allowing the primary agent to review the generated changes and commit them to the repository.",
-      "hotChange24h": 2,
-      "hotRank": 140,
-      "fitReason": "It adds a workflow to coordinate work between a primary agent and a secondary CLI implementer, complementing the delegation and review capabilities of the CedarLoom environment.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.vibe-delegate",
-      "kind": "skill",
-      "name": "vibe-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-09T16:46:42Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-coding-agent",
-        "antigravity",
-        "claude-code",
-        "claude-code-skills",
-        "codex",
-        "coding-agent",
-        "cursor",
-        "grok",
-        "kimi",
-        "mistral",
-        "openai-codex",
-        "opencode",
-        "qoder",
-        "skills-sh"
-      ],
-      "summary": "This skill delegates specific coding tasks to the Mistral Vibe command line interface, allows the user to review the generated output, and manages the final commit process.",
-      "hotChange24h": 2,
-      "hotRank": 125,
-      "fitReason": "It provides a mechanism for an orchestrator agent to hand off work to an external coding tool while maintaining human oversight.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ]
-    },
-    {
-      "id": "gh.amelnagdy.delegate-skills.skills.warp-delegate",
-      "kind": "skill",
-      "name": "warp-delegate",
-      "owner": "amElnagdy",
-      "repo": "delegate-skills",
-      "score": 74,
-      "stars": 2781,
+      "stars": 2806,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -984,27 +591,65 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Warp delegate allows a coding agent to offload implementation tasks to the Warp Agent command line interface while remaining in control of the review and commit process.",
-      "hotChange24h": 2,
-      "hotRank": 128,
-      "fitReason": "It shares the ability to start independent worker agents for specific tasks and manage their output within the repository workflow.",
+      "summary": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff, reruns the gates and commits the work itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the delegate, review and commit flow with the per-issue worker and fresh diff review, but adds a headless Kimi relay with session resume for rework."
     },
     {
-      "id": "gh.amelnagdy.delegate-skills.skills.zcode-delegate",
+      "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
       "kind": "skill",
-      "name": "zcode-delegate",
+      "name": "mcode-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 69.74,
-      "stars": 2781,
+      "score": 74,
+      "stars": 2806,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a bounded coding task to the MiniMax Code command line tool as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It shares CedarLoom's delegation of work to a separate worker and its diff review before landing, but it sends the work to MiniMax Code rather than CedarLoom's own workers."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
+      "kind": "skill",
+      "name": "muse-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 64.87,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -1026,16 +671,334 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "This skill enables the orchestration of a secondary coding agent by offloading specific tasks to an external CLI tool while retaining manual control over review and commit processes.",
-      "hotChange24h": 2,
-      "hotRank": 133,
-      "fitReason": "It extends the workflow by allowing integration with external specialized coding agents to execute tasks while the primary agent acts as a supervisor.",
+      "summary": "Delegates a bounded coding task to the Muse Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the work itself. Not for tasks small enough to do inline.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the build, review and land flow with the plugin's review and fix steps, but hands the implementation to an external Muse CLI run rather than a subagent."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.omp-delegate",
+      "kind": "skill",
+      "name": "omp-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a bounded coding task to the Oh My Pi omp CLI as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It shares CedarLoom's delegate, review and land flow for per-issue workers and fresh-subagent diff review, but drives the omp CLI instead of Claude Code subagents."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
+      "kind": "skill",
+      "name": "opencode-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent review the diff and commit the result itself. Includes a helper script that runs OpenCode and writes a structured result file.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the delegate, diff review and commit-by-owner flow of the plugin's implementer loop, but targets the OpenCode CLI rather than Claude Code's own workers."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
+      "kind": "skill",
+      "name": "pi-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a coding task to the Pi coding agent CLI as a background implementer, then has the orchestrator review the diff and commit the result itself. It covers writing the brief, dispatching it through a bundled relay script and checking the gates.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the build, review and fix flow and diff review, but the implementer here is the external Pi CLI and the orchestrator commits directly instead of opening pull requests."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
+      "kind": "skill",
+      "name": "qoder-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a bounded coding task to the Qoder CLI as a background implementer, then has the orchestrator review the diff, re-run the gates and make the commit itself. Suited to queued coding tasks where the orchestrator keeps the review.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the diff review before commit and the one-task-per-worker split, but adds dispatch to an external Qoder CLI as the implementer."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
+      "kind": "skill",
+      "name": "trae-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Hands a coding task to the TRAE CLI (traecli) as a background implementer, then re-runs the project gates, reads the diff against the brief, and commits the change itself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the delegate, review and land loop with CedarLoom's worker and review flow, but targets an external TRAE CLI rather than fresh subagents or its own pull requests."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.vibe-delegate",
+      "kind": "skill",
+      "name": "vibe-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "vibe-delegate hands a bounded coding task to the Mistral Vibe CLI as a background implementer, then reviews its diff and commits the result itself. It covers the brief, dispatch, polling, review and landing steps for each task.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It delegates coding work to a separate agent and reviews the diff before committing, which shares ground with the worker-per-issue and pull request flow."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.warp-delegate",
+      "kind": "skill",
+      "name": "warp-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a bounded coding task to the Warp Agent CLI as a headless background implementer, then reviews its diff, re-runs the project gates and commits the result yourself.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Like the plugin's per-issue workers, it hands a task to a separate implementer and reviews the diff before committing, but it drives the external Warp Agent CLI instead of local subagents."
+    },
+    {
+      "id": "gh.amelnagdy.delegate-skills.skills.zcode-delegate",
+      "kind": "skill",
+      "name": "zcode-delegate",
+      "owner": "amElnagdy",
+      "repo": "delegate-skills",
+      "score": 69.74,
+      "stars": 2806,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-09T16:46:42Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai-coding-agent",
+        "antigravity",
+        "claude-code",
+        "claude-code-skills",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "grok",
+        "kimi",
+        "mistral",
+        "openai-codex",
+        "opencode",
+        "qoder",
+        "skills-sh"
+      ],
+      "summary": "Delegates a bounded coding task to the ZCode command line agent as a background implementer, then has the orchestrating agent review the diff and make the commit itself. It covers writing the brief, dispatch, waiting and a review checklist.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Like the one-worker-per-issue capability, it hands implementation to a separate worker, but it leaves review and commits to the orchestrating agent rather than a fresh subagent."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-adk-code",
@@ -1044,7 +1007,7 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 86.39,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1062,15 +1025,17 @@
         "google-cloud"
       ],
       "summary": "Writes and fixes agent code for Google's Agent Development Kit in Python, Go, Java, Kotlin and TypeScript, including tools, state, sub-agents, workflows and MCP. Hands off to sibling skills for design, scaffolding, evaluation, deployment and publishing.",
-      "installs": 636959,
-      "installs24h": 3379,
-      "fitReason": "Adds ADK-specific coding guidance and a recipe catalog that CedarLoom does not cover, and routes work to other stage skills beside its own review and maintenance flow.",
+      "installs": 640934,
+      "installs24h": 3655,
+      "hotChange24h": 10,
+      "hotRank": 195,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds ADK-specific coding guidance and a recipe catalog that CedarLoom does not cover, and routes work to other stage skills beside its own review and maintenance flow."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-deploy",
@@ -1079,9 +1044,9 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 74,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T17:01:01Z",
       "archived": false,
@@ -1096,10 +1061,10 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "This skill provides procedures for deploying AI agents to Google Cloud environments including Agent Runtime, Cloud Run, and GKE using command line tools. It manages the configuration, infrastructure provisioning, and testing steps required for production releases.",
-      "installs": 635930,
-      "installs24h": 3375,
-      "fitReason": "This item adds specialized deployment workflows and infrastructure orchestration for Google Cloud AI agents to the existing automation capabilities.",
+      "installs": 639916,
+      "installs24h": 3667,
+      "hotChange24h": 11,
+      "hotRank": 130,
       "agents": [
         "claude-code",
         "codex",
@@ -1114,7 +1079,7 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 76.31,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1132,15 +1097,17 @@
         "google-cloud"
       ],
       "summary": "Guides an agent through evaluating agents built with agents-cli, covering eval cases, LLM-judge metrics, scoring runs and a fix loop that repeats until the cases meet the bar.",
-      "installs": 633959,
-      "installs24h": 3352,
-      "fitReason": "It adds an eval workflow with cases, judge metrics and a score-driven fix loop that CedarLoom does not cover, beside its build, review and fix flow.",
+      "installs": 637906,
+      "installs24h": 3630,
+      "hotChange24h": 11,
+      "hotRank": 133,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds an eval workflow with cases, judge metrics and a score-driven fix loop that CedarLoom does not cover, beside its build, review and fix flow."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-observability",
@@ -1149,7 +1116,7 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 76.29,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1167,15 +1134,17 @@
         "google-cloud"
       ],
       "summary": "Traces and monitors AI agents and OpenTelemetry apps locally or on Google Cloud, covering logs, token and cost tracking, alerts, dashboards, transcript retention and turning production failures into eval cases. It also covers third-party tools such as AgentOps and Phoenix.",
-      "installs": 633776,
-      "installs24h": 3352,
-      "fitReason": "It gives step-by-step guidance for observing agents, including telemetry setup, content retention and quality review, which the plugin's own capabilities do not cover.",
+      "installs": 637721,
+      "installs24h": 3629,
+      "hotChange24h": 11,
+      "hotRank": 134,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It gives step-by-step guidance for observing agents, including telemetry setup, content retention and quality review, which the plugin's own capabilities do not cover."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-publish",
@@ -1184,7 +1153,7 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 95.39,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1202,15 +1171,17 @@
         "google-cloud"
       ],
       "summary": "Registers deployed AI agents with a Gemini Enterprise app and manages their entries in Agent Registry. It covers A2A card registration, Agent Runtime and Cloud Run setup, and listing, updating or removing agents and MCP servers.",
-      "installs": 635750,
-      "installs24h": 3374,
-      "fitReason": "It adds Gemini Enterprise and Agent Registry publishing, which none of the directory's own capabilities cover.",
+      "installs": 639727,
+      "installs24h": 3655,
+      "hotChange24h": 12,
+      "hotRank": 110,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds Gemini Enterprise and Agent Registry publishing, which none of the directory's own capabilities cover."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-scaffold",
@@ -1219,7 +1190,7 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 81.39,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1237,15 +1208,17 @@
         "google-cloud"
       ],
       "summary": "Scaffolds, enhances and upgrades agents-cli projects from framework templates for building AI agents on Google Cloud. It covers choosing a template, adding a manifest to existing agent code and merging newer template versions into a project.",
-      "installs": 633810,
-      "installs24h": 3351,
-      "fitReason": "Scaffolds agent projects from framework templates, a different job from repository setup, and it adds no working rules, review flow or watcher of its own.",
+      "installs": 637757,
+      "installs24h": 3630,
+      "hotChange24h": 11,
+      "hotRank": 132,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Scaffolds agent projects from framework templates, a different job from repository setup, and it adds no working rules, review flow or watcher of its own."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-workflow",
@@ -1254,7 +1227,7 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 74,
-      "stars": 6582,
+      "stars": 6589,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1272,15 +1245,64 @@
         "google-cloud"
       ],
       "summary": "Guides an assistant through planning, building, evaluating, deploying and publishing a new AI agent with the agents-cli tool on Google Cloud. It runs in ordered stages and calls companion skills for each one.",
-      "installs": 633982,
-      "installs24h": 3352,
-      "fitReason": "It adds a stage-by-stage workflow for building Google ADK agents, which sits beside CedarLoom's own build, review and fix flow.",
+      "installs": 637929,
+      "installs24h": 3630,
+      "hotChange24h": 11,
+      "hotRank": 131,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a stage-by-stage workflow for building Google ADK agents, which sits beside CedarLoom's own build, review and fix flow."
+    },
+    {
+      "id": "gh.kajisho5.ffmpeg-skill.skills.ffmpeg-skill",
+      "kind": "skill",
+      "name": "ffmpeg-skill",
+      "owner": "kajisho5",
+      "repo": "ffmpeg-skill",
+      "score": 85,
+      "stars": 16981,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-12T12:51:23Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "cursor",
+        "ffmpeg",
+        "gemini-cli-extension",
+        "loudness-normalization",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "subtitles",
+        "transcoding",
+        "video",
+        "video-editing",
+        "whisper"
+      ],
+      "summary": "Edits video and audio with local FFmpeg tools, covering cuts, joins, captions, reframing, loudness, HDR to SDR and platform exports, and checks each output. It runs on Python 3 with no cloud service.",
+      "hotChange24h": 6,
+      "hotRank": 357,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a local video and audio editing toolset that the plugin does not cover, sharing only the habit of verifying output before reporting it."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap.skills.recap",
@@ -1319,13 +1341,13 @@
         "terminal"
       ],
       "summary": "Lists recent Claude Code sessions across all projects with project path, summary, stopping point, branch, model and a resume command. It can search sessions, flag uncommitted or unpushed work and reopen a set of sessions in new terminal tabs.",
-      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status."
     },
     {
       "id": "gh.othmanadi.planning-with-files._2eagents.skills.planning-with-files",
@@ -1334,11 +1356,11 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 74.37,
-      "stars": 28576,
+      "stars": 28595,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T10:26:35Z",
+      "pushedAt": "2026-12-15T15:24:29Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -1363,14 +1385,14 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "planning-with-files keeps task goals, findings and progress in Markdown files on disk so multi-step agent work can resume after a context reset or handoff. It also runs lifecycle hooks that inject selected planning context and offers explicit session-catchup reads.",
-      "fitReason": "A skill for planning.",
+      "summary": "Keeps the goal, progress and findings of multi-step agent work in Markdown planning files on disk so the work can resume after a context reset or handoff. Lifecycle hooks add selected planning context to sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for planning."
     },
     {
       "id": "gh.superdesigndev.superdesign-skill.skills.superdesign",
@@ -1378,8 +1400,8 @@
       "name": "superdesign",
       "owner": "superdesigndev",
       "repo": "superdesign-skill",
-      "score": 68.21,
-      "stars": 1147,
+      "score": 68.34,
+      "stars": 1158,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1402,13 +1424,15 @@
         "ux-design"
       ],
       "summary": "Designs or redesigns frontend UI, presentations and graphics on the Superdesign canvas, using a choice of AI models and optional image or video asset generation. It works from an existing codebase, a live website or a fresh brief.",
-      "fitReason": "It adds hosted design canvas work and asset generation, which the directory's workflow capabilities do not cover, but it does not set up repositories or review code.",
+      "hotChange24h": 5,
+      "hotRank": 382,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds hosted design canvas work and asset generation, which the directory's workflow capabilities do not cover, but it does not set up repositories or review code."
     }
   ]
 }

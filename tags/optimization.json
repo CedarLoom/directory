@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.el4cteo.fast-anything._.fast-anything",
@@ -8,7 +8,7 @@
       "owner": "EL4CTEO",
       "repo": "fast-anything",
       "score": 81.52,
-      "stars": 7568,
+      "stars": 7631,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -37,12 +37,13 @@
         "rust",
         "typescript"
       ],
-      "summary": "Fast Anything profiles slow software commands, tests potential optimizations in isolated copies and reports performance improvements and memory costs.",
-      "fitReason": "This tool offers performance profiling and benchmarking capabilities to identify and validate code optimizations before they are applied.",
+      "summary": "Profiles a slow command, tests code changes in a private copy and reports the measured time saved and memory cost, with a diff to review. Offers a CLI, an MCP server and agent integration across many languages.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds measured performance profiling and code tuning that the working rules and review flow do not cover, and it can run alongside them through its MCP server."
     },
     {
       "id": "gh.el4cteo.fast-anything.skills.fast-anything",
@@ -50,8 +51,8 @@
       "name": "fast-anything",
       "owner": "EL4CTEO",
       "repo": "fast-anything",
-      "score": 72.69,
-      "stars": 7568,
+      "score": 72.75,
+      "stars": 7631,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -80,14 +81,14 @@
         "rust",
         "typescript"
       ],
-      "summary": "Fast-anything profiles applications to identify performance bottlenecks and evaluate potential optimizations.",
-      "fitReason": "This skill provides specialized diagnostic and profiling capabilities that enhance the automated maintenance and audit features of the base plugin.",
+      "summary": "Profiles a slow project in any language to find its bottleneck, then tests optimization strategies in a private workspace and checks that outputs still match before any edit is made.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds performance profiling and measured optimization experiments that CedarLoom lacks, though it shares the idea of verifying changes in a separate workspace before they land."
     }
   ]
 }

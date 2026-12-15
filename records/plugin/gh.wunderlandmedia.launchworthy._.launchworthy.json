@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.wunderlandmedia.launchworthy._.launchworthy",
   "name": "launchworthy",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 175,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill provides a structured audit and verification framework that extends the capabilities of the agent in preparing an application for public use."
+    "reason": "Adds a production readiness audit covering code, data, security, deployment and recovery, which the session rules and branch review flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 70.82,
     "parts": [
@@ -170,16 +170,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -199,32 +199,33 @@
     "github"
   ],
   "summary": {
-    "text": "Launchworthy is a Claude Code skill that performs production readiness audits on web applications by checking their security, operations, and infrastructure. It provides a scored report with specific fixes for identified issues across five key domains.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Audits AI-built apps across five domains and produces a scored scorecard with a prioritized punch list and copy-paste fixes for each gap.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "446c5934df669cb978ec4ea70b4174b2e950704f4841e0a3b7eef85696e51d6e",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:29.823Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.495Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The file leans on emphatic directives such as Hard rule, must be true and repeated Do not and Never lines. These are mostly reasonable process rules, but they read as dated shouting habits for current models."
+        "answer": "yes",
+        "reason": "The file avoids role-play preambles and step-by-step crutches and relies on plain instructions. Its capitalised tags and few emphatic rules are mild and suit current models."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "Step 8 says turning on RLS and writing policies against live data is not automatable, yet the supabase-rls playbook is listed as enabling RLS and writing ownership policies. The rules for applying fixes conflict on that point."
+        "answer": "yes",
+        "reason": "The stages, scoring rules and consent gate agree with each other and with the limitations section. No conflicting rule was found."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The main file is very long and repeats the screening rules in Step 2 and the Limitations section. Detail is mostly moved to reference files, yet the body still carries filler text."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "The single skill covers one audit task, and its description states concrete triggers for when to use it. Nothing overlaps with other components in the plugin."
+        "reason": "It is a single skill whose steps all serve one audit task, so nothing overlaps or duplicates another component. The description says when to use it."
       }
     }
   },
@@ -256,7 +257,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

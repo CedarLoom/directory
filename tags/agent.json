@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.alibaba.open-code-review.plugins.open-code-review.claude-code",
@@ -8,11 +8,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 86.1,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -23,11 +23,11 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This tool performs automated code reviews using a combination of deterministic pipelines and artificial intelligence to provide line level feedback. It evaluates code across multiple programming languages for potential security and logic issues.",
-      "fitReason": "Skills or commands for review.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -57,11 +57,12 @@
         "python",
         "skiils"
       ],
-      "summary": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process.",
+      "summary": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
     },
     {
       "id": "gh.jakeschincariol.replica-skill._.replica-skill",
@@ -70,7 +71,7 @@
       "owner": "Jakeschincariol",
       "repo": "replica-skill",
       "score": 86.9,
-      "stars": 12225,
+      "stars": 12355,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -89,10 +90,11 @@
         "saas"
       ],
       "summary": "Bundle of eleven skills that reverse-engineer an app, rebuild its features clean-room style, test the clone, and turn user complaints into fixes and a positioning angle. Runs in order or one stage at a time.",
-      "fitReason": "Adds app-cloning stages from recon through launch and deploy, a different job from the session rules, change review and GitHub flow it sits beside.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds app-cloning stages from recon through launch and deploy, a different job from the session rules, change review and GitHub flow it sits beside."
     },
     {
       "id": "gh.spillwavesolutions.using-localstack-plugin.plugins.using-localstack-plugin",
@@ -116,12 +118,13 @@
         "claude-plugin",
         "localstack"
       ],
-      "summary": "This plugin enables the use of LocalStack and the local AWS command line tool within the development environment.",
-      "fitReason": "Skills or commands for planning.",
+      "summary": "Plugin for working with LocalStack, a local emulator of AWS services, and its awslocal command line tool. The texts give no further detail on its features.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning."
     },
     {
       "id": "gh.aannoo.hcom.skills.hcom-agent-messaging",
@@ -129,8 +132,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 77.12,
-      "stars": 709,
+      "score": 77.14,
+      "stars": 715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -160,13 +163,13 @@
         "terminal"
       ],
       "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
-      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review",
@@ -175,11 +178,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -190,16 +193,14 @@
         "harness",
         "repository-level-context"
       ],
-      "summary": "This skill provides a code review pipeline that analyzes workspace changes, commits, and pull requests to produce line-level findings and impact explanations.",
-      "hotChange24h": 2,
-      "hotRank": 127,
-      "fitReason": "A skill for review.",
+      "summary": "Runs Alibaba's open code review CLI on workspace changes, commits, branch comparisons or GitHub pull requests, using a separately configured model provider. It returns line-level findings and behavior analysis, and fixes code only when asked.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.alibaba.open-code-review.skills.open-code-review-delegate",
@@ -208,11 +209,11 @@
       "owner": "alibaba",
       "repo": "open-code-review",
       "score": 74,
-      "stars": 59416,
+      "stars": 59459,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:24:34Z",
+      "pushedAt": "2026-12-15T13:07:14Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -224,15 +225,13 @@
         "repository-level-context"
       ],
       "summary": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
-      "hotChange24h": 1,
-      "hotRank": 409,
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -263,13 +262,13 @@
         "skiils"
       ],
       "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -300,13 +299,13 @@
         "skiils"
       ],
       "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
     },
     {
       "id": "gh.humanizerai.agent-skills.skills.humanize",
@@ -335,13 +334,13 @@
         "skills"
       ],
       "summary": "Rewrites AI-generated text so it reads as human-written and scores lower on AI detectors, by calling the HumanizerAI API with a chosen intensity level. It spends credits by word count and shows scores before and after.",
-      "fitReason": "Adds a text rewriting service beside CedarLoom, which concerns code workflow and has nothing for prose.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a text rewriting service beside CedarLoom, which concerns code workflow and has nothing for prose."
     },
     {
       "id": "gh.intellectronica.agent-skills.skills.notion-api",
@@ -362,16 +361,14 @@
         "skills"
       ],
       "summary": "Notion API skill that teaches Claude to read, create, update and delete Notion pages, databases and blocks through direct REST calls with curl and jq. It covers authentication, endpoints, pagination, rate limits and request size limits, and asks for confirmation before changes.",
-      "installs": 122980,
-      "hotChange24h": 3,
-      "hotRank": 84,
-      "fitReason": "Sits beside the owner's repository tooling; it adds Notion access that CedarLoom does not provide, and its confirmation step resembles the owner-approval rule.",
+      "installs": 123514,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Sits beside the owner's repository tooling; it adds Notion access that CedarLoom does not provide, and its confirmation step resembles the owner-approval rule."
     },
     {
       "id": "gh.kar2phi.video-lens.skills.video-lens",
@@ -379,8 +376,8 @@
       "name": "video-lens",
       "owner": "kar2phi",
       "repo": "video-lens",
-      "score": 63.39,
-      "stars": 159,
+      "score": 63.42,
+      "stars": 160,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -398,13 +395,15 @@
         "youtube-transcript"
       ],
       "summary": "video-lens fetches a YouTube transcript and writes an executive summary, key points and a timestamped outline as an HTML report. It can fall back to local Whisper transcription and create an unlisted share link on request.",
-      "fitReason": "Shares the report and summary handling of the Directory's capabilities, and adds YouTube transcript fetching and local Whisper transcription that the listed capabilities do not cover.",
+      "hotChange24h": 4,
+      "hotRank": 411,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the report and summary handling of the Directory's capabilities, and adds YouTube transcript fetching and local Whisper transcription that the listed capabilities do not cover."
     },
     {
       "id": "gh.kar2phi.video-lens.skills.video-lens-gallery",
@@ -412,8 +411,8 @@
       "name": "video-lens-gallery",
       "owner": "kar2phi",
       "repo": "video-lens",
-      "score": 78.86,
-      "stars": 159,
+      "score": 78.97,
+      "stars": 160,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -431,13 +430,13 @@
         "youtube-transcript"
       ],
       "summary": "Opens or rebuilds the index of saved video summaries in your personal library, backfills channel metadata for older reports, and serves a local gallery page in the browser for browsing and searching past reports.",
-      "fitReason": "Adds a browsable local gallery of saved video summaries from the video-lens skill, which none of the CedarLoom workflow capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a browsable local gallery of saved video summaries from the video-lens skill, which none of the CedarLoom workflow capabilities cover."
     },
     {
       "id": "gh.kar2phi.video-lens.skills.video-lens-recs",
@@ -445,8 +444,8 @@
       "name": "video-lens-recs",
       "owner": "kar2phi",
       "repo": "video-lens",
-      "score": 61.56,
-      "stars": 159,
+      "score": 61.6,
+      "stars": 160,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -464,13 +463,13 @@
         "youtube-transcript"
       ],
       "summary": "Suggests YouTube videos on a topic you choose, drawn from your subscribed channels and beyond, ranked with a reason for each and skipping videos you have already watched or summarised. Works alongside the video-lens skill, which summarises the picks you select.",
-      "fitReason": "Adds topic-based YouTube video suggestions with ranked reasons and feedback, a area the listed capabilities do not cover, and hands chosen picks to a separate video summary skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds topic-based YouTube video suggestions with ranked reasons and feedback, a area the listed capabilities do not cover, and hands chosen picks to a separate video summary skill."
     },
     {
       "id": "gh.margelo.react-native-skills.skills.react-native-vision-camera-realtime",
@@ -496,13 +495,13 @@
         "skills"
       ],
       "summary": "Guides design and review of low-latency real-time camera pipelines in React Native VisionCamera v5, covering GPU, ML and overlay work, Nitro frame plugins, zero-copy buffer interop, frame budgets and latency profiling.",
-      "fitReason": "Adds deep real-time frame pipeline guidance that the session rules, reviews and audits in the list do not cover, and points setup and v4 migration to the general camera skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds deep real-time frame pipeline guidance that the session rules, reviews and audits in the list do not cover, and points setup and v4 migration to the general camera skill."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.minimax-h3",
@@ -511,11 +510,11 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 71.3,
-      "stars": 87600,
+      "stars": 88589,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:41:17Z",
+      "pushedAt": "2026-12-15T17:20:17Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -539,14 +538,14 @@
         "video-generation",
         "video-production"
       ],
-      "summary": "Generates MiniMax H3 (Hailuo 3) video clips of 4 to 15 seconds through hosted providers or local open weights in ComfyUI. Covers first and last frame animation and video generation conditioned on image, video or audio references.",
-      "fitReason": "Adds a provider-specific video generation skill beside the pipeline and orchestration capabilities, with no overlap in its generation routes.",
+      "summary": "Generates short 4 to 15 second 2K videos with the MiniMax H3 model through several hosted services or a local ComfyUI setup, covering text, first and last frame, and reference based prompts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds video generation through MiniMax H3 beside the listed capabilities, which cover session rules, change risk and repository upkeep rather than video output."
     },
     {
       "id": "gh.openmontageinc.openmontage._2eagents.skills.motion-graphics",
@@ -555,11 +554,11 @@
       "owner": "openmontageinc",
       "repo": "openmontage",
       "score": 78.71,
-      "stars": 87600,
+      "stars": 88589,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:41:17Z",
+      "pushedAt": "2026-12-15T17:20:17Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -583,14 +582,14 @@
         "video-generation",
         "video-production"
       ],
-      "summary": "Makes short, design-led motion graphics with no narration, such as kinetic type, stat count-ups, charts, logo stings and lower-thirds, rendered to MP4 or a transparent overlay. Longer, narrated or product pieces are routed to other skills.",
-      "fitReason": "Adds a separate video production pipeline that CedarLoom's repository and session workflow does not cover, with a similar plan, build and verify flow run by subagents.",
+      "summary": "Makes short unnarrated motion graphics such as kinetic type, count-up stats, charts, logo stings and lower thirds. It sources assets first, then designs, builds and renders an MP4 or transparent overlay.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a video production workflow for short motion graphics, which the Directory's coding-workflow capabilities do not cover."
     },
     {
       "id": "gh.penglonghuang.chinese-novelist-skill",
@@ -598,8 +597,8 @@
       "name": "chinese-novelist",
       "owner": "penglonghuang",
       "repo": "chinese-novelist-skill",
-      "score": 80.03,
-      "stars": 6349,
+      "score": 80.05,
+      "stars": 6392,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -625,13 +624,13 @@
         "writing-assistant"
       ],
       "summary": "Writes complete Chinese novels of 10 to 50 chapters from scratch, using staged questions, chapter outlines, optional parallel writing and automatic length and quality checks.",
-      "fitReason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-analyze",
@@ -639,7 +638,7 @@
       "name": "sonar-analyze",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 70.32,
+      "score": 70.39,
       "stars": 119,
       "licenseClass": "none",
       "fit": "overlaps",
@@ -653,13 +652,13 @@
         "sonarqube"
       ],
       "summary": "sonar-analyze runs a SonarQube code analysis on one file, using the SonarQube MCP Server tools or a sonar CLI fallback, and reports quality and security issues. It asks for setup help when the server is missing.",
-      "fitReason": "Runs a quality and security check on code, similar to the CedarLoom review step, but it uses an external SonarQube analysis instead of a fresh subagent review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Runs a quality and security check on code, similar to the CedarLoom review step, but it uses an external SonarQube analysis instead of a fresh subagent review."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-coverage",
@@ -667,7 +666,7 @@
       "name": "sonar-coverage",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 72.32,
+      "score": 72.39,
       "stars": 119,
       "licenseClass": "none",
       "fit": "complements",
@@ -681,13 +680,13 @@
         "sonarqube"
       ],
       "summary": "Finds the files with the lowest test coverage in a SonarQube project and lists the uncovered and partly covered lines of a chosen file, using the SonarQube MCP tools with the sonar command line as a fallback.",
-      "fitReason": "Adds SonarQube coverage lookups that CedarLoom lacks, beside its own review, audit and maintenance capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds SonarQube coverage lookups that CedarLoom lacks, beside its own review, audit and maintenance capabilities."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-duplication",
@@ -695,7 +694,7 @@
       "name": "sonar-duplication",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 70.82,
+      "score": 70.89,
       "stars": 119,
       "licenseClass": "none",
       "fit": "overlaps",
@@ -709,13 +708,13 @@
         "sonarqube"
       ],
       "summary": "sonar-duplication lists files with duplicated code in a SonarQube project and inspects the duplication blocks of a chosen file. It uses the SonarQube MCP tools, with a sonar api CLI fallback, and offers optional pull request and pagination filters.",
-      "fitReason": "Shares its SonarQube reach with the sonar-integrate and sonar-list-projects skills, and adds a focused duplication report beside the Directory's audit and maintenance passes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares its SonarQube reach with the sonar-integrate and sonar-list-projects skills, and adds a focused duplication report beside the Directory's audit and maintenance passes."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-fix-issue",
@@ -723,7 +722,7 @@
       "name": "sonar-fix-issue",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 65.56,
+      "score": 65.63,
       "stars": 119,
       "licenseClass": "none",
       "fit": "not-assessed",
@@ -750,7 +749,7 @@
       "name": "sonar-list-issues",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 72.36,
+      "score": 72.43,
       "stars": 119,
       "licenseClass": "none",
       "fit": "complements",
@@ -764,13 +763,13 @@
         "sonarqube"
       ],
       "summary": "Searches and filters SonarQube issues for a project, branch or pull request using the sonarqube-cli command, then shows them as a table sorted by severity.",
-      "fitReason": "Adds SonarQube issue lookup beside the listed capabilities, sharing only the repository checks idea of setup and reporting.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds SonarQube issue lookup beside the listed capabilities, sharing only the repository checks idea of setup and reporting."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-quality-gate",
@@ -778,7 +777,7 @@
       "name": "sonar-quality-gate",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 69.12,
+      "score": 69.19,
       "stars": 119,
       "licenseClass": "none",
       "fit": "complements",
@@ -792,13 +791,13 @@
         "sonarqube"
       ],
       "summary": "Reports the SonarQube quality gate result for a project, with pass or fail status, each condition's metric key, threshold and actual value, and worst-offender breakdowns for failing conditions.",
-      "fitReason": "Reports SonarQube quality gate results for a project, a code quality check that the plugin's review and pull request flow does not cover on its own.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Reports SonarQube quality gate results for a project, a code quality check that the plugin's review and pull request flow does not cover on its own."
     },
     {
       "id": "gh.vercel-labs.open-agents._2eagents.skills.code-review",
@@ -806,7 +805,7 @@
       "name": "code-review",
       "owner": "vercel-labs",
       "repo": "open-agents",
-      "score": 76.16,
+      "score": 76.17,
       "stars": 5937,
       "licenseClass": "permissive",
       "fit": "may-conflict",
@@ -821,13 +820,57 @@
         "background-agents"
       ],
       "summary": "code-review skill reviews uncommitted changes, commits, branches or GitHub pull requests, reading full files for context and reporting bugs, security issues, structure and performance problems with severity and exploit paths.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
+    },
+    {
+      "id": "gh.vercel-labs.ui.packages.core.skills.ui-sdk",
+      "kind": "skill",
+      "name": "ui-sdk",
+      "owner": "vercel-labs",
+      "repo": "ui",
+      "score": 83.11,
+      "stars": 9057,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-14T16:15:01Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "accessibility",
+        "agent",
+        "agents",
+        "ai",
+        "angular",
+        "aria",
+        "behaviors",
+        "component",
+        "component-library",
+        "headless",
+        "mcp",
+        "react",
+        "solid",
+        "svelte",
+        "vue",
+        "web-components",
+        "webmcp"
+      ],
+      "summary": "Guides building interfaces with the ui-sdk library in React, Vue, Svelte, Solid or web components, covering its components, custom components, agent access, and testing keyboard, focus, ARIA and right to left support.",
+      "hotChange24h": 4,
+      "hotRank": 409,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds guidance for building UI components and their tests with a front end library, which none of the plugin's session, repository or GitHub capabilities cover."
     },
     {
       "id": "gh.wind-alice.alicemarket.skills.wind-mcp-skill",
@@ -835,14 +878,14 @@
       "name": "wind-mcp-skill",
       "owner": "wind-alice",
       "repo": "alicemarket",
-      "score": 64.7,
-      "stars": 274,
+      "score": 71.26,
+      "stars": 275,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-10-30T12:01:04Z",
+      "pushedAt": "2026-12-15T11:18:07Z",
       "archived": false,
-      "flagCount": 1,
+      "flagCount": 0,
       "tags": [
         "agent",
         "agent-skills",
@@ -865,16 +908,16 @@
         "wind-skills",
         "windalice"
       ],
-      "summary": "Queries Wind financial market data through a local command line tool and seven data services, covering stocks, funds, indexes, bonds, filings, news, economic indicators and analytics. Answers rely only on the data the service returns.",
-      "installs": 283063,
-      "installs24h": 1271,
-      "fitReason": "Adds market data lookups for stocks, funds, bonds and macro indicators, which CedarLoom's repository and workflow tools do not provide.",
+      "summary": "Gives agents access to Wind financial data for stocks, funds, bonds, futures, options, indices and forex by searching a growing tool library and calling the chosen tool through a Node script. It returns quotes, financials, valuations, holdings, news and research.",
+      "installs": 284235,
+      "installs24h": 1168,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds market data lookups that none of the listed workflow, review, repository setup or watcher capabilities provide."
     }
   ]
 }

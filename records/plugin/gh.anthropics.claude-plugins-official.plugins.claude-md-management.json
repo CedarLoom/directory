@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.claude-md-management",
   "name": "claude-md-management",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-02-20",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 102,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "unknown-frontmatter-field"
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It provides automated auditing and maintenance of project instructions similar to the core capability that audits and manages agent documentation."
+    "reason": "It shares the audit of agent instructions against the codebase with the Directory's audit capability, but adds a session-end command that writes learnings into the CLAUDE file."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 88.4,
     "parts": [
@@ -166,7 +166,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -175,7 +175,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -196,37 +196,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin maintains and updates project memory files by auditing their content against the codebase and recording insights from completed sessions.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Plugin with a skill that audits the CLAUDE file against the current codebase and a command that captures session learnings into it, keeping project memory current.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "51db41cd89b8679c223ed5a0ab3874008345cd5e799a36827b9c00460fc96e27",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:57.956Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.042Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The skill mostly uses plain guidance but still relies on an all caps ALWAYS and a Critical label for ordering. Otherwise there are no dated model-era habits."
+        "reason": "Much of the guidance is current and plain. However the skill leans on capitals and emphasis words such as ALWAYS and Critical, which are dated habits."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The tool lists, the approval step and the scoring weights agree across the skill and the command. The two files do not contradict each other."
+        "answer": "partly",
+        "reason": "The command lists no Bash tool yet runs a find command, which conflicts with its tool list. The skill's weight labels for criteria do not match the point values in its report table."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The skill repeats its quality checklist, its do and avoid rules and its tips in several sections. The command is brief and mostly earns its place."
+        "reason": "The skill keeps detailed rubrics and templates in separate reference files, which is good. Its closing sections repeat the same principles about brevity and structure, adding filler."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The skill audits and rewrites memory files while the command also finds and edits them after a session. Their file discovery and approval-based editing overlap."
+        "reason": "The skill audits and rewrites project memory files while the command reflects on a session and adds notes. Both still update the same files with the same approval step and concision rules, so they overlap."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.0",
@@ -256,7 +256,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

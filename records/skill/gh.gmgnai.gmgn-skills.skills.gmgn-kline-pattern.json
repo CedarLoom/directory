@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.gmgnai.gmgn-skills.skills.gmgn-kline-pattern",
   "name": "gmgn-kline-pattern",
   "links": {
@@ -38,7 +38,7 @@
     "stars": 780,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 160,
+    "adoption": 150,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -78,7 +78,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 68.97,
     "parts": [
@@ -185,7 +185,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -220,7 +220,7 @@
     "sourceHash": "70a7efc0bc9f043c0e2f904514c32aa675a474dcb887156fd950e80a74744dd5",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
   "instructionHash": "b7c21524595f03cbe2b9fb6b6f78c838dde1a539647d44ea70f2b0a0f22c6513",
   "kind": "skill",
@@ -302,22 +302,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:54:19.352Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.564Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Heavy use of capitals and repeated NEVER and Do NOT rules, such as the BEFORE RUNNING ANY COMMAND and IMPORTANT blocks. Current models need far less of this shouting."
+        "reason": "Uses many capitals and bold MUST style warnings such as BEFORE RUNNING ANY COMMAND and IMPORTANT. Avoids role-play and step-by-step crutches but leans on emphatic repetition of never and do not."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Step 4 says flat trend scores 0 while Step 2 treats flat as neutral, which agrees. The slope scoring bands use 20 bars while Step 2 slope uses five-bar averages twenty bars apart, and Step 3 Bounce off the lows and Distribution rules can overlap in edge cases."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The Where the thresholds came from section holds backtest history that the agent does not need at runtime. The address validation prose is also long and repeats itself."
+        "answer": "no",
+        "reason": "Very long, with repeated address validation prose, scenario tables and a lengthy methodology history that does not help the agent run the analysis. Much of it could sit in a separate reference file."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description lists specific trigger phrases for chart reading and gives a concrete six-measurement pattern classifier and scoring procedure the agent would not reproduce on its own."
       }
     }
   }

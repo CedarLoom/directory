@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.limrun-inc.skills.skills.limrun-maestro-testing",
   "name": "limrun-maestro-testing",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T14:00:28Z",
+    "pushedAt": "2026-12-15T22:02:22Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.5.10",
-      "date": "2026-12-14"
+      "tag": "v0.5.13",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "headSha": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
   "itemLastCommit": "2026-12-14",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool integrates external test automation frameworks with remote cloud infrastructure to support mobile UI testing without local simulator dependencies."
+    "reason": "Adds Maestro UI testing on remote iOS simulators, which the session rules, build flows and review steps do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.97,
     "parts": [
@@ -218,14 +218,14 @@
     "github"
   ],
   "summary": {
-    "text": "The limrun-maestro-testing skill enables running Maestro YAML test flows on remote iOS simulators via the Limrun cloud service.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Runs Maestro YAML UI flows against a remote Limrun iOS simulator through the lim ios maestro command, covering setup, running, Expo builds, flow gotchas and cleanup, from any operating system.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "426a1a1a339795552ad9c3eb494d5eb03c95f4cd5a9a8ae995b6c7c2552d7001",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "02d426caabf4bfa9248e3222117a595b642e3db1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "a47c86aa237d4ed051db84961d745fd818fba19b",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
     "files": [
@@ -386,55 +386,55 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-maestro-testing",
-    "commit": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "commit": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text explicitly lists scenarios like writing, running, or debugging Maestro flows and migrating suites to remote simulators."
+        "reason": "It states it applies to running, writing or debugging Maestro flows on iOS and points to other skills for Detox or direct simulator control."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides instructions for setup, configuration, verification through the Settings app, and executing test flows."
+        "reason": "It gives ordered prerequisites, a setup check, run commands and cleanup steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes code snippets for YAML flow definitions and command-line execution syntax."
+        "reason": "It includes a complete hello flow file and several lim ios maestro command lines."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it identifies unsupported features like local file paths, screen recording commands, and specific HTTP constraints."
+        "reason": "It lists iOS only, unsupported Maestro commands, the https requirement and fleet timing variance."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it requires only the necessary permissions to interface with the Limrun CLI and the Maestro test suite."
+        "answer": "partly",
+        "reason": "It directs use of lim commands including instance creation and deletion and feedback submission, which goes beyond running tests."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:01:47.538Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.581Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative steps with no capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. Version notes refer to Maestro releases, not past model generations."
+        "reason": "The text avoids dated habits such as capitalised rules or role-play preambles. It gives plain factual steps and CLI guidance suited to current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The setup, run, instance and cleanup steps agree with each other and with the description's iOS-only scope. No instruction conflicts with another."
+        "reason": "No contradictions found between the description, prerequisites and flow guidance. The iOS only scope and the runner version notes agree with each other."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow is dense and useful, but the Limrun feedback section, the Expo dev-client details and the validation signal list add length that could move to a separate reference file."
+        "reason": "Most sections are task specific, but the feedback reporting block and the long gotchas list carry material an agent may not need each time. The validation signals section could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like running Maestro flows, maestro test on iOS and migrating suites. It adds Limrun-specific wiring, runner asset and flow restrictions that an agent would not know otherwise."
+        "reason": "The description names concrete triggers such as running Maestro flows on iOS and migrating suites. It adds Limrun specific wiring facts and gotchas that a generic agent would not know."
       }
     }
   }

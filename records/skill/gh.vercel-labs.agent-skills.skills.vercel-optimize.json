@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel-labs.agent-skills.skills.vercel-optimize",
   "name": "vercel-optimize",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 3200,
     "sentiment": 0.6,
@@ -71,7 +71,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 89.56,
     "parts": [
@@ -214,7 +214,7 @@
     "sourceHash": "bdb35bcee6b96b3c1ec5ad6013f2a742526a271946564effcbda5041a5e20e3c",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "e3cea45f0cca5f2a34f290683bbdea441f55a411e8ffca55e6fe88f33528192e",
   "kind": "skill",
@@ -531,24 +531,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:26.744Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.526Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "There is no role-play, caps or step-by-step crutch, but the text relies on many blanket Do not and Never rules and hard gates that current models would follow without such heavy emphasis."
+        "reason": "Mostly written in plain modern instructions. It still leans on many Never and Do not rules and capitalised wording that current models need less of."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The gates, budgets, scope limits and citation rules line up with each other and with the description. Nothing found directly contradicts another instruction."
+        "reason": "Steps and rules line up with each other and with the description. The gating, budget and scanner rules do not conflict on inspection."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Long inline material such as the framework table, verbatim prompt templates, failure copy and full command pipeline could live in separate files and be read only when needed."
+        "reason": "This is a long pipeline with many script commands, prompts and verbatim failure copy that could sit in separate files. Much of it loads on every run even when only one branch applies."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers a user would type, such as Vercel bill reduction, Function Invocations and slow routes. The body gives a specific metric-gated procedure that an agent would not apply on its own."
+        "reason": "The description lists task phrases such as bill reduction and Function Invocations that match real requests. The skill adds a metric-first gating procedure an agent would not follow unaided."
       }
     }
   }

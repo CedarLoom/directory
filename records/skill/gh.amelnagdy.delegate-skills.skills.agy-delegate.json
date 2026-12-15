@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.agy-delegate",
   "name": "agy-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 7100,
+    "installs": 7200,
     "testsShipped": false,
     "readMinutes": 56,
     "toolClasses": 0
@@ -87,13 +87,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 72.59,
+    "total": 72.61,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.6,
+        "points": 5.62,
         "max": 10
       },
       {
@@ -194,11 +194,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -229,7 +229,7 @@
     "sourceHash": "648ee1e03cbb98d4695f7c623c28339b6b77cc447876eb091c9a83f979b44292",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "95c946b594094910991c54775680afa224434c222e501450562fdc29d086ce80",
   "kind": "skill",
@@ -357,23 +357,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:50:50.133Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "Written in plain prose with no shouting, role-play preamble or past model generation references. Its long permission workarounds target agy tool quirks rather than model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says the bypass flag needs explicit human approval and must stay mutually exclusive with the sandbox flag, yet the read-only mode silently composes the bypass flag internally."
+        "reason": "The read-only mode is described as a review without edits, yet it composes the bypass flag that auto-approves tool requests. The steps and commit ownership otherwise agree."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The permission model section is very long and packed with issue numbers, version histories and platform quirks that belong in a reference file loaded only when needed."
+        "reason": "The permission section runs very long with issue numbers, version details and Windows path specifics that belong in a reference file. The main body carries material the agent needs only when a run is denied."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete phrasings a user would say, and the skill adds a specific dispatch, review and commit procedure the agent would not apply the same way unaided."
+        "reason": "The description lists concrete trigger phrases for delegating work. The body adds agy specific permission and result handling that an agent would not know without it."
       }
     }
   }

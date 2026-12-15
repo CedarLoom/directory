@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude",
@@ -8,9 +8,9 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 80.54,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T04:29:51Z",
       "archived": false,
@@ -37,11 +37,12 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Dryforge is a framework that helps autonomous agents move from defined goals to completed tasks by providing a structured execution environment. It manages the transition from project planning to active development.",
-      "fitReason": "It provides a harness for autonomous agent tasks that works alongside existing project management and flow control plugins.",
+      "summary": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
     },
     {
       "id": "gh.revfactory.harness._.harness",
@@ -49,12 +50,12 @@
       "name": "harness",
       "owner": "revfactory",
       "repo": "harness",
-      "score": 82.41,
-      "stars": 9464,
+      "score": 81.41,
+      "stars": 9466,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-09-28T05:19:20Z",
+      "pushedAt": "2026-12-15T19:45:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -63,11 +64,12 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "Harness generates custom agent teams and domain specific skills for Claude Code projects. It orchestrates complex agent workflows and allows users to evolve their team architecture through feedback.",
-      "fitReason": "It creates and manages agent configurations and workflows to extend the core project automation capabilities.",
+      "summary": "Designs a domain-specific team of Claude Code agents from a project description, writes each agent definition and the skills they use, and adds an orchestrator plus a retrospective step for later revisions.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares repository setup of agent instructions and checks of instructions, docs and code with the Directory capabilities, but adds designing agent teams and generating their skills."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
@@ -76,7 +78,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 71.49,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -106,13 +108,13 @@
         "spec-driven-development"
       ],
       "summary": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
-      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
@@ -121,7 +123,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 72.25,
-      "stars": 452,
+      "stars": 454,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -151,13 +153,13 @@
         "spec-driven-development"
       ],
       "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
-      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
     },
     {
       "id": "gh.revfactory.harness.skills.evolve",
@@ -165,12 +167,12 @@
       "name": "evolve",
       "owner": "revfactory",
       "repo": "harness",
-      "score": 72.42,
-      "stars": 9464,
+      "score": 70.92,
+      "stars": 9466,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-09-28T05:19:20Z",
+      "pushedAt": "2026-12-15T19:45:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -179,14 +181,14 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "Evolves an existing agent harness by collecting feedback and run traces, generalizing them into changes for its agents, skills and orchestrator, and recording each change in a history log.",
-      "fitReason": "It adds feedback-driven tuning of existing agent and skill files with a change history, beside the audit and maintenance passes CedarLoom already runs.",
+      "summary": "Reviews past runs of an existing Claude Code agent harness and applies requested feedback to its roles, skills and checks, comparing results before and after the change. Retrospective requests get a read-only report, and new builds are handed to the harness skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the audit and apply findings capability and the review of past failures, since it edits agent roles, skills and checks, but it targets a harness built by a separate skill."
     },
     {
       "id": "gh.revfactory.harness.skills.harness",
@@ -194,12 +196,12 @@
       "name": "harness",
       "owner": "revfactory",
       "repo": "harness",
-      "score": 72.95,
-      "stars": 9464,
+      "score": 77.47,
+      "stars": 9466,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-09-28T05:19:20Z",
+      "pushedAt": "2026-12-15T19:45:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -208,14 +210,14 @@
         "harness",
         "harness-engineering"
       ],
-      "summary": "Designs a domain-specific agent harness for a project, defining specialized agents, the skills they use, and the execution mode for each workflow. It also audits, syncs and maintains an existing harness.",
-      "fitReason": "Shares agent and skill design and maintenance work with the Directory's audit and sync capabilities, and adds a method for choosing workflow, persistent or subagent execution modes.",
+      "summary": "Designs, builds, extends and audits agent teams and skills for a Claude Code project, choosing an execution mode and model for each role and keeping the CLAUDE file entry current.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup and instruction audit work of CedarLoom, but adds team design, agent role definitions and generation of the skills each role uses."
     }
   ]
 }

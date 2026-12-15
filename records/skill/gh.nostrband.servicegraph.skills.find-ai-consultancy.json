@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.nostrband.servicegraph.skills.find-ai-consultancy",
   "name": "find-ai-consultancy",
   "links": {
@@ -83,7 +83,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 65.78,
     "parts": [
@@ -190,11 +190,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -204,7 +204,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -225,7 +225,7 @@
     "sourceHash": "12a8afd860e9f0edb1d5c8091bce28533e429fee7bb2994a0baec28c4abf00b2",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "1ec908c0724a48410c0d00fac46df96651d6d9a1",
   "instructionHash": "d0af8ee8ac52ce3f14f5d814df44b687742c26802248bc3deadcb1fd42ff2679",
   "kind": "skill",
@@ -328,24 +328,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:49.886Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "It leans on repeated bold Always directives and headings like Four rules that bite. It has no shouted capitals, role-play preamble or step by step crutches."
+        "answer": "yes",
+        "reason": "The text is plain procedure written for the current catalog API with no shouted rules, role-play preamble or workarounds for old model limits. It reads as a direct task guide."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The recipes ask the user to pick firms before unlocking, but the end-to-end example unlocks three firms without that pick step. The tags, error handling and 404 rules otherwise agree."
+        "reason": "Recipe G says Fortune 500 cannot be a structured filter and then uses it inside a filter string. Catalog size and tag counts also differ between sections."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "The filter grammar, sub-niche mapping table and full error table are long reference material that could live in a separate file. The cost model is also repeated across sections."
+        "answer": "partly",
+        "reason": "The endpoint, error and sub-niche tables plus many near-identical recipes could move to a separate reference file. The sibling skill list adds length without changing what the agent does."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete task phrasings an agent would match. The skill adds catalog specific tag names, the pinned industry filter and credit cost rules that an agent would not know otherwise."
+        "reason": "The description lists concrete trigger phrasings and the skill pins catalog industry and sub-tags that a general agent would not know. The free brief then paid unlock procedure adds real operational value."
       }
     }
   }

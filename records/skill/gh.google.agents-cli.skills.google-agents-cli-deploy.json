@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.google.agents-cli.skills.google-agents-cli-deploy",
   "name": "google-agents-cli-deploy",
   "links": {
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 6600,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 760,
+    "adoption": 770,
     "sentiment": 0.8,
     "release": true,
     "nameValid": true,
@@ -78,14 +78,13 @@
     "google-cloud"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "This item adds specialized deployment workflows and infrastructure orchestration for Google Cloud AI agents to the existing automation capabilities."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -192,7 +191,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -206,7 +205,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -221,14 +220,12 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "This skill provides procedures for deploying AI agents to Google Cloud environments including Agent Runtime, Cloud Run, and GKE using command line tools. It manages the configuration, infrastructure provisioning, and testing steps required for production releases.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "49c8aff2b56092249d0210dbaaade29c395fa449dc9fffdbee147d99481f0a72",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "49c8aff2b56092249d0210dbaaade29c395fa449dc9fffdbee147d99481f0a72"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "f6fee55ae008a3fe448fc188c73f86be61e82f2638204d1dd0a26d8740f06257",
   "kind": "skill",
@@ -308,51 +305,26 @@
       "line": 60
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text clearly states it should be used when the user wants to deploy to production, add deployment targets, or set up infrastructure."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear procedure for choosing targets, running evaluations, getting user approval, and provisioning infrastructure."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "The documentation lists commands and configuration structures but lacks concrete, end-to-end usage examples for specific scenarios."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It identifies constraints such as target-specific framework support, identity management behaviors, and requirements for manual approval."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "The instructions focus on executing specific command line operations without requesting broad access beyond the deployment task."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:45:35.932Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.542Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The wording is mostly plain and procedural, but it leans on emphatic rules such as NEVER and repeated Done when lines, and keeps version-wave comments for older tooling."
+        "reason": "Written for current models but leans on capitalised NEVER rules and comments about CLI bugs that may be dated. Those workarounds could be dropped once the tooling fixes them."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "It says to use agents-cli commands over raw gcloud, yet section 5 gives raw gcloud commands as the way to create secrets and bind IAM. The other steps agree with each other."
+        "reason": "Mostly consistent across the steps. Secret handling differs by target and identity rules branch by project type, which a reader may find hard to follow."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "It is long and dense, and the environment variable paragraph and target comparison table could move to a reference file. The existing reference list is already used well."
+        "answer": "no",
+        "reason": "The file runs very long with dense flag lists and identity tables. Much of that detail could move to a reference file that the agent reads only when needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as deploy, Terraform, secrets, CMEK and BigQuery batch inference. The body adds a specific approval gate and identity procedure an agent would not apply by default."
       }
     }
   }

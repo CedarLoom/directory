@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -29,11 +29,12 @@
         "python",
         "skiils"
       ],
-      "summary": "This tool uses specialized artificial intelligence agents to analyze codebases and automatically generate documentation and assistant configuration files.",
-      "fitReason": "It provides a set of skills for codebase analysis and document generation that integrates into the repository setup process.",
+      "summary": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
     },
     {
       "id": "gh.google.elephant-goldfish-model._.egm",
@@ -42,11 +43,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 78.97,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -67,12 +68,13 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM is a plugin that assists with software design by drafting specifications and using fresh AI agents to review documents against project context. It helps identify gaps and assumptions in development plans before implementation begins.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "EGM is a plugin for coding agents that drafts software design specifications and has fresh reviewers, without the earlier conversation, examine them. The owner makes the trade-offs, approves the spec, and runs drift reports against the code.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.navox-labs.agents._.navox-agents",
@@ -110,11 +112,12 @@
         "software-architecture",
         "software-development"
       ],
-      "summary": "This plugin orchestrates a team of specialized AI agents to execute full software development sprints from project planning to pull request creation. It automates technical tasks like architecture design, code review, quality assurance testing, and security auditing within a Claude Code session.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "Navox Agents is a Claude Code plugin of 19 agent prompts that runs a full sprint, from strategy and spec through design, build, review, QA, security and shipping, ending with a retrospective. A Python SDK can run the same team headless.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.rjmurillo.ai-agents.src.claude",
@@ -127,7 +130,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -152,11 +155,12 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This toolkit provides various agents and workflows to assist with project management and code reviews. It includes tools for automating security checks and managing development tasks.",
-      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges.",
+      "summary": "Project-toolkit is an open source plugin for Claude Code and GitHub Copilot CLI that bundles 30 agents for planning, building, reviewing and shipping work, with review and security gates and a plugin marketplace.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit; skills or commands for planning, review and merges."
     },
     {
       "id": "gh.toruai.toru-claude-agents._.toru-claude-agents",
@@ -185,11 +189,12 @@
         "subagents",
         "workflow-automation"
       ],
-      "summary": "Toru Claude Agents provides a suite of specialized AI agents and workflow commands for Claude Code to automate development, security audits, and testing. It uses a structured dev cycle to ensure tasks meet quality and security standards before finalization.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Toru Claude Agents is a Claude Code plugin with seven AI specialists that run a dev workflow where work must pass tests, lint and build, then a security audit, before it counts as done.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -227,12 +232,12 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "The operator-kit provides five specialist subagents for Claude Code that handle distinct roles like code reconnaissance, research, adversarial review, design specification, and implementation.",
-      "fitReason": "Hooks that always run on UserPromptSubmit.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on UserPromptSubmit."
     },
     {
       "id": "gh.aannoo.hcom.skills.hcom-agent-messaging",
@@ -240,8 +245,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 77.12,
-      "stars": 709,
+      "score": 77.14,
+      "stars": 715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -271,13 +276,13 @@
         "terminal"
       ],
       "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
-      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -308,13 +313,13 @@
         "skiils"
       ],
       "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -345,13 +350,13 @@
         "skiils"
       ],
       "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-academic-writing",
@@ -360,11 +365,11 @@
       "owner": "first-fluke",
       "repo": "oh-my-agent",
       "score": 77.1,
-      "stars": 1512,
+      "stars": 1515,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T11:41:51Z",
+      "pushedAt": "2026-12-15T17:44:38Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -385,13 +390,13 @@
         "slash-commands"
       ],
       "summary": "Drafts, revises and audits academic English prose against a rubric, evidence and citation requirements. It covers essays, reports, literature reviews and academic style audits.",
-      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-architecture",
@@ -400,11 +405,11 @@
       "owner": "first-fluke",
       "repo": "oh-my-agent",
       "score": 70.14,
-      "stars": 1512,
+      "stars": 1515,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T11:41:51Z",
+      "pushedAt": "2026-12-15T17:44:38Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -425,13 +430,13 @@
         "slash-commands"
       ],
       "summary": "Evaluates system boundaries and architectural tradeoffs, producing diagnoses, option comparisons, ADRs and optional structural diagrams for design reviews and architecture decisions.",
-      "fitReason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-bootstrap",
@@ -440,11 +445,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 72.17,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -466,13 +471,13 @@
         "spec-driven-development"
       ],
       "summary": "EGM bootstrap skill creates and checks README contract files across a directory tree, splitting work into leaf and parent docs with subagent workers and a user approval gate above 15 subdirectories. Its scope is documentation only and no commits.",
-      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-brainstorm",
@@ -481,11 +486,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 77.17,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -507,13 +512,13 @@
         "spec-driven-development"
       ],
       "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
-      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.context-preservation",
@@ -542,13 +547,13 @@
         "unmaintained"
       ],
       "summary": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
-      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.decide",
@@ -577,13 +582,13 @@
         "unmaintained"
       ],
       "summary": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
-      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.accessibility-audit",
@@ -596,7 +601,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -613,13 +618,13 @@
         "software-engineering"
       ],
       "summary": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
-      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
     },
     {
       "id": "gh.me2resh.apexyard._2eclaude.skills.agdr",
@@ -632,7 +637,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T09:59:26Z",
+      "pushedAt": "2026-12-15T06:39:42Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -649,13 +654,13 @@
         "software-engineering"
       ],
       "summary": "Lists, searches and shows the architecture decision records (AgDRs) kept across every managed project, so a session can check whether a decision was already made.",
-      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.add-product-e2e-eval",
@@ -663,12 +668,12 @@
       "name": "add-product-e2e-eval",
       "owner": "paperclipai",
       "repo": "paperclip",
-      "score": 72.44,
-      "stars": 121888,
+      "score": 72.53,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -694,13 +699,13 @@
         "workflow-automation"
       ],
       "summary": "Guides adding or extending a Paperclip Product E2E eval workflow, fixture, matcher or report path that runs real browser, server, database and runner flows locally or on Daytona.",
-      "fitReason": "Adds a specialized authoring procedure for end to end evals in one product repository, beside the plugin's own build, review and fix flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a specialized authoring procedure for end to end evals in one product repository, beside the plugin's own build, review and fix flow."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.add-runner-eval",
@@ -709,11 +714,11 @@
       "owner": "paperclipai",
       "repo": "paperclip",
       "score": 69.44,
-      "stars": 121888,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -739,13 +744,13 @@
         "workflow-automation"
       ],
       "summary": "Guides an agent through adding or extending a Paperclip Runner protocol evaluation case, roster, assertion or report fixture, with provenance records and narrow validation that runs without provider calls. It keeps the control plane boundary explicit and public reports sanitized.",
-      "fitReason": "Adds a domain-specific procedure for authoring Runner evaluation cases and validating them, which none of the listed capabilities covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a domain-specific procedure for authoring Runner evaluation cases and validating them, which none of the listed capabilities covers."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.channels-queues-and-workflows",
@@ -754,11 +759,11 @@
       "owner": "paperclipai",
       "repo": "paperclip",
       "score": 76.88,
-      "stars": 121888,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -784,13 +789,13 @@
         "workflow-automation"
       ],
       "summary": "Teaches how to set up and run Paperclip channels, task queues, inboxes and multi-agent workflows using leases, handoffs, labels, dependencies and human gates.",
-      "fitReason": "Shares work queue draining and stage handoffs between agents with the per-issue worker flow that CedarLoom starts and tracks.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares work queue draining and stage handoffs between agents with the per-issue worker flow that CedarLoom starts and tracks."
     },
     {
       "id": "gh.paperclipai.paperclip._2eagents.skills.check-pr",
@@ -799,11 +804,11 @@
       "owner": "paperclipai",
       "repo": "paperclip",
       "score": 82.1,
-      "stars": 121888,
+      "stars": 122168,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:28:35Z",
+      "pushedAt": "2026-12-15T22:05:51Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -829,13 +834,13 @@
         "workflow-automation"
       ],
       "summary": "Checks a GitHub, GitLab or Perforce change for review comments, failing checks and gaps in its description, then helps fix the issues found. It also requires a completed Greptile review tied to the current head commit before the check counts as done.",
-      "fitReason": "Shares the work of waiting on checks and fixing failures on a pull request, and adds GitLab and Perforce support plus a Greptile freshness gate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the work of waiting on checks and fixing failures on a pull request, and adds GitLab and Perforce support plus a Greptile freshness gate."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
@@ -848,7 +853,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -874,13 +879,13 @@
         "subagents"
       ],
       "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
-      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -893,7 +898,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:55:17Z",
+      "pushedAt": "2026-12-15T22:04:23Z",
       "archived": false,
       "flagCount": 5,
       "tags": [
@@ -919,13 +924,13 @@
         "subagents"
       ],
       "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
-      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
     },
     {
       "id": "gh.tonone-ai.tonone.skills.apex",
@@ -938,7 +943,7 @@
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:38:25Z",
+      "pushedAt": "2026-12-15T13:20:32Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -974,7 +979,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T16:38:25Z",
+      "pushedAt": "2026-12-15T13:20:32Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -992,13 +997,13 @@
         "solo-founder"
       ],
       "summary": "Keeps an append-only log of settled project decisions and learnings in a committed JSONL file, shown at session start. Adds, supersedes, redacts and looks up entries through a Node CLI.",
-      "fitReason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules."
     },
     {
       "id": "gh.vincentwei1021.anything2explainer",
@@ -1006,8 +1011,8 @@
       "name": "anything2explainer",
       "owner": "Vincentwei1021",
       "repo": "anything2explainer",
-      "score": 72.68,
-      "stars": 4091,
+      "score": 72.71,
+      "stars": 4116,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -1035,13 +1040,13 @@
         "video-generation"
       ],
       "summary": "Turns a topic or an article into a narrated explainer video on a black canvas, with motion graphics, subtitles and a chapter progress bar, in Chinese or English. Every frame is drawn in code with Remotion, and a finished sample on RAG and knowledge bases serves as the quality reference.",
-      "fitReason": "It adds a full production pipeline for narrated explainer videos, which the workflow, review and repository-maintenance capabilities above do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a full production pipeline for narrated explainer videos, which the workflow, review and repository-maintenance capabilities above do not cover."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.paperclipai.paperclip._2eagents.skills.check-pr",
   "name": "check-pr",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:28:35Z",
+    "pushedAt": "2026-12-15T22:05:51Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2026.1207.0",
-      "date": "2026-12-08"
+      "tag": "v2026.1214.0",
+      "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "2593d6614e947372bbd6f2449b9b8f341e9a1c3d"
+    "headSha": "7c68655aba09183f6ceb76a2e06a9ad9d0ef28ec"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/264498616?v=4",
   "itemLastCommit": "2026-07-10",
@@ -92,7 +92,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82.1,
     "parts": [
@@ -234,8 +234,8 @@
     "sourceHash": "ddfdaf98451cbdb1c1cb2b40f2c7cf0a75cbe48a3557e84cd3a2943d4a27d92d",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "2593d6614e947372bbd6f2449b9b8f341e9a1c3d",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "7c68655aba09183f6ceb76a2e06a9ad9d0ef28ec",
   "instructionHash": "ccbff958fb373ca27d6fa6c9f47fb1e7e077abd8f29fed0bad8d94b017c1fff5",
   "kind": "skill",
   "frontmatterFields": [
@@ -780,7 +780,7 @@
   "copyFrom": {
     "repository": "paperclipai/paperclip",
     "path": ".agents/skills/check-pr",
-    "commit": "2593d6614e947372bbd6f2449b9b8f341e9a1c3d"
+    "commit": "7c68655aba09183f6ceb76a2e06a9ad9d0ef28ec"
   },
   "flagLines": [],
   "review": {
@@ -811,24 +811,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:33:16.011Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.512Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedural language with no role-play or step-by-step crutches. However it leans on repeated hard-gate wording like must block and blocked, and rigid 30 second polling rules that current models do not need."
+        "reason": "Mostly free of dated habits with no role-play or capitalised commands. Yet it repeats heavy blocking language and long mandatory gates that current models would not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 0 says it detects Perforce from a p4config file but the code only runs p4 info. The Greptile gate in step 4 hard-blocks completion for every platform, which sits awkwardly with the general analysis flow and the stop-or-continue guidance."
+        "reason": "Step 4 points to a greploop polling pattern that is never defined, and the GitLab gate sits awkwardly with the earlier note about bot users. The Perforce edit command is also broken."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Long inline bash gating scripts for GitHub and GitLab Greptile checks, plus GraphQL and GitLab API snippets, are bulky reference material. These could move to separate files read only when needed."
+        "reason": "Long shell scripts for the Greptile gates and GraphQL snippets bloat the context window. Much of this could move to a separate file that is read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as inspect, fix, or prepare a change, and PR review comments and failing checks. It adds specific know-how like matching Greptile results to the current head SHA and resolving review threads across three platforms."
+        "reason": "The description names concrete triggers such as inspect, fix or prepare a change for submission across three platforms. The Greptile head-commit freshness rule adds a procedure an agent would not apply on its own."
       }
     }
   }

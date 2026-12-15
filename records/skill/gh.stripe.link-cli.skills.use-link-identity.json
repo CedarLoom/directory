@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.stripe.link-cli.skills.use-link-identity",
   "name": "use-link-identity",
   "links": {
@@ -34,7 +34,7 @@
   ],
   "signals": {
     "stars": 950,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 200,
     "sentiment": 0.7,
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool adds identity verification and claim disclosure capabilities to the agent's workflow for interacting with external services."
+    "reason": "Adds a Link identity workflow for presenting attestations and claims to services, which none of the plugin's own capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 70.2,
     "parts": [
@@ -201,16 +201,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "The use-link-identity skill provides commands to manage and present identity tokens and signed user claims for services requiring Link attestations.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Teaches agents to use Link CLI identity commands to obtain and present Link attestation tokens and signed user claims such as email when a service requests them, through an HTTP client or browser automation.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "01a9d51bdb346047f2d39c606daa62e4e589f85d9cfa75ada00428269323bae8",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "1e2d0da6355628f624aaed139217e1f0e5148644",
   "instructionHash": "60a35d571c3b185c5278691663253e8e6005f514078485ed9afc213c7d67ef75",
   "kind": "skill",
@@ -339,49 +340,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the documentation explains that it should be used when a service requests an Agent Attestation Token or signed user claims."
+        "reason": "The skill states plainly that it applies when a service requests an attestation token or signed user claims."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text provides clear commands for listing, requesting, and presenting credentials and attestations."
+        "reason": "It gives a setup check, then ordered commands for attestations, credentials, presentation, sending and error recovery."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the skill includes code snippets showing how to format and use the output of the identity commands."
+        "reason": "It includes bash commands for each step and sample JSON outputs for pop and present."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it specifies the need for separate home directories for different users and warns against manually handling sensitive proof strings."
+        "reason": "It names beta status, the version requirement, the rule against retyping tokens, per-user home directories and nonce expiry."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it restricts tool access to specific Bash commands for the Link CLI as required by the task."
+        "answer": "partly",
+        "reason": "It needs shell access to link-cli and a global npm install, which is broader than reading or presenting proofs alone."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:40.341Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.560Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "Written in plain imperative style without role play or step crutches. One emphasized Never appears and there are no repeated MUST lines or threats."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The pop, export, and credential rules agree with each other, including local removal on pop and separate files for pool and export. The description matches the body's scope of attestations and presentations."
+        "reason": "Steps and rules agree with each other and with the description. Auth, cache, and token reuse guidance match across sections."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core procedure is tight, but the setup notes and the recovery list of error cases are long reference material that could sit in a separate file. The short example outputs are reasonable to keep inline."
+        "reason": "Most sections are lean and task focused. Setup repeats some local file advice, and the wallet setup detail could live in a separate file."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers like AAT and signed email claims. It adds CLI specific flows, header mapping and recovery steps an agent would not know."
       }
     }
   }

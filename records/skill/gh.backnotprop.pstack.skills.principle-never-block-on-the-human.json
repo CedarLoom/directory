@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-never-block-on-the-human",
   "name": "principle-never-block-on-the-human",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -76,14 +76,14 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the approach of switching sessions between working alone and asking the owner questions by prioritizing independent execution for routine work."
+    "reason": "It shares the autonomy idea of working without waiting on the owner's answers, but adds a rule that irreversible actions still need confirmation."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73.53,
+    "total": 73.59,
     "parts": [
       {
         "signal": "installs",
@@ -92,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill instructs the agent to perform reversible tasks autonomously instead of pausing to seek human confirmation.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Tells agents to keep working on reversible tasks by making their own decisions and reporting afterward, while still asking before irreversible actions such as force-pushes or deleting data.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "fa5c7cd88094b3a74d578d066c8db862c6dbda3f87823a5902f019d004d81f12",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "2bd5e7bb37ff722bf3e01fe93186754e200f8b8d1712892577646477c31ffa81",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-never-block-on-the-human",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies that the skill applies when the agent feels tempted to ask for permission on tasks that are reversible."
+        "reason": "The description states it applies when the agent is tempted to ask whether to do reversible work."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides clear guidelines such as proceeding then presenting work and logging problems to fix them later."
+        "answer": "partly",
+        "reason": "It lists guiding principles and the actions that need confirmation, but gives no concrete procedure to follow."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text lacks concrete scenarios or code examples demonstrating the application of this principle."
+        "reason": "The skill includes no worked examples of decisions or of the presentation it asks for."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It excludes irreversible actions like deleting production data from the scope of autonomous behavior."
+        "answer": "partly",
+        "reason": "It names irreversible actions that still need confirmation, but does not discuss what to do when a reversible choice turns out to be wrong."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill does not request or require any specific tool access to function as it operates as a decision rule for the agent."
+        "reason": "The skill requests no tool access, which fits a text that only guides how decisions are made."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:21.458Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "Written in plain imperative prose with no capitals, repeated MUST or NEVER, role-play preamble, or references to past model generations."
+        "reason": "The text uses plain wording with no capitals, repeated MUST or NEVER, role-play preamble or model-generation references. Its advice suits current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The carve-out for irreversible actions fits the reversible-work scope in the description, and the bullets do not conflict with each other."
+        "reason": "The confirmation rule for irreversible actions is a clear exception, not a conflict. The description matches the reversible-work scope of the body."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The file is short with no filler, reference tables or long examples, though a couple of bullets restate the same idea."
+        "answer": "partly",
+        "reason": "The text is short and focused. The reversible-actions bullet mostly repeats the opening principle, so it adds little."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description trigger is an inner temptation rather than a task a user would name, and the core advice to proceed on reversible work is fairly general practice."
+        "reason": "The description names a concrete moment a task would match, which is a strength. The body is mostly general good practice that a capable agent already follows."
       }
     }
   }

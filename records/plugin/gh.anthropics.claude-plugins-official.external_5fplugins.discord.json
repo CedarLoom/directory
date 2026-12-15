@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.discord",
   "name": "discord",
   "links": {
@@ -14,10 +14,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-11-18",
@@ -45,17 +45,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 112,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds the ability to receive inputs and send responses through an external messaging platform."
+    "reason": "It adds a Discord chat channel to sessions, while CedarLoom adds working rules, risk classes and GitHub pull request flows, so the two share no capability."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 84.6,
     "parts": [
@@ -163,7 +163,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -172,7 +172,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -193,37 +193,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin connects a Discord bot to a Claude Code session to allow remote interaction via chat messages.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Connects a Discord bot to Claude Code through an MCP server. It forwards incoming messages to the session and provides tools to reply, react, edit, fetch history, download attachments and create threads.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "fd89d3d0ec418d20a515fcfb23d84301ff1116528b4f5d76024a259997f516ed",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:42.396Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.469Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The files lean on bold capitalised emphasis such as Always and Never and on repeated Push toward lockdown always style commands. Most rules do come with a stated reason, which current models follow well."
+        "reason": "Mostly written as plain steps for current models. Heavy bold and capitalised Always and Never, plus push-style wording such as do not skip, add emphasis that current models no longer need."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The pairing flow, code requirement, status fields and allow or remove steps agree across both files. The lockdown guidance in configure does not conflict with the access skill's handling of policy modes."
+        "answer": "partly",
+        "reason": "The skills mostly agree on file locations and pairing rules. The setup skill promises to show display names, but the state file keeps only numeric IDs."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The lockdown advice is repeated in several places, and the status display is described twice in different wording. Some prose could be trimmed without losing any behaviour."
+        "reason": "The setup skill repeats the lockdown push across several paragraphs and steps. The access skill also restates the read before write rule, so some prose could be cut."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Both skills show a status view of who is allowed and the pairing state, so the descriptions overlap on checking who can reach the bot. Their main jobs of managing access and setting up the token are otherwise distinct."
+        "reason": "The two skills have distinct main jobs with clear use descriptions. The setup skill's no-args status largely duplicates the status view of the access skill."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "0.0.6",
@@ -260,7 +260,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

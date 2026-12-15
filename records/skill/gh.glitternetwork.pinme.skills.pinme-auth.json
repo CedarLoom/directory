@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.glitternetwork.pinme.skills.pinme-auth",
   "name": "pinme-auth",
   "links": {
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -196,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -210,7 +210,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -231,7 +231,7 @@
     "sourceHash": "2550ab05363cd93d168cd40b1cb72eeecec75470127fd84e21880ba0fcce9cbd",
     "generatedAt": "2026-12-12T21:30:16.000Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "7822b0501607786958ecb458f3bd02a061933efa",
   "instructionHash": "a87a68151737693594c0ab52fa3633a7a7056bf84d024f5e6fce9a9bd09814f7",
   "kind": "skill",
@@ -327,23 +327,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:48:33.178Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.548Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill is a plain API reference with no role-play preamble, capitalised commands, threats, or step-by-step crutches. It only uses ordinary emphasis such as bold notes and repeated must-set wording."
+        "reason": "The text reads as plain reference with no capitalised commands, role-play preamble or model-era workarounds. It suits current models as written."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "No contradiction was found between the steps, error tables, examples and the description. The 401 and 403 distinction is applied the same way throughout."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The four API sections are useful, but the full TypeScript wrappers and the Firebase frontend block are long material that could sit in separate reference files. The common error tables and the pitfalls table also repeat points made earlier."
+        "answer": "no",
+        "reason": "Long reference tables and full code samples for four endpoints plus a frontend SDK guide fill the context window. Much of this could sit in separate files the agent reads on demand."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as creating users, verifying id tokens and listing users in a PinMe Worker. It adds PinMe-specific details, such as the dual API key and project header and the 403 for unconfirmed email, that an agent would not reliably guess."
+        "reason": "The description names the PinMe Worker auth tasks in words a user would type. It adds project specific endpoints, credential rules and the 403 versus 401 distinction that a generic agent would not know."
       }
     }
   }

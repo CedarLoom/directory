@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coreyhaines31.marketingskills.skills.competitors",
   "name": "competitors",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 9900,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specialized guidance for structured content generation in competitive marketing and search engine optimization."
+    "reason": "It covers public marketing pages about rival products, while CedarLoom covers session rules, change risk, code review and repository upkeep, so the two share no capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 86.05,
     "parts": [
@@ -197,7 +197,33 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
@@ -205,13 +231,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill helps agents draft and audit marketing pages that compare a product against its competitors.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides the writing of competitor comparison and alternative pages, covering page formats, fair and dated claims, and keeping competitor facts current.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "d8f5f479724430700b2374e5aa00bbce70de7cc99fa541f9d5e4b8e0c2f15de0",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "913b9028f33948979784d5fe012f604d42eb9b7c",
   "sinceLastRating": {
     "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
@@ -273,28 +299,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text defines the scenarios for creating comparison pages and choosing formats."
+        "reason": "The description names the page types and the questions about competitor claims that trigger the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill provides specific structures for different page types and a research process."
+        "reason": "Each page format gives an ordered page structure, and the research process lists the steps for gathering competitor facts."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "the text describes structures, URL patterns and content sections for comparison pages."
+        "answer": "partly",
+        "reason": "The visible text gives page templates and keyword patterns but no worked example, and the templates file is not shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the text explicitly details ethical and accuracy constraints for public claims."
+        "reason": "It states that competitor facts need as-of dates, that absence on a page is not proof, and that the skill must not guess the competitor."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill focuses on content creation and analysis, requiring no excessive permissions."
+        "reason": "The visible text asks for no tools or permissions and only needs to read a context file and draft pages."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.519Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written in plain direct language without capitals or repeated MUST rules. It has no role-play preamble, step crutches or references to outdated model generations."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The page formats and rules line up without conflicts. The ask first rule for the competitor fits with the initial assessment flow."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Some sections repeat ground, such as the keyword table restating format keywords and the core principles overlapping the evidence rules. The related skills and task questions add little for a model."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks like vs pages and alternative pages that a request would match. The evidence and asset review procedures add knowledge a model would not apply by default."
       }
     }
   }

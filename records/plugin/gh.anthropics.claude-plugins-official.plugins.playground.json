@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.playground",
   "name": "playground",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-02-20",
@@ -46,17 +46,17 @@
     "manifestFields": 2,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 70,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides interactive user interfaces to assist in building complex prompts through visual configuration rather than direct text editing."
+    "reason": "Adds a skill for building visual explorer files, which sits beside the session rules and change flow without sharing any of their capabilities."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 83.6,
     "parts": [
@@ -164,7 +164,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -178,7 +178,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -194,37 +194,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin generates standalone HTML files containing visual controls and live previews that produce structured prompts for the user to copy.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Creates self-contained single-file HTML playgrounds with interactive controls, a live preview and a prompt output to copy back into Claude, with templates for design, data, concept maps and document review.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "38535ad86e2ead14d6f5f92e7ec98cc973880045fa122d4baac637d9782beb85",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:38.740Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.472Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain instructions without capital letter commands, repeated MUST or NEVER, role-play preambles or threats. It sets sensible defaults and relies on clear structure rather than workarounds for old model weaknesses."
+        "reason": "The file uses plain direct instructions without capitals, repeated MUST or role-play preambles. It shows no workarounds for weaknesses that current models no longer have."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The template list matches the description and the core requirements do not conflict with each other. The prompt example refers to a DEFAULTS constant that is not defined, but that is a small sample detail rather than a contradiction."
+        "reason": "Its steps, rules and code examples agree with each other and with the description. The referenced template files are not shown, so their consistency cannot be checked."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The body is short and focused on the core requirements. Detailed material for each playground type sits in separate template files that are loaded only when a matching type is chosen."
+        "answer": "partly",
+        "reason": "The core requirements are repeated in the common mistakes list and the prompt pattern restates them. The state and prompt code examples are concise and useful."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "This is a single skill whose description says exactly when to use it. The templates it routes to cover distinct task types with no real overlap in purpose."
+        "reason": "The single skill covers one clear task and its description says when to use it. It does not overlap with any other component in this file."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "components": {
@@ -251,7 +251,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

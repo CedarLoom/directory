@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.stripe.link-cli.skills.link-balance",
   "name": "link-balance",
   "links": {
@@ -34,7 +34,7 @@
   ],
   "signals": {
     "stars": 950,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 200,
     "sentiment": 0.7,
@@ -51,7 +51,7 @@
     "stepCount": 10,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 6600,
+    "installs": 6700,
     "testsShipped": false,
     "readMinutes": 20,
     "toolClasses": 1
@@ -63,18 +63,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides functionality for automated payment workflows that are distinct from the repository's core manual approval process."
+    "reason": "Adds Link balance payment setup and spend-without-approval rules, which none of the plugin's GitHub, repository and session workflows cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 78.5,
+    "total": 78.52,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.51,
+        "points": 5.53,
         "max": 10
       },
       {
@@ -179,12 +179,12 @@
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -201,16 +201,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "This skill manages Link account balances and approval settings to enable automated spending for an agent.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Sets up and uses Link balance, a payment method that holds money in the user's Link account, plus an approval threshold that lets an agent make purchases below a set amount without asking each time.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "665674e4b710e34ce8cdd000459d9a85972e633cc5828d6af8a0075a04de4951",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "1e2d0da6355628f624aaed139217e1f0e5148644",
   "instructionHash": "448e66318898f0e5e47c52dae92a8eb4bf9a11aebd334b3e436121b0f3ea2a46",
   "kind": "skill",
@@ -311,51 +312,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using it for scheduled, later, or proactive purchases when manual approval is not possible."
+        "reason": "It states clear triggers, such as purchases that must happen later, scheduled buys, and times when the user cannot approve."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a procedure for onboarding to a balance and establishing an approval threshold."
+        "reason": "It gives a procedure for checking eligibility, checking the approval policy, and directing the user to setup."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives multiple scenarios such as buying items when back in stock or setting up repeated purchases."
+        "reason": "It gives sneaker, ticket and dog food scenarios along with sample wording for explaining the feature to users."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes regional restrictions and that it does not support merchant subscriptions."
+        "reason": "It names limits including US only, the New York exclusion, per-purchase thresholds, no recurring payments, and the built-in client's ineligibility."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits interaction to the specified CLI tools required for the task."
+        "reason": "It asks only for the link-cli command and its global npm install, which matches the task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:40.236Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.063Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Much of the text leans on capitalised emphasis and repeated Never and Always and Don't commands. Most of the setup logic is still procedural rather than relying on past model crutches."
+        "answer": "yes",
+        "reason": "The skill uses plain instructions without capitals, repeated MUST or threats. It has no role-play preamble or step-by-step crutches."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The threshold, balance and eligibility rules agree across sections, and the starting amounts match the suggested URL values. No instruction found conflicts with the description."
+        "answer": "partly",
+        "reason": "Most rules agree, but the description says to use the skill when the user is away while the body says to suggest it only when useful. The threshold wording also varies between per purchase and below."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The eligibility check, threshold explanation and balance checks repeat across several sections. A full parameter table and long examples could live in a separate reference file."
+        "reason": "The setup parameter table and long procedural sections could live in a separate file read only when needed. Several passages repeat the same balance and threshold checks."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as buying later, while away, and checking Link balance. It adds specific procedures like the eligibility gate and the policy flag that an agent would not infer on its own."
+        "reason": "The description names concrete triggers such as approve now buy later and away from devices. It adds specific procedures for approval checks and setup links that an agent would not apply by default."
       }
     }
   }

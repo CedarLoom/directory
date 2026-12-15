@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.obendidi.skills.skills.pr",
   "name": "pr",
   "links": {
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "This skill overlaps with the CedarLoom capability to open, watch, and fix pull requests until they are merged or handed off."
+    "reason": "Shares pull request filing, CI watching and review thread handling with the GitHub capabilities, and adds comment prefix rules and fork-specific filing steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 67.12,
     "parts": [
@@ -191,7 +191,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -200,7 +200,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "The pr skill manages the lifecycle of a GitHub pull request, including creation, interaction with review threads and automated monitoring of build checks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Opens, comments on and babysits GitHub pull requests, covering filing rules, prefixed agent comments, CI watching and limits on merging. Works through T3 Code tools or the gh command line.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "fbb165d71755ebc01d12bd82b2d8952ca48cc29aa5ad77488fecd49c2b92c5d1",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "95b4c396f4906ce55f9ef4e2ecfbc29361b53e7d",
   "sinceLastRating": {
     "commit": "918d8c9a97e930ec815a58d751d32e9aaf686ce4",
@@ -280,50 +280,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly states the conditions for filing, commenting, and babysitting a pull request."
+        "reason": "The description lists the trigger requests, such as filing, commenting on, checking status of or babysitting a pull request."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed procedure for filing, managing comments, and overseeing pull requests."
+        "reason": "Sections one to three give ordered procedures for filing, commenting and babysitting a pull request."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It describes procedural requirements and templates but does not show concrete example scenarios."
+        "answer": "partly",
+        "reason": "It includes one comment template, but no worked example of a filed pull request or a full babysitting run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It defines constraints like avoiding force pushes on shared branches and fighting scope creep."
+        "reason": "It says to merge only when asked, never push to merged branches, decline nits and abort on conflicts or shared branches."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It specifies the exact tools and commands to use based on the environment and task."
+        "reason": "Access is limited to pull request, CI and comment actions, and the skill merges or releases only when the owner asks."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:02:00.759Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.066Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written as plain procedure for current models. A few bolded rules and capitalized Never lines add emphasis that current models do not need."
+        "reason": "Mostly written for current models with plain procedural steps. Heavy bold emphasis and repeated never rules are a mild dated habit."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The filing, commenting, and babysitting steps agree with each other and with the tool routing at the top. The merge rule and the draft handling also line up."
+        "answer": "partly",
+        "reason": "The fork rule bans the pull request create tool while the T3 Code line says to use the pull request tools. This exception is not reconciled."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "Each bullet carries a specific rule such as the fork upstream trap, the HEAD scoping, or the attribution prefix. Nothing is filler or long reference material."
+        "reason": "Each section carries a rule the agent needs and the length stays modest. The comment prefix block is the bulkiest element but it is needed."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as file, reply to, and babysit a PR. It adds T3 Code tool routing and fork remote handling that the agent would not know otherwise."
       }
     }
   }

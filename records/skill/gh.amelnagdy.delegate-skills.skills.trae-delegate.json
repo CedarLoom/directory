@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
   "name": "trae-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 68,
+    "installs": 110,
     "testsShipped": false,
     "readMinutes": 48,
     "toolClasses": 0
@@ -79,20 +79,20 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a workflow to coordinate work between a primary agent and a secondary CLI implementer, complementing the delegation and review capabilities of the CedarLoom environment."
+    "reason": "Shares the delegate, review and land loop with CedarLoom's worker and review flow, but targets an external TRAE CLI rather than fresh subagents or its own pull requests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 0,
+        "points": 0.12,
         "max": 10
       },
       {
@@ -190,20 +190,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill delegates specific coding tasks to the TRAE CLI, allowing the primary agent to review the generated changes and commit them to the repository.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Hands a coding task to the TRAE CLI (traecli) as a background implementer, then re-runs the project gates, reads the diff against the brief, and commits the change itself.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "a79e524d5090c89ce0e569cd371953d3e0ac13ababe52e56735c8d0bf4cc164a",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "70ba23235e67c27b78ebedf434b1a80d273c1ea0f2315fef201bda6b6868abd5",
   "kind": "skill",
@@ -320,28 +345,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it clearly specifies to use it when delegating coding tasks to a background implementer while maintaining review control."
+        "reason": "The skill names the phrasings that trigger it and states when not to use it, such as small inline tasks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines a five-step procedure for writing a brief, dispatching tasks, waiting, reviewing, and landing the work."
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing, with the helper commands for each."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it provides command-line examples for executing the relay script with various flags."
+        "answer": "partly",
+        "reason": "It shows shell invocations of the helper and flags, but gives no worked example of a complete task from brief to landed commit."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it warns against use for trivial tasks and notes the need for local authentication and binary setup."
+        "reason": "It states the install and login prerequisites, the offline local-model path, that the flags are unverified against every build, and when not to use it."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and file reading, which the task requires, but it defaults to a write-capable sandbox and offers a permission mode that skips prompts."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.061Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with clear steps. Emphatic capitals in the description and a commit workaround for sandbox limits may be dated."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "it restricts operations to running shell commands and reading output files, which is necessary for managing the CLI process."
+        "reason": "The usage conditions, the commit ownership and the sandbox defaults agree across the description and the body. The read-only and autonomy notes match the loop steps."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Detailed material is moved into reference files, which is good. The autonomy and authorization sections repeat the commit boundary and some points are said more than once."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete phrasings a task would match and says when not to use it. The body adds specific traecli flags, a result file contract and a review procedure an agent would not know otherwise."
       }
     }
   }

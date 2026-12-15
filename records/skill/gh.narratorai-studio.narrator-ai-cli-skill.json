@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.narratorai-studio.narrator-ai-cli-skill",
   "name": "narrator-ai-cli",
   "links": {
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 460,
     "sentiment": 0.65,
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.42,
     "parts": [
@@ -196,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -210,7 +210,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -231,7 +231,7 @@
     "sourceHash": "e6a7c76a5ffbf6e1a05ab6a6054c3d4769cc038e2414d9f4bf75edbad4c78e4b",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4b17c6f2175bd532c92db778a847f8fb6bdd3177",
   "instructionHash": "187fdacd15a9c631bdd74ce48a8268260bb5688e14335b46b4ea0290c9ff6064",
   "kind": "skill",
@@ -357,21 +357,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:49:32.077Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.550Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Much of the file relies on capitalised emphasis, repeated Never and Do NOT rules and warning banners. Current models need far less of this shouting to follow the workflow."
+        "reason": "The text leans on capitalised emphasis and repeated Never and Always rules with warning markers. Its workarounds for API pitfalls are useful, but the heavy shouting reads as a dated habit."
       },
       "consistent": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "Steps and rules agree with each other across both paths and with the description. No direct conflict was found."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "no",
+        "reason": "Key facts such as the order identifier asymmetry and the language chain are repeated across several sections. The long inline examples and the full opening script could move to a separate file."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description lists many concrete trigger phrases in Chinese and English for narration video tasks. It adds specific pitfalls, such as which identifier to pass downstream, that an agent would otherwise get wrong."
       }
     }
   }

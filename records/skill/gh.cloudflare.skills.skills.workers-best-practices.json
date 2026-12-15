@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.workers-best-practices",
   "name": "workers-best-practices",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-12-09",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 115,
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 170000,
+    "installs": 180000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specific domain knowledge for Cloudflare Workers that helps agents maintain architecture standards and avoid common programming pitfalls."
+    "reason": "Adds Cloudflare Workers specific code review and configuration checks beside the plugin's branch review and repository setup flows, without handling merges or releases."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.79,
+        "points": 9.86,
         "max": 10
       },
       {
@@ -179,21 +179,47 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides instructions for coding agents to implement and review Cloudflare Workers applications while following established patterns for configuration, performance and observability.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guidance for writing, reviewing and configuring Cloudflare Workers, covering compatibility dates, logs and traces, database placement, runtime patterns, platform API checks and common anti-patterns to flag.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "7b4c65287c98703a93411508b424db47b62624a2339c9bd3c2820a4963e87d3c",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "sinceLastRating": {
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
     "files": [
@@ -258,32 +284,55 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/workers-best-practices",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly states it should be used when writing, reviewing or configuring Cloudflare Workers."
+        "reason": "the skill names the tasks of writing, reviewing or configuring Workers."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides a procedure for verification, configuration, observability and architectural patterns."
+        "answer": "partly",
+        "reason": "it sends the reader to reference files by task and lists checks, but gives no numbered procedure."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a detailed table of anti-patterns paired with their consequences and preferred implementations."
+        "answer": "partly",
+        "reason": "it includes a few code names and a configuration pointer, but mostly links to reference files for examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It defines its scope and directs users to separate skills for Durable Objects or Workflows."
+        "reason": "it states its scope, defers Durable Objects and Workflows to other resources, and says newer type packages do not override the configured target."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill requires no tool access and focuses on providing guidance and criteria for the agent to follow."
+        "reason": "it needs only reading project files, the Wrangler schema and Cloudflare documentation to do its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.549Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written for current models with retrieval first guidance and no capitals, repeated MUST rules, role-play preamble or step-by-step crutches. Sentences stay plain and direct."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Guidance on configured targets, installed versions and generated types agrees across sections and the anti-pattern table. The description matches the body scope."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The anti-pattern table and links carry useful pitfalls, but several rows restate general practice. The table could move to a reference file, and some lines read as filler."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names writing, reviewing and configuring Workers, which matches typical tasks. It adds platform specific rules such as observability flags and binding access that an agent would not apply by default."
       }
     }
   }

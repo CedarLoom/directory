@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.gan-style-harness",
   "name": "gan-style-harness",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 13,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 7600,
+    "installs": 7700,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -76,20 +76,20 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This harness adds an adversarial feedback loop architecture that automates iterative development, evaluation and refinement cycles for complex tasks."
+    "reason": "Shares the idea of a separate reviewer that checks work without the builder's reasoning, but adds a planner and a live app testing loop beside CedarLoom's build, review and fix flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 87.03,
+    "total": 87.05,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.69,
+        "points": 5.71,
         "max": 10
       },
       {
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 25,
+      "total": 37.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -204,7 +204,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill implements a multi-agent harness that iterates between a generator agent and an evaluator agent to build high-quality applications.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "gan-style-harness runs a multi-agent loop in which a planner writes a product spec, a generator builds features, and a strict evaluator tests the live app with Playwright until it clears a quality score. It suits autonomous app builds that cost more tokens.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "77ec1bd4ca2790de4ecf63b51dc39a2bcbb3afb1fc0b2bb6936cc001b5a89b51",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "2d86f8b2b46be29650ed60c5c14de1ae0f630f4de3ba0a50ae97e45403aeaa1a",
   "kind": "skill",
   "frontmatterFields": [
@@ -342,54 +342,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/gan-style-harness",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the repository provides clear guidance on project types and scenarios where this multi-agent approach is appropriate."
+        "reason": "It states when to use the skill and separately lists cases where not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it outlines the specific roles of the agents and provides a detailed workflow for the generator and evaluator iterations."
+        "reason": "It sets out the planner, generator and evaluator roles, the feedback loop and the run commands in order."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it provides command line examples and a detailed walkthrough for manual use via Claude Code."
+        "reason": "It includes command examples for the full harness, a shell script and a manual step by step run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it identifies tasks with tight budgets, small scope or existing test coverage as unsuitable for this harness."
+        "reason": "It names cases where not to use it, a budget of 50 to 200 dollars and a cap of 15 iterations."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "the tool set is appropriate for a harness that requires creating files, running bash commands and interacting with a browser."
+        "answer": "partly",
+        "reason": "It asks for shell, write, edit and task tools, which a full build needs but goes beyond a read-only review."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:31:04.747Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
-        "answer": "no"
+        "answer": "no",
+        "reason": "The Evolution section names past model tiers and keeps workarounds such as context resets to avoid context anxiety for weaker models. These habits are dated for current models."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The Planner is described as producing a 16-feature spec while the Stage 3 guidance says no sprint structure is needed. The Evaluator is told to critique only, yet the example commands and the feedback loop depend on consistent scoring without a clear calibration rule."
+        "reason": "The budget guidance says 50-200 dollars while the results table says 125-200 dollars and the skip rule says under 10 dollars. The Stage 1 claim of a 2-agent minimum also clashes with the three-agent design."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "The skill is long, with a full rubric, configuration tables, a usage section, cost tables and a references list that could sit in separate files. Much of the text restates general harness ideas."
+        "answer": "partly",
+        "reason": "The full rubric, configuration table, architecture diagram and model stage evolution add a lot of reference text. Parts of this could move to a separate file that the agent reads only when needed."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names a clear trigger, building a feature autonomously through generator and evaluator iteration. However, much of the body is a narrative overview rather than a concrete procedure the agent would not already apply."
+        "reason": "The description names a matching task and the generator evaluator loop is a concrete procedure. Much of the body restates general practice that an agent could apply without it."
       }
     }
   }

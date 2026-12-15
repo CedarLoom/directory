@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.costiash.claude-code-docs.plugin",
@@ -12,7 +12,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:17:01Z",
+      "pushedAt": "2026-12-15T21:17:52Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,11 +37,12 @@
         "mcp",
         "prompt-engineering"
       ],
-      "summary": "This plugin provides access to documentation and educational courses for the Claude platform directly within the development environment.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "Fetches Claude documentation live from Anthropic's servers on demand without storing or redistributing the content. It offers an auto-discovery skill, quick search, interactive HTML courses, and reports on documentation changes.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.khendzel.skills-janitor._.skills-janitor",
@@ -52,7 +53,7 @@
       "score": 52.04,
       "stars": 163,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-30T06:42:07Z",
       "archived": false,
@@ -71,11 +72,11 @@
         "productivity",
         "tui"
       ],
-      "summary": "This plugin manages Claude Code extensions by auditing usage, identifying duplicates, removing unused skills and servers, and scanning for security risks.",
-      "fitReason": "It provides automated maintenance and security analysis for the environment and configuration of Claude Code agents.",
+      "summary": "Skills Janitor is a Claude Code plugin that finds duplicate, broken and unused skills, subagents and MCP servers that take up context, and lets you swipe to keep or delete them. It also runs a heuristic scan for prompt injection patterns in skill text.",
       "agents": [
         "claude-code"
-      ]
+      ],
+      "fitReason": "Shares skill and subagent usage reporting and instruction audits with the Directory's capabilities, and adds swipe-style deletion, duplicate detection and a prompt injection scan."
     },
     {
       "id": "gh.manavarya09.design-extract._.designlang",
@@ -84,7 +85,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 85.54,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -113,11 +114,12 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "Designlang extracts design system tokens and configuration files from live websites for use in AI coding agents and development workflows.",
-      "fitReason": "It provides automated analysis of design tokens, brand consistency, and UI fidelity to assist agents in generating on-brand components.",
+      "summary": "designlang is a command line tool that reads a live website's design system and turns it into design tokens, Tailwind and shadcn themes, Figma variables and an MCP server so AI coding agents can build on-brand UI.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It shares little with CedarLoom, since it extracts design tokens from websites rather than managing agent rules, branches, pull requests or watcher tasks."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap._.claude-code-recap",
@@ -128,7 +130,7 @@
       "score": 66.33,
       "stars": 30,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-08T13:40:56Z",
       "archived": false,
@@ -155,11 +157,12 @@
         "session-resume",
         "terminal"
       ],
-      "summary": "This tool scans local session logs to list and resume Claude Code sessions across all projects on a machine.",
-      "fitReason": "It complements built-in session management by providing a global overview of recent activities and enabling the re-opening of multiple sessions in terminal tabs.",
+      "summary": "Lists recent Claude Code sessions across every project on the machine, showing path, summary, branch, model, turn count and a resume command, and can reopen a set of sessions in terminal tabs. It reads local session logs only, with no network use unless the optional smart flag is passed.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a way to find and resume past Claude Code sessions across projects, which the CedarLoom workflow capabilities do not cover."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian",
@@ -168,7 +171,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 90.02,
-      "stars": 58803,
+      "stars": 58930,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -197,13 +200,14 @@
         "opencode",
         "skills"
       ],
-      "summary": "This plugin provides tools to manage notes and vaults within Obsidian and to work with files in formats such as Markdown and JSON Canvas.",
-      "fitReason": "It adds capabilities to interact with local note databases and specific file formats that the core CedarLoom agent does not manage.",
+      "summary": "Skills that teach a coding agent to work with Obsidian vaults, Markdown, Bases, JSON Canvas, web extraction and templates. It adds no servers or hooks, and the CLI skill needs the desktop app running.",
       "agents": [
         "claude-code",
         "codex",
-        "antigravity"
-      ]
+        "antigravity",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds file format and Obsidian skills beside the directory's workflow, review and maintenance capabilities, and shares none of them."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid._.oh-my-mermaid",
@@ -214,7 +218,7 @@
       "score": 82.5,
       "stars": 3502,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-11-29T09:03:25Z",
       "archived": false,
@@ -231,10 +235,9 @@
         "documentation",
         "mermaid"
       ],
-      "summary": "This tool generates architecture documentation and visual diagrams from a codebase.",
-      "fitReason": "It provides a documentation generation feature that is not currently part of the CedarLoom capability set.",
       "agents": [
-        "claude-code"
+        "claude-code",
+        "copilot-cli"
       ]
     },
     {
@@ -244,11 +247,11 @@
       "owner": "QingYunA",
       "repo": "answer-me-with-html",
       "score": 87.02,
-      "stars": 6962,
+      "stars": 6977,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T12:15:06Z",
+      "pushedAt": "2026-12-15T02:08:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -266,11 +269,12 @@
         "llm",
         "ste100"
       ],
-      "summary": "This tool enables the agent to provide answers to complex inquiries formatted as a single page HTML document.",
-      "fitReason": "It adds a specialized output format for information presentation that is not covered by the current core capabilities.",
+      "summary": "Answer me with HTML is an agent skill that turns a hard question into a one-page HTML document that is easy to read. It lets an AI agent answer complex questions on a single page.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds a presentation format for answers, which none of the listed capabilities cover, and it does not overlap with the plugin's review, release or watcher functions."
     },
     {
       "id": "gh.spobi.context-carwash.plugin",
@@ -278,8 +282,8 @@
       "name": "carwash",
       "owner": "Spobi",
       "repo": "context-carwash",
-      "score": 72.36,
-      "stars": 73,
+      "score": 72.38,
+      "stars": 74,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -308,11 +312,12 @@
         "handover",
         "statusline"
       ],
-      "summary": "This tool manages the session context by providing size visibility, clearing features, and selective persistence.",
-      "fitReason": "It tracks cache expiration and memory usage to help manage session tokens and storage space.",
+      "summary": "Carwash is a Claude Code plugin that shows the full size of the session context and how long until the prompt cache expires. It lets you clear the session without losing the context you choose to carry into the next one.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds a live view of context size and cache expiry, which CedarLoom does not show, and lets you choose which context carries over a clear."
     },
     {
       "id": "gh.wuyoscar.gpt-image2-skill._.gpt-image",
@@ -320,12 +325,12 @@
       "name": "gpt-image",
       "owner": "wuyoscar",
       "repo": "GPT-Image2-Skill",
-      "score": 64.69,
-      "stars": 6347,
+      "score": 64.71,
+      "stars": 6353,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:13:27Z",
+      "pushedAt": "2026-12-15T13:44:28Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -346,12 +351,13 @@
         "research-figures",
         "text-to-image"
       ],
-      "summary": "This tool manages and executes prompts for image generation and editing using OpenAI models via a command line interface.",
-      "fitReason": "It shares the ability to run agentic tasks for image creation with the broader scope of repository automation.",
+      "summary": "GPT Image prompt gallery and library for OpenAI image generation and editing, with an agent skill and command line tool for creating and editing images with GPT Image models.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds image generation prompts and tools beside CedarLoom's session rules, change review and repository management, with no shared capability."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser.claude-code-plugin",
@@ -360,11 +366,11 @@
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
       "score": 76.41,
-      "stars": 5394,
+      "stars": 5400,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:01:17Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -379,11 +385,12 @@
         "terminal",
         "web"
       ],
-      "summary": "This plugin enables a web browser to run inside the terminal by using the kitty graphics protocol. It provides a command and an API to display and interact with web pages within the Claude Code interface.",
-      "fitReason": "It adds the capability to render graphical browser content directly in the terminal interface for agent sessions.",
+      "summary": "Terminal-browser is a Claude Code plugin that displays a real web browser inside a split pane in the terminal using the kitty graphics protocol, and it offers an API so other plugins can open URLs.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "It adds an in-terminal browser pane that none of the listed capabilities provide, though it also relies on the session hook mechanism that the plugin uses at session start."
     },
     {
       "id": "gh.aannoo.hcom.skills.hcom-agent-messaging",
@@ -391,8 +398,8 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 77.12,
-      "stars": 709,
+      "score": 77.14,
+      "stars": 715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -422,13 +429,799 @@
         "terminal"
       ],
       "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database. It also gives setup and troubleshooting steps for the hcom tool.",
-      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds live messaging and spawning between agents in separate terminals across several AI CLIs, which CedarLoom's worktree workers and watcher do not provide."
+    },
+    {
+      "id": "gh.arvindrk.extract-design-system.skills.extract-design-system",
+      "kind": "skill",
+      "name": "extract-design-system",
+      "owner": "arvindrk",
+      "repo": "extract-design-system",
+      "score": 78.71,
+      "stars": 398,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-09-05T00:23:05Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "automation",
+        "brand-audit",
+        "claude-code-skills",
+        "claude-skills",
+        "cli",
+        "css",
+        "cursor-skills",
+        "design-md",
+        "design-ops",
+        "design-system",
+        "design-tokens",
+        "developer-experience",
+        "frontend",
+        "mcp",
+        "nodejs",
+        "playwright",
+        "skills-sh",
+        "token-extractor",
+        "ui-audit"
+      ],
+      "summary": "Extracts colors, fonts, spacing and shadow scales from a public website into starter token files for a local project. Output is a starting point for review, not a complete design system.",
+      "installs": 133237,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds website design token extraction, which none of the listed capabilities covers, and it runs beside the rules and change flow."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.coralogix-docs",
+      "kind": "skill",
+      "name": "coralogix-docs",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 74,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Searches and reads Coralogix product documentation with the cx docs search and cx docs fetch commands, explaining how features and integrations work without querying live tenant data.",
+      "hotChange24h": 11,
+      "hotRank": 175,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds product documentation lookup beside the telemetry, alert and dashboard querying, since it reads the docs rather than tenant data."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-ai-center",
+      "kind": "skill",
+      "name": "cx-ai-center",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 82.66,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "A skill for questions and actions about AI and GenAI applications in Coralogix, covering their GenAI span telemetry and AI Center configuration of apps, evaluations, policies and model pricing via the cx CLI.",
+      "hotChange24h": 11,
+      "hotRank": 170,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Coralogix AI Center telemetry and configuration access that the plugin's session rules, change workflow and GitHub automation do not provide."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-alerts",
+      "kind": "skill",
+      "name": "cx-alerts",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 85.84,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "cx-alerts is a skill that guides an agent through listing, inspecting, creating, deleting, enabling and disabling Coralogix alert definitions with the cx CLI. It covers alert types, priority levels, routing labels and Cases-based notifications.",
+      "hotChange24h": 11,
+      "hotRank": 145,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the alert-management and change-handling workflow of the CedarLoom plugin, but adds Coralogix-specific alert definitions and notification routing that CedarLoom does not cover."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-cases",
+      "kind": "skill",
+      "name": "cx-cases",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 82.33,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "This skill lets an agent open, inspect and drive Coralogix cases through their lifecycle with the cx command line tool, covering triage, assignment, comments, resolution, parent and child links and notifications. It also lists what the CLI cannot do.",
+      "hotChange24h": 11,
+      "hotRank": 146,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a Coralogix case workflow beside the plugin's own rules, repository setup and pull request flow, and shares none of their capabilities."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-cli",
+      "kind": "skill",
+      "name": "cx-cli",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 74,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Adds cross-cutting rules for the Coralogix cx command line tool, covering update notices after each command, multi-profile options, and profile setup that stores credentials in a file inside agent sandboxes.",
+      "hotChange24h": 11,
+      "hotRank": 156,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Coralogix CLI usage rules and update notices beside the plugin's session, GitHub and repository workflows rather than repeating them."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-cost-optimization",
+      "kind": "skill",
+      "name": "cx-cost-optimization",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 78.07,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "This skill guides an agent through reducing Coralogix data costs by measuring usage with the cx CLI, reviewing TCO policies, checking retention and archive settings, and suggesting changes in priority order.",
+      "hotChange24h": 11,
+      "hotRank": 152,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds a Coralogix cost workflow beside the plugin's own rules and maintenance passes, which cover code repositories rather than observability spend."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-dashboards",
+      "kind": "skill",
+      "name": "cx-dashboards",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 82.07,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "cx-dashboards is a skill that builds a Coralogix dashboard for a service from its logs, spans, metrics and specs. It checks every query live through the cx CLI and deploys with create or replace.",
+      "hotChange24h": 11,
+      "hotRank": 154,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares the dashboard and observability area with the Directory's repository and session tooling, but adds Coralogix-specific dashboard building, query verification and deployment."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-data-pipeline",
+      "kind": "skill",
+      "name": "cx-data-pipeline",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 82.44,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Guides configuring Coralogix log parsing rules, enrichment tables, Events2Metrics definitions and recording rules through the cx command line tool.",
+      "hotChange24h": 11,
+      "hotRank": 153,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Coralogix data pipeline configuration through the cx tool, which none of the plugin's GitHub, repository and session capabilities cover."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-datasets",
+      "kind": "skill",
+      "name": "cx-datasets",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 80.85,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Lists the datasets a Coralogix team can query with the cx CLI, along with the fields and sample values of each, so the dataspace and dataset names can be found before running DataPrime queries.",
+      "hotChange24h": 11,
+      "hotRank": 160,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds dataset discovery through the cx CLI, which sits beside the telemetry querying and field tools rather than repeating their workflows."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-infra",
+      "kind": "skill",
+      "name": "cx-infra",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 74,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Queries Coralogix infrastructure resources through the cx infra CLI, read-only, covering resource types, filters, lists, health history, raw documents and configuration changes and diffs.",
+      "hotChange24h": 11,
+      "hotRank": 181,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds read-only Coralogix infrastructure queries that CedarLoom does not offer, and its health readings could feed the checks CedarLoom runs on changes."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-observability-setup",
+      "kind": "skill",
+      "name": "cx-observability-setup",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 79.44,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Guides an agent through setting up a Coralogix observability stack, covering saved views and folders, outgoing webhooks and automation actions, notification connectors, routers and presets, integrations and extensions, and Fleet configuration groups and overlays with the cx tool.",
+      "hotChange24h": 11,
+      "hotRank": 163,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a Coralogix command reference for monitoring setup, which sits beside the plugin's own repository, review and GitHub workflow capabilities rather than repeating them."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-olly",
+      "kind": "skill",
+      "name": "cx-olly",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 73.72,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 1,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Lets an agent use the cx command line tool to send questions to the Coralogix Observability Agent Olly, continue and manage chats, run and manage scheduled tasks, fetch generated artifacts and manage Olly rules.",
+      "hotChange24h": 11,
+      "hotRank": 164,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Olly chat, scheduled task, artifact and rule commands that the plugin does not cover, beside its repository workflow and GitHub rules."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-platform-admin",
+      "kind": "skill",
+      "name": "cx-platform-admin",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 74,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Guides a Coralogix account admin through access work with the cx CLI, covering API keys, roles and scopes, users, team groups and IP access rules. It lists access state, runs an access audit and key rotation, and asks for confirmation before any write.",
+      "hotChange24h": 11,
+      "hotRank": 151,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Shares access auditing, API key inventory and IP access checks with the platform admin capability, and adds Coralogix CLI commands for users, groups, roles and scopes."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-product-analytics",
+      "kind": "skill",
+      "name": "cx-product-analytics",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 79.88,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Analyzes how users move through web and mobile apps with Coralogix Product Analytics via the cx CLI, covering top pages, clicks, rage and dead clicks, funnels, drop-offs, page paths, heatmaps and scroll depth.",
+      "hotChange24h": 11,
+      "hotRank": 155,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds product analytics queries on RUM data, while raw RUM events and errors are left to a separate telemetry querying skill."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-profiling",
+      "kind": "skill",
+      "name": "cx-profiling",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 81.61,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Answers continuous-profiling questions for Coralogix services with the cx profiling command line tool. It ranks services by CPU or memory use, lists profile types and filters, shows when usage changed by pod or version, and drills into flame graphs of hot functions.",
+      "hotChange24h": 11,
+      "hotRank": 172,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds Coralogix profiling queries for CPU, memory and flame graphs, which the plugin's own workflow capabilities do not cover."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-rum-setup",
+      "kind": "skill",
+      "name": "cx-rum-setup",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 74,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "CedarLoom's skill guides onboarding a browser or mobile app to Coralogix Real User Monitoring, covering platform detection, a public RUM API key, SDK install, init code and checking that events arrive.",
+      "hotChange24h": 11,
+      "hotRank": 157,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds RUM onboarding steps the plugin does not cover, and uses the same Coralogix CLI for key and documentation lookups beside CedarLoom's own GitHub and repository workflows."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-search-dashboard",
+      "kind": "skill",
+      "name": "cx-search-dashboard",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 76.59,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Finds existing Coralogix dashboards and widgets by natural-language description or field path, so duplicate dashboards can be avoided before a new one is built. It also lists dashboards and fetches their full definitions for reuse.",
+      "hotChange24h": 11,
+      "hotRank": 179,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Coralogix dashboard lookup, which none of the session, build or repository-setup flows cover."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-service-catalog",
+      "kind": "skill",
+      "name": "cx-service-catalog",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 74,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Queries Coralogix Service Catalog APM entities through the cx CLI, covering entity types, schemas, entity lists, aggregated and timeseries metrics, and insights such as setup gaps and deployment regressions.",
+      "hotChange24h": 11,
+      "hotRank": 147,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds Coralogix APM entity and insight queries that the plugin's rules, change flow and watcher do not cover, beside its repository tasks."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-slos",
+      "kind": "skill",
+      "name": "cx-slos",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 77.83,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Lists, inspects and checks the health of Coralogix SLO definitions with the cx CLI, and creates, updates or deletes them from JSON files once a confirmation flag is given.",
+      "hotChange24h": 11,
+      "hotRank": 185,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds Coralogix SLO inspection and editing that the GitHub-focused capabilities do not cover, though its writes also need an explicit flag like owner-only steps."
+    },
+    {
+      "id": "gh.coralogix.cx-cli.skills.cx-telemetry-querying",
+      "kind": "skill",
+      "name": "cx-telemetry-querying",
+      "owner": "coralogix",
+      "repo": "cx-cli",
+      "score": 82.73,
+      "stars": 245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T21:47:08Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "cli",
+        "coralogix",
+        "dataprime",
+        "logs",
+        "metrics",
+        "observability",
+        "promql",
+        "rust"
+      ],
+      "summary": "Entry point for investigating telemetry data across logs, metrics, traces and RUM, routing each question to the right pillar and its reference files, using read-only Coralogix CLI discovery and queries.",
+      "hotChange24h": 11,
+      "hotRank": 150,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds querying of Coralogix observability data, which CedarLoom's session rules, change risk flow and GitHub tooling do not cover."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix",
@@ -436,8 +1229,8 @@
       "name": "cix",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 67.91,
-      "stars": 31,
+      "score": 67.95,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -467,13 +1260,13 @@
         "vector-search"
       ],
       "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -481,8 +1274,8 @@
       "name": "cix-workspace",
       "owner": "dvcdsys",
       "repo": "code-index",
-      "score": 63.51,
-      "stars": 31,
+      "score": 63.55,
+      "stars": 32,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -512,13 +1305,13 @@
         "vector-search"
       ],
       "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-academic-writing",
@@ -527,11 +1320,11 @@
       "owner": "first-fluke",
       "repo": "oh-my-agent",
       "score": 77.1,
-      "stars": 1512,
+      "stars": 1515,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T11:41:51Z",
+      "pushedAt": "2026-12-15T17:44:38Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -552,13 +1345,13 @@
         "slash-commands"
       ],
       "summary": "Drafts, revises and audits academic English prose against a rubric, evidence and citation requirements. It covers essays, reports, literature reviews and academic style audits.",
-      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a focused academic prose skill, while CedarLoom's audit capability covers repository instructions, docs and code rather than essay style."
     },
     {
       "id": "gh.first-fluke.oh-my-agent._2eagents.skills.oma-architecture",
@@ -567,11 +1360,11 @@
       "owner": "first-fluke",
       "repo": "oh-my-agent",
       "score": 70.14,
-      "stars": 1512,
+      "stars": 1515,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T11:41:51Z",
+      "pushedAt": "2026-12-15T17:44:38Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -592,13 +1385,13 @@
         "slash-commands"
       ],
       "summary": "Evaluates system boundaries and architectural tradeoffs, producing diagnoses, option comparisons, ADRs and optional structural diagrams for design reviews and architecture decisions.",
-      "fitReason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds architecture decision methods and ADR output that CedarLoom does not cover, beside its audit and build workflow."
     },
     {
       "id": "gh.googleworkspace.cli.skills.gws-calendar-agenda",
@@ -606,12 +1399,12 @@
       "name": "gws-calendar-agenda",
       "owner": "googleworkspace",
       "repo": "cli",
-      "score": 73.8,
-      "stars": 32773,
+      "score": 75.3,
+      "stars": 32788,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T01:12:50Z",
+      "pushedAt": "2026-12-15T16:08:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -633,13 +1426,13 @@
         "rust"
       ],
       "summary": "Lists upcoming events from all Google Calendar calendars for today, tomorrow, this week or a set number of days. It is read-only and can filter by calendar or timezone.",
-      "fitReason": "Adds a read-only calendar lookup that none of the plugin's workflow, repository or session capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a read-only calendar lookup that none of the plugin's workflow, repository or session capabilities provide."
     },
     {
       "id": "gh.googleworkspace.cli.skills.gws-calendar-insert",
@@ -647,12 +1440,12 @@
       "name": "gws-calendar-insert",
       "owner": "googleworkspace",
       "repo": "cli",
-      "score": 73.75,
-      "stars": 32773,
+      "score": 75.25,
+      "stars": 32788,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T01:12:50Z",
+      "pushedAt": "2026-12-15T16:08:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -674,13 +1467,13 @@
         "rust"
       ],
       "summary": "Creates a new Google Calendar event with a title, start and end time, and optional location, attendees and Meet link.",
-      "fitReason": "Adds a Google Calendar event creation command for the gws command line tool, which CedarLoom does not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a Google Calendar event creation command for the gws command line tool, which CedarLoom does not provide."
     },
     {
       "id": "gh.googleworkspace.cli.skills.gws-docs-write",
@@ -688,12 +1481,12 @@
       "name": "gws-docs-write",
       "owner": "googleworkspace",
       "repo": "cli",
-      "score": 73.82,
-      "stars": 32773,
+      "score": 75.32,
+      "stars": 32788,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T01:12:50Z",
+      "pushedAt": "2026-12-15T16:08:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -715,13 +1508,13 @@
         "rust"
       ],
       "summary": "Appends plain text to the end of a Google Docs document using the gws command line tool.",
-      "fitReason": "It adds a Google Docs write command that CedarLoom does not cover, and it shares no capability with the session rules, review flow or GitHub tooling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a Google Docs write command that CedarLoom does not cover, and it shares no capability with the session rules, review flow or GitHub tooling."
     },
     {
       "id": "gh.googleworkspace.cli.skills.gws-gmail-forward",
@@ -729,12 +1522,12 @@
       "name": "gws-gmail-forward",
       "owner": "googleworkspace",
       "repo": "cli",
-      "score": 73.31,
-      "stars": 32773,
+      "score": 74.81,
+      "stars": 32788,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T01:12:50Z",
+      "pushedAt": "2026-12-15T16:08:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -756,13 +1549,13 @@
         "rust"
       ],
       "summary": "Forwards a Gmail message to new recipients through the gws command line tool, with options for CC, BCC, a note, extra attachments and saving as a draft.",
-      "fitReason": "Adds Gmail forwarding to the Google Workspace CLI, a area CedarLoom does not cover, since CedarLoom handles GitHub repositories, pull requests and agent workflows.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds Gmail forwarding to the Google Workspace CLI, a area CedarLoom does not cover, since CedarLoom handles GitHub repositories, pull requests and agent workflows."
     },
     {
       "id": "gh.googleworkspace.cli.skills.gws-gmail-read",
@@ -770,12 +1563,12 @@
       "name": "gws-gmail-read",
       "owner": "googleworkspace",
       "repo": "cli",
-      "score": 73.56,
-      "stars": 32773,
+      "score": 75.06,
+      "stars": 32788,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T01:12:50Z",
+      "pushedAt": "2026-12-15T16:08:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -797,13 +1590,13 @@
         "rust"
       ],
       "summary": "Reads one Gmail message by its ID and returns its body as plain text or JSON, optionally with the From, To, Subject and Date headers.",
-      "fitReason": "Adds a single-message Gmail read command for Google Workspace mail, which none of the plugin's capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a single-message Gmail read command for Google Workspace mail, which none of the plugin's capabilities cover."
     },
     {
       "id": "gh.googleworkspace.cli.skills.gws-gmail-triage",
@@ -811,12 +1604,12 @@
       "name": "gws-gmail-triage",
       "owner": "googleworkspace",
       "repo": "cli",
-      "score": 73.73,
-      "stars": 32773,
+      "score": 75.23,
+      "stars": 32788,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T01:12:50Z",
+      "pushedAt": "2026-12-15T16:08:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -838,13 +1631,13 @@
         "rust"
       ],
       "summary": "Shows a read-only summary of unread Gmail messages, listing sender, subject and date, with optional limits, search queries and label names. It is a command-line helper for a Google Workspace inbox.",
-      "fitReason": "Adds a Gmail inbox reader for Google Workspace, which none of the CedarLoom capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a Gmail inbox reader for Google Workspace, which none of the CedarLoom capabilities cover."
     },
     {
       "id": "gh.iannuttall.seo.skills.seo",
@@ -852,12 +1645,12 @@
       "name": "seo",
       "owner": "iannuttall",
       "repo": "seo",
-      "score": 73.04,
-      "stars": 689,
+      "score": 73.08,
+      "stars": 688,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T15:48:27Z",
+      "pushedAt": "2026-12-15T22:01:58Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -873,14 +1666,14 @@
         "typescript"
       ],
       "summary": "Runs SEO and AI search work for a site by reading its Search Console, analytics and keyword data through an MCP server and CLI. It picks the next step in the loop and checks live pages before marking changes fixed.",
-      "installs24h": 1327,
-      "fitReason": "It adds search data reading, page checks and keyword research that CedarLoom does not cover, while its saved issue list loosely resembles the maintenance passes.",
+      "installs24h": 1349,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds search data reading, page checks and keyword research that CedarLoom does not cover, while its saved issue list loosely resembles the maintenance passes."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
@@ -911,13 +1704,13 @@
         "tui"
       ],
       "summary": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
-      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-fix",
@@ -948,13 +1741,13 @@
         "tui"
       ],
       "summary": "Previews and then applies repairs to broken frontmatter in your own user, project and Codex skill files, and can prune broken symlinks, empty skill folders and orphaned skill copies after asking for confirmation.",
-      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders."
     },
     {
       "id": "gh.manavarya09.design-extract.skills.extract-design",
@@ -963,7 +1756,7 @@
       "owner": "Manavarya09",
       "repo": "design-extract",
       "score": 86.01,
-      "stars": 5322,
+      "stars": 5330,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -993,13 +1786,13 @@
         "web-scraping"
       ],
       "summary": "Extracts the design language of any website URL into eight output files, including design tokens, Tailwind and shadcn themes, and a Figma variables file, plus a WCAG accessibility score.",
-      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.modem-dev.hunk._2eagents.skills.hunk-review",
@@ -1008,11 +1801,11 @@
       "owner": "modem-dev",
       "repo": "hunk",
       "score": 74.74,
-      "stars": 10029,
+      "stars": 10047,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T17:00:33Z",
+      "pushedAt": "2026-12-14T23:31:34Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -1028,13 +1821,13 @@
         "tui"
       ],
       "summary": "Drives a live Hunk terminal diff review session through its CLI, covering focus, file and line navigation, reloads, inline comments and attention marks on character ranges. Its full instructions are loaded from the installed Hunk CLI.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-analysis-optimization",
@@ -1042,12 +1835,12 @@
       "name": "rea-analysis-optimization",
       "owner": "morluto",
       "repo": "rea",
-      "score": 79.81,
-      "stars": 499361,
+      "score": 79.84,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1073,13 +1866,15 @@
         "typescript"
       ],
       "summary": "Guides measured optimization of reverse engineering analysis providers and shared workflows for agent context, latency, CPU and memory while keeping results correct. Each change needs a concrete cost source and a before and after comparison of the real task.",
-      "fitReason": "Adds a performance workflow for analysis providers that CedarLoom does not cover, beside its audit and maintenance passes.",
+      "hotChange24h": 4,
+      "hotRank": 430,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a performance workflow for analysis providers that CedarLoom does not cover, beside its audit and maintenance passes."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-artifact-format",
@@ -1087,12 +1882,12 @@
       "name": "rea-artifact-format",
       "owner": "morluto",
       "repo": "rea",
-      "score": 67.85,
-      "stars": 499361,
+      "score": 68,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1118,13 +1913,15 @@
         "typescript"
       ],
       "summary": "Guides contributors in adding or changing a file format that the artifact inspector recognizes and the extractor unpacks, such as firmware images or compiled program containers. It does not cover provider-backed native analysis.",
-      "fitReason": "It adds a format guide for reverse engineering tooling beside the audit and maintenance passes, sharing only the habit of bounded and reported changes.",
+      "hotChange24h": 4,
+      "hotRank": 426,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a format guide for reverse engineering tooling beside the audit and maintenance passes, sharing only the habit of bounded and reported changes."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-bug-fix",
@@ -1132,12 +1929,12 @@
       "name": "rea-bug-fix",
       "owner": "morluto",
       "repo": "rea",
-      "score": 79.26,
-      "stars": 499361,
+      "score": 79.35,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1163,13 +1960,15 @@
         "typescript"
       ],
       "summary": "Fixes a reproduced REA defect at the boundary that produces the wrong fact, then removes the copies the fix makes redundant, with an independent regression test written first.",
-      "fitReason": "Shares the build, review and fix flow by setting how a defect is traced, tested and reported, and adds a sibling search and removal of superseded code.",
+      "hotChange24h": 4,
+      "hotRank": 427,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the build, review and fix flow by setting how a defect is traced, tested and reported, and adds a sibling search and removal of superseded code."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-changelog-update",
@@ -1178,11 +1977,11 @@
       "owner": "morluto",
       "repo": "rea",
       "score": 82.09,
-      "stars": 499361,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1208,13 +2007,15 @@
         "typescript"
       ],
       "summary": "Prepares REA release changelogs and GitHub release notes from Git history, crediting contributors and syncing the notes with a Release Please pull request.",
-      "fitReason": "It adds a release notes workflow with contributor credit rules that the listed capabilities do not cover, while they cover reading upstream changelogs and setting up release files.",
+      "hotChange24h": 4,
+      "hotRank": 422,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a release notes workflow with contributor credit rules that the listed capabilities do not cover, while they cover reading upstream changelogs and setting up release files."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.rea-ci-tests-audit",
@@ -1223,11 +2024,11 @@
       "owner": "morluto",
       "repo": "rea",
       "score": 77.05,
-      "stars": 499361,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1253,13 +2054,62 @@
         "typescript"
       ],
       "summary": "Audits CI workflows and test suites for missed regressions, stale fixtures, false passes and runtime cost, then proposes or applies scoped fixes.",
-      "fitReason": "It shares CedarLoom's audit of code and tests and its build and fix flow, but adds a CI-focused method for proving failures and measuring speed.",
+      "hotChange24h": 4,
+      "hotRank": 429,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares CedarLoom's audit of code and tests and its build and fix flow, but adds a CI-focused method for proving failures and measuring speed."
+    },
+    {
+      "id": "gh.morluto.rea._2eagents.skills.rea-tool-design",
+      "kind": "skill",
+      "name": "rea-tool-design",
+      "owner": "morluto",
+      "repo": "rea",
+      "score": 71.14,
+      "stars": 500491,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T22:06:24Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli",
+        "cpp",
+        "dsh-plugin",
+        "html",
+        "java",
+        "javascript",
+        "linux",
+        "mcp",
+        "nodejs",
+        "python",
+        "rea",
+        "react",
+        "rust",
+        "security",
+        "touhou",
+        "typescript"
+      ],
+      "summary": "Guides audits, designs and changes to REA investigation tool contracts, provider capabilities and Evidence semantics, using live workflow checks, recovery rules, pagination limits and wording trials.",
+      "hotChange24h": 4,
+      "hotRank": 423,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a domain skill for designing reverse engineering tool contracts, beside the plugin's own review, pull request and maintenance capabilities."
     },
     {
       "id": "gh.morluto.rea._2eagents.skills.reverse-engineer-anything",
@@ -1268,11 +2118,11 @@
       "owner": "morluto",
       "repo": "rea",
       "score": 62.91,
-      "stars": 499361,
+      "stars": 500491,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:19:13Z",
+      "pushedAt": "2026-12-15T22:06:24Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -1297,14 +2147,14 @@
         "touhou",
         "typescript"
       ],
-      "summary": "This skill provides tools for reverse engineering native, managed, and web applications by analyzing binaries, packages, and runtime evidence.",
-      "fitReason": "It extends the agent capabilities to inspect compiled or obfuscated code and artifacts that lie outside the standard source code.",
+      "summary": "Reverse engineers native, managed, Electron and JavaScript, packaged, firmware and browser targets with the REA tool, and builds agent environments of web applications and Linux desktop apps. Use it when a claim needs shipped binaries or runtime evidence rather than source code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds binary, firmware and decompilation analysis that the listed capabilities do not cover, though it shares the agent-rule and repository tooling context."
     },
     {
       "id": "gh.noluyorabi.claude-code-recap.skills.recap",
@@ -1343,13 +2193,13 @@
         "terminal"
       ],
       "summary": "Lists recent Claude Code sessions across all projects with project path, summary, stopping point, branch, model and a resume command. It can search sessions, flag uncommitted or unpushed work and reopen a set of sessions in new terminal tabs.",
-      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Helps re-enter past sessions after a reboot, which CedarLoom does not offer, though it touches on session tracking and git status."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.defuddle",
@@ -1358,7 +2208,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 78.84,
-      "stars": 58803,
+      "stars": 58930,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1388,13 +2238,13 @@
         "skills"
       ],
       "summary": "Extracts clean Markdown from web pages using the Defuddle CLI, removing navigation, ads and other clutter. It also reads page metadata and can save the output to a file.",
-      "fitReason": "Shares the skill-based, instruction-driven nature of the CedarLoom plugin but adds only web content extraction, a capability outside the listed working rules and repository tooling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the skill-based, instruction-driven nature of the CedarLoom plugin but adds only web content extraction, a capability outside the listed working rules and repository tooling."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.json-canvas",
@@ -1403,7 +2253,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 88.78,
-      "stars": 58803,
+      "stars": 58930,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1433,14 +2283,14 @@
         "skills"
       ],
       "summary": "Creates and edits JSON Canvas files with nodes, edges, groups and colors, following steps that check unique IDs and valid edge references.",
-      "installs": 83759,
-      "fitReason": "Adds a skill for writing Obsidian JSON Canvas files, a format none of the other capabilities cover.",
+      "installs": 83974,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a skill for writing Obsidian JSON Canvas files, a format none of the other capabilities cover."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.knap",
@@ -1449,7 +2299,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 84.4,
-      "stars": 58803,
+      "stars": 58930,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1478,14 +2328,14 @@
         "opencode",
         "skills"
       ],
-      "summary": "This tool processes structured data such as JSON or CSV files into formatted Markdown documents using templates.",
-      "fitReason": "It provides a mechanism to generate documentation or notes from external data sources while supporting batch operations and pipeline workflows.",
+      "summary": "This skill teaches the agent to render Markdown notes from templates and JSON or CSV data with the Knap command line tool, including batch output and piping Defuddle web page extracts into a note.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds template rendering and batch note generation, which the working rules, review flow and repository setup capabilities do not cover."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-push",
@@ -1514,13 +2364,13 @@
         "mermaid"
       ],
       "summary": "Pushes omm architecture docs to the oh-my-mermaid cloud service after checking login and project link, then reports the result. Use it when asked to push or share architecture docs.",
-      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-scan",
@@ -1549,13 +2399,13 @@
         "mermaid"
       ],
       "summary": "Scans a codebase and writes architecture diagrams and element notes into an omm documentation folder, recursing into subcomponents that have their own structure.",
-      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features."
     },
     {
       "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-ai-connector-instructions",
@@ -1568,7 +2418,7 @@
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:29:20Z",
+      "pushedAt": "2026-12-15T16:18:36Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1585,13 +2435,13 @@
         "suitecloud-sdk"
       ],
       "summary": "The skill sets the order for choosing NetSuite report, saved search, record and SuiteQL tools in an AI session connected through the MCP Connector. It also gives number and link formats for replies, NetSuite accounting notes and a SuiteQL guard list.",
-      "fitReason": "It adds NetSuite tool order, output formats and accounting rules, which the session rules do not cover, though it also loads its rules into context at session start.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds NetSuite tool order, output formats and accounting rules, which the session rules do not cover, though it also loads its rules into context at session start."
     },
     {
       "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-owasp-secure-coding",
@@ -1599,12 +2449,12 @@
       "name": "netsuite-owasp-secure-coding",
       "owner": "oracle",
       "repo": "netsuite-suitecloud-sdk",
-      "score": 39.65,
+      "score": 39.67,
       "stars": 393,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T21:29:20Z",
+      "pushedAt": "2026-12-15T16:18:36Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -1621,13 +2471,13 @@
         "suitecloud-sdk"
       ],
       "summary": "Provides OWASP secure coding guidance for JavaScript and SuiteScript, with code templates for injection, output encoding, CSP headers, file handling and API hardening. Includes a catalog of 48 security pitfalls with bad and good code examples.",
-      "fitReason": "Adds a security coding reference and review checklist for code work, beside the risk classes and review flow the plugin already runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a security coding reference and review checklist for code work, beside the risk classes and review flow the plugin already runs."
     },
     {
       "id": "gh.qingyuna.answer-me-with-html.skills.answer-me-with-html",
@@ -1636,11 +2486,11 @@
       "owner": "QingYunA",
       "repo": "answer-me-with-html",
       "score": 89.81,
-      "stars": 6962,
+      "stars": 6977,
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T12:15:06Z",
+      "pushedAt": "2026-12-15T02:08:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1673,11 +2523,11 @@
       "owner": "schpet",
       "repo": "linear-cli",
       "score": 70.85,
-      "stars": 1084,
+      "stars": 1088,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-12T01:22:45Z",
+      "pushedAt": "2026-12-15T01:43:32Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -1686,13 +2536,13 @@
         "linearapp"
       ],
       "summary": "Gives the agent a guide to Linear through the linear command line tool, covering issues, comments, projects, cycles, documents, labels and the GraphQL API. It first loads the guide that the installed CLI prints.",
-      "fitReason": "It adds Linear issue access, which the Directory's own capabilities do not cover, so it works beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds Linear issue access, which the Directory's own capabilities do not cover, so it works beside them."
     },
     {
       "id": "gh.scrapegraphai.just-scrape.skills.just-scrape",
@@ -1732,13 +2582,13 @@
       ],
       "summary": "Lets Claude search the web, scrape pages into markdown, HTML or screenshots, extract structured JSON from a prompt, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
       "installs": 245017,
-      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key."
     },
     {
       "id": "gh.superdesigndev.treg.skills.doomscroll",
@@ -1747,11 +2597,11 @@
       "owner": "superdesigndev",
       "repo": "treg",
       "score": 78.43,
-      "stars": 10905,
+      "stars": 10960,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:44Z",
+      "pushedAt": "2026-12-15T20:51:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1768,13 +2618,52 @@
         "secrets"
       ],
       "summary": "Scrolls X, TikTok, YouTube, Reddit, Hacker News and Product Hunt for a topic over a recent window, merges and ranks the new posts, and returns them grouped into stories with links and the run cost.",
-      "fitReason": "Gathers and ranks social media posts through the treg tools for a topic, which none of the listed Directory capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Gathers and ranks social media posts through the treg tools for a topic, which none of the listed Directory capabilities cover."
+    },
+    {
+      "id": "gh.vercel-labs.agent-desktop.skills.agent-desktop",
+      "kind": "skill",
+      "name": "agent-desktop",
+      "owner": "vercel-labs",
+      "repo": "agent-desktop",
+      "score": 89.35,
+      "stars": 29078,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-15T19:53:31Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "accessibility",
+        "accessibility-api",
+        "ai-agents",
+        "automation",
+        "cli",
+        "computer-use",
+        "computer-use-agent",
+        "computer-use-agents",
+        "desktop-automation",
+        "macos",
+        "mcp",
+        "rust"
+      ],
+      "summary": "Desktop GUI automation skill that drives apps on macOS, Windows and Linux through native accessibility trees via the agent-desktop CLI, running headless by default and observing, acting on and verifying controls.",
+      "hotChange24h": 10,
+      "hotRank": 200,
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds desktop app control that CedarLoom lacks, with headless-by-default limits and per-step checks that sit beside its session and change rules."
     },
     {
       "id": "gh.wuyoscar.gpt-image2-skill.skills.get-prompt-from-image",
@@ -1782,12 +2671,12 @@
       "name": "get-prompt-from-image",
       "owner": "wuyoscar",
       "repo": "GPT-Image2-Skill",
-      "score": 66.52,
-      "stars": 6347,
+      "score": 66.59,
+      "stars": 6353,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:13:27Z",
+      "pushedAt": "2026-12-15T13:44:28Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1808,14 +2697,14 @@
         "research-figures",
         "text-to-image"
       ],
-      "summary": "This skill analyzes reference images to generate prompts for AI image generators by capturing style, composition, and subject details.",
-      "fitReason": "It provides image interpretation and prompt engineering capabilities that add support for visual generation tasks to the agent.",
+      "summary": "Extracts image generation prompts from reference images to recreate a picture, borrow its style or layout for a new subject, or refine a prompt by comparing a generated result with its reference.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds prompt writing for image generation, which none of the plugin's workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.wuyoscar.gpt-image2-skill.skills.gpt-image",
@@ -1823,12 +2712,12 @@
       "name": "gpt-image",
       "owner": "wuyoscar",
       "repo": "GPT-Image2-Skill",
-      "score": 71.63,
-      "stars": 6347,
+      "score": 71.67,
+      "stars": 6353,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T02:13:27Z",
+      "pushedAt": "2026-12-15T13:44:28Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -1849,14 +2738,14 @@
         "research-figures",
         "text-to-image"
       ],
-      "summary": "Gpt-image is a skill that generates and edits images using OpenAI or OpenRouter models through a command line interface.",
-      "fitReason": "This item adds capabilities for visual asset creation and animation that extend standard agentic workflows.",
+      "summary": "Finds a gallery style and generates or edits images through the GPT Image CLI or OpenRouter models, covering posters, reference edits, GIFs, sprite sheets and SVG icons.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds image generation and a prompt gallery beside the plugin's session, review and repository capabilities, sharing only the agent skill format."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser._2eclaude.skills.verify",
@@ -1865,11 +2754,11 @@
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
       "score": 72.6,
-      "stars": 5394,
+      "stars": 5400,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:01:17Z",
+      "pushedAt": "2026-12-15T21:55:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1885,13 +2774,13 @@
         "web"
       ],
       "summary": "Drives an engine app headlessly in a pseudo terminal, records every frame as a video, and builds a summary page with a timeline and checks.",
-      "fitReason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover."
     }
   ]
 }

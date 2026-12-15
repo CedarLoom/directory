@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dboeckli.ai-agent-skills._2eagents.skills.project-references",
   "name": "project-references",
   "links": {
@@ -79,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -221,7 +221,7 @@
     "sourceHash": "fbe90c26322809d05b9cf091e04d10bed85d5947cd5000e892c34f6e5b4b1ecc",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "74bdad45848ddb6a61b69e27f2378781fd62c163085229646b6e0509417dec71",
   "kind": "skill",
@@ -372,24 +372,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:02:12.369Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.582Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain instructions without role-play or step-by-step crutches. However it leans on bold emphasis and repeated Never, Do not and Always phrasing that current models do not need."
+        "reason": "The text leans on bold emphasis and repeated absolute wording such as Always, Never and Do not. Current models do not need this forceful phrasing."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Core rules on read-only reference repos and sync-only-on-request agree across sections. Some inconsistencies remain, such as the description asking to look up proactively while Step 2 asks the user first, and garbled script usage lines."
+        "reason": "Several script usage lines are malformed with unclosed brackets and stray parentheses. The guidance to always cite and invoke proactively also sits somewhat awkwardly beside the rule to ask the user before searching."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The skill repeats script usage across Steps, Scripts, and Examples, and carries long script documentation inline. The bulk of script detail could move to a separate reference file."
+        "reason": "The steps, workflows and when to suggest sections repeat the same advice about asking the user and avoiding broad scans. The long script option documentation and four examples could move to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like Helm charts, Docker Compose, and CI setup that match real tasks. It adds the user's own repo family, cited-source convention, and trigger overview script that an agent would not apply on its own."
+        "reason": "The description names concrete triggers such as Helm charts, Compose files and cron overviews. The skill supplies local paths and scripts that an agent would not know, adding a procedure beyond general practice."
       }
     }
   }

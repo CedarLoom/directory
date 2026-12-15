@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.setup-pstack",
   "name": "setup-pstack",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-20",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -74,25 +74,24 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It manages model selection and configuration files for Claude Code and other harnesses to control agent behavior across various engineering roles."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 83.41,
+    "total": 83.53,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -217,15 +216,13 @@
     "github",
     "skills-sh"
   ],
-  "summary": {
-    "text": "Setup-pstack lets users assign specific AI models to different agent roles and adjust the reasoning budget for their tasks.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
-    "sourceHash": "b6a252b27def6c8357d58907991771df8da0e4bb67247d184a5e83c00ce00b75",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "b6a252b27def6c8357d58907991771df8da0e4bb67247d184a5e83c00ce00b75"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "936d7670d69a77975ba9eaaa6f188109b7f5714bf5210c1ba45c63cf2182c582",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,55 +260,29 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/setup-pstack",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the text clearly defines the use cases for setting up and updating model choices for specific roles and budgets."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "it provides a structured procedure for detecting models, loading current states, applying budgets, and writing configuration files."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes a clear example of the final configuration file format and shows how roles are mapped to models."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it explains constraints like role-specific model availability and the impact of the budget ladder on model effort tokens."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it requests only the necessary access to read and write configuration files and use structured question tools."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:39.377Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The steps are plain and avoid shouting, but much of the text is migration logic for past model generations such as grok and old gemini defaults. That legacy handling is the kind of dated habit the criterion targets."
+        "reason": "The skill is mostly free of shouting and role-play preambles. It still carries long migration logic for past model generations and older setups, which is a dated habit."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Most rules agree, but the text says most defaults sit at xhigh while many listed defaults are at high. It also calls Fable its own family while treating Fable and Opus as one vendor, which a reader could find confusing."
+        "reason": "Most rules agree with each other. The note that most defaults sit at xhigh conflicts with the written rule, which lists several roles at high, blurring their targets."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long, with detailed migration rules for retired roles and old slugs that would fit better in a separate reference file. Much of it is only needed on re-runs, not every time the skill loads."
+        "reason": "Much of the text is migration logic for retired defaults and old setups, plus a full rule template and offers for other skills. Much of it could live in a separate file read only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as the setup command and pstack budget, which a user task would match. It supplies pstack-specific configuration steps and mappings that an agent would not know without it."
+        "reason": "The description names concrete trigger phrases such as the setup command and pstack budget. It adds a pstack specific procedure for detecting models and writing a per-role rule that a generic agent would not know."
       }
     }
   }

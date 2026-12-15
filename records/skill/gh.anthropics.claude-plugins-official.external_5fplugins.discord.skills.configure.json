@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.discord.skills.configure",
   "name": "configure",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-03-20",
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 75.62,
     "parts": [
@@ -179,7 +179,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -188,7 +188,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -215,8 +215,8 @@
     "sourceHash": "d031d54e3fd94f7eba8da82d06a9ac0c9bb5bfb510d264b0b536006e834795f3",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "instructionHash": "1b547420a5aa7f2b5b12964d3367325a0b67064f6dc37e85df3bef267ad09705",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,7 +281,7 @@
   "copyFrom": {
     "repository": "anthropics/claude-plugins-official",
     "path": "external_plugins/discord/skills/configure",
-    "commit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "commit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "flagLines": [],
   "review": {
@@ -312,24 +312,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:45.705Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.525Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The skill leans on emphatic framing such as bold always, repeated Never and Don't skip directives that current models do not need. Its procedural steps are otherwise written in a plain way."
+        "reason": "The skill is written for current models with no role-play or step-by-step crutches. It still leans on repeated always and never directives and insistent pushing that modern models do not need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The token step asks for a permission change, but the allowed-tools list only grants ls and mkdir and no shell permission change. The always push toward lockdown rule also sits awkwardly against the setup-focused description."
+        "answer": "yes",
+        "reason": "The steps, state branches and description agree with each other. Only minor overlap appears in how the status reading is described."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most content is procedural and needed for the dispatch flow. The lockdown dialogue scripts and repeated policy framing add length that could be trimmed."
+        "reason": "The lockdown guidance repeats itself across several rules and scripted lines. The long per-state dialogue could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases like pasting a bot token or asking who can reach me. The skill adds specific state file locations, the pairing flow and reload behaviour that the agent would not otherwise know."
+        "reason": "The description lists concrete phrases a user would type, such as pasting a bot token or asking how to set this up. It adds Discord specific token storage and pairing steps an agent would not know otherwise."
       }
     }
   }

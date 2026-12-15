@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.benchmark-checklist",
   "name": "benchmark-checklist",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 19000,
+    "installs": 20000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a set of analytical steps for validating performance claims and identifies logical pitfalls not covered by current automation capabilities."
+    "reason": "It adds a performance measurement check that the working rules and review flow do not cover, though it shares their habit of checking a claim before acting on it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.46,
+    "total": 80.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.9,
+        "points": 6.97,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -202,7 +202,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Benchmark-checklist provides a structured process to evaluate performance measurements for accuracy and relevance.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Gives a checklist of seven questions for judging a performance measurement, covering the limiting factor, tuning, arithmetic limits, errors, repeatability, relevance and whether the timed work actually ran, before a speedup or regression is reported.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "e1e4c1c0732d66bed0d315f01ba6a1582cd7c68dac3c3f3b26e8796c38992f1d",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "0762a9d09d4eb68370d0db5a85434fdf51c0a0e7e532480602d748266af7d2d1",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/benchmark-checklist",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use this when running benchmarks or reporting speedups and regressions."
+        "reason": "It states that it applies when running a benchmark or reporting a measured speedup or regression, and when a quick ballpark needs only one run."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear numbered list of questions and actions to take before and during measurement."
+        "reason": "It gives a before-run list and seven numbered questions, followed by steps for reporting the verdict and the numbers."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes an example of a report format to ensure clarity and consistency in findings."
+        "reason": "It gives a sample claim to write down, a sample report line with median, range and limiter, and a worked limit calculation."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes when a single run is sufficient and when more rigorous statistical methods are required."
+        "answer": "partly",
+        "reason": "It names when a result is inconclusive and when one run is enough, but it does not cover workloads where the checks cannot be run."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires no external tool access, only observation of existing processes and logs."
+        "reason": "It names only measurement and profiling commands that the task needs and declares no tool grant of its own."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:27.749Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill gives plain procedural guidance with no capitals, threats, role-play preamble, or step-by-step crutches. It does not depend on limits of past model generations."
+        "reason": "Written in plain procedural prose with no capitalised commands, repeated MUST or NEVER, role-play preamble or workarounds for old model weaknesses. It names no past model generations."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The ballpark exception, the report rules and the inconclusive rules agree with each other and with the description. Nothing contradicts the checklist questions."
+        "reason": "The rules on ballpark runs, untuned sides and inconclusive verdicts agree with each other and with the description. The run count and sampling advice line up across sections."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "Each of the seven questions and the report rules targets a specific measurement failure. The inline examples are short and the content is not repeated."
+        "answer": "partly",
+        "reason": "Questions 4 and 7 are restated in several places and the report section repeats verdict guidance. Most of the remaining text is dense and specific to benchmarking."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as running a benchmark or reporting a measured speedup or regression. The checklist adds specific arithmetic bounds and verification steps an agent would not apply by default."
+        "reason": "The description names the trigger of running a benchmark or reporting a speedup in plain words. The questions add limit arithmetic and error and reality checks that an agent would not reliably apply unprompted."
       }
     }
   }

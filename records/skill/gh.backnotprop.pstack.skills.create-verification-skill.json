@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.create-verification-skill",
   "name": "create-verification-skill",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a framework for creating project-specific testing capabilities that define user-path validation and evidence gathering."
+    "reason": "Adds a per-project skill generator and feature map, while the CedarLoom setup and maintenance capabilities cover agent instructions, checks and upkeep of a repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 80.49,
+    "total": 80.61,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill generates a local automation agent configuration that defines how to launch, interact with, and verify the behavior of a software project.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Generates a project-local skill that launches an app, checks it is ready, drives a feature the way a user would and saves evidence, for any language or platform. It also writes a feature map and runs the new skill once to prove it works.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "e652c3a37d907909d0f8378c65e1e395273166b6b84d9c5180d0dbe0f2d748f8",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "c10907b977612fb0aac4fdf4e5ac53e7532076b50880863a2e0c81066cd1fdab",
   "kind": "skill",
   "frontmatterFields": [
@@ -275,55 +275,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/create-verification-skill",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text describes specific triggers and scenarios where the skill is needed for proving behavior in projects without scripted testing."
+        "reason": "The description and section 1 name the trigger phrases and the cases where a project has no scripted way to prove behavior."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text provides a detailed five-step process covering observation, generation, mapping, testing, and maintenance."
+        "reason": "Sections 1 to 5 give an ordered procedure from interview through generation, feature mapping, a test run and maintenance."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "the text mentions specific file structures, section headers, and references to example maps to guide the user."
+        "answer": "partly",
+        "reason": "It points to a feature-map example folder rather than showing worked examples inline."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it notes risks such as broken base code, side effects of dry runs, and the requirement to keep proof evidence after cleanup."
+        "reason": "It names limits such as refusing to double-drive shared instances, unverified stand-in steps and the rule that cleanup keeps evidence."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it focuses on generating local files and scripts without requesting excessive external permissions or tool access."
+        "answer": "partly",
+        "reason": "It needs to launch apps, run harnesses, write files and kill processes, which is broad but tied to the verification task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:36.402Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The instructions are written as plain procedure without shouting, role-play preambles or step-by-step crutches. Its few firm rules are stated once and explained."
+        "reason": "Plain imperative wording with few capitals and no role-play or model-generation references. The Never phrasing that appears is tied to concrete hazards rather than used as shouting."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The CLI launch rule, the one-feature proof step and the cleanup-keeps-evidence rule agree with each other and with the description."
+        "reason": "The launch, doctor, evidence and cleanup rules agree with each other and with the description. The fix-first rule and the scaffolding exception are stated so they do not conflict."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "Every section serves the generator's job. The feature-map example is already pushed out to a separate reference folder."
+        "reason": "Most sections carry concrete steps, and long feature material is moved to a separate folder of files. The main body is dense but has little filler or repetition."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names the trigger phrases and the no-harness situation, so a matching task would reach for it. It adds specific proof standards and isolation rules beyond general testing advice."
+        "reason": "The description lists concrete triggers such as the slash command and a repo with no scripted check. The body adds procedure an agent would not apply by default, such as isolation checks and side effect evidence."
       }
     }
   }

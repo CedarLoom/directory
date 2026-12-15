@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-test",
   "name": "convex-test",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for unit testing Convex specific logic which is not included in the core plugin capabilities."
+    "reason": "It adds test generation for Convex apps, while CedarLoom covers repository checks and a general review flow for changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 60.5,
+    "total": 60.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 12.5,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill generates tests for Convex functions using the in-memory backend and Vitest.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Generates convex-test and vitest tests for Convex functions, running them against an in-memory backend to check arguments, return values, auth paths, indexes and scheduled functions.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "a888e8d06d623fa3bbe4c09afe1d950091962b60413b4230229ce303a0c4e218",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "6fce4abc3717e660b290ce57a2579bc82e2e17b0d6fddb831786a067f19943df",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-test",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -234,29 +259,26 @@
       "line": 6
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "The text specifies using the skill to test functions against an in-memory backend."
+        "reason": "The skill gives plain procedural steps without capitals, repeated MUST or NEVER, role-play or dated model workarounds. It reads as written for current models."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "The text provides a workflow covering installation, test writing, and test execution."
+        "reason": "The workflow steps and the rules agree with each other and with the description. Nothing conflicts."
       },
-      "examples": {
-        "answer": "no",
-        "reason": "The text does not provide concrete code examples for the test setup."
-      },
-      "limits": {
+      "earnsContext": {
         "answer": "yes",
-        "reason": "The text warns to keep tests deterministic and avoid live deployments or real network usage."
+        "reason": "The file is short and every line names a concrete step or rule. There is no filler, no long tables or examples."
       },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "The skill requires standard test library access which matches its testing task."
+      "distinctUse": {
+        "answer": "partly",
+        "reason": "The description names a clear task that a request would match. The body is mostly general testing practice, with only the convex-test specifics adding real value."
       }
     }
   }

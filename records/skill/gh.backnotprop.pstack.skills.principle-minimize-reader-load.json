@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-minimize-reader-load",
   "name": "principle-minimize-reader-load",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a focus on structural clarity and state management that improves code maintainability alongside general maintenance and auditing."
+    "reason": "It adds a code review principle about reader load, while CedarLoom's audits of code cover broader checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.53,
+    "total": 75.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -197,7 +197,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides heuristics for refactoring code to reduce the cognitive effort required for a developer to understand execution paths and data state changes.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "A principle skill for reviewing hard to trace code by counting layers and hidden state. It inlines pass-through wrappers and narrows mutable scope so a new reader can find where a value comes from.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "63484d18d5bca5d77e6b3d4d7b2238954911ee16aa44bef373c59055696ae71f",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "0b8ab28f407260825e3ed744379e07fcf37117d86bf289762d595d994f0bf869",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-minimize-reader-load",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly defines the conditions of hard to trace code and the reader load criteria."
+        "reason": "The description says it applies when reviewing or shaping code that is hard to trace."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It lists clear actions to collapse layers and shrink state scope."
+        "answer": "partly",
+        "reason": "It gives guidelines and a 30 second test, but no numbered procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It does not provide code snippets to illustrate the transformation process."
+        "reason": "It includes no examples of before and after code."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It uses a time based test for a new reader to identify its success threshold."
+        "answer": "no",
+        "reason": "It names no limits, exceptions or risks of collapsing layers or narrowing state."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It operates as a local principle and does not require any tool access."
+        "reason": "It needs only reading and editing code, and it asks for no tool access beyond that."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:17.622Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The text is plain, with no capitals, repeated MUST or NEVER, role-play, threats, or model-generation references. It states general design guidance directly."
+        "reason": "The text gives short principles without capitals, repeated MUST, role-play, or step-by-step crutches. It does not depend on limits of past model generations."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The bullets and the closing test point the same way, with no conflicting rules. The description matches the body's scope."
+        "answer": "partly",
+        "reason": "The rules mostly agree, but inlining one-caller wrappers can conflict with naming an invariant once at a boundary. The text does not say how to resolve that tension."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short and has no filler, repetition, or long reference material. Every line carries a distinct rule or test."
+        "reason": "The body is compact, with no filler, long reference material, or examples that would belong in a separate file. Each bullet carries a distinct rule."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description names a trigger, code that is hard to trace, but it is broad. The content is mostly general refactoring practice that an agent would likely apply anyway."
+        "reason": "The description names a clear trigger about code that is hard to trace. The rules are general software design advice that a capable agent would largely apply anyway."
       }
     }
   }

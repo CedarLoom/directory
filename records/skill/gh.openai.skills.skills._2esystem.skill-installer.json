@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.openai.skills.skills._2esystem.skill-installer",
   "name": "skill-installer",
   "links": {
@@ -52,7 +52,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 4200,
+    "installs": 4300,
     "testsShipped": false,
     "readMinutes": 21,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a mechanism to add new skills to the environment which is not handled by the core plugin capabilities."
+    "reason": "It installs Codex skills from GitHub rather than running CedarLoom's change classes, review flow or repository setup, so it sits beside those capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73.77,
+    "total": 73.8,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.91,
+        "points": 4.94,
         "max": 10
       },
       {
@@ -173,20 +173,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill manages the installation of additional capabilities by fetching them from specified repository paths or lists.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Lists and installs Codex skills from the curated openai skills collection or from another GitHub repo path, including private repos, into the local skills folder.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "3d715bc989317218bc7cc70a900f987776821c51b10d19a9f84bd4f35c2b1209",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "7cafe0ea891c7d1eb5975092f7fc7a5970581d59b5209692f95defc5530a3f99",
   "kind": "skill",
@@ -301,28 +326,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text specifies using it when a user asks to list skills or install them from a repository."
+        "reason": "It names three cases, listing skills, installing a curated skill and installing a skill from another repo, including private ones."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It outlines specific commands and procedures for listing, downloading and installing skills from GitHub."
+        "reason": "It gives the helper scripts to run for listing and installing, along with options for ref, destination and download method."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It provides multiple examples of command line usage for listing and installing skills."
+        "reason": "It includes sample commands for listing the experimental set and installing an experimental skill from the openai repo."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It mentions potential failure modes such as destination directory conflicts or network issues."
+        "reason": "It states that an existing skill folder is not overwritten, that preinstalled system skills are skipped and that auth errors trigger a git fallback."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs network access and may use an optional token for private repos, which goes beyond reading files, though this fits its installing task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.530Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "It clarifies that the skill needs network access to perform its functions and requests escalation accordingly."
+        "reason": "Written in plain imperative style without capitals, repeated MUST rules or role-play preambles. It shows no workarounds for model weaknesses that current models lack."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps and rules agree with each other and with the description. The overwrite fallback is an explicit exception rather than a conflict."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The script list repeats some details found in the behavior and notes sections. The listing template and option details could move to a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as listing skills and installing from a repo. It adds script usage and fallback behaviour that the agent would not know otherwise."
       }
     }
   }

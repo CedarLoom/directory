@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.limrun-inc.skills.skills.limrun-ios-simulator",
   "name": "limrun-ios-simulator",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T14:00:28Z",
+    "pushedAt": "2026-12-15T22:02:22Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.5.10",
-      "date": "2026-12-14"
+      "tag": "v0.5.13",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "headSha": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill extends automation to device manipulation and testing for applications already built using other tools."
+    "reason": "It adds device driving and test runs on a cloud simulator beside the build, review and pull request flow, which it does not replace."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -188,20 +188,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Limrun ios simulator allows coding agents to interact with applications running on cloud based iOS simulators.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Drives an app on a Limrun cloud iOS simulator, covering taps, typing, screenshots, video, logs, memory checks, network routing, camera mocks and permission grants after a build.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2ee38b8a7b1de3edb7fd308b80423a25e71a2285942faa8738485f8e779fe81b",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "02d426caabf4bfa9248e3222117a595b642e3db1",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "a47c86aa237d4ed051db84961d745fd818fba19b",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
     "files": [
@@ -663,32 +689,55 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-ios-simulator",
-    "commit": "02d426caabf4bfa9248e3222117a595b642e3db1"
+    "commit": "a47c86aa237d4ed051db84961d745fd818fba19b"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly lists user commands and scenarios where this skill is needed."
+        "reason": "The description lists concrete trigger phrases and states to use it after a build when the user wants to see or interact with the app."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "The documentation provides specific command sequences for setup, installation, and interaction."
+        "answer": "partly",
+        "reason": "It gives commands for creating, attaching, installing and syncing, but no single ordered procedure for a full test run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code blocks demonstrating CLI commands for device creation and app syncing."
+        "reason": "It includes bash examples for creating a simulator, installing by asset name and listing instances."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "The text warns against using local tools and advises on handling CLI errors or feedback."
+        "answer": "partly",
+        "reason": "It names its build-agnostic scope and says never to use local Xcode, but it lists no explicit risks or failure limits."
       },
       "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access to the lim CLI and broad device actions such as keychain wipes and asset grants, which is wide for a driving task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.581Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models with few dated habits. It still uses an all caps EVERY and several hard Never and always rules that current models need less of."
+      },
+      "consistent": {
         "answer": "yes",
-        "reason": "The skill limits its scope to simulator control and does not request extra permissions."
+        "reason": "No clear contradictions appear between steps, rules or the description. The build-agnostic framing matches the cross-references to the build skills."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the text repeats itself, such as the Console URL advice and the Gotchas that restate earlier sections. Long preview and persistence sections could sit in a separate file read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names many concrete tasks and phrases a user would say. The body gives Limrun-specific procedures such as instance targeting and accessibility selectors that an agent would not know without it."
       }
     }
   }

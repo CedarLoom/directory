@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.sandbox-next",
   "name": "sandbox-next",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-10-27",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 143,
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 81.75,
     "parts": [
@@ -180,7 +180,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -189,7 +189,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -216,8 +216,8 @@
     "sourceHash": "988d99a2472da7e846051f9c7fbeed2124260bdf6682884e6d772771baba535c",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "instructionHash": "9ef0099a0bf49834441006a7d873226f38ed29c5e5b4c7b0373ed24d4cd41c0b",
   "kind": "skill",
   "frontmatterFields": [
@@ -351,7 +351,7 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/sandbox-next",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "review": {
@@ -382,23 +382,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:49:05.720Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.549Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain imperative guidance without role-play or step crutches. Bold Stop and repeated Never and Do not lean on emphasis that current models do not need."
+        "reason": "Mostly plain instructions without capitals or role-play, but it uses bold MUST-like stops and Never and Do not emphasis. It also leans on a preview-line gate rather than model-era crutches."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The package gate, the migration routing and the bridge exception agree with each other and with the description. The retrieval table is repetitive but does not give conflicting instructions."
+        "answer": "partly",
+        "reason": "It says to load sandbox-stable for default packages yet also says port only when asked, which is coherent. The bridge rule and the do not invent APIs rule are consistent, but the claim Prefer installed types over memory sits fine."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The contract and the retrieval map are dense and useful. The long link table and the repeated index links could move to a separate file."
+        "reason": "The retrieval table is long and repetitive, with many links to the same index page. Reference material is already split into separate files, which helps, but the table itself uses a lot of context."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names when to use it, such as building or maintaining apps on the next preview and porting stable apps. It adds specific contract rules like argv handles and no implicit shell that an agent would otherwise miss."
       }
     }
   }

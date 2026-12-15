@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.miqdadbadjuber.anti-slop.skills.antislop-code",
   "name": "antislop-code",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 11000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -76,14 +76,14 @@
     "ui-design"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "This tool adds a specialized filtering mechanism to improve the quality of code comments by identifying patterns often used by automated systems."
+    "reason": "The skill's comment-cleanup work is a narrow code editing task, while CedarLoom's core rules, audits and maintenance passes cover broader code and instruction checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 77.95,
     "parts": [
@@ -190,11 +190,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -209,23 +209,24 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "This skill cleans code by removing generic or redundant AI-generated comments while preserving documentation that explains business intent and complex logic.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "antislop-code is a skill that trims generic AI-style code comments, such as decorative banners, restated code, step narration and empty labels, while keeping comments that explain reasons, constraints and non-obvious behavior. It never edits executable code.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "04a2ab6a9ebf816295325c89fa19d524459cb8985b11e337b777e5e74876d9d2",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "8d9a1caebbddff9170875735345f2bb3d06149a00dc02f9fc6a13fda7c5461c7",
   "kind": "skill",
@@ -278,51 +279,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the instructions explicitly state to load the skill whenever a task involves writing or editing code comments."
+        "reason": "The skill states it should be loaded when a task writes or edits code comments, together with the antislop core."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the documentation provides clear patterns for identifying slop and specific instructions on how to fix or remove each type."
+        "reason": "Each entry follows a Tell, Why, Fix procedure, and a checklist is referenced for running alongside the Delivery Gate."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the text includes multiple before and after examples for different types of comments and specific cases to preserve."
+        "reason": "It gives concrete examples of slop comments and a two-line Stripe webhook comment that must stay."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the skill includes a strict scope guardrail that forbids any modification to executable code, identifiers, or logic."
+        "reason": "It states a scope guardrail that only comments may change and that code, identifiers and formatting must stay untouched."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it requests only standard read and edit permissions to analyze and modify comments within files."
+        "answer": "partly",
+        "reason": "It requests Write and Edit along with Read, Glob and Grep, which fit comment editing but are broader than reviewing alone would need."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:42:04.984Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.536Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "It is mostly plain prose without shouting or role-play, but it leans on absolute Never and must phrasing in several places. The checklist also insists that all answers must be yes."
+        "answer": "yes",
+        "reason": "Written for current models with plain rules and no role-play or step-by-step crutches. Its capitalised words appear only as examples of bad patterns, not as instructions."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The rules, examples and length guidance agree with one another. The Stripe example fits the preserve list and the one or two line limit."
+        "reason": "No rule conflicts with another and the description matches the body. The line limits for comments agree across the Fix notes and the checklist."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The preserve list, the earning a place section and the checklist restate points already made in the tells. Some of that repetition could be trimmed."
+        "reason": "Several sections restate the same rules, such as the one-line limit and the point that value is not length, and the checklist repeats the tells. Some reference content could move to a separate file."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description says to load it with the core but names no concrete task trigger beyond code comments. Many tells, such as removing restating or end-marker comments, are general practice an agent would already apply."
+        "answer": "yes",
+        "reason": "The description names comment writing and editing tasks in plain words. The body gives specific tells and fixes for AI-style comments that an agent would not reliably apply unprompted."
       }
     }
   }

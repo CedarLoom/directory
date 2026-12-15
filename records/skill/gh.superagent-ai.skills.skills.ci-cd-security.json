@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.superagent-ai.skills.skills.ci-cd-security",
   "name": "ci-cd-security",
   "links": {
@@ -52,7 +52,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 29000,
+    "installs": 32000,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -69,13 +69,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73.84,
+    "total": 73.97,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.46,
+        "points": 7.59,
         "max": 10
       },
       {
@@ -176,7 +176,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -185,7 +185,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -212,7 +212,7 @@
     "sourceHash": "55ec48758c9521e741a497ab952aa9c32fa9bd2b81e3e8d39cc8fbbc2ca16bab",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "0da315b873ed141025fa601ed6e0ebe0c878d5af",
   "instructionHash": "dbab82020d74438f04badf285a52763d4a433c4dcec8dd7c8750d2b13d4ff04e",
   "kind": "skill",
@@ -262,23 +262,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:24.117Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.575Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses no all caps commands, repeated MUST or NEVER, role-play preamble or step-by-step crutches. Its rules are stated as clear detection logic suited to current models."
+        "reason": "The text uses plain instructions with no role-play, shouted rules or step-by-step crutches. Its rule lists suit current models well."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "Severity levels, escalation rules and fix patterns line up across the passes and the finding format. The description matches the no-execution approach in the body."
+        "answer": "partly",
+        "reason": "Pass 2 says to raise severity by one level, yet P0 is already the top level. Release caching is also handled inconsistently between the caching and release passes."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Most passes are dense and useful, but the per-field lists and inline fix examples repeat material that the reference files already cover. Some of this could move out of the main file."
+        "reason": "Much of the text is a long rule catalogue and format detail that could sit in the reference files instead. Some points, such as caching and pinning guidance, are repeated across passes."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description lists many concrete triggers and terms a task would match. The rules add specific GitHub Actions attack knowledge and a procedure a model would not follow as well unaided."
       }
     }
   }

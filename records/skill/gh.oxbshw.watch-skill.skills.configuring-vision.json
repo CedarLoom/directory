@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.oxbshw.watch-skill.skills.configuring-vision",
   "name": "configuring-vision",
   "links": {
@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T14:19:36Z",
+    "pushedAt": "2026-12-14T19:55:08Z",
     "recentCommits": "none",
     "latestRelease": {
       "tag": "deepwatch-v0.1.4",
@@ -42,7 +42,7 @@
     "stars": 670,
     "starTrend": 0.02,
     "starsGained30d": 0,
-    "adoption": 98,
+    "adoption": 99,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1100,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 2
@@ -97,13 +97,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 66.35,
+    "total": 66.46,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.15,
+        "points": 3.26,
         "max": 10
       },
       {
@@ -204,7 +204,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 100,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -218,7 +218,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -239,7 +239,7 @@
     "sourceHash": "a6d9a9110b76be645562f13d997c0b8a257f475105597c8e63cc851900521248",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "1af00384d5686cc3e4ceeaf8266613ef0fd300c98a3c4a358594f18b6739559f",
   "kind": "skill",
@@ -372,23 +372,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:55:10.499Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.567Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The text gives plain setup commands and guidance without capitals, repeated MUST or NEVER, role-play, or step-by-step crutches. It does not mention past model generations or workarounds for old weaknesses."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The Ollama command needs no key, which matches the note that Ollama is not required. The single-model and cheap-plus-strong options do not conflict with each other or with the description."
+        "reason": "The description, provider list, routing options and no-provider fallback agree with each other. The advice to prefer an existing key matches the note about not sharing secrets in chat."
       },
       "earnsContext": {
-        "answer": "yes",
-        "reason": "The skill is short and every section gives provider commands, the tiering option, the verify step or the no-provider fallback. Nothing is filler or repeated."
+        "answer": "partly",
+        "reason": "Most lines carry setup knowledge the agent needs. The five near-identical provider commands and the fallback section could be shortened or moved to a reference file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as asking about OpenAI or Anthropic or wanting Ollama. It adds provider-specific setup flags and a cheap versus strong model split that an agent would not know by default."
+        "reason": "The description lists concrete user phrasings like wanting OpenAI or Ollama and having an API key, so a matching task would trigger it. It adds product-specific command syntax and the cheap and strong model split that an agent would not know otherwise."
       }
     }
   }

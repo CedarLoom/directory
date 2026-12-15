@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.cloudflare",
   "name": "cloudflare",
   "links": {
@@ -13,13 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 464,
@@ -47,7 +47,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 119,
-    "bodyTokens": 8361,
+    "bodyTokens": 8397,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 0,
@@ -68,14 +68,14 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It provides architectural guidance and product mapping to help agents identify the correct tools before using specific technical skills for implementation."
+    "reason": "Shares the CLI choice and Workers setup guidance with the plugin's build flow, but adds a product selection map and error page diagnosis."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.32,
     "parts": [
@@ -186,33 +186,33 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill assists coding agents in discovering and selecting appropriate Cloudflare products for various application and infrastructure needs.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Helps agents choose Cloudflare products for an app, API, AI agent, storage, networking or security need, then loads matching skills or docs. Also helps diagnose Cloudflare error pages and status codes.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "60e683832df3725d56c87e89a46b11449019c8c623bd5deb7f76b9937b84db9f",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "sourceHash": "63c0a1ad626961c87371febe6bbeff4ad1b4b757ded005b064f3eb3581412195",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "sinceLastRating": {
-    "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 10,
-        "removed": 10,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "50598e18254381932077e1949f8b693a76ae2a456c5ddf2d9125f5ab07002f86",
+  "instructionHash": "2b5f4870bb9488f56174827f972504c68539e10050ef15d85ea5ce68bdd3cc54",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 173,
-  "words": 4127,
+  "words": 4137,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -686,7 +686,7 @@
   },
   "tokens": {
     "metadata": 124,
-    "body": 8361
+    "body": 8397
   },
   "allowedTools": [],
   "agents": [
@@ -703,7 +703,33 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly when to use it, including needs that do not name a product and Cloudflare error pages."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a procedure; choose the CLI, map the need to products, then load the named skill or docs."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The need-to-product table gives worked pairings, but the text includes no full example scenarios."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says to check current availability, limits and pricing and to keep existing toolchains, but it does not list its own limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The frontmatter sets no tool list; it asks for user approval before running cf migrate and only loads skills when they are installed."
+      }
+    }
+  }
 }

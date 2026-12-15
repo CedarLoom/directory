@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.el4cteo.blender-skills.skills.blender-asset-qa",
   "name": "blender-asset-qa",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T23:59:56Z",
+    "pushedAt": "2026-12-15T21:54:39Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.0.0",
-      "date": "2026-12-11"
+      "tag": "v2.1.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
+    "headSha": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
-  "itemLastCommit": "2026-12-11",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 6000,
-    "starTrend": 0.08,
+    "stars": 6300,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 560,
-    "sentiment": 0.55,
+    "adoption": 580,
+    "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 202,
@@ -51,15 +51,15 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 55,
-    "bodyTokens": 1166,
+    "bodyTokens": 1205,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2800,
+    "installs": 2900,
     "testsShipped": false,
-    "readMinutes": 50,
+    "readMinutes": 52,
     "toolClasses": 0
   },
   "flags": [
@@ -85,25 +85,25 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds Blender-specific mesh inspection and render-based visual review that the audit capability does not cover, and points to a separate interchange QA skill for exported files."
+    "reason": "The skill runs a mesh QA pass and visual reviews, which partly matches the CedarLoom audit and review capabilities, but it adds Blender-specific geometry and UV checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.63,
+    "total": 71.74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.38,
+        "points": 4.42,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.25,
+        "points": 9.32,
         "max": 10
       },
       {
@@ -196,47 +196,45 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Reviews a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures. It also produces multi-angle visual checks before delivery.",
+    "text": "blender-asset-qa is a skill that inspects a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures, and produces multi-angle visual checks before delivery. It reports findings by object without editing the asset.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "177775c1ff832237c31cc73e7c051c466528569120c650b4808b132d6f178a55",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 7,
+    "sourceHash": "0478c20303ceed761595dd0076e60e96ae524c57f9e6de5525f93a334931128c",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
-  "instructionHash": "746f212b1b88c4ca62b6da8f9fc04eefc2c9ef20b834f4142c3af1f12e40db33",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+  "sinceLastRating": {
+    "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 3,
+        "flagged": []
+      },
+      {
+        "path": "scripts/qa_check.py",
+        "added": 9,
+        "removed": 3,
+        "flagged": []
+      },
+      {
+        "path": "scripts/review_shots.py",
+        "added": 30,
+        "removed": 10,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "6f8dd69e8ff23c6ccf80e7215a3ef8bd3cfcc65e9f35d0e06409b590c38a7bba",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -245,8 +243,8 @@
     "metadata"
   ],
   "bodyLines": 46,
-  "words": 706,
-  "scriptLines": 925,
+  "words": 733,
+  "scriptLines": 951,
   "instructions": {
     "counts": {
       "command": 3,
@@ -278,13 +276,13 @@
       {
         "type": "file-write",
         "path": "scripts/review_shots.py",
-        "line": 52
+        "line": 63
       }
     ]
   },
   "tokens": {
     "metadata": 78,
-    "body": 1166
+    "body": 1205
   },
   "allowedTools": [],
   "agents": [
@@ -301,56 +299,7 @@
   "copyFrom": {
     "repository": "el4cteo/blender-skills",
     "path": "skills/blender-asset-qa",
-    "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd"
+    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
   },
-  "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill states it is for reviewing geometry or producing multi-angle visual checks before delivery."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "The skill gives ordered commands, measurement reading, defect triage and reporting guidance."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "The skill includes concrete command-line examples with object names, profiles and output options."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "The skill names coverage gaps, the triangle threshold that skips checks, and the limits of workbench previews."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "The skill runs Blender scripts and may edit the asset when repair is requested, which goes beyond pure inspection."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:46:05.087Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill uses plain procedural guidance with no capitals, repeated MUST or NEVER, role-play preamble, or step-by-step crutches. It also names no past model generations."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "Rules on editing, auditing only, open boundaries and skipped checks agree with each other and with the description. Conditional wording such as intentional open sheets keeps the exceptions from conflicting."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The command examples and interpretation rules earn their place. The profile and finding tables are fairly long reference material that could move to a separate file."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete defect types like z-fighting, normals and UV problems that a matching task would use. The body adds specific tool invocations, exit codes and profile interpretations that an agent would not apply as well unaided."
-      }
-    }
-  }
+  "flagLines": []
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.azure-storage",
   "name": "azure-storage",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-10",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 890000,
+    "installs": 900000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,7 +76,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -183,16 +183,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 25,
           "max": 25
         },
         {
@@ -219,8 +219,8 @@
     "sourceHash": "cf83a369da9174c3f87709f8ca72f6098ad282692336f5b5746bcf84e69ff2f3",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
   "sinceLastRating": {
     "commit": "cd93793a8f945ae30ccedf9967638cb4712dc5ac",
     "files": [
@@ -312,7 +312,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-storage",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
@@ -343,23 +343,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:51:56.846Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.556Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "No capitals, threats or role-play, but it lists tiers with generic framing and a stale-looking Cold tier. Little reasoning scaffolding is needed for current models."
+        "answer": "yes",
+        "reason": "The text uses plain instructions with no capitals, repeated MUST or NEVER, role-play preamble or model-generation limits. It reads as written for current models."
       },
       "consistent": {
-        "answer": "no"
+        "answer": "yes",
+        "reason": "The tier thresholds, redundancy options and service roles agree with each other and with the description. The Cosmos DB pointers are routed consistently between the table and the do not use list."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Service table, CLI commands and SDK links are useful. The tier and redundancy tables are short but the SDK link list and MCP command list add bulk better kept in separate files."
+        "reason": "The services table repeats the description and the SDK and documentation link lists are reference material that could sit in separate files. The tier and redundancy tables are short and useful."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description has clear trigger words such as upload files and access tiers. It mostly restates general Azure storage facts an agent already knows, with little specific procedure beyond CLI commands."
+        "reason": "The description lists many concrete trigger phrases, so an agent would match it to storage tasks. Much of the body, such as tier descriptions and redundancy levels, restates general Azure knowledge rather than adding a procedure."
       }
     }
   }

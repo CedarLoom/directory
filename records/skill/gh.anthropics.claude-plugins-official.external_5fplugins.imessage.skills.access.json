@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.anthropics.claude-plugins-official.external_5fplugins.imessage.skills.access",
   "name": "access",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-03-18",
@@ -65,14 +65,13 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It extends the system by adding dedicated user-invocable commands to control access for an external messaging channel."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 78.62,
     "parts": [
@@ -208,15 +207,13 @@
     "official-marketplace",
     "github"
   ],
-  "summary": {
-    "text": "This skill manages access control settings for an iMessage integration by editing a local configuration file. It provides commands to approve pairings, maintain allowlists, and set communication policies.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "d4a88507c3f1bf30f958acb22b99d83cf2092747b2c179395a5b01bcad85b8d6",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "d4a88507c3f1bf30f958acb22b99d83cf2092747b2c179395a5b01bcad85b8d6"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "instructionHash": "9cd8d9e661c9e3b5814b73831ebe6bbbeac358dd2f5727a28a5ffa64ae435c68",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,55 +278,29 @@
   "copyFrom": {
     "repository": "anthropics/claude-plugins-official",
     "path": "external_plugins/imessage/skills/access",
-    "commit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "commit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The documentation explicitly states to use this when a user asks to pair, approve a contact, check settings, or change policy."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It provides a clear procedure for each command including status checks, pairing validation, and file manipulation."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It includes example structures for the configuration file and lists valid command arguments."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It warns that it must never process requests originating from untrusted channel notifications to prevent injection attacks."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It restricts its operations to reading and writing local files related to channel settings."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:37:48.556Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.525Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The skill is mostly plain procedure, but it leans on bold emphasis such as Always and Don't and some all-caps-style warnings. Current models would follow it without that emphasis."
+        "reason": "Mostly plain procedural wording suited to current models. It leans on bold emphasis and a few must never style warnings, which are mild habits rather than shouting."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The dispatch steps, state shape, and pairing rules agree with each other and with the description. The refusal rule for channel-originated requests is applied consistently."
+        "reason": "The description, the refusal rule and the defaults agree with each other. The steps for pairing and policy do not conflict with the state shape."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The procedures are needed, but sender and chat ID rules are repeated in several places. The full state shape and step lists could be moved to a separate reference file."
+        "reason": "Most sections are needed for the agent to act correctly. The sender and chat ID rules and the read before write rule are repeated several times, which wastes some context."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers like pair, approve someone, and change policy. The skill adds specific knowledge such as the pairing default trap and the code-required rule."
+        "reason": "The description names task phrases such as pair, approve someone and change policy. It adds specific file paths, defaults and a prompt injection guard the agent would not otherwise apply."
       }
     }
   }

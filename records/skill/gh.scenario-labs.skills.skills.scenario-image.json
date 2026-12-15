@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.scenario-labs.skills.skills.scenario-image",
   "name": "scenario-image",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:47:45Z",
+    "pushedAt": "2026-12-15T15:54:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "skills-v0.64.0",
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 5100,
-    "starTrend": 0.02,
+    "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 490,
+    "adoption": 500,
     "sentiment": 0.55,
     "release": true,
     "nameValid": true,
@@ -91,7 +91,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82.68,
     "parts": [
@@ -224,7 +224,8 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
     "text": "Guides image generation and editing through the Scenario MCP, covering text-to-image, image-to-image, mask-based inpainting, sizing, reference images and checking each model's schema before every run.",
@@ -233,7 +234,7 @@
     "sourceHash": "60a78afcd560b5289d8013ec2792c358d79d811ded247e3935d8c05b2ba72a1e",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ba5474f9524b504f77834029e88bc6eac863325d",
   "instructionHash": "7b0e70951997ad15b040ef3fc9eab5ea9e6672a591493b77c0905b2efdd3c804",
   "kind": "skill",
@@ -310,24 +311,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:47:26.785Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.545Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill has no capitalised commands, role-play preamble, threats or step-by-step crutches. It targets current model contracts and treats per-model schemas as the source of truth."
+        "reason": "The skill reads as written for current models with no capital shouting or role-play preamble. It relies on fresh schema reads rather than memorised model limits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The sizing, reference, and resize guidance agrees across sections. The worked example and common mistakes follow the same rules as the quick reference."
+        "reason": "Instructions agree across sections and with the description. The sibling skill handoffs and the resize guidance point the same way."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The sizing and reference rules are repeated across the three fields, landing-size, and common-mistakes sections. The long worked example and the sibling-skill list could move to separate files."
+        "reason": "Much of the text is long reference material such as the sizing rules and the landing size procedure. The per family contracts and the worked example could move into separate files read on demand."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete tasks and failure cases an agent would match, such as prompt length errors and silently ignored references. The body adds per-model contract knowledge and resizing procedure that a generic agent would not apply reliably."
+        "reason": "The description names many task phrases such as inpaint, mask and aspect ratio. It adds model-specific contract rules and failure fixes that an agent would not apply by default."
       }
     }
   }

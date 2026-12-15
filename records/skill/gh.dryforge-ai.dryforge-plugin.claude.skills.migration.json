@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
   "name": "migration",
   "links": {
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 450,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 41,
     "sentiment": 0.5,
@@ -93,7 +93,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 72.25,
     "parts": [
@@ -200,7 +200,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -209,7 +209,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -235,7 +235,7 @@
     "sourceHash": "407d6cb8408b866daf5aadc48a2c17cf62a264f42a4357c9c36bef4a00bb794c",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "07f092a54ad90f56d994bb902fa2a2394e0f14d0",
   "instructionHash": "360b11ff414e9d7dea8c397225307c14707b2bf306d7a1430615f35555fc04fe",
   "kind": "skill",
@@ -330,24 +330,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:56:28.868Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.569Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "No role-play, step-by-step crutches or model-generation limits, but it leans heavily on bold emphasis and repeated never and only rules that current models do not need."
+        "reason": "Much of it is current, but it leans on heavy bold emphasis, forceful absolutes and repeated never and must style warnings. The language-holding rule also reads as a patch for older model drift."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "The allowed-tools list allows only Read, Grep and Glob, yet the body requires writing files, backing up entry points, editing gitignore, running git init and dispatching a subagent. The description also says it requires git while the preconditions offer to run git init."
+        "answer": "partly",
+        "reason": "The phases mostly agree, but Phase 1 says stop once grounded while GENERATE says explore sources fully. The allowed tools list only Read, Grep and Glob, yet the skill must write files, run git init and edit gitignore."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The language rule, the silent-narration rule and the git posture are each restated several times across sections. Much of the length is process prose that could sit in reference files loaded on demand."
+        "reason": "The language rule, the silent-phase rule and the no-narration rule are each restated several times across the intro, core principles and phases. The text is long and repetitive for what it asks."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "It is user-invoked on existing projects and carries a specific harness-generation procedure with a verification pass that a general agent would not apply on its own."
+        "reason": "The description names the explicit invocation and the existing-project case, so a matching task is clear. The multi-phase harness procedure with independent review adds dryforge-specific process an agent would not apply unprompted."
       }
     }
   }

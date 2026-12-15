@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.solana-foundation.solana-dev-skill.skills.solana-dev",
   "name": "solana-dev",
   "links": {
@@ -71,14 +71,14 @@
     "solana"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It extends the agent's capabilities by providing specific workflows for Solana development, transaction management, and integration with the Solana ecosystem."
+    "reason": "Shares the program, wallet and testing workflow with CedarLoom's build and review flow but adds deep Solana domain guidance that CedarLoom does not provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -182,20 +182,46 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "The solana-dev skill provides guidance and tools for building applications, programs, and tests on the Solana blockchain.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "solana-dev is a Solana Foundation skill for building Solana dapps, Anchor and Pinocchio programs, wallet flows, v1 transactions, tests with Surfpool and LiteSVM, and gasless or server-side signing with Kora and Keychain.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "ee698e67f55a1d064ab30302fadd42ef992f15276c4edb31cc97f52d5d54ec79",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "a21c280e4e4175a496169fd8c63660da1ccf724d",
   "instructionHash": "84dd885c7242da72fcc38c2dfba62a4032e04160c92302f0e4c1c8de3adbb915",
   "kind": "skill",
@@ -300,5 +326,54 @@
     "path": "skills/solana-dev",
     "commit": "a21c280e4e4175a496169fd8c63660da1ccf724d"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists many explicit trigger phrases and a clear scope of Solana tasks."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "The shown text gives stack choices and setup snippets but the procedure is cut off before the full steps."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes code examples for client setup and signer usage."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets guardrails such as no signing without user approval and no storing private keys."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The skill mostly guides coding and reads references, but the shown part does not state its tool permissions."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.567Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The file leans on heavy repeated Always and Never directives and bold emphasis. Its stack advice is otherwise written for current models and avoids role-play or step-by-step crutches."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Defaults, plugin clients and v1 rules agree across sections and with the description. No instruction visibly conflicts with another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The skill is very long and packs an MCP install walkthrough, full tool tables and a long index of references into one file. Much of that could move to separate files read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases and task types that match user requests. It adds specific Kit, v1 transaction and Surfpool procedures an agent would not apply as well unaided."
+      }
+    }
+  }
 }

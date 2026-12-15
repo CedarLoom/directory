@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dboeckli.ai-agent-skills._2eagents.skills.cron-schedule-planner",
   "name": "cron-schedule-planner",
   "links": {
@@ -79,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -221,7 +221,7 @@
     "sourceHash": "7c10364ae06cf4502c789a6808d36a71ba1a5e698fd30b67095253529962084e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "c0aca1c32290f25fc64b77d9edf25a9d069201391a015d7305a901de61fbebd3",
   "kind": "skill",
@@ -357,23 +357,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:02:08.710Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.582Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The skill gives plain instructions without capitals, repeated rules, role-play or threats. It names no past model generations and adds no workarounds for old model weaknesses."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The options table has a garbled out flag entry with a broken bracket that does not match the stated report path. Otherwise the steps, examples and description agree with each other."
+        "reason": "Most steps and defaults agree with the description and the classification reference. The options table has a broken entry for the output file option, which conflicts with the stated default report path."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The output section largely restates the options and script report, and the examples repeat the steps. The classification detail is correctly moved to a separate reference file."
+        "reason": "The options, classification and troubleshooting sections are useful. The output section repeats the steps and the examples restate the workflow, so some material could be trimmed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases, and the script finds cron collisions across many repos with timezone conversion, which an agent would not do as reliably unaided."
+        "reason": "The description lists concrete trigger phrases such as scheduled builds colliding and cron overview across repos. The skill runs a dedicated script with intensity classification and timezone conversion that an agent would not apply on its own."
       }
     }
   }

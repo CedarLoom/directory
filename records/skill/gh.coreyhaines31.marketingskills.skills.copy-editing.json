@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coreyhaines31.marketingskills.skills.copy-editing",
   "name": "copy-editing",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 9900,
@@ -57,7 +57,7 @@
     "stepCount": 43,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 180000,
+    "installs": 190000,
     "testsShipped": true,
     "readMinutes": 15,
     "toolClasses": 0
@@ -88,18 +88,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a structured seven-step editing process to ensure copy remains accurate and persuasive for the intended reader."
+    "reason": "It shares no capability with CedarLoom's coding workflow and adds marketing copy editing beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 89.46,
+    "total": 89.53,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.86,
+        "points": 9.93,
         "max": 10
       },
       {
@@ -197,7 +197,33 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
@@ -205,13 +231,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a systematic framework for editing, proofreading and refining existing marketing copy to improve clarity, tone and impact.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Edits existing marketing copy through focused passes that remove AI-style phrasing, mark unsupported claims with placeholders, and make single-line point edits without rewriting the rest.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "62756a1775f1f1825d700164b7e81087676619a138b2ca5b76bf33c05f5a5b44",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "913b9028f33948979784d5fe012f604d42eb9b7c",
   "sinceLastRating": {
     "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
@@ -273,28 +299,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly defines when to use it for various edit types including point edits and full document refreshes."
+        "reason": "The description states clearly when to edit, tighten or proofread existing copy and when to use the separate copywriting skill instead."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed seven-step framework for iterative copy improvement and diagnostic modes for different editing needs."
+        "reason": "It gives seven sequential sweeps, each with a focus, a checklist and numbered process steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes tables and comparisons to show how to transform vague claims into specific and benefit-driven statements."
+        "reason": "It includes a before and after example for the So What sweep and a table of vague versus specific upgrades."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It identifies the risk of inventing data and instructs the agent to use placeholders instead of making up metrics."
+        "reason": "It forbids inventing metrics, requires placeholders when facts are missing and warns against manipulative emotional appeals."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It focuses on textual analysis and does not request broad permissions beyond what is needed to process the document."
+        "reason": "The shown text asks only to read an optional context file and needs no other tool access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.519Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Opens by casting the model as an expert copy editor and relies on a long ritual of seven sweeps and expert personas. Stacked process loops like these suit weaker models more than current ones."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Point edits are told to skip the sweeps and touch only one line, yet the AI-tell check must run on every edit. Otherwise the rules mostly agree with each other and with the description."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the text repeats itself through after-sweep loops, stock phrase lists and a panel scoring section that rarely changes an edit. The long tables and examples could move to the reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks like tightening, proofreading and refreshing copy that a request would match. The AI-tell patterns and substantiation rule add knowledge the agent would not apply as well alone."
       }
     }
   }

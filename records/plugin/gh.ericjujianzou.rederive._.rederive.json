@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.ericjujianzou.rederive._.rederive",
   "name": "rederive",
   "links": {
@@ -45,17 +45,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 106,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": false,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": false
   },
   "flags": [],
   "tags": [
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a learning tool that prompts the user to derive architectural decisions through a series of guided questions."
+    "reason": "It shares the idea of reading code and its history, but adds a question-led learning flow that the plugin does not offer."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 84.63,
     "parts": [
@@ -202,32 +202,33 @@
     "github"
   ],
   "summary": {
-    "text": "Rederive is a skill that guides users to understand a codebase by asking them to solve design problems from first principles.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "rederive is a skill that asks you how you would build each part of a repo, so you work out its design decisions yourself. It also works on open source repos you want to learn, and it keeps its notes out of your commits.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "43c5097e9b642831c285a9c179fad753a2a23b6ac063166f0fb3a2378529ddd6",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:27:06.550Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.487Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain instructions without role-play or step-by-step crutches. Still leans on heavy Never and Rules bullets and a self-check on question counts that current models do not need."
+        "reason": "The file is mostly plain prose without capitals or MUST rules, but it leans on many repeated Never rules and a closing Rules list that reads like guardrails for older models. Its ordered procedure is useful rather than a crutch."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "It says to write only in the rederive folder and never edit the repo, yet cloning a URL writes a new folder into a parent directory. It also says never to reveal the decision, while the stuck case lays out the map options that name it."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow is useful, but the full end card template and post rules sit in the main file although only needed at session end. Some rules repeat earlier steps."
+        "reason": "Most content serves the task, but the long end card template, repeated rules and the full map format make the file heavy. The card and map layout could live in separate reference files read only when needed."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "The file is a single skill with one clear task. Its description states when to use it and does not overlap with any other component."
+        "reason": "This is a single skill with one clear task and a description that says when to use it. Nothing overlaps with another component."
       }
     }
   },
@@ -259,7 +260,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

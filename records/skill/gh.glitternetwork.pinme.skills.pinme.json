@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.glitternetwork.pinme.skills.pinme",
   "name": "pinme",
   "links": {
@@ -90,7 +90,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 66.47,
     "parts": [
@@ -197,11 +197,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -232,7 +232,7 @@
     "sourceHash": "2ba3fcaeca1e8a910e66564cf3865eb33906ae67165acb4d4861511876fc1df9",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "7822b0501607786958ecb458f3bd02a061933efa",
   "instructionHash": "113c96f91bcbe1b4ee146ee4f416326b1f1babe10598a01d03dd74881b476318",
   "kind": "skill",
@@ -529,23 +529,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:48:33.040Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.548Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain instructions, but it leans on repeated Never and Do not warnings and capitalised headings. It also includes some workaround-style guidance such as preferring simple manual routing over frameworks."
+        "answer": "yes",
+        "reason": "The text is written in a plain instructional style without shouted rules, role-play preambles or step-by-step crutches. It targets current tooling and avoids dated model-era workarounds."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The frontend section names two different environment variables for the same API address. Otherwise the steps and rules mostly agree with each other."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The full email handler, D1 query examples, project tree and command tables are long reference material. Much of this could sit in separate files read only when needed."
+        "reason": "Long inline reference material such as the full email handler, D1 snippets, type tables and command lists could sit in separate files. The file is heavy for every trigger even though the core workflow is useful."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger words such as pinme, upload, IPFS and deploy. The body gives tool-specific commands, template layout and deployment rules that an agent would not know by default."
+        "reason": "The description lists concrete trigger phrases like upload, deploy and website, so a matching task would load it. The file adds pinme-specific commands and template layout that an agent would not know otherwise."
       }
     }
   }

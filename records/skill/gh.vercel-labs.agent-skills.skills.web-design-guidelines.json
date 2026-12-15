@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vercel-labs.agent-skills.skills.web-design-guidelines",
   "name": "web-design-guidelines",
   "links": {
@@ -37,7 +37,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 3200,
     "sentiment": 0.6,
@@ -54,7 +54,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 980000,
+    "installs": 990000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds the ability to verify user interface code against a specific set of design guidelines which is not among the core capabilities."
+    "reason": "It adds a UI rule check beside the plugin's diff review and build flow, which cover code changes rather than interface guidelines."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82,
     "parts": [
@@ -176,7 +176,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -185,7 +185,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -206,13 +206,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill audits web interface code to check for compliance with accessibility and design standards.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Reviews UI code against a bundled snapshot of Web Interface Guidelines and reports findings as file and line entries. Use it when asked to review a UI, check accessibility, audit design or check a site against the rules.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "3371d8368c10abc32704df38e31bbcdaa7efcdd1d7bbc7050c4ae0e08be9acde",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "1b782c717661455905f33fa7217145140ac68077a32895c6663896e1f6746864",
   "kind": "skill",
@@ -267,51 +267,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-12T09:50:51.589Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It explicitly defines triggers such as requests to review UI, check accessibility or audit design."
+        "reason": "the description lists the phrases that trigger the skill and what it covers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure of reading the rules, identifying target files and outputting findings in a specified format."
+        "reason": "the How It Works section gives a numbered procedure from reading the guidelines to writing findings."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text describes the process but fails to provide actual examples of the review output."
+        "answer": "partly",
+        "reason": "the Usage section shows the argument pattern, but no sample invocation or sample findings are given."
       },
       "limits": {
-        "answer": "no",
-        "reason": "It does not discuss the constraints or potential shortcomings of the automated design review process."
+        "answer": "partly",
+        "reason": "it pins a snapshot and bars network fetches, but it does not state what the review can miss."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The instructions focus on reading local files and do not request unnecessary network or system permissions."
+        "answer": "partly",
+        "reason": "a review needs only file reading, yet the update steps call gh, curl and shasum."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:38:30.035Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.526Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "Plain instructions with no shouting capitals, threats, role-play preamble or references to past model generations. It reads as written for current models."
+        "reason": "The text uses calm plain wording with no capitals threats or role-play preamble. It gives a clear procedure without workarounds for old model limits."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The steps, usage section and description agree with each other. Only a small malformed argument hint in the metadata stands out as a typo."
+        "answer": "partly",
+        "reason": "The skill forbids fetching rules from the network yet its update section tells the reader to download files with curl. The argument hint also has an unbalanced parenthesis."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Maintainer steps for updating the snapshot, with commands and checksums, add little during a review. The How It Works and Usage sections also repeat each other."
+        "reason": "The maintenance steps for updating the snapshot and the repeated usage section add text the agent does not need on each run. Otherwise the body is short and points to a separate rules file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases a user would say. The skill points the agent to a bundled rule set it would not otherwise have."
+        "reason": "The description lists plain trigger phrases that a review request would match. The skill supplies a bundled rule set and a fixed output format the agent would not otherwise apply."
       }
     }
   }

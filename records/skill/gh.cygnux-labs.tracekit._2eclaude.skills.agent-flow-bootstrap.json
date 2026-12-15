@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-bootstrap",
   "name": "agent-flow-bootstrap",
   "links": {
@@ -95,7 +95,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74.32,
     "parts": [
@@ -202,11 +202,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 87.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -237,7 +237,7 @@
     "sourceHash": "a77eddecedfe21e8b8e4561372d21d65a184374b80db69812e6ec053549d62c9",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856",
   "instructionHash": "7e5a0c192c30113504e693e4bc494975aae7d124dfc50a4a8407e2be0443df04",
   "kind": "skill",
@@ -326,22 +326,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:53:19.456Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.559Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "Written for current agents in plain prose with no role-play preamble or step-by-step crutches. Repeated Never and no exceptions emphasis is the only dated-looking habit."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The phases agree on what bootstrap writes, what stays a human decision and how protected paths, review paths and CI fit together. No conflicting instructions turned up."
+        "reason": "Steps agree with each other and with the description. The read-only scan, approval gates and edge cases do not conflict."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core steps earn their place, but the edge case table, legacy migration notes and long CODEOWNERS and harness detail could move to separate reference files. The length is heavy for every run."
+        "reason": "Much of the length is reference material such as harness install details, glob rules and CODEOWNERS behaviour that could live in separate files. The edge case table and repeated warnings add bulk."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description lists concrete triggers like setting up agent-flow and onboarding a repo for AI agents. The steps encode tool specific gates and confidence markers the agent would not apply unaided."
       }
     }
   }

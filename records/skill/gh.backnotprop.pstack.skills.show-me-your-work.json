@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.show-me-your-work",
   "name": "show-me-your-work",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 20000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -79,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a structured method to track and audit project progress, which helps monitor the history of agent activities."
+    "reason": "It adds a per-decision trail with transcript audit and cross-model review, beside CedarLoom's mishap log and fresh-subagent diff review."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 73.41,
+    "total": 73.53,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.97,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -191,11 +191,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -221,14 +221,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill maintains a tabular log of decisions made during agentic work to provide a clear audit trail for human review.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Keeps a reviewable TSV log with one row per decision, its reason and evidence, for long unattended runs, then audits the log against the transcript and gets a cross-vendor review.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "eae194ffcaa35dfca84c29311a8c8201efc44bf47ade2182a1317259be2c8e5e",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "a4a12f2d27b50c5b2545fc08b9cc0b4128bad13a65371311d87a5f09e85622af",
   "kind": "skill",
   "frontmatterFields": [
@@ -288,55 +288,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/show-me-your-work",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text specifies it should be used for long-running, unattended, or complex tasks that require a reviewable decision log."
+        "reason": "The description and body say when to use it, including the slash command, autonomous runs and work a human reviews later."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a clear procedure for logging entries, auditing against transcripts, and performing a cross-model review."
+        "reason": "The skill gives ordered steps for starting the log, logging rows, auditing against the transcript and running the cross-model review."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a concrete table layout and sample content to demonstrate the expected log format."
+        "reason": "It includes a sample four-row TSV showing the expected columns and how evidence pointers look."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explicitly states rules for the log, such as append-only behavior and avoiding the modification of historical entries."
+        "reason": "It names its limits, including append-only rows, local-by-default storage, and that the audit covers only the current run's stretches."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it requires only the permissions necessary to write to a local text file and read the session transcript."
+        "answer": "partly",
+        "reason": "Logging needs only file writes, but the audit reads session transcript directories and the review spawns a subagent, which goes beyond logging alone though reads are scoped to one workspace."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:41.958Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.540Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "Written in plain instructional prose with no capitals, role-play preamble or step-by-step crutches. Its firm rules are stated once and do not depend on model-era workarounds."
+        "answer": "partly",
+        "reason": "Mostly plain prose without capitals or repeated musts, but heavy process rituals and enumerated per-vendor paths read like scaffolding older models needed. It only partly fits current models."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The storage, commit and start-row rules agree with each other and with the description. No conflicting step or example was found."
+        "reason": "The description, the default local storage, the append-only rule and the audit correction rule agree with each other. No step visibly contradicts another."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The per-tool transcript path list for four products and the long cross-model review section could move to a separate file. The core format and logging rules earn their place."
+        "reason": "The per-vendor transcript path list and the long example table could move to a separate file read only when needed. Much of the remaining process text is lean and purposeful."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete triggers such as autonomous multi-phase runs and the explicit command. The skill supplies a specific log format and audit procedure an agent would not apply by default."
+        "reason": "The description names concrete triggers such as autonomous or multi-phase runs and work a reviewer checks later. The log format and audit steps give a procedure the agent would not otherwise apply."
       }
     }
   }

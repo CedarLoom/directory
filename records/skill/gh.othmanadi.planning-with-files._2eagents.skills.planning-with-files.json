@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.othmanadi.planning-with-files._2eagents.skills.planning-with-files",
   "name": "planning-with-files",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T10:26:35Z",
+    "pushedAt": "2026-12-15T15:24:29Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.32.1",
-      "date": "2026-12-12"
+      "tag": "v3.33.0",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5"
+    "headSha": "15109ceb006076635ef57e136848e822b07661b7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/78882424?u=74de2bc763da18a49bb5c823ed9069717ffa6b60&v=4",
-  "itemLastCommit": "2026-12-12",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -97,7 +97,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74.37,
     "parts": [
@@ -201,48 +201,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "planning-with-files keeps task goals, findings and progress in Markdown files on disk so multi-step agent work can resume after a context reset or handoff. It also runs lifecycle hooks that inject selected planning context and offers explicit session-catchup reads.",
+    "text": "Keeps the goal, progress and findings of multi-step agent work in Markdown planning files on disk so the work can resume after a context reset or handoff. Lifecycle hooks add selected planning context to sessions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "ff0453f2e9043b5fdd3b849d2772fee7f4f8be814027bcf92059b861c07573fe",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 7,
+    "sourceHash": "94e4b679a9fcf2eba3f552d87a29551b331673445cc237c11a89278e90418879",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "15109ceb006076635ef57e136848e822b07661b7",
   "sinceLastRating": {
-    "commit": "e3da86bd388b1b621610201684d9a375fe80f85d",
+    "commit": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5",
     "files": [
       {
         "path": "SKILL.md",
@@ -252,7 +226,7 @@
       }
     ]
   },
-  "instructionHash": "ffe3f5f8f4864572af0f135f841e85e75f45ab5a20c4e975b7826199f965855a",
+  "instructionHash": "ff2e26e85302c0b03d9e14a52bd7ecb855d8f967ce3161cea230be57dc96f904",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -798,7 +772,7 @@
   "copyFrom": {
     "repository": "OthmanAdi/planning-with-files",
     "path": ".agents/skills/planning-with-files",
-    "commit": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5"
+    "commit": "15109ceb006076635ef57e136848e822b07661b7"
   },
   "flagLines": [
     {
@@ -807,24 +781,29 @@
       "line": 7
     }
   ],
-  "audit": {
+  "review": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:39:45.483Z",
-    "answers": {
-      "currentPractice": {
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
         "answer": "yes",
-        "reason": "The text uses plain imperative instructions with no capitals shouting, role-play preamble, threats, or step-by-step crutches. It does not depend on limits of past model generations."
+        "reason": "It states clearly that it is for research or work needing five or more tool calls."
       },
-      "consistent": {
-        "answer": "yes"
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for resolving a plan, initializing it, filling the template and validating it."
       },
-      "earnsContext": {
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell and PowerShell command examples for initializing and checking a plan."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as no network upload path, untrusted research handling and that plan files never authorize commands."
+      },
+      "toolAccess": {
         "answer": "partly",
-        "reason": "The body repeats the untrusted data and consent rules several times and carries host-specific command detail that could sit in the reference file. The long description also packs in mechanism detail."
-      },
-      "distinctUse": {
-        "answer": "yes"
+        "reason": "It requests Bash and file tools, which its scripts and hooks need, though Bash is a broad grant."
       }
     }
   }

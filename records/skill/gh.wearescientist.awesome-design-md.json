@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.wearescientist.awesome-design-md",
   "name": "awesome-design-md",
   "links": {
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1800,
+    "installs": 1900,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -62,18 +62,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill adds a structured approach for applying UI visual patterns and layout conventions that are not covered by the core agent capabilities."
+    "reason": "Adds design style guidance for UI work, sitting beside the session rules and build flow without overlapping its review, GitHub or watcher features."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 71.01,
+    "total": 71.08,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.8,
+        "points": 3.87,
         "max": 10
       },
       {
@@ -171,20 +171,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides a library of design guidelines modeled after established industry styles to assist with frontend and interface development.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Picks one matching style from a bundled library of brand-inspired design guides and applies its layout, color, typography and component habits to frontend work. Reads only the chosen guide and keeps existing product flows intact.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "97174feff1488059867197606e3038f4dd682b82f5fc8fdf17c8035c36f3e673",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "6d732af371a8960feb6170e80425b2ce6a534b2c",
   "instructionHash": "906f4c068a52f804ae0186dbb60566c97c17db928c0b4455959596e4b22f1fea",
   "kind": "skill",
@@ -238,28 +263,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text lists specific scenarios like UI design, page redesigns and dashboard creation."
+        "reason": "It lists trigger phrases such as redesigning a page, building dashboards and naming specific big-tech styles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text defines a clear workflow for choosing, reading and applying the design guidelines."
+        "reason": "It gives a numbered workflow from choosing a style to reading its guide and applying it to the UI."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "the text includes a default style mapping table that provides concrete examples for different product types."
+        "answer": "partly",
+        "reason": "It includes PowerShell commands for listing and reading styles, but no worked design examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the text identifies constraints such as respecting project-level designs and not blindly applying styles."
+        "reason": "It sets rules against overriding project design notes, importing guides into projects and copying large design text."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill only accesses the files in its local directory and does not require broad permissions."
+        "reason": "It only reads bundled files and suggests read-only listing commands, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.578Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text avoids capitals and repeated MUST rules and gives no role play or model generation limits. It reads as plain procedural guidance for today's models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, style mapping and rules agree with each other and with the description. The library override rule and the read only one style step do not conflict."
+      },
+      "earnsContext": {
+        "answer": "yes",
+        "reason": "Each section gives routing or a procedure with short lists and no long reference tables. The style index is read only when needed, so the context stays lean."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names many concrete UI tasks and brand styles a user would mention. The skill adds a library specific selection and reading workflow that an agent would not know unaided."
       }
     }
   }

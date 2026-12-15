@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.commandcode-delegate",
   "name": "commandcode-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a mechanism to orchestrate external coding agents for specific tasks while retaining full oversight and control over the implementation and final commit."
+    "reason": "It adds delegation to an external Command Code CLI, while its diff review step resembles the fresh subagent review that CedarLoom already runs on branches."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 71.62,
     "parts": [
@@ -191,20 +191,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Command code-delegate allows an agent to hand a coding task to the Command Code CLI, review the generated diff and finalize the work.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Hands a coding task to the Command Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "057f2177c440826752f4f26495136bc1558b918b070fe712c873ea73d5aae3f6",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "4df71ee770e631da96305f42d5d73b3226bd4a3eafcb8cd662cc60eabfde0946",
   "kind": "skill",
@@ -314,5 +339,28 @@
     "path": "skills/commandcode-delegate",
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
-  "flagLines": []
+  "flagLines": [],
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.553Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Capitalised DO NOT USE warnings and must never style rules lean on emphasis that current models need less. The rest reads as plain guidance written for current models."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The description, the exclusions and the loop agree on when to delegate and who commits. No instruction was found to conflict with another step."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The autonomy and authorization sections restate the same write gate and commit boundary points. Some long prose and the flag list could move to the reference files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description lists concrete trigger phrases and a clear scope for when to delegate. It adds specific knowledge about headless permission gates and the result file that an agent would not know unaided."
+      }
+    }
+  }
 }

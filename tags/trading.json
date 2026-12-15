@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.galleonlabs.hypergrok-trading-desk._.hypergrok",
@@ -7,12 +7,12 @@
       "name": "hypergrok",
       "owner": "galleonlabs",
       "repo": "hypergrok-trading-desk",
-      "score": 68.13,
-      "stars": 720,
+      "score": 68.15,
+      "stars": 728,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T19:02:27Z",
+      "pushedAt": "2026-12-15T08:28:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,12 +37,13 @@
         "trading-bot",
         "trading-desk"
       ],
-      "summary": "HyperGrok provides a multi-role framework for AI agents to conduct market research and execute trades on the Hyperliquid platform using a ticket-based approval process.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "HyperGrok is a Hyperliquid trading desk for AI agents, with seven roles that move each trade from idea and evidence through risk checks and owner sign-off to one exchange send. It starts with keyless market data.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-callout",
@@ -68,13 +69,13 @@
         "trading"
       ],
       "summary": "Reads public call-out posts that wallets publish on GMGN, showing call price, call market cap, multiplier since the call and the caller's current holding. It covers one wallet's call history and track record, or the latest feed across chains, and is read-only with no publishing.",
-      "fitReason": "Adds read-only crypto call-out data from GMGN, a separate domain from the session rules, risk classes and repository workflow that the plugin covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds read-only crypto call-out data from GMGN, a separate domain from the session rules, risk classes and repository workflow that the plugin covers."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-callout-score",
@@ -100,13 +101,13 @@
         "trading"
       ],
       "summary": "Scores a call-out wallet on whether the coins it calls actually run and whether it sells into the attention its own calls create, then returns a follow or don't-follow verdict. It builds on the GMGN call-out data and the caller's per-trade ledger.",
-      "fitReason": "It adds a verdict on external crypto callers that none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds a verdict on external crypto callers that none of the listed capabilities cover."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-contract-dd",
@@ -114,7 +115,7 @@
       "name": "gmgn-contract-dd",
       "owner": "gmgnai",
       "repo": "gmgn-skills",
-      "score": 71.4,
+      "score": 71.53,
       "stars": 781,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -132,13 +133,13 @@
         "trading"
       ],
       "summary": "Scores one token contract address from 0 to 100 by combining contract security, holder structure and price action, capped by GMGN's rug label. Each deduction names the field it read, and missing fields count as unavailable rather than passing.",
-      "fitReason": "Adds a read-only GMGN token due-diligence score, which none of the plugin's session, repository, or GitHub capabilities provide, alongside its wider tooling.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a read-only GMGN token due-diligence score, which none of the plugin's session, repository, or GitHub capabilities provide, alongside its wider tooling."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-cooking",
@@ -164,13 +165,13 @@
         "trading"
       ],
       "summary": "Creates and launches meme coins and tokens on launchpads such as Pump Fun and FourMeme through the GMGN CLI, and reports launchpad creation statistics. Each deployment is a real, irreversible on-chain transaction that spends funds from the user's wallet.",
-      "fitReason": "Adds on-chain token launch and launchpad statistics actions that none of the listed capabilities cover, beyond the repository workflow tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds on-chain token launch and launchpad statistics actions that none of the listed capabilities cover, beyond the repository workflow tools."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-dev-score",
@@ -196,13 +197,13 @@
         "trading"
       ],
       "summary": "Scores a token creator's past launches on conduct and power, then gives a buy or don't-buy call with a timing window. A local script computes the score from gmgn-cli data, and the report is written from its JSON output.",
-      "fitReason": "Adds a token-launch decision tool for crypto trading that CedarLoom does not cover, and shares none of its review, release or repository-maintenance capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a token-launch decision tool for crypto trading that CedarLoom does not cover, and shares none of its review, release or repository-maintenance capabilities."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-heat-rank",
@@ -228,13 +229,13 @@
         "trading"
       ],
       "summary": "Screens GMGN trending data across seven chains and returns a short list of tokens that pass liquidity, volume, concentration and rug-risk gates, each with a 0-100 score.",
-      "fitReason": "Shares the trending feed with gmgn-market trending and risk checks with gmgn-contract-dd, but adds a gated and scored shortlist.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the trending feed with gmgn-market trending and risk checks with gmgn-contract-dd, but adds a gated and scored shortlist."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-holder-analysis",
@@ -260,13 +261,13 @@
         "trading"
       ],
       "summary": "Analyzes a token's holder structure on Solana and EVM chains through gmgn-cli and a Python script. It reports chip distribution, entry cost, whale and risk wallet behavior, and gives a rating based only on token structure.",
-      "fitReason": "Adds on-chain token holder analysis from GMGN data, which none of the plugin's session, review, pull request, or repository maintenance capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds on-chain token holder analysis from GMGN data, which none of the plugin's session, review, pull request, or repository maintenance capabilities cover."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-kline-pattern",
@@ -292,13 +293,13 @@
         "trading"
       ],
       "summary": "Classifies a token's candles into a named price-action pattern and scores it from 0 to 100 using six measurements computed from one kline response. Each point added or deducted comes with its stated reason.",
-      "fitReason": "Adds chart pattern reading on top of the raw candle data that the gmgn market kline command returns, and does not overlap with the listed capabilities.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds chart pattern reading on top of the raw candle data that the gmgn market kline command returns, and does not overlap with the listed capabilities."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-market",
@@ -324,13 +325,13 @@
         "trading"
       ],
       "summary": "Queries crypto token price charts, trending and newly launched meme coins, hot-search rankings and token or wallet lookups across several blockchains through the gmgn-cli command line tool. It is a skill that runs market data queries.",
-      "fitReason": "Adds market data lookups for token charts, trends and wallets, which the directory's workflow capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds market data lookups for token charts, trends and wallets, which the directory's workflow capabilities do not cover."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-narrative",
@@ -356,13 +357,13 @@
         "trading"
       ],
       "summary": "Writes a two-field narrative card for a crypto token, covering the story it tells and how its social posts spread, using on-chain data and individually opened posts. It reports social evidence as missing when the search provider is unavailable.",
-      "fitReason": "Adds a crypto token research skill that shares no capability with the plugin's development, review and repository workflows.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a crypto token research skill that shares no capability with the plugin's development, review and repository workflows."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-portfolio",
@@ -388,13 +389,13 @@
         "trading"
       ],
       "summary": "Analyzes one or many crypto wallets on Solana, BSC, Base or Ethereum for holdings, profit and loss, win rate, trading stats and tokens launched by a developer wallet. Uses the GMGN CLI for structured data.",
-      "fitReason": "It adds on-chain wallet analysis through the GMGN API, which none of the CedarLoom capabilities covers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds on-chain wallet analysis through the GMGN API, which none of the CedarLoom capabilities covers."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-swap",
@@ -420,13 +421,13 @@
         "trading"
       ],
       "summary": "Submits real on-chain token swaps, multi-wallet batch trades, limit orders and stop loss or take profit orders on Solana, BSC, Base and Ethereum through the GMGN API. It holds a private key and is meant for trades whose contract has already been settled.",
-      "fitReason": "Adds on-chain token trading and order management, which the Directory's session rules, change-risk classes and GitHub workflow capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds on-chain token trading and order management, which the Directory's session rules, change-risk classes and GitHub workflow capabilities do not cover."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-token",
@@ -434,7 +435,7 @@
       "name": "gmgn-token",
       "owner": "gmgnai",
       "repo": "gmgn-skills",
-      "score": 74.56,
+      "score": 74.62,
       "stars": 781,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -452,13 +453,13 @@
         "trading"
       ],
       "summary": "Researches a crypto token by contract address across several chains, covering price, liquidity, holders, traders, smart money positions and security checks through the GMGN command line tool.",
-      "fitReason": "Adds on-chain token research through an outside API, which none of the listed capabilities cover, and requires a global install and an API key.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds on-chain token research through an outside API, which none of the listed capabilities cover, and requires a global install and an API key."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-token-buy",
@@ -484,13 +485,13 @@
         "trading"
       ],
       "summary": "Turns a token name or symbol into one exact contract on a supported chain, then runs liquidity, depth and risk gates and drafts a buy order card for the owner to confirm before handing off to a separate swap skill.",
-      "fitReason": "Adds a pre-buy flow that resolves token names, runs the gates and sizes the order, while signing and submitting stay with a separate swap skill and the plugin does not trade.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a pre-buy flow that resolves token names, runs the gates and sizes the order, while signing and submitting stay with a separate swap skill and the plugin does not trade."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-track",
@@ -516,13 +517,13 @@
         "trading"
       ],
       "summary": "Pulls recent trades from Smart Money, KOL and personally followed wallets on GMGN across several chains, and lists the tokens a wallet has bookmarked. Useful for spotting copy-trade ideas and whale activity.",
-      "fitReason": "Adds on-chain wallet and token tracking beside the CedarLoom development workflow tools, with no overlap in session rules, reviews or repository management.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds on-chain wallet and token tracking beside the CedarLoom development workflow tools, with no overlap in session rules, reviews or repository management."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-wallet-analysis",
@@ -548,13 +549,13 @@
         "trading"
       ],
       "summary": "Builds a pass or fail dossier on a crypto wallet through four gates covering authenticity, recent edge, fill reachability and loss control, then reports its holdings, entry market-cap band, copy window and a size cap.",
-      "fitReason": "It shares no capability with the plugin's workflow tools and adds a wallet copy-trading analysis that the plugin does not offer.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares no capability with the plugin's workflow tools and adds a wallet copy-trading analysis that the plugin does not offer."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-wallet-review",
@@ -580,13 +581,13 @@
         "trading"
       ],
       "summary": "Gives a short trading portrait of one wallet address across Solana and EVM chains, with a style tag, a one-sentence recap and one next-step tip for a chosen period.",
-      "fitReason": "A skill for review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "A skill for review."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-wallet-score",
@@ -612,13 +613,13 @@
         "trading"
       ],
       "summary": "Scores a wallet address on profitability, copy-tradeability and token-launch reputation from GMGN portfolio data, with a backtest of what a copier would keep. It runs a Python analysis script through the gmgn-cli tool.",
-      "fitReason": "Shares no listed capability with CedarLoom and adds on-chain wallet scoring for trading analysis beside its repository and session tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares no listed capability with CedarLoom and adds on-chain wallet scoring for trading analysis beside its repository and session tools."
     },
     {
       "id": "gh.gmgnai.gmgn-skills.skills.gmgn-wallet-style",
@@ -644,13 +645,13 @@
         "trading"
       ],
       "summary": "Tags a wallet's trading style from GMGN stats and recent trades, naming the number that triggered each tag. It can also render the tag as an interactive preview or on a screenshot when asked.",
-      "fitReason": "It adds wallet style tagging from GMGN trade data, which none of the plugin's own capabilities provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds wallet style tagging from GMGN trade data, which none of the plugin's own capabilities provide."
     },
     {
       "id": "gh.luxalgo.vela.skills.building-vela-charts",
@@ -658,12 +659,12 @@
       "name": "building-vela-charts",
       "owner": "luxalgo",
       "repo": "vela",
-      "score": 80.58,
-      "stars": 1727,
+      "score": 80.68,
+      "stars": 1731,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T13:38:06Z",
+      "pushedAt": "2026-12-15T03:05:22Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -679,13 +680,13 @@
         "vela"
       ],
       "summary": "Explains how to build financial charts with the Vela library, covering a full chart app or bare chart, market data providers, Pine Script indicators, themes and saved state.",
-      "fitReason": "Teaches how to build Vela charts, a topic that none of the workflow, review, repository or maintenance capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Teaches how to build Vela charts, a topic that none of the workflow, review, repository or maintenance capabilities cover."
     }
   ]
 }

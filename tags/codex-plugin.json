@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.alexgreensh.anidoodle._.anidoodle",
@@ -8,7 +8,7 @@
       "owner": "alexgreensh",
       "repo": "anidoodle",
       "score": 85.99,
-      "stars": 3160,
+      "stars": 3196,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -37,12 +37,13 @@
         "procedural-generation",
         "skill"
       ],
-      "summary": "Anidoodle is a plugin that enables coding agents to generate artistic illustrations, animations, and musical scores using predefined styles.",
-      "fitReason": "It adds capabilities for procedural visual and audio content creation to an agent's workflow.",
+      "summary": "anidoodle writes illustrations, drawing timelapses, films and interactive web art as code, in 32 drawing styles and 21 music styles. The same source redraws the same picture on every render.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "It makes creative art and scored films from code, which shares no workflow with CedarLoom's coding flow and adds a separate creative output beside it."
     },
     {
       "id": "gh.boshu2.agentops.plugin",
@@ -71,11 +72,12 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "This tool provides observability and process management for artificial intelligence coding agents. It tracks development workflows as graphs and organizes review processes for code changes.",
-      "fitReason": "Skills or commands for planning and review.",
+      "summary": "Claude Code plugin bundling AgentOps skills, subagents and a policy hook dispatcher for DevOps style work with AI coding agents. Its folders are generated copies, so changes belong in the canonical source folders.",
       "agents": [
-        "claude-code"
-      ]
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for planning and review."
     },
     {
       "id": "gh.google.elephant-goldfish-model._.egm",
@@ -84,11 +86,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 78.97,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -109,12 +111,13 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM is a plugin that assists with software design by drafting specifications and using fresh AI agents to review documents against project context. It helps identify gaps and assumptions in development plans before implementation begins.",
-      "fitReason": "Skills or commands for review.",
+      "summary": "EGM is a plugin for coding agents that drafts software design specifications and has fresh reviewers, without the earlier conversation, examine them. The owner makes the trade-offs, approves the spec, and runs drift reports against the code.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review."
     },
     {
       "id": "gh.haydenschmitty.floorplan._.floorplan",
@@ -123,9 +126,9 @@
       "owner": "haydenschmitty",
       "repo": "floorplan",
       "score": 66.67,
-      "stars": 8250,
+      "stars": 8335,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-11-16T16:57:59Z",
       "archived": false,
@@ -144,12 +147,13 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "Floorplan generates an interactive, plain English map of a codebase to visualize file connections, web requests, and component structures.",
-      "fitReason": "It provides a visual overview of application architecture and recent changes to help developers understand and verify their codebase.",
+      "summary": "Floorplan is a plugin for Claude Code and Codex that reads your codebase and draws an interactive, plain-English map of its parts, files, connections and web requests. It also offers a health check for common security mistakes, a view of recent AI changes and blueprints for planned apps.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Shares the Health check idea with the security alert and checks parts of the CedarLoom Directory plugin, but its main job is mapping and diagrams, which CedarLoom does not cover."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
@@ -158,7 +162,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.34,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -187,13 +191,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "This plugin provides a suite of specialized skills and agent workflows designed to improve code generation and bug resolution outcomes.",
-      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges.",
+      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
       "agents": [
         "claude-code",
         "codex",
-        "antigravity"
-      ]
+        "antigravity",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart; skills or commands for review and merges."
     },
     {
       "id": "gh.nykooi1.vibe-wise._.vibe-wise",
@@ -202,7 +207,7 @@
       "owner": "nykooi1",
       "repo": "vibe-wise",
       "score": 73.09,
-      "stars": 4542,
+      "stars": 4541,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -213,12 +218,13 @@
         "claude-code-plugin",
         "codex-plugin"
       ],
-      "summary": "VibeWise is a plugin for Claude Code that guides users through a structured planning and implementation process to support learning during software development.",
-      "fitReason": "Hooks that always run on SessionStart.",
+      "summary": "VibeWise is a Claude Code and Codex plugin that makes you design first. The AI asks for your approach, helps weigh tradeoffs, waits for your confirmation, then writes the code and explains what changed.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart."
     },
     {
       "id": "gh.sethgammon.citadel._.citadel",
@@ -244,12 +250,12 @@
         "developer-tools",
         "mcp"
       ],
-      "summary": "Citadel maintains project state and workflow progress across multiple agent sessions to enable complex task management.",
-      "fitReason": "Skills or commands for review and merges.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Skills or commands for review and merges."
     },
     {
       "id": "gh.yannelli.be-concise.plugins.concise",
@@ -275,12 +281,13 @@
         "hooks",
         "omp-plugin"
       ],
-      "summary": "Be Concise blocks verbose or machine-like text generated by the agent before it is committed to a file or repository. It monitors writing in real time and requires the agent to rewrite text that violates configured length, style, or vocabulary constraints.",
-      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit.",
+      "summary": "Be Concise is a plugin for Claude Code, Codex and omp that checks the agent's own writing before it is saved, denying overlong comments, oversized new files, padded PR bodies, em dashes and flagged phrases so the agent can rewrite them.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Hooks that always run on SessionStart and UserPromptSubmit."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.agy-native",
@@ -310,13 +317,13 @@
         "opencode-plugin"
       ],
       "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
-      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -346,13 +353,13 @@
         "opencode-plugin"
       ],
       "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
-      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -382,13 +389,13 @@
         "opencode-skills"
       ],
       "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
-      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-bootstrap",
@@ -397,11 +404,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 72.17,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -423,13 +430,13 @@
         "spec-driven-development"
       ],
       "summary": "EGM bootstrap skill creates and checks README contract files across a directory tree, splitting work into leaf and parent docs with subagent workers and a user approval gate above 15 subdirectories. Its scope is documentation only and no commits.",
-      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-brainstorm",
@@ -438,11 +445,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 77.17,
-      "stars": 27147,
+      "stars": 27283,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T18:26:47Z",
+      "pushedAt": "2026-12-15T14:37:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -464,13 +471,13 @@
         "spec-driven-development"
       ],
       "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
-      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written."
     },
     {
       "id": "gh.haydenschmitty.floorplan.skills.floorplan",
@@ -478,8 +485,8 @@
       "name": "floorplan",
       "owner": "haydenschmitty",
       "repo": "floorplan",
-      "score": 55.07,
-      "stars": 8250,
+      "score": 55.1,
+      "stars": 8335,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -501,13 +508,13 @@
         "vibe-coding"
       ],
       "summary": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
-      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them."
     },
     {
       "id": "gh.jaksenc.icon-design.skills.icon-design",
@@ -515,8 +522,8 @@
       "name": "icon-design",
       "owner": "jaksenc",
       "repo": "icon-design",
-      "score": 72.36,
-      "stars": 781,
+      "score": 72.7,
+      "stars": 872,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -533,13 +540,13 @@
         "svg"
       ],
       "summary": "icon-design is a skill for working with existing icon systems or drawing custom icon families, covering host-matched SVGs, audits, alignment fixes and Visual passes.",
-      "fitReason": "Shares the review and audit pattern of CedarLoom's codebase audits and maintenance passes, but adds icon-specific design guidance that CedarLoom does not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares the review and audit pattern of CedarLoom's codebase audits and maintenance passes, but adds icon-specific design guidance that CedarLoom does not cover."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -548,7 +555,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -578,13 +585,13 @@
         "pstack"
       ],
       "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -593,7 +600,7 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.61,
-      "stars": 5590,
+      "stars": 5640,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -623,13 +630,13 @@
         "pstack"
       ],
       "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
     },
     {
       "id": "gh.nykooi1.vibe-wise.skills.learn",
@@ -638,7 +645,7 @@
       "owner": "nykooi1",
       "repo": "vibe-wise",
       "score": 61.95,
-      "stars": 4542,
+      "stars": 4541,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -650,13 +657,13 @@
         "codex-plugin"
       ],
       "summary": "Activates or resumes a learning-first mode in which the user leads the design and Claude gives concise feedback, explains concepts and writes the agreed code. It keeps local learner notes, runs onboarding on first use and resumes pending checkpoints.",
-      "fitReason": "Sets up session working rules and tracks work per session, but adds a learner-led teaching loop the CedarLoom capabilities do not cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Sets up session working rules and tracks work per session, but adds a learner-led teaching loop the CedarLoom capabilities do not cover."
     },
     {
       "id": "gh.nykooi1.vibe-wise.skills.reset",
@@ -665,7 +672,7 @@
       "owner": "nykooi1",
       "repo": "vibe-wise",
       "score": 72.83,
-      "stars": 4542,
+      "stars": 4541,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -677,13 +684,13 @@
         "codex-plugin"
       ],
       "summary": "Backs up a project's learning notes and restarts onboarding after explicit confirmation, leaving application code, dependencies and Git history untouched. It runs a preview first and only resets when the owner picks Reset learning.",
-      "fitReason": "The item resets its own learning state after confirmation, which touches the session and project-state handling that CedarLoom also covers at session start and through its mishap log, but it does not change code or repositories.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "The item resets its own learning state after confirmation, which touches the session and project-state handling that CedarLoom also covers at session start and through its mishap log, but it does not change code or repositories."
     }
   ]
 }

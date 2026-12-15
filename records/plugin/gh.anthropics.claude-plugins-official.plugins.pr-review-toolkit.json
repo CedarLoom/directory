@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.pr-review-toolkit",
   "name": "pr-review-toolkit",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-10-26",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 1451,
     "alwaysOnComponents": 7,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 0.14,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 0.14
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -72,7 +72,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 89.47,
     "parts": [
@@ -164,11 +164,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -194,36 +194,37 @@
     "github"
   ],
   "summary": {
-    "text": "This toolkit provides a set of specialized agents to perform detailed reviews of code quality, documentation, test coverage, and error handling.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "PR review plugin with six specialized agents that check a pull request for comment accuracy, test coverage, silent error handling, type design, general code quality and code simplification. Each agent can run alone or together on a PR.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "17a99f3a151e35ec987e6ddc32c0e8dcfef4f8232a1adb033425c812e443dfbb",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:42.974Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.473Z",
     "answers": {
       "currentPractice": {
-        "answer": "no",
-        "reason": "Files open with role-play preambles like you are an expert and an elite auditor, and lean on capitals and absolute wording such as IMPORTANT, zero tolerance, non-negotiable and absolutely forbidden."
+        "answer": "partly",
+        "reason": "Most instructions are plain but the files use capitalised IMPORTANT markers and role-play openers such as an expert code reviewer or an elite auditor with zero tolerance. Some dated habits remain."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The review command says to stage all changes before running the full review, but code-reviewer only inspects unstaged diff. The code-simplifier is described as acting autonomously while the command and comment-analyzer treat their roles differently."
+        "reason": "The review command runs the code simplifier to polish code while the other agents only report findings, and the simplifier is told to refine code autonomously. Confidence scales and scope rules also differ between files."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Descriptions are long and include worked examples, and the When to invoke sections repeat the description. The review command also repeats agent descriptions and workflow advice that add little."
+        "reason": "Several descriptions carry long example blocks, each agent repeats a When to invoke section and generic output templates, and the command adds lengthy workflow filler. The core instructions are otherwise focused."
       },
       "distinctComponents": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "Each agent has its own focus, but code-reviewer, code-simplifier and silent-failure-hunter overlap on error handling and style rules, and the command restates each agent description. Overall the set is mostly distinct."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.1",
@@ -258,7 +259,8 @@
     "agentInheritsAllTools": true
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

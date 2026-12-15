@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.security-audit-skill.skills.security-audit",
   "name": "security-audit",
   "links": {
@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:24:24Z",
+    "pushedAt": "2026-12-15T11:14:46Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5852f9472931da430a06727b7943f26ac39fb08a"
+    "headSha": "8304034de403082b389a20eeef0e19ad4bc2078c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 88000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 6400,
-    "sentiment": 0.6,
+    "adoption": 6200,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 457,
@@ -67,7 +67,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 87.92,
     "parts": [
@@ -171,7 +171,33 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 50,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 0,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
@@ -184,8 +210,8 @@
     "sourceHash": "8288247900845f316e12d8c86ca22258e5b5265c01b244180d9fadbe612592ab",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "5852f9472931da430a06727b7943f26ac39fb08a",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8304034de403082b389a20eeef0e19ad4bc2078c",
   "sinceLastRating": {
     "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
     "files": [
@@ -250,7 +276,7 @@
   "copyFrom": {
     "repository": "cloudflare/security-audit-skill",
     "path": "skills/security-audit",
-    "commit": "5852f9472931da430a06727b7943f26ac39fb08a"
+    "commit": "8304034de403082b389a20eeef0e19ad4bc2078c"
   },
   "flagLines": [],
   "review": {
@@ -276,6 +302,29 @@
       "toolAccess": {
         "answer": "yes",
         "reason": "It reads the checkout and runs a local script that executes no code, and it asks the user before any network fetch or repository access."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.515Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current models, with plain process rules and no role-play preamble or capital-letter commands. Heavy repeated Never and Do not rules and long scaffolding are the remaining dated habit."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "The full audit is said to need an explicit request, yet decision steps make the unit review, second check and cross-unit pass its default. The mode rules also say diff review runs no sub-agents but then allow one checker."
+      },
+      "earnsContext": {
+        "answer": "no",
+        "reason": "Far too long for a context window, with large tables, a full six-phase procedure, a copied promotion script and many cross references that belong in separate files. Much of it is reference material read only when needed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as diff review, pen tests and codebase audits, so a task would match it. It adds a specific gated workflow and severity anchors rather than generic security practice."
       }
     }
   }

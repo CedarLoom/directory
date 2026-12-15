@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.affaan-m.ecc.skills.agent-eval",
   "name": "agent-eval",
   "links": {
@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:30:15Z",
+    "pushedAt": "2026-12-15T20:42:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "headSha": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7700,
+    "installs": 7800,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides a mechanism for benchmarking and performance analysis of various coding agents rather than managing internal repository agent workflows."
+    "reason": "Benchmarks which agent to pick on your own tasks, while CedarLoom runs and tracks its own work per issue and per branch, so the two cover different needs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 87.21,
+    "total": 87.23,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.71,
+        "points": 5.73,
         "max": 10
       },
       {
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "Agent-eval provides a framework to run coding agents against defined tasks to measure success rates, execution time, and total costs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Compares coding agents such as Claude Code, Aider and Codex head to head on custom YAML tasks, measuring pass rate, cost, time and consistency across repeated runs in isolated git worktrees.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "c651db89392018471543822e1ad5183cf25f7815f70ad4e533b7f7bbfcd171eb",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "b331b473015b3ae0ee2c3fc50a7fb2b9d7385bacee0a87c75ff6a3fa48df2574",
   "kind": "skill",
   "frontmatterFields": [
@@ -293,55 +293,55 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/agent-eval",
-    "commit": "a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad"
+    "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it is for comparing coding agents and measuring performance."
+        "reason": "The skill states it applies when choosing between coding agents or when a setup change needs measured pass rate, cost and time."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives clear instructions on defining tasks, running agents, and generating reports."
+        "reason": "The workflow gives numbered steps for defining tasks, running agents with repeated trials and comparing results in a report."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it provides code samples for YAML task definitions and console output."
+        "reason": "It includes a sample YAML task definition, judge configurations, a run command and a sample comparison table."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it identifies agent non-determinism and the risk of noise from model-based judges."
+        "answer": "partly",
+        "reason": "It notes that agents are non-deterministic and that LLM judges add noise, but it has no dedicated section on its limits or risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it only uses tools necessary to run agents and perform file validation."
+        "answer": "partly",
+        "reason": "Bash is needed to run agents and Write to save results, but Edit, Grep and Glob are not clearly needed for a comparison task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:30:57.165Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.507Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain procedural instructions with no capitals, repeated MUST or NEVER, role-play preamble, or model-generation references. It reads as written for current models."
+        "reason": "Written in plain descriptive prose without shouting, role-play or references to past model limits. It asks for no workarounds for weaknesses that current models lack."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The description, workflow, metric definitions and sample report agree with each other. The example YAML fields match the ones described in the judge sections."
+        "reason": "The description, workflow and examples agree with one another. The commit pin is optional in the YAML yet the advice section treats it as required, a small tension."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core workflow and metrics are lean. The long judge-type YAML samples and the sample report could move to a separate reference file the agent reads only when needed."
+        "reason": "Mostly useful, but the judge type examples repeat snippets already shown in the task definition. The sample report and long judge section could move to a separate reference file."
       },
       "distinctUse": {
         "answer": "partly",
-        "reason": "The description gives clear trigger phrases like choosing between coding agents or measuring a setup change. Much of the body is general eval advice an agent would apply anyway, and the CLI it depends on is not shown being installable."
+        "reason": "The description names concrete triggers like choosing a coding agent and measuring a setup change. Much of the advice on trials and pinned commits is general practice an agent would apply anyway."
       }
     }
   }

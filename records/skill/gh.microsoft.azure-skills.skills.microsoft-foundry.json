@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.microsoft.azure-skills.skills.microsoft-foundry",
   "name": "microsoft-foundry",
   "links": {
@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T18:47:29Z",
+    "pushedAt": "2026-12-15T17:49:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.149",
-      "date": "2026-12-10"
+      "tag": "v1.2.151",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "headSha": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
-  "itemLastCommit": "2026-12-07",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1700,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 290,
     "sentiment": 0.65,
@@ -57,7 +57,7 @@
     "stepCount": 28,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 900000,
+    "installs": 910000,
     "testsShipped": false,
     "readMinutes": 22,
     "toolClasses": 0
@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Microsoft Foundry specific build, deploy and evaluation workflows beside the general rules and worker flows, sharing only the idea of agent evaluation loops and deployment pipelines."
+    "reason": "Shares the idea of guided agent workflows, but adds Foundry specific deploy, evaluation and trace tooling beside the plugin's repository and review flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -181,48 +181,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 37.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Skill for building, deploying, evaluating, optimizing and managing Microsoft Foundry agents, models and resources from start to finish, with sub-skills for each workflow.",
+    "text": "Skill for building, deploying, evaluating, optimizing and managing Microsoft Foundry agents, models and resources, with sub-skills for each workflow and a dependency setup step at the start.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "b94b45fb6743c41e526ea540ab0f2df7c79510514ddf39f9b01364b5c578d991",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 7,
+    "sourceHash": "4fa536e4aac2e2c0d5dfaa2d08a9e584ac12b595b9c8cf8bcf613b09c5ce60bc",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
-  "instructionHash": "dd85e4a871c997323d60bbcb7ea5070a88cf1bd625317e12a77549ca20445b22",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "ca66c8f7540fb71ab970dd0094551dee43453e47",
+  "sinceLastRating": {
+    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "f1ed1b9b8b8b76ea14cd128aa5aa97488b39a3bf9c28e524aad4fe3fb11ac37f",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -307,54 +292,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/microsoft-foundry",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6"
+    "commit": "ca66c8f7540fb71ab970dd0094551dee43453e47"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists a USE FOR set of trigger terms, and the sub-skill table states when each sub-skill applies."
+        "reason": "the description and sub-skill table state which requests trigger each workflow and which ones do not."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Sub-skills and the dependency setup section give ordered procedures to follow before each workflow."
+        "reason": "a mandatory dependency script runs first, then each workflow points to its own step document to follow."
       },
       "examples": {
         "answer": "partly",
-        "reason": "The visible part names many triggers and sub-skills but shows few worked examples; the rest of the file is cut off."
+        "reason": "the visible part of the text gives no worked examples, and the rest of the file is cut off."
       },
       "limits": {
         "answer": "yes",
-        "reason": "A DO NOT USE FOR list and an explicit restriction on the validate sub-skill name the boundaries of the skill."
+        "reason": "the item names do not use lists, a restricted validation sub-skill and mandatory reading rules before workflows."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for setup scripts, azd commands and Azure MCP tools, which is broad, though each is tied to the Foundry tasks it covers."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:52:11.628Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "no",
-        "reason": "The text relies on heavy capitalized MANDATORY and MUST and NEVER rules repeated across sections, a habit that current models do not need. It also tells the agent to strictly follow steps and to ask before acting in many places."
-      },
-      "consistent": {
-        "answer": "partly"
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The file is very long and packs large routing tables, full metadata schema rules, env var mappings and a network troubleshooting section into the main context. Much of this reference material could sit in separate files read only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists many concrete Foundry task phrases an agent would match, and the routing and sub-skill logic adds a procedure specific to Foundry that an agent would not apply well unaided."
+        "reason": "it runs setup scripts and calls Azure MCP tools and azd commands, which is broad but matches the Azure work it covers."
       }
     }
   }

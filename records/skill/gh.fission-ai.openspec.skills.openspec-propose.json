@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.fission-ai.openspec.skills.openspec-propose",
   "name": "openspec-propose",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:29:14Z",
+    "pushedAt": "2026-12-15T17:01:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "headSha": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
   "itemLastCommit": "2026-12-11",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 77000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 5300,
     "sentiment": 0.9,
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 87.86,
     "parts": [
@@ -224,8 +224,8 @@
     "sourceHash": "9a0ec67a365dbb2c04d71ce5743e2c0ba7f4bf3c96c1b4d0cbebefc26e6bf746",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c26a9584064f615d520e5589d070adaaaafc78",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "instructionHash": "1f3febc2b8d114d2987b57770635b0b6959a517338ffd8750748031fa29712ed",
   "kind": "skill",
   "frontmatterFields": [
@@ -320,7 +320,7 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-propose",
-    "commit": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
   "review": {
@@ -351,24 +351,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:33.121Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.516Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain procedure, but it leans on capitalized IMPORTANT and repeated Do NOT and MUST style emphasis that current models do not need."
+        "reason": "Uses many capitalised emphasis words such as IMPORTANT and repeated Do NOT and Never style rules. Those are dated habits that current models do not need."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 6b says to stop once every required artifact is done or skipped, yet also says do not reconsider a skip. The ask-versus-assume rule for ambiguity is also stated in two places that pull in different directions."
+        "reason": "The description promises a quick proposal while the body demands deep discovery and many checkpoints. The skip rules also sit awkwardly with the ask the user rule."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The planning-only boundary, context-not-copied rule and re-read rule are each repeated several times across steps and guardrails. The file is very long for a workflow that could be shortened considerably."
+        "reason": "The planning boundary and root check rules repeat across several sections and the guardrails. Store and lifecycle branches add bulk that could move to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as openspec propose and opsx propose. The body gives a specific OpenSpec artifact workflow an agent would not know on its own."
+        "reason": "The description lists concrete trigger phrases including the command names. The body adds a specific OpenSpec artifact order and dependency walk the agent would not know otherwise."
       }
     }
   }

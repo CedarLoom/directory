@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.vojtaholik.good-css.skills.good-css",
   "name": "good-css",
   "links": {
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2400,
+    "installs": 2500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -63,18 +63,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a set of standardized style practices that integrate with existing CSS or utility frameworks to improve layout and interaction."
+    "reason": "It adds styling guidance for writing CSS, which none of the plugin's capabilities cover, and it shares no workflow with them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 68.52,
+    "total": 68.58,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.17,
+        "points": 4.23,
         "max": 10
       },
       {
@@ -172,20 +172,45 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides a collection of modern CSS patterns and responsive design techniques to replace complex media queries and scripts.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Teaches coding agents modern CSS techniques that replace breakpoint ladders, wrapper elements and scripts. Reference files cover layout, text, interaction, motion and scrolling, and the agent reads only the ones that match the task.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "453e53ca8210426700932cd85c3deb69521790e92e885d91f98806a1a364aeb4",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ed4362f1c371c7b45c10d1007f5dbd8610df5323",
   "instructionHash": "2baad0a8f17726c80b824cabc21cafc51f24aba5ed7d426bb17b90e2c702d2ba",
   "kind": "skill",
@@ -228,28 +253,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text explicitly defines scenarios for styling, editing, and reviewing CSS or component layouts."
+        "reason": "The description and the opening rules name the styling tasks where it applies, including plain CSS, Tailwind, StyleX and inline styles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides specific techniques, configuration instructions, and a reference table for applying them."
+        "reason": "It gives a clear order of work, reading the matching reference file before writing and then applying the listed rules."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes property examples and references to specific files for common styling tasks."
+        "answer": "partly",
+        "reason": "It includes short inline code snippets for individual properties, but no complete worked examples of a full component."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It describes browser support considerations and lists specific techniques to avoid."
+        "reason": "It states that it sets no browser floor, tells the user to check support, and defers motion work to other named skills when they are installed."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It performs text-based guidance without requesting extra permissions."
+        "reason": "It needs only reading its own reference files and editing the project's styles, and it declares no tool access beyond that task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.569Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "The text states modern declarations and avoids capitals, repeated MUST, role-play and step-by-step crutches. Its version notes concern a Tailwind floor, which is a current concern rather than a past model habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Rules in the body, the reference table and the description agree with each other. The motion section defers to outside skills only when they are installed, which stays coherent."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The index table and the browser support and motion sections add some overhead. Most detail already sits in separate reference entries, though the opening paragraphs repeat the same idea."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as writing, editing or reviewing styles in any form and building a page. It supplies specific conventions like logical properties and oklch colors that an agent would not apply unprompted."
       }
     }
   }

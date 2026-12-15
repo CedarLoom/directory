@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.remotion-dev.skills.skills.remotion-elements",
   "name": "remotion-elements",
   "links": {
@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9400,
-    "starTrend": 0.05,
+    "stars": 9500,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 160000,
+    "installs": 170000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -62,23 +62,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends the agent's ability to scaffold and configure projects by adding specific visual components to video compositions."
+    "reason": "Adds Remotion video component installation, which none of the plugin's capabilities cover, beside its project setup and build flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 84.62,
+    "total": 84.71,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.71,
+        "points": 9.79,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.91,
+        "points": 9.92,
         "max": 10
       },
       {
@@ -171,20 +171,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 100,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill installs reusable video components and libraries into a Remotion project using command line tools.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Installs reusable Remotion video components, such as titles, backgrounds, charts and caption styles, into a project and registers Element libraries in Remotion Studio.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "2fe7f2f4fa7da5ed620397b3dfb88391a65d93ff22f4a479d55113d2fd82c890",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -289,29 +315,26 @@
     "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a"
   },
   "flagLines": [],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.538Z",
+    "answers": {
+      "currentPractice": {
         "answer": "yes",
-        "reason": "The text specifies using the skill when provided with a URL for an Element page or library, or when a video project needs a ready-made component."
+        "reason": "Written as plain imperative steps with no capitalised rules, repeated MUST or role-play preamble. Version gates address the CLI rather than old model habits."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "It provides a detailed checklist and procedure for discovering, testing, installing, and adapting video elements."
+        "reason": "The steps, the library install rule and the fallback paths agree with each other and with the description. Nothing contradicts the stated use."
       },
-      "examples": {
+      "earnsContext": {
         "answer": "yes",
-        "reason": "The text provides exact command lines and steps for finding, installing, and validating components."
+        "reason": "The file stays compact with a short checklist and a brief reference list. Little repetition and no long tables or examples that belong in another file."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "It notes risks regarding versions, dependency on external content, and potential file overwriting."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It only uses the command line to modify project configuration and source files as requested."
+        "reason": "The description names Element page URLs and library URLs as triggers a task would match. The CLI steps and dry run checks add a procedure an agent would not know unaided."
       }
     }
   }

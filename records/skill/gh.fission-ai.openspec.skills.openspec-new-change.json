@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.fission-ai.openspec.skills.openspec-new-change",
   "name": "openspec-new-change",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:29:14Z",
+    "pushedAt": "2026-12-15T17:01:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "headSha": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
   "itemLastCommit": "2026-12-11",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 77000,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 5300,
     "sentiment": 0.9,
@@ -82,7 +82,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 90.93,
     "parts": [
@@ -224,8 +224,8 @@
     "sourceHash": "900c78101a9b9ccd2628c65f3840120e38f89268f114b42e9b50b7e61c3cc318",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "f0c26a9584064f615d520e5589d070adaaaafc78",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
     "files": [
@@ -316,29 +316,29 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-new-change",
-    "commit": "f0c26a9584064f615d520e5589d070adaaaafc78"
+    "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:34:27.933Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.516Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Several Do NOT and STOP emphasis lines and an IMPORTANT banner appear in capitals. The rest is plain procedure without role-play or step-by-step crutches."
+        "reason": "Relies on capitalised emphasis such as IMPORTANT and repeated Do NOT commands. Current models follow plain wording without this shouting."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "Step 3 uses the instructions create command as the project check, while the Project check section asks for a list run before any write. The overall flow otherwise agrees with the guardrails."
+        "reason": "Step 3 says to skip creation for an existing change, while the guardrails say to suggest continuing it, and the project check names a different command than the create call. These overlaps leave the flow ambiguous."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Store selection, lifecycle handling and error recovery branches are long and could move to a separate reference file. Some repetition of the root check also adds length."
+        "reason": "Store selection, lifecycle handling and error recovery rules take up much of the file and could sit in a separate reference file. The core steps themselves are short and clear."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as openspec new change and opsx new. The body gives CLI-specific sequencing the agent would not know on its own."
+        "reason": "The description names the trigger situations and the exact phrases a user would say. It supplies CLI-specific workflow steps that an agent would not know without it."
       }
     }
   }

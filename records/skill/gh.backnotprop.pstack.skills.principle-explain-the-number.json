@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.principle-explain-the-number",
   "name": "principle-explain-the-number",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 19000,
+    "installs": 20000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This adds a rigorous reasoning process for evaluating performance metrics and test results to ensure findings are accurate."
+    "reason": "Adds a method for checking measured numbers such as speedups and eval results, which the plugin's listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.46,
+    "total": 75.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.9,
+        "points": 6.97,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "distinctUse",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         }
       ]
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill provides a structured framework for validating quantitative measurements by identifying limiting factors and potential sources of error before acting on the data.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Guides an agent to set the decision and noise floor before a run, find the limiter behind a measured number, and rule out other causes such as errors or cached work.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "16131d66eb1171acd9fbc280d977285ebc68548365cbd53f0d6ab9ab2b254fbd",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "e3807867286d163077c56f58f2985fb108bff2517600951933c86a7361981292",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-explain-the-number",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly mandates application before reporting or acting on any measured value like speed or throughput."
+        "reason": "The text states it applies before measuring a number and before acting on or reporting one."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear procedure including writing decisions, checking limiters and listing alternative explanations for the data."
+        "reason": "It gives four ordered guidance points plus a pointer to a benchmark checklist for performance numbers."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It refers to other skills for benchmarks but does not include concrete case studies or step by step execution examples."
+        "answer": "no",
+        "reason": "It includes no worked examples, only a reference to another skill for performance cases."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It identifies the risk of measurement noise and incorrectly attributed causality as primary constraints to address."
+        "answer": "partly",
+        "reason": "It does not name explicit limits, though it stresses noise, spread and ruling out other causes."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It disables model invocation and relies on the user to apply the logic manually to keep access minimal."
+        "reason": "It declares no tools and only refers to a sibling skill, so it asks for no more access than its task needs."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:44:08.797Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The skill uses plain imperative bullets without capitals, repeated MUST or NEVER, role-play preambles, or step-by-step crutches. It has no references to past model generations."
+        "reason": "Written in plain imperative prose without shouted rules or role-play framing. It names no model generations and uses no step by step crutch."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The bullets, the benchmark cross-reference and the eval guidance agree with each other and with the description. Nothing contradicts."
+        "reason": "The steps and the description point the same way with no conflicting rules. The benchmark pointer and the eval guidance agree with the main procedure."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The skill is short and every bullet carries a distinct check. It has no long tables, examples or filler."
+        "reason": "The text is short and each bullet adds a distinct check. The one pointer to another skill avoids duplicating benchmark detail."
       },
       "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names trigger terms like speedup, latency and eval result that a task would match. However, disable-model-invocation means it will not load automatically, and much of the content is general measurement hygiene."
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as speedup, latency and eval result. The limiter and rule out steps add a specific procedure beyond general practice."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.elementalsouls.claude-bughunter._.claude-bughunter",
   "name": "claude-bughunter",
   "links": {
@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T04:36:07Z",
+    "pushedAt": "2026-12-15T21:50:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1",
       "date": "2026-06-05"
     },
     "archived": false,
-    "headSha": "3ee03991e41ce4b38e2219fe9969d8da62c5631b"
+    "headSha": "30c37dbc9110933dd830a939fa17c9314469a680"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -40,26 +40,26 @@
     }
   ],
   "signals": {
-    "stars": 38000,
-    "starTrend": 0.63,
+    "stars": 39000,
+    "starTrend": 0.61,
     "starsGained30d": 0,
     "adoption": 3600,
-    "sentiment": 0.65,
+    "sentiment": 0.7,
     "release": true,
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": false,
     "noDatedModels": false,
-    "listingTokens": 13895,
-    "alwaysOnComponents": 101,
+    "instructionsRead": false,
+    "listingTokens": 14287,
+    "alwaysOnComponents": 104,
     "hasComponents": true,
+    "componentWhenShare": 0,
+    "componentExampleShare": 0,
     "hasEvals": true,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 0,
-    "componentExampleShare": 0
+    "readmeUsage": false
   },
   "flags": [
     "mcp-secrets-required",
@@ -90,14 +90,14 @@
     "web-security"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the ability to run automated security research and maintenance tasks within the agent session."
+    "reason": "It shares the Claude Code plugin format with CedarLoom but focuses on offensive security testing rather than repository workflow, change risk classes and pull request handling."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 37,
     "parts": [
@@ -190,7 +190,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 0,
+      "total": 12.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -199,7 +199,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -219,37 +219,37 @@
     "github"
   ],
   "summary": {
-    "text": "Claude-bughunter provides a collection of agent skills and commands to support security research, web application testing, and red team activities. It automates the detection of vulnerabilities by loading specific patterns and techniques based on user requests.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "1b59933d68fc436d1ffe68c90ee7d4f1a500fa7003a7ad38b221a741aed7b03f",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "text": "A Claude Code plugin bundle of 87 skills and 17 slash commands for bug bounty hunting and external red-team work. It covers web app and API bug classes, enterprise identity and cloud attack chains, and report triage with severity and evidence checks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "7cc56a25634f56646cee8e754205100aea6d96250ade4cb315c385acf46938b5",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:25:31.389Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.477Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "Files lean on all caps headings, repeated NEVER and DON'T rules and a top one percent hacker persona. These dated emphasis habits add noise for current models."
+        "reason": "The files use heavy capitals and absolute rules such as NEVER and ALWAYS, plus hard-coded tool versions and a 2025 reference. Many habits such as all-caps mandates and threat-style rules are dated for current models."
       },
       "consistent": {
-        "answer": "no",
-        "reason": "Rules conflict across files, such as always rejecting OAuth client secrets in mobile apps while the APK skill treats them as findings. The toolkit says to skip 403 probes yet its ffuf examples keep 403 hits."
+        "answer": "partly",
+        "reason": "The bb-local-toolkit skill says to stop after a 5-minute rule yet also a one-hour rule, and it says a finding must pass a gate while the methodology file has a different severity approach. The toolkit also contradicts itself on automated scanning versus its own heavy use of tools."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The bug bounty files are very long and repeat material, with IDOR, SSRF and related skills sections recurring. Large reference catalogs are inlined in the main skill instead of being kept in files read only when needed."
+        "reason": "The bb-local-toolkit and bb-methodology files are very long, repeat the same gates and checklists in several places, and carry large reference blocks that should live in separate files loaded on demand. Much of the content is filler for the context window."
       },
       "distinctComponents": {
         "answer": "no",
-        "reason": "The bb local toolkit largely duplicates the bb methodology and bug bounty workflow, and its description overlaps both. The APK pipeline also overlaps with the recon and cloud chaining skills it routes to."
+        "reason": "The bb-local-toolkit and bb-methodology skills overlap heavily on workflow phases, hunting checklists and report guidance, and both duplicate the bug-bounty routing role. The apk skill also repeats its chain advice in several sections."
       }
     }
   },
-  "ratedCommit": "3ee03991e41ce4b38e2219fe9969d8da62c5631b",
+  "ratedCommit": "30c37dbc9110933dd830a939fa17c9314469a680",
   "flagLines": [
     {
       "flag": "injection-phrase",
@@ -270,9 +270,9 @@
   "kind": "plugin",
   "version": "2.1.0",
   "components": {
-    "skills": 85,
+    "skills": 87,
     "agents": 0,
-    "commands": 16,
+    "commands": 17,
     "hooksByEvent": {},
     "mcpServersByTransport": {
       "stdio": 1
@@ -293,20 +293,20 @@
       "enterprise-vpn-attack",
       "evidence-hygiene",
       "exploit-completion",
-      "hunt-api-misconfig"
+      "exploit-research"
     ],
     "agents": [],
     "commands": [
       "autopilot",
       "chain",
       "diff",
+      "grill-me",
       "hunt",
       "intel",
       "memory-gc",
       "pickup",
       "recon",
-      "remember",
-      "report"
+      "remember"
     ],
     "mcpServers": [
       "hackerone"
@@ -317,7 +317,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": true,

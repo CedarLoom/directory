@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-reviewer",
   "name": "convex-reviewer",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -174,21 +174,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 87.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill performs automated reviews of Convex backend code to identify security, performance, and structural issues.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Reviews Convex code in a convex directory for auth, ownership, validator, index and scheduling problems, grouping findings by severity with a fix for each.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "822f19f32507afb8f6a91baa570947098164a43306fafa7cf557a110569ff7fe",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "baeaeb53eaac3cbd82d64cf606c54757f69c7d19bec35a538b0fccd8cd6d6dc1",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,7 +251,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-reviewer",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -236,28 +261,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to use the skill when reviewing or auditing Convex functions before shipping code."
+        "reason": "The description states it is for reviewing or auditing Convex functions before shipping."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a clear three pass workflow for security, performance, and code quality."
+        "reason": "It gives three ordered review passes followed by a report grouped by severity."
       },
       "examples": {
         "answer": "no",
-        "reason": "It provides general rules and severity levels but lacks specific code snippets or concrete scenarios."
+        "reason": "The text includes no examples of findings, fixes or output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It explicitly identifies critical risks such as unauthenticated mutations and performance anti-patterns."
+        "answer": "partly",
+        "reason": "It limits scope to the convex directory and sets severity rules, but it does not name what the review cannot cover."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The task focus is narrow and confined to checking specific file patterns within a repository."
+        "reason": "The text asks for no tools beyond reading the code and reporting findings, which fits the task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "yes",
+        "reason": "Written in plain calm sentences with no shouting, role-play or step crutches. Its checks target real Convex pitfalls rather than old model weaknesses."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "Severity levels and workflow steps agree with the rules listed below them. The description matches the checklist content."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "A generated-file header and a checklist repeated between the workflow and the rules add filler. The core checks are compact enough to stay in context."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names review of Convex functions before shipping, a task an agent would match. It adds Convex-specific checks like index use and internal scheduling that a general agent might miss."
       }
     }
   }

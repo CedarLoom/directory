@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.boshu2.agentops.plugin",
   "name": "agentops",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 1383,
     "alwaysOnComponents": 32,
     "hasComponents": true,
+    "componentWhenShare": 0.97,
+    "componentExampleShare": 0.31,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": false,
-    "readmeUsage": false,
-    "componentWhenShare": 0.97,
-    "componentExampleShare": 0.31
+    "readmeUsage": false
   },
   "flags": [
     "hook-shell-command",
@@ -89,7 +89,7 @@
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 44.24,
     "parts": [
@@ -181,7 +181,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -195,7 +195,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -210,33 +210,33 @@
     "github"
   ],
   "summary": {
-    "text": "This tool provides observability and process management for artificial intelligence coding agents. It tracks development workflows as graphs and organizes review processes for code changes.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Claude Code plugin bundling AgentOps skills, subagents and a policy hook dispatcher for DevOps style work with AI coding agents. Its folders are generated copies, so changes belong in the canonical source folders.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f7e57e8865747fe765c985dcad808654bbc93a7d4b9e84f0303fda3bc6394473",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:04.410Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.046Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Most of the text is plain prose without capital emphasis or threats. Heavy rule stacks and workarounds for old CLI versions still remain."
+        "reason": "Several files pin CLI versions with dated re-check notes and carry workarounds for tool quirks, which suits past tooling more than current models. Most prose avoids capitals, role-play and repeated MUST rules."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The agy-native skill says validators stay read-only, yet its review block approves every tool call over the workspace. Otherwise the files agree on bounds, verdict limits and authority."
+        "reason": "The files largely agree on routing and authority rules. The interview file is cut off mid sentence, so its rules cannot be checked against the others."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "Deadline, stdin and sandbox guidance is repeated across the agy-native, claude-exec and codex-exec files. The agy-native file also carries long CLI detail inline that could live in a reference file."
+        "answer": "partly",
+        "reason": "Several skill files run very long and repeat rules in more than one section, as the council and implement files do. Detailed reference material is mostly split into separate files the agent reads when needed."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "Idea Genie duel mode repeats the Council duel mode. The three runtime adapters share much of their procedure, though each targets a different runtime."
+        "reason": "Most skills cover distinct tasks with clear use-when descriptions. The council duel mode and the idea genie duel mode overlap, and the runtime adapters share much of the same structure."
       }
     }
   },
@@ -294,7 +294,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

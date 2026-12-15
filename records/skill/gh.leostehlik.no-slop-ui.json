@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.leostehlik.no-slop-ui",
   "name": "no-slop-ui",
   "links": {
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 190,
+    "stars": 200,
     "starTrend": 1,
     "starsGained30d": 0,
     "adoption": 12,
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 310,
+    "installs": 360,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -88,23 +88,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds specific visual quality standards and design review workflows to the frontend implementation capabilities of the agent."
+    "reason": "Adds frontend design and UI review guidance that the listed capabilities do not cover, though its changes can still pass through the usual build and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 69.43,
+    "total": 69.7,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.48,
+        "points": 1.68,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 4.19,
+        "points": 4.26,
         "max": 10
       },
       {
@@ -200,11 +200,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -214,12 +214,12 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 0,
+          "points": 12.5,
           "max": 25
         },
         {
           "criterion": "distinctUse",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -229,13 +229,13 @@
     "github"
   ],
   "summary": {
-    "text": "No-slop-ui provides design principles and review criteria to build readable, responsive and consistent user interfaces while avoiding generic AI design patterns.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Builds and reviews frontend dashboards, forms and tables for responsive layout, clear hierarchy and missing states, avoiding generic AI styling while respecting the existing design system.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "f162e0e659c391561e16f0f1519df89f3535897dc55f8ca0fd9419e9e6c00704",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "3e380e878707b4fa0f16eac408e16946de54ea45",
   "sinceLastRating": {
     "commit": "43676fec8591868b9be3c8341bafb7c9ad70216e",
@@ -301,51 +301,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill clearly limits its use to tasks involving frontend design, visual polish or UI reviews."
+        "reason": "The skill states an explicit activation boundary, saying when to use it and when not to, such as backend-only tasks."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it provides procedural guidance on planning layouts, choosing stacks, and reviewing results against design standards."
+        "answer": "partly",
+        "reason": "It gives a review checklist and an order for choosing layouts, but many guidelines are principles rather than a step-by-step procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it lists specific layout and component defaults to use when the project lacks an existing design system."
+        "reason": "It includes concrete examples, such as an invitation showing destination and role, and a release queue comparing blockers."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it warns that this skill must not override product requirements, security, accessibility or existing repository design systems."
+        "reason": "It states that it must not override product requirements, accessibility, security, localization, data correctness or the existing design system."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it instructs the agent to only use the specified design resources and warns against installing additional toolchains without permission."
+        "answer": "partly",
+        "reason": "It suggests shell commands for scaffolding and npm version checks, which fit its task, and it bars installing other agent skills without explicit approval."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:58:21.547Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.572Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The rules are stated as plain design defaults and checklists without capitals, threats, role-play or step-by-step crutches. Pinned tool versions and a named user preference are dated details but do not reflect old model habits."
+        "answer": "partly",
+        "reason": "Mostly written for current models but it pins tool versions and cites a dated personal preference. It also leans on long lists of blunt prohibitions instead of explaining reasons."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The activation boundary limits use to explicit requests, while the description invites general dashboard and form work. The stack section also mixes a restrained recipe with a default shadcn stack and a personal preference, which sits awkwardly with the advice to use the least machinery."
+        "reason": "Two starting stacks compete as defaults, a restrained Astro recipe and a shadcn default. The remaining rules agree with each other."
       },
       "earnsContext": {
-        "answer": "no",
-        "reason": "Many prohibitions repeat across the fallbacks and pitfalls lists, and the stack section names specific projects and version pins. The long pitfalls and stack material could live in a separate reference file read on demand."
+        "answer": "partly",
+        "reason": "Stack notes, pinned command lines and a long pitfall list take space that could sit in reference files. Some spacing and border rules restate common practice."
       },
       "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete tasks like dashboards, forms and tables that an agent would match. The concrete fallback values and pitfalls add guidance an agent would not apply as consistently on its own."
+        "answer": "partly",
+        "reason": "The description names concrete tasks like dashboards, forms and tables that a task would match. Many fallback rules however restate general practice an agent would apply anyway."
       }
     }
   }

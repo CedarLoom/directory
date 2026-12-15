@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.nullspace-bitcradle.ats-resume-agent._.ats-resume-agent",
   "name": "ats-resume-agent",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 734,
     "alwaysOnComponents": 2,
     "hasComponents": true,
+    "componentWhenShare": 0.5,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.5,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -79,14 +79,13 @@
     "zero-fabrication"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "This plugin adds specific document generation and data validation capabilities to the Claude Code environment rather than managing repository workflows or agent configuration."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -178,7 +177,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -187,7 +186,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -206,34 +205,32 @@
   "provenance": [
     "github"
   ],
-  "summary": {
-    "text": "This plugin generates LaTeX resumes and cover letters tailored to specific job descriptions using an established career document. It includes an interactive tool to build your source material and a validator to ensure information accuracy.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
-    "sourceHash": "4faf82ad38b26d5794875e2cf251339bbae53e6e9569bf142841e85fd4c0e281",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+  "droppedSummary": {
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
+    "sourceHash": "4faf82ad38b26d5794875e2cf251339bbae53e6e9569bf142841e85fd4c0e281"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:29:11.947Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.502Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "Both files lean on capitals and absolute framing such as HARD CONSTRAINTS, Never and You must, which older model habits called for. The substance itself is current and specific."
+        "reason": "The files lean on capitals, bold Never and must rules, and emphatic hard constraint blocks. Most instructions are plain and fit current models, so the emphasis could be toned down."
       },
       "consistent": {
-        "answer": "yes",
-        "reason": "The two files agree on legacy skipping, fact sources and the agent note rules. The differences, such as the compile note and the achievements count, are deliberate exceptions for a stated mode."
+        "answer": "partly",
+        "reason": "The summary rule asks for 3 to 4 sentences yet also allows fewer, and the template section names differ from the standard names listed. Otherwise the two files agree on the handoff between them."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The rule against inventing facts is restated in many sections, and the LaTeX skeleton repeats the template file. Much of the length is repetition rather than new guidance."
+        "reason": "Both files are very long and repeat content, such as the section list and the redundancy rules restating earlier guidance. The LaTeX reference and detailed standards are useful but could be trimmed."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "One agent writes resumes and cover letters from a finished career document, and the other builds that document. Their tasks and descriptions do not overlap."
+        "reason": "The resume writer and the career document builder cover separate tasks, with descriptions that say when to use each. They do not overlap or duplicate each other."
       }
     }
   },
@@ -266,7 +263,8 @@
     "agentInheritsAllTools": true
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

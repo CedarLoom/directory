@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.gmgnai.gmgn-skills.skills.gmgn-swap",
   "name": "gmgn-swap",
   "links": {
@@ -38,7 +38,7 @@
     "stars": 780,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 160,
+    "adoption": 150,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -78,7 +78,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -220,7 +220,7 @@
     "sourceHash": "87b7b6dd7fb09335ba3d65e86ddf4753b965aedbeac91dcae9b265295f633bba",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
   "instructionHash": "53b7fcf33d71575f54f52eb5c6220673b26b080d957a68d2a074020239235ab5",
   "kind": "skill",
@@ -672,22 +672,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:54:28.341Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.063Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The file leans on capitalised warnings and repeated IMPORTANT, CRITICAL, REQUIRED and NEVER markers, plus a long stack of must-follow rules that current models do not need shouted at them."
+        "reason": "Written with heavy capitals and repeated bold warnings such as IMPORTANT, CRITICAL and REQUIRED, plus many Do NOT and NEVER rules. Current models need far less of this shouting."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The skip override for the pre-swap check clashes with the mandatory wording that every swap must run it. Otherwise the sections agree on chains, units and order polling."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "Much of the body is long field tables, repeated chain lists and parameter dumps that duplicate each other and could live in separate reference files loaded only when needed."
+        "reason": "Long tables of response fields, strategy object schemas and multi-swap parameters sit inline where a separate file would serve better. Several examples repeat the same command pattern."
       },
       "distinctUse": {
-        "answer": "yes"
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases and the body adds GMGN specific facts such as smallest unit amounts, currency addresses and rate limit handling. An agent would not reliably know these without the file."
       }
     }
   }

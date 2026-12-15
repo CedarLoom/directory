@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.tajd.economist-style-guide-plugin.economist-style",
   "name": "economist-style",
   "links": {
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 67,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends the audit capabilities of the agent by applying specific editorial rules to documents and code comments."
+    "reason": "Adds a writing style skill for prose and documentation, which none of the listed workflow, review, repository and watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 78.86,
     "parts": [
@@ -203,33 +203,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin enforces editorial standards for clarity, precision and brevity by identifying passive voice, vague language and stylistic errors in text files.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Claude Code skill that applies The Economist house style to written text, flagging passive voice, weasel words, filler and common errors while keeping the document's existing British or American spelling. Independent project, not affiliated with The Economist.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "1cecff211bac2029b30b510998b6a7a1dc0cc7e23abf5baabe4521a7b9bc6096",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:25.200Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.494Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The file uses an all caps IMPORTANT marker and a run of Never and Do not rules. These are dated habits, though the core style guidance itself is sound for current models."
+        "reason": "Mostly written for current models as a style guide. Some capitalised IMPORTANT emphasis and repeated Never and Do not framing remain as dated habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The workflow steps, tone rules and output format do not conflict with each other. Structure checks appear in two steps, which is overlap rather than contradiction."
+        "reason": "The rules and workflow agree with each other and with the description. Dialect detection in step one and optional dialect checks in step five sit together without conflict."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "Heavy material like the signature rules and detailed checks is split into reference files, which is good. The main file still repeats quick checks that the reference files already cover, and it restates the Orwell rules and tone list at length."
+        "reason": "Much of the body repeats quick checks and tone points already listed in earlier sections. The Orwell rules and tone list sit inline rather than in reference files, though the detailed material is correctly deferred."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "There is a single skill with a clear task and a description that says when to use it. Nothing overlaps with another component."
+        "reason": "The plugin holds a single skill with one clear task and a description that says when to use it. No other component exists that could overlap or duplicate it."
       }
     }
   },
@@ -261,7 +261,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

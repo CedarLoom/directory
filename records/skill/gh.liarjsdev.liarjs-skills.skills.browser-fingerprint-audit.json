@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.liarjsdev.liarjs-skills.skills.browser-fingerprint-audit",
   "name": "browser-fingerprint-audit",
   "links": {
@@ -87,7 +87,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 69.82,
     "parts": [
@@ -194,7 +194,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 100,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -203,7 +203,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -230,7 +230,7 @@
     "sourceHash": "3249d82a25c7f82c089143515284de98a86441bdd25195697b2255560753c387",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "4068c79209753c74f895a4a5a6d117fcde8d94d1",
   "instructionHash": "6e6706268f29d55fb3c1c65516c80f7b501de5ed812812428abcf3b3ac90829d",
   "kind": "skill",
@@ -330,24 +330,24 @@
   "flagLines": [],
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T12:00:46.705Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.580Z",
     "answers": {
       "currentPractice": {
         "answer": "yes",
-        "reason": "The instructions are plain and procedural with no capitalised commands, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It describes tool usage without workarounds for old model limits."
+        "reason": "Plain factual steps with no dated prompting habits such as capitals, repeated rules or role-play preamble. It describes the tool behaviour directly."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The sample output says 22 checks but its counts only add up to 21 (2 critical, 1 warning, 18 clean). The rest of the rules, score bands and opt-in rules for attaching to a running browser agree with each other."
+        "answer": "yes",
+        "reason": "Defaults, flags and the attach warning agree with each other and with the description. The score bands and check count match the reference section."
       },
       "earnsContext": {
         "answer": "yes",
-        "reason": "The file is compact and points to a separate references file for the full list of 40 checks. Each section covers something the agent needs to run or read a scan."
+        "reason": "The full list of checks is moved to a separate reference file read only when needed. The body stays focused on running the scan and reading results."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as run a browser fingerprint test and check canvas stability. It adds specific know-how, including the score bands, the headless reading, container flags and the edge line in output."
+        "reason": "The description lists concrete trigger phrases such as canvas stability and spoofed profile comparison. It adds tool specific flags and interpretation caveats an agent would not know otherwise."
       }
     }
   }

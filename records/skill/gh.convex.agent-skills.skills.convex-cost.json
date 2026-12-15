@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-cost",
   "name": "convex-cost",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,23 +64,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides cost-focused analysis and gating for deployments that aligns with the agent maintenance and risk management capabilities."
+    "reason": "It adds a spend-focused view of Convex data reads and a confirm-before-paying gate beside the code audits and fix findings the Directory already covers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 62.5,
+    "total": 62.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -173,21 +173,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill analyzes Convex project usage to project cost growth, identify expensive function patterns, and mandate user consent for paid actions.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Previews Convex spending by ranking functions on data read per call times call volume, projects how each cost driver grows with data, names the cheapest fix for each, and requires an explicit yes before any paid action.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "91fcb1f751c825bd35249810b09a2a5864dddc122a2e7d39b710891d7839ade2",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "23a1833acdeddc75557f04c9af8f9ea04af8a0518dd0d6ce29d29784b10b5254",
   "kind": "skill",
   "frontmatterFields": [
@@ -225,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-cost",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -235,28 +260,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill defines that it is used for previewing potential costs and managing paid actions."
+        "reason": "The description and workflow state clearly when to preview spend and when to confirm paid actions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text outlines a multi-step procedure including evidence gathering, attribution, growth projection, and fix identification."
+        "reason": "The skill gives seven numbered steps from guarding the deployment through gathering evidence, ranking, projecting, naming fixes, confirming cost and reporting."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The skill describes the methodology and rules but lacks concrete input and output examples of a report."
+        "answer": "partly",
+        "reason": "It gives illustrative cases such as a full-table collect growing with data and a messages query being indexed, but it has no separate examples section."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It acknowledges that absolute dollar figures are avoided in favor of relative growth curves and reliance on external documentation."
+        "reason": "It states it is read-only over dev and prod, that insights needs cloud and user auth, and that it gives curves rather than absolute dollar figures."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It specifies necessary access to insights, table metrics, and function specifications to perform its analysis."
+        "reason": "It needs read-only queries through the MCP tools and gates any metered action behind an explicit yes, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text leans on capitalised step labels and emphatic words like NEVER and BEFORE, a dated habit current models do not need. It has no role-play preamble or step-by-step crutch."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, rules and description agree on read-only cost evidence, growth curves and the explicit yes gate for paid actions. No instruction contradicts another."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The Rules section restates much of the Workflow, such as read-only scope, cost as reads times calls and the confirm gate. That repetition uses context that could be trimmed."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names spend, cost and paid actions in words a cost task would match. The procedure of ranking functions by reads times call volume and projecting growth adds method beyond general practice."
       }
     }
   }

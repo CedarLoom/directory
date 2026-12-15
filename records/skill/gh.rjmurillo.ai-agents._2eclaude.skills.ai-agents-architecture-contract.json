@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
   "name": "ai-agents-architecture-contract",
   "links": {
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T18:55:17Z",
+    "pushedAt": "2026-12-15T22:04:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.6.0",
       "date": "2026-07-30"
     },
     "archived": false,
-    "headSha": "e5aa2497f9b68c9d95594bad5376bed1762d9bef"
+    "headSha": "2638cc2d8e7388a687b23dd22e7fe29882bb672f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6811113?u=0bd25b59ed2c71d0e7c28aab2cc60740640e4d02&v=4",
   "itemLastCommit": "2026-12-09",
@@ -97,7 +97,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 62.74,
     "parts": [
@@ -204,11 +204,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 75,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,7 +218,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -239,8 +239,8 @@
     "sourceHash": "a99dbb7f11c6ec12892bb3aa5feb3364b1c298c3b835286da3214beedef31d4e",
     "generatedAt": "2026-12-12T16:53:31.190Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "e5aa2497f9b68c9d95594bad5376bed1762d9bef",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "2638cc2d8e7388a687b23dd22e7fe29882bb672f",
   "instructionHash": "b8112f1ed52eea530a5f4a8f7294aa1b5bfeb97920cf5791408068a9447fdad9",
   "kind": "skill",
   "frontmatterFields": [
@@ -297,7 +297,7 @@
   "copyFrom": {
     "repository": "rjmurillo/ai-agents",
     "path": ".claude/skills/ai-agents-architecture-contract",
-    "commit": "e5aa2497f9b68c9d95594bad5376bed1762d9bef"
+    "commit": "2638cc2d8e7388a687b23dd22e7fe29882bb672f"
   },
   "flagLines": [
     {
@@ -334,24 +334,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:59:55.677Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.577Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill is declarative and fact-driven, with no role-play preamble, step-by-step crutches, or threats. Its few emphatic words mostly describe past incidents rather than instruct the model to shout."
+        "answer": "partly",
+        "reason": "Mostly plain prose written for current models. It still leans on capitalised emphasis such as NOT and Do NOT, and several headings and phrases shout."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "ADR-069 is called accepted in one place but listed with proposed ADRs in the status section and anti-patterns. The hook counts are dated 2026-10-31 and 2026-11-20 even though today is 2026-12-14, so the verification dates conflict."
+        "reason": "Dates clash, with hook counts dated 2026-10-31 in one place and 2026-11-20 in another. The text also says commands are dispatched by filename while stating that commands were retired."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "The routing, invariants and known-weak-points sections earn their place. However, the ADR status detail, the long verification checklist and some repeated points about hooks and memories could move into the reference files."
+        "answer": "no",
+        "reason": "Much of the body is dense tables and long lists of manifests, hosts and ADR statuses that could sit in reference files. Every load pays for that detail."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger phrases such as which tree is canonical and why it is designed this way. It gives repo-specific knowledge about the generation seam and invariants that an agent would not infer on its own."
+        "reason": "The description names concrete trigger phrases about canonical trees and design rationale. The body adds repo specific gates, generator paths and known weak points that an agent would not infer alone."
       }
     }
   }

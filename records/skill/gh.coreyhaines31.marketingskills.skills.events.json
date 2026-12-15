@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.coreyhaines31.marketingskills.skills.events",
   "name": "events",
   "links": {
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 9900,
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 50000,
+    "installs": 51000,
     "testsShipped": true,
     "readMinutes": 10,
     "toolClasses": 0
@@ -88,18 +88,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It assists agents in developing event strategies and managing the end-to-end process of event marketing."
+    "reason": "Adds event marketing guidance beside CedarLoom's coding workflow, sharing only the idea of structured follow-up and routing work to other skills."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 84.97,
+    "total": 85,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.17,
+        "points": 8.2,
         "max": 10
       },
       {
@@ -197,21 +197,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "community-marketplace",
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill provides a framework for planning, running, and evaluating business events such as webinars, conferences, and meetups.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "This skill guides planning, running, sponsoring and speaking at events such as webinars, conferences, booths and meetups, and turns event contacts into pipeline. It points to other skills for launches, joint webinars and event emails.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "4f14c59bda15ec78f163f5106a75e36f60e4593ad003c3a4248b541bc9c4b4df",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "913b9028f33948979784d5fe012f604d42eb9b7c",
   "sinceLastRating": {
     "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
@@ -282,28 +307,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it outlines specific scenarios including hosting, sponsoring, speaking, or attending events."
+        "reason": "The description and opening section state clearly when to use it, such as planning or sponsoring an event or judging whether a booth is worth the money."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it provides a structured process covering the planning phase, execution during the event, and post-event follow-up."
+        "reason": "The before, during and after arc and the role selection table give a clear sequence of actions."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it offers examples for selecting event formats and outreach strategies for different roles."
+        "answer": "partly",
+        "reason": "It gives a few concrete examples such as a 15 minute coffee bar meeting, but the text is cut off before more examples appear."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it explicitly mentions risks regarding ROI and advises when digital channels may be more effective."
+        "answer": "partly",
+        "reason": "It warns when events fail or are not worth it, such as before a user conference or when the audience is wrong, but it has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it only requires access to internal documentation for context and planning purposes."
+        "reason": "The text asks for no tools or access beyond writing marketing guidance, which fits its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.520Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly plain and free of shouted rules or threats. The opening line casting the model as an expert is a dated persona habit."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "The steps, rules and examples agree with each other and with the description. Formats and roles are kept distinct without conflicting advice."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the length is useful, but the Common Mistakes list repeats points already made about follow-up and badge scans. Tool links and related skill lists add bulk that could sit in a separate file."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete task triggers such as planning, sponsoring, speaking and show-up rates. The body adds specific frameworks like the three event types and the Saturday Test rather than only generic advice."
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 6,
   "items": [
     {
       "id": "gh.thedotmack.claude-mem",
@@ -8,11 +8,11 @@
       "owner": "thedotmack",
       "repo": "claude-mem",
       "score": 64,
-      "stars": 122909,
+      "stars": 123021,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:54Z",
+      "pushedAt": "2026-12-15T21:31:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,12 +37,13 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Claude-Mem provides persistent memory for Claude Code sessions by summarizing tool usage and agent activity for retrieval in later interactions.",
-      "fitReason": "It adds a storage and recall system that maintains project knowledge across separate agent sessions.",
+      "summary": "claude-mem is a persistent memory plugin that captures what an agent does in each session, compresses it with AI and injects relevant context into later sessions across several coding agents. It also offers search tools and a web viewer for past observations.",
       "agents": [
         "claude-code",
-        "codex"
-      ]
+        "codex",
+        "copilot-cli"
+      ],
+      "fitReason": "Adds session-start context injection and memory search, which overlaps with the plugin's session rule injection, though claude-mem stores and compresses past tool activity rather than working rules."
     },
     {
       "id": "gh.23blocks-os.ai-maestro._2eagents.skills.agent-browser",
@@ -81,13 +82,13 @@
         "tmux"
       ],
       "summary": "Browser automation skill that points agents to a command line tool for navigating pages, filling forms, clicking, taking screenshots, extracting data and testing web apps. Specialized guides cover Electron apps, Slack and cloud browsers.",
-      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Adds browser automation for web pages and desktop apps, which none of the listed capabilities cover."
     },
     {
       "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
@@ -95,12 +96,12 @@
       "name": "community-sweep",
       "owner": "thedotmack",
       "repo": "claude-mem",
-      "score": 83.77,
-      "stars": 122909,
+      "score": 83.8,
+      "stars": 123021,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-14T19:02:54Z",
+      "pushedAt": "2026-12-15T21:31:34Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -125,14 +126,14 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Community-sweep manages open pull requests and issues by triaging them against a set of merge rules, finishing partial work, and attributing contributions to the original authors.",
-      "fitReason": "This skill automates the end-to-end processing and merging of community contributions to maintain project momentum.",
+      "summary": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
     }
   ]
 }

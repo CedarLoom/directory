@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.anthropics.claude-plugins-official.plugins.commit-commands",
   "name": "commit-commands",
   "links": {
@@ -15,10 +15,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:13:27Z",
+    "pushedAt": "2026-12-15T19:58:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a"
+    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-10-26",
@@ -46,17 +46,17 @@
     "manifestFields": 3,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 52,
     "alwaysOnComponents": 3,
     "hasComponents": true,
+    "componentWhenShare": 0.67,
+    "componentExampleShare": 0.33,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 0.67,
-    "componentExampleShare": 0.33
+    "readmeUsage": true
   },
   "flags": [],
   "tags": [
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It performs git operations, manages pull requests and maintains repository branches similar to core functions within the directory."
+    "reason": "Shares the opening of GitHub pull requests with the pull request capability, but adds only simple commit and branch cleanup commands without risk classes, review subagents or check fixing."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 88.74,
     "parts": [
@@ -164,16 +164,16 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 50,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -194,37 +194,37 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin automates git workflows by staging changes, drafting commit messages, pushing branches and creating pull requests. It also includes utility commands to remove local branches that no longer exist on the remote repository.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Adds git commands to Claude Code that write a commit message from your changes, commit and push to open a GitHub pull request, and delete local branches whose remote copy is gone. Pull requests need the GitHub CLI.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "937c5f103b76aadcc8121dc6cdadabad3d0932156fe3213d9a925985a22b84b9",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:24:14.231Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.471Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The commit push and PR command uses emphatic MUST and Do not phrasing that older models needed. The files are otherwise plain and free of role-play or step-by-step crutches."
+        "answer": "yes",
+        "reason": "The files use plain direct instructions without shouting or role play. One single MUST appears in the pull request command and nothing is repeated."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The commit push and PR command says to create a new branch but its allowed tools list a checkout option that does not create branches. Otherwise the three files agree on single commit and no extra tool use."
+        "answer": "yes",
+        "reason": "The steps and descriptions agree with each other across the three files. Small wording gaps do not change what each file asks the agent to do."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The clean gone command repeats its listing steps before the combined removal step and adds an expected behavior section that restates them. The commit command is lean."
+        "reason": "The cleanup command repeats its listing steps and adds filler in the expected behavior section. The commit command repeats tool permission and capability remarks that add little for the agent."
       },
       "distinctComponents": {
         "answer": "partly",
-        "reason": "The commit push and PR command repeats the full commit task from the plain commit command. The clean gone command covers a separate cleanup task."
+        "reason": "The clean command covers a distinct task. The commit command is largely a subset of the commit push pr command, with the same context and similar wording, so the two overlap."
       }
     }
   },
-  "ratedCommit": "5d3e5a8b03bcf2b1bcac9e814d85779788f2871a",
+  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
   "flagLines": [],
   "kind": "plugin",
   "version": "1.0.1",
@@ -254,7 +254,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

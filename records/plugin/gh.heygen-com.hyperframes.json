@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.heygen-com.hyperframes",
   "name": "hyperframes",
   "links": {
@@ -15,14 +15,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T19:28:04Z",
+    "pushedAt": "2026-12-15T22:00:38Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.10.44",
-      "date": "2026-12-14"
+      "tag": "v0.10.46",
+      "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "71bba676de49161ed8179a38954e7f3fa27e083b"
+    "headSha": "30545857db2c7aa7f423e45d57d28b39428b9e11"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "itemLastCommit": "2026-09-22",
@@ -41,26 +41,26 @@
     }
   ],
   "signals": {
-    "stars": 100000,
-    "starTrend": 0.19,
+    "stars": 110000,
+    "starTrend": 0.22,
     "starsGained30d": 0,
-    "adoption": 9900,
+    "adoption": 10000,
     "sentiment": 0.8,
     "release": true,
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": false,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 2677,
     "alwaysOnComponents": 21,
     "hasComponents": true,
+    "componentWhenShare": 0.67,
+    "componentExampleShare": 0.67,
     "hasEvals": false,
     "listedOfficialMarketplace": true,
     "readmeInstall": false,
-    "readmeUsage": true,
-    "componentWhenShare": 0.67,
-    "componentExampleShare": 0.67
+    "readmeUsage": true
   },
   "flags": [
     "remote-instruction",
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It provides specialized tools for creating and editing video projects, animations, and motion graphics through automated workflows."
+    "reason": "It shares only the agent plugin and skill format with CedarLoom and adds a video creation and rendering domain that CedarLoom does not cover."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
     "total": 68.02,
     "parts": [
@@ -188,7 +188,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 50,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -207,7 +207,7 @@
         },
         {
           "criterion": "distinctComponents",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         }
       ]
@@ -219,33 +219,33 @@
     "github"
   ],
   "summary": {
-    "text": "HyperFrames is a framework that enables agents to generate video content from HTML, CSS, and media inputs.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "HyperFrames is an open-source framework for building MP4 videos from web page code and seekable animations, with agent skills that guide planning, writing, linting, previewing and rendering.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "1a9c0cd64476bb982ed0e18ea26dac585dbcac9d608f6ce3f6eaf8e73c0e47bd",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:23:36.814Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.468Z",
     "answers": {
       "currentPractice": {
         "answer": "partly",
-        "reason": "The files lean on capitalised emphasis and repeated never and always rules, plus hard stops and notes about a retired engine. The rest is plain directive prose that suits current models."
+        "reason": "Mostly written for current models with plain steps. Still leans on capitalised cues such as RUN FIRST and AGENT STEP, repeated emphasis like NEVER assume, and several hard-coded workaround notes."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The embedded captions file says the plate exception is sanctioned yet also says never grade or recolor the footage. The general video file asks for a designed ceiling while also saying content never grows past what was asked."
+        "reason": "Most rules agree across the files. Step numbering and mode names drift between sections, and the Theme exception to never recolouring footage is only loosely reconciled with the untouched-video rule."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "All four files are long and several repeat the same rules in different sections, such as embed scarcity and the Figma credential split. Much of the bulk could move into reference files loaded on demand."
+        "reason": "The routing tables and reference index are useful, but the main embedded captions file repeats the same rules several times across its summary, craft and non-negotiables sections. Long reference material is correctly kept in separate files."
       },
       "distinctComponents": {
-        "answer": "yes",
-        "reason": "Each skill covers a separate job, namely caption overlays, text-to-explainer video, general compositions and Figma import. Each has a description that says when to use it."
+        "answer": "partly",
+        "reason": "The four skills cover different routes. General video and faceless explainer overlap on multi-scene explainers, so the boundary between their descriptions is blurred."
       }
     }
   },
@@ -293,7 +293,8 @@
   },
   "agents": [
     "claude-code",
-    "codex"
+    "codex",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.oil-oil.oil-ui.skills.oil-motion-effect",
   "name": "oil-motion-effect",
   "links": {
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 4600,
-    "starTrend": 0.01,
+    "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 270,
+    "adoption": 280,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 230,
+    "installs": 240,
     "testsShipped": false,
     "readMinutes": 88,
     "toolClasses": 0
@@ -82,19 +82,20 @@
     "ux-design"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds UI motion design and frame by frame visual checks that none of the CedarLoom capabilities cover, beside its risk and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 56.95,
+    "total": 57.01,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.09,
+        "points": 1.15,
         "max": 10
       },
       {
@@ -195,7 +196,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -204,7 +205,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -223,12 +224,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
-    "model": "gemini-3.1-flash-lite",
+  "summary": {
+    "text": "Designs and tunes UI motion for web pages and apps, such as button feedback, overlays, page transitions and list changes. Favors native CSS, fixes six common motion bugs and checks results with a script and frame screenshots.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "a9073d7317aa99b01787446daacaa36f9015c722edd50e634408c09bdd0b03b1"
+    "sourceHash": "a9073d7317aa99b01787446daacaa36f9015c722edd50e634408c09bdd0b03b1",
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "a772af1462db73c28fec763797fa893eccb6936c",
   "sinceLastRating": {
     "commit": "89ac14c63cfa73977912e0c837eaafd0a29a0752",
@@ -361,23 +364,52 @@
       "line": 90
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the text says it applies when a user asks to optimize animations, add transitions or troubleshoot motion lag."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered procedure of implementation, automated checks and frame by frame review with runnable commands."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it includes concrete easing values and command lines but few complete worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states it is not for static layout or for animations that need AI generated video, and it defers to Oil UI in those cases."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs Node 22 or later and a local browser for checks, which matches a task that runs and inspects pages."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:47:45.801Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.546Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The skill avoids role-play preambles and dated model names. It still leans on heavy absolute prohibitions, repeated emphasis words such as must and never, and workarounds for specific engine quirks."
       },
       "consistent": {
-        "answer": "partly"
+        "answer": "yes",
+        "reason": "The rules and steps agree with each other and with the description. Spring use is limited to narrow cases in a way that matches the later notes."
       },
       "earnsContext": {
-        "answer": "partly"
+        "answer": "partly",
+        "reason": "The core guidance is useful, but the six pitfall items are very long and repeat points from the core section. Curve comparisons and checker options are already offloaded to separate reference files."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete trigger tasks such as transitions, hover feedback, overlays and jank troubleshooting. It adds specific engineering pitfalls and a verification procedure that an agent would not apply on its own."
+        "reason": "The description names concrete task phrases such as adding transitions and fixing jank or flicker. It supplies specific engineering pitfalls, tuned easing choices and a frame check procedure an agent would not apply by default."
       }
     }
   }

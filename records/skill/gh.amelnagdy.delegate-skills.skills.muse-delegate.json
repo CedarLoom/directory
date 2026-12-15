@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
   "name": "muse-delegate",
   "links": {
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.04,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 260,
+    "adoption": 270,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 930,
+    "installs": 970,
     "testsShipped": false,
     "readMinutes": 41,
     "toolClasses": 0
@@ -80,20 +80,20 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It extends the agent capabilities by integrating an external implementer into the development workflow to handle specific tasks."
+    "reason": "It shares the build, review and land flow with the plugin's review and fix steps, but hands the implementation to an external Muse CLI run rather than a subagent."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 64.82,
+    "total": 64.87,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.93,
+        "points": 2.98,
         "max": 10
       },
       {
@@ -191,20 +191,45 @@
         "points": 3,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill allows an agent to delegate coding tasks to the Muse Code CLI for implementation while the agent remains responsible for reviewing and committing the results.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Delegates a bounded coding task to the Muse Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the work itself. Not for tasks small enough to do inline.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "221914967f3bc2be224355621a026fd680c1e81ee9f37b1949f39754d1ba9502",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "64dde7c1cf87303a1112c3d6a7ff6d4dd2c54390cb86ef7d0940a2f23f9e9831",
   "kind": "skill",
@@ -336,29 +361,26 @@
       "line": 37
     }
   ],
-  "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "it states to use this when a user wants to delegate coding tasks or queue them while staying the reviewer."
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:53:19.061Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written in plain steps but it uses capitalised DO NOT USE and some emphatic bold warnings. These are dated emphasis habits, though the rest suits current models."
       },
-      "steps": {
+      "consistent": {
         "answer": "yes",
-        "reason": "it provides a five step process covering brief writing, dispatch, waiting, review and committing."
+        "reason": "The description, steps and autonomy rules agree that headless runs use exec only and that the orchestrator commits. No conflicting instruction was found."
       },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes shell examples for using the relay script with various flags."
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Much of the content is useful, but the main file repeats points that also appear in the reference files. The dense exit code parenthetical adds bulk to the core file."
       },
-      "limits": {
+      "distinctUse": {
         "answer": "yes",
-        "reason": "it notes requirements like the Muse CLI, Unix platforms and that it is not for small tasks."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it requires shell access to run the CLI and file access to read and commit changes."
+        "reason": "The description lists many phrasings a task would match and says when not to use it. It adds a Muse specific procedure and autonomy model that an agent would not know otherwise."
       }
     }
   }

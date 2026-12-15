@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.backnotprop.pstack.skills.ketchup-video",
   "name": "ketchup-video",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T05:51:14Z",
+    "pushedAt": "2026-12-15T13:55:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7400,
-    "starTrend": 0.16,
+    "stars": 7700,
+    "starTrend": 0.32,
     "starsGained30d": 0,
-    "adoption": 530,
+    "adoption": 550,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 15000,
+    "installs": 16000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This tool expands communication options by providing visual summaries instead of text-based updates."
+    "reason": "It shares the waiting calls idea with the owner question queue but adds a rendered, subtitled video recap of the session's work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 75.15,
+    "total": 75.29,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.59,
+        "points": 6.67,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.56,
+        "points": 9.62,
         "max": 10
       },
       {
@@ -188,11 +188,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill generates a short video summary of recent project activity and status by rendering slides based on captured work data and screenshots.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 6,
+    "text": "Catches the user up on the session in a short silent video of subtitled slides showing what happened, with the calls still waiting on the user listed as text below. It covers only the work since the user's last message before the command.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "a13bcd3510d4babd94dd46b7a94b1952fce313a29635742c2cf2895bd2cd4e20",
-    "generatedAt": "2026-12-13T17:53:37.422Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
   "instructionHash": "2b3f77efec81d7b28d5efe22368647e554fd4a77470759303e58f647f8fdb3dc",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,55 +264,55 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/ketchup-video",
-    "commit": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37"
+    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-13T17:53:37.422Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill specifies using it after the user invokes the ketchup video command."
+        "reason": "It names its trigger, the ketchup video command, and states that it catches the user up on the session."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text provides a procedure for slide creation, subtitle writing, video rendering, and final review."
+        "reason": "It gives an ordered procedure covering the time window, slide drafting, subtitles, rendering and a check of the rendered file."
       },
       "examples": {
         "answer": "no",
-        "reason": "the text describes the visual design and content of slides but lacks concrete examples."
+        "reason": "It gives no worked examples of slides, subtitles or the reply."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it restricts the number of slides, emphasizes using data over prose, and forbids inventing facts or data."
+        "answer": "partly",
+        "reason": "It sets a cap of 10 slides, a read-only rule with one exception and a fallback when rendering fails, but it names no broader risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "the skill limits itself to rendering the video file and reading existing work data."
+        "reason": "It needs to write and render a video outside the repo, which its task requires, and otherwise relies on the read-only rule."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:43:47.105Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.539Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "The text gives procedural rules without capitals, threats or role-play preambles, and it names no past model generations. Its firm wording is about output requirements rather than model-era habits."
+        "answer": "partly",
+        "reason": "Written in plain sentences without capitals, role-play or step-by-step crutches. Several flat Never rules and many hard limits lean on older prompting habits."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "The slide limits, subtitle strip, hold timing and read-only exception agree with each other and with the description. The only soft point is that a slide without a screenshot is handled by saying so rather than drawing it, which is a distinct case."
+        "reason": "No instruction clearly conflicts with another, and the description matches the body. The edge to edge frame above a subtitle strip reads as slightly tense but workable."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The procedure is long and several rules repeat the same idea, such as keeping text minimal and never captioning pictures. Some of this could be tightened to save context."
+        "reason": "Much of the slide, subtitle and render guidance repeats the same rules about words, holds and minimal text in several phrasings. The long render and check procedure could be trimmed or moved to a separate file."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The command is explicit and the skill adds a specific procedure for building and timing a subtitled slide video that an agent would not apply by default. It is only used when the user runs that command."
+        "reason": "The description names the command and a video catch up request in words a user would type. The timing, subtitle and render rules add a procedure an agent would not follow as well unaided."
       }
     }
   }

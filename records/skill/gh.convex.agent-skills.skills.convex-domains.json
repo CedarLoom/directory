@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.convex.agent-skills.skills.convex-domains",
   "name": "convex-domains",
   "links": {
@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T19:04:08Z",
+    "pushedAt": "2026-12-15T16:10:08Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-12-03",
@@ -34,7 +34,7 @@
     }
   ],
   "signals": {
-    "stars": 69,
+    "stars": 70,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54000,
+    "installs": 55000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -65,23 +65,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds support for external infrastructure configuration that is not part of the standard agent lifecycle management."
+    "reason": "It adds a Convex-specific domain setup procedure that none of the session rules, repository setup or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
-    "total": 64,
+    "total": 64.04,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.28,
+        "points": 8.3,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.72,
+        "points": 2.74,
         "max": 10
       },
       {
@@ -174,21 +174,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 75,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 25,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill assists in configuring a custom domain for a Convex application by guiding the user through DNS record creation and authentication rebinding.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Sets up a domain you already own to point at a Convex app, creating DNS records through your registrar or an authenticated DNS CLI, attaching the custom domain, and rebinding passkey origins.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "3bfbdd71e3843ac2c6f37c9c06afe2b0abaf2cf6d2cb0e314537018a5bb43622",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "13849038a4d674250dceac448da2ae1a846d4d28",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
   "instructionHash": "c25e58036bbdd774ca1bbf8e9b8385598b627f0778a556e92252ace21b7cd3c7",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,7 +251,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-domains",
-    "commit": "13849038a4d674250dceac448da2ae1a846d4d28"
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
   },
   "flagLines": [
     {
@@ -236,28 +261,51 @@
     }
   ],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be used to point a domain you already own at a Convex application."
+        "reason": "The description and first workflow line state it applies when pointing an owned domain at a Convex app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It provides a detailed six step workflow for identifying targets, creating records, and updating authentication settings."
+        "reason": "The workflow gives six numbered steps from identifying the target through final HTTPS checks."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It lists specific commands for common DNS providers like Cloudflare, Google Cloud, and AWS."
+        "answer": "partly",
+        "reason": "It names provider commands and a dig check, but gives no worked example of the records to create."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns that DNS changes are visible and that changing authentication origins can disrupt existing user passkey access."
+        "reason": "The rules cover credentials, live-domain confirmation, the TXT record, passkey user loss and re-publishing after rebinding."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It explicitly forbids handling registrar credentials or running authentication flows, using only local tools instead."
+        "reason": "It uses only already authenticated DNS CLIs, checks auth read-only first and runs changes only after the user confirms."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.576Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "The text leans on capitalised emphasis such as ALREADY and THEIR and repeated Always and Never rules. It has no role-play preamble, threats or promised rewards."
+      },
+      "consistent": {
+        "answer": "yes",
+        "reason": "No instruction conflicts with another or with the description. The passkey warning and re-publish step fit the rebind workflow."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "The long per-provider CLI list and the generated header comment add bulk that could live in a separate file. The core workflow steps are otherwise focused."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete tasks like DNS records and auth-origin rebind that a user would phrase. It adds Convex specific steps, such as passkey origin settings, that a generic agent would likely miss."
       }
     }
   }

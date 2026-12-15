@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.scenario-labs.skills.skills.scenario",
   "name": "scenario",
   "links": {
@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:47:45Z",
+    "pushedAt": "2026-12-15T15:54:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "skills-v0.64.0",
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 5100,
-    "starTrend": 0.02,
+    "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 490,
+    "adoption": 500,
     "sentiment": 0.55,
     "release": true,
     "nameValid": true,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This skill integrates AI agents with the Scenario API and MCP to handle asset generation, model training, and project management tasks."
+    "reason": "Adds an external asset generation service with model discovery and cost pricing, which none of the repository workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 74,
     "parts": [
@@ -200,11 +200,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 87.5,
+      "total": 62.5,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 25,
+          "points": 12.5,
           "max": 25
         },
         {
@@ -214,7 +214,7 @@
         },
         {
           "criterion": "earnsContext",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -226,16 +226,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "The Scenario skill connects AI agents to the Scenario platform for generating images, video, 3D, and audio assets. It manages model selection, prompt refinement, generation workflows, and account scope via the Model Context Protocol.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Connects an AI agent to the Scenario generation service to create images, video, 3D, audio and game assets, covering model discovery, cost checks, LoRA runs, prompt refinement, job waiting and credit checks.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "639cf390af10a7144c68dc1b9594ee9e865bc1527f0be382540acc969af1fd33",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "ratedCommit": "ba5474f9524b504f77834029e88bc6eac863325d",
   "sinceLastRating": {
     "commit": "8121d931041935c004842c1dae887417e6110a33",
@@ -311,51 +312,51 @@
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill defines specific triggers for asset generation tasks, model selection, or managing Scenario credentials and project scopes."
+        "reason": "the description names the triggers, including Scenario setup, asset generation and specific auth or credit errors."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill provides a detailed procedure for resolving scope, discovering models, inspecting schemas, pricing jobs, and executing generation."
+        "reason": "the worked example gives a numbered procedure from model discovery through generation and job waiting."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a comprehensive step-by-step example for creating stylized game props."
+        "reason": "it includes a worked example of generating a game prop image and a JSON call example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it lists specific constraints such as API errors, scope requirements, cost management, and the need to re-authenticate failed connections."
+        "reason": "it warns about billed jobs, scope errors, parameter caps, retired models and rate limits, and says when to stop."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it requests necessary access to the Scenario MCP tools for read and write operations within defined project scopes."
+        "answer": "partly",
+        "reason": "it relies on write and delete-lane tools, which generation and preference changes need, but it also exposes a broad catalog of tools beyond the core task."
       }
     }
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:47:24.973Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.545Z",
     "answers": {
       "currentPractice": {
-        "answer": "yes",
-        "reason": "Written in plain imperative style without capitals, threats, role play or outdated model workarounds. Its many negative rules are specific to the tool behaviour."
+        "answer": "partly",
+        "reason": "Mostly written for current models with plain rules. Heavy repeated never prohibitions and several workarounds for tool quirks add bulk."
       },
       "consistent": {
         "answer": "yes",
-        "reason": "No conflicts found between the description, the step procedures and the error rules. Scope, pricing and private model handling agree across sections."
+        "reason": "Rules agree across sections and with the description. Unattended handling is applied the same way in each step."
       },
       "earnsContext": {
-        "answer": "partly",
-        "reason": "Dense and long, with an extensive errors section and upload detail that could move to a separate reference file. Some repetition of unattended handling adds length."
+        "answer": "no",
+        "reason": "Much of the text is dense error catalogs and edge cases that could sit in a separate file. Repeated never rules add further bulk."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names many concrete task triggers and errors. The body gives Scenario specific tool gotchas an agent would not apply well unaided."
+        "reason": "The description names concrete triggers such as Forbidden errors and LoRA runs. The body adds Scenario specific procedures an agent would not know."
       }
     }
   }

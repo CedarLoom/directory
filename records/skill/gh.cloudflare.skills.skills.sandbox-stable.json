@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.cloudflare.skills.skills.sandbox-stable",
   "name": "sandbox-stable",
   "links": {
@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T13:20:08Z",
+    "pushedAt": "2026-12-15T11:51:04Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-10-27",
@@ -39,7 +39,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 390,
-    "sentiment": 0.5,
+    "sentiment": 0.45,
     "release": false,
     "nameValid": true,
     "descriptionLength": 180,
@@ -73,7 +73,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 81.75,
     "parts": [
@@ -180,11 +180,11 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 62.5,
+      "total": 75,
       "parts": [
         {
           "criterion": "currentPractice",
-          "points": 12.5,
+          "points": 25,
           "max": 25
         },
         {
@@ -216,8 +216,8 @@
     "sourceHash": "3e040dd4db454e37d19c95a2d50d2e43e2e091020ef515a6484e82c5af5469b0",
     "generatedAt": "2026-12-12T20:26:02.483Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
   "instructionHash": "0bcb0b955c4fc404b817ef6af5086eef0da88f6b329494abd4d1a3edbab60a54",
   "kind": "skill",
   "frontmatterFields": [
@@ -426,7 +426,7 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/sandbox-stable",
-    "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913"
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
   },
   "flagLines": [],
   "review": {
@@ -457,24 +457,24 @@
   },
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:49:06.341Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.549Z",
     "answers": {
       "currentPractice": {
-        "answer": "partly",
-        "reason": "The skill is mostly written in a plain, current style. It still leans on repeated Stop and Do not warnings and bold absolutes like Never mix."
+        "answer": "yes",
+        "reason": "The text is written for current models with plain instructions and few capitals or repeated absolutes. It has a few bold stop markers and one never, which is minor."
       },
       "consistent": {
         "answer": "partly",
-        "reason": "The description and gate send preview work to sandbox-next, but the body also says new projects should be moved to the next package. That pulls against the stable-only framing."
+        "reason": "The body presents enableDefaultSession as a normal session option, yet its cleanup search lists it as deprecated. This is a partial contradiction inside the same skill."
       },
       "earnsContext": {
         "answer": "partly",
-        "reason": "The core gate and contract are lean and useful. The long retrieval tables of doc links and the deprecation notes could live in a separate reference file."
+        "reason": "A long retrieval table of many links takes much of the context window. This reference material could move to a separate file that the agent reads only when needed."
       },
       "distinctUse": {
         "answer": "yes",
-        "reason": "The description names concrete tasks like building or maintaining stable Sandbox apps. The package-line gate and migration routing add knowledge an agent would not reliably apply on its own."
+        "reason": "The description names concrete tasks and the stable package line so a matching task would trigger it. The package gate and migration routing add knowledge an agent would not apply without it."
       }
     }
   }

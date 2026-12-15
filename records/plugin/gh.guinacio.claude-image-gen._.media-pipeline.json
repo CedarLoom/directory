@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "gh.guinacio.claude-image-gen._.media-pipeline",
   "name": "media-pipeline",
   "links": {
@@ -40,8 +40,8 @@
     }
   ],
   "signals": {
-    "stars": 84,
-    "starTrend": 0,
+    "stars": 85,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 11,
     "sentiment": 0.6,
@@ -49,17 +49,17 @@
     "manifestFields": 5,
     "nameValid": true,
     "noRootClaudeMd": true,
-    "instructionsRead": true,
     "noDatedModels": true,
+    "instructionsRead": true,
     "listingTokens": 87,
     "alwaysOnComponents": 1,
     "hasComponents": true,
+    "componentWhenShare": 1,
+    "componentExampleShare": 1,
     "hasEvals": false,
     "listedOfficialMarketplace": false,
     "readmeInstall": true,
-    "readmeUsage": true,
-    "componentWhenShare": 1,
-    "componentExampleShare": 1
+    "readmeUsage": true
   },
   "flags": [
     "mcp-secrets-required"
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "This plugin adds external AI image generation capabilities to the Claude Code environment."
+    "reason": "Adds image generation as its own capability, sharing only plugin packaging and an MCP server setup with the listed workflow tools."
   },
   "score": {
     "rubric": {
       "kind": "plugin",
-      "version": "5.0.0"
+      "version": "5.4.0"
     },
-    "total": 82.6,
+    "total": 82.62,
     "parts": [
       {
         "signal": "stars",
-        "points": 3.6,
+        "points": 3.62,
         "max": 12
       },
       {
@@ -172,7 +172,7 @@
     ],
     "judged": {
       "model": "claude-haiku-5-5",
-      "total": 37.5,
+      "total": 25,
       "parts": [
         {
           "criterion": "currentPractice",
@@ -181,7 +181,7 @@
         },
         {
           "criterion": "consistent",
-          "points": 12.5,
+          "points": 0,
           "max": 25
         },
         {
@@ -201,33 +201,33 @@
     "github"
   ],
   "summary": {
-    "text": "This plugin enables image generation within Claude Code by integrating Google Gemini and OpenAI models. It supports various aspect ratios, reference images, and inpainting features through a CLI or an MCP server.",
-    "model": "gemini-3.1-flash-lite",
-    "promptVersion": 5,
+    "text": "Generates images from text prompts using Google Gemini or OpenAI models, offered as a Claude Code skill with a CLI and an MCP server that save files to a configured output folder.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 7,
     "sourceHash": "4fb887ce8664119a9ea840ad740c330bf99382086ff59e9427777a3739d78415",
-    "generatedAt": "2026-12-12T09:50:51.589Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
+  "changedAt": "2026-12-15",
   "audit": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "4.0.0",
-    "judgedAt": "2026-12-14T11:28:29.524Z",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.495Z",
     "answers": {
       "currentPractice": {
         "answer": "no",
-        "reason": "The skill leans on capitals and emphatic commands such as ALWAYS, IMMEDIATELY and DO and DON'T. It also carries stale notes about model shutdowns and deprecations that have already passed by the current date."
+        "reason": "The file leans on shouting capitals such as ALWAYS, IMMEDIATELY, DO and DON'T. It also repeats emphatic rules that current models no longer need."
       },
       "consistent": {
-        "answer": "partly",
-        "reason": "The description says it uses Google Gemini only, but the body covers OpenAI models and routing as well. The guidance to invoke immediately also sits awkwardly beside the rule to wait for user approval during iterative work."
+        "answer": "no",
+        "reason": "The description says the skill uses Google Gemini and to invoke immediately, yet the CLI also routes to OpenAI and Workflow step 5 asks the user to confirm before generating. These conflicts need resolving."
       },
       "earnsContext": {
         "answer": "no",
-        "reason": "The file is very long, with large parameter tables, a full model catalog and repeated model selection and MCP parameter details. Much of this reference material belongs in separate files read only when needed, and some of it is outdated."
+        "reason": "Much of the file is a long model catalog, parameter tables and repeated MCP option lists that could move to reference files. The description is also long and repeats invoke rules found elsewhere."
       },
       "distinctComponents": {
         "answer": "yes",
-        "reason": "This is a single skill with one clear task, generating images, and its description states when to invoke it. It does not overlap with any other component in the plugin."
+        "reason": "The file is a single skill with one distinct task. Its description states when to invoke it and nothing else overlaps."
       }
     }
   },
@@ -263,7 +263,8 @@
     "agentInheritsAllTools": false
   },
   "agents": [
-    "claude-code"
+    "claude-code",
+    "copilot-cli"
   ],
   "dependencies": [],
   "hasEvals": false,

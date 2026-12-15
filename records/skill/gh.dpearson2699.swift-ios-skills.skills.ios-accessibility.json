@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "gh.dpearson2699.swift-ios-skills.skills.ios-accessibility",
   "name": "ios-accessibility",
   "links": {
@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T15:37:31Z",
+    "pushedAt": "2026-12-14T20:55:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.10.0",
+      "tag": "v3.11.0",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "45902e479c8cde227d87745d1a7bc16bc46bc892"
+    "headSha": "0f7263c13e8617e9d07bb63887c214120320e8d4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/32114370?u=fc4c1367a5fe527d4702ece2972e2856e25a6f7b&v=4",
   "itemLastCommit": "2026-12-14",
@@ -86,12 +86,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It extends the agent capabilities by offering domain-specific implementation details for Apple accessibility frameworks that are not covered in the core build and audit rules."
+    "reason": "Adds Apple platform accessibility know-how beside the general review and maintenance capabilities, while keyboard focus mechanics are routed to a separate focus-engine skill."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.0.0"
+      "version": "5.3.0"
     },
     "total": 82.64,
     "parts": [
@@ -195,20 +195,46 @@
         "points": 0,
         "max": 3
       }
-    ]
+    ],
+    "judged": {
+      "model": "claude-haiku-5-5",
+      "total": 62.5,
+      "parts": [
+        {
+          "criterion": "currentPractice",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "consistent",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "earnsContext",
+          "points": 12.5,
+          "max": 25
+        },
+        {
+          "criterion": "distinctUse",
+          "points": 25,
+          "max": 25
+        }
+      ]
+    }
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "This skill provides guidance, patterns, and code examples for implementing and testing accessibility features within SwiftUI, UIKit, and AppKit applications.",
-    "model": "gemini-3.1-flash-lite",
+    "text": "Guides building and reviewing SwiftUI, UIKit and AppKit accessibility for VoiceOver, Switch Control, Voice Control, Dynamic Type and related settings, with code patterns and App Store accessibility label guidance.",
+    "model": "claude-haiku-5-5",
     "promptVersion": 7,
     "sourceHash": "90cc61680529aaf234f03077ce05142befe54c6e127a80cdfa2bdf40b31fef7e",
-    "generatedAt": "2026-12-14T19:27:43.722Z"
+    "generatedAt": "2026-12-15T22:05:03.120Z"
   },
-  "changedAt": "2026-12-14",
-  "ratedCommit": "45902e479c8cde227d87745d1a7bc16bc46bc892",
+  "changedAt": "2026-12-15",
+  "ratedCommit": "0f7263c13e8617e9d07bb63887c214120320e8d4",
   "sinceLastRating": {
     "commit": "8d90fd121a263355a4fb44fd082af1416a5c1c2a",
     "files": [
@@ -257,32 +283,55 @@
   "copyFrom": {
     "repository": "dpearson2699/swift-ios-skills",
     "path": "skills/ios-accessibility",
-    "commit": "45902e479c8cde227d87745d1a7bc16bc46bc892"
+    "commit": "0f7263c13e8617e9d07bb63887c214120320e8d4"
   },
   "flagLines": [],
   "review": {
-    "model": "gemini-3.1-flash-lite",
-    "generatedAt": "2026-12-14T19:27:43.722Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-15T22:05:03.120Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill explicitly lists scenarios like supporting VoiceOver, custom rotors, or preparing store accessibility nutrition labels."
+        "reason": "The description and opening section name the assistive technologies and tasks that trigger its use."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It provides code snippets and logic flows for handling focus, dynamic type, motion, and system preference adaptations."
+        "answer": "partly",
+        "reason": "It gives a review checklist and section-by-section guidance, but mostly offers reference rules rather than a numbered procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes multiple Swift examples for property wrappers, accessibility traits, and notification handling."
+        "reason": "It includes many Swift code samples for focus, Dynamic Type, rotors, reduced motion and accessibility notifications."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It identifies focus management as a common failure point and differentiates between accessibility focus and keyboard focus logic."
+        "answer": "partly",
+        "reason": "It points keyboard focus work to the focus-engine skill and says declarations need evidence, but names few other limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill provides guidance and pattern definitions without requiring extraneous permissions or tool access."
+        "reason": "It declares no tools and only supplies guidance text, so it asks for no tool access beyond its task."
+      }
+    }
+  },
+  "audit": {
+    "model": "claude-haiku-5-5",
+    "rubricVersion": "5.2.0",
+    "judgedAt": "2026-12-15T11:46:13.558Z",
+    "answers": {
+      "currentPractice": {
+        "answer": "partly",
+        "reason": "Mostly written for current APIs but repeats capitalised MUST rules and version-gated notes. Several rules lean on emphatic phrasing where plain guidance would do."
+      },
+      "consistent": {
+        "answer": "partly",
+        "reason": "Focus return is stated as a strict MUST to the triggering element but later allows the trigger or next logical target. Otherwise the rules and examples agree."
+      },
+      "earnsContext": {
+        "answer": "partly",
+        "reason": "Contains a full table of contents and repeats the Voice Control Show Names and Show Numbers steps in several places. Some reference detail could move to the separate files."
+      },
+      "distinctUse": {
+        "answer": "yes",
+        "reason": "The description names concrete assistive technologies and tasks such as focus restoration and nutrition labels that an agent would match. The body adds specific procedures like Voice Control overlay checks and modal escape behaviour beyond general practice."
       }
     }
   }
