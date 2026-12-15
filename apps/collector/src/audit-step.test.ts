@@ -43,7 +43,7 @@ function current(name: string, withReasons = true): AuditFile {
     id,
     inputHash: contentHash(auditText),
     model: 'claude-haiku-5-5',
-    rubricVersion: '5.1.0',
+    rubricVersion: '5.2.0',
     judgedAt: now(),
     answers,
   };

@@ -698,7 +698,7 @@ it('scores the judged criteria of an audit of the same text apart from the total
           id: 'gh.example-org.plugin-0.skills.skill-0',
           inputHash,
           model: 'claude-haiku-5-5',
-          rubricVersion: '5.1.0',
+          rubricVersion: '5.2.0',
           judgedAt: '2026-11-15T10:00:00.000Z',
           answers,
         },
@@ -716,7 +716,7 @@ it('scores the judged criteria of an audit of the same text apart from the total
   };
   const [same, other] = await Promise.all([judged(contentHash(skillAuditText(skillMd))), judged('0'.repeat(64))]);
   expect([same.audit, same.score.judged]).toEqual([
-    { model: 'claude-haiku-5-5', rubricVersion: '5.1.0', judgedAt: '2026-11-15T10:00:00.000Z', answers },
+    { model: 'claude-haiku-5-5', rubricVersion: '5.2.0', judgedAt: '2026-11-15T10:00:00.000Z', answers },
     {
       model: 'claude-haiku-5-5',
       total: 62.5,
@@ -2308,8 +2308,8 @@ it('adds a history entry once the item age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '5.1.0', total: 36 },
-        { date: '2027-02-04', rubric: '5.1.0', total: 35 },
+        { date: '2026-11-16', rubric: '5.2.0', total: 36 },
+        { date: '2027-02-04', rubric: '5.2.0', total: 35 },
       ],
     },
   });
@@ -2347,7 +2347,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
     schemaVersions: { marketplace: 2, plugin: 12, skill: 17 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '5.1.0', skill: '5.1.0' },
+    rubricVersions: { marketplace: '1.1.0', plugin: '5.2.0', skill: '5.2.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },
