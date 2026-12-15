@@ -1,14 +1,15 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, List, Stack, Text, Title } from '@mantine/core';
 import type { ReactNode } from 'react';
-import type { MetaFile, Rubric } from '../data-types.ts';
+import type { AuditRunFile, MetaFile, Rubric } from '../data-types.ts';
 import { highPenalty } from '../flag-severity.ts';
 import { scoreBandLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { scoreBands } from '../score-band.ts';
+import { formatUsd } from './audit-cost.ts';
 import { RubricTable } from './RubricTable.tsx';
 import './catalog.ts';
 
@@ -502,7 +503,27 @@ function Reviews() {
   );
 }
 
-function PromptAudits() {
+function LatestAuditPass({ auditRun }: { auditRun: AuditRunFile }) {
+  const { i18n } = useLingui();
+  const date = i18n.date(auditRun.startedAt, { dateStyle: 'long', timeZone: 'UTC' });
+  const items = <Plural id="method.promptAudits.items" value={auditRun.items.asked} one="# item" other="# items" />;
+  const cost = formatUsd(auditRun.costUsd, (value, options) => i18n.number(value, options));
+  return (
+    <List.Item>
+      {auditRun.api === 'batch' ? (
+        <Trans id="method.promptAudits.latestBatch">
+          The latest audit pass ran on {date}, asked {items} and cost {cost} at batch API prices.
+        </Trans>
+      ) : (
+        <Trans id="method.promptAudits.latestStandard">
+          The latest audit pass ran on {date}, asked {items} and cost {cost} at standard API prices.
+        </Trans>
+      )}
+    </List.Item>
+  );
+}
+
+function PromptAudits({ auditRun }: SectionProps) {
   return (
     <>
       <List>
@@ -543,6 +564,7 @@ function PromptAudits() {
             item whose text holds no instructions to judge has none either.
           </Trans>
         </List.Item>
+        {auditRun !== undefined && <LatestAuditPass auditRun={auditRun} />}
       </List>
     </>
   );
@@ -830,6 +852,7 @@ function Rubrics({ rubrics }: { rubrics: readonly Rubric[] }) {
 interface SectionProps {
   meta: MetaFile;
   rubrics: readonly Rubric[];
+  auditRun?: AuditRunFile | undefined;
 }
 
 /** A section of the page: the id of its heading, which links point at, the heading and the body. */
@@ -896,7 +919,15 @@ const sections: readonly Section[] = [
 ];
 
 /** How the Directory collects and scores its items, with the rubric of each kind that scored the data. */
-export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonly Rubric[] }) {
+export function MethodPage({
+  meta,
+  rubrics,
+  auditRun,
+}: {
+  meta: MetaFile;
+  rubrics: readonly Rubric[];
+  auditRun?: AuditRunFile | undefined;
+}) {
   const { i18n } = useLingui();
   const runDate = i18n.date(meta.runAt, { dateStyle: 'long', timeZone: 'UTC' });
   return (
@@ -915,7 +946,7 @@ export function MethodPage({ meta, rubrics }: { meta: MetaFile; rubrics: readonl
       <Contents />
       {sections.map(({ id, title, Body }) => (
         <MethodSection key={id} id={id} title={title}>
-          <Body meta={meta} rubrics={rubrics} />
+          <Body meta={meta} rubrics={rubrics} auditRun={auditRun} />
         </MethodSection>
       ))}
     </Stack>

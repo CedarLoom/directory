@@ -25,7 +25,7 @@ export default defineConfig({
         'packages/contracts/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
         'packages/scoring/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
         'apps/collector/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
-        'apps/site/**': { lines: 40, branches: 45, functions: 45, statements: 40 },
+        'apps/site/**': { lines: 60, branches: 55, functions: 65, statements: 55 },
         'scripts/**': { lines: 75, branches: 70, functions: 80, statements: 75 },
       },
       reporter: ['text-summary', 'json'],

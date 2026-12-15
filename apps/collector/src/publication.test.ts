@@ -6,7 +6,7 @@ const license = 'MIT License';
 const none = { marketplace: 0, plugin: 0, skill: 0 };
 const report: RunReport = {
   format: 'directory-run-report',
-  schemaVersion: 14,
+  schemaVersion: 15,
   runAt: '2026-11-23T06:00:00Z',
   requests: 0,
   refused: 0,
@@ -332,4 +332,17 @@ it('keeps a published mark when a later run brings the same history without it',
   };
   const first = publication(run, published, report, options).files;
   expect(publication(run, new Map([...published, ...first]), report, options).files.has(path)).toBe(false);
+});
+
+it('publishes audit-run.json only when changed and removes it when a run drops it', () => {
+  const options = { excluded: new Set<string>(), license, corrections: [] };
+  const withRun = new Map([...candidate, ['audit-run.json', '{"schemaVersion":1}\n']]);
+  const added = publication(withRun, published, report, options);
+  const unchanged = publication(withRun, new Map([...published, ...added.files]), report, options);
+  const dropped = publication(candidate, new Map([...published, ...added.files]), report, options);
+  expect([
+    added.files.get('audit-run.json'),
+    unchanged.files.has('audit-run.json'),
+    dropped.removed.includes('audit-run.json'),
+  ]).toEqual(['{"schemaVersion":1}\n', false, true]);
 });

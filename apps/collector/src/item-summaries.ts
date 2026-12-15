@@ -12,6 +12,7 @@ import {
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import type { DataFiles } from './data-files.ts';
+import { AnswerStatusError, RequestError } from './http-client.ts';
 import type { ItemKind, ItemRecord } from './records.ts';
 import type { RunReport } from './run-report.ts';
 import { cutToBytes } from './utf8-cut.ts';
@@ -356,21 +357,40 @@ function kept({ run }: SummaryStep, record: ItemRecord, written: Written) {
   return withSummary(record, written);
 }
 
-/** The model's answer for the record, or undefined once a refused or failed request stops the step. */
-async function ask({ settings, system, run, log }: SummaryStep, record: ItemRecord, sources: Sources) {
+/** Records the stop of the summary step and logs why, so later items keep their earlier summaries without calling the model. */
+function stopStep({ run, log }: SummaryStep, status: number | undefined, message: string): undefined {
+  run.stopped = status === 429 ? 'rate-limit' : 'api-error';
+  if (status !== undefined) run.status = status;
+  log(`summaries: stopped: ${message}`);
+  return undefined;
+}
+
+/** The system prompt with CedarLoom's capabilities, or undefined once a failed capability-list read stops the step. */
+async function instructions(step: SummaryStep): Promise<string | undefined> {
   try {
-    return await settings.generate({
-      model: settings.model,
-      system: await system(),
+    return await step.system();
+  } catch (error) {
+    if (!(error instanceof RequestError)) throw error;
+    return stopStep(step, error instanceof AnswerStatusError ? error.status : undefined, error.message);
+  }
+}
+
+/** The model's answer for the record, or undefined once a refused or failed request stops the step. */
+async function ask(step: SummaryStep, record: ItemRecord, sources: Sources, truncated: boolean) {
+  const system = await instructions(step);
+  if (system === undefined) return undefined;
+  step.run.calls += 1;
+  if (truncated) step.run.truncated += 1;
+  try {
+    return await step.settings.generate({
+      model: step.settings.model,
+      system,
       prompt: summaryPrompt(record, sources),
       maxTokens: maxOutputTokens,
     });
   } catch (error) {
     if (!(error instanceof SummaryApiError)) throw error;
-    run.stopped = error.status === 429 ? 'rate-limit' : 'api-error';
-    if (error.status !== undefined) run.status = error.status;
-    log(`summaries: stopped: ${error.message}`);
-    return undefined;
+    return stopStep(step, error.status, error.message);
   }
 }
 
@@ -497,9 +517,7 @@ async function summarizeOne(
     run.stopped = stopped;
     return kept(step, record, current);
   }
-  run.calls += 1;
-  if (truncated) run.truncated += 1;
-  const generated = await ask(step, record, sources);
+  const generated = await ask(step, record, sources, truncated);
   if (generated === undefined) return kept(step, record, current);
   const answer = answerText(generated, record.kind, sources);
   if ('dropped' in answer) {

@@ -66,6 +66,7 @@ function validatedData() {
     if (top !== undefined) summaries[`${row.kind}/${row.id}`] = top;
     tileItems.push(tileItem(row, record, history, top));
   }
+  if (paths.includes('audit-run.json')) used.add('audit-run.json');
   checkLayout(paths, used);
   const { runAt } = metaFile.parse(readJson('meta.json'));
   return {

@@ -1,4 +1,4 @@
-import { type AuditFile, type CategoriesFile, contentHash, indexFile } from '@directory/contracts';
+import { type AuditFile, type AuditRunFile, type CategoriesFile, contentHash, indexFile } from '@directory/contracts';
 import { GraphQLError, parse } from 'graphql';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
@@ -320,6 +320,7 @@ interface RunOptions {
   /** Collects the body of each GraphQL request. */
   queries?: string[];
   audits?: ReadonlyMap<string, AuditFile>;
+  latestAuditRun?: AuditRunFile;
   audit?: AuditSettings;
 }
 
@@ -404,7 +405,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const { pluginFlags: _pluginFlags, ...rest } = report;
   expect({ ...rest, requests: report.requests < 300, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 14,
+    schemaVersion: 15,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -764,6 +765,25 @@ it('asks the auditor for each skill and plugin text of a local run and scores it
     auditRun?.judged === asked.length,
     record.score.judged.total,
   ]).toEqual([new Set(['plugin', 'skill']), true, true, 100]);
+});
+
+it('carries the newest audit pass record into the run report and audit-run.json', async () => {
+  const latestAuditRun = {
+    schemaVersion: 1 as const,
+    api: 'batch' as const,
+    rubrics: [{ kind: 'skill' as const, version: '5.2.0', model: 'claude-haiku-5-5', effort: 'medium' as const }],
+    startedAt: '2026-12-15T11:39:02.170Z',
+    endedAt: '2026-12-15T11:53:19.069Z',
+    wallSeconds: 857,
+    items: { asked: 1479, retried: 195, droppedReasons: 48 },
+    requests: { succeeded: 1674, errored: 0, expired: 0, canceled: 0 },
+    tokens: { input: 9999368, cacheWrite: 0, cachedInput: 2711291, output: 2447528, thinking: 1932847 },
+    costUsd: 1.125407,
+    standardCostUsd: 2.250814,
+    pricesAsOf: '2026-12-15',
+  };
+  const { report, files } = await run(fakeWorld(), '2026-11-16', new Map(), { latestAuditRun });
+  expect([report.auditRun, JSON.parse(files.get('audit-run.json') ?? '{}')]).toEqual([latestAuditRun, latestAuditRun]);
 });
 
 // One more than the 64 keys a record holds.

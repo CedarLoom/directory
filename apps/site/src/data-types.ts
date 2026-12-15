@@ -1,4 +1,5 @@
 import type {
+  AuditRunFile,
   HistoryFile,
   ItemRecord as AnyRecord,
   indexFile,
@@ -33,7 +34,7 @@ export type ToolClass = Extract<ItemRecord, { kind: 'skill' }>['allowedTools'][n
 export type InstructionType = NonNullable<
   Extract<ItemRecord, { kind: 'skill' }>['instructions']
 >['lines'][number]['type'];
-export type { HistoryFile, PopularityFile };
+export type { AuditRunFile, HistoryFile, PopularityFile };
 
 /** Maintenance as the list filters it: a push in the 90 days before the run date counts as active. */
 export type Maintenance = 'active' | 'inactive' | 'archived' | 'unknown';

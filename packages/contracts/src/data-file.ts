@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { auditRunFile } from './audit-run.ts';
 import { departuresFile } from './departures.ts';
 import { itemId, kind, tag, v1Kind } from './fields.ts';
 import { historyFile } from './history.ts';
@@ -56,5 +57,6 @@ export function dataFileContract(path: string): z.ZodType | undefined {
   if (path === 'index.json' || isIndexSlice(path)) return indexFile;
   if (path === 'meta.json') return metaFile;
   if (path === 'departures.json') return departuresFile;
+  if (path === 'audit-run.json') return auditRunFile;
   return itemFileContract(path);
 }
