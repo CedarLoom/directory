@@ -8,7 +8,7 @@ import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
 import { auditProviders, auditSettings, saveAudits } from './audit-folder.ts';
-import { parseAudits } from './audits.ts';
+import { latestAuditRun, parseAudits } from './audits.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
 import { graphQlErrorAnswer } from './github-graphql.ts';
@@ -208,6 +208,7 @@ program
     // skills.sh gets its own client, so the GitHub token never leaves for another host.
     const skillsShClient = createHttpClient({ ...clientLimits, headers: skillsShHeaders, cap: skillsShRequestCap });
     const audit = await auditSettings(options.audit, log);
+    const auditFiles = await readDataFolder(audits);
     const { report, files, ...judged } = await collect(client, {
       adapters: sourceAdapters,
       skillsShClient,
@@ -218,7 +219,8 @@ program
       summariesFrom,
       runAt: new Date(systemClock.now()).toISOString(),
       summaries,
-      audits: parseAudits(await readDataFolder(audits)),
+      audits: parseAudits(auditFiles),
+      latestAuditRun: latestAuditRun(auditFiles),
       audit,
       log,
     });

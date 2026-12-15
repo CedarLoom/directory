@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import {
+  type AuditRunFile,
   historyFile,
   indexFile,
   kind as itemKind,
@@ -138,13 +139,14 @@ export interface DataFileOptions {
   previous: DataFiles;
   runDate: string;
   metrics?: ReadonlyMap<string, SkillsShMetrics>;
+  auditRun?: AuditRunFile | undefined;
 }
 
-/** The record and history files, the popularity file of each repository the records point to, index.json and its slices. */
+/** The record and history files, the popularity file of each repository the records point to, the latest audit pass, index.json and its slices. */
 export function dataFiles(
   records: readonly ItemRecord[],
   facts: ReadonlyMap<string, RepositoryFacts>,
-  { previous, runDate, metrics }: DataFileOptions,
+  { previous, runDate, metrics, auditRun }: DataFileOptions,
 ): Map<string, string> {
   const sorted = records.toSorted(
     (first, second) => byCodeUnits(first.kind, second.kind) || byCodeUnits(first.id, second.id),
@@ -166,5 +168,11 @@ export function dataFiles(
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),
   });
-  return new Map([...files, ...popularity, ...indexSlices(index), ['index.json', jsonFile(index)]]);
+  return new Map([
+    ...files,
+    ...popularity,
+    ...indexSlices(index),
+    ...(auditRun === undefined ? [] : ([['audit-run.json', jsonFile(auditRun)]] as const)),
+    ['index.json', jsonFile(index)],
+  ]);
 }

@@ -235,3 +235,8 @@ it('refuses a record of a kind the Directory no longer writes records of', () =>
   expect(refusals({ candidate: candidate({ 'records/mcp-server/io.github.example-org.weather.json': '{}' }) })).toEqual(
     ['records/mcp-server/io.github.example-org.weather.json: not a file of the data layout'],
   ));
+
+it('refuses an audit-run.json that breaks its contract', () =>
+  expect(refusals({ candidate: candidate({ 'audit-run.json': '{"schemaVersion":1}' }) })).toEqual([
+    'audit-run.json: api invalid_value, rubrics invalid_type, startedAt invalid_type, endedAt invalid_type, wallSeconds invalid_type, items invalid_type, requests invalid_type, tokens invalid_type, costUsd invalid_type, standardCostUsd invalid_type, pricesAsOf invalid_type',
+  ]));
