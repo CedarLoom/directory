@@ -4,24 +4,24 @@
   "id": "gh.anthropics.claude-plugins-official.plugins.pr-review-toolkit",
   "inputHash": "c649ea48567bc4e420c7c01b538e7a1353b05e6338b1b46c3a4e6419880398fd",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:27:36.147Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.351Z",
   "answers": {
     "currentPractice": {
       "answer": "no",
-      "reason": "Several agents use role-play preambles like You are an elite or expert auditor, plus capitalised IMPORTANT and absolute language such as zero tolerance and absolutely forbidden."
+      "reason": "Files open with role-play preambles like you are an expert and an elite auditor, and lean on capitalized IMPORTANT and non-negotiable rules typical of older model prompting."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The simplifier is told to act autonomously and refine code immediately, yet the review command runs it only after review, and the command's allowed tools omit edit rights it needs. Its tool list also conflicts with agents that modify code."
+      "reason": "The simplifier is told to refine code autonomously while the comment analyzer is strictly advisory, and the review command runs the simplifier only after review, which blurs their roles."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The agents repeat their scenario examples in both the description and a When to invoke section, and the command restates agent roles and workflows several times. Much of the text is filler that could be cut."
+      "answer": "no",
+      "reason": "Agent descriptions carry long worked examples and the same scenarios are repeated in When to invoke sections and again in the command, adding bulk without new information."
     },
     "distinctComponents": {
       "answer": "partly",
-      "reason": "Code reviewer and code simplifier both enforce project style rules, and code reviewer overlaps with the silent failure hunter on error handling. The comment, test and type agents are clearly distinct."
+      "reason": "Each agent has a clear focus and a usage description, but the code reviewer and code simplifier both check project standards, and the command restates every agent's purpose."
     }
   }
 }

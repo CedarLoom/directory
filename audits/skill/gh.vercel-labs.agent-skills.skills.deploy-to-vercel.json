@@ -4,23 +4,24 @@
   "id": "gh.vercel-labs.agent-skills.skills.deploy-to-vercel",
   "inputHash": "382b5d292f59ac7a681e67ba683ce58f868c44fb11fff79172d46e18254fd608",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:38:24.134Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.413Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly plain procedural steps, but it leans on heavy emphasis such as bolded Do NOT and Never lines and repeated always rules. It also carries Codex-specific sandbox escalation notes that read as older workaround habits."
+      "reason": "Mostly plain procedure but it leans on emphatic caps and bold warnings such as Do NOT and Always in places that modern models would follow without shouting."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The description and Always deploy as preview rule conflict with the temporary deploy step, which goes to a production URL, and with git pushes to the production branch. Team selection is otherwise handled consistently."
+      "reason": "The sandboxed section says to use the no-auth fallback when not logged in, while the not-authenticated flow says to install and log in first. The no-auth fallback also says temporary deploys fail in linked directories, yet the not-authenticated flow links before deploying."
     },
     "earnsContext": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The core decision flow is useful, but deploy and status steps repeat across several sections and the output section restates them. Network troubleshooting for specific products could sit in a separate file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description lists concrete trigger phrases like deploy my app and create a preview deployment. The body adds specific Vercel CLI linking and fallback procedures an agent would not reliably apply unaided."
+      "reason": "The description lists concrete deploy phrases a user would type. It adds a specific decision flow across linking states and a no-auth temporary deploy fallback that an agent would not know by default."
     }
   }
 }

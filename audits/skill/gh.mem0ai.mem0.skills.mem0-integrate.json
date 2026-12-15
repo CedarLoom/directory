@@ -4,24 +4,24 @@
   "id": "gh.mem0ai.mem0.skills.mem0-integrate",
   "inputHash": "ab3b44e96e076d0438cd3ef5073b1bf426ffe899ad7c82a188c25586def70b69",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:34:53.706Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.402Z",
   "answers": {
     "currentPractice": {
       "answer": "no",
-      "reason": "The skill leans on capitals and repeated MUST and NEVER style rules, such as MUST WebFetch, Do NOT amend and MUST fail, plus non-negotiable framing. Current models need far less of this emphasis."
+      "reason": "The text leans on capitals and repeated MUST and NEVER and Do NOT across many steps, a habit current models do not need. It also uses a verbatim role-setting preamble for the subagent."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Exit codes conflict, with frontend and no-surface cases given code 1 in one place and code 5 or 3 elsewhere. Step 10 cites a test exit code 7 that the exit code table never defines."
+      "reason": "Principle 6 and the step 2 gate send a no-fit outcome to exit code 1, while step 6 sends the same no-call-site outcome to exit code 5. The plan template also has a malformed call-site reference."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The text is very long, repeating the integration principles, gates and exit codes across sections. It also embeds templates, URL lists and tables that could live in separate reference files."
+      "reason": "The file is very long, with full templates, a verbatim subagent prompt, a long URL catalogue and exit code tables. Much of this reference material could sit in separate files read only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description gives concrete trigger phrases and clear do-not-trigger routes to sibling skills. The Mem0-specific delegation rules and call-site patterns add knowledge an agent would not otherwise apply."
+      "reason": "The description gives concrete trigger phrases and explicit do-not-trigger cases that a task would match. The staged pipeline with gates and Mem0-specific call-site rules adds procedure an agent would not apply by default."
     }
   }
 }

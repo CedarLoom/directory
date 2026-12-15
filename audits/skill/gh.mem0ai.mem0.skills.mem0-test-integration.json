@@ -4,24 +4,24 @@
   "id": "gh.mem0ai.mem0.skills.mem0-test-integration",
   "inputHash": "593e667c23ba3a5953f839a146b6ae0ded6758dc8fd09308c9b25e4c1be02984",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:31:07.828Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.914Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly procedural, but it leans on capitals and emphatic negatives such as ALL, Never, Must be 100 percent green and hard fail rules that current models do not need."
+      "reason": "It leans on capitalised emphasis such as ALL and repeated Never and Must wording. It avoids role-play and step-by-step crutches."
     },
     "consistent": {
-      "answer": "no",
-      "reason": "The step 4 diff isolation relies on git diff against main, while the scope section rules out any main baseline diffing. Step 3 also asks for lint failures from the skill's changes even though the skill never modifies source."
+      "answer": "yes",
+      "reason": "The pass rules, exit codes and read-only contract agree across the pipeline. The description matches the stated triggers and preconditions."
     },
     "earnsContext": {
-      "answer": "no",
-      "reason": "It carries a long example scorecard, a full artifacts table, mode and exit code tables and multiple code blocks that could move to separate reference files. Much of the body is detail the agent only needs when it reaches that step."
+      "answer": "partly",
+      "reason": "The long scorecard sample, exit code table and artifact table are reference material that could live in a separate file. Much of the prose repeats the non-invasiveness and out of scope rules."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete trigger phrases such as verify the integration and run the test integration command. It supplies a specific two-pass non-invasiveness procedure and scorecard format that an agent would not apply on its own."
+      "reason": "The description names concrete trigger phrases and the prerequisite run on the branch. The two pass flag gated procedure adds integration specific steps an agent would not apply unaided."
     }
   }
 }

@@ -4,24 +4,24 @@
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-analyze",
   "inputHash": "26fcd5cfea7b406dd25aa098c60ecec4ea4a40deee4dbd8a02dc63e6bf119a1d",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:43:29.416Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.497Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "The skill relies on rigid branching, emphatic phrasing like Do not and always, and long fallback scaffolding that current models rarely need. Plain goal-based guidance would be cleaner."
+      "reason": "It avoids role-play and dated model crutches, but leans on heavy bold emphasis and defensive over-specification of tool choice that current models would not need."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The CLI fallback command has a malformed file flag and bracket. Step 3 also says to try advanced analysis first but elsewhere prefers the file list tool, and it mixes one file at a time with multi file CLI syntax."
+      "reason": "The order of tool preference is muddled, since advanced analysis is tried first and then analyze file list is preferred. The CLI fallback has an unbalanced path placeholder and conflicting guidance on when to stop."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "Much of the text repeats the same tool availability and error handling rules across sections. The long prerequisite message and entitlement details could move to a separate reference file."
+      "answer": "no",
+      "reason": "Long troubleshooting messages, Cloud entitlement details and environment variable notes take up much of the context and could move to a separate reference file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names the task of analyzing a file for quality and security issues with SonarQube. The skill adds specific tool names, parameters and result formatting that an agent would not know otherwise."
+      "reason": "The description names SonarQube and a file analysis task that a request would match. The step by step tool selection and fallback logic adds SonarQube specific knowledge the agent would not apply on its own."
     }
   }
 }

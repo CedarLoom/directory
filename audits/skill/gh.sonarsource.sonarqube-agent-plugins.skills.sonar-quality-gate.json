@@ -4,24 +4,24 @@
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-quality-gate",
   "inputHash": "3f683e8fcec04d6ebf9804fbe0f8257f0ffcf2d749ebb739bacc0a94dc0f1833",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:58:49.291Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.497Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The skill gives plain procedural steps without capitalized shouting, threats, role-play or step-by-step crutches. Its version-compatibility notes concern CLI releases rather than past model generations."
+      "answer": "partly",
+      "reason": "Mostly written for current models without role-play or step crutches, but it leans on capitalized emphasis like Only and bold MUST style directives, and uses repeated don't warnings. Some workarounds for older CLI versions add hedging that current models do not need."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Prerequisites says to skip straight to the sonar-integrate message when sonar is missing, but Step 3 says to try the MCP tool anyway when it was configured independently. The rule for when to fall back to MCP is stated in several places with slightly different wording."
+      "reason": "Step 3 says to use the CLI first, but the prerequisites section says to skip to the message if sonar is missing, while the fallback text says to try the MCP tool anyway when configured independently. The sonar api fallback also says project key is required while the CLI auto-resolves it."
     },
     "earnsContext": {
-      "answer": "no",
-      "reason": "The MCP fallback and error-message guidance is repeated across Prerequisites, Step 3 and Step 6. The long JSON examples and the category listing could move to a separate reference file."
+      "answer": "partly",
+      "reason": "The prerequisites and fallback messaging is very long and repeats the same guidance across several sections. The full JSON examples and the category breakdown add bulk that could move to a separate reference file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names the quality gate task in words a user would likely say. The body adds CLI-specific commands, breakdown handling by metric category and hand-offs to related skills that the agent would not know unprompted."
+      "reason": "The description names the quality gate and worst-offender breakdowns in concrete terms a task would match. It adds specific CLI behavior, routing to sibling skills, and category handling that an agent would not know on its own."
     }
   }
 }
