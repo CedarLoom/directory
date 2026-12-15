@@ -11,8 +11,8 @@ Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignor
   - [Refresh and publish](docs/agents/refresh.md): `validate`, `publish`, removals, score histories and corrections.
   - [Curation files](docs/agents/curation.md): exclusions and categories.
   - [Site](docs/agents/site.md): the site build, its data, brand files and screenshots.
-  - [Contracts and rubrics](docs/agents/contracts.md): schema and rubric versions, generated JSON Schemas.
-  - [Gates and licenses](docs/agents/gates.md): coverage floors, security gates, license rules and the Python gate tools.
+  - [Contracts and rubrics](docs/agents/contracts.md): released rubrics and their lock, generated JSON Schemas.
+  - [Gates and licenses](docs/agents/gates.md): read it when a gate fails, before adding a dependency, a third-party file or icon, and before changing `.github/workflows/ci.yml`, `.github/dependency-review-config.json` or `apps/collector/src/license-templates.json`.
 
 ## Before you push
 
@@ -30,6 +30,7 @@ Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignor
 - Keep the layers below: imports point down, never up. Code that gets a test takes the time, randomness and I/O it uses as parameters.
 - Remove what your change made unused. Leave other code, comments and formatting as they are; name unrelated dead code in the report.
 - Comments only where the code cannot say it: one line, the why, not the how.
+- Versioning: a change to a v1 field that a reader of the earlier contract would refuse, or that refuses a value the earlier contract accepted, needs a new `schemaVersion`; a collector change in what a signal measures needs a new rubric version. Both hold from the first published data on; until then the v1 contract and what a signal measures change in place. Rubric files and generated JSON Schemas: [Contracts and rubrics](docs/agents/contracts.md).
 
 ### Layers
 
@@ -46,7 +47,7 @@ Each package's `tsconfig.json` sets the `lib` and `types` of its layer; every lo
 
 - Do not add tests by default. Add one only when it fails if your change is reverted, hardcodes its expected values (never computed by production code, locale files or mocks), and runs at the single layer that owns the behavior.
 - Never test copy or translations, CSS classes, constants, third-party libraries, private state, timing or call counts. When you touch such a test, delete it instead of updating it.
-- Coverage has floors per package, which `pnpm run test` and the check script enforce ([Gates and licenses](docs/agents/gates.md)).
+- Coverage has fixed floors, per package and for changed lines, which `pnpm run test`, `node scripts/changed-coverage.ts` and the check script enforce ([Gates and licenses](docs/agents/gates.md)).
 - A test written only to reach a floor breaks the rules above: it is not added.
 
 ## Public content
