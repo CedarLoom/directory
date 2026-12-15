@@ -562,6 +562,57 @@ const layoutPaths: ReadonlySet<string> = new Set(Object.values(filePaths));
 // The manifest of Antigravity: https://antigravity.google/docs/build-plugins/.
 const antigravityFolder = '.antigravity-plugin';
 
+// The keys of orca-plugin.json the score reads.
+const orcaManifest = jsonText.pipe(
+  z.looseObject({
+    id: z.unknown().optional(),
+    name: z.unknown().optional(),
+    version: z.unknown().optional(),
+    description: z.unknown().optional(),
+    license: z.unknown().optional(),
+    engines: z.unknown().optional(),
+    main: z.unknown().optional(),
+    contributes: z.unknown().optional(),
+  }),
+);
+const contributions = z.record(z.string(), z.unknown());
+
+/**
+ * orca-plugin.json of a plugin that only Orca runs, which its score reads in place of plugin.json, and whether it
+ * contributes an entry or runs a worker (https://github.com/stablyai/orca/blob/main/docs/reference/plugin-manifest.md).
+ */
+function orcaFacts(agents: readonly string[], files: Inspection['files']) {
+  if (agents.length !== 1 || agents[0] !== 'orca') return undefined;
+  const read = orcaManifest.parse(files.orcaManifest);
+  const contributes = Object.values(contributions.safeParse(read.contributes).data ?? {});
+  return {
+    manifest: read,
+    contributes: read.main !== undefined || contributes.some((entries) => Array.isArray(entries) && entries.length > 0),
+  };
+}
+
+/**
+ * The agents that take the plugin, with the version and license of the manifest its score reads: orca-plugin.json for a
+ * plugin only Orca runs, else plugin.json, whose license falls back to the marketplace entry's.
+ */
+function hostFacts(
+  plugin: PluginManifest,
+  files: Inspection['files'],
+  reads: ComponentReads,
+  { entryLicense, installs }: { entryLicense?: string | undefined; installs?: readonly unknown[] | undefined },
+) {
+  const agents = pluginAgents(installs !== undefined, files, reads);
+  const orca = orcaFacts(agents, files);
+  const scored = orca?.manifest ?? plugin;
+  const version = versionLabel.safeParse(scored.version);
+  return {
+    ...(version.success ? { version: version.data } : {}),
+    agents,
+    orca,
+    manifestLicense: pluginLicense(scored.license, entryLicense),
+  };
+}
+
 /**
  * The agents that take the plugin: Claude Code where a Claude Code marketplace lists it or it holds Claude Code's
  * plugin.json, the others by their manifests; Copilot CLI reads Claude Code's and the root plugin.json too.
@@ -571,7 +622,7 @@ function pluginAgents(claudeListed: boolean, files: Inspection['files'], reads: 
   const copilot = [files.manifest, files.portableManifest, files.copilotManifest, files.copilotDotManifest].some(
     (file) => readable(file) !== undefined,
   );
-  const orca = jsonText.pipe(z.looseObject({})).safeParse(files.orcaManifest).success;
+  const orca = orcaManifest.safeParse(files.orcaManifest).success;
   return [
     ...(claudeListed || files.manifest !== undefined ? ['claude-code' as const] : []),
     ...(codex ? ['codex' as const] : []),
@@ -645,9 +696,8 @@ export function analyzePlugin(
   { directories, files }: Inspection,
   plugin: PluginManifest,
   reads: ComponentReads,
-  { entryLicense, installs }: { entryLicense?: string | undefined; installs?: readonly unknown[] | undefined },
+  listing: { entryLicense?: string | undefined; installs?: readonly unknown[] | undefined },
 ) {
-  const version = versionLabel.safeParse(plugin.version);
   const { experimentalValues, folders, configs } = manifestLocations(plugin);
   const texts = (paths: readonly string[]) => configTexts(files, reads, paths);
   const inlineHooks = inline(plugin.hooks);
@@ -663,7 +713,7 @@ export function analyzePlugin(
   const commandList = commands(plugin, reads, folders.commands);
   const workflowCode = filesAt(reads, folders.workflows, '.js', true).length > 0;
   return {
-    ...(version.success ? { version: version.data } : {}),
+    ...hostFacts(plugin, files, reads, listing),
     ...statedRequirements(plugin),
     components: {
       skills: skills.length,
@@ -678,12 +728,10 @@ export function analyzePlugin(
     },
     componentNames: componentNames(plugin, { skills, agents: agentFiles, commands: commandList, servers }),
     ...requestedTools(reads, skills, agentFiles),
-    agents: pluginAgents(installs !== undefined, files, reads),
     modules: hookModules([...parsed(configs.hooks), ...inlineHooks]),
     themesOrWorkflows: workflowCode || filesAt(reads, folders.themes, '.json', true).length > 0,
     workflowCode,
     hasEvals: holdsTests(directories.root ?? []),
-    manifestLicense: pluginLicense(plugin.license, entryLicense),
     rootClaudeMd: directories.root?.some((entry) => entry.name === 'CLAUDE.md') ?? false,
     hooks: hookConfigs.map(hookFacts),
     steps: ownedSteps(stepNames(plugin, skills, commandList)),

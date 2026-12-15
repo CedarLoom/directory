@@ -410,6 +410,7 @@ declare module '@lingui/core' {
       | 'method.notMeasured.works'
       | 'method.notMeasuredHeading'
       | 'method.openIssue'
+      | 'method.orcaSignals'
       | 'method.ownInterest.fit'
       | 'method.ownInterest.maker'
       | 'method.ownInterest.ownItems'

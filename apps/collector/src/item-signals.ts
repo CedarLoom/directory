@@ -130,6 +130,8 @@ export interface PluginFacts {
   };
   /** The mod modules the hooks configurations list. */
   modules: number;
+  /** Whether orca-plugin.json of a plugin only Orca runs contributes an entry or runs a worker. */
+  orca?: { contributes: boolean } | undefined;
   /** The plugin holds theme or workflow files, which the counts leave out. */
   themesOrWorkflows: boolean;
   /** A workflow location holds a `.js` file, which Claude Code runs as code. */
@@ -183,10 +185,11 @@ function componentSharesOf({ instructions, readme }: PluginFacts) {
     : { componentWhenShare: 0, componentExampleShare: 0 };
 }
 
-/** A plugin without a counted component, a mod module, a theme or a workflow is empty. */
-function holdsComponents({ components, themesOrWorkflows, modules }: PluginFacts): boolean {
+/** A plugin without a counted component, a mod module, a theme, a workflow or an Orca contribution is empty. */
+function holdsComponents({ components, themesOrWorkflows, modules, orca }: PluginFacts): boolean {
   return (
     themesOrWorkflows ||
+    orca?.contributes === true ||
     [
       components.skills,
       components.agents,

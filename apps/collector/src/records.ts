@@ -15,6 +15,7 @@ import {
   type FolderEntry,
   isHighStakes,
   namesRetiredModel,
+  orcaFileSignals,
   pluginFileSignals,
   readFrontmatter,
   type Scorable,
@@ -173,22 +174,22 @@ function fitOf({ location }: Located, signals: FitSignals) {
   return isFromMakers(location) ? { label: 'not-assessed' as const, tags: [] } : signalFit(signals);
 }
 
-/** Whether only Orca runs the plugin, whose manifest no rubric reads yet, so a score would rate it by files it lacks. */
-function onlyOrca({ agents }: Record<string, unknown>): boolean {
-  return Array.isArray(agents) && agents.length === 1 && agents[0] === 'orca';
-}
-
-/**
- * Parses the record with its score, which the scorer computes from the fields the contract then checks; a plugin only
- * Orca runs gets none.
- */
+/** Parses the record with its score, which the scorer computes from the fields the contract then checks. */
 function scored<T extends z.ZodType<RecordValue>>(
   contract: T,
   fields: Scorable & Record<string, unknown>,
   runDate: string,
 ): z.output<T> {
-  if (onlyOrca(fields)) return contract.parse(fields);
   return contract.parse({ ...fields, score: score(fields, currentRubric(fields.kind), runDate) });
+}
+
+/** The signals and flags of a plugin, with the manifest signals of orca-plugin.json for a plugin only Orca runs. */
+function assessPlugin(input: InputOf<'plugin'>, analyzed: ReturnType<typeof analyzePlugin>) {
+  const { orca } = analyzed;
+  return pluginAssessment(
+    { ...analyzed, source: input.source, listedIn: input.candidate.listedIn, readme: input.readme },
+    orca === undefined ? pluginFileSignals(input.manifest, input.candidate.name) : orcaFileSignals(orca.manifest),
+  );
 }
 
 function plugin(input: InputOf<'plugin'>, runDate: string) {
@@ -208,13 +209,11 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
     instructionChecks,
     unknownManifestKeys: _unknownManifestKeys,
     instructions,
+    orca: _orca,
     ...facts
   } = analyzed;
   const folderLicenseFile = licenseFileNames(input.inspection.directories.root).length > 0;
-  const assessment = pluginAssessment(
-    { ...analyzed, source: input.source, listedIn: input.candidate.listedIn, readme: input.readme },
-    pluginFileSignals(input.manifest, input.candidate.name),
-  );
+  const assessment = assessPlugin(input, analyzed);
   const value = scored(
     pluginRecord,
     {
