@@ -50,8 +50,8 @@ function orcaPlugin(repository: Repository): Candidate {
     location,
     listedIn: [],
     provenance: ['github'],
-    // `orca plugin install` reads the repository itself, as Claude Code reads a plugin at a path of its own marketplace.
-    source: { kind: 'path', pin: 'marketplace-commit' },
+    // `orca plugin install` reads the repository at its default branch, as an unpinned GitHub source of a marketplace.
+    source: { kind: 'github', pin: 'none' },
   };
 }
 

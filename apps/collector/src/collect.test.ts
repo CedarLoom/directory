@@ -1163,37 +1163,6 @@ it('lists Codex beside Claude Code for a plugin whose root plugin.json declares 
   ]);
 });
 
-it("gives each item the category of its id, else its container's, else its repository's, in its record and row", async () => {
-  const categories = {
-    'gh.example-org.plugin-0': 'workflow',
-    'gh.example-org.plugin-0.skills.skill-0': 'code-quality',
-    'gh.example-org.plugin-2': 'memory-notes',
-  } as const;
-  const { files } = await run(fakeWorld(), '2026-11-16', new Map(), { categories });
-  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  const record = z.object({ category: z.string().optional() });
-  expect(
-    [
-      'gh.example-org.plugin-0',
-      'gh.example-org.plugin-0.skills.skill-0',
-      'gh.example-org.plugin-2.skills.skill-2',
-      'gh.example-org.plugin-3',
-    ].map((id) => {
-      const row = rows.find((one) => one.id === id);
-      const path = `records/${row?.kind ?? ''}/${id}.json`;
-      return [
-        record.parse(JSON.parse(files.get(path) ?? '')).category,
-        row !== undefined && 'category' in row ? row.category : undefined,
-      ];
-    }),
-  ).toEqual([
-    ['workflow', 'workflow'],
-    ['code-quality', 'code-quality'],
-    ['memory-notes', 'memory-notes'],
-    [undefined, undefined],
-  ]);
-});
-
 const withheld = { source: 'manifest', class: 'none', withheld: true };
 
 /** The license of the record a run wrote at `path`. */
@@ -2478,24 +2447,70 @@ it("lists every item of the makers' repositories outside the places of each kind
   expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(19);
 });
 
-it("lists the makers' Orca plugins by their repositories, with Orca as their agent and no score or history", async () => {
+it("lists the makers' Orca plugins by their repositories, unpinned, with Orca as their agent and no score or history", async () => {
   const { files } = await makersRun(makersWorld(1));
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  const record = z.object({ agents: z.array(z.string()), score: z.unknown().optional() });
+  const record = z.object({
+    agents: z.array(z.string()),
+    score: z.unknown().optional(),
+    sourceKind: z.string(),
+    pin: z.string(),
+  });
   expect(
     ['gh.cedarloom.orca-cswap', 'gh.cedarloom.second-brain._.second-brain'].map((id) => {
       const row = rows.find((one) => one.id === id);
-      const { agents, score } = record.parse(JSON.parse(files.get(`records/plugin/${id}.json`) ?? ''));
+      const { agents, score, sourceKind, pin } = record.parse(JSON.parse(files.get(`records/plugin/${id}.json`) ?? ''));
       return {
         agents,
+        source: [sourceKind, pin],
         scored: score !== undefined,
         row: row?.score !== undefined,
         history: files.has(`history/plugin/${id}.json`),
       };
     }),
   ).toEqual([
-    { agents: ['orca'], scored: false, row: false, history: false },
-    { agents: ['claude-code', 'copilot-cli'], scored: true, row: true, history: true },
+    { agents: ['orca'], source: ['github', 'none'], scored: false, row: false, history: false },
+    {
+      agents: ['claude-code', 'copilot-cli'],
+      source: ['path', 'marketplace-commit'],
+      scored: true,
+      row: true,
+      history: true,
+    },
+  ]);
+});
+
+it("gives each item the category of its id, else its container's, else its repository's, in its record and row", async () => {
+  const own = 'gh.cedarloom.cedarloom.plugins.own';
+  const categories = {
+    'gh.cedarloom.cedarloom': 'workflow',
+    [own]: 'code-quality',
+    [`${own}.skills.own-0`]: 'release-ci',
+  } as const;
+  const { files } = await run(makersWorld(1), '2026-11-16', new Map(), { adapters: [makersAdapter], categories });
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  const record = z.object({ category: z.string().optional() });
+  expect(
+    [
+      `${own}.skills.own-0`,
+      `${own}.skills.own-1`,
+      own,
+      'gh.cedarloom.cedarloom.skills.root',
+      'gh.example-org.plugin-3',
+    ].map((id) => {
+      const row = rows.find((one) => one.id === id);
+      const path = `records/${row?.kind ?? ''}/${id}.json`;
+      return [
+        record.parse(JSON.parse(files.get(path) ?? '')).category,
+        row !== undefined && 'category' in row ? row.category : undefined,
+      ];
+    }),
+  ).toEqual([
+    ['release-ci', 'release-ci'],
+    ['code-quality', 'code-quality'],
+    ['code-quality', 'code-quality'],
+    ['workflow', 'workflow'],
+    [undefined, undefined],
   ]);
 });
 
