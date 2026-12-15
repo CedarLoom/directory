@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T22:02:02Z",
+    "pushedAt": "2026-12-15T23:10:43Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.0",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e"
+    "headSha": "2045e1936aed9a932f080634d8ea8e3da1f0a90f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-15",
   "popularity": [
     {
       "signal": "stars",
@@ -48,19 +48,19 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 134,
-    "bodyLines": 13,
+    "bodyLines": 19,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 680,
+    "bodyTokens": 1095,
     "whenToUse": false,
     "exampleBlocks": 0,
-    "stepCount": 6,
+    "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
     "installs": 0,
     "testsShipped": true,
-    "readMinutes": 3,
+    "readMinutes": 4,
     "toolClasses": 0
   },
   "flags": [],
@@ -182,23 +182,34 @@
     "github"
   ],
   "summary": {
-    "text": "Answers a question from a local Markdown second brain vault, citing the note, line and block id behind each claim, or says plainly when the vault holds no answer.",
+    "text": "Answers a question from the local Markdown vault of a second brain, citing the note, line and block id behind each claim, or says plainly when the vault holds no answer. It can also recap where work on a project stands from its notes and session pointers.",
     "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "e516ad4b64f03d90ff8ac2268fb1da718e3029cd32ab1649452be1be041191ca",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "sourceHash": "f800e03f39f6c284a9bf87775b2e9e10b133c05c7448779dc8625b036a925e90",
+    "generatedAt": "2026-12-15T23:17:13.115Z"
   },
   "changedAt": "2026-12-15",
-  "ratedCommit": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e",
-  "instructionHash": "b4e125ee55b91c43b3ac69f3e2e7859533b0c6f4f1aed4c5e1b427884bc11f26",
+  "ratedCommit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f",
+  "sinceLastRating": {
+    "commit": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 9,
+        "removed": 3,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "16605816fba4ff694ced02e0901b8c71747f939de7a6e49a8bc39a044f7b8eb6",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "disable-model-invocation"
   ],
-  "bodyLines": 13,
-  "words": 497,
+  "bodyLines": 19,
+  "words": 783,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -211,7 +222,7 @@
   },
   "tokens": {
     "metadata": 48,
-    "body": 680
+    "body": 1095
   },
   "allowedTools": [],
   "agents": [
@@ -228,32 +239,32 @@
   "copyFrom": {
     "repository": "CedarLoom/second-brain",
     "path": "skills/ask",
-    "commit": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e"
+    "commit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-15T23:17:13.115Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state that it answers a user's question from the vault after the command is given."
+        "reason": "the skill states it runs on a user question or on a request to pick up a project, and it is disabled for automatic invocation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives six numbered steps covering vault lookup, rule reading, searching, citation checks and the final answer."
+        "reason": "it gives numbered steps for finding the vault, reading templates, searching, checking hits and answering."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The skill gives no sample questions, search commands with results or sample answers."
+        "answer": "partly",
+        "reason": "it gives sample phrasings and search flags but no complete worked answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says facts come only from the vault, not the web or memory, and it leaves out-of-vault links and skipped files unread."
+        "reason": "it bars outside sources, keeps reads inside the vault, skips the skipped folder and says it writes and sends nothing."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It reads vault files and runs sb search and get, and it writes no file and sends nothing, which matches the lookup task."
+        "reason": "it needs only file reads and the sb search and sb get commands, and it writes no file."
       }
     }
   },

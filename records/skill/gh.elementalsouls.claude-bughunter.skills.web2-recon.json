@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T21:50:59Z",
+    "pushedAt": "2026-12-15T22:58:02Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1",
       "date": "2026-06-05"
     },
     "archived": false,
-    "headSha": "30c37dbc9110933dd830a939fa17c9314469a680"
+    "headSha": "1656c6fbba0e8a93bb91d72a45cbf27f39cf9468"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
   "itemLastCommit": "2026-11-29",
@@ -87,7 +87,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a security recon and bug hunting workflow beside the repository work, audits and watcher duties, sharing only the idea of structured checks and steps."
+    "reason": "Adds a target recon pipeline beside the plugin's session, change, review and GitHub workflows, with no overlap in those duties."
   },
   "score": {
     "rubric": {
@@ -228,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Skill that gives a step by step web2 recon pipeline for bug hunting, covering subdomain enumeration, live host checks, URL crawling, directory fuzzing, JavaScript analysis and target scoring.",
+    "text": "Runs a web2 asset discovery pipeline that finds subdomains from passive sources, checks which hosts are live, collects crawled and historical URLs, fuzzes directories and scans JavaScript for endpoints and secrets.",
     "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "a9b834c3633ba64e128c62c4f6336892fe2bf4bf550cdd9f1a31946d0b14c169",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "sourceHash": "c2821e0347d650b0109b5cff1b5caac3bde02fabccc690200b8a84ed95a987db",
+    "generatedAt": "2026-12-15T23:17:13.115Z"
   },
   "changedAt": "2026-12-15",
-  "ratedCommit": "30c37dbc9110933dd830a939fa17c9314469a680",
+  "ratedCommit": "1656c6fbba0e8a93bb91d72a45cbf27f39cf9468",
   "instructionHash": "3d3c6a6b079d6057b509d3798bc9823cc0b73078f9a7e454928e4b87bed54997",
   "kind": "skill",
   "frontmatterFields": [
@@ -775,32 +775,32 @@
   "copyFrom": {
     "repository": "elementalsouls/Claude-BugHunter",
     "path": "skills/web2-recon",
-    "commit": "30c37dbc9110933dd830a939fa17c9314469a680"
+    "commit": "1656c6fbba0e8a93bb91d72a45cbf27f39cf9468"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-15T23:17:13.115Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening section say when to run it, such as starting recon on a web2 target or asset discovery questions."
+        "reason": "The description and opening section say to use it when starting recon on any web2 target or when asked about asset discovery."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered pipeline stages with ordered commands from passive discovery through URL triage and scoring."
+        "reason": "The skill gives an ordered pipeline from passive enumeration through live checks, crawling, scanning, triage and scoring."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many runnable shell command examples for each tool and stage."
+        "reason": "It includes runnable shell commands for each stage, with tool flags and output paths."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It gives kill signals and score cutoffs but names no authorization or scope limits for scanning third-party hosts."
+        "reason": "It sets kill signals and a go or no-go score, but it does not state scope or legal limits in the part shown."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs many external tools and several service API keys, and some steps run active fuzzing and scanning beyond passive recon."
+        "reason": "It asks for several third-party API keys and many external tools, which goes beyond a plain read-only recon task."
       }
     }
   },

@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T22:02:02Z",
+    "pushedAt": "2026-12-15T23:10:43Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.0",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e"
+    "headSha": "2045e1936aed9a932f080634d8ea8e3da1f0a90f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-15",
@@ -47,20 +47,20 @@
     "sentiment": 0.65,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 142,
-    "bodyLines": 60,
+    "descriptionLength": 232,
+    "bodyLines": 75,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 3102,
+    "bodyTokens": 3591,
     "whenToUse": false,
     "exampleBlocks": 1,
-    "stepCount": 8,
+    "stepCount": 14,
     "limits": false,
     "progressiveDisclosure": true,
     "installs": 0,
     "testsShipped": true,
-    "readMinutes": 11,
+    "readMinutes": 13,
     "toolClasses": 0
   },
   "flags": [],
@@ -74,7 +74,7 @@
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 63.76,
+    "total": 63.68,
     "parts": [
       {
         "signal": "installs",
@@ -138,7 +138,7 @@
       },
       {
         "signal": "readMinutes",
-        "points": 0.76,
+        "points": 0.68,
         "max": 1
       },
       {
@@ -182,23 +182,34 @@
     "github"
   ],
   "summary": {
-    "text": "Files the vault inbox into notes, archives the raw files and writes the day's review, deciding every step itself so it can run unattended.",
+    "text": "Turns files in the vault's inbox into notes under the core and active template packs, archives the raw files and writes the day's review. With weekly, it drafts the weekly status for the manager into today's daily note.",
     "model": "claude-haiku-5-5",
     "promptVersion": 7,
-    "sourceHash": "a67a773c151d5dbf0fd5d15c422c27905a30c3b3166fb555787dffb772d34740",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "sourceHash": "f6fcc4771990ab66261863487856eedc29543ccc625a47bea56703baf3d2507e",
+    "generatedAt": "2026-12-15T23:17:13.115Z"
   },
   "changedAt": "2026-12-15",
-  "ratedCommit": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e",
-  "instructionHash": "fd42df93ba7e222e057180808a6156e00d6a6f4d7feb8c2cc1197508d7e579d1",
+  "ratedCommit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f",
+  "sinceLastRating": {
+    "commit": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 20,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "b9fbc36f90f61d892299596cc5bf058a75d6be2213543282c56f5084fd81b2c9",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "disable-model-invocation"
   ],
-  "bodyLines": 60,
-  "words": 2142,
+  "bodyLines": 75,
+  "words": 2510,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -211,13 +222,13 @@
       {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 39
+        "line": 41
       }
     ]
   },
   "tokens": {
-    "metadata": 51,
-    "body": 3102
+    "metadata": 73,
+    "body": 3591
   },
   "allowedTools": [],
   "agents": [
@@ -234,32 +245,32 @@
   "copyFrom": {
     "repository": "CedarLoom/second-brain",
     "path": "skills/daily",
-    "commit": "48ee00195d6b5e52d7ed2d1a6515a424d9038a7e"
+    "commit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-15T23:17:13.115Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it runs headless from a scheduler and names the daily command as its trigger."
+        "reason": "It states it runs on the daily schedule without anyone to answer and that the weekly mode works on any day."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for screening, duplicate checks, reading each file, filing and writing the review."
+        "reason": "It gives numbered steps covering screening, duplicates, reading files, filing and the review plan."
       },
       "examples": {
         "answer": "no",
-        "reason": "It shows no worked example of an inbox file, plan entry or resulting note."
+        "reason": "It includes no worked example of an inbox file, plan or output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as skipping files with Skip terms, never reading screened files and refusing plans that touch sync conflict copies."
+        "reason": "It names limits such as skipping forbidden files, never reading skipped files and leaving sync conflict copies in the inbox."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs the sb commands and reads the vault, config and session transcripts, which is broad but tied to filing the inbox."
+        "answer": "yes",
+        "reason": "It runs only the sb commands and reads inbox files and transcripts, with no network fetches or writes beyond the plan."
       }
     }
   },
