@@ -4,24 +4,24 @@
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-duplication",
   "inputHash": "420fc925b1d00256ba4e17f5342ae329871349a7ca462737246b24db6a5a431b",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.497Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.574Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The skill uses plain instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation references. Its fallbacks address tool availability rather than outdated model weaknesses."
+      "answer": "partly",
+      "reason": "Mostly written for current tools with plain steps. It still leans on heavy bold emphasis and defensive hedging about whether the tools need a key, and it repeats fallback chains."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Step 1 says to omit the project key when unresolved, yet the sonar api fallback in Flow A requires an explicit key. The file key placeholders are also malformed and the file key format is described inconsistently."
+      "reason": "Step 1 says to omit the project key when none is found, but the sonar api fallback then insists on an explicit key. The file key placeholders are also malformed with unbalanced brackets."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The long error message block and the repeated prerequisite and fallback wording add bulk that could be trimmed or moved to a separate file. The JSON and markdown templates are useful but lengthy."
+      "reason": "Long and repetitive, with the same permission and failure messages restated across sections. Large output templates and the full error message block could move to a separate file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names the task in words a user would say, such as duplicated code in a SonarQube project and duplication blocks for a file. It adds specific tool parameters, pagination limits and API fallback paths the agent would not know otherwise."
+      "reason": "The description names concrete triggers such as finding duplicated files and inspecting blocks for a file. It adds specific tool names and fallback endpoints the agent would not know otherwise."
     }
   }
 }

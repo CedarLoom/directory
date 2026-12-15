@@ -4,24 +4,24 @@
   "id": "gh.oracle.netsuite-suitecloud-sdk.packages.agent-skills.netsuite-owasp-secure-coding",
   "inputHash": "847c69f21e12461260589cdd665328d76e29b39af497784a7a29c74bcf6f504b",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.489Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.570Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The text is written as plain technical guidance with no role-play preamble, step-by-step crutches or threats. Its capitalised words are mostly code comment labels rather than shouted instructions."
+      "answer": "partly",
+      "reason": "Mostly written for modern models with no role play or step by step crutches. It still leans on capitalised emphasis such as EXTREMELY VULNERABLE and several Never rules."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "It calls itself platform-agnostic while being NetSuite-specific. Some templates also differ, such as the frame-ancestors value and the magic byte check which does not decode the file content correctly."
+      "reason": "Several parts drift apart, such as helpers defined but unused in examples and a CSP list that differs between the catalog and the templates. The description calls the skill platform agnostic while its content is NetSuite specific."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The text is extremely long, with 48 full code pitfalls, repeated escapeHtml copies and a full checklist. Much of this reference material belongs in separate files loaded only when needed."
+      "reason": "Far too long for a context window, with the same escaping helper repeated across many examples and full reference tables. Much of the 48 pitfall catalog could live in separate files loaded only when needed."
     },
     "distinctUse": {
-      "answer": "partly",
-      "reason": "The description lists many trigger keywords, so an agent would match it on security tasks. However, much of the content restates general OWASP practice that a capable agent already applies."
+      "answer": "yes",
+      "reason": "The description lists many concrete keywords and code patterns that a security review task would match. The NetSuite specific pitfalls and SuiteQL and deployment checks add knowledge beyond general practice."
     }
   }
 }

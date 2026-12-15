@@ -4,24 +4,23 @@
   "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.github-triage",
   "inputHash": "fba7ad2e03a7c9930fed89e2cc067ba336d51e9542fb8f81e9ba1275b5a6fb04",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.402Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.517Z",
   "answers": {
     "currentPractice": {
       "answer": "no",
-      "reason": "It relies on capitals and repeated absolute words like ABSOLUTE, CRITICAL, NEVER and MUST, plus threat-style severity labels. Current models need neither."
+      "reason": "Relies on capitalised ABSOLUTE and NEVER rules with repeated MUST and CRITICAL framing and threat-like severity labels. Such shouting is a dated habit that current models do not need."
     },
     "consistent": {
-      "answer": "no",
-      "reason": "Subagents are told body and comments are fetched in their own steps, yet the templates fill them from the orchestrator. Git checkout is forbidden in one place but flagged as a critical violation only in another, and the commit SHA comes from local HEAD while remote permalinks are required."
+      "answer": "partly"
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The zero-action list and permalink rules are repeated across several sections. Long report templates and tables could live in separate files read only when needed."
+      "reason": "Long templates repeat the same permalink and no-action rules across many prompts and tables. Reference detail could live in a separate file loaded only when needed."
     },
     "distinctUse": {
-      "answer": "partly",
-      "reason": "The description has clear trigger words for triage requests. The permalink and read-only rules add some specific procedure, but much of the rest restates general code review practice."
+      "answer": "yes",
+      "reason": "The description names concrete triggers and the skill adds a read-only permalink-backed triage procedure. Most of its value comes from the specific report format rules."
     }
   }
 }

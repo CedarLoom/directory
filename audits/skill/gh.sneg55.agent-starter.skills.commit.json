@@ -4,23 +4,24 @@
   "id": "gh.sneg55.agent-starter.skills.commit",
   "inputHash": "3df7a388cc06178b7154e3f1176b3a8c75d7e4b88019b5a6ca84d06a312b4e29",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:46:01.946Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.575Z",
   "answers": {
     "currentPractice": {
-      "answer": "partly",
-      "reason": "Uses capitals and repeated NEVER and ALWAYS rules such as CRITICAL and ALWAYS create NEW commits. The content is mostly plain but this emphatic framing is a dated habit."
+      "answer": "no",
+      "reason": "Relies on capitalised ALWAYS, NEVER and CRITICAL markers with repeated NEVER rules, which are dated habits. Current models follow plain wording, so these emphasis markers add little."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Step one says to analyze staged changes while the context reads all diffs and step two says to stage relevant files. Staging and committing in one message also sits awkwardly with the instruction to do nothing else."
+      "reason": "Allowed tools cover only add, status and commit, yet the context step runs diff, branch and log. It also says to stage relevant files while the task first analyzes all staged changes."
     },
     "earnsContext": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The git rules and HEREDOC example are mostly useful, but several lines restate general practice. The closing line about doing nothing else adds little."
     },
     "distinctUse": {
       "answer": "partly",
-      "reason": "The description names the task in plain words a request would match. Most rules restate general commit practice an agent would already follow without this skill."
+      "reason": "The description names a matching task of creating a commit from current changes. Much of the body restates standard commit practice that an agent would already apply well."
     }
   }
 }

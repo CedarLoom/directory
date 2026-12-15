@@ -4,23 +4,24 @@
   "id": "gh.intellectronica.agent-skills.skills.notion-api",
   "inputHash": "d90c7259cc21ae0f58fedc6b165dfdbbecf3c958cb160df44bfaafa5fa1172b2",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.491Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.571Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly plain reference style, but it uses capitalised IMPORTANT and NEVER-style emphasis and some hedged rules like keep schemas under 50KB without basis. Those are dated habits a current model does not need."
+      "reason": "It uses capitalised IMPORTANT warnings and a bare Never rule several times, a habit older models needed. Otherwise the instructions are plain and suit current models."
     },
     "consistent": {
-      "answer": "partly"
+      "answer": "partly",
+      "reason": "The closing guidance asks for property IDs over names, yet every example filters by property name. The confirmation rule also sits awkwardly with the wording about batch page creation."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "Endpoint examples are useful, but the long request size table, full error code table and repeated curl headers add bulk. Block types, property types and filter details are pointed to elsewhere, yet much of the reference material stays inline."
+      "answer": "no",
+      "reason": "Large request limit and error code tables, plus the same headers repeated in every example, add bulk. Much of this reference material could sit in a separate file read only when needed."
     },
     "distinctUse": {
       "answer": "partly",
-      "reason": "The description names reading, creating, updating and deleting Notion content, so a matching task is easy to recognise. Much of the body restates general REST and pagination practice, though the Notion-specific endpoint details and version header are genuinely useful."
+      "reason": "The description names common Notion tasks, so matching is clear. Much of the body restates general REST API documentation that an agent could apply without it."
     }
   }
 }
