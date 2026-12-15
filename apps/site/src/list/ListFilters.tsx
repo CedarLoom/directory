@@ -1,8 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Checkbox, Group, NativeSelect, SimpleGrid, Stack } from '@mantine/core';
+import { Checkbox, Group, NativeSelect, SimpleGrid, Stack, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
-import { codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
+import type { ChoiceCounts } from '../filter-rows.ts';
+import { categoryLabels, codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
 import type { ListFilters as Filters } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
@@ -11,6 +12,7 @@ import './catalog.ts';
 interface Props {
   filters: Filters;
   tags: readonly string[];
+  counts: ChoiceCounts;
   onChange: (patch: Partial<Filters>) => void;
 }
 
@@ -19,6 +21,8 @@ function Choices<T extends string>(props: {
   options: readonly T[];
   /** A message to translate, or a product name shown as it is. */
   labels: Readonly<Record<T, MessageDescriptor | string>>;
+  /** The items each option would show with the other filters as set. */
+  counts: ReadonlyMap<string, number>;
   value: readonly T[];
   onChange: (value: T[]) => void;
 }) {
@@ -32,7 +36,22 @@ function Choices<T extends string>(props: {
       <Stack gap="xs" mt="xs">
         {props.options.map((option) => {
           const label = props.labels[option];
-          return <Checkbox key={option} value={option} label={typeof label === 'string' ? label : i18n._(label)} />;
+          const count = props.counts.get(option) ?? 0;
+          return (
+            <Checkbox
+              key={option}
+              value={option}
+              label={
+                // One element, so the label's flex layout keeps the space before the count.
+                <span>
+                  {typeof label === 'string' ? label : i18n._(label)}{' '}
+                  <Text span c="dimmed" size="sm">
+                    <Trans id="filter.optionCount">({count})</Trans>
+                  </Text>
+                </span>
+              }
+            />
+          );
         })}
       </Stack>
     </Checkbox.Group>
@@ -97,7 +116,7 @@ function TagAndToggles({ filters, tags, onChange }: Props) {
       {/* Without tags in the rows the choice has nothing to offer, unless the address holds one to clear. */}
       {(tags.length > 0 || filters.tag !== '') && (
         <NativeSelect
-          label={<Trans id="filter.tag">Category tag</Trans>}
+          label={<Trans id="filter.tag">Tag</Trans>}
           value={filters.tag}
           data={[
             { value: '', label: t({ id: 'filter.anyTag', message: 'Any tag' }) },
@@ -117,20 +136,45 @@ function TagAndToggles({ filters, tags, onChange }: Props) {
         checked={filters.official}
         onChange={(event) => onChange({ official: event.currentTarget.checked })}
       />
+      <Checkbox
+        label={<Trans id="filter.makers">Only items from the makers of this Directory</Trans>}
+        checked={filters.makers}
+        onChange={(event) => onChange({ makers: event.currentTarget.checked })}
+      />
     </Stack>
   );
 }
 
+/** The categories with items under the other filters, and any chosen one, so a choice from the address can be cleared. */
+function CategoryChoices({ filters, counts, onChange }: Pick<Props, 'filters' | 'counts' | 'onChange'>) {
+  const options = vocabulary.categories.filter(
+    (option) => (counts.category.get(option) ?? 0) > 0 || filters.category.includes(option),
+  );
+  if (options.length === 0) return null;
+  return (
+    <Choices
+      label={<Trans id="filter.category">Category</Trans>}
+      options={options}
+      labels={categoryLabels}
+      counts={counts.category}
+      value={filters.category}
+      onChange={(category) => onChange({ category })}
+    />
+  );
+}
+
 /** The filter fields of the list; each change reports only the fields it sets. */
-export function ListFilters({ filters, tags, onChange }: Props) {
+export function ListFilters({ filters, tags, counts, onChange }: Props) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-      <TagAndToggles filters={filters} tags={tags} onChange={onChange} />
+      <CategoryChoices filters={filters} counts={counts} onChange={onChange} />
+      <TagAndToggles filters={filters} tags={tags} counts={counts} onChange={onChange} />
       <Bounds filters={filters} onChange={onChange} />
       <Choices
         label={<Trans id="filter.agent">Works in</Trans>}
         options={vocabulary.codingAgents}
         labels={vocabulary.agentNames}
+        counts={counts.agent}
         value={filters.agent}
         onChange={(agent) => onChange({ agent })}
       />
@@ -138,6 +182,7 @@ export function ListFilters({ filters, tags, onChange }: Props) {
         label={<Trans id="filter.license">License</Trans>}
         options={vocabulary.licenseClasses}
         labels={licenseClassLabels}
+        counts={counts.license}
         value={filters.license}
         onChange={(license) => onChange({ license })}
       />
@@ -145,6 +190,7 @@ export function ListFilters({ filters, tags, onChange }: Props) {
         label={<Trans id="filter.maintenance">Maintenance</Trans>}
         options={vocabulary.maintenanceStates}
         labels={maintenanceLabels}
+        counts={counts.maintenance}
         value={filters.maintenance}
         onChange={(maintenance) => onChange({ maintenance })}
       />
@@ -152,6 +198,7 @@ export function ListFilters({ filters, tags, onChange }: Props) {
         label={<Trans id="filter.code">Code</Trans>}
         options={vocabulary.codeUses}
         labels={codeUseLabels}
+        counts={counts.code}
         value={filters.code}
         onChange={(code) => onChange({ code })}
       />

@@ -4,24 +4,24 @@
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-analyze",
   "inputHash": "26fcd5cfea7b406dd25aa098c60ecec4ea4a40deee4dbd8a02dc63e6bf119a1d",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.497Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.574Z",
   "answers": {
     "currentPractice": {
-      "answer": "partly",
-      "reason": "It avoids role-play and dated model crutches, but leans on heavy bold emphasis and defensive over-specification of tool choice that current models would not need."
+      "answer": "yes",
+      "reason": "The text has no shouted rules, role-play preamble or threats and it targets current tool setups. Its emphasis is mostly bold headings and plain instructions."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The order of tool preference is muddled, since advanced analysis is tried first and then analyze file list is preferred. The CLI fallback has an unbalanced path placeholder and conflicting guidance on when to stop."
+      "reason": "Step 3 says to try the advanced tool first but then says to prefer the file list tool, which muddles the order. The file path is also described as project-relative in one place and absolute in another."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "Long troubleshooting messages, Cloud entitlement details and environment variable notes take up much of the context and could move to a separate reference file."
+      "reason": "The Vortex and local-analysis caveats are repeated across several sections. The long prerequisite messages, severity icon list and sample table could be moved into a separate file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names SonarQube and a file analysis task that a request would match. The step by step tool selection and fallback logic adds SonarQube specific knowledge the agent would not apply on its own."
+      "reason": "The description names the file analysis task with SonarQube, which a request to check a file for issues would match. It adds a specific tool selection and fallback procedure that a generic agent would not apply reliably."
     }
   }
 }

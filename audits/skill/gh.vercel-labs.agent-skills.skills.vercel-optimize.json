@@ -4,24 +4,24 @@
   "id": "gh.vercel-labs.agent-skills.skills.vercel-optimize",
   "inputHash": "9849a081487bcee735c03f576c0d071802c4cb422f3eb0b5c8c4257a67ecbff4",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.414Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.526Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly written for current models without role-play or threats, but it uses several MUST-style hard rules and repeated never-do-this phrasing. It also carries heavy scripted process that current models may not need."
+      "reason": "Mostly written in plain modern instructions. It still leans on many Never and Do not rules and capitalised wording that current models need less of."
     },
     "consistent": {
-      "answer": "partly",
-      "reason": "The skill says to stop before gating when blockers appear, but also says to read the gate output in order, and some blocker handling differs between sections. Scope and budget rules are mostly coherent otherwise."
+      "answer": "yes",
+      "reason": "Steps and rules line up with each other and with the description. The gating, budget and scanner rules do not conflict on inspection."
     },
     "earnsContext": {
-      "answer": "no",
-      "reason": "The text is very long, with detailed shell pipelines, scripted messages, failure copy and style lists that could be moved to separate files. Much of it is reference material loaded into context every time."
+      "answer": "partly",
+      "reason": "This is a long pipeline with many script commands, prompts and verbatim failure copy that could sit in separate files. Much of it loads on every run even when only one branch applies."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as Vercel bill reduction, Function Invocations and Core Web Vitals. The body adds a specific Vercel metrics-first pipeline and citation rules an agent would not follow unaided."
+      "reason": "The description lists task phrases such as bill reduction and Function Invocations that match real requests. The skill adds a metric-first gating procedure an agent would not follow unaided."
     }
   }
 }

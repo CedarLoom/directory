@@ -1,5 +1,6 @@
 import type { CodeUse, Maintenance, Row } from './data-types.ts';
 import type { ListFilters, SkillBoard } from './list-search.ts';
+import * as vocabulary from './vocabulary.ts';
 
 const activeDays = 90;
 const day = 86_400_000;
@@ -51,6 +52,8 @@ export function filterRows(
     (row) => matchesBoard(row, filters.board),
     (row) => matchesText(row, filters.q),
     (row) => filters.tag === '' || row.tags.includes(filters.tag),
+    // A row without a category fails any choice.
+    (row) => filters.category.length === 0 || (row.category !== undefined && filters.category.includes(row.category)),
     // A row without agents, from an index before schemaVersion 4, fails any choice.
     (row) => filters.agent.length === 0 || filters.agent.some((agent) => row.agents?.includes(agent) === true),
     (row) => oneOf(filters.license, row.licenseClass),
@@ -63,6 +66,42 @@ export function filterRows(
     (row) => within(row.starsGained30d, filters.gainMin, undefined),
     (row) => !filters.noFlags || row.flagCount === 0,
     (row) => !filters.official || row.listedOfficial,
+    (row) => !filters.makers || row.fromMakers === true,
   ];
   return rows.filter((row) => tests.every((test) => test(row)));
+}
+
+/** The filters of the panel that choose among options, with the options each offers. */
+const choices = {
+  category: vocabulary.categories,
+  agent: vocabulary.codingAgents,
+  license: vocabulary.licenseClasses,
+  maintenance: vocabulary.maintenanceStates,
+  code: vocabulary.codeUses,
+} as const;
+
+type ChoiceKey = keyof typeof choices;
+
+/** For each option of each choice, the rows that pass every other filter as set with only that option chosen in it. */
+export type ChoiceCounts = Record<ChoiceKey, ReadonlyMap<string, number>>;
+
+export function choiceCounts(
+  rows: readonly Row[],
+  filters: ListFilters,
+  runAt: string,
+  codeUses: Readonly<Record<string, CodeUse>>,
+): ChoiceCounts {
+  const count = (key: ChoiceKey) => {
+    const options: readonly string[] = choices[key];
+    return new Map(
+      options.map((option) => [option, filterRows(rows, { ...filters, [key]: [option] }, runAt, codeUses).length]),
+    );
+  };
+  return {
+    category: count('category'),
+    agent: count('agent'),
+    license: count('license'),
+    maintenance: count('maintenance'),
+    code: count('code'),
+  };
 }

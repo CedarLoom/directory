@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { CodeUse, CodingAgent, LicenseClass, Maintenance } from './data-types.ts';
-import { codeUses, codingAgents, licenseClasses, maintenanceStates } from './vocabulary.ts';
+import type { Category, CodeUse, CodingAgent, LicenseClass, Maintenance } from './data-types.ts';
+import { categories, codeUses, codingAgents, licenseClasses, maintenanceStates } from './vocabulary.ts';
 
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
@@ -48,6 +48,7 @@ export const defaultSearch = {
   q: '',
   board: 'all' as SkillBoard,
   tag: '',
+  category: [] as Category[],
   agent: [] as CodingAgent[],
   license: [] as LicenseClass[],
   maintenance: [] as Maintenance[],
@@ -59,6 +60,7 @@ export const defaultSearch = {
   gainMin: undefined as number | undefined,
   noFlags: false,
   official: false,
+  makers: false,
   sort: 'score.desc',
   page: 1,
 };
@@ -77,6 +79,7 @@ export const listSearch = z.object({
   q: field(z.string().max(maxQueryLength), defaultSearch.q),
   board: field(z.enum(skillBoards), defaultSearch.board),
   tag: field(z.string().max(64), defaultSearch.tag),
+  category: field(z.array(z.enum(categories)), defaultSearch.category),
   agent: field(z.array(z.enum(codingAgents)), defaultSearch.agent),
   license: field(z.array(z.enum(licenseClasses)), defaultSearch.license),
   maintenance: field(z.array(z.enum(maintenanceStates)), defaultSearch.maintenance),
@@ -88,6 +91,7 @@ export const listSearch = z.object({
   gainMin: bound(z.int()),
   noFlags: field(z.boolean(), defaultSearch.noFlags),
   official: field(z.boolean(), defaultSearch.official),
+  makers: field(z.boolean(), defaultSearch.makers),
   sort: field(z.string().regex(new RegExp(`^(?:${sortIds.join('|')})\\.(?:asc|desc)$`)), defaultSearch.sort),
   page: field(z.int().min(1), defaultSearch.page),
 });

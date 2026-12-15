@@ -4,23 +4,24 @@
   "id": "gh.google.agents-cli.skills.google-agents-cli-deploy",
   "inputHash": "857be05f9f0c3fad52865ff6f9b7555c496f63273f31f6eb60b81c4e84d37c69",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.442Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.542Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Uses capitals and NEVER emphasis and adds workarounds for current CLI gaps. Otherwise it is written for current agent tooling."
+      "reason": "Written for current models but leans on capitalised NEVER rules and comments about CLI bugs that may be dated. Those workarounds could be dropped once the tooling fixes them."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "It says to prefer agents-cli over raw gcloud, yet the secrets step gives raw gcloud commands without saying why."
+      "reason": "Mostly consistent across the steps. Secret handling differs by target and identity rules branch by project type, which a reader may find hard to follow."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "Dense flag detail such as the env var rules and the identity table could move to reference files, so the body carries more than it needs."
+      "answer": "no",
+      "reason": "The file runs very long with dense flag lists and identity tables. Much of that detail could move to a reference file that the agent reads only when needed."
     },
     "distinctUse": {
-      "answer": "yes"
+      "answer": "yes",
+      "reason": "The description names concrete triggers such as deploy, Terraform, secrets, CMEK and BigQuery batch inference. The body adds a specific approval gate and identity procedure an agent would not apply by default."
     }
   }
 }

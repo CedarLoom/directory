@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, InvalidArgumentError, Option } from '@commander-js/extra-typings';
-import { correctionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
+import { categoriesFile, correctionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
@@ -26,6 +26,7 @@ import { checkRun } from './validation.ts';
 const defaultExclusions = fileURLToPath(new URL('../../../curation/exclusions.json', import.meta.url));
 const defaultAudits = fileURLToPath(new URL('../../../audits', import.meta.url));
 const correctionsPath = fileURLToPath(new URL('../../../curation/corrections.json', import.meta.url));
+const categoriesPath = fileURLToPath(new URL('../../../curation/categories.json', import.meta.url));
 const rubricsFolder = fileURLToPath(new URL('../../../rubrics', import.meta.url));
 const dataLicense = fileURLToPath(new URL('../../../LICENSE', import.meta.url));
 // A hard cap under the 1,000 requests per hour of the workflow token.
@@ -57,10 +58,26 @@ function exitCode(error: unknown): number {
 
 const log = (line: string) => console.error(line);
 
+/** The pacing and retries of each client of a collect run. */
+const clientLimits = {
+  fetch,
+  clock: systemClock,
+  intervalMs: requestIntervalMs,
+  maxRetries: 3,
+  maxDelayMs: 5 * 60_000,
+  maxTotalDelayMs,
+  timeoutMs: requestTimeoutMs,
+  log,
+};
+
 const exclusionsKey = () => process.env[exclusionsKeyVariable] ?? '';
 
 async function readExclusions(file: string) {
   return parseExclusions(await readFile(file, 'utf8'), exclusionsKey());
+}
+
+async function readCategories() {
+  return categoriesFile.parse(JSON.parse(await readFile(categoriesPath, 'utf8'))).categories;
 }
 
 async function readReport(file: string) {
@@ -180,32 +197,23 @@ program
     const excluded = await readExclusions(exclusions);
     const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
     const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
-    const limits = {
-      fetch,
-      clock: systemClock,
-      intervalMs: requestIntervalMs,
-      maxRetries: 3,
-      maxDelayMs: 5 * 60_000,
-      maxTotalDelayMs,
-      timeoutMs: requestTimeoutMs,
-      log,
-    };
     // Four retries of a 5xx wait 75 seconds in all, longer than the bursts of GraphQL server errors refresh runs met.
     const client = createHttpClient({
-      ...limits,
+      ...clientLimits,
       maxRetries: 4,
       headers: gitHubHeaders(token),
       cap: requestCap,
       errorAnswer: graphQlErrorAnswer,
     });
     // skills.sh gets its own client, so the GitHub token never leaves for another host.
-    const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
+    const skillsShClient = createHttpClient({ ...clientLimits, headers: skillsShHeaders, cap: skillsShRequestCap });
     const audit = await auditSettings(options.audit, log);
     const { report, files, ...judged } = await collect(client, {
       adapters: sourceAdapters,
       skillsShClient,
       topics,
       excluded,
+      categories: await readCategories(),
       previous,
       summariesFrom,
       runAt: new Date(systemClock.now()).toISOString(),

@@ -21,9 +21,10 @@
         14,
         15,
         16,
-        17
+        17,
+        18
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; 17 adds the flags `unknown-tool`, `duplicate-instruction` and `retired-model`; the collector writes 17."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; 17 adds the flags `unknown-tool`, `duplicate-instruction` and `retired-model`; 18 adds `category`; the collector writes 18."
     },
     "id": {
       "type": "string",
@@ -872,7 +873,9 @@
           "claude-code",
           "codex",
           "antigravity",
-          "opencode"
+          "opencode",
+          "copilot-cli",
+          "orca"
         ]
       }
     },
@@ -1212,6 +1215,18 @@
       ],
       "additionalProperties": false,
       "description": "The model's answers to the model-judged criteria of the rubric that scored the item, from its text at the rated commit."
+    },
+    "category": {
+      "description": "The area the item serves, from `curation/categories.json` by the item's id, else its container's, else its repository's; absent where the file names none of them. Present from schemaVersion 18 on.",
+      "type": "string",
+      "enum": [
+        "workflow",
+        "memory-notes",
+        "accounts-usage",
+        "code-quality",
+        "release-ci",
+        "domain-tools"
+      ]
     }
   },
   "required": [

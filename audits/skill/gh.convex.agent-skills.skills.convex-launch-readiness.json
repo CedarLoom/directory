@@ -4,24 +4,24 @@
   "id": "gh.convex.agent-skills.skills.convex-launch-readiness",
   "inputHash": "0c0d580cd8ee3787d15e00fc36eb87cdc4e940a1fad7fa9801189d20acc2c8ae",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.501Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.576Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The skill targets current models with plain procedural steps and no role-play preamble, threats, or all-caps MUST NEVER emphasis beyond section labels."
+      "answer": "partly",
+      "reason": "Several steps and rules use capitalised labels and repeated Never style emphasis that suits older models. The rest is plain procedure without role-play or step-by-step crutches."
     },
     "consistent": {
       "answer": "yes",
-      "reason": "The workflow, scoring rules, dedup logic and fix-plan ordering agree with each other and with the description, and skipped passes are handled the same way throughout."
+      "reason": "Coverage gaps, code-only scoring and the rule that candidates do not move the score are stated the same way throughout. The fix dispatch and re-run steps match the rules section."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The Rules section largely restates points already made in the Workflow steps, such as the scoring formula, candidate findings and re-running passes, which adds length without new information."
+      "reason": "The rules section largely repeats points already made in the workflow, such as scoring, fixCapability and re-running passes. Some of this repetition could be cut to save context."
     },
     "distinctUse": {
-      "answer": "yes",
-      "reason": "The description names a concrete trigger, a readiness report across audits, and the skill adds specific procedure an agent would not apply unprompted, such as cross-locus dedup and an auditable score."
+      "answer": "partly",
+      "reason": "The description names a task an agent would match, and the identity-based dedupe and auditable scoring formula add real procedure. However it depends on schema files and passes the agent may not have, which limits how well it can be applied."
     }
   }
 }

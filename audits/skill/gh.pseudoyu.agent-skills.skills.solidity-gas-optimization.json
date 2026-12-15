@@ -4,24 +4,24 @@
   "id": "gh.pseudoyu.agent-skills.skills.solidity-gas-optimization",
   "inputHash": "572bb4b89a2b3016f11602c0e1d81ad9ef773eaf77c62e76da3d97201c0133d9",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:46:01.949Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.581Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly written for modern compilers. Still leans on dated claims such as fixed gas figures and bitshift savings that newer optimizers may erase."
+      "reason": "Mostly mechanical micro tips with some stale claims such as bitshift gas costs and named return bytecode notes. The outdated list shows awareness, but many rules still assume older compiler behavior."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Bitshift savings are presented as fixed while the key principles say results vary by compiler and option. The guidance on cheap tricks sits uneasily with that caution."
+      "reason": "The assembly zero address check tests caller, which can never be zero, so that rule undercuts its own purpose. Otherwise the steps mostly agree, though the advice to always benchmark sits oddly beside firm numeric savings."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Most sections are concise but the long category lists and grep walkthrough add little. Reference material could move to the separate rules files."
+      "reason": "Large tables, duplicated category lists and key principles repeat ideas, and grep help pads the file. Long reference material such as the rule catalog could sit in separate files instead."
     },
     "distinctUse": {
       "answer": "partly",
-      "reason": "The description leans on broad terms like smart contracts and EVM development that many tasks would match. Much of the content restates widely known gas tips."
+      "reason": "The description names writing, reviewing and auditing Solidity code, so a matching task would trigger it. Specific gas figures add value, but many items restate general practice an agent already knows."
     }
   }
 }

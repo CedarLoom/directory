@@ -7,7 +7,7 @@ import {
   type PopularityFile,
   popularityFile,
 } from '@directory/contracts';
-import { currentRubric, nextHistory, safetyFlags } from '@directory/scoring';
+import { currentRubric, nextHistory, type Score, safetyFlags } from '@directory/scoring';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
 import { starsGained30d, withSnapshot } from './popularity-file.ts';
@@ -32,9 +32,14 @@ function recordText(record: ItemRecord, previous: string | undefined): string {
 }
 
 /** The previous text while the history gains no entry, else the history with the record's score added. */
-function historyText({ kind, id, value }: ItemRecord, previous: string | undefined, runDate: string): string {
+function historyText(
+  { kind, id }: ItemRecord,
+  score: Pick<Score, 'rubric' | 'total'>,
+  previous: string | undefined,
+  runDate: string,
+): string {
   const entries = previous === undefined ? [] : historyFile.parse(JSON.parse(previous)).entries;
-  const next = nextHistory(entries, value.score, runDate);
+  const next = nextHistory(entries, score, runDate);
   if (previous !== undefined && next === entries) return previous;
   return jsonFile(historyFile.parse({ schemaVersion: 2, id, kind, entries: next }));
 }
@@ -89,7 +94,7 @@ function indexRow(
     name: value.name,
     owner,
     repo: location.repo,
-    score: value.score.total,
+    ...(value.score === undefined ? {} : { score: value.score.total }),
     ...popularityFields(kind, popularity, skillsSh),
     licenseClass: value.license.withheld === true ? 'withheld' : value.license.class,
     fit: value.cedarloomFit.label,
@@ -104,7 +109,15 @@ function indexRow(
     flagCount: safetyFlags(value.flags, currentRubric(value.kind)).length,
     tags: value.tags,
     ...(value.summary === undefined ? {} : { summary: value.summary.text }),
+    ...facetFields(value),
+  };
+}
+
+/** The agents and the category of a record, which its row carries for the list's filters. */
+function facetFields(value: ItemRecord['value']) {
+  return {
     ...('agents' in value ? { agents: value.agents } : {}),
+    ...(value.category === undefined ? {} : { category: value.category }),
   };
 }
 
@@ -141,12 +154,14 @@ export function dataFiles(
     const path = `records/${record.kind}/${record.id}.json`;
     files.set(path, recordText(record, previous.get(path)));
     const history = `history/${record.kind}/${record.id}.json`;
-    files.set(history, historyText(record, previous.get(history), runDate));
+    // An unscored item has no history to add to.
+    const { score } = record.value;
+    if (score !== undefined) files.set(history, historyText(record, score, previous.get(history), runDate));
   }
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 4,
+    schemaVersion: 5,
     items: sorted.map((record) =>
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),

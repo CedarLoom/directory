@@ -4,24 +4,24 @@
   "id": "gh.iii-hq.iii.skills.iii-engine-config",
   "inputHash": "0fa058591aab3dfca2fdcefa1feb1316133d226e0e40d79631151617b459ae2d",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.423Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.532Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The text states plain facts and rules without capitals, threats, role-play preambles or model-generation caveats. It reads as written for current models."
+      "reason": "The text is written for current models with plain direct rules. It has no capitals, threats, role-play preamble or step-by-step scaffolding."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The text says the direct config accepts only the same four engine-owned worker types, but the Compose section lists six engine-owned workers including the injected ones. The count does not match."
+      "reason": "Two different variable default syntaxes are used for engine settings, which may confuse readers. Otherwise the two modes, restart rules and RBAC guidance agree with each other."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The observer defaults block and the long metrics list are reference material that could move to a separate file. The RBAC hook details are also dense for an always-loaded skill."
+      "answer": "no",
+      "reason": "The observer section holds a long list of default keys and metric names that is reference material. It could live in a separate file the agent reads only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as engine ports, RBAC via rbac-proxy, observer limits and sandboxes. It adds project-specific procedure, like the Compose ownership split and the rule against mixing modes, that an agent would not infer alone."
+      "reason": "The description names concrete triggers such as engine ports, RBAC and migrating engine worker blocks. It supplies engine specific rules such as sandbox binding and observer limits that an agent would not infer alone."
     }
   }
 }
