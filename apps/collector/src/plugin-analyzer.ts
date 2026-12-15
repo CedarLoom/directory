@@ -576,6 +576,7 @@ const orcaManifest = jsonText.pipe(
   }),
 );
 const contributions = z.record(z.string(), z.unknown());
+const workerName = z.string().trim().min(1);
 
 /**
  * orca-plugin.json of a plugin that only Orca runs, which its score reads in place of plugin.json, and whether it
@@ -588,7 +589,8 @@ function orcaFacts(agents: readonly string[], files: Inspection['files']) {
   return {
     manifest: read,
     contributes:
-      typeof read.main === 'string' || contributes.some((entries) => Array.isArray(entries) && entries.length > 0),
+      workerName.safeParse(read.main).success ||
+      contributes.some((entries) => Array.isArray(entries) && entries.length > 0),
   };
 }
 

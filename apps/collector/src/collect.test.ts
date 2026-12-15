@@ -2445,8 +2445,16 @@ function makersWorld(stars: number) {
       'skills/ask/SKILL.md': skill('ask'),
     },
   });
-  for (const repo of ['orca-cedarloom', 'orca-cswap', 'orca-ponytail'])
+  for (const repo of ['orca-cedarloom', 'orca-cswap'])
     world.set(`CedarLoom/${repo}`, { stars, files: { 'orca-plugin.json': JSON.stringify(orcaManifest(repo)) } });
+  world.set('CedarLoom/orca-ponytail', {
+    stars,
+    files: {
+      // A blank worker name names no worker, and no agent lists the command file of a plugin only Orca runs.
+      'orca-plugin.json': JSON.stringify({ ...orcaManifest('orca-ponytail'), main: ' ', contributes: {} }),
+      'commands/run.md': '---\ndescription: Runs the ponytail ledger.\n---\nRun it.\n',
+    },
+  });
   return world;
 }
 
@@ -2513,20 +2521,37 @@ it('scores an Orca plugin by orca-plugin.json: its fields, its id and no agent l
   const { files } = await makersRun(makersWorld(1));
   const record = z.object({
     version: z.string(),
-    score: z.object({ parts: z.array(z.object({ signal: z.string(), points: z.number() })) }),
+    score: z.object({
+      parts: z.array(z.object({ signal: z.string(), points: z.number(), closedGate: z.string().optional() })),
+    }),
   });
-  const { version, score } = record.parse(JSON.parse(files.get('records/plugin/gh.cedarloom.orca-cswap.json') ?? ''));
   const read = new Set(['manifestFields', 'nameValid', 'release', 'alwaysOnComponents', 'listingTokens']);
-  expect({ version, parts: score.parts.filter(({ signal }) => read.has(signal)) }).toEqual({
-    version: '1.0.0',
-    parts: [
-      { signal: 'release', points: 3 },
-      { signal: 'manifestFields', points: 3.2 },
-      { signal: 'nameValid', points: 2 },
-      { signal: 'alwaysOnComponents', points: 7 },
-      { signal: 'listingTokens', points: 3 },
-    ],
-  });
+  const parts = (repo: string) => {
+    const { version, score } = record.parse(JSON.parse(files.get(`records/plugin/gh.cedarloom.${repo}.json`) ?? ''));
+    return { version, parts: score.parts.filter(({ signal }) => read.has(signal)) };
+  };
+  expect([parts('orca-cswap'), parts('orca-ponytail')]).toEqual([
+    {
+      version: '1.0.0',
+      parts: [
+        { signal: 'release', points: 3 },
+        { signal: 'manifestFields', points: 3.2 },
+        { signal: 'nameValid', points: 2 },
+        { signal: 'alwaysOnComponents', points: 7 },
+        { signal: 'listingTokens', points: 3 },
+      ],
+    },
+    {
+      version: '1.0.0',
+      parts: [
+        { signal: 'release', points: 3 },
+        { signal: 'manifestFields', points: 3.2 },
+        { signal: 'nameValid', points: 2 },
+        { signal: 'alwaysOnComponents', points: 0, closedGate: 'hasComponents' },
+        { signal: 'listingTokens', points: 0, closedGate: 'instructionsRead' },
+      ],
+    },
+  ]);
 });
 
 it("gives each item the category of its id, else its container's, else its repository's, in its record and row", async () => {
