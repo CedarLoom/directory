@@ -61,6 +61,12 @@ const maxSourceBytes = 8000;
 // Two sentences of at most 300 characters, a fit line and five check lines take about 330 tokens; the cap leaves room without paying for a long answer.
 const maxOutputTokens = 500;
 const noSummary = 'NONE';
+const claudePrefix = 'claude-';
+
+/** Whether `model` names a Claude model, the only kind that writes summaries. */
+export const isClaudeModel = (model: string): boolean =>
+  model.startsWith(claudePrefix) && model.length > claudePrefix.length;
+
 // Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
 const promptVersion = 7;
 // Summaries of this prompt version or later are reused while they pass today's checks; raise promptVersion and set this to it when every summary should be redone.
@@ -368,23 +374,23 @@ async function ask({ settings, system, run, log }: SummaryStep, record: ItemReco
   }
 }
 
-/** The last run's summary while it holds: from the current texts, of a reusable prompt version and passing today's checks, whatever model wrote it. */
+/** The last run's summary while it holds: from the current texts, by a Claude model, of a reusable prompt version and passing today's checks. */
 function reusable(record: ItemRecord, { summary, conflicted }: Previous, texts: Texts): ItemSummary | undefined {
   // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
   if (conflicted && record.value.cedarloomFit.label !== 'may-conflict') return undefined;
   return sameTexts({ summary }, texts);
 }
 
-/** The last run's summary from the current texts, of a reusable prompt version and passing today's checks. */
+/** The last run's summary from the current texts, by a Claude model, of a reusable prompt version and passing today's checks. */
 function sameTexts({ summary }: Pick<Previous, 'summary'>, { sources, sourceHash }: Texts) {
   const current = stillCurrent(summary, sources, sourceHash);
-  if (current === undefined || current.promptVersion < firstReusable) return undefined;
+  if (current === undefined || current.promptVersion < firstReusable || !isClaudeModel(current.model)) return undefined;
   // The summary contract is checked as the record is read; an answer that repeats the description fails today's checks too.
   const { description } = sources;
   return description !== undefined && wording(current.text) === wording(description) ? undefined : current;
 }
 
-/** The last run's summary, fit and review from the current texts, which a dropped answer of another model leaves. */
+/** The last run's summary, fit and review from the current texts by a Claude model, which a dropped answer of another model leaves. */
 function sameWritten(previous: Previous, texts: Texts): Written {
   return sameTexts(previous, texts) === undefined
     ? { summary: undefined, fit: undefined, review: undefined }
@@ -540,7 +546,7 @@ export interface SummaryOptions {
 /**
  * Adds a summary, the model's CedarLoom fit and a skill's review to each record from its own text and its repository's description,
  * with CedarLoom's capabilities in the instructions: the last run's when these texts
- * are unchanged and it passes today's checks, of a reusable prompt version and whatever model wrote it (a skill's with its review),
+ * are unchanged and it passes today's checks, of a reusable prompt version and by any Claude model (a skill's with its review),
  * else the same from `summariesFrom`, else a new one from the model, one request at a time up to the call cap and the time budget, unless the model's
  * answer for the same texts was dropped before.
  * Past the cap or the budget and after a refused or failed request, the last run's summary and fit stay for a source

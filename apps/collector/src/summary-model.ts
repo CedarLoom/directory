@@ -1,6 +1,6 @@
 import type { Clock } from './clock.ts';
 import { claudeSummaryModel } from './claude-summary-model.ts';
-import type { SummaryModel } from './item-summaries.ts';
+import { isClaudeModel, type SummaryModel } from './item-summaries.ts';
 
 interface SummaryModelOptions {
   model: string;
@@ -10,7 +10,6 @@ interface SummaryModelOptions {
   log: (line: string) => void;
 }
 
-const prefix = 'claude-';
 const keyVariable = 'ANTHROPIC_API_KEY';
 
 /** The model id names no Claude model. */
@@ -23,7 +22,7 @@ export class UnknownSummaryModelError extends Error {
  * missing or empty, logs why and returns undefined so the step stays off.
  */
 export function summaryModelFor({ model, env, fetch, clock, log }: SummaryModelOptions): SummaryModel | undefined {
-  if (!model.startsWith(prefix) || model.length === prefix.length) {
+  if (!isClaudeModel(model)) {
     throw new UnknownSummaryModelError('collect: SUMMARY_MODEL must name a claude- model');
   }
   const apiKey = (env[keyVariable] ?? '') || undefined;
