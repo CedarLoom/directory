@@ -76,7 +76,7 @@ function auditorWith(batches: BatchClient, folder: string) {
   const stateFile = join(folder, 'batches.json');
   const lines: string[] = [];
   const settings = { batches, stateFile, wait: () => Promise.resolve(), log: (line: string) => lines.push(line) };
-  return { stateFile, lines, settings, auditor: anthropicBatchAuditor(settings) };
+  return { stateFile, lines, settings, ...anthropicBatchAuditor(settings) };
 }
 
 it('sends the prompt, input and answer schema of the claude-cli path at the rubric model and effort', async () => {
@@ -130,7 +130,6 @@ it('waits for each batch, maps its results and sends the errored requests once m
     usage?.requests.map(({ outcome, thinking }) => [outcome, thinking]),
     sent.map(({ requests }) => requests.map(({ params }) => params.messages[0]?.content)),
     reads,
-    await readFile(setup.stateFile, 'utf8'),
   ]).toEqual([
     [
       { answers },
@@ -153,8 +152,17 @@ it('waits for each batch, maps its results and sends the errored requests once m
       ['<item kind="skill">\nThe text of b.\n</item>'],
     ],
     ['msgbatch_1', 'msgbatch_1', 'msgbatch_2', 'msgbatch_2'],
-    '{}',
   ]);
+});
+
+it('keeps the batches of a call that ended until they are forgotten after the audits are written', async () => {
+  const { batches } = fakeClient((batch, customId) => (batch === 1 && customId === 'r1' ? errored : succeeded()));
+  await using folder = await temporary();
+  const setup = auditorWith(batches, folder.path);
+  await setup.auditor([request('a'), request('b')]);
+  const kept = Object.values(JSON.parse(await readFile(setup.stateFile, 'utf8')));
+  await setup.forget();
+  expect([kept, await readFile(setup.stateFile, 'utf8')]).toEqual([['msgbatch_1', 'msgbatch_2'], '{}']);
 });
 
 it('resumes the batch a stopped run sent for the same requests instead of sending it again', async () => {
@@ -166,7 +174,8 @@ it('resumes the batch a stopped run sent for the same requests instead of sendin
   );
   const requests = [request('a'), request('b')];
   const stoppedRun = await setup.auditor(requests);
-  const resumed = await anthropicBatchAuditor({ ...setup.settings, batches })(requests);
+  await setup.forget();
+  const resumed = await anthropicBatchAuditor({ ...setup.settings, batches }).auditor(requests);
   expect([stoppedRun, sent.length, [...resumed.results.keys()], setup.lines]).toEqual([
     { results: new Map(), stopped: 'failures' },
     1,

@@ -53,7 +53,7 @@ export interface BatchSettings {
   log: (line: string) => void;
 }
 
-// Room for adaptive thinking at low effort beside an answer of four short reasons.
+// Room for adaptive thinking at the rubric's effort beside an answer of four short reasons.
 const maxTokens = 16_000;
 
 const batchIds = z.record(z.string(), z.string());
@@ -148,7 +148,7 @@ async function runBatch({ batches, stateFile, wait, log }: BatchSettings, reques
   return { results, usage, hash };
 }
 
-/** Forgets the batches of a finished call, so the same requests in a later run go out anew. */
+/** Forgets the batches the state file names by these hashes, so the same requests in a later run go out anew. */
 async function forget(stateFile: string, hashes: readonly string[]): Promise<void> {
   const state = await readState(stateFile);
   await writeFile(
@@ -157,13 +157,21 @@ async function forget(stateFile: string, hashes: readonly string[]): Promise<voi
   );
 }
 
+export interface BatchAuditor {
+  auditor: Auditor;
+  /** Forgets the batches of the calls that ended, once their audits are written. */
+  forget: () => Promise<void>;
+}
+
 /**
  * An auditor that sends every request of a call as one Message Batch with the SDK's default credentials, polls until
  * it ends and sends the requests that errored once more in a new batch. A failed API call ends the call's requests
- * and is logged; the state file keeps the batches of the call until it ends, so the next run resumes them.
+ * and is logged; the state file keeps the batches until `forget` runs after a call that ended, so a run that stops
+ * before then resumes them.
  */
-export function anthropicBatchAuditor(settings: BatchSettings): Auditor {
-  return async (requests): Promise<AuditResults> => {
+export function anthropicBatchAuditor(settings: BatchSettings): BatchAuditor {
+  const ended: string[] = [];
+  const auditor: Auditor = async (requests): Promise<AuditResults> => {
     if (requests.length === 0) return { results: new Map() };
     try {
       const first = await runBatch(settings, requests);
@@ -175,11 +183,12 @@ export function anthropicBatchAuditor(settings: BatchSettings): Auditor {
           return [request.key, result === undefined ? new Error('the batch has no result') : answerOf(result, request)];
         }),
       );
-      await forget(settings.stateFile, second === undefined ? [first.hash] : [first.hash, second.hash]);
+      ended.push(first.hash, ...(second === undefined ? [] : [second.hash]));
       return { results, usage: { api: 'batch', requests: [...first.usage, ...(second?.usage ?? [])] } };
     } catch (error) {
       settings.log(`audit: the batch failed: ${error instanceof Error ? error.message : String(error)}`);
       return { results: new Map(), stopped: 'failures' };
     }
   };
+  return { auditor, forget: () => forget(settings.stateFile, ended) };
 }

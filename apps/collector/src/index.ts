@@ -178,7 +178,6 @@ program
     if (token === '') program.error('collect: set GITHUB_TOKEN');
     const summaries = summarySettings();
     const excluded = await readExclusions(exclusions);
-    const auditFiles = parseAudits(await readDataFolder(audits));
     const previous = previousFolder === undefined ? new Map<string, string>() : await readDataFolder(previousFolder);
     const summariesFrom = summariesFolder === undefined ? undefined : await readDataFolder(summariesFolder);
     const limits = {
@@ -201,6 +200,7 @@ program
     });
     // skills.sh gets its own client, so the GitHub token never leaves for another host.
     const skillsShClient = createHttpClient({ ...limits, headers: skillsShHeaders, cap: skillsShRequestCap });
+    const audit = await auditSettings(options.audit, log);
     const { report, files, ...judged } = await collect(client, {
       adapters: sourceAdapters,
       skillsShClient,
@@ -210,11 +210,11 @@ program
       summariesFrom,
       runAt: new Date(systemClock.now()).toISOString(),
       summaries,
-      audits: auditFiles,
-      audit: await auditSettings(options.audit, log),
+      audits: parseAudits(await readDataFolder(audits)),
+      audit,
       log,
     });
-    await saveAudits(audits, judged, log);
+    await saveAudits(audits, judged, audit);
     if (out !== undefined) {
       await writeDataFolder(out, files);
       log(`collect: wrote ${files.size} files to ${out}`);

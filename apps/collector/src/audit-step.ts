@@ -17,6 +17,8 @@ export interface AuditSettings {
   /** The time of an answer as an ISO date-time. */
   now: () => string;
   log: (line: string) => void;
+  /** Runs once the step's audits are written. */
+  written?: () => Promise<void>;
 }
 
 /** What the audit step did: requests made, their outcomes, audits reused, reasons dropped, and why it stopped early. */

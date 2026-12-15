@@ -28,8 +28,12 @@ it('writes an audit file per item and the pass record, removes the file of an it
     endedAt: '2026-12-15T10:42:10.000Z',
     usage: { api: 'batch', requests: [] },
   };
-  await saveAudits(folder, { audits: new Map([[`skill/${audit.id}`, auditFile.parse(audit)]]), auditRun }, (line) =>
-    lines.push(line),
+  await saveAudits(
+    folder,
+    { audits: new Map([[`skill/${audit.id}`, auditFile.parse(audit)]]), auditRun },
+    {
+      log: (line) => lines.push(line),
+    },
   );
   expect([
     await readdir(join(folder, 'skill')),
@@ -44,4 +48,29 @@ it('writes an audit file per item and the pass record, removes the file of an it
       'audit: 2 asked, 1 judged, 0 unjudged, 1 failed, 0 reused, 0 retried, 0 reasons dropped, 0 USD (0 USD at standard prices), stopped: usage-limit',
     ],
   ]);
+});
+
+it('keeps the written audits when the pass record cannot price a model', async () => {
+  await using temporary = await mkdtempDisposable(join(tmpdir(), 'audits-'));
+  const folder = temporary.path;
+  const request = { outcome: 'succeeded', input: 1, cacheWrite: 0, cachedInput: 0, output: 1, thinking: 0 } as const;
+  const auditRun: AuditRun = {
+    asked: 1,
+    judged: 1,
+    unjudged: 0,
+    failed: 0,
+    reused: 0,
+    droppedReasons: 0,
+    retried: 0,
+    startedAt: '2026-12-15T10:00:00.000Z',
+    endedAt: '2026-12-15T10:42:10.000Z',
+    usage: { api: 'batch', requests: [{ ...request, model: 'claude-unpriced' }] },
+  };
+  const saved = saveAudits(
+    folder,
+    { audits: new Map([[`skill/${audit.id}`, auditFile.parse(audit)]]), auditRun },
+    { log: () => undefined },
+  );
+  await expect(saved).rejects.toThrow('claude-unpriced');
+  expect(await readdir(join(folder, 'skill'))).toEqual([`${audit.id}.json`]);
 });
