@@ -61,13 +61,13 @@ const maxSourceBytes = 8000;
 // Two sentences of at most 300 characters, a fit line and five check lines take about 330 tokens; the cap leaves room without paying for a long answer.
 const maxOutputTokens = 500;
 const noSummary = 'NONE';
-// Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
 const claudePrefix = 'claude-';
 
 /** Whether `model` names a Claude model, the only kind that writes summaries. */
 export const isClaudeModel = (model: string): boolean =>
   model.startsWith(claudePrefix) && model.length > claudePrefix.length;
 
+// Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
 const promptVersion = 7;
 // Summaries of this prompt version or later are reused while they pass today's checks; raise promptVersion and set this to it when every summary should be redone.
 const firstReusable = 1;
@@ -390,7 +390,7 @@ function sameTexts({ summary }: Pick<Previous, 'summary'>, { sources, sourceHash
   return description !== undefined && wording(current.text) === wording(description) ? undefined : current;
 }
 
-/** The last run's summary, fit and review from the current texts, which a dropped answer of another model leaves. */
+/** The last run's summary, fit and review from the current texts by a Claude model, which a dropped answer of another model leaves. */
 function sameWritten(previous: Previous, texts: Texts): Written {
   return sameTexts(previous, texts) === undefined
     ? { summary: undefined, fit: undefined, review: undefined }

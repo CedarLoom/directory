@@ -435,8 +435,8 @@ function Summaries() {
             words, written from the item's README or from the SKILL.md of a skill, and from the description of its
             repository on GitHub where the Directory reads one, which it does not publish. When summaries are enabled in
             the daily refresh, a Claude model (Claude Haiku by default) writes them for items without one, for items
-            whose text or instructions changed and for items whose summary another model wrote. Each item page names the
-            model and the date it wrote the summary.
+            whose text or instructions changed and for items whose summary a model other than Claude wrote. Each item
+            page names the model and the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>

@@ -492,6 +492,18 @@ it('asks again for a dropped answer of another model though the source text and 
   });
 });
 
+it('asks again beside a dropped answer of a model that is not Claude for the same texts and prompt', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    previous: previousRun([['lint', { droppedSummary: { model: notClaude.model, promptVersion: 7, sourceHash } }]]),
+  });
+  expect([result.summaries, result.run.calls, result.run.dropped]).toEqual([
+    ['Runs ESLint on each edited file.'],
+    1,
+    0,
+  ]);
+});
+
 it("reuses a summary of an earlier prompt that passes today's checks and asks again for a dropped answer of one", async () => {
   const generate = model(written);
   const result = await run([record('lint'), record('format')], [source, source], {
