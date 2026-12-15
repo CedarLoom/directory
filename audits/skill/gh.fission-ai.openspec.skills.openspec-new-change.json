@@ -4,24 +4,24 @@
   "id": "gh.fission-ai.openspec.skills.openspec-new-change",
   "inputHash": "468b1f3e639a6481b37dd6885052248b492d18389b177d59a73a0f560dcdd1ff",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.401Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.516Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Mostly plain procedure without role-play or past model crutches, but it leans on heavy capitalised emphasis such as IMPORTANT and repeated Do NOT and STOP instructions."
+      "reason": "Relies on capitalised emphasis such as IMPORTANT and repeated Do NOT commands. Current models follow plain wording without this shouting."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The Project check says to run openspec list first, yet step 3 names openspec instructions create as the check and later falls back to list for older CLIs. The guardrail against creating artifacts also sits awkwardly beside the closing offer to draft the first artifact."
+      "reason": "Step 3 says to skip creation for an existing change, while the guardrails say to suggest continuing it, and the project check names a different command than the create call. These overlaps leave the flow ambiguous."
     },
     "earnsContext": {
-      "answer": "no",
-      "reason": "Store selection, root recovery and lifecycle handling branches run long for a simple start-change task. Much of this detail could live in a separate reference file read only when needed."
+      "answer": "partly",
+      "reason": "Store selection, lifecycle handling and error recovery rules take up much of the file and could sit in a separate reference file. The core steps themselves are short and clear."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete trigger phrases such as openspec new change and opsx new. The body supplies CLI-specific steps and flags, such as store ids and the JSON checks, that an agent would not know without it."
+      "reason": "The description names the trigger situations and the exact phrases a user would say. It supplies CLI-specific workflow steps that an agent would not know without it."
     }
   }
 }

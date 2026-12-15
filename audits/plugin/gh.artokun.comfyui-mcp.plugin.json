@@ -4,24 +4,24 @@
   "id": "gh.artokun.comfyui-mcp.plugin",
   "inputHash": "4b3eed5c95610ea86031edbe03f95b2406e8df2935d70d10fba554f3c5291dc3",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.368Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.489Z",
   "answers": {
     "currentPractice": {
-      "answer": "partly",
-      "reason": "Most files use current model generations and avoid shouting, but several still rely on dated habits such as capitalised ALWAYS and NEVER in the civitai and comfyui-core files and a role-style framing. The launch-flags text also includes past model-era limits."
+      "answer": "no",
+      "reason": "Several files use capital words such as ALWAYS, NEVER and MUST and issue rigid commands. These dated habits suit older models less well than plain, reasoned guidance."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The anima-base file says the turbo LoRA is on by default but the base mode steps differ from the trainer skill. The comfyui-core file says save in web UI format while its common mistakes section tells agents to use API format."
+      "reason": "Most instructions agree, but the trainer file presents parameter tables as firm defaults while also flagging them as unverified. The anima file says a negative prompt is used, yet sets its turbo mode to CFG 1, where a negative prompt has little effect."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The files are long and repeat content, such as the sampler notes and VRAM guidance spread across several skills. Much reference material sits inline rather than in files read only when needed, and the node registry file is cut off mid sentence."
+      "answer": "no",
+      "reason": "The files are very long and repeat caveats, sources and install steps across sections, with large inline JSON and tables. Much of this material could move to reference files that the agent loads only when needed."
     },
     "distinctComponents": {
       "answer": "partly",
-      "reason": "The anima-base and anima-lora-trainer skills are clearly separate, but ai-toolkit-trainer and comfyui-core overlap on LoRA loading and the civitai skill duplicates model discovery in comfyui-core. The node registry file is truncated so its description and purpose cannot be fully confirmed."
+      "reason": "Most skills cover separate tasks, but the Civitai skill duplicates model download guidance held in the core skill. The launch flags skill also repeats restart and monitoring steps from the core skill."
     }
   }
 }

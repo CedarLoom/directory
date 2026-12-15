@@ -4,24 +4,24 @@
   "id": "gh.google.agents-cli.skills.google-agents-cli-eval",
   "inputHash": "c000d7bf28eea65797fc537f00d3a365c2e37dbd7ca105a217b326e681774e64",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.442Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.542Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "It avoids capitals, repeated MUST and NEVER, threats and role-play preambles. Its workarounds target tooling, not past model weaknesses."
+      "answer": "partly",
+      "reason": "Several notes are workarounds for tool weaknesses that are marked for later removal, which may already be stale. The text also carries some model-specific sampling tips that tie it to particular model generations."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The metric table, the threshold and exit-code rules, and the per-deploy rerun all agree with the loop steps. No instruction contradicts another."
+      "answer": "partly",
+      "reason": "The opening says the commands work for every framework, but synthesize and optimize run only on ADK Python. The rest of the loop and threshold rules agree with each other."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Most long material is pushed into reference files. Still, the results JSON paths and the Before each deploy section repeat parts of the loop inline."
+      "reason": "The core loop and metric guidance are useful and the detailed material is split into reference files. Some steps repeat each other and the failure and metric tables plus the opt-in list add bulk the agent may not need."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as writing eval cases, measuring hallucination and comparing runs. It adds agents-cli specific commands and a failure-to-fix mapping that an agent would not know by default."
+      "reason": "The description names concrete task phrases such as writing eval cases and measuring hallucination. It gives agents-cli specific procedures, like pairing results by case index and the exit code rules, that an agent would not apply well unaided."
     }
   }
 }

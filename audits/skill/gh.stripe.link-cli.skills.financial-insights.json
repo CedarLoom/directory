@@ -4,24 +4,24 @@
   "id": "gh.stripe.link-cli.skills.financial-insights",
   "inputHash": "127ad4705fef556a779a84241ce5daa78ad548f9bf61aa77fa8ca74be640633d",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.1.0",
-  "judgedAt": "2026-12-15T09:41:56.475Z",
+  "rubricVersion": "5.2.0",
+  "judgedAt": "2026-12-15T11:46:13.560Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill has no role-play preamble, shouting, or step-by-step crutches and gives plain procedural guidance suited to current models. Its prohibitions are mostly scoped guardrails rather than dated habits."
+      "reason": "The text uses plain imperative prose without capitals, repeated MUST rules, role-play or step-by-step crutches. It does not work around weaknesses that current models no longer have."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The token-based path says to explain missing access without upgrading, but the general authentication rule says to upgrade or skip. The no-automatic-retry rule for approval also sits awkwardly beside the instruction to retry once with a narrower login."
+      "reason": "The skill says all commands are read-only, yet the login and upgrade flows change session access. The error handling also suggests retrying with a narrower login, which sits awkwardly with the default four-action rule."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The file is very long and repeats its privacy, pagination and no-exposure rules across several sections. Its flag tables and response-field references could be moved to separate files read only when needed."
+      "reason": "Privacy, pagination and insight rules are repeated in several sections and the guardrails restate them again. Large tables and JSON examples could move to separate reference files read only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description lists concrete phrases a user would say, such as check my balance and how much did I spend. The body adds specific knowledge an agent would not know otherwise, including sign conventions, minor-unit amounts, the source actions and the insight workflow."
+      "reason": "The description lists concrete user phrases that a task would match, such as check my balance and summarize my spending. The Link CLI procedures for scopes, insight status and pagination add tool-specific knowledge an agent would not apply without it."
     }
   }
 }
