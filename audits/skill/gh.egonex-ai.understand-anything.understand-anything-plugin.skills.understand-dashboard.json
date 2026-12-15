@@ -4,24 +4,24 @@
   "id": "gh.egonex-ai.understand-anything.understand-anything-plugin.skills.understand-dashboard",
   "inputHash": "6f33106efd7575829b3a98d04cbef5b667ac937394a93beb2ce14989117b3b84",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:30:59.523Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.914Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill gives plain procedural steps without capitals, repeated MUST or NEVER, role-play framing, or step-by-step crutches. It is written in a way suited to current models."
+      "reason": "The skill is written for current models with no role-play, threats or dated step crutches. It does lean on bold emphasis and repeated Always and Important markers."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The steps, fallbacks and notes agree with each other. The skip-to-step-7 rule after the fast path matches the fallback order."
+      "answer": "partly",
+      "reason": "The notes say Vite auto-opens via an open flag, but the fallback command never passes that flag. Step 2 says to check the project directory but actually checks the data directory."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The long list of candidate install paths and the repeated echo error lines are bulky reference material. Much of this could sit in a separate file read only when the lookup fails."
+      "reason": "Long bash blocks and a full list of plugin paths take up much of the context. Parts such as the error echo lists could move to a separate file read only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names the dashboard and knowledge graph in words a user would type. The skill adds non-obvious steps such as resolving the plugin root and including the access token in the URL."
+      "reason": "The description names a concrete task that a user would phrase directly. The skill adds plugin specific steps such as resolving install paths and the token URL that an agent would not know without it."
     }
   }
 }

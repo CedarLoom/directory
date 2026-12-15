@@ -4,24 +4,24 @@
   "id": "gh.spillwavesolutions.using-localstack-plugin.plugins.using-localstack-plugin",
   "inputHash": "90f2ec9f72af226acc1648b9e23fe583f8c3c680d2ae447b2bee7d07a627f4a4",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:29:36.019Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.907Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The files use no capitalised commands, repeated MUST or NEVER, role-play preambles, or threats. They read as plain operational guidance suited to current models."
+      "reason": "The files use plain instructions without capitals, repeated MUST or NEVER, role-play preambles or step crutches. Nothing works around a weakness that current models no longer have."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The smoke command hardcodes localhost 4566 while the skill says to prefer endpoint injection. The skill calls Lambda core while the smoke command says it is only if enabled."
+      "reason": "The smoke command hardcodes localhost 4566 while the skill advises against hardcoding that endpoint. The Lambda step is also required in the skill but optional in the command."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The main skill is long with some repeated overview material, and the keyword watcher repeats the quick start. Detailed material is correctly split into reference files."
+      "reason": "The skill moves long material into reference files, but its audience and outcomes sections add filler. The command and agent files are short and mostly purposeful."
     },
     "distinctComponents": {
-      "answer": "no",
-      "reason": "The CI signal agent and the CI plan command both produce CI setup recipes and overlap heavily. The keyword watcher also overlaps with the skill and the CI signal agent."
+      "answer": "partly",
+      "reason": "Each file has a distinct job, but the keyword watcher and the CI signal both fire on LocalStack mentions in CI contexts. Both also point users to the same command."
     }
   }
 }

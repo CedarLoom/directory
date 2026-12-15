@@ -4,24 +4,24 @@
   "id": "gh.humanizerai.agent-skills.skills.humanize",
   "inputHash": "ed3d4c250eaf8cca9bee16dad1e4f7ee7bfa71019549694dde39f89aa33d902c",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:59:43.627Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.501Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain procedural steps without capitals, repeated MUST or NEVER, role-play preambles or step by step crutches. It reads as written for current models."
+      "reason": "The text uses plain instructions without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It relies on a specific external API that the agent cannot know otherwise."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The API example hardcodes medium intensity instead of the parsed flag value. The allowed tool is WebFetch, which does not fit a POST request with an auth header."
+      "reason": "The parsing section says the intensity flag is passed through, but the API example hardcodes intensity as medium. The example should show the parsed value instead."
     },
     "earnsContext": {
       "answer": "yes",
-      "reason": "The intensity table, response template and error handling are short and each serves a step. Nothing is padded or repeated at length."
+      "reason": "Each section covers a distinct need, including arguments, API call, response format, credits and errors. The content is brief and has no filler or long reference material."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names specific triggers like humanize AI text and AI detectors that a task would match. It supplies the specific endpoint, auth and output format an agent would not know on its own."
+      "reason": "The description names concrete triggers such as humanizing AI text and bypassing detectors like GPTZero. It supplies endpoint, auth, credit and error-handling details the agent would not know on its own."
     }
   }
 }

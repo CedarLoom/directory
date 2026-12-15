@@ -2,6 +2,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import auditFixture from '../fixtures/audit.json' with { type: 'json' };
+import auditRunFixture from '../fixtures/audit-run.json' with { type: 'json' };
 import committedCorrections from '../../../curation/corrections.json' with { type: 'json' };
 import correctionsFixture from '../fixtures/corrections.json' with { type: 'json' };
 import departuresFixture from '../fixtures/departures.json' with { type: 'json' };
@@ -16,6 +17,7 @@ import skill from '../fixtures/records/skill.json' with { type: 'json' };
 import rubricFixture from '../fixtures/rubric.json' with { type: 'json' };
 import {
   auditFile,
+  auditRunFile,
   correctionsFile,
   departuresFile,
   exclusionsFile,
@@ -47,6 +49,7 @@ const files = [
   ['history', historyFile, historyFixture],
   ['popularity', popularityFile, popularityFixture],
   ['audit', auditFile, auditFixture],
+  ['audit-run', auditRunFile, auditRunFixture],
 ] as const;
 
 describe.each(files)('%s', (name, schema, fixture) => {
@@ -57,6 +60,11 @@ describe.each(files)('%s', (name, schema, fixture) => {
 
   it('accepts its fixture', () => expect(schema.safeParse(fixture).error).toBeUndefined());
 });
+
+it('refuses a batch id in an audit run record, as the record goes public', () =>
+  expect(auditRunFile.safeParse({ ...auditRunFixture, batchId: 'msgbatch_01' }).error?.issues).toMatchObject([
+    { code: 'unrecognized_keys', keys: ['batchId'] },
+  ]));
 
 // Only `publish`, the last step of a refresh, reads it, so a pull request finds an invalid entry here.
 it('accepts the committed corrections file', () =>

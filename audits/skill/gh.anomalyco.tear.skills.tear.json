@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.anomalyco.tear.skills.tear",
-  "inputHash": "e638e66382141fce738fa306455ca0b7394c5b324b0f53949690de711ce2b348",
+  "inputHash": "ccfbdb33837db8807915262799aff293c779622c37f860c55337d5e50def2d3b",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:51:20.330Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.935Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill is written as plain imperative prose with no all-caps commands, role-play preamble or step-by-step crutches. Its occasional Never rules are reasonable guardrails that current models handle without issue."
+      "reason": "The text uses plain procedural prose with no shouted capitals, role-play preamble or step by step crutches. It targets present tooling without caveats about past model generations."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The description names only the model-test replay token while the body says property tests use a different token. The body also defines pass 1 as a small single test, yet the loop step and sample add concurrency 2 from the start."
+      "reason": "The example uses a range of zero to ten days in milliseconds, which contradicts the advice to keep inputs small. Pass one is described as minimal, yet the loop requires concurrency two even at first pass."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The core workflow is tight, but large host and example tables, CLI listings and a long sample failure output are reference material. That material could move to separate files read only when needed."
+      "answer": "no",
+      "reason": "Long link tables for hosts and examples plus a full CLI reference and a long walkthrough load on every use. Much of this reference material could move to separate files read only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description lists concrete triggers such as writing a property or model test, testing parsers, hunting races and replaying a token. It supplies tear-specific APIs and replay workflow the agent would not apply as well unaided."
+      "reason": "The description names concrete triggers such as writing a property or model test and replaying a token. It adds tear specific procedures and rules an agent would not apply as well unaided."
     }
   }
 }

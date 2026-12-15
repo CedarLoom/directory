@@ -4,24 +4,24 @@
   "id": "gh.affaan-m.ecc.skills.homelab-wireguard-vpn",
   "inputHash": "4d9ebbc0dd6b3d425d52f2fc8a0268d84c09878b752a38e39aaa010707f2fc81",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:29:45.653Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.908Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The text is written in plain imperative style with no capitalised shouting or role-play preamble. It avoids dated model-era habits."
+      "reason": "The text is plain prose and commands with no shouted capitals, threats, role-play or references to past model generations. It reads as written for people rather than for outdated model habits."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The practices list asks for inbound scoped rules only, yet the example also permits return traffic from eth0 to wg0. The full tunnel is called useful but is then listed as an anti-pattern for mobile."
+      "reason": "The advice to scope forwarding inbound on wg0 only conflicts with the PostUp rules that also forward outbound from wg0. Inline comments after values in the config examples may also not parse cleanly."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "Long reference material such as the pfSense steps and the Python helper could move to a separate file. The anti-patterns section repeats points already stated in the practices list."
+      "reason": "The text repeats points such as keepalive, unique keys and scoped forwarding across several sections. Long material like the Python script, pfSense steps and DDNS scripts could live in separate files."
     },
     "distinctUse": {
-      "answer": "yes",
-      "reason": "The description names concrete tasks like split tunnel decisions and phone remote access. It adds homelab specifics such as scoped forwarding, keepalive for mobile and multi-subnet routing."
+      "answer": "partly",
+      "reason": "The description names concrete triggers such as remote access and split versus full tunnel, so an agent would match it. Much of the content restates standard WireGuard steps the agent already knows."
     }
   }
 }

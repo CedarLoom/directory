@@ -4,24 +4,24 @@
   "id": "gh.nrwl.nx-ai-agents-config.skills.nx-workspace",
   "inputHash": "28db7a13532c95cab519f2bbc5b2f9e65e6bfcc8a18e4f7dd4bf28efaa690b58",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:45:13.839Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.948Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The text is written in a plain, procedural style with no role-play preamble, step-by-step crutches or repeated MUST and NEVER. The only emphasis is one capitalised NOT in an Important note."
+      "answer": "partly",
+      "reason": "Capitalised emphasis such as Important and Do NOT appears, and it says Always use JSON flags. It has no role play or step by step crutches."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The skill calls itself read-only exploration, yet its troubleshooting section suggests running a sync and a full cache reset, which change workspace state."
+      "reason": "It calls itself read-only yet the troubleshooting section runs nx sync and nx reset, which change state. Otherwise the steps and description agree."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "Several commands repeat across sections, and the long example outputs and jq recipes could sit in a separate reference file loaded only when needed."
+      "answer": "no",
+      "reason": "Long example outputs and many repeated jq commands across sections add bulk that could live in separate reference files. Several sections restate the same queries."
     },
     "distinctUse": {
-      "answer": "partly",
-      "reason": "The description has clear trigger phrases that match workspace and nx failure tasks. Much of the body is standard nx CLI usage that an agent could already apply without it."
+      "answer": "yes",
+      "reason": "The description lists concrete trigger phrases and the body adds Nx specific guidance, such as reading resolved config with nx show project. An agent would not reliably apply that on its own."
     }
   }
 }

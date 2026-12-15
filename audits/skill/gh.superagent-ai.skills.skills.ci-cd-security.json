@@ -4,24 +4,24 @@
   "id": "gh.superagent-ai.skills.skills.ci-cd-security",
   "inputHash": "bf8e084fb0f167f88c09a53ad0d3df3cc629d3e336d07109161b9a43d68be301",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "5.0.0",
-  "judgedAt": "2026-12-14T18:43:41.344Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.945Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain instructional prose with reasons given for each rule, without role-play preambles, step by step crutches, or repeated capitalized commands. It does not depend on limits of past model generations."
+      "reason": "Written for current models with plain rules and no shouted capitals or role-play preamble. The severity scale and pass procedure are domain structure rather than model-era crutches."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "Severity levels, escalation rules and fix patterns line up across the nine passes, the severity scale and the finding format. The only tension is the blanket P0 default for the pull request target trigger, which the closing section also treats as an open finding, and that is not a real conflict."
+      "answer": "partly",
+      "reason": "The one-level severity escalation is never defined for P0 findings. The rule that P0 blocks merge also sits loosely beside P1 blocking only on release paths."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The core rules and fix examples are useful, but caching P0 guidance is repeated in Pass 6 and Pass 8 and the severity scale restates the labels. The long finding format example could move to a reference file."
+      "reason": "Long inline lists of dangerous fields and full example blocks could move to the reference files. Much of the body repeats the severity and finding format across passes."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers and terms such as pwn requests and template injection that a task would match. The body adds specific attack classes, dangerous context fields and a severity scale that a generic review would not apply as consistently."
+      "reason": "The description names concrete triggers and file paths that a matching task would contain. It adds specific pwn request and template injection rules that an agent would not apply as consistently unaided."
     }
   }
 }

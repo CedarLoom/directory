@@ -4,12 +4,12 @@ import type { ItemRecord } from './records.ts';
 
 /**
  * The audits of `audits/` by `<kind>/<id>`, each JSON file parsed with its contract at the path its kind and id name;
- * another file, such as a license, is no audit.
+ * another file, such as a license or a pass record under `runs/`, is no audit.
  */
 export function parseAudits(files: ReadonlyMap<string, string>): Map<string, AuditFile> {
   return new Map(
     [...files]
-      .filter(([path]) => path.endsWith('.json'))
+      .filter(([path]) => path.endsWith('.json') && !path.startsWith('runs/'))
       .map(([path, text]) => {
         const audit = auditFile.parse(JSON.parse(text));
         const key = `${audit.kind}/${audit.id}`;

@@ -37,6 +37,7 @@ export {
   skillRecord,
 } from './item.ts';
 export { type AuditFile, auditFile, type ItemAudit, itemAudit } from './audit.ts';
+export { type AuditRunFile, auditRunFile } from './audit-run.ts';
 export { indexFile } from './listing.ts';
 export { gitSourceLocation, marketplaceEntry, marketplaceFile, relativePath } from './marketplace-file.ts';
 export { metaFile } from './meta.ts';

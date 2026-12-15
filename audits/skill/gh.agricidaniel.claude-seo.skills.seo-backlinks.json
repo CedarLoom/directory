@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.agricidaniel.claude-seo.skills.seo-backlinks",
-  "inputHash": "50efa62cf69ab7210795152c3ffed7e6272d6a30305790ef5569e9a68b38bcc2",
+  "inputHash": "5afd3920591b87339afead2b53a4b5b86622a4e77ba4bf39439e7e353a7e72c7",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:38:37.678Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.919Z",
   "answers": {
     "currentPractice": {
       "answer": "no",
-      "reason": "Relies on capitalized emphasis such as MUST NOT, NEVER and MANDATORY, plus a note that a rule was violated before. These are dated habits that current models do not need."
+      "reason": "Relies on capitals and repeated MUST and NOT rules plus a mandatory gate that was already violated once. This emphasis style suits current models less well."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The output template asks for numeric section scores even when only Common Crawl data exists, which conflicts with the rule forbidding numeric scores in that case. Common Crawl is also labelled as a referring domain quality source despite being said to lack referring domain counts."
+      "reason": "The output template fills numeric score cells for sections backed only by Common Crawl, which contradicts the rule against scoring that source. The free only path also asks for all seven sections while section seven is unavailable without DataForSEO."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The toxic pattern list is correctly moved to a separate reference file. However, inline benchmark tables, a long multi-source cascade and a lengthy pre-delivery checklist add bulk that could be loaded only when needed."
+      "answer": "no",
+      "reason": "Long benchmark tables, a repeated scoring rule and a duplicated pre-delivery checklist use context that could sit in a separate file. The validator and error tables add further reference material loaded on every run."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names a clear trigger about links and referring domains, and the skill adds source-specific procedures and a health score gate that an agent would not apply by default."
+      "reason": "The description names concrete link focused triggers and says when to use the skill in plain words. The body adds source fallback logic and scoring rules an agent would not apply by default."
     }
   }
 }

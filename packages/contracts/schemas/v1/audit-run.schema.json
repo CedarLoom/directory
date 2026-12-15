@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "api": {
+      "type": "string",
+      "enum": [
+        "batch",
+        "standard"
+      ],
+      "description": "The API the requests went through, which sets their price."
+    },
+    "rubrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "skill",
+              "plugin"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)$"
+          },
+          "model": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+            "description": "The model that judged, as its API names it."
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "The effort level the model judges at."
+          }
+        },
+        "required": [
+          "kind",
+          "version",
+          "model",
+          "effort"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The rubric whose judged criteria the pass asked for, for each kind it audited."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "endedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "wallSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "items": {
+      "type": "object",
+      "properties": {
+        "asked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Items asked for an audit."
+        },
+        "retried": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Items asked once more as a reason of their answer broke the summary text rules."
+        },
+        "droppedReasons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Reasons missing from the audits after the pass."
+        }
+      },
+      "required": [
+        "asked",
+        "retried",
+        "droppedReasons"
+      ],
+      "additionalProperties": false,
+      "description": "What the pass did with the items."
+    },
+    "requests": {
+      "type": "object",
+      "properties": {
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "errored": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expired": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "canceled": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "succeeded",
+        "errored",
+        "expired",
+        "canceled"
+      ],
+      "additionalProperties": false,
+      "description": "The outcome of every API request, an errored one that was sent again counted each time."
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Input tokens read without the cache."
+        },
+        "cacheWrite": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Input tokens written to the cache."
+        },
+        "cachedInput": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Input tokens read from the cache."
+        },
+        "output": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Output tokens, thinking tokens included."
+        },
+        "thinking": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Output tokens the model spent thinking."
+        }
+      },
+      "required": [
+        "input",
+        "cacheWrite",
+        "cachedInput",
+        "output",
+        "thinking"
+      ],
+      "additionalProperties": false,
+      "description": "The tokens of every request the API answered."
+    },
+    "costUsd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The price of the tokens in US dollars at the prices of the API used."
+    },
+    "standardCostUsd": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The price of the same tokens at standard API prices."
+    },
+    "pricesAsOf": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "The date of the price list the costs use."
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "api",
+    "rubrics",
+    "startedAt",
+    "endedAt",
+    "wallSeconds",
+    "items",
+    "requests",
+    "tokens",
+    "costUsd",
+    "standardCostUsd",
+    "pricesAsOf"
+  ],
+  "additionalProperties": false
+}

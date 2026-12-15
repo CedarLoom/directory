@@ -4,24 +4,24 @@
   "id": "gh.coderabbitai.skills.skills.coderabbit-secure",
   "inputHash": "d8158eb864af5cf3494116dea6de5e49b5bcf2e4e3d686f2e1101e3c806fc1bd",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:57:37.754Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.492Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain conditional guidance with no capitals, threats, role-play preamble or step-by-step crutches. It reads as written for current models."
+      "reason": "The skill uses plain procedural language with no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches. It does not mention past model generations."
     },
     "consistent": {
       "answer": "yes",
-      "reason": "Triage is read-only and changes are gated on explicit user requests, which matches the act-on-result section. The rules on absent tools and scope errors do not conflict with each other."
+      "reason": "The rules on tool discovery, read-only triage and applying changes only to identified targets fit together. The description matches the body's scope."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Reference material is correctly moved into separate files. However, the guidance on absent tools and missing detail endpoints is repeated in several places and the opening paragraphs are dense."
+      "reason": "Most of the body is task-specific, but some guardrails repeat across sections, such as evidence handling and not inferring missing tools. Dense rules could be shortened or moved to references."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as triage, prioritize fixes, draft tickets and manage scans. The body adds tool-specific steps like cursor pagination, scan coverage checks and secret handling that an agent would not apply by default."
+      "reason": "The description names concrete triggers such as triaging findings, drafting tickets and managing scans. The body adds CodeRabbit-specific paging, ranking and coverage procedures that an agent would not apply as well unaided."
     }
   }
 }

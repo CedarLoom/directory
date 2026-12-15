@@ -4,24 +4,23 @@
   "id": "gh.google.agents-cli.skills.google-agents-cli-adk-code",
   "inputHash": "b2033990816e88a1239bb048d23c8c48346e1c09ed14163d165b9cf2587e3c1e",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:45:32.233Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.442Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The text uses plain procedural steps and done conditions without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It also avoids workarounds for old model limits."
+      "reason": "The text avoids capitals, repeated MUST or NEVER, role-play preambles and step-by-step crutches. It targets a current ADK version and pins concrete tooling, with no dated model-era workarounds."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The stage routing, language layout and Live restrictions agree with each other and with the description. The Python-only Live scope is stated the same way in both places."
+      "answer": "partly",
+      "reason": "Most steps agree, but the description says to use the skill for adding tools and changing models while the body routes design choices elsewhere. The Live section also says to read the Live reference before the spec, which sits oddly with the design gate order."
     },
     "earnsContext": {
-      "answer": "yes",
-      "reason": "The body holds routing and rules, while long per-language and per-stage material is pushed into a reference table. The only inline content is short and directly used on every ADK task."
+      "answer": "partly",
+      "reason": "The reference table and the routing to other skills are useful for an agent working here. Some steps are long and the version and install checks repeat detail that could live in the reference files."
     },
     "distinctUse": {
-      "answer": "yes",
-      "reason": "The description lists concrete task phrases such as adding a tool, connecting MCP or restructuring into sub-agents. The file adds routing, version checks and language-specific layout that an agent would not infer on its own."
+      "answer": "yes"
     }
   }
 }

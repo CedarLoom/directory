@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { RunClaude } from './claude-auditor.ts';
+import type { RunClaude } from './providers/auditor/claude-cli.ts';
 
 /**
  * Runs the local `claude` in an empty folder, so no project file or instruction reaches the model, and resolves with its
