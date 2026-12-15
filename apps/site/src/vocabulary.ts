@@ -1,4 +1,4 @@
-import type { CodeUse, CodingAgent, IndexFile, Kind, LicenseClass, Maintenance, Row } from './data-types.ts';
+import type { Category, CodeUse, CodingAgent, IndexFile, Kind, LicenseClass, Maintenance, Row } from './data-types.ts';
 
 /** Returns the list as given; it does not compile when the list misses a value of `T`. */
 function everyValueOf<T extends string>() {
@@ -28,6 +28,14 @@ export const licenseClasses = everyValueOf<LicenseClass>()([
   'source-available',
   'none',
   'withheld',
+]);
+export const categories = everyValueOf<Category>()([
+  'workflow',
+  'memory-notes',
+  'accounts-usage',
+  'code-quality',
+  'release-ci',
+  'domain-tools',
 ]);
 export const maintenanceStates = everyValueOf<Maintenance>()(['active', 'inactive', 'archived', 'unknown']);
 export const codeUses = everyValueOf<CodeUse>()(['no-code-found', 'runs-code', 'unknown']);

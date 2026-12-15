@@ -24,6 +24,7 @@ export type ItemRecord = Extract<AnyRecord, { kind: Kind }>;
 export type Rubric = AnyRubric & { kind: Kind };
 export type LicenseClass = Row['licenseClass'];
 export type CodingAgent = NonNullable<Row['agents']>[number];
+export type Category = NonNullable<Row['category']>;
 export type MetaFile = z.infer<typeof metaFile>;
 export type Flag = ItemRecord['flags'][number];
 export type RecentCommits = NonNullable<ItemRecord['maintenance']>['recentCommits'];

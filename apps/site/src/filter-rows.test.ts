@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Row, SkillInstalls } from './data-types.ts';
-import { filterRows, maintenanceOf } from './filter-rows.ts';
+import { choiceCounts, filterRows, maintenanceOf } from './filter-rows.ts';
 import { defaultSearch } from './list-search.ts';
 
 const runAt = '2026-11-16T04:00:00Z';
@@ -123,5 +123,40 @@ describe('maintenanceOf', () => {
   it('counts a push exactly 90 days before the run as active and one a second earlier as inactive', () => {
     expect(maintenanceOf(row('edge', { pushedAt: '2026-08-18T04:00:00Z' }), runAt)).toBe('active');
     expect(maintenanceOf(row('edge', { pushedAt: '2026-08-18T03:59:59Z' }), runAt)).toBe('inactive');
+  });
+});
+
+describe('filterRows by category and maker', () => {
+  it("keeps the rows of a chosen category and drops rows without one, and only the makers' rows when asked", () => {
+    const own = [
+      row('cedarloom', { category: 'workflow', fromMakers: true }),
+      row('cswap', { category: 'accounts-usage', fromMakers: true }),
+      row('lint', {}),
+    ];
+    const search = (filters: Partial<typeof defaultSearch>) =>
+      filterRows(own, { ...defaultSearch, ...filters }, runAt, {}).map((match) => match.id);
+    expect(search({ category: ['workflow'] })).toEqual(['cedarloom']);
+    expect(search({ category: ['workflow', 'accounts-usage'] })).toEqual(['cedarloom', 'cswap']);
+    expect(search({ makers: true })).toEqual(['cedarloom', 'cswap']);
+  });
+});
+
+describe('choiceCounts', () => {
+  it('counts for each option the rows the other filters keep, whatever is chosen in its own choice', () => {
+    const own = [
+      row('cedarloom', { category: 'workflow', agents: ['claude-code', 'codex'] }),
+      row('orca', { category: 'workflow', agents: ['orca'] }),
+      row('brain', { category: 'memory-notes', agents: ['claude-code'] }),
+    ];
+    const counts = choiceCounts(own, { ...defaultSearch, category: ['workflow'], agent: ['claude-code'] }, runAt, {});
+    expect([...counts.category].filter(([, count]) => count > 0)).toEqual([
+      ['workflow', 1],
+      ['memory-notes', 1],
+    ]);
+    expect([...counts.agent].filter(([, count]) => count > 0)).toEqual([
+      ['claude-code', 1],
+      ['codex', 1],
+      ['orca', 1],
+    ]);
   });
 });

@@ -3,6 +3,7 @@ import { defaultSearch, type ListFilters } from './list-search.ts';
 /** The fields of the Filters panel at their defaults; the search field and the board switcher stand outside it. */
 export const clearedPanelFilters = {
   tag: defaultSearch.tag,
+  category: defaultSearch.category,
   agent: defaultSearch.agent,
   license: defaultSearch.license,
   maintenance: defaultSearch.maintenance,
@@ -14,6 +15,7 @@ export const clearedPanelFilters = {
   gainMin: defaultSearch.gainMin,
   noFlags: defaultSearch.noFlags,
   official: defaultSearch.official,
+  makers: defaultSearch.makers,
 } satisfies Partial<ListFilters>;
 
 type PanelKey = keyof typeof clearedPanelFilters;

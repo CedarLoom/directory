@@ -328,6 +328,20 @@ function WorksIn() {
   );
 }
 
+function Categories() {
+  return (
+    <Text>
+      <Trans id="method.categories">
+        A category names the area an item serves: workflow and orchestration, memory and notes, accounts and usage, code
+        quality, release and CI, or domain tools. An item has at most one. The Directory's curated file
+        curation/categories.json gives it by the item, else by the plugin that holds it, else by its repository; no
+        model picks it. Items the file does not name, among them every item from outside the makers' repositories, have
+        none. The agents an item works in and its kind are separate filters.
+      </Trans>
+    </Text>
+  );
+}
+
 function ReadTimeAndInstructions() {
   return (
     <>
@@ -837,6 +851,11 @@ const sections: readonly Section[] = [
     id: 'works-in-heading',
     title: msg({ id: 'method.worksInHeading', message: 'Works in: the coding agents' }),
     Body: WorksIn,
+  },
+  {
+    id: 'categories-heading',
+    title: msg({ id: 'method.categoriesHeading', message: 'Categories by area' }),
+    Body: Categories,
   },
   {
     id: 'read-time-heading',
