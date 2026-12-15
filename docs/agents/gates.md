@@ -1,8 +1,8 @@
 # Gates and licenses
 
-The test coverage floors, the security gates with their local counterparts, and the license rules. Read it when a gate fails or before adding a dependency or a third-party file.
+The test coverage floors, the security gates with their local counterparts, and the license rules. Read it when a gate fails, before adding a dependency, a third-party file or icon, and before changing `.github/workflows/ci.yml`, `.github/dependency-review-config.json` or `apps/collector/src/license-templates.json`.
 
-Coverage has floors, which `pnpm run test` (vitest with v8 coverage) and the check script enforce. `thresholds` in [vitest.config.ts](../../vitest.config.ts) holds floors for lines, branches, functions and statements per package and for `scripts/`; the site counts its `.ts` modules, as the story and browser tests run its `.tsx` components. The floors are fixed: 80 percent, 70 for branches; a package below that has its measured value rounded down to a multiple of 5 until it reaches them ([Testing](https://github.com/LandinHaus/handbook/blob/main/docs/testing.md#coverage)). `node scripts/changed-coverage.ts` (`changedLineFloor`, 80 percent) fails when fewer of the coverable lines changed since the base commit (as for `rubric-lock`) ran in the tests; it reads `git diff`, so a file counts once git tracks it.
+Coverage has floors, which `pnpm run test` (vitest with v8 coverage) and the check script enforce. `thresholds` in [vitest.config.ts](../../vitest.config.ts) holds floors for lines, branches, functions and statements per package and for `scripts/`; the site counts its `.ts` modules, as the story and browser tests run its `.tsx` components. The floors are fixed: 80 percent, 70 for branches; a package below that has its measured value rounded down to a multiple of 5 until it reaches them ([Testing](https://github.com/LandinHaus/handbook/blob/main/docs/testing.md#coverage)). `node scripts/changed-coverage.ts` (`changedLineFloor`, 80 percent) fails when fewer of the coverable lines changed since the base commit (as for `rubric-lock`) ran in the tests; it reads `git diff`, so a file counts once git tracks it. A test written only to reach a floor is not added.
 
 The Python-packaged gate tools (typos, reuse, actionlint, zizmor) run through `uvx` with the versions of [tools/requirements.txt](../../tools/requirements.txt). In CI, `pnpm run check` runs reuse only; the reusable gates workflow runs typos, actionlint and zizmor.
 
@@ -16,6 +16,10 @@ CodeQL runs as GitHub's code scanning default setup. Dependency review runs on e
 | CodeQL for TypeScript              | Oxlint with typed rules (`oxlint-tsgolint`) as errors and `tsc` strict                                                                                                                                                                                                                                        |
 | Dependency review, vulnerabilities | `pnpm audit --audit-level high`                                                                                                                                                                                                                                                                               |
 | Dependency review, licenses        | `pnpm run licenses`: [scripts/licenses.ts](../../scripts/licenses.ts) checks every dependency of every workspace package installed for the current platform (`pnpm licenses list --recursive`) against the allow-list in [.github/dependency-review-config.json](../../.github/dependency-review-config.json) |
+
+## Dependencies
+
+Reuse in this order: code the repository has (extend it, never a parallel version; abstract at the second caller, not the first), the standard library or platform, an installed dependency, a maintained package (recent releases, a license the project allows, a size that fits; name it and why in the pull request), own code. A few own lines beat a new dependency.
 
 ## Licenses
 
