@@ -1,4 +1,5 @@
 import {
+  type CategoriesFile,
   gitSha,
   type ItemAudit,
   type ItemRecord as RecordValue,
@@ -17,7 +18,6 @@ import {
   pluginFileSignals,
   readFrontmatter,
   type Scorable,
-  type Score,
   score,
   skillFileSignals,
   textField,
@@ -53,7 +53,7 @@ export interface ItemRecord {
   location: GitHubLocation;
   repository: string;
   owner: string;
-  value: z.output<typeof skillRecord | typeof pluginRecord> & { score: Score };
+  value: z.output<typeof skillRecord | typeof pluginRecord>;
   /** Where each line check of a skill or of a plugin's skill, agent and command files matched, for the run report. */
   findings: readonly Flagged[];
   /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
@@ -173,14 +173,22 @@ function fitOf({ location }: Located, signals: FitSignals) {
   return isFromMakers(location) ? { label: 'not-assessed' as const, tags: [] } : signalFit(signals);
 }
 
-/** Parses the record with its score, which the scorer computes from the fields the contract then checks. */
+/** Whether only Orca runs the plugin, whose manifest no rubric reads yet, so a score would rate it by files it lacks. */
+function onlyOrca({ agents }: Record<string, unknown>): boolean {
+  return Array.isArray(agents) && agents.length === 1 && agents[0] === 'orca';
+}
+
+/**
+ * Parses the record with its score, which the scorer computes from the fields the contract then checks; a plugin only
+ * Orca runs gets none.
+ */
 function scored<T extends z.ZodType<RecordValue>>(
   contract: T,
   fields: Scorable & Record<string, unknown>,
   runDate: string,
-): z.output<T> & { score: Score } {
-  const value = score(fields, currentRubric(fields.kind), runDate);
-  return { ...contract.parse({ ...fields, score: value }), score: value };
+): z.output<T> {
+  if (onlyOrca(fields)) return contract.parse(fields);
+  return contract.parse({ ...fields, score: score(fields, currentRubric(fields.kind), runDate) });
 }
 
 function plugin(input: InputOf<'plugin'>, runDate: string) {
@@ -216,7 +224,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         { ...assessment, version: facts.version },
         { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 12,
+      schemaVersion: 13,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -305,7 +313,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 17,
+      schemaVersion: 18,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -356,6 +364,23 @@ export function withLastCommit(record: ItemRecord, itemLastCommit: string, runDa
     record.value.kind === 'skill'
       ? scored(skillRecord, { ...record.value, itemLastCommit }, runDate)
       : scored(pluginRecord, { ...record.value, itemLastCommit }, runDate);
+  return { ...record, value };
+}
+
+/** The record with the category the curated file gives its id, else its container's, else its repository's. */
+export function withCategory(
+  record: ItemRecord,
+  categories: CategoriesFile['categories'],
+  runDate: string,
+): ItemRecord {
+  const { id, container } = record.value;
+  const keys = [id, ...(container === undefined ? [] : [container]), record.repository];
+  const category = keys.map((key) => categories[key]).find((found) => found !== undefined);
+  if (category === undefined) return record;
+  const value =
+    record.value.kind === 'skill'
+      ? scored(skillRecord, { ...record.value, category }, runDate)
+      : scored(pluginRecord, { ...record.value, category }, runDate);
   return { ...record, value };
 }
 

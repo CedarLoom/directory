@@ -1,4 +1,4 @@
-import { type AuditFile, count, popularityFile } from '@directory/contracts';
+import { type AuditFile, type CategoriesFile, count, popularityFile } from '@directory/contracts';
 import { z, ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -28,7 +28,15 @@ import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers
 import { starsGained30d, starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
-import { buildRecord, type ItemKind, type ItemRecord, type RecordInput, withAudit, withInstalls } from './records.ts';
+import {
+  buildRecord,
+  type ItemKind,
+  type ItemRecord,
+  type RecordInput,
+  withAudit,
+  withCategory,
+  withInstalls,
+} from './records.ts';
 import { type AuditRun, type AuditSettings, auditRecords } from './audit-step.ts';
 import { currentAudit, recordAudit } from './audits.ts';
 import { type RepositoryFacts, readFacts } from './repository-facts.ts';
@@ -67,6 +75,8 @@ export interface CollectOptions {
   skillsShClient: HttpClient;
   topics: readonly string[];
   excluded: Exclusions;
+  /** The category of each item, container or repository id, from `curation/categories.json`. */
+  categories: CategoriesFile['categories'];
   /** The data files of the last run, so unchanged files keep their bytes and live skills stay listed. */
   previous: DataFiles;
   /** The data files of another run, read for its summaries alone. */
@@ -1374,7 +1384,8 @@ export async function collect(
       installs.get(record.id) ?? previousInstalls(previous, idsUnderEveryName(record.id, record.repository, earlier));
     return shown === undefined ? record : withInstalls(record, shown, runDate);
   });
-  const { audited, audits, auditRun } = await auditedRecords(installed, options, runDate);
+  const { audited: judged, audits, auditRun } = await auditedRecords(installed, options, runDate);
+  const audited = judged.map((record) => withCategory(record, options.categories, runDate));
   const report = buildReport(options, {
     requests: client.requests + options.skillsShClient.requests,
     refused: counter.refused,

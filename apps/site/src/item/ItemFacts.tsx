@@ -9,6 +9,7 @@ import { flagSeverity, severityOrder } from '../flag-severity.ts';
 import { githubRepository, repositoryOfId } from '../github-repository.ts';
 import { AgentChips, GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
 import {
+  categoryLabels,
   codeUseLabels,
   fitLabels,
   flagLabels,
@@ -346,7 +347,14 @@ function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   );
 }
 
-/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, a skill's read time, code, license, CedarLoom fit, score, flags, labels. */
+/** The area the item serves, where the Directory's curated file names one. */
+function CategoryFact({ category }: { category: ItemRecord['category'] }) {
+  const { i18n } = useLingui();
+  if (category === undefined) return null;
+  return <GlanceFact label={<Trans id="item.category">Category</Trans>}>{i18n._(categoryLabels[category])}</GlanceFact>;
+}
+
+/** The facts beside the item page: author, repository, stars, skills.sh installs, maintenance, rated commit, a skill's read time, code, license, CedarLoom fit, score, category, flags, labels. */
 export function ItemFacts({ record, popularity, rubric }: Props) {
   const repository = githubRepository(record.links.source);
   const stars = popularity?.snapshots.at(-1);
@@ -372,6 +380,7 @@ export function ItemFacts({ record, popularity, rubric }: Props) {
           </GlanceFact>
         )}
         <ListedIn record={record} />
+        <CategoryFact category={record.category} />
         {record.tags.length > 0 && (
           <GlanceFact label={<Trans id="item.tags">Tags</Trans>}>{record.tags.join(', ')}</GlanceFact>
         )}

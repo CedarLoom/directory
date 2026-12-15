@@ -1,4 +1,5 @@
 export { canonicalJson, contentHash } from './content-hash.ts';
+export { type CategoriesFile, categoriesFile } from './categories.ts';
 export { type CorrectionsFile, correctionsFile } from './corrections.ts';
 export { dataFileContract, isDroppedRecord, isIndexSlice, recordContracts } from './data-file.ts';
 export { departuresFile } from './departures.ts';

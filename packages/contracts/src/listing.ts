@@ -1,11 +1,13 @@
 import { z } from 'zod';
 import {
+  category,
   codingAgent,
   count,
   dateTime,
   fitLabel,
   itemId,
   itemName,
+  laterAgents,
   licenseClass,
   registryName,
   tag,
@@ -72,10 +74,19 @@ const v3Fields = {
     .describe(`The reason of \`fit\`; absent for \`not-assessed\`. ${fitReason.description}`),
 };
 
+const agentsDescription = "The `agents` of the item's record: the coding agents it works in.";
+
 // Version 4 adds the agents of skills and plugins, so a reader of an earlier index never meets them.
 const v4Fields = {
   ...v3Fields,
-  agents: z.array(codingAgent).describe("The `agents` of the item's record: the coding agents it works in."),
+  agents: z.array(codingAgent.exclude(laterAgents)).describe(agentsDescription),
+};
+
+// Version 5 adds the category and the later agents, so a reader of an earlier index never meets them.
+const v5Fields = {
+  ...v3Fields,
+  agents: z.array(codingAgent).describe(agentsDescription),
+  category: category.optional().describe("The `category` of the item's record: the area it serves."),
 };
 
 /** `index.json`: one compact row per item for the list page. */
@@ -114,6 +125,17 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
         mcpServerRow.extend(v3Fields),
         v2SkillRow.extend(v4Fields),
         row.extend({ kind: z.literal('plugin'), ...v4Fields }),
+        row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']), ...v3Fields }),
+      ]),
+    ),
+  }),
+  z.strictObject({
+    schemaVersion: z.literal(5),
+    items: z.array(
+      z.discriminatedUnion('kind', [
+        mcpServerRow.extend(v3Fields),
+        v2SkillRow.extend(v5Fields),
+        row.extend({ kind: z.literal('plugin'), ...v5Fields }),
         row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']), ...v3Fields }),
       ]),
     ),

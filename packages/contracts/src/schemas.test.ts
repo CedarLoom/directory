@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import auditFixture from '../fixtures/audit.json' with { type: 'json' };
 import auditRunFixture from '../fixtures/audit-run.json' with { type: 'json' };
+import committedCategories from '../../../curation/categories.json' with { type: 'json' };
 import committedCorrections from '../../../curation/corrections.json' with { type: 'json' };
 import correctionsFixture from '../fixtures/corrections.json' with { type: 'json' };
 import departuresFixture from '../fixtures/departures.json' with { type: 'json' };
@@ -18,6 +19,7 @@ import rubricFixture from '../fixtures/rubric.json' with { type: 'json' };
 import {
   auditFile,
   auditRunFile,
+  categoriesFile,
   correctionsFile,
   departuresFile,
   exclusionsFile,
@@ -45,6 +47,8 @@ const files = [
   ['rubric', rubricFile, rubricFixture],
   ['exclusions', exclusionsFile, exclusionsFixture],
   ['corrections', correctionsFile, correctionsFixture],
+  // The committed file is its fixture, so a pull request finds an invalid entry before a refresh reads it.
+  ['categories', categoriesFile, committedCategories],
   ['departures', departuresFile, departuresFixture],
   ['history', historyFile, historyFixture],
   ['popularity', popularityFile, popularityFixture],
@@ -632,3 +636,27 @@ it('tells a record of a kind the Directory no longer writes records of from othe
       'records/widget/gh.example-org.widget.json',
     ].map(isDroppedRecord),
   ).toEqual([true, false, false, false]));
+
+it('takes category and the agents copilot-cli and orca from pluginRecord v13 and skillRecord v18 on', () => {
+  const unassessed = { cedarloomFit: { label: 'not-assessed', tags: [] } };
+  const { codexSupport: _skillCodex, ...skillWithout } = { ...skill, ...unassessed, agents: ['claude-code'] };
+  const { codexSupport: _pluginCodex, ...pluginWithout } = { ...plugin, ...unassessed, agents: ['codex'] };
+  const later = { category: 'workflow', agents: ['copilot-cli', 'orca'] };
+  expect([
+    issuePaths(pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 12, ...later })),
+    pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 13, ...later }).success,
+    issuePaths(skillRecord.safeParse({ ...skillWithout, schemaVersion: 17, category: 'workflow' })),
+    skillRecord.safeParse({ ...skillWithout, schemaVersion: 18, category: 'workflow' }).success,
+    pluginRecord.safeParse({ ...pluginWithout, schemaVersion: 13, category: 'orca-plugin' }).success,
+  ]).toEqual([[['category'], ['agents', 0], ['agents', 1]], true, [['category']], true, false]);
+});
+
+it('carries category and the later agents on the skill and plugin rows of index v5 only', () => {
+  const pluginRow = indexFixture.items.find((item) => item.kind === 'plugin');
+  const later = { agents: ['orca'], category: 'accounts-usage' };
+  expect([
+    indexFile.safeParse({ schemaVersion: 4, items: [{ ...pluginRow, agents: ['orca'] }] }).success,
+    indexFile.safeParse({ schemaVersion: 4, items: [{ ...pluginRow, agents: [], category: 'workflow' }] }).success,
+    indexFile.safeParse({ schemaVersion: 5, items: [{ ...pluginRow, ...later }] }).success,
+  ]).toEqual([false, false, true]);
+});

@@ -138,9 +138,15 @@ function ListingFields() {
       </Field>
       <Field name="agents">
         <Trans id="agents.field.agents">
-          the coding agents a skill or plugin works in: claude-code, codex, antigravity or opencode, read from the files
-          it ships and, for a plugin's claude-code, from a Claude Code marketplace that lists it or its
-          .claude-plugin/plugin.json; an agent left out may still work; skills and plugins only.
+          the coding agents a skill or plugin works in: claude-code, codex, antigravity, opencode, copilot-cli or orca,
+          read from the files it ships and, for a plugin's claude-code, from a Claude Code marketplace that lists it or
+          its .claude-plugin/plugin.json; an agent left out may still work; skills and plugins only.
+        </Trans>
+      </Field>
+      <Field name="category">
+        <Trans id="agents.field.category">
+          the area the item serves: workflow, memory-notes, accounts-usage, code-quality, release-ci or domain-tools,
+          from the curated file curation/categories.json of the repository; optional.
         </Trans>
       </Field>
     </>

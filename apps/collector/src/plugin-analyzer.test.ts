@@ -592,7 +592,7 @@ function manifestKeys(files: Inspection['files']) {
   return { name, version, hooks, mcpServers };
 }
 
-it('reads the agents of a plugin from its Claude Code listing and the manifests of each agent', () => {
+it('reads the agents of a plugin from its Claude Code listing and the manifests of each agent, Copilot CLI and Orca', () => {
   const install = [{ marketplace: 'gh.acme.market', repository: 'acme/market', name: 'market', plugin: 'lint' }];
   const cases: [Inspection['files'], ComponentReads, typeof install | undefined][] = [
     [{}, none, install],
@@ -601,6 +601,8 @@ it('reads the agents of a plugin from its Claude Code listing and the manifests 
     [{ portableManifest: portable(portableSchema) }, none, undefined],
     [{ portableManifest: portable('https://antigravity.google/schemas/v1/plugin.json') }, none, install],
     [{ portableManifest: '{"$schema":' }, none, install],
+    [{ copilotManifest: '{"name":"lint"}', orcaManifest: '{"id":"lint"}' }, none, undefined],
+    [{ copilotDotManifest: '{"name":"lint"}', orcaManifest: '[' }, none, undefined],
   ];
   expect(
     cases.map(([files, reads, installs]) => {
@@ -610,10 +612,12 @@ it('reads the agents of a plugin from its Claude Code listing and the manifests 
   ).toEqual([
     ['claude-code'],
     ['codex', 'antigravity'],
-    ['claude-code', 'codex'],
-    ['codex'],
+    ['claude-code', 'codex', 'copilot-cli'],
+    ['codex', 'copilot-cli'],
+    ['claude-code', 'copilot-cli'],
     ['claude-code'],
-    ['claude-code'],
+    ['copilot-cli', 'orca'],
+    ['copilot-cli'],
   ]);
 });
 

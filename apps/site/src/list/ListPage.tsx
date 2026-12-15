@@ -3,7 +3,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Badge, Button, Group, NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, type RefObject, useMemo, useRef, useState } from 'react';
 import type { Kind, Row } from '../data-types.ts';
-import { filterRows } from '../filter-rows.ts';
+import { type ChoiceCounts, choiceCounts, filterRows } from '../filter-rows.ts';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import { skillBoardLabels, sortDirectionLabels, sortLabels } from '../labels.ts';
 import {
@@ -46,7 +46,7 @@ const pageControlLabels = {
 
 /** The filter fields of the search, as an object that a sort or page change leaves as it is. */
 function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
-  const { q, tag, agent, license, maintenance, code, noFlags, official } = search;
+  const { q, tag, category, agent, license, maintenance, code, noFlags, official, makers } = search;
   const { scoreMin, scoreMax, starsMin, starsMax, gainMin } = search;
   const board: SkillBoard = kind === 'skill' ? search.board : 'all';
   return useMemo(
@@ -54,6 +54,7 @@ function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
       q,
       board,
       tag,
+      category,
       agent,
       license,
       maintenance,
@@ -65,11 +66,13 @@ function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
       gainMin,
       noFlags,
       official,
+      makers,
     }),
     [
       q,
       board,
       tag,
+      category,
       agent,
       license,
       maintenance,
@@ -81,6 +84,7 @@ function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
       gainMin,
       noFlags,
       official,
+      makers,
     ],
   );
 }
@@ -171,6 +175,7 @@ function ItemCards({ rows, sortBy }: { rows: readonly Row[]; sortBy: SortId }) {
 function FiltersPanel({
   filters,
   tags,
+  counts,
   count,
   clears,
   summaryRef,
@@ -178,6 +183,7 @@ function FiltersPanel({
 }: {
   filters: Filters;
   tags: readonly string[];
+  counts: ChoiceCounts;
   count: number;
   /** How often the panel was cleared: each clear renews the fields, so a bound drops text the search never took. */
   clears: number;
@@ -201,7 +207,7 @@ function FiltersPanel({
           </Badge>
         )}
       </summary>
-      <ListFilters key={clears} filters={filters} tags={tags} onChange={onChange} />
+      <ListFilters key={clears} filters={filters} tags={tags} counts={counts} onChange={onChange} />
     </details>
   );
 }
@@ -214,12 +220,14 @@ function FilterControls({
   total,
   filters,
   tags,
+  counts,
   onChange,
 }: {
   shown: number;
   total: number;
   filters: Filters;
   tags: readonly string[];
+  counts: ChoiceCounts;
   onChange: (patch: Partial<Filters>) => void;
 }) {
   const count = activePanelFilterCount(filters);
@@ -248,6 +256,7 @@ function FilterControls({
       <FiltersPanel
         filters={filters}
         tags={tags}
+        counts={counts}
         count={count}
         clears={clears}
         summaryRef={summaryRef}
@@ -284,6 +293,7 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
   const filters = useFilters(search, kind);
   const sort = effectiveSort(search.sort, kind);
   const shown = useMemo(() => filterRows(rows, filters, runAt, import.meta.env.CODE_USES), [rows, filters, runAt]);
+  const counts = useMemo(() => choiceCounts(rows, filters, runAt, import.meta.env.CODE_USES), [rows, filters, runAt]);
   const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);
@@ -309,6 +319,7 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
         total={rows.length}
         filters={filters}
         tags={tags}
+        counts={counts}
         onChange={onFilterChange}
       />
       <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />

@@ -260,6 +260,30 @@ function ContentFacts() {
 }
 
 /** The rule by which each coding agent is named under Works in, with the agent's docs. */
+/** The hosts the Directory reads plugins alone for. */
+function PluginOnlyHosts() {
+  return (
+    <>
+      <List.Item>
+        <Trans id="method.worksIn.copilotCli">
+          Copilot CLI: a plugin whose folder holds .plugin/plugin.json, plugin.json, .github/plugin/plugin.json or
+          .claude-plugin/plugin.json, the manifests Copilot CLI reads (
+          <ExternalLink href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference">
+            Copilot CLI docs
+          </ExternalLink>
+          ). Skills are not read for Copilot CLI.
+        </Trans>
+      </List.Item>
+      <List.Item>
+        <Trans id="method.worksIn.orca">
+          Orca: a plugin whose folder holds orca-plugin.json, the manifest of an Orca plugin. No rubric reads that
+          manifest yet, so a plugin that only Orca runs has no score.
+        </Trans>
+      </List.Item>
+    </>
+  );
+}
+
 function WorksIn() {
   return (
     <>
@@ -298,8 +322,23 @@ function WorksIn() {
             not read for OpenCode.
           </Trans>
         </List.Item>
+        <PluginOnlyHosts />
       </List>
     </>
+  );
+}
+
+function Categories() {
+  return (
+    <Text>
+      <Trans id="method.categories">
+        A category names the area an item serves: workflow and orchestration, memory and notes, accounts and usage, code
+        quality, release and CI, or domain tools. An item has at most one. The Directory's curated file
+        curation/categories.json gives it by the item, else by the plugin that holds it, else by its repository; no
+        model picks it. Items the file does not name, among them every item from outside the makers' repositories, have
+        none. The agents an item works in and its kind are separate filters.
+      </Trans>
+    </Text>
   );
 }
 
@@ -373,10 +412,12 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.ownItems">
-            The items of CedarLoom's own repository are included regardless of rank, in addition to the items each kind
-            keeps, so they take no place from any other item. They are scored with the same rubric as every other item,
-            no score is set by hand, and the list and the item pages mark them as from the makers of this Directory. The
-            front page shows the makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
+            The items of CedarLoom's own repositories, cedarloom, second-brain and the Orca plugins orca-cedarloom,
+            orca-cswap and orca-ponytail, are included regardless of rank, in addition to the items each kind keeps, so
+            they take no place from any other item. They are scored with the same rubric as every other item, but for a
+            plugin that only Orca runs, which no rubric scores yet; no score is set by hand, and the list and the item
+            pages mark them as from the makers of this Directory. The front page shows the makers' plugin in a card of
+            its own beside the intro, apart from the ranked tiles.
           </Trans>
         </List.Item>
       </List>
@@ -810,6 +851,11 @@ const sections: readonly Section[] = [
     id: 'works-in-heading',
     title: msg({ id: 'method.worksInHeading', message: 'Works in: the coding agents' }),
     Body: WorksIn,
+  },
+  {
+    id: 'categories-heading',
+    title: msg({ id: 'method.categoriesHeading', message: 'Categories by area' }),
+    Body: Categories,
   },
   {
     id: 'read-time-heading',
