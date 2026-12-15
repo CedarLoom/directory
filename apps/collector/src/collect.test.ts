@@ -2436,6 +2436,19 @@ function makersWorld(stars: number) {
       'skills/root/SKILL.md': skill('root'),
     },
   });
+  world.set('CedarLoom/second-brain', {
+    stars,
+    files: {
+      '.claude-plugin/marketplace.json': JSON.stringify({
+        name: 'second-brain',
+        plugins: [{ name: 'second-brain', source: './' }],
+      }),
+      '.claude-plugin/plugin.json': JSON.stringify({ name: 'second-brain' }),
+      'skills/ask/SKILL.md': skill('ask'),
+    },
+  });
+  for (const repo of ['orca-cedarloom', 'orca-cswap', 'orca-ponytail'])
+    world.set(`CedarLoom/${repo}`, { stars, files: { 'orca-plugin.json': JSON.stringify({ id: repo }) } });
   return world;
 }
 
@@ -2445,7 +2458,7 @@ const makersFiles = (files: ReadonlyMap<string, string>) =>
   [...files.keys()].filter((path) => path.startsWith('records/') && path.includes('/gh.cedarloom.cedarloom'));
 
 const otherFiles = (files: ReadonlyMap<string, string>) =>
-  [...files.keys()].filter((path) => path.startsWith('records/') && !path.includes('/gh.cedarloom.cedarloom'));
+  [...files.keys()].filter((path) => path.startsWith('records/') && !path.includes('/gh.cedarloom.'));
 
 const mark = z.object({ fromMakers: z.literal(true) });
 
@@ -2461,7 +2474,29 @@ it("lists every item of the makers' repositories outside the places of each kind
   const marked = makersFiles(files).filter((path) => mark.safeParse(JSON.parse(files.get(path) ?? '')).success);
   expect(marked).toHaveLength(14);
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(14);
+  // With the plugin and skill of second-brain and the three Orca plugins.
+  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(19);
+});
+
+it("lists the makers' Orca plugins by their repositories, with Orca as their agent and no score or history", async () => {
+  const { files } = await makersRun(makersWorld(1));
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  const record = z.object({ agents: z.array(z.string()), score: z.unknown().optional() });
+  expect(
+    ['gh.cedarloom.orca-cswap', 'gh.cedarloom.second-brain._.second-brain'].map((id) => {
+      const row = rows.find((one) => one.id === id);
+      const { agents, score } = record.parse(JSON.parse(files.get(`records/plugin/${id}.json`) ?? ''));
+      return {
+        agents,
+        scored: score !== undefined,
+        row: row?.score !== undefined,
+        history: files.has(`history/plugin/${id}.json`),
+      };
+    }),
+  ).toEqual([
+    { agents: ['orca'], scored: false, row: false, history: false },
+    { agents: ['claude-code', 'copilot-cli'], scored: true, row: true, history: true },
+  ]);
 });
 
 it('takes no place from another item for an item of the makers', async () => {

@@ -18,7 +18,6 @@ import {
   pluginFileSignals,
   readFrontmatter,
   type Scorable,
-  type Score,
   score,
   skillFileSignals,
   textField,
@@ -54,7 +53,7 @@ export interface ItemRecord {
   location: GitHubLocation;
   repository: string;
   owner: string;
-  value: z.output<typeof skillRecord | typeof pluginRecord> & { score: Score };
+  value: z.output<typeof skillRecord | typeof pluginRecord>;
   /** Where each line check of a skill or of a plugin's skill, agent and command files matched, for the run report. */
   findings: readonly Flagged[];
   /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
@@ -174,14 +173,22 @@ function fitOf({ location }: Located, signals: FitSignals) {
   return isFromMakers(location) ? { label: 'not-assessed' as const, tags: [] } : signalFit(signals);
 }
 
-/** Parses the record with its score, which the scorer computes from the fields the contract then checks. */
+/** Whether only Orca runs the plugin, whose manifest no rubric reads yet, so a score would rate it by files it lacks. */
+function onlyOrca({ agents }: Record<string, unknown>): boolean {
+  return Array.isArray(agents) && agents.length === 1 && agents[0] === 'orca';
+}
+
+/**
+ * Parses the record with its score, which the scorer computes from the fields the contract then checks; a plugin only
+ * Orca runs gets none.
+ */
 function scored<T extends z.ZodType<RecordValue>>(
   contract: T,
   fields: Scorable & Record<string, unknown>,
   runDate: string,
-): z.output<T> & { score: Score } {
-  const value = score(fields, currentRubric(fields.kind), runDate);
-  return { ...contract.parse({ ...fields, score: value }), score: value };
+): z.output<T> {
+  if (onlyOrca(fields)) return contract.parse(fields);
+  return contract.parse({ ...fields, score: score(fields, currentRubric(fields.kind), runDate) });
 }
 
 function plugin(input: InputOf<'plugin'>, runDate: string) {

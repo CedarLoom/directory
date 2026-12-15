@@ -276,7 +276,8 @@ function PluginOnlyHosts() {
       </List.Item>
       <List.Item>
         <Trans id="method.worksIn.orca">
-          Orca: a plugin whose folder holds orca-plugin.json, the manifest of an Orca plugin.
+          Orca: a plugin whose folder holds orca-plugin.json, the manifest of an Orca plugin. No rubric reads that
+          manifest yet, so a plugin that only Orca runs has no score.
         </Trans>
       </List.Item>
     </>
@@ -397,10 +398,12 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.ownItems">
-            The items of CedarLoom's own repository are included regardless of rank, in addition to the items each kind
-            keeps, so they take no place from any other item. They are scored with the same rubric as every other item,
-            no score is set by hand, and the list and the item pages mark them as from the makers of this Directory. The
-            front page shows the makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
+            The items of CedarLoom's own repositories, cedarloom, second-brain and the Orca plugins orca-cedarloom,
+            orca-cswap and orca-ponytail, are included regardless of rank, in addition to the items each kind keeps, so
+            they take no place from any other item. They are scored with the same rubric as every other item, but for a
+            plugin that only Orca runs, which no rubric scores yet; no score is set by hand, and the list and the item
+            pages mark them as from the makers of this Directory. The front page shows the makers' plugin in a card of
+            its own beside the intro, apart from the ranked tiles.
           </Trans>
         </List.Item>
       </List>
