@@ -16,17 +16,42 @@ const closing = /^---[ \t]*$/m;
 const keyLine = /^([A-Za-z][\w-]*):(?:[ \t]+(.*))?$/s;
 const listItem = /^[ \t]*-[ \t]+(.*)$/s;
 
-function unquote(value: string): string {
-  const trimmed = value.trim();
-  return /^(["']).*\1$/.test(trimmed) ? trimmed.slice(1, -1) : trimmed;
+/** Index of the closing quote of a YAML single- or double-quoted value, or -1 if unquoted or unclosed. */
+function closingQuote(raw: string): number {
+  const quote = raw[0];
+  if (quote !== '"' && quote !== "'") return -1;
+  for (let index = 1; index < raw.length; index += 1) {
+    const char = raw[index];
+    if (quote === '"' && char === '\\') {
+      index += 1;
+      continue;
+    }
+    if (char !== quote) continue;
+    if (quote === "'" && raw[index + 1] === "'") {
+      index += 1;
+      continue;
+    }
+    return index;
+  }
+  return -1;
 }
 
-/** The value without its comment: a `#` at its start or after a blank starts one, unless the value is quoted. */
+function unquote(value: string): string {
+  const trimmed = value.trim();
+  const close = closingQuote(trimmed);
+  return close !== -1 && close === trimmed.length - 1 ? trimmed.slice(1, -1) : trimmed;
+}
+
+/** The value without its comment: a `#` at its start or after a blank starts one, outside quotes. */
 function uncommented(raw: string): string {
   if (raw.startsWith('#')) return '';
+  if (raw.startsWith('"') || raw.startsWith("'")) {
+    const close = closingQuote(raw);
+    return close !== -1 && /^[ \t]+#/.test(raw.slice(close + 1)) ? raw.slice(0, close + 1) : raw;
+  }
   // One scan for ` #`, as `/\s+#.*$/` is quadratic on a run of blanks.
   const comment = raw.search(/\s#/);
-  return /^["']/.test(raw) || comment === -1 ? raw : raw.slice(0, comment).trimEnd();
+  return comment === -1 ? raw : raw.slice(0, comment).trimEnd();
 }
 
 function inlineValue(value: string): string | string[] {

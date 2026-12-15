@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Candidate } from './candidate.ts';
-import { applyExclusions, parseExclusions } from './exclusions.ts';
+import { applyExclusions, ExclusionsKeyError, parseExclusions } from './exclusions.ts';
 
 const key = 'test-key-for-the-exclusion-hashes-only';
 // The keyed hash of the text `exclusions`.
@@ -76,11 +76,12 @@ it('refuses a key shorter than 32 bytes', () =>
     parseExclusions(exclusionsText('46659e715f4762d840a82ccbd601b7f7abf95818cdb3c0d27bd6b9d5dad974c3'), 'short-key'),
   ).toThrow(/at least 32 bytes/));
 
-it('refuses exclusions without a keyCheck', () => {
+it('refuses v2 exclusions without a keyCheck', () => {
   const text = JSON.stringify({
     schemaVersion: 2,
     hashes: ['46659e715f4762d840a82ccbd601b7f7abf95818cdb3c0d27bd6b9d5dad974c3'],
   });
+  expect(() => parseExclusions(text, key)).toThrow(ExclusionsKeyError);
   expect(() => parseExclusions(text, key)).toThrow(/no keyCheck/);
 });
 

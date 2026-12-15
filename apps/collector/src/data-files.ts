@@ -163,7 +163,7 @@ export function dataFiles(
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 5,
+    schemaVersion: 6,
     items: sorted.map((record) =>
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),

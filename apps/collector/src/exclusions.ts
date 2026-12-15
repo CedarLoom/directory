@@ -15,7 +15,7 @@ const keyCheckText = 'exclusions';
 // The keyCheck is public, so a shorter key could be guessed offline and every hash matched to an earlier published id.
 const minimumKeyBytes = 32;
 
-/** A missing, short or wrong exclusions key, or a file without the keyCheck to test it against. */
+/** A missing, short or wrong exclusions key, or a v2 file without the keyCheck to test it against. */
 export class ExclusionsKeyError extends Error {}
 
 /** The HMAC-SHA-256 under the key, as lowercase hex; refuses a missing or short key. */
