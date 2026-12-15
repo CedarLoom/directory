@@ -53,6 +53,8 @@ const earlier = {
   sourceHash,
   generatedAt: '2026-11-20T06:00:00Z',
 };
+// The same summary by a model that is not Claude, as an earlier summary provider wrote them.
+const notClaude = { ...earlier, model: 'gemini-3.1-flash-lite' };
 
 /** The data files of a last run whose record of `name` holds the summary fields `fields`. */
 function previousRun(entries: readonly [string, object][]): Map<string, string> {
@@ -221,6 +223,26 @@ it('reuses the summary of a skill by another model over that of another run by t
     0,
     1,
   ]);
+});
+
+it.each([
+  ['the last run', 'previous'],
+  ['another run', 'summariesFrom'],
+])('asks for a new summary where %s holds one of a model that is not Claude for the same texts', async (_, folder) => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    [folder]: previousRun([['lint', { summary: notClaude }]]),
+  });
+  expect([result.summaries, result.run.calls, result.run.reused]).toEqual([['Runs ESLint on each edited file.'], 1, 0]);
+});
+
+it('keeps the summary of a model that is not Claude for the same texts once the step sends no request', async () => {
+  const result = await run([record('lint')], [source], {
+    generate: model(written),
+    maxCalls: 0,
+    previous: previousRun([['lint', { summary: notClaude }]]),
+  });
+  expect([result.summaries, result.run.kept, result.run.stopped]).toEqual([[notClaude.text], 1, 'call-cap']);
 });
 
 it('keeps the summary of the last run over that of another run', async () => {
@@ -872,7 +894,26 @@ it('keeps the summary and review of another model when the chosen model drops it
   expect(next).toMatchObject({ calls: 0, summary: earlier.text, review, dropped });
 });
 
-it('reuses the review with its summary, whatever model wrote them', async () => {
+const notClaudeSkill = { summary: notClaude, review: { ...review, model: 'gemini-3.1-flash-lite' } };
+
+it('replaces the summary and review of a model that is not Claude with those of the chosen model', async () => {
+  expect(await reviewRun(checkLines, notClaudeSkill)).toMatchObject({
+    calls: 1,
+    summary: 'Runs ESLint on each edited file.',
+    review,
+  });
+});
+
+it('keeps no summary or review of a model that is not Claude beside a dropped answer', async () => {
+  expect(await reviewRun([], notClaudeSkill, 'claude-haiku-5-5', 'NONE')).toMatchObject({
+    calls: 1,
+    summary: undefined,
+    review: undefined,
+    dropped: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash },
+  });
+});
+
+it('reuses the review with its summary, whatever Claude model wrote them', async () => {
   const previous = { summary: earlier, review };
   expect(await reviewRun(checkLines, previous, 'claude-sonnet-5-5')).toMatchObject({
     calls: 0,
