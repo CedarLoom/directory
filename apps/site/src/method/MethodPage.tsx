@@ -392,9 +392,9 @@ function Summaries() {
           <Trans id="method.summaries.made">
             An item page can open with a summary of what the item does: one or two sentences in the Directory's own
             words, written from the item's README or from the SKILL.md of a skill, and from the description of its
-            repository on GitHub where the Directory reads one, which it does not publish. Claude Haiku wrote the
-            initial summaries, and Gemini writes summaries in the daily refresh for items without one and for items
-            whose text or instructions changed. Each item page names the model and the date it wrote the summary.
+            repository on GitHub where the Directory reads one, which it does not publish. Claude Haiku writes them in
+            the daily refresh, for items without one and for items whose text or instructions changed. Each item page
+            names the model and the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>
