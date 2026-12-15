@@ -4,24 +4,24 @@
   "id": "gh.alibaba.open-code-review.plugins.open-code-review.claude-code",
   "inputHash": "28a0aa88d1536f9258880495df9a433159c039da27acfbc2dd946af934e2365e",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:25:19.240Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.354Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The files use plain procedural steps without capitalised warnings, threats, role-play preambles or outdated model workarounds."
+      "reason": "The files use plain imperative instructions without capitals, repeated MUST or NEVER, role-play preambles, or workarounds for old model weaknesses."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The commit flag is written as dash dash c in one command and dash c in the other, and only one command documents the background file option."
+      "reason": "The two files give the commit flag differently, as --commit or -c in one and --commit or --c in the other. Only one of them mentions the background file option."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The delegate command repeats long git command variants and fallback rules that could be kept in a reference file, so some text adds bulk."
+      "reason": "The diff and git command reference in the delegate file is useful but long and could live in a file read on demand. The severity scheme is repeated almost word for word across both files."
     },
     "distinctComponents": {
-      "answer": "partly",
-      "reason": "Both commands run OCR review over the same changes with similar descriptions, so their purposes overlap heavily even though one delegates the review to the host agent."
+      "answer": "no",
+      "reason": "Both commands run an OCR review of the same changes and share the same severity tiers and fix steps. They overlap heavily and would duplicate each other."
     }
   }
 }

@@ -4,24 +4,24 @@
   "id": "gh.stablyai.orca.skills.orchestration",
   "inputHash": "4a83817dab2d5977616a919b176f73fd659832a8b510d59ddc561958fce2cd8c",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:32:05.678Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.391Z",
   "answers": {
     "currentPractice": {
-      "answer": "yes",
-      "reason": "The text gives plain procedural steps without role-play, hype, threats or step-by-step crutches. Its few hard prohibitions are tied to concrete risks such as launching the wrong executable."
+      "answer": "partly",
+      "reason": "It leans on repeated Never and do not rules and emphatic edge-case workarounds, such as escalating permissions before giving up, which current models may not need."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "The description says to use orca-cli for handoffs and terminal control, but the body only resolves among orca-dev, orca-ide and orca and never mentions orca-cli. The body's own rules also conflict on whether a missing binary should fall through to another one."
+      "reason": "The description names orca-cli as the tool for handoffs, but the body says to resolve and use one of several executables, so the two do not line up cleanly."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "The executable resolution and error-handling detail is useful, but the long fallback and retry rules could be moved to a separate file loaded only when an error occurs. Some sentences restate each other."
+      "reason": "The core loading and resolution steps are useful, but the long runtime error and sandbox recovery details could live in a separate file read only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as the slash command, Orca workers, handoffs and worktrees. The body adds Orca-specific executable selection and guide loading that an agent would not know without it."
+      "reason": "The description lists concrete trigger phrases and clearly separates Orca workers from ordinary subagents, and the executable resolution procedure adds knowledge an agent would not otherwise have."
     }
   }
 }

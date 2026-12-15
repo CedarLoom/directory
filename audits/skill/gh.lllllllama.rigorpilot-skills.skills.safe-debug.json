@@ -4,24 +4,24 @@
   "id": "gh.lllllllama.rigorpilot-skills.skills.safe-debug",
   "inputHash": "23dff23388607f4cf6901db7c28385ad04f17f10de1d46cf5534bd8f7ca23b45",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:56:19.644Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.486Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain conditional guidance with no capitalized commands, role-play preamble, or dated model workarounds. It reads as written for current models."
+      "reason": "The text uses plain instructions without capitals, repeated MUST or NEVER, role-play preambles or step-by-step crutches. It does not depend on past model limits."
     },
     "consistent": {
       "answer": "yes",
-      "reason": "The diagnose first, no default code edits, and approval-before-patch rules agree with each other and with the description. No step conflicts with another."
+      "reason": "The description, when-to-apply list and clear boundaries agree that diagnosis comes first and patches need explicit approval. No rule conflicts with another."
     },
     "earnsContext": {
-      "answer": "yes",
-      "reason": "The file is short and offloads detailed policy to referenced documents rather than inlining long material. Every section carries a distinct purpose."
+      "answer": "partly",
+      "reason": "The body is compact, but the When to apply and When not to apply lists repeat the description. The reference pointers add length without adding content."
     },
     "distinctUse": {
-      "answer": "partly",
-      "reason": "The description names concrete triggers like tracebacks, CUDA OOM and NaN loss, which a task would match. The body is mostly general conservative practice, with little specific procedure the agent would not already apply."
+      "answer": "yes",
+      "reason": "The description names concrete triggers such as tracebacks, CUDA OOM, checkpoint load failures, shape mismatches and NaN loss. It adds a diagnose-first procedure with an approval gate and savepoint rules that an agent would not apply by default."
     }
   }
 }

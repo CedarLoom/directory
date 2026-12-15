@@ -4,24 +4,24 @@
   "id": "gh.dboeckli.ai-agent-skills._2eagents.skills.project-references",
   "inputHash": "b16d0010114efa5ba5ec74fe2f77f49162f92f0cde126ce597da419457e3125a",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T12:02:12.369Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.512Z",
   "answers": {
     "currentPractice": {
-      "answer": "partly",
-      "reason": "Mostly plain instructions without role-play or step-by-step crutches. However it leans on bold emphasis and repeated Never, Do not and Always phrasing that current models do not need."
+      "answer": "yes",
+      "reason": "The text uses plain instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation references. Its emphasis is mild and mostly reasonable."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Core rules on read-only reference repos and sync-only-on-request agree across sections. Some inconsistencies remain, such as the description asking to look up proactively while Step 2 asks the user first, and garbled script usage lines."
+      "reason": "The description says to use it proactively, but Step 2 requires asking the user first. The skill also claims all operations are read-only while the trigger script writes a report file, and some usage lines are garbled."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "The skill repeats script usage across Steps, Scripts, and Examples, and carries long script documentation inline. The bulk of script detail could move to a separate reference file."
+      "answer": "no",
+      "reason": "Script usage, sync rules and the no-blind-sync warning are repeated across several sections and examples. Long command reference material could move to a separate file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers like Helm charts, Docker Compose, and CI setup that match real tasks. It adds the user's own repo family, cited-source convention, and trigger overview script that an agent would not apply on its own."
+      "reason": "The description names concrete triggers such as Helm charts, Compose files and GitHub Actions cron overviews. It adds a local repo lookup procedure and a citation habit the agent would not apply by default."
     }
   }
 }

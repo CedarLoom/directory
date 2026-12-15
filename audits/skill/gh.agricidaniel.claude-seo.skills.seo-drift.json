@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "kind": "skill",
   "id": "gh.agricidaniel.claude-seo.skills.seo-drift",
-  "inputHash": "e9dd85d4598b78eee772de8c8f5ffaed7ffa587e26e0b492f0f31ba240543795",
+  "inputHash": "44fd8a2a370fc3e03fc049123e2d8c33fabdc09214e1f835fc62919587cc8a75",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:38:50.741Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:46:01.919Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses plain procedural steps with no role-play, capitals, threats or step-by-step crutches. Its few hard rules, such as never bypass SSRF blocks, are justified constraints rather than outdated habits."
+      "reason": "Written for current models with no capitals stacks or role-play preamble. The only dated element is the April 2026 label in the heading."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The steps, commands, severity levels and error handling agree with each other. The only gap is that the compare steps do not mention the optional skip-cwv flag that the baseline steps include."
+      "answer": "partly",
+      "reason": "Mostly consistent but the baseline steps cite a different SSRF check than the Security section does. CWV is listed as always captured yet the command allows skipping it."
     },
     "earnsContext": {
       "answer": "partly",
-      "reason": "Most sections are useful, but the cross-skill mapping table, the full field table and the security list add length that could move to a separate reference file. The storage and URL normalization details are also only needed occasionally."
+      "reason": "Much of the text repeats itself, such as the command list, the per command sections and the SSRF rules. Long tables and storage detail could move to a separate reference file."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description lists concrete trigger phrases such as baseline, did anything break and deployment check that a user would plausibly say. It also gives a specific baseline and compare workflow with a local SQLite store that an agent would not reproduce unaided."
+      "reason": "The description lists concrete trigger phrases a user would say. It adds specific tooling, baseline and compare scripts, and a cross-skill mapping the agent would not know otherwise."
     }
   }
 }

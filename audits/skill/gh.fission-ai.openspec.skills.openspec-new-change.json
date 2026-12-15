@@ -4,24 +4,24 @@
   "id": "gh.fission-ai.openspec.skills.openspec-new-change",
   "inputHash": "468b1f3e639a6481b37dd6885052248b492d18389b177d59a73a0f560dcdd1ff",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:34:27.933Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.401Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "Several Do NOT and STOP emphasis lines and an IMPORTANT banner appear in capitals. The rest is plain procedure without role-play or step-by-step crutches."
+      "reason": "Mostly plain procedure without role-play or past model crutches, but it leans on heavy capitalised emphasis such as IMPORTANT and repeated Do NOT and STOP instructions."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Step 3 uses the instructions create command as the project check, while the Project check section asks for a list run before any write. The overall flow otherwise agrees with the guardrails."
+      "reason": "The Project check says to run openspec list first, yet step 3 names openspec instructions create as the check and later falls back to list for older CLIs. The guardrail against creating artifacts also sits awkwardly beside the closing offer to draft the first artifact."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "Store selection, lifecycle handling and error recovery branches are long and could move to a separate reference file. Some repetition of the root check also adds length."
+      "answer": "no",
+      "reason": "Store selection, root recovery and lifecycle handling branches run long for a simple start-change task. Much of this detail could live in a separate reference file read only when needed."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description lists concrete trigger phrases such as openspec new change and opsx new. The body gives CLI-specific sequencing the agent would not know on its own."
+      "reason": "The description names concrete trigger phrases such as openspec new change and opsx new. The body supplies CLI-specific steps and flags, such as store ids and the JSON checks, that an agent would not know without it."
     }
   }
 }

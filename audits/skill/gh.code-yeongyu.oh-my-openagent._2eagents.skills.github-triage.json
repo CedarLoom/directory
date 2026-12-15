@@ -4,24 +4,24 @@
   "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.github-triage",
   "inputHash": "fba7ad2e03a7c9930fed89e2cc067ba336d51e9542fb8f81e9ba1275b5a6fb04",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:34:43.535Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.402Z",
   "answers": {
     "currentPractice": {
       "answer": "no",
-      "reason": "It leans on capitals and repeated ABSOLUTE, NEVER, MUST and CRITICAL framing, with warnings that claims are worthless. Current models do not need this emphasis."
+      "reason": "It relies on capitals and repeated absolute words like ABSOLUTE, CRITICAL, NEVER and MUST, plus threat-style severity labels. Current models need neither."
     },
     "consistent": {
-      "answer": "partly",
-      "reason": "Phase 1 says full body and comments are fetched later inside subagents, yet the subagent prompts receive body and comments from the orchestrator. The summary categories also do not match the verdict labels."
+      "answer": "no",
+      "reason": "Subagents are told body and comments are fetched in their own steps, yet the templates fill them from the orchestrator. Git checkout is forbidden in one place but flagged as a critical violation only in another, and the commit SHA comes from local HEAD while remote permalinks are required."
     },
     "earnsContext": {
       "answer": "no",
-      "reason": "The permalink rules and absolute rules are repeated across every prompt. Full report templates and long pagination shell code sit inline where they could live in separate files."
+      "reason": "The zero-action list and permalink rules are repeated across several sections. Long report templates and tables could live in separate files read only when needed."
     },
     "distinctUse": {
-      "answer": "yes",
-      "reason": "The description lists concrete trigger phrases a triage request would match. The read-only per-item subagent procedure and commit-pinned permalink requirement add a workflow the agent would not follow on its own."
+      "answer": "partly",
+      "reason": "The description has clear trigger words for triage requests. The permalink and read-only rules add some specific procedure, but much of the rest restates general code review practice."
     }
   }
 }

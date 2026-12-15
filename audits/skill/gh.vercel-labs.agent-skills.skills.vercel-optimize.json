@@ -4,24 +4,24 @@
   "id": "gh.vercel-labs.agent-skills.skills.vercel-optimize",
   "inputHash": "9849a081487bcee735c03f576c0d071802c4cb422f3eb0b5c8c4257a67ecbff4",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:38:26.744Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.414Z",
   "answers": {
     "currentPractice": {
       "answer": "partly",
-      "reason": "There is no role-play, caps or step-by-step crutch, but the text relies on many blanket Do not and Never rules and hard gates that current models would follow without such heavy emphasis."
+      "reason": "Mostly written for current models without role-play or threats, but it uses several MUST-style hard rules and repeated never-do-this phrasing. It also carries heavy scripted process that current models may not need."
     },
     "consistent": {
-      "answer": "yes",
-      "reason": "The gates, budgets, scope limits and citation rules line up with each other and with the description. Nothing found directly contradicts another instruction."
+      "answer": "partly",
+      "reason": "The skill says to stop before gating when blockers appear, but also says to read the gate output in order, and some blocker handling differs between sections. Scope and budget rules are mostly coherent otherwise."
     },
     "earnsContext": {
-      "answer": "partly",
-      "reason": "Long inline material such as the framework table, verbatim prompt templates, failure copy and full command pipeline could live in separate files and be read only when needed."
+      "answer": "no",
+      "reason": "The text is very long, with detailed shell pipelines, scripted messages, failure copy and style lists that could be moved to separate files. Much of it is reference material loaded into context every time."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers a user would type, such as Vercel bill reduction, Function Invocations and slow routes. The body gives a specific metric-gated procedure that an agent would not apply on its own."
+      "reason": "The description names concrete triggers such as Vercel bill reduction, Function Invocations and Core Web Vitals. The body adds a specific Vercel metrics-first pipeline and citation rules an agent would not follow unaided."
     }
   }
 }

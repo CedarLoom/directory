@@ -4,23 +4,23 @@
   "id": "gh.affaan-m.ecc.skills.kotlin-patterns",
   "inputHash": "4ee79803877fc0767d86077f1cec57068f2cf291f210fcf99c1b3a6181329618",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:31:16.490Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.389Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The text uses plain guidance with Good and Bad examples and no capitalized commands, threats, role-play preamble, or step-by-step crutches. It reads as written for current models."
+      "reason": "The skill uses no capitals, repeated MUST or NEVER, role-play preamble or step-by-step crutches and targets current Kotlin and library versions."
     },
     "consistent": {
-      "answer": "partly",
-      "reason": "The coroutine cancellation example has a syntax error in its parameter type. The skill also defines its own Result type while presenting Kotlin's built-in Result as an alternative, and the platform-type example defines two overloads that blur the Good and Bad labels."
+      "answer": "no",
+      "reason": "The sealed Result class shadows the kotlin Result used in runCatching, and the platform type example labels a null-handling version as Bad. A cancellation snippet also has a syntax error in its parameter type."
     },
     "earnsContext": {
-      "answer": "no"
+      "answer": "no",
+      "reason": "The file is very long, repeats the async example, force-unwrap warning and nested scope function anti-pattern several times, and holds a full Gradle dependency block and a quick reference table that could live in separate files."
     },
     "distinctUse": {
-      "answer": "partly",
-      "reason": "The description names a plausible trigger, but most content restates general Kotlin practice that an agent would already apply. Only specific items such as the pinned Gradle setup add knowledge it would not otherwise have."
+      "answer": "partly"
     }
   }
 }

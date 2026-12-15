@@ -4,24 +4,24 @@
   "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-duplication",
   "inputHash": "420fc925b1d00256ba4e17f5342ae329871349a7ca462737246b24db6a5a431b",
   "model": "claude-haiku-5-5",
-  "rubricVersion": "4.0.0",
-  "judgedAt": "2026-12-14T11:58:43.575Z",
+  "rubricVersion": "5.1.0",
+  "judgedAt": "2026-12-15T09:41:56.497Z",
   "answers": {
     "currentPractice": {
       "answer": "yes",
-      "reason": "The skill uses no all caps mandates, threats or role-play preamble and reads as plain procedure for current models. Its fallback scaffolding is heavy but not a dated habit."
+      "reason": "The skill uses plain instructions without capitals, repeated MUST or NEVER, role-play preambles or model-generation references. Its fallbacks address tool availability rather than outdated model weaknesses."
     },
     "consistent": {
       "answer": "partly",
-      "reason": "Flow A says the fallback needs an explicit project key, while Step 1 says to omit the key and rely on the integration default. Several file key and command lines are also malformed, with missing brackets and placeholder typos."
+      "reason": "Step 1 says to omit the project key when unresolved, yet the sonar api fallback in Flow A requires an explicit key. The file key placeholders are also malformed and the file key format is described inconsistently."
     },
     "earnsContext": {
-      "answer": "no",
-      "reason": "The skill is long and repeats points such as omitting pullRequest and the setup failure message. The sonar-integrate explanation and the multiple fallback chains could be moved to separate reference files."
+      "answer": "partly",
+      "reason": "The long error message block and the repeated prerequisite and fallback wording add bulk that could be trimmed or moved to a separate file. The JSON and markdown templates are useful but lengthy."
     },
     "distinctUse": {
       "answer": "yes",
-      "reason": "The description names concrete triggers such as finding duplicated files and inspecting duplication blocks for a file. It adds specific knowledge such as the file key format and the Browse permission requirement."
+      "reason": "The description names the task in words a user would say, such as duplicated code in a SonarQube project and duplication blocks for a file. It adds specific tool parameters, pagination limits and API fallback paths the agent would not know otherwise."
     }
   }
 }
