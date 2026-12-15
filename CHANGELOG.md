@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.15.0](https://github.com/CedarLoom/directory/compare/v0.14.0...v0.15.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **collector:** write item summaries with Claude models only, dropping the Gemini provider ([#339](https://github.com/CedarLoom/directory/issues/339))
+
+### Features
+
+* **collector:** audit through the Message Batches API as a provider, at medium effort in rubric 5.1.0 ([#336](https://github.com/CedarLoom/directory/issues/336)) ([d6d2549](https://github.com/CedarLoom/directory/commit/d6d25493b718bda9f2092d9c33a2f3a6fcdb7d23))
+* **collector:** write item summaries with Claude models only, dropping the Gemini provider ([#339](https://github.com/CedarLoom/directory/issues/339)) ([9c5e56a](https://github.com/CedarLoom/directory/commit/9c5e56af380947704064a8a13939e2368cd45e7d))
+* give items a category by area and read the Copilot CLI and Orca plugin manifests ([#348](https://github.com/CedarLoom/directory/issues/348)) ([f75399e](https://github.com/CedarLoom/directory/commit/f75399efa207064d2b92275b48de5ee211199b6e))
+
+
+### Bug fixes
+
+* **collector:** reuse only summaries a Claude model wrote, so the refresh writes new ones for the others ([#355](https://github.com/CedarLoom/directory/issues/355)) ([46b330b](https://github.com/CedarLoom/directory/commit/46b330b58f8071cf2ca11d6807fc6acfa620512e))
+* **rubrics:** spell out the reason rules in the judged instructions of rubric 5.2.0 ([#341](https://github.com/CedarLoom/directory/issues/341)) ([8b8c278](https://github.com/CedarLoom/directory/commit/8b8c2789c0c1997b1797a84990d9854a8399a12d))
+
+
+### Documentation
+
+* **agents:** keep AGENTS.md to the rules, area detail in docs/agents ([#360](https://github.com/CedarLoom/directory/issues/360)) ([27213c5](https://github.com/CedarLoom/directory/commit/27213c554e99b4d5bfc4fb788aa2a2e2ca80bb9f))
+
 ## [0.14.0](https://github.com/CedarLoom/directory/compare/v0.13.0...v0.14.0) (2026-12-14)
 
 
