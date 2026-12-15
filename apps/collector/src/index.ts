@@ -1,13 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { Command, CommanderError, InvalidArgumentError } from '@commander-js/extra-typings';
+import { Command, CommanderError, InvalidArgumentError, Option } from '@commander-js/extra-typings';
 import { correctionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
 import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
-import { auditSettings, saveAudits } from './audit-folder.ts';
+import { auditProviders, auditSettings, saveAudits } from './audit-folder.ts';
 import { parseAudits } from './audits.ts';
 import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
@@ -160,9 +160,13 @@ program
   )
   .option('--exclusions <file>', 'the exclusions file', defaultExclusions)
   .option('--audits <folder>', "the model's judgments of item texts, by kind and id", defaultAudits)
-  .option(
-    '--audit',
-    "asks the local Claude Code, on the user's own subscription, for the audit of each text without a current one in --audits, and writes that folder",
+  .addOption(
+    new Option(
+      '--audit [provider]',
+      "asks for the audit of each text without a current one in --audits, and writes that folder: anthropic-batch (the default) sends one Message Batch with the Anthropic SDK's default credentials, claude-cli asks the local Claude Code on the user's own subscription",
+    )
+      .choices(auditProviders)
+      .preset('anthropic-batch'),
   )
   .action(async (options) => {
     const { dryRun, out, previous: previousFolder, summariesFrom: summariesFolder, exclusions, audits } = options;
@@ -207,7 +211,7 @@ program
       runAt: new Date(systemClock.now()).toISOString(),
       summaries,
       audits: auditFiles,
-      audit: await auditSettings(options.audit === true, log),
+      audit: await auditSettings(options.audit, log),
       log,
     });
     await saveAudits(audits, judged, log);

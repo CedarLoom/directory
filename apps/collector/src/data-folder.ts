@@ -4,7 +4,8 @@ import { join, sep } from 'node:path';
 import { isIndexSlice } from '@directory/contracts';
 import type { DataFiles } from './data-files.ts';
 
-const missing = (error: unknown) => error instanceof Error && 'code' in error && error.code === 'ENOENT';
+/** Whether the error is a missing file or folder. */
+export const missing = (error: unknown) => error instanceof Error && 'code' in error && error.code === 'ENOENT';
 
 /** One file of the data folder by relative path with `/` separators; undefined when it does not exist yet. */
 export async function readDataFile(folder: string, path: string): Promise<string | undefined> {

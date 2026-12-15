@@ -1,6 +1,6 @@
 import { currentRubric } from '@directory/scoring';
 import { describe, expect, it } from 'vitest';
-import { claudeAuditor, type RunClaude, UsageLimitError } from './claude-auditor.ts';
+import { claudeCliAuditor, type RunClaude } from './claude-cli.ts';
 
 const rubric = currentRubric('skill');
 if (!('judged' in rubric)) throw new Error('the skill rubric has no judged criteria');
@@ -12,23 +12,32 @@ const answers = Object.fromEntries(
 const output = (fields: Record<string, unknown>) =>
   JSON.stringify({ is_error: false, modelUsage: { 'claude-haiku-5-5': {} }, ...fields });
 
+const auditor = (run: RunClaude) => claudeCliAuditor(run, { concurrency: 1, log: () => undefined });
+
 function audit(answer: string, note?: string) {
   const calls: { args: readonly string[]; input: string }[] = [];
   const run: RunClaude = (args, input) => {
     calls.push({ args, input });
     return Promise.resolve(answer);
   };
-  const request = { kind: 'skill' as const, judged, text: 'Do the task.' };
-  return { calls, result: claudeAuditor(run)(note === undefined ? request : { ...request, note }) };
+  const request = { key: 'skill/a', kind: 'skill' as const, judged, text: 'Do the task.' };
+  const result = auditor(run)([note === undefined ? request : { ...request, note }]).then(({ results }) => {
+    const answered = results.get('skill/a');
+    if (answered instanceof Error) throw answered;
+    return answered;
+  });
+  return { calls, result };
 }
 
-describe('claudeAuditor', () => {
+const capped: RunClaude = () => Promise.resolve(output({ is_error: true, result: 'Claude AI usage limit reached' }));
+
+describe('claudeCliAuditor', () => {
   it('asks the rubric model at its effort with no tools and returns the answers', async () => {
     const { calls, result } = audit(output({ structured_output: { judgeable: true, answers } }));
     expect(await result).toEqual({ answers });
     const [call] = calls;
     expect([call?.args.slice(0, 5), call?.args.includes('--safe-mode'), call?.input]).toEqual([
-      ['-p', '--model', 'claude-haiku-5-5', '--effort', 'low'],
+      ['-p', '--model', 'claude-haiku-5-5', '--effort', 'medium'],
       true,
       '<item kind="skill">\nDo the task.\n</item>',
     ]);
@@ -45,10 +54,11 @@ describe('claudeAuditor', () => {
       unjudged: true,
     }));
 
-  it('throws a usage limit error when the subscription cap answers', async () =>
-    expect(audit(output({ is_error: true, result: 'Claude AI usage limit reached' })).result).rejects.toThrow(
-      UsageLimitError,
-    ));
+  it('stops asking once the subscription cap answers', async () => {
+    const requests = ['a', 'b'].map((name) => ({ key: `skill/${name}`, kind: 'skill' as const, judged, text: name }));
+    const { results, stopped } = await auditor(capped)(requests);
+    expect([[...results.keys()], stopped]).toEqual([['skill/a'], 'usage-limit']);
+  });
 
   it('refuses an answer of another model', async () =>
     expect(

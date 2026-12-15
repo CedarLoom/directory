@@ -120,11 +120,14 @@ const highStakes = z
     'A record with `flag` scores at most `maxTotal`, unless its `proof` signal is true and it has none of the `broadAccess` flags.',
   );
 
+/** The effort level a model judges at. */
+export const judgedEffort = z.enum(['low', 'medium', 'high']).describe('The effort level the model judges at.');
+
 // Version 4 adds the model-judged criteria, so a reader of an earlier rubric never meets them.
 const judged = z
   .strictObject({
     model: summaryModel.describe('The model that judges, as its API names it.'),
-    effort: z.enum(['low', 'medium', 'high']).describe('The effort level the model judges at.'),
+    effort: judgedEffort,
     maxInputBytes: count
       .positive()
       .describe("The UTF-8 bytes of the item's text the model reads at most; a longer text is cut there."),

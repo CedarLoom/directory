@@ -1,14 +1,19 @@
 import { type AuditFile, contentHash, summaryText } from '@directory/contracts';
 import { currentRubric } from '@directory/scoring';
 import { currentAudit } from './audits.ts';
-import { type AuditAnswer, type Auditor, UsageLimitError } from './claude-auditor.ts';
+import type {
+  AuditAnswer,
+  AuditRequest,
+  AuditResults,
+  AuditStop,
+  AuditUsage,
+  Auditor,
+} from './providers/auditor/contract.ts';
 import type { ItemRecord } from './records.ts';
 import { withSafeCharacters } from './safe-characters.ts';
 
 export interface AuditSettings {
   auditor: Auditor;
-  /** The requests at once, few enough that the subscription's usage cap holds for its other work. */
-  concurrency: number;
   /** The time of an answer as an ISO date-time. */
   now: () => string;
   log: (line: string) => void;
@@ -27,11 +32,12 @@ export interface AuditRun {
   droppedReasons: number;
   /** Second requests for an answer with a reason that broke the summary text rules. */
   retried: number;
-  stopped?: 'usage-limit' | 'failures';
+  stopped?: AuditStop;
+  startedAt: string;
+  endedAt: string;
+  /** The API requests of an auditor that pays per token. */
+  usage?: AuditUsage;
 }
-
-// Failures in a row that stop the step, as the next requests would fail alike, such as when claude cannot sign in.
-const maxFailuresInRow = 5;
 
 type Judged = { audit: AuditFile; broken: string[] };
 
@@ -39,6 +45,8 @@ type Judged = { audit: AuditFile; broken: string[] };
 type Audited = Pick<ItemRecord, 'kind' | 'id' | 'auditText'>;
 
 const unique = (values: readonly string[]): string[] => [...new Set(values)];
+
+const keyOf = ({ kind, id }: Audited): string => `${kind}/${id}`;
 
 /** The summary text rule an issue names, in words the model can act on. */
 function ruleOf({ code, message }: { code: string; message: string }, reason: string): string {
@@ -95,13 +103,12 @@ function auditOf(record: Audited, inputHash: string, answer: AuditAnswer, judged
   return { audit: { ...judgment, answers }, broken };
 }
 
-/** Asks for the audit of a record, with a note after the item on a second request. */
-async function askOnce({ auditor, now }: AuditSettings, record: Audited, note?: string): Promise<Judged> {
+/** The request of a record's audit, with a note after the item on a second request. */
+function requestOf(record: Audited, note?: string): AuditRequest {
   const rubric = currentRubric(record.kind);
   if (!('judged' in rubric)) throw new Error(`The ${record.kind} rubric has no judged criteria`);
-  const request = { kind: record.kind, judged: rubric.judged, text: record.auditText };
-  const answer = await auditor(note === undefined ? request : { ...request, note });
-  return auditOf(record, contentHash(record.auditText), answer, now());
+  const request = { key: keyOf(record), kind: record.kind, judged: rubric.judged, text: record.auditText };
+  return note === undefined ? request : { ...request, note };
 }
 
 /** Sets the audit unless the one already set costs no more, so a judged audit never gives way to an unjudged one. */
@@ -114,62 +121,62 @@ function settle(audits: Map<string, AuditFile>, key: string, audit: AuditFile): 
 function toAsk(records: readonly Audited[], audits: ReadonlyMap<string, AuditFile>, result: Map<string, AuditFile>) {
   return records.filter((record) => {
     const current = currentAudit(record, audits);
-    if (current !== undefined) result.set(`${record.kind}/${record.id}`, current);
+    if (current !== undefined) result.set(keyOf(record), current);
     return current === undefined || droppedIn(current) > 0;
   });
 }
 
 /**
- * The audits of the records: a current one with every reason stays, every other record's text goes to the auditor, a
- * few at once, and an answer becomes its audit unless the current one drops no more reasons. An answer that drops a
- * reason is asked for once more with the rules it broke, and the second answer counts when it drops fewer. A failed
- * request leaves its record with the audit it had; the usage cap stops every later request. Only the records' audits
- * are returned, so the audit of an item that left the run goes with it.
+ * The audits of the records: a current one with every reason stays, every other record's text goes to the auditor,
+ * and an answer becomes its audit unless the current one drops no more reasons. An answer that drops a reason is asked
+ * for once more with the rules it broke, and the second answer counts when it drops fewer. A failed request leaves its
+ * record with the audit it had; once the auditor stops, nothing more is asked. Only the records' audits are returned,
+ * so the audit of an item that left the run goes with it.
  */
 export async function auditRecords(
   records: readonly Audited[],
   audits: ReadonlyMap<string, AuditFile>,
-  settings: AuditSettings,
+  { auditor, now, log }: AuditSettings,
 ): Promise<{ audits: Map<string, AuditFile>; run: AuditRun }> {
-  const { concurrency, log } = settings;
-  const run: AuditRun = { asked: 0, judged: 0, unjudged: 0, failed: 0, reused: 0, droppedReasons: 0, retried: 0 };
+  const counts = { asked: 0, judged: 0, unjudged: 0, failed: 0, reused: 0, droppedReasons: 0, retried: 0 };
+  const run: AuditRun = { ...counts, startedAt: now(), endedAt: '' };
   const result = new Map<string, AuditFile>();
   const queue = toAsk(records, audits, result);
   const current = new Map(result);
-  const total = queue.length;
-  let failuresInRow = 0;
-  const judge = async (record: Audited, key: string): Promise<void> => {
-    const first = await askOnce(settings, record);
-    settle(result, key, first.audit);
-    if ('unjudged' in first.audit) run.unjudged += 1;
-    else run.judged += 1;
-    failuresInRow = 0;
-    if (first.broken.length === 0) return;
-    run.retried += 1;
-    settle(result, key, (await askOnce(settings, record, retryNote(first.broken))).audit);
+  /** Settles each answer of a round and returns the records whose answer broke a rule, with the rules it broke. */
+  const settleRound = (asked: readonly Audited[], answers: AuditResults): [Audited, string[]][] => {
+    if (answers.stopped !== undefined) run.stopped = answers.stopped;
+    if (answers.usage !== undefined)
+      run.usage = { api: answers.usage.api, requests: [...(run.usage?.requests ?? []), ...answers.usage.requests] };
+    return asked.flatMap((record): [Audited, string[]][] => {
+      const key = keyOf(record);
+      const answer = answers.results.get(key);
+      if (answer === undefined) return [];
+      if (answer instanceof Error) {
+        run.failed += 1;
+        log(`audit: ${key} failed: ${answer.message}`);
+        return [];
+      }
+      const judged = auditOf(record, contentHash(record.auditText), answer, now());
+      settle(result, key, judged.audit);
+      return judged.broken.length === 0 ? [] : [[record, judged.broken]];
+    });
   };
-  const ask = async (record: Audited): Promise<void> => {
-    const key = `${record.kind}/${record.id}`;
-    run.asked += 1;
-    try {
-      await judge(record, key);
-    } catch (error) {
-      run.failed += 1;
-      failuresInRow += 1;
-      if (error instanceof UsageLimitError) run.stopped = 'usage-limit';
-      else if (failuresInRow >= maxFailuresInRow) run.stopped ??= 'failures';
-      log(`audit: ${key} failed: ${error instanceof Error ? error.message : String(error)}`);
-    }
-    if (run.asked % 50 === 0) log(`audit: ${run.asked} of ${total} asked`);
-  };
-  const worker = async (): Promise<void> => {
-    const record = queue.shift();
-    if (record === undefined || run.stopped !== undefined) return;
-    await ask(record);
-    await worker();
-  };
-  await Promise.all(Array.from({ length: concurrency }, worker));
+  const first = await auditor(queue.map((record) => requestOf(record)));
+  run.asked = first.results.size;
+  for (const answer of first.results.values())
+    if (!(answer instanceof Error)) run['unjudged' in answer ? 'unjudged' : 'judged'] += 1;
+  const broken = settleRound(queue, first);
+  if (run.stopped === undefined && broken.length > 0) {
+    run.retried = broken.length;
+    const second = await auditor(broken.map(([record, rules]) => requestOf(record, retryNote(rules))));
+    settleRound(
+      broken.map(([record]) => record),
+      second,
+    );
+  }
   run.reused = [...current].filter(([key, audit]) => result.get(key) === audit).length;
   run.droppedReasons = [...result.values()].reduce((count, audit) => count + droppedIn(audit), 0);
+  run.endedAt = now();
   return { audits: result, run };
 }
