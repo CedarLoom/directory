@@ -183,6 +183,33 @@ it('refuses a file above its size cap', () => {
   ]);
 });
 
+const historyWith = (count: number) =>
+  JSON.stringify(
+    {
+      schemaVersion: 2,
+      id: 'gh.example-org.skills.pdf-forms',
+      kind: 'skill',
+      entries: Array.from({ length: count }, () => ({ date: '2026-11-16', rubric: '1.0.0', total: 80 })),
+    },
+    null,
+    2,
+  );
+
+it('accepts a score history over 64 KB and refuses one above its own size cap', () => {
+  const path = 'history/skill/gh.example-org.skills.pdf-forms.json';
+  const longHistory = historyWith(1000);
+  const oversizedHistory = historyWith(13_000);
+  expect({
+    overRecordCap: Buffer.byteLength(longHistory) > 65_536,
+    longRefusals: refusals({ candidate: candidate({ [path]: longHistory }) }),
+    oversizedRefusals: refusals({ candidate: candidate({ [path]: oversizedHistory }) }),
+  }).toEqual({
+    overRecordCap: true,
+    longRefusals: [],
+    oversizedRefusals: ['history/skill/gh.example-org.skills.pdf-forms.json: 1092105 bytes, over the cap of 1048576'],
+  });
+});
+
 it('refuses a run when a rubric file is not in the lock', () => {
   const hook = z.looseObject({ version: semver }).parse(rubrics['hook/1.0.0.json']);
   const unlocked = { ...hook, version: '99.0.0' };
