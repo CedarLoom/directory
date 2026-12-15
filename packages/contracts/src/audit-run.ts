@@ -6,8 +6,8 @@ import { summaryModel } from './summary.ts';
 const dollars = z.number().nonnegative();
 
 /**
- * `audits/runs/<started>-all.json`: what one audit pass through the API asked and cost. It holds counts, tokens and
- * prices only: no batch, request, account or workspace id, no name and no path.
+ * `audits/runs/<started>-all.json` and `audit-run.json` in the data folder: what one audit pass through the API asked
+ * and cost. It holds counts, tokens and prices only: no batch, request, account or workspace id, no name and no path.
  */
 export const auditRunFile = z.strictObject({
   schemaVersion: z.literal(1),

@@ -1,4 +1,4 @@
-import { type AuditFile, type CategoriesFile, count, popularityFile } from '@directory/contracts';
+import { type AuditFile, type AuditRunFile, type CategoriesFile, count, popularityFile } from '@directory/contracts';
 import { z, ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
@@ -86,6 +86,8 @@ export interface CollectOptions {
   summaries: SummarySettings;
   /** The model's judgments of item texts by `<kind>/<id>`, from `audits/`. */
   audits: ReadonlyMap<string, AuditFile>;
+  /** The newest pass record from `audits/runs/`, carried into the data folder and run report. */
+  latestAuditRun?: AuditRunFile | undefined;
   /** Asks the model for the audits of texts without a current one; a local run sets it, the refresh never does. */
   audit?: AuditSettings | undefined;
   log: (line: string) => void;
@@ -1131,7 +1133,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 14,
+    schemaVersion: 15,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,
@@ -1141,6 +1143,7 @@ function buildReport(
     summaries: data.summaries,
     lineFlags: lineFlagReport(data.records),
     pluginFlags: pluginFlagCounts(data.records),
+    ...(options.latestAuditRun === undefined ? {} : { auditRun: options.latestAuditRun }),
   };
 }
 
@@ -1362,7 +1365,7 @@ export async function collect(
   audits: ReadonlyMap<string, AuditFile>;
   auditRun: AuditRun | undefined;
 }> {
-  const { log, runAt, previous } = options;
+  const { log, runAt, previous, latestAuditRun } = options;
   const runDate = runAt.slice(0, 10);
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
@@ -1397,7 +1400,7 @@ export async function collect(
   const metrics = skillsShMetrics(audited, board);
   return {
     report,
-    files: dataFiles(audited, facts, { previous: options.previous, runDate, metrics }),
+    files: dataFiles(audited, facts, { previous, runDate, metrics, auditRun: latestAuditRun }),
     audits,
     auditRun,
   };

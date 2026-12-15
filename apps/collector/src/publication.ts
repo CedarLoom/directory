@@ -90,7 +90,7 @@ function removals(candidate: DataFiles, published: DataFiles, excluded: Exclusio
   }
   return [...published.keys()].filter((path) => {
     if (candidate.has(path) || path === 'index.json' || path === 'meta.json') return false;
-    if (path.startsWith('records/') || isIndexSlice(path)) return true;
+    if (path.startsWith('records/') || isIndexSlice(path) || path === 'audit-run.json') return true;
     if (path.startsWith('history/')) return excludedHistory(path, excludedHistories, excluded);
     // A popularity file holds the star counts of the repository its file name names, which every item in it shares.
     return path.startsWith('popularity/') && excluded.has(fileId(path));

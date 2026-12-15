@@ -81,7 +81,7 @@ function fileRefusal(path: string, text: string, released: ReadonlySet<string> |
   if (contract === undefined) return `${path}: not a file of the data layout`;
   const parsed = jsonText.pipe(contract).safeParse(text);
   if (!parsed.success) return `${path}: ${issueSummary(parsed.error, 'value')}`;
-  if (isListing(path)) return undefined;
+  if (isListing(path) || path === 'audit-run.json') return undefined;
   const own = ownPath(path, parsed.data);
   if (own !== path) return `${path}: its kind and id belong at ${own}`;
   return released !== undefined && path.startsWith('records/') ? rubricRefusal(path, parsed.data, released) : undefined;

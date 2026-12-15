@@ -1,6 +1,16 @@
-import { type AuditFile, auditFile, contentHash, type ItemAudit } from '@directory/contracts';
+import {
+  type AuditFile,
+  auditFile,
+  type AuditRunFile,
+  auditRunFile,
+  contentHash,
+  type ItemAudit,
+} from '@directory/contracts';
 import { currentRubric, judgesAlike } from '@directory/scoring';
+import { byCodeUnits } from './code-unit-order.ts';
 import type { ItemRecord } from './records.ts';
+
+const runPath = /^runs\/[^/]+\.json$/;
 
 /**
  * The audits of `audits/` by `<kind>/<id>`, each JSON file parsed with its contract at the path its kind and id name;
@@ -17,6 +27,19 @@ export function parseAudits(files: ReadonlyMap<string, string>): Map<string, Aud
         return [key, audit];
       }),
   );
+}
+
+/** The newest pass record under `audits/runs/*.json`, ordered by `startedAt`, or undefined when none exists. */
+export function latestAuditRun(files: ReadonlyMap<string, string>): AuditRunFile | undefined {
+  const runs = [...files]
+    .filter(([path]) => runPath.test(path))
+    .map(([path, text]) => ({ path, record: auditRunFile.parse(JSON.parse(text)) }))
+    .toSorted(
+      (first, second) =>
+        Date.parse(first.record.startedAt) - Date.parse(second.record.startedAt) ||
+        byCodeUnits(first.path, second.path),
+    );
+  return runs.at(-1)?.record;
 }
 
 /** The audit that judged the record's text under its current rubric's judged criteria and model, else undefined. */
