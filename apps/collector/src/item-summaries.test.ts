@@ -124,7 +124,7 @@ async function run(
 
 it('reuses a summary of another model when the source text and prompt match, and summarizes missing records', async () => {
   const result = await summarize([record('lint'), record('format')], {
-    settings: { generate: model(written), model: 'gemini-3.1-flash-lite', maxCalls: 50, maxMinutes: 60, now: () => 0 },
+    settings: { generate: model(written), model: 'claude-sonnet-5-5', maxCalls: 50, maxMinutes: 60, now: () => 0 },
     previous: previousRun([['lint', { summary: earlier }]]),
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [source, 'Format runs Biome.'],
@@ -137,10 +137,10 @@ it('reuses a summary of another model when the source text and prompt match, and
     texts: result.records.map(({ value }) => value.summary?.text),
     run: result.run,
   }).toEqual({
-    models: ['claude-haiku-5-5', 'gemini-3.1-flash-lite'],
+    models: ['claude-haiku-5-5', 'claude-sonnet-5-5'],
     texts: ['Runs ESLint on each file Claude edits.', 'Runs ESLint on each edited file.'],
     run: {
-      model: 'gemini-3.1-flash-lite',
+      model: 'claude-sonnet-5-5',
       calls: 1,
       generated: 1,
       gained: 1,
@@ -208,7 +208,7 @@ it('reuses the summary of a skill by another model over that of another run by t
     new Map([[`records/skill/${skill.id}.json`, JSON.stringify({ ...skill.value, summary })]]);
   const result = await summarize([skill], {
     settings: { generate: model(written), model: 'claude-haiku-5-5', maxCalls: 50, maxMinutes: 60, now: () => 0 },
-    previous: skillRun({ ...earlier, model: 'gemini-3.1-flash-lite' }),
+    previous: skillRun({ ...earlier, model: 'claude-sonnet-5-5' }),
     summariesFrom: skillRun(earlier),
     generatedAt: '2026-12-01T06:00:00Z',
     readSources: async () => [source],
@@ -217,7 +217,7 @@ it('reuses the summary of a skill by another model over that of another run by t
     log: () => undefined,
   });
   expect([result.records.map(({ value }) => value.summary?.model), result.run.calls, result.run.reused]).toEqual([
-    ['gemini-3.1-flash-lite'],
+    ['claude-sonnet-5-5'],
     0,
     1,
   ]);
@@ -460,7 +460,7 @@ it('sends a text whose answer was dropped to the same model only once it changes
 it('asks again for a dropped answer of another model though the source text and prompt are unchanged', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),
-    model: 'gemini-3.1-flash-lite',
+    model: 'claude-sonnet-5-5',
     previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 5, sourceHash } }]]),
   });
   expect({ summaries: result.summaries, calls: result.run.calls, gained: result.run.gained }).toEqual({
@@ -864,22 +864,17 @@ it('stores the review of a skill from its check lines with the model and date, a
 });
 
 it('keeps the summary and review of another model when the chosen model drops its answer for the same texts', async () => {
-  const dropped = { model: 'gemini-3.1-flash-lite', promptVersion: 7, sourceHash };
-  const first = await reviewRun(
-    [],
-    { summary: earlier, review, cedarloomFit: conflict },
-    'gemini-3.1-flash-lite',
-    'NONE',
-  );
+  const dropped = { model: 'claude-sonnet-5-5', promptVersion: 7, sourceHash };
+  const first = await reviewRun([], { summary: earlier, review, cedarloomFit: conflict }, 'claude-sonnet-5-5', 'NONE');
   expect(first).toMatchObject({ calls: 1, summary: earlier.text, review, dropped });
   const besideDropped = { summary: earlier, review, cedarloomFit: conflict, droppedSummary: dropped };
-  const next = await reviewRun([], besideDropped, 'gemini-3.1-flash-lite');
+  const next = await reviewRun([], besideDropped, 'claude-sonnet-5-5');
   expect(next).toMatchObject({ calls: 0, summary: earlier.text, review, dropped });
 });
 
 it('reuses the review with its summary, whatever model wrote them', async () => {
   const previous = { summary: earlier, review };
-  expect(await reviewRun(checkLines, previous, 'gemini-3.1-flash-lite')).toMatchObject({
+  expect(await reviewRun(checkLines, previous, 'claude-sonnet-5-5')).toMatchObject({
     calls: 0,
     summary: earlier.text,
     review,

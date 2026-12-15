@@ -73,9 +73,9 @@ function setting(name: string): string | undefined {
 }
 
 /**
- * The summary step as the environment sets it: `SUMMARY_MODEL` names the model and picks its provider (`gemini-` with
- * `GEMINI_API_KEY`, `claude-` with `ANTHROPIC_API_KEY`), `SUMMARY_MAX_CALLS` caps the items sent to the model in one
- * run, each with up to two retries, and `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
+ * The summary step as the environment sets it: `SUMMARY_MODEL` names the Claude model, asked with `ANTHROPIC_API_KEY`,
+ * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries, and
+ * `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
  */
 function summarySettings(): SummarySettings {
   const model = setting('SUMMARY_MODEL') ?? defaultSummaryModel;

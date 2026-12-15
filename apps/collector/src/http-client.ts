@@ -44,14 +44,13 @@ export interface HttpClientOptions {
   /** A request still unanswered or with its body still unread after this long is retried as a network error is. */
   timeoutMs: number;
   log: (line: string) => void;
-  /** Reads the body of an error answer for its reason and the wait it asks for; without it the body is not read. */
+  /** Reads the body of an error answer for its reason; without it the body is not read. */
   errorAnswer?: (body: string) => ErrorAnswer;
 }
 
-/** What the body of an error answer says, such as an API's error status and retry delay. */
+/** What the body of an error answer says, such as an API's error status. */
 export interface ErrorAnswer {
   reason?: string;
-  delayMs?: number;
 }
 
 interface TextRequest {
@@ -146,8 +145,11 @@ async function errorAnswer(
   else answer = options.errorAnswer(await body().catch(() => ''));
   const code = response.status;
   const status = answer.reason === undefined ? `${code}` : `${code} ${answer.reason}`;
-  const fallback = retry < options.maxRetries ? retryDelay(response, retry, options.clock.now()) : undefined;
-  return { code, status, delay: fallback === undefined ? undefined : (answer.delayMs ?? fallback) };
+  return {
+    code,
+    status,
+    delay: retry < options.maxRetries ? retryDelay(response, retry, options.clock.now()) : undefined,
+  };
 }
 
 const parses = (text: string) => {
