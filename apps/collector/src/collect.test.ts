@@ -2395,10 +2395,6 @@ it('changes only meta.json on a second run on the same run date without upstream
   expect({ changed: [...files.keys()], removed }).toEqual({ changed: ['meta.json'], removed: [] });
 });
 
-/**
- * The world with the makers' marketplace, which lists one plugin of 12 skills and a plugin of another repository with
- * the most stars, and a skill at the root of the makers' repository.
- */
 const orcaManifest = (id: string) => ({
   id,
   name: id,
@@ -2408,6 +2404,10 @@ const orcaManifest = (id: string) => ({
   contributes: { panels: [{ id, title: id, entry: 'panel.js' }] },
 });
 
+/**
+ * The world with the makers' marketplace, which lists one plugin of 12 skills and a plugin of another repository with
+ * the most stars, and a skill at the root of the makers' repository.
+ */
 function makersWorld(stars: number) {
   const world = fakeWorld();
   world.set('example-org/outside', { ...pluginRepository(3), stars: 99_999 });

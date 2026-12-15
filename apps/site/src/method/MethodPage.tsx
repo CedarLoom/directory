@@ -767,11 +767,11 @@ function ContentSignals() {
         <Trans id="method.orcaSignals">
           A plugin that only Orca runs is scored with the plugin rubric from its orca-plugin.json. Manifest fields count
           name, version, description, license and engines.orca, full at 5; a valid name reads its id, lowercase
-          kebab-case of at most 64 characters; its version counts as a release, and its license as the manifest's. Orca
-          puts none of its parts into an agent's context, so always-on components and listing tokens are 0 and earn
-          their points once the manifest contributes an entry or names a worker. It has no skill, agent or command
-          files, so its README counts at half a share. Its capabilities and execution profile earn no points: Orca asks
-          the user to grant each capability and refuses any contribution beyond the profile.
+          kebab-case of at most 64 characters; its version counts as a release, and its license as the manifest's. It
+          ships no skill, agent or command files that an agent lists, so always-on components and listing tokens are 0
+          and earn their points once the manifest contributes an entry or names a worker, and its README counts at half
+          a share. Its capabilities and execution profile earn no points: Orca asks the user to grant each capability
+          and refuses any contribution beyond the profile.
         </Trans>
       </Text>
     </>

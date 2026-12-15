@@ -587,7 +587,8 @@ function orcaFacts(agents: readonly string[], files: Inspection['files']) {
   const contributes = Object.values(contributions.safeParse(read.contributes).data ?? {});
   return {
     manifest: read,
-    contributes: read.main !== undefined || contributes.some((entries) => Array.isArray(entries) && entries.length > 0),
+    contributes:
+      typeof read.main === 'string' || contributes.some((entries) => Array.isArray(entries) && entries.length > 0),
   };
 }
 
