@@ -1,28 +1,62 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "schemaVersion": {
-      "type": "number",
-      "const": 2
-    },
-    "keyCheck": {
-      "description": "The HMAC-SHA-256 of the text `exclusions` under the key, which tells a wrong key; required with the first hash.",
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
-    },
-    "hashes": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^[0-9a-f]{64}$"
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 2
+        },
+        "keyCheck": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The HMAC-SHA-256 of the text `exclusions` under the key, which tells a wrong key; required with the first hash."
+        },
+        "hashes": {
+          "maxItems": 0,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "description": "The HMAC-SHA-256 of each excluded id under the secret exclusions key, as lowercase hex."
+        }
       },
-      "description": "The HMAC-SHA-256 of each excluded id under the secret exclusions key, as lowercase hex."
+      "required": [
+        "schemaVersion",
+        "hashes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 2
+        },
+        "keyCheck": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The HMAC-SHA-256 of the text `exclusions` under the key, which tells a wrong key; required with the first hash."
+        },
+        "hashes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "description": "The HMAC-SHA-256 of each excluded id under the secret exclusions key, as lowercase hex."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "keyCheck",
+        "hashes"
+      ],
+      "additionalProperties": false
     }
-  },
-  "required": [
-    "schemaVersion",
-    "hashes"
-  ],
-  "additionalProperties": false
+  ]
 }

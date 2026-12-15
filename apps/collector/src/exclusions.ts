@@ -43,11 +43,6 @@ export function parseExclusions(text: string, key: string): Exclusions {
     throw new ExclusionsKeyError(`exclusions: the file holds entries; set ${exclusionsKeyVariable} to their key`);
   }
   const hash = keyedHash(key);
-  if (file.keyCheck === undefined) {
-    throw new ExclusionsKeyError(
-      `exclusions: the file holds entries but no keyCheck; add the keyCheck that the hash-exclusion command printed with the hashes under ${exclusionsKeyVariable}`,
-    );
-  }
   if (file.keyCheck !== hash(keyCheckText)) {
     throw new ExclusionsKeyError(`exclusions: ${exclusionsKeyVariable} does not match the keyCheck of the file`);
   }

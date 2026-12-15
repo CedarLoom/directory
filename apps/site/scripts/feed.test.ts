@@ -2,14 +2,14 @@ import { expect, it } from 'vitest';
 import type { HistoryFile, Row } from '../src/data-types.ts';
 import { atomFeed } from './feed.ts';
 
-const base: Omit<Extract<Row, { kind: 'plugin' }>, 'id' | 'kind' | 'name'> = {
+const base = {
   licenseClass: 'permissive',
   fit: 'overlaps',
   listedOfficial: false,
   archived: false,
   flagCount: 0,
   tags: [],
-};
+} satisfies Omit<Extract<Row, { kind: 'plugin' }>, 'id' | 'kind' | 'name'>;
 
 function history(kind: HistoryFile['kind'], id: string, entries: HistoryFile['entries']): HistoryFile {
   return { schemaVersion: 2, id, kind, entries };

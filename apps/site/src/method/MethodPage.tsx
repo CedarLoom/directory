@@ -435,8 +435,8 @@ function Summaries() {
             words, written from the item's README or from the SKILL.md of a skill, and from the description of its
             repository on GitHub where the Directory reads one, which it does not publish. When summaries are enabled in
             the daily refresh, a Claude model (Claude Haiku by default) writes them for items without one, for items
-            whose text or instructions changed and for items whose summary a model other than Claude wrote. Each item
-            page names the model and the date it wrote the summary.
+            whose texts changed, for items whose summary fails today's checks and for items whose summary a model other
+            than Claude wrote. Each item page names the model and the date it wrote the summary.
           </Trans>
         </List.Item>
         <List.Item>
@@ -450,8 +450,9 @@ function Summaries() {
           <Trans id="method.summaries.checked">
             A summary is published only as plain text of at most two sentences and 300 characters, with no link,
             Markdown, HTML or word that claims the item is safe, official or endorsed; one that fails these checks is
-            left out. A summary is written again only when these texts or the model's instructions change, and a skill's
-            summary also when the model changes, as its review comes with it.
+            left out. A Claude model's summary is reused while the item's texts are unchanged and the summary passes
+            today's checks, also when the Claude model or its instructions change, unless an instruction change asks to
+            redo earlier summaries or a signal conflict clears.
           </Trans>
         </List.Item>
         <List.Item>
@@ -487,10 +488,10 @@ function Reviews() {
         <List.Item>
           <Trans id="method.reviews.checked">
             Each reason follows the rules of a summary; a review with a missing check or a reason that fails them is
-            left out, and the skill then has no review until its texts, the model's instructions or the model change.
-            The item page labels the review as an AI review that can be wrong, with the model and the date. A review is
-            written again when the skill's texts, the model's instructions or the model change, so reviews of different
-            models are never compared or combined.
+            left out, and the skill then has no review until its summary is written again. The item page labels the
+            review as an AI review that can be wrong, with the model and the date. A review stays with its summary while
+            the summary is reused, also when the Claude model or its instructions change, and is written again with the
+            summary.
           </Trans>
         </List.Item>
         <List.Item>

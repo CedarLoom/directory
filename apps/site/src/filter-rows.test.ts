@@ -28,7 +28,7 @@ function row(id: string, overrides: Partial<Omit<PluginRow, 'kind'>>): PluginRow
 }
 
 function skillRow(id: string, stats: SkillInstalls = {}): Row {
-  return { ...row(id, {}), kind: 'skill', ...stats };
+  return { ...row(id, {}), kind: 'skill', fit: 'overlaps', ...stats };
 }
 
 const rows = [

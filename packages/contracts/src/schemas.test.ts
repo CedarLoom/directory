@@ -660,3 +660,46 @@ it('carries category and the later agents on the skill and plugin rows of index 
     indexFile.safeParse({ schemaVersion: 5, items: [{ ...pluginRow, ...later }] }).success,
   ]).toEqual([false, false, true]);
 });
+
+describe('exclusions keyCheck', () => {
+  const validateExclusions = new Ajv2020({ strict: false }).compile(z.toJSONSchema(exclusionsFile));
+  const hash = exclusionsFixture.hashes[0];
+
+  it.each([
+    ['empty without keyCheck', { schemaVersion: 2, hashes: [] }, true],
+    ['empty with keyCheck', { schemaVersion: 2, keyCheck: exclusionsFixture.keyCheck, hashes: [] }, true],
+    ['entries with keyCheck', exclusionsFixture, true],
+    ['entries without keyCheck', { schemaVersion: 2, hashes: [hash] }, false],
+  ])('zod and the JSON Schema agree on %s', (_name, file, accepted) =>
+    expect([exclusionsFile.safeParse(file).success, validateExclusions(file)]).toEqual([accepted, accepted]),
+  );
+});
+
+describe('index fitReason', () => {
+  const validateIndex = new Ajv2020({ strict: false }).compile(z.toJSONSchema(indexFile));
+  const pluginRow = indexFixture.items.find((item) => item.kind === 'plugin');
+  const reason = 'Reviews diffs alongside CedarLoom.';
+
+  it.each([
+    ['v3 assessed with reason', 3, { ...pluginRow, fit: 'complements', fitReason: reason }, true],
+    ['v3 not-assessed without reason', 3, { ...pluginRow, fit: 'not-assessed' }, true],
+    ['v3 not-assessed with reason', 3, { ...pluginRow, fit: 'not-assessed', fitReason: reason }, false],
+    [
+      'v4 not-assessed with reason',
+      4,
+      { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed', fitReason: reason },
+      false,
+    ],
+    ['v5 not-assessed without reason', 5, { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed' }, true],
+    [
+      'v5 not-assessed with reason',
+      5,
+      { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed', fitReason: reason },
+      false,
+    ],
+    ['v5 assessed with reason', 5, { ...pluginRow, agents: ['claude-code'], fit: 'overlaps', fitReason: reason }, true],
+  ])('zod and the JSON Schema agree on %s', (_name, schemaVersion, item, accepted) => {
+    const file = { schemaVersion, items: [item] };
+    expect([indexFile.safeParse(file).success, validateIndex(file)]).toEqual([accepted, accepted]);
+  });
+});

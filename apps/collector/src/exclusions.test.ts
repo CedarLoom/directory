@@ -81,7 +81,7 @@ it('refuses exclusions without a keyCheck', () => {
     schemaVersion: 2,
     hashes: ['46659e715f4762d840a82ccbd601b7f7abf95818cdb3c0d27bd6b9d5dad974c3'],
   });
-  expect(() => parseExclusions(text, key)).toThrow(/no keyCheck/);
+  expect(() => parseExclusions(text, key)).toThrow(/keyCheck/);
 });
 
 it('reads an exclusions file without entries without a key', () =>

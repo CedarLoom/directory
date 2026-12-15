@@ -17,6 +17,36 @@ it('reads a plain value that starts on the next line and a block scalar with an 
   expect(Object.fromEntries(fields)).toEqual({ description: 'Reviews a diff.', summary: 'Lints.' });
 });
 
+it('drops a trailing comment after a quoted value while keeping hashes and escaped quotes inside it', () => {
+  const { fields } = readFrontmatter(
+    [
+      '---',
+      'name: "pdf-tools" # note',
+      "alias: 'pdf-tools'\t# tab note",
+      'description: "Works with C# and #1 tools" # trailing note',
+      'escaped: "Says \\"hi\\" # inside" # note',
+      "single: 'It''s #1' # note",
+      'backslash: "Ends with \\\\" # note',
+      'empty: "" # none',
+      'unclosed: "open # kept',
+      'attached: "pdf-tools"#kept',
+      '---',
+      'Body',
+    ].join('\n'),
+  );
+  expect(Object.fromEntries(fields)).toEqual({
+    name: 'pdf-tools',
+    alias: 'pdf-tools',
+    description: 'Works with C# and #1 tools',
+    escaped: 'Says \\"hi\\" # inside',
+    single: "It''s #1",
+    backslash: 'Ends with \\\\',
+    empty: '',
+    unclosed: '"open # kept',
+    attached: '"pdf-tools"#kept',
+  });
+});
+
 it.each([
   // 11 + 24 characters: 9 tokens.
   [

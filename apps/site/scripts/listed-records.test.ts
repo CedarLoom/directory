@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import type { Row } from '../src/data-types.ts';
 import { skillInstalls } from './listed-records.ts';
 
-const base: Omit<Extract<Row, { kind: 'plugin' }>, 'id' | 'kind'> = {
+const base = {
   name: 'alpha',
   licenseClass: 'permissive',
   fit: 'overlaps',
@@ -10,7 +10,7 @@ const base: Omit<Extract<Row, { kind: 'plugin' }>, 'id' | 'kind'> = {
   archived: false,
   flagCount: 0,
   tags: [],
-};
+} satisfies Omit<Extract<Row, { kind: 'plugin' }>, 'id' | 'kind'>;
 
 it('keys skills.sh metrics by skill/<id>, skips unmatched skills, and never emits plugin keys even on shared ids', () => {
   const sharedId = 'gh.example-org.shared';
