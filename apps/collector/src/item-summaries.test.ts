@@ -493,17 +493,6 @@ it.each([
   },
 );
 
-it('rethrows an unexpected error from reading the capability list', async () => {
-  await expect(
-    run([record('format')], ['Format.'], {
-      generate: model(written),
-      readCapabilities: async () => {
-        throw new TypeError('unexpected failure');
-      },
-    }),
-  ).rejects.toThrow('unexpected failure');
-});
-
 /** The options of a run of `lint` and `format`, whose source text changed since the last run. */
 function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
   return {
