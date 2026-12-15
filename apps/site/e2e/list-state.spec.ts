@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { type Browser, expect, type Page, test } from '@playwright/test';
 import { hydrated } from './site-pages.ts';
 
 async function openList(page: Page, url = '/plugin/'): Promise<void> {
@@ -9,6 +9,14 @@ async function openList(page: Page, url = '/plugin/'): Promise<void> {
 async function reload(page: Page): Promise<void> {
   await page.reload();
   await hydrated(page);
+}
+
+/** The list at a URL in a new page, showing the one item of four that the URL's filters keep. */
+async function openCopiedOneOfFour(browser: Browser, url: string): Promise<Page> {
+  const copied = await browser.newPage();
+  await openList(copied, url);
+  await expect(copied.getByRole('status')).toHaveText('1 of 4 items');
+  return copied;
 }
 
 function sortSelect(page: Page) {
@@ -95,8 +103,8 @@ test('a tag from the address that no item has opens the filters with their count
   page,
 }) => {
   await openList(page, '/plugin/?tag=gone');
-  await expect(page.getByLabel('Category tag')).toBeVisible();
-  await expect(page.getByLabel('Category tag')).toHaveValue('gone');
+  await expect(page.getByLabel('Tag', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Tag', { exact: true })).toHaveValue('gone');
   await expect(page.locator('summary', { hasText: 'Filters' })).toContainText('1 active');
   await expect(page.getByRole('status')).toHaveText('0 of 3 items');
   await page.getByRole('button', { name: 'Clear filters' }).click();
@@ -160,9 +168,7 @@ test('the Skills board switcher filters All time, Trending and Hot, persists acr
   await expect(boards.getByRole('button', { name: 'Hot', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(sortSelect(page)).toHaveValue('hotRank.asc');
 
-  const copied = await browser.newPage();
-  await openList(copied, page.url());
-  await expect(copied.getByRole('status')).toHaveText('1 of 4 items');
+  const copied = await openCopiedOneOfFour(browser, page.url());
   await expect(
     copied.getByRole('group', { name: 'Skill lists' }).getByRole('button', { name: 'Hot', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
@@ -192,4 +198,18 @@ test('pressed skill board button stays visually distinct from unpressed buttons 
   }));
   expect(pressed.borderWidth).not.toBe(unpressed.borderWidth);
   expect(pressed.fontWeight).not.toBe(unpressed.fontWeight);
+});
+
+test('a category chosen with its count goes into the URL and comes back from it', async ({ page, browser }) => {
+  await openList(page, '/skill/');
+  await page.getByText('Filters', { exact: true }).click();
+  const category = page.getByRole('group', { name: 'Category' });
+  await expect(category.getByRole('checkbox')).toHaveCount(2);
+  await category.getByLabel('Code quality (1)').check();
+  await expect(page.getByRole('status')).toHaveText('1 of 4 items');
+  await expect.poll(() => new URL(page.url()).searchParams.get('category')).toBe('["code-quality"]');
+
+  const copied = await openCopiedOneOfFour(browser, page.url());
+  await expect(copied.getByRole('group', { name: 'Category' }).getByLabel('Code quality (1)')).toBeChecked();
+  await copied.close();
 });

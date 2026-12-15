@@ -2,6 +2,7 @@ import type { HighStakesTopic } from '@directory/scoring/high-stakes';
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type {
+  Category,
   CodeUse,
   Flag,
   InstructionType,
@@ -82,6 +83,15 @@ export const maintenanceLabels = {
   archived: msg({ id: 'maintenance.archived', message: 'Archived' }),
   unknown: msg({ id: 'maintenance.unknown', message: 'Not known' }),
 } satisfies Record<Maintenance, MessageDescriptor>;
+
+export const categoryLabels = {
+  workflow: msg({ id: 'category.workflow', message: 'Workflow and orchestration' }),
+  'memory-notes': msg({ id: 'category.memory-notes', message: 'Memory and notes' }),
+  'accounts-usage': msg({ id: 'category.accounts-usage', message: 'Accounts and usage' }),
+  'code-quality': msg({ id: 'category.code-quality', message: 'Code quality' }),
+  'release-ci': msg({ id: 'category.release-ci', message: 'Release and CI' }),
+  'domain-tools': msg({ id: 'category.domain-tools', message: 'Domain tools' }),
+} satisfies Record<Category, MessageDescriptor>;
 
 export const codeUseLabels = {
   'no-code-found': msg({ id: 'codeUse.no-code-found', message: 'No code found' }),
