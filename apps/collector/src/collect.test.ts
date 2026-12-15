@@ -2914,7 +2914,7 @@ it('writes signals.installs from the skill repository page of skills.sh and keep
   ]);
 });
 
-it('writes skills.sh metrics to index v5 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+it('writes skills.sh metrics to index v6 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
   world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
   const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
@@ -2922,7 +2922,7 @@ it('writes skills.sh metrics to index v5 and slices without churning skill recor
   const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
   const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
   const skillRow =
-    index.schemaVersion === 5
+    index.schemaVersion === 6
       ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
       : undefined;
   const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
@@ -2950,7 +2950,7 @@ it('writes skills.sh metrics to index v5 and slices without churning skill recor
     metaVersion: meta.schemaVersion,
     metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
   }).toEqual({
-    schemaVersion: 5,
+    schemaVersion: 6,
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,

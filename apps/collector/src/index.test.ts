@@ -66,6 +66,17 @@ it('refuses a key other than the one of the entries in the file', async () => {
   expect(stderr).toMatch(/does not match the keyCheck/);
 });
 
+it('exits 65 on a v3 exclusions file with entries and no keyCheck before checking the key', async () => {
+  const exclusions = {
+    schemaVersion: 3,
+    hashes: ['4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537'],
+  };
+  const { status, stdout, stderr } = await hashExclusion('gh.example-org.other', {}, exclusions);
+  expect(status).toBe(65);
+  expect(stdout).toBe('');
+  expect(stderr).toMatch(/keyCheck/);
+});
+
 it('refuses a SUMMARY_MODEL that names no Claude model', () => {
   const { status, stdout, stderr } = spawnSync(process.execPath, [index, 'collect', '--dry-run'], {
     env: { GITHUB_TOKEN: 'test-token', SUMMARY_MODEL: 'gpt-5' },

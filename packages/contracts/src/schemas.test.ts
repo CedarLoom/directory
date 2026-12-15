@@ -5,6 +5,7 @@ import auditFixture from '../fixtures/audit.json' with { type: 'json' };
 import auditRunFixture from '../fixtures/audit-run.json' with { type: 'json' };
 import committedCategories from '../../../curation/categories.json' with { type: 'json' };
 import committedCorrections from '../../../curation/corrections.json' with { type: 'json' };
+import committedExclusions from '../../../curation/exclusions.json' with { type: 'json' };
 import correctionsFixture from '../fixtures/corrections.json' with { type: 'json' };
 import departuresFixture from '../fixtures/departures.json' with { type: 'json' };
 import exclusionsFixture from '../fixtures/exclusions.json' with { type: 'json' };
@@ -73,6 +74,13 @@ it('refuses a batch id in an audit run record, as the record goes public', () =>
 // Only `publish`, the last step of a refresh, reads it, so a pull request finds an invalid entry here.
 it('accepts the committed corrections file', () =>
   expect(correctionsFile.safeParse(committedCorrections).error).toBeUndefined());
+
+it('accepts the committed exclusions file and requires keyCheck when entries are added', () =>
+  expect([
+    exclusionsFile.safeParse(committedExclusions).success,
+    exclusionsFile.safeParse({ ...without(committedExclusions, 'keyCheck'), hashes: [exclusionsFixture.hashes[0]] })
+      .success,
+  ]).toEqual([true, false]));
 
 describe.each(records)('%s record', (_kind, schema, fixture) => {
   it('refuses a free-text field', () =>
@@ -666,10 +674,11 @@ describe('exclusions keyCheck', () => {
   const hash = exclusionsFixture.hashes[0];
 
   it.each([
-    ['empty without keyCheck', { schemaVersion: 2, hashes: [] }, true],
-    ['empty with keyCheck', { schemaVersion: 2, keyCheck: exclusionsFixture.keyCheck, hashes: [] }, true],
-    ['entries with keyCheck', exclusionsFixture, true],
-    ['entries without keyCheck', { schemaVersion: 2, hashes: [hash] }, false],
+    ['v2 entries without keyCheck', { schemaVersion: 2, hashes: [hash] }, true],
+    ['v3 empty without keyCheck', { schemaVersion: 3, hashes: [] }, true],
+    ['v3 empty with keyCheck', { schemaVersion: 3, keyCheck: exclusionsFixture.keyCheck, hashes: [] }, true],
+    ['v3 entries with keyCheck', { ...exclusionsFixture, schemaVersion: 3 }, true],
+    ['v3 entries without keyCheck', { schemaVersion: 3, hashes: [hash] }, false],
   ])('zod and the JSON Schema agree on %s', (_name, file, accepted) =>
     expect([exclusionsFile.safeParse(file).success, validateExclusions(file)]).toEqual([accepted, accepted]),
   );
@@ -681,23 +690,27 @@ describe('index fitReason', () => {
   const reason = 'Reviews diffs alongside CedarLoom.';
 
   it.each([
-    ['v3 assessed with reason', 3, { ...pluginRow, fit: 'complements', fitReason: reason }, true],
-    ['v3 not-assessed without reason', 3, { ...pluginRow, fit: 'not-assessed' }, true],
-    ['v3 not-assessed with reason', 3, { ...pluginRow, fit: 'not-assessed', fitReason: reason }, false],
+    ['v3 not-assessed with reason', 3, { ...pluginRow, fit: 'not-assessed', fitReason: reason }, true],
     [
       'v4 not-assessed with reason',
       4,
       { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed', fitReason: reason },
-      false,
+      true,
     ],
-    ['v5 not-assessed without reason', 5, { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed' }, true],
     [
       'v5 not-assessed with reason',
       5,
       { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed', fitReason: reason },
+      true,
+    ],
+    ['v6 not-assessed without reason', 6, { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed' }, true],
+    [
+      'v6 not-assessed with reason',
+      6,
+      { ...pluginRow, agents: ['claude-code'], fit: 'not-assessed', fitReason: reason },
       false,
     ],
-    ['v5 assessed with reason', 5, { ...pluginRow, agents: ['claude-code'], fit: 'overlaps', fitReason: reason }, true],
+    ['v6 assessed with reason', 6, { ...pluginRow, agents: ['claude-code'], fit: 'overlaps', fitReason: reason }, true],
   ])('zod and the JSON Schema agree on %s', (_name, schemaVersion, item, accepted) => {
     const file = { schemaVersion, items: [item] };
     expect([indexFile.safeParse(file).success, validateIndex(file)]).toEqual([accepted, accepted]);

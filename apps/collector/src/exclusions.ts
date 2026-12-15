@@ -15,7 +15,7 @@ const keyCheckText = 'exclusions';
 // The keyCheck is public, so a shorter key could be guessed offline and every hash matched to an earlier published id.
 const minimumKeyBytes = 32;
 
-/** A missing, short or wrong exclusions key. */
+/** A missing, short or wrong exclusions key, or a v2 file without the keyCheck to test it against. */
 export class ExclusionsKeyError extends Error {}
 
 /** The HMAC-SHA-256 under the key, as lowercase hex; refuses a missing or short key. */
@@ -43,6 +43,11 @@ export function parseExclusions(text: string, key: string): Exclusions {
     throw new ExclusionsKeyError(`exclusions: the file holds entries; set ${exclusionsKeyVariable} to their key`);
   }
   const hash = keyedHash(key);
+  if (file.keyCheck === undefined) {
+    throw new ExclusionsKeyError(
+      `exclusions: the file holds entries but no keyCheck; add the keyCheck that the hash-exclusion command printed with the hashes under ${exclusionsKeyVariable}`,
+    );
+  }
   if (file.keyCheck !== hash(keyCheckText)) {
     throw new ExclusionsKeyError(`exclusions: ${exclusionsKeyVariable} does not match the keyCheck of the file`);
   }
