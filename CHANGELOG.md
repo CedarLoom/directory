@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.1](https://github.com/CedarLoom/directory/compare/v0.15.0...v0.15.1) (2026-12-15)
+
+
+### Bug fixes
+
+* **collector:** end only the summary step on capability-list errors and cap score histories separately ([#364](https://github.com/CedarLoom/directory/issues/364)) ([ea82489](https://github.com/CedarLoom/directory/commit/ea82489681cfddec04ad4e8266656baf8d0f3719))
+
 ## [0.15.0](https://github.com/CedarLoom/directory/compare/v0.14.0...v0.15.0) (2026-12-15)
 
 
