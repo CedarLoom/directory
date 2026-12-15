@@ -277,8 +277,11 @@ function PluginOnlyHosts() {
       </List.Item>
       <List.Item>
         <Trans id="method.worksIn.orca">
-          Orca: a plugin whose folder holds orca-plugin.json, the manifest of an Orca plugin. No rubric reads that
-          manifest yet, so a plugin that only Orca runs has no score.
+          Orca: a plugin whose folder holds orca-plugin.json, the manifest of an Orca plugin (
+          <ExternalLink href="https://github.com/stablyai/orca/blob/main/docs/reference/plugin-manifest.md">
+            Orca manifest reference
+          </ExternalLink>
+          ).
         </Trans>
       </List.Item>
     </>
@@ -415,10 +418,9 @@ function OwnInterest() {
           <Trans id="method.ownInterest.ownItems">
             The items of CedarLoom's own repositories, cedarloom, second-brain and the Orca plugins orca-cedarloom,
             orca-cswap and orca-ponytail, are included regardless of rank, in addition to the items each kind keeps, so
-            they take no place from any other item. They are scored with the same rubric as every other item, but for a
-            plugin that only Orca runs, which no rubric scores yet; no score is set by hand, and the list and the item
-            pages mark them as from the makers of this Directory. The front page shows the makers' plugin in a card of
-            its own beside the intro, apart from the ranked tiles.
+            they take no place from any other item. They are scored with the same rubric as every other item; no score
+            is set by hand, and the list and the item pages mark them as from the makers of this Directory. The front
+            page shows the makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
           </Trans>
         </List.Item>
       </List>
@@ -728,7 +730,7 @@ function FileLabels() {
   );
 }
 
-/** What the reception, item-age and content signals of the skill and plugin rubrics count. */
+/** What the reception, item-age and content signals of the skill and plugin rubrics count, and how an Orca plugin is measured. */
 function ContentSignals() {
   return (
     <>
@@ -759,6 +761,17 @@ function ContentSignals() {
           files or a failed read, gets neither share. Progressive disclosure counts links to files the skill folder's
           listing holds, two levels deep. The patterns read English and four Chinese phrases, so a description in
           another language misses when to use.
+        </Trans>
+      </Text>
+      <Text>
+        <Trans id="method.orcaSignals">
+          A plugin that only Orca runs is scored with the plugin rubric from its orca-plugin.json. Manifest fields count
+          name, version, description, license and engines.orca, full at 5; a valid name reads its id, lowercase
+          kebab-case of at most 64 characters; its version counts as a release, and its license as the manifest's. It
+          ships no skill, agent or command files that an agent lists, so always-on components and listing tokens are 0
+          and earn their points once the manifest contributes an entry or names a worker, and its README counts at half
+          a share. Its capabilities and execution profile earn no points: Orca asks the user to grant each capability
+          and refuses any contribution beyond the profile.
         </Trans>
       </Text>
     </>

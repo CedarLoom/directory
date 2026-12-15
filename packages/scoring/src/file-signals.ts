@@ -86,3 +86,32 @@ export function pluginFileSignals(manifest: ManifestFields, fallbackName: string
     nameValid: validName(typeof manifest.name === 'string' ? manifest.name : fallbackName),
   };
 }
+
+/** The keys of orca-plugin.json the file signals read (https://github.com/stablyai/orca/blob/main/docs/reference/plugin-manifest.md). */
+interface OrcaManifestFields {
+  id?: unknown;
+  name?: unknown;
+  version?: unknown;
+  description?: unknown;
+  license?: unknown;
+  engines?: unknown;
+}
+
+const orcaEngines = z.object({ orca: z.string().regex(/^>=\d+\.\d+\.\d+$/) });
+
+/**
+ * The signals orca-plugin.json decides on its own: `manifestFields` counts name, version, description, license and
+ * `engines.orca`, each given with a value, and `nameValid` reads the id, which Orca installs the plugin by.
+ */
+export function orcaFileSignals(manifest: OrcaManifestFields) {
+  return {
+    manifestFields: [
+      filled(manifest.name),
+      versionLabel.safeParse(manifest.version).success,
+      filled(manifest.description),
+      typeof manifest.license === 'string' && isLicenseValue(manifest.license),
+      orcaEngines.safeParse(manifest.engines).success,
+    ].filter(Boolean).length,
+    nameValid: validName(typeof manifest.id === 'string' ? manifest.id : undefined),
+  };
+}

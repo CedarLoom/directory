@@ -130,6 +130,8 @@ export interface PluginFacts {
   };
   /** The mod modules the hooks configurations list. */
   modules: number;
+  /** Whether orca-plugin.json of a plugin only Orca runs contributes an entry or names a worker. */
+  orca?: { contributes: boolean } | undefined;
   /** The plugin holds theme or workflow files, which the counts leave out. */
   themesOrWorkflows: boolean;
   /** A workflow location holds a `.js` file, which Claude Code runs as code. */
@@ -177,7 +179,7 @@ function componentOf(path: string, format: InstructionFile['format']): Component
 }
 
 /** The shares of described and exemplified component files, none while a file went unread, as it could lower either. */
-function componentSharesOf({ instructions, readme }: PluginFacts) {
+function componentSharesOf({ instructions, readme }: Pick<PluginFacts, 'instructions' | 'readme'>) {
   return instructions.complete
     ? componentShares(componentTexts(instructions.files), readme)
     : { componentWhenShare: 0, componentExampleShare: 0 };
@@ -202,25 +204,36 @@ function holdsComponents({ components, themesOrWorkflows, modules }: PluginFacts
   );
 }
 
+/**
+ * The signals of what an agent lists for the plugin. No agent lists the files of a plugin only Orca runs, so none of
+ * them count and only its manifest's contributions make it hold components.
+ */
+function listingSignals(facts: PluginFacts) {
+  const { orca, components } = facts;
+  const listed = orca === undefined ? facts.instructions : { files: [], complete: true };
+  const hasComponents = orca === undefined ? holdsComponents(facts) : orca.contributes;
+  return {
+    // Measured only from every instruction file of a plugin with components, as an unread file could change either.
+    instructionsRead: listed.complete && hasComponents,
+    listingTokens: pluginListingTokens(listed.files),
+    alwaysOnComponents: orca === undefined ? components.skills + components.agents + components.commands : 0,
+    hasComponents,
+    ...componentSharesOf({ instructions: listed, readme: facts.readme }),
+  };
+}
+
 export function pluginAssessment(facts: PluginFacts, fileSignals: ReturnType<typeof pluginFileSignals>): Assessment {
   const { components, hooks } = facts;
   const { http = 0, sse = 0 } = components.mcpServersByTransport;
-  const { files } = facts.instructions;
-  const hasComponents = holdsComponents(facts);
   return {
     signals: {
       ...fileSignals,
       noRootClaudeMd: !facts.rootClaudeMd,
-      // Measured only from every instruction file of a plugin with components, as an unread file could change either.
-      instructionsRead: facts.instructions.complete && hasComponents,
-      noDatedModels: !files.some(({ text }) => namesDatedModel(text)),
-      listingTokens: pluginListingTokens(files),
-      alwaysOnComponents: components.skills + components.agents + components.commands,
-      hasComponents,
+      noDatedModels: !facts.instructions.files.some(({ text }) => namesDatedModel(text)),
+      ...listingSignals(facts),
       hasEvals: facts.hasEvals,
       listedOfficialMarketplace: listedOfficially(facts.listedIn),
       ...readmeSignals(facts.readme),
-      ...componentSharesOf(facts),
     },
     flags: raised([
       ...hookFlags(hooks),

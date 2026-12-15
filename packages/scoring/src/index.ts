@@ -1,7 +1,7 @@
 export { componentShares, type ComponentText, readmeSignals } from './content-signals.ts';
 export { namesDatedModel } from './dated-models.ts';
 export { fencedBlocks, fencedLines } from './fenced-lines.ts';
-export { pickingText, pluginFileSignals, skillFileSignals } from './file-signals.ts';
+export { orcaFileSignals, pickingText, pluginFileSignals, skillFileSignals } from './file-signals.ts';
 export {
   bodyLines,
   type Frontmatter,

@@ -11,7 +11,7 @@
 [![CI](https://github.com/CedarLoom/directory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CedarLoom/directory/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](REUSE.toml)
 
-The CedarLoom Directory helps you find skills and plugins for coding agents: [Claude Code](https://code.claude.com/docs/en/overview), Codex, Antigravity, OpenCode, Copilot CLI and Orca. Each item links to its source and has a score from 0 to 100, built from facts such as how recently it was updated, its license and risky patterns in its files; a plugin that only Orca runs has none yet.
+The CedarLoom Directory helps you find skills and plugins for coding agents: [Claude Code](https://code.claude.com/docs/en/overview), Codex, Antigravity, OpenCode, Copilot CLI and Orca. Each item links to its source and has a score from 0 to 100, built from facts such as how recently it was updated, its license and risky patterns in its files.
 
 ## Start here
 

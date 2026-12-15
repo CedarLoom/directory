@@ -1,7 +1,7 @@
 import { rubricFile } from '@directory/contracts';
 import { expect, it } from 'vitest';
 import skillRubric from '../../../rubrics/skill/4.1.0.json' with { type: 'json' };
-import { pluginFileSignals, skillFileSignals } from './file-signals.ts';
+import { orcaFileSignals, pluginFileSignals, skillFileSignals } from './file-signals.ts';
 import { signalParts } from './score.ts';
 
 // 24 characters 25 times: a 600-character description, so the listing holds 611 characters, 153 tokens.
@@ -63,6 +63,24 @@ it('counts only manifest fields that hold a value', () => {
     manifestFields({ description: '', author: {}, homepage: null, license: '' }),
     manifestFields({ version: '1.0.0', description: 'Lints.', author: { name: 'Ada' }, homepage: 'x', license: 'MIT' }),
   ]).toEqual([0, 5]);
+});
+
+it('counts the filled fields of orca-plugin.json and reads its id as the name', () => {
+  const full = {
+    id: 'cswap',
+    name: 'cswap',
+    version: '0.5.2',
+    description: 'Shows the active account.',
+    license: 'MIT',
+    engines: { orca: '>=1.4.248' },
+  };
+  expect([
+    orcaFileSignals(full),
+    orcaFileSignals({ id: 'Cswap', name: '', version: 'v 1', license: 'NOASSERTION', engines: { orca: '^1.4.0' } }),
+  ]).toEqual([
+    { manifestFields: 5, nameValid: true },
+    { manifestFields: 0, nameValid: false },
+  ]);
 });
 
 it('counts a license field that is blank, NOASSERTION or withholds the license as not filled', () => {

@@ -2369,7 +2369,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
     schemaVersions: { marketplace: 2, plugin: 13, skill: 18 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '5.3.0', skill: '5.3.0' },
+    rubricVersions: { marketplace: '1.1.0', plugin: '5.4.0', skill: '5.3.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },
@@ -2393,6 +2393,15 @@ it('changes only meta.json on a second run on the same run date without upstream
     corrections: [],
   });
   expect({ changed: [...files.keys()], removed }).toEqual({ changed: ['meta.json'], removed: [] });
+});
+
+const orcaManifest = (id: string) => ({
+  id,
+  name: id,
+  version: '1.0.0',
+  license: 'MIT',
+  engines: { orca: '>=1.4.248' },
+  contributes: { panels: [{ id, title: id, entry: 'panel.js' }] },
 });
 
 /**
@@ -2436,8 +2445,16 @@ function makersWorld(stars: number) {
       'skills/ask/SKILL.md': skill('ask'),
     },
   });
-  for (const repo of ['orca-cedarloom', 'orca-cswap', 'orca-ponytail'])
-    world.set(`CedarLoom/${repo}`, { stars, files: { 'orca-plugin.json': JSON.stringify({ id: repo }) } });
+  for (const repo of ['orca-cedarloom', 'orca-cswap'])
+    world.set(`CedarLoom/${repo}`, { stars, files: { 'orca-plugin.json': JSON.stringify(orcaManifest(repo)) } });
+  world.set('CedarLoom/orca-ponytail', {
+    stars,
+    files: {
+      // A blank worker name names no worker, and no agent lists the command file of a plugin only Orca runs.
+      'orca-plugin.json': JSON.stringify({ ...orcaManifest('orca-ponytail'), main: ' ', contributes: {} }),
+      'commands/run.md': '---\ndescription: Runs the ponytail ledger.\n---\nRun it.\n',
+    },
+  });
   return world;
 }
 
@@ -2467,7 +2484,7 @@ it("lists every item of the makers' repositories outside the places of each kind
   expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(19);
 });
 
-it("lists the makers' Orca plugins by their repositories, unpinned, with Orca as their agent and no score or history", async () => {
+it("lists the makers' Orca plugins by their repositories, unpinned, with Orca as their agent, scored and with a history", async () => {
   const { files } = await makersRun(makersWorld(1));
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
   const record = z.object({
@@ -2489,13 +2506,50 @@ it("lists the makers' Orca plugins by their repositories, unpinned, with Orca as
       };
     }),
   ).toEqual([
-    { agents: ['orca'], source: ['github', 'none'], scored: false, row: false, history: false },
+    { agents: ['orca'], source: ['github', 'none'], scored: true, row: true, history: true },
     {
       agents: ['claude-code', 'copilot-cli'],
       source: ['path', 'marketplace-commit'],
       scored: true,
       row: true,
       history: true,
+    },
+  ]);
+});
+
+it('scores an Orca plugin by orca-plugin.json: its fields, its id and no agent listing once it contributes', async () => {
+  const { files } = await makersRun(makersWorld(1));
+  const record = z.object({
+    version: z.string(),
+    score: z.object({
+      parts: z.array(z.object({ signal: z.string(), points: z.number(), closedGate: z.string().optional() })),
+    }),
+  });
+  const read = new Set(['manifestFields', 'nameValid', 'release', 'alwaysOnComponents', 'listingTokens']);
+  const parts = (repo: string) => {
+    const { version, score } = record.parse(JSON.parse(files.get(`records/plugin/gh.cedarloom.${repo}.json`) ?? ''));
+    return { version, parts: score.parts.filter(({ signal }) => read.has(signal)) };
+  };
+  expect([parts('orca-cswap'), parts('orca-ponytail')]).toEqual([
+    {
+      version: '1.0.0',
+      parts: [
+        { signal: 'release', points: 3 },
+        { signal: 'manifestFields', points: 3.2 },
+        { signal: 'nameValid', points: 2 },
+        { signal: 'alwaysOnComponents', points: 7 },
+        { signal: 'listingTokens', points: 3 },
+      ],
+    },
+    {
+      version: '1.0.0',
+      parts: [
+        { signal: 'release', points: 3 },
+        { signal: 'manifestFields', points: 3.2 },
+        { signal: 'nameValid', points: 2 },
+        { signal: 'alwaysOnComponents', points: 0, closedGate: 'hasComponents' },
+        { signal: 'listingTokens', points: 0, closedGate: 'instructionsRead' },
+      ],
     },
   ]);
 });

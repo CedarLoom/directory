@@ -30,6 +30,7 @@ import plugin500 from '../../../rubrics/plugin/5.0.0.json' with { type: 'json' }
 import plugin510 from '../../../rubrics/plugin/5.1.0.json' with { type: 'json' };
 import plugin520 from '../../../rubrics/plugin/5.2.0.json' with { type: 'json' };
 import plugin530 from '../../../rubrics/plugin/5.3.0.json' with { type: 'json' };
+import plugin540 from '../../../rubrics/plugin/5.4.0.json' with { type: 'json' };
 import skill from '../../../rubrics/skill/1.0.0.json' with { type: 'json' };
 import skill110 from '../../../rubrics/skill/1.1.0.json' with { type: 'json' };
 import skill200 from '../../../rubrics/skill/2.0.0.json' with { type: 'json' };
@@ -99,6 +100,7 @@ const released = lockedRubrics(
     'plugin/5.1.0.json': plugin510,
     'plugin/5.2.0.json': plugin520,
     'plugin/5.3.0.json': plugin530,
+    'plugin/5.4.0.json': plugin540,
     'skill/1.0.0.json': skill,
     'skill/1.1.0.json': skill110,
     'skill/2.0.0.json': skill200,
