@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "categories": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 200,
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "workflow",
+          "memory-notes",
+          "accounts-usage",
+          "code-quality",
+          "release-ci",
+          "domain-tools"
+        ]
+      },
+      "description": "The category of each item id, container id or repository id `gh.<owner>.<repo>`."
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "categories"
+  ],
+  "additionalProperties": false
+}

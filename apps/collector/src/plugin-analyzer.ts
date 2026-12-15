@@ -564,14 +564,20 @@ const antigravityFolder = '.antigravity-plugin';
 
 /**
  * The agents that take the plugin: Claude Code where a Claude Code marketplace lists it or it holds Claude Code's
- * plugin.json, the others by their manifests.
+ * plugin.json, the others by their manifests; Copilot CLI reads Claude Code's and the root plugin.json too.
  */
-function pluginAgents(claudeListed: boolean, files: ManifestFiles, reads: ComponentReads) {
+function pluginAgents(claudeListed: boolean, files: Inspection['files'], reads: ComponentReads) {
   const codex = files.codexManifest !== undefined || portableOf(files) !== undefined;
+  const copilot = [files.manifest, files.portableManifest, files.copilotManifest, files.copilotDotManifest].some(
+    (file) => readable(file) !== undefined,
+  );
+  const orca = jsonText.pipe(z.looseObject({})).safeParse(files.orcaManifest).success;
   return [
     ...(claudeListed || files.manifest !== undefined ? ['claude-code' as const] : []),
     ...(codex ? ['codex' as const] : []),
     ...((reads.files.get(antigravityFolder)?.includes('plugin.json') ?? false) ? ['antigravity' as const] : []),
+    ...(copilot ? ['copilot-cli' as const] : []),
+    ...(orca ? ['orca' as const] : []),
   ];
 }
 

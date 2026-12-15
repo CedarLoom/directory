@@ -16,9 +16,10 @@
         9,
         10,
         11,
-        12
+        12,
+        13
       ],
-      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; 12 adds the flags `missing-file`, `unknown-tool`, `duplicate-instruction` and `retired-model`; the collector writes 12."
+      "description": "2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; 12 adds the flags `missing-file`, `unknown-tool`, `duplicate-instruction` and `retired-model`; 13 adds `category` and the agents `copilot-cli` and `orca`; the collector writes 13."
     },
     "id": {
       "type": "string",
@@ -1011,7 +1012,7 @@
       "additionalProperties": false
     },
     "agents": {
-      "description": "The coding agents the item works in, in the order of the list of values, by its files without installing or running it: `claude-code` where a Claude Code marketplace lists the plugin or its folder holds `.claude-plugin/plugin.json`; `codex` where its folder holds `.codex-plugin/plugin.json` or a root `plugin.json` whose `$schema` is the Agent Plugins schema (https://developers.openai.com/codex/plugins/build/); `antigravity` where it holds `.antigravity-plugin/plugin.json` (https://antigravity.google/docs/build-plugins/). An agent left out may still run the plugin. Present from schemaVersion 9 on.",
+      "description": "The coding agents the item works in, in the order of the list of values, by its files without installing or running it: `claude-code` where a Claude Code marketplace lists the plugin or its folder holds `.claude-plugin/plugin.json`; `codex` where its folder holds `.codex-plugin/plugin.json` or a root `plugin.json` whose `$schema` is the Agent Plugins schema (https://developers.openai.com/codex/plugins/build/); `antigravity` where it holds `.antigravity-plugin/plugin.json` (https://antigravity.google/docs/build-plugins/); `copilot-cli` where it holds `.plugin/plugin.json`, `plugin.json`, `.github/plugin/plugin.json` or `.claude-plugin/plugin.json`, the manifests Copilot CLI reads (https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference); `orca` where it holds `orca-plugin.json`, the manifest of an Orca plugin. An agent left out may still run the plugin. Present from schemaVersion 9 on.",
       "type": "array",
       "items": {
         "type": "string",
@@ -1019,9 +1020,23 @@
           "claude-code",
           "codex",
           "antigravity",
-          "opencode"
+          "opencode",
+          "copilot-cli",
+          "orca"
         ]
       }
+    },
+    "category": {
+      "description": "The area the item serves, from `curation/categories.json` by the item's id, else its container's, else its repository's; absent where the file names none of them. Present from schemaVersion 13 on.",
+      "type": "string",
+      "enum": [
+        "workflow",
+        "memory-notes",
+        "accounts-usage",
+        "code-quality",
+        "release-ci",
+        "domain-tools"
+      ]
     },
     "codexSupport": {
       "description": "Before schemaVersion 9: the plugin folder holds `.codex-plugin/plugin.json`, the Codex compatibility manifest; false means only that this was not shown.",

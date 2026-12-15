@@ -260,6 +260,29 @@ function ContentFacts() {
 }
 
 /** The rule by which each coding agent is named under Works in, with the agent's docs. */
+/** The hosts the Directory reads plugins alone for. */
+function PluginOnlyHosts() {
+  return (
+    <>
+      <List.Item>
+        <Trans id="method.worksIn.copilotCli">
+          Copilot CLI: a plugin whose folder holds .plugin/plugin.json, plugin.json, .github/plugin/plugin.json or
+          .claude-plugin/plugin.json, the manifests Copilot CLI reads (
+          <ExternalLink href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference">
+            Copilot CLI docs
+          </ExternalLink>
+          ). Skills are not read for Copilot CLI.
+        </Trans>
+      </List.Item>
+      <List.Item>
+        <Trans id="method.worksIn.orca">
+          Orca: a plugin whose folder holds orca-plugin.json, the manifest of an Orca plugin.
+        </Trans>
+      </List.Item>
+    </>
+  );
+}
+
 function WorksIn() {
   return (
     <>
@@ -298,6 +321,7 @@ function WorksIn() {
             not read for OpenCode.
           </Trans>
         </List.Item>
+        <PluginOnlyHosts />
       </List>
     </>
   );

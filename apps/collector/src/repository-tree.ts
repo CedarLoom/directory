@@ -29,9 +29,21 @@ export const manifestPaths = {
   portableManifest: 'plugin.json',
 } as const;
 
+/**
+ * The manifests that name other hosts of a plugin, read only for whether a location holds them: Copilot CLI's beside
+ * Claude Code's and the portable one (https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)
+ * and Orca's.
+ */
+const hostManifestPaths = {
+  copilotManifest: '.github/plugin/plugin.json',
+  copilotDotManifest: '.plugin/plugin.json',
+  orcaManifest: 'orca-plugin.json',
+} as const;
+
 /** The layout files an inspection reads, by key. */
 export const filePaths = {
   ...manifestPaths,
+  ...hostManifestPaths,
   marketplace: '.claude-plugin/marketplace.json',
   hooks: 'hooks/hooks.json',
   mcp: '.mcp.json',
@@ -86,7 +98,11 @@ function keysOf<T extends object>(value: T): Extract<keyof T, string>[] {
 }
 
 // A cut manifest of another agent reads as none, so a file a location holds for another use refuses nothing.
-const otherAgentManifests: ReadonlySet<string> = new Set<FileKey>(['codexManifest', 'portableManifest']);
+const otherAgentManifests: ReadonlySet<string> = new Set<FileKey>([
+  'codexManifest',
+  'portableManifest',
+  ...keysOf(hostManifestPaths),
+]);
 
 /**
  * The text of each layout file, or too large when one of them other than the marketplace file and the manifests of

@@ -1,4 +1,4 @@
-import { type AuditFile, contentHash, indexFile } from '@directory/contracts';
+import { type AuditFile, type CategoriesFile, contentHash, indexFile } from '@directory/contracts';
 import { GraphQLError, parse } from 'graphql';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
@@ -312,6 +312,7 @@ interface RunOptions {
   log?: (line: string) => void;
   time?: string;
   excluded?: ReadonlySet<string>;
+  categories?: CategoriesFile['categories'];
   summaries?: SummarySettings;
   adapters?: readonly SourceAdapter[];
   /** Whether a GraphQL request is answered after the others, by its body. */
@@ -360,7 +361,7 @@ async function run(
     slow,
     queries,
     audits = new Map(),
-    audit,
+    ...rest
   }: RunOptions = {},
 ) {
   const client = fakeClient(
@@ -386,9 +387,10 @@ async function run(
     skillsShClient,
     topics: ['claude-code-marketplace'],
     excluded,
+    categories: {},
+    ...rest,
     previous,
     audits,
-    audit,
     runAt: `${runDate}T${time}Z`,
     summaries,
     log,
@@ -1156,8 +1158,39 @@ it('lists Codex beside Claude Code for a plugin whose root plugin.json declares 
       .filter((row) => row.id.startsWith('gh.example-org.plugin-0'))
       .map((row) => [row.id, 'agents' in row ? row.agents : undefined]),
   ).toEqual([
-    ['gh.example-org.plugin-0', ['claude-code', 'codex']],
+    ['gh.example-org.plugin-0', ['claude-code', 'codex', 'copilot-cli']],
     ['gh.example-org.plugin-0.skills.skill-0', ['claude-code', 'codex', 'antigravity', 'opencode']],
+  ]);
+});
+
+it("gives each item the category of its id, else its container's, else its repository's, in its record and row", async () => {
+  const categories = {
+    'gh.example-org.plugin-0': 'workflow',
+    'gh.example-org.plugin-0.skills.skill-0': 'code-quality',
+    'gh.example-org.plugin-2': 'memory-notes',
+  } as const;
+  const { files } = await run(fakeWorld(), '2026-11-16', new Map(), { categories });
+  const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
+  const record = z.object({ category: z.string().optional() });
+  expect(
+    [
+      'gh.example-org.plugin-0',
+      'gh.example-org.plugin-0.skills.skill-0',
+      'gh.example-org.plugin-2.skills.skill-2',
+      'gh.example-org.plugin-3',
+    ].map((id) => {
+      const row = rows.find((one) => one.id === id);
+      const path = `records/${row?.kind ?? ''}/${id}.json`;
+      return [
+        record.parse(JSON.parse(files.get(path) ?? '')).category,
+        row !== undefined && 'category' in row ? row.category : undefined,
+      ];
+    }),
+  ).toEqual([
+    ['workflow', 'workflow'],
+    ['code-quality', 'code-quality'],
+    ['memory-notes', 'memory-notes'],
+    [undefined, undefined],
   ]);
 });
 
@@ -2043,7 +2076,7 @@ const expectedFacts = [
     },
     componentNames: { skills: ['skill-0'], agents: ['agent-0'], commands: ['review'], mcpServers: ['api', 'docs'] },
     requestedTools: { toolClasses: ['read', 'bash', 'mcp'], agentInheritsAllTools: false },
-    agents: ['claude-code'],
+    agents: ['claude-code', 'copilot-cli'],
     dependencies: [],
     flagLines: [{ flag: 'injection-phrase', file: 'skills/skill-0/SKILL.md', line: 3 }],
     hasEvals: true,
@@ -2346,7 +2379,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     schemaVersion: 4,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 12, skill: 17 },
+    schemaVersions: { marketplace: 2, plugin: 13, skill: 18 },
     rubricVersions: { marketplace: '1.1.0', plugin: '5.2.0', skill: '5.2.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
@@ -2831,7 +2864,7 @@ it('writes signals.installs from the skill repository page of skills.sh and keep
   ]);
 });
 
-it('writes skills.sh metrics to index v4 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+it('writes skills.sh metrics to index v5 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
   world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
   const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
@@ -2839,7 +2872,7 @@ it('writes skills.sh metrics to index v4 and slices without churning skill recor
   const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
   const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
   const skillRow =
-    index.schemaVersion === 4
+    index.schemaVersion === 5
       ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
       : undefined;
   const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
@@ -2867,7 +2900,7 @@ it('writes skills.sh metrics to index v4 and slices without churning skill recor
     metaVersion: meta.schemaVersion,
     metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
   }).toEqual({
-    schemaVersion: 4,
+    schemaVersion: 5,
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,

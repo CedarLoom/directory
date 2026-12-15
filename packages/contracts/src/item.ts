@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   authorKeys,
+  category,
   codingAgent,
   commonFlag,
   instructionFlag,
@@ -17,6 +18,7 @@ import {
   itemName,
   keyword,
   kind,
+  laterAgents,
   licenseClass,
   pluginFlag,
   semver,
@@ -293,6 +295,30 @@ function agentsFrom(version: number) {
   };
 }
 
+/** From `version` on, `agents` may name the later agents; a reader of an earlier contract of its kind never meets them. */
+function laterAgentsFrom(version: number) {
+  return (
+    record: { schemaVersion: number; agents?: readonly string[] | undefined },
+    context: z.RefinementCtx,
+  ): void => {
+    if (record.schemaVersion >= version) return;
+    for (const [index, value] of (record.agents ?? []).entries())
+      if ((laterAgents as readonly string[]).includes(value))
+        context.addIssue({
+          code: 'custom',
+          message: `Agent \`${value}\` requires schemaVersion ${version}.`,
+          path: ['agents', index],
+        });
+  };
+}
+
+const itemCategory = (version: number) =>
+  category
+    .optional()
+    .describe(
+      `The area the item serves, from \`curation/categories.json\` by the item's id, else its container's, else its repository's; absent where the file names none of them. Present from schemaVersion ${version} on.`,
+    );
+
 const agents = (version: number, rule: string) =>
   z
     .array(codingAgent)
@@ -410,9 +436,9 @@ export const pluginRecord = z
     ...common,
     flags: z.array(pluginFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; 12 adds the flags `missing-file`, `unknown-tool`, `duplicate-instruction` and `retired-model`; the collector writes 12.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `engineRange` and `optionalDependencies`; 4 adds `cedarloomFit.reason`; 5 adds `ratedCommit` and `sinceLastRating`; 6 adds the flags `telemetry` and `paid-promotion`; 7 adds the flag `weakens-guardrails` and `flagLines`; 8 adds the flags `unknown-frontmatter-field` and `unknown-manifest-key`; 9 adds `agents` in place of `codexSupport`; 10 adds `codex-marketplace` to `provenance`; 11 adds `audit` and `score.judged`; 12 adds the flags `missing-file`, `unknown-tool`, `duplicate-instruction` and `retired-model`; 13 adds `category` and the agents `copilot-cli` and `orca`; the collector writes 13.',
       ),
     score: judgedScore.optional().describe(scoreDescription),
     audit: itemAudit.optional(),
@@ -468,8 +494,9 @@ export const pluginRecord = z
       ),
     agents: agents(
       9,
-      '`claude-code` where a Claude Code marketplace lists the plugin or its folder holds `.claude-plugin/plugin.json`; `codex` where its folder holds `.codex-plugin/plugin.json` or a root `plugin.json` whose `$schema` is the Agent Plugins schema (https://developers.openai.com/codex/plugins/build/); `antigravity` where it holds `.antigravity-plugin/plugin.json` (https://antigravity.google/docs/build-plugins/). An agent left out may still run the plugin.',
+      '`claude-code` where a Claude Code marketplace lists the plugin or its folder holds `.claude-plugin/plugin.json`; `codex` where its folder holds `.codex-plugin/plugin.json` or a root `plugin.json` whose `$schema` is the Agent Plugins schema (https://developers.openai.com/codex/plugins/build/); `antigravity` where it holds `.antigravity-plugin/plugin.json` (https://antigravity.google/docs/build-plugins/); `copilot-cli` where it holds `.plugin/plugin.json`, `plugin.json`, `.github/plugin/plugin.json` or `.claude-plugin/plugin.json`, the manifests Copilot CLI reads (https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference); `orca` where it holds `orca-plugin.json`, the manifest of an Orca plugin. An agent left out may still run the plugin.',
     ),
+    category: itemCategory(13),
     codexSupport: z
       .boolean()
       .optional()
@@ -505,16 +532,18 @@ export const pluginRecord = z
   .superRefine(agentsFrom(9))
   .superRefine(sourceFrom(10, 'codex-marketplace'))
   .superRefine(auditFrom(11))
-  .superRefine(flagsFrom(12, ['missing-file', 'unknown-tool', 'duplicate-instruction', 'retired-model']));
+  .superRefine(flagsFrom(12, ['missing-file', 'unknown-tool', 'duplicate-instruction', 'retired-model']))
+  .superRefine(fieldsFrom(13, ['category']))
+  .superRefine(laterAgentsFrom(13));
 
 export const skillRecord = z
   .strictObject({
     ...common,
     flags: z.array(skillFlag),
     schemaVersion: z
-      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17])
+      .literal([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18])
       .describe(
-        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; 17 adds the flags `unknown-tool`, `duplicate-instruction` and `retired-model`; the collector writes 17.',
+        '2 adds that a score part with `closedGate` has 0 points; 3 adds `skills-sh` to `provenance`; 4 adds the flags `hidden-unicode`, `pipe-to-shell` and `permission-bypass`; 5 adds `cedarloomFit.reason`; 6 adds the flags `injection-phrase`, `hidden-html-comment`, `remote-instruction`, `credential-access` and `prompt-capture`; 7 adds `ratedCommit`, `sinceLastRating` and `instructionHash`; 8 adds the flags `telemetry` and `paid-promotion`; 9 adds the flag `weakens-guardrails` and `flagLines`; 10 adds the flag `high-stakes`; 11 adds the flags `unknown-frontmatter-field` and `missing-file`; 12 adds `words`, `scriptLines` and `instructions`; 13 adds `review`; 14 adds `agents` in place of `codexSupport`; 15 adds `codex-marketplace` to `provenance`; 16 adds `audit` and `score.judged`; 17 adds the flags `unknown-tool`, `duplicate-instruction` and `retired-model`; 18 adds `category`; the collector writes 18.',
       ),
     score: judgedScore.optional().describe(scoreDescription),
     ...rating,
@@ -561,6 +590,7 @@ export const skillRecord = z
     flagLines,
     review: itemReview.optional(),
     audit: itemAudit.optional(),
+    category: itemCategory(18),
   })
   .superRefine(closedGatesScoreNothing)
   .superRefine(sourceFrom(3, 'skills-sh'))
@@ -586,7 +616,9 @@ export const skillRecord = z
   .superRefine(agentsFrom(14))
   .superRefine(sourceFrom(15, 'codex-marketplace'))
   .superRefine(auditFrom(16))
-  .superRefine(flagsFrom(17, ['unknown-tool', 'duplicate-instruction', 'retired-model']));
+  .superRefine(flagsFrom(17, ['unknown-tool', 'duplicate-instruction', 'retired-model']))
+  .superRefine(fieldsFrom(18, ['category']))
+  .superRefine(laterAgentsFrom(18));
 
 /** A record of any kind. */
 export type ItemRecord = z.infer<typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord>;

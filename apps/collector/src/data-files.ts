@@ -104,7 +104,15 @@ function indexRow(
     flagCount: safetyFlags(value.flags, currentRubric(value.kind)).length,
     tags: value.tags,
     ...(value.summary === undefined ? {} : { summary: value.summary.text }),
+    ...facetFields(value),
+  };
+}
+
+/** The agents and the category of a record, which its row carries for the list's filters. */
+function facetFields(value: ItemRecord['value']) {
+  return {
     ...('agents' in value ? { agents: value.agents } : {}),
+    ...(value.category === undefined ? {} : { category: value.category }),
   };
 }
 
@@ -146,7 +154,7 @@ export function dataFiles(
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 4,
+    schemaVersion: 5,
     items: sorted.map((record) =>
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),

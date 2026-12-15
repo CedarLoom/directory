@@ -31,11 +31,20 @@ export const licenseClasses = everyValueOf<LicenseClass>()([
 ]);
 export const maintenanceStates = everyValueOf<Maintenance>()(['active', 'inactive', 'archived', 'unknown']);
 export const codeUses = everyValueOf<CodeUse>()(['no-code-found', 'runs-code', 'unknown']);
-export const codingAgents = everyValueOf<CodingAgent>()(['claude-code', 'codex', 'antigravity', 'opencode']);
+export const codingAgents = everyValueOf<CodingAgent>()([
+  'claude-code',
+  'codex',
+  'antigravity',
+  'opencode',
+  'copilot-cli',
+  'orca',
+]);
 /** The product name of each coding agent, which no locale translates. */
 export const agentNames: Readonly<Record<CodingAgent, string>> = {
   'claude-code': 'Claude Code',
   codex: 'Codex',
   antigravity: 'Antigravity',
   opencode: 'OpenCode',
+  'copilot-cli': 'Copilot CLI',
+  orca: 'Orca',
 };

@@ -1,4 +1,5 @@
 import {
+  type CategoriesFile,
   gitSha,
   type ItemAudit,
   type ItemRecord as RecordValue,
@@ -216,7 +217,7 @@ function plugin(input: InputOf<'plugin'>, runDate: string) {
         { ...assessment, version: facts.version },
         { manifest: manifestLicense, folderLicenseFile },
       ),
-      schemaVersion: 12,
+      schemaVersion: 13,
       kind: 'plugin',
       cedarloomFit: fitOf(input.candidate, {
         alwaysOnEvents: hooks.flatMap(({ alwaysOnEvents }) => alwaysOnEvents),
@@ -305,7 +306,7 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
     skillRecord,
     {
       ...baseFields(input, runDate, assessment, { declared: declaredLicense, folderLicenseFile: input.licenseFile }),
-      schemaVersion: 17,
+      schemaVersion: 18,
       ...(name === undefined ? {} : { name }),
       kind: 'skill',
       cedarloomFit: fitOf(input.candidate, {
@@ -356,6 +357,23 @@ export function withLastCommit(record: ItemRecord, itemLastCommit: string, runDa
     record.value.kind === 'skill'
       ? scored(skillRecord, { ...record.value, itemLastCommit }, runDate)
       : scored(pluginRecord, { ...record.value, itemLastCommit }, runDate);
+  return { ...record, value };
+}
+
+/** The record with the category the curated file gives its id, else its container's, else its repository's. */
+export function withCategory(
+  record: ItemRecord,
+  categories: CategoriesFile['categories'],
+  runDate: string,
+): ItemRecord {
+  const { id, container } = record.value;
+  const keys = [id, ...(container === undefined ? [] : [container]), record.repository];
+  const category = keys.map((key) => categories[key]).find((found) => found !== undefined);
+  if (category === undefined) return record;
+  const value =
+    record.value.kind === 'skill'
+      ? scored(skillRecord, { ...record.value, category }, runDate)
+      : scored(pluginRecord, { ...record.value, category }, runDate);
   return { ...record, value };
 }
 
