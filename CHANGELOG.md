@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.1](https://github.com/CedarLoom/directory/compare/v0.16.0...v0.16.1) (2026-12-16)
+
+
+### Bug fixes
+
+* **collector:** repair safe summary punctuation, non-domain dots, line parsing and sentence caps ([#371](https://github.com/CedarLoom/directory/issues/371)) ([957c3c8](https://github.com/CedarLoom/directory/commit/957c3c88485a011e7e7a06e88e0a53fdaae041d2))
+* remove two audit entries at the owner's request and exclude their source ([#374](https://github.com/CedarLoom/directory/issues/374)) ([3a84fa5](https://github.com/CedarLoom/directory/commit/3a84fa5a44be536e3f5195124b6eab8924eb4c86))
+
 ## [0.16.0](https://github.com/CedarLoom/directory/compare/v0.15.1...v0.16.0) (2026-12-15)
 
 
