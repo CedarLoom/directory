@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.16.0](https://github.com/CedarLoom/directory/compare/v0.15.1...v0.16.0) (2026-12-15)
+
+
+### Features
+
+* score Orca plugins from orca-plugin.json with plugin rubric 5.4.0 ([#370](https://github.com/CedarLoom/directory/issues/370)) ([7d6992c](https://github.com/CedarLoom/directory/commit/7d6992cf2dc647f79debeccc7d80c5c0c8d1710f))
+* show the latest audit pass cost on the method page ([#367](https://github.com/CedarLoom/directory/issues/367)) ([c4d1f28](https://github.com/CedarLoom/directory/commit/c4d1f2882665d34b835c173523a1337e15433cfa))
+
+
+### Bug fixes
+
+* align method reuse copy, strip quoted frontmatter comments, and enforce contract rules ([#362](https://github.com/CedarLoom/directory/issues/362)) ([1688a77](https://github.com/CedarLoom/directory/commit/1688a77029d1b7fb1a4aab6407e48d833a1eb3d5))
+
+
+### Documentation
+
+* **agents:** AGENTS.md keeps the always-needed rules, detail moves to linked docs ([#369](https://github.com/CedarLoom/directory/issues/369)) ([8806138](https://github.com/CedarLoom/directory/commit/88061382a2362a45ff792c9b4e1fd4fa4bb70481))
+
 ## [0.15.1](https://github.com/CedarLoom/directory/compare/v0.15.0...v0.15.1) (2026-12-15)
 
 
