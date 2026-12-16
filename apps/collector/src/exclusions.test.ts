@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Candidate } from './candidate.ts';
-import { addedExclusions, applyExclusions, ExclusionsKeyError, parseExclusions } from './exclusions.ts';
+import { addedExclusions, applyExclusions, ExclusionsKeyError, exclusionId, parseExclusions } from './exclusions.ts';
 
 const key = 'test-key-for-the-exclusion-hashes-only';
 // The keyed hash of the text `exclusions`.
@@ -55,33 +55,8 @@ it('leaves out every item in an excluded repository', () => {
   expect(applyExclusions(candidates, excluded).map(({ id }) => id)).toEqual(['gh.acme.tools']);
 });
 
-it('leaves out every item of an excluded owner and every skill with an excluded name word', () => {
-  const location = { owner: 'acme', repo: 'market', ref: 'HEAD', path: '' };
-  const candidates = [
-    { ...candidate('plugin', 'gh.acme.market'), location },
-    candidate('skill', 'gh.acme.tools.skills.fmt'),
-    candidate('skill', 'gh.acme-labs.tools.skills.fmt'),
-    candidate('skill', 'gh.example-org.kit.skills.lint-fix'),
-    candidate('plugin', 'gh.example-org.kit.plugins.lint'),
-    candidate('skill', 'gh.example-org.kit.skills.linter'),
-  ];
-  // The keyed hashes of gh.acme and name:lint.
-  const excluded = parseExclusions(
-    exclusionsText(
-      '3595ef07842fae72fe5a54aea4ab8185d71b1f1d7b913cd34bbdbb416705ac57',
-      '8170a317daaa4e5a9d27a9414f9be020fc8d92cebb0f165270c6d6ec826aeeae',
-    ),
-    key,
-  );
-  expect(applyExclusions(candidates, excluded).map(({ id }) => id)).toEqual([
-    'gh.acme-labs.tools.skills.fmt',
-    'gh.example-org.kit.plugins.lint',
-    'gh.example-org.kit.skills.linter',
-  ]);
-});
-
-it('adds the hash of a value with the keyCheck, once', () =>
-  // The keyed hashes of `exclusions`, gh.example-org.lint and name:lint that the tests above exclude items with.
+it('adds the hash of an id with the keyCheck, once', () =>
+  // The keyed hashes of `exclusions`, gh.example-org.lint and gh.example-org.format.skills.fix that the first test excludes items with.
   expect(
     JSON.parse(
       addedExclusions(
@@ -90,7 +65,7 @@ it('adds the hash of a value with the keyCheck, once', () =>
           'gh.example-org.lint',
           key,
         ),
-        'name:lint',
+        'gh.example-org.format.skills.fix',
         key,
       ),
     ),
@@ -99,9 +74,17 @@ it('adds the hash of a value with the keyCheck, once', () =>
     keyCheck,
     hashes: [
       '4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537',
-      '8170a317daaa4e5a9d27a9414f9be020fc8d92cebb0f165270c6d6ec826aeeae',
+      '8055e76a70b4de542a0752875bd3b34c4025d32464841b400327c85f0350a668',
     ],
   }));
+
+it.each([
+  ['a trailing newline', 'gh.example-org.lint\n'],
+  ['a URL', 'https://github.com/example-org/lint'],
+  ['an empty value', ''],
+])('refuses %s as the id to exclude', (_, id) => expect(() => exclusionId(id)).toThrow(/not an item id/));
+
+it('takes an item id exactly as given', () => expect(exclusionId('gh.example-org.lint')).toBe('gh.example-org.lint'));
 
 it('refuses an exclusions file that names an id instead of its hash', () =>
   expect(() => parseExclusions(exclusionsText('gh.example-org.lint'), key)).toThrow(/hashes/));

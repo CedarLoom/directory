@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 
 const index = fileURLToPath(new URL('index.ts', import.meta.url));
-const key = 'test-key-for-the-exclusion-hashes-only';
 
 // Only the given variables, so a key set in the shell running the tests never reaches the command; a file of its own,
 // so the entries of curation/exclusions.json never decide the outcome.
@@ -26,17 +25,6 @@ async function addExclusion(
   const written = await readFile(file, 'utf8');
   return { ...run, written: written === text ? undefined : JSON.parse(written) };
 }
-
-it.each([
-  ['a trailing newline', 'gh.example-org.lint\n'],
-  ['a URL', 'https://github.com/example-org/lint'],
-  ['an empty value', ''],
-  ['a name word with a capital', 'name:Lint'],
-])('refuses %s as the value', async (_, id) => {
-  const { status, written, stderr } = await addExclusion(id, { EXCLUSIONS_KEY: key });
-  expect([status, written]).toEqual([64, undefined]);
-  expect(stderr).toMatch(/not an item id/);
-});
 
 it('refuses to hash without a key and writes nothing', async () => {
   const { status, written, stderr } = await addExclusion('gh.example-org.lint', {});

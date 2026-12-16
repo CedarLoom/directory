@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, InvalidArgumentError, Option } from '@commander-js/extra-typings';
-import { categoriesFile, correctionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
+import { categoriesFile, correctionsFile, summaryModel, v1Kind } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
@@ -9,7 +9,13 @@ import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
 import { auditProviders, auditSettings, saveAudits } from './audit-folder.ts';
 import { latestAuditRun, parseAudits } from './audits.ts';
-import { addedExclusions, ExclusionsKeyError, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
+import {
+  addedExclusions,
+  ExclusionsKeyError,
+  exclusionId,
+  exclusionsKeyVariable,
+  parseExclusions,
+} from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
 import { graphQlErrorAnswer } from './github-graphql.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
@@ -117,13 +123,6 @@ function summarySettings(): SummarySettings {
   };
 }
 
-/** An id or `name:<word>` as given, untrimmed: a trailing newline or an address would hash to an entry that matches nothing. */
-function exclusionValue(value: string): string {
-  if (!itemId.safeParse(value).success && !/^name:[a-z0-9]+$/.test(value))
-    throw new InvalidArgumentError('not an item id or name:<word>');
-  return value;
-}
-
 /**
  * Adds the kinds of one `--allow-removals` value, a comma list, to those of the earlier ones; a kind the Directory no
  * longer writes records of too, whose published items a run removes.
@@ -141,23 +140,23 @@ function allowedKinds(value: string, previous: readonly string[]): string[] {
 
 const program = new Command()
   .name('refresh')
-  .description('The steps of the scheduled refresh: collect, validate and publish; and the hashes of new exclusions.')
+  .description('The steps of the scheduled refresh: collect, validate and publish; and the hash of a new exclusion.')
   .exitOverride();
 
 program
   .command('add-exclusion')
   .description(
-    `Adds the hash of a value under ${exclusionsKeyVariable} to curation/exclusions.json, with the keyCheck of the key.`,
+    `Adds the hash of an item id under ${exclusionsKeyVariable} to curation/exclusions.json, with the keyCheck of the key.`,
   )
   // Copied, not composed: ids escape `_`, `.` and `/` in owner, repository and path, as `_5f`, `_2e` and `_2f`.
   .argument(
-    '<value>',
-    'the id of an owner (gh.<owner>), repository, container or item exactly as its record holds it, or name:<word> for skills whose name holds the lowercase word',
-    exclusionValue,
+    '<id>',
+    'the id of the item, container or repository to exclude, exactly as its record holds it',
+    exclusionId,
   )
   .option('--exclusions <file>', 'the exclusions file to add the hashes to', defaultExclusions)
-  .action(async (value, { exclusions }) => {
-    await writeFile(exclusions, addedExclusions(await readFile(exclusions, 'utf8'), value, exclusionsKey()));
+  .action(async (id, { exclusions }) => {
+    await writeFile(exclusions, addedExclusions(await readFile(exclusions, 'utf8'), id, exclusionsKey()));
   });
 
 program

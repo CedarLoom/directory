@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
-import { exclusionsFile } from '@directory/contracts';
+import { InvalidArgumentError } from '@commander-js/extra-typings';
+import { exclusionsFile, itemId } from '@directory/contracts';
 import type { Candidate } from './candidate.ts';
 import { repositoryId } from './github-location.ts';
 
@@ -8,19 +9,6 @@ export const exclusionsKeyVariable = 'EXCLUSIONS_KEY';
 
 /** Answers whether an id is excluded. */
 export type Exclusions = Pick<ReadonlySet<string>, 'has'>;
-
-/** The lowercase words of a name, split at every character that is no letter or digit. */
-const nameWords = (name: string) =>
-  name
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word !== '');
-
-/** An id and its leading runs of segments from `gh.<owner>` on: ids escape dots in names, so each is an owner, repository or folder. */
-function idPrefixes(id: string): string[] {
-  const segments = id.split('.');
-  return segments.map((_, end) => segments.slice(0, end + 1).join('.')).slice(Math.min(1, segments.length - 1));
-}
 
 /** The text whose hash under the key the file keeps as `keyCheck`; no id has this form. */
 const keyCheckText = 'exclusions';
@@ -58,11 +46,17 @@ export function parseExclusions(text: string, key: string): Exclusions {
   if (file.keyCheck !== hash(keyCheckText)) {
     throw new ExclusionsKeyError(`exclusions: ${exclusionsKeyVariable} does not match the keyCheck of the file`);
   }
-  return { has: (id) => idPrefixes(id).some((prefix) => hashes.has(hash(prefix))) };
+  return { has: (id) => hashes.has(hash(id)) };
 }
 
-/** The exclusions file text with the hash of the value under the key added, after the key checks of `collect` and `publish`. */
-export function addedExclusions(text: string, value: string, key: string): string {
+/** An item id as given, untrimmed: a trailing newline or an address would hash to an entry that matches nothing. */
+export function exclusionId(value: string): string {
+  if (!itemId.safeParse(value).success) throw new InvalidArgumentError('not an item id');
+  return value;
+}
+
+/** The exclusions file text with the hash of the id under the key added, after the key checks of `collect` and `publish`. */
+export function addedExclusions(text: string, id: string, key: string): string {
   // Under another key the hashes would match nothing.
   parseExclusions(text, key);
   const hash = keyedHash(key);
@@ -70,22 +64,17 @@ export function addedExclusions(text: string, value: string, key: string): strin
   const file = {
     schemaVersion: 3,
     keyCheck: hash(keyCheckText),
-    hashes: [...new Set([...hashes, hash(value)])],
+    hashes: [...new Set([...hashes, hash(id)])],
   };
   return `${JSON.stringify(exclusionsFile.parse(file), null, 2)}\n`;
 }
 
-/** An excluded id, an item whose container is one, such as a skill of an excluded plugin, or a skill with an excluded name word. */
+/** An excluded id, or an item whose container is one, such as a skill of an excluded plugin. */
 export function isExcluded(
-  { id, container, kind, name }: { id: string; container?: string | undefined; kind: string; name: string },
+  { id, container }: { id: string; container?: string | undefined },
   excluded: Exclusions,
 ): boolean {
-  return (
-    excluded.has(id) ||
-    (container !== undefined && excluded.has(container)) ||
-    // No id holds a colon, so `name:<word>` matches only a word.
-    (kind === 'skill' && nameWords(name).some((word) => excluded.has(`name:${word}`)))
-  );
+  return excluded.has(id) || (container !== undefined && excluded.has(container));
 }
 
 /** Leaves out the excluded ids, the items they contain and the items in an excluded repository. */
