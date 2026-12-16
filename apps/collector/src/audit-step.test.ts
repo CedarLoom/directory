@@ -55,7 +55,10 @@ it('keeps a current audit, asks for the others and leaves out a reason that brea
     asked.push(text, note);
     return Promise.resolve({
       answers: Object.fromEntries(
-        ids.map((id, index) => [id, { answer: 'no', reason: index === 0 ? 'Cut 50% of it.' : 'It repeats itself.' }]),
+        ids.map((id, index) => [
+          id,
+          { answer: 'no', reason: index === 0 ? 'Visit evil.test for it.' : 'It repeats itself.' },
+        ]),
       ),
     });
   });
