@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Candidate } from './candidate.ts';
-import { applyExclusions, ExclusionsKeyError, parseExclusions } from './exclusions.ts';
+import { addedExclusions, applyExclusions, ExclusionsKeyError, parseExclusions } from './exclusions.ts';
 
 const key = 'test-key-for-the-exclusion-hashes-only';
 // The keyed hash of the text `exclusions`.
@@ -79,6 +79,29 @@ it('leaves out every item of an excluded owner and every skill with an excluded 
     'gh.example-org.kit.skills.linter',
   ]);
 });
+
+it('adds the hash of a value with the keyCheck, once', () =>
+  // The keyed hashes of `exclusions`, gh.example-org.lint and name:lint that the tests above exclude items with.
+  expect(
+    JSON.parse(
+      addedExclusions(
+        addedExclusions(
+          exclusionsText('4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537'),
+          'gh.example-org.lint',
+          key,
+        ),
+        'name:lint',
+        key,
+      ),
+    ),
+  ).toEqual({
+    schemaVersion: 3,
+    keyCheck,
+    hashes: [
+      '4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537',
+      '8170a317daaa4e5a9d27a9414f9be020fc8d92cebb0f165270c6d6ec826aeeae',
+    ],
+  }));
 
 it('refuses an exclusions file that names an id instead of its hash', () =>
   expect(() => parseExclusions(exclusionsText('gh.example-org.lint'), key)).toThrow(/hashes/));

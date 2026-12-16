@@ -11,7 +11,7 @@ const key = 'test-key-for-the-exclusion-hashes-only';
 // Only the given variables, so a key set in the shell running the tests never reaches the command; a file of its own,
 // so the entries of curation/exclusions.json never decide the outcome.
 async function addExclusion(
-  values: string | string[],
+  value: string,
   env: Record<string, string>,
   exclusions: object = { schemaVersion: 2, hashes: [] },
 ) {
@@ -19,29 +19,13 @@ async function addExclusion(
   const file = join(folder.path, 'exclusions.json');
   const text = JSON.stringify(exclusions);
   await writeFile(file, text);
-  const run = spawnSync(process.execPath, [index, 'add-exclusion', ...[values].flat(), '--exclusions', file], {
+  const run = spawnSync(process.execPath, [index, 'add-exclusion', value, '--exclusions', file], {
     env,
     encoding: 'utf8',
   });
   const written = await readFile(file, 'utf8');
   return { ...run, written: written === text ? undefined : JSON.parse(written) };
 }
-
-it('writes the hashes the collector matches for an id and a name word, with the keyCheck', async () => {
-  const { status, stdout, written } = await addExclusion(['gh.example-org.lint', 'name:lint'], {
-    EXCLUSIONS_KEY: key,
-  });
-  expect([status, stdout]).toEqual([0, '']);
-  // The keyed hashes of `exclusions`, gh.example-org.lint and name:lint that exclusions.test.ts excludes items with.
-  expect(written).toEqual({
-    schemaVersion: 3,
-    keyCheck: '6dff3e273c8ce957d236e4400efe3ce0cc9cd9b4fe5ee08f2c9c59c950407f63',
-    hashes: [
-      '4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537',
-      '8170a317daaa4e5a9d27a9414f9be020fc8d92cebb0f165270c6d6ec826aeeae',
-    ],
-  });
-});
 
 it.each([
   ['a trailing newline', 'gh.example-org.lint\n'],
