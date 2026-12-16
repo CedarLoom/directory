@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempDisposable, writeFile } from 'node:fs/promises';
+import { mkdtempDisposable, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,42 +10,37 @@ const key = 'test-key-for-the-exclusion-hashes-only';
 
 // Only the given variables, so a key set in the shell running the tests never reaches the command; a file of its own,
 // so the entries of curation/exclusions.json never decide the outcome.
-async function hashExclusion(
-  id: string,
+async function addExclusion(
+  value: string,
   env: Record<string, string>,
   exclusions: object = { schemaVersion: 2, hashes: [] },
 ) {
-  await using folder = await mkdtempDisposable(join(tmpdir(), 'hash-exclusion-'));
+  await using folder = await mkdtempDisposable(join(tmpdir(), 'add-exclusion-'));
   const file = join(folder.path, 'exclusions.json');
-  await writeFile(file, JSON.stringify(exclusions));
-  return spawnSync(process.execPath, [index, 'hash-exclusion', id, '--exclusions', file], { env, encoding: 'utf8' });
-}
-
-it('prints the hash the collector matches for an id, with the keyCheck', async () => {
-  const { status, stdout } = await hashExclusion('gh.example-org.lint', { EXCLUSIONS_KEY: key });
-  expect(status).toBe(0);
-  // The keyed hashes of `exclusions` and gh.example-org.lint that exclusions.test.ts excludes the item with.
-  expect(JSON.parse(stdout)).toEqual({
-    keyCheck: '6dff3e273c8ce957d236e4400efe3ce0cc9cd9b4fe5ee08f2c9c59c950407f63',
-    hashes: ['4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537'],
+  const text = JSON.stringify(exclusions);
+  await writeFile(file, text);
+  const run = spawnSync(process.execPath, [index, 'add-exclusion', value, '--exclusions', file], {
+    env,
+    encoding: 'utf8',
   });
-});
+  const written = await readFile(file, 'utf8');
+  return { ...run, written: written === text ? undefined : JSON.parse(written) };
+}
 
 it.each([
   ['a trailing newline', 'gh.example-org.lint\n'],
   ['a URL', 'https://github.com/example-org/lint'],
   ['an empty value', ''],
-])('refuses %s as the id', async (_, id) => {
-  const { status, stdout, stderr } = await hashExclusion(id, { EXCLUSIONS_KEY: key });
-  expect(status).toBe(64);
-  expect(stdout).toBe('');
+  ['a name word with a capital', 'name:Lint'],
+])('refuses %s as the value', async (_, id) => {
+  const { status, written, stderr } = await addExclusion(id, { EXCLUSIONS_KEY: key });
+  expect([status, written]).toEqual([64, undefined]);
   expect(stderr).toMatch(/not an item id/);
 });
 
-it('refuses to hash without a key and prints nothing', async () => {
-  const { status, stdout, stderr } = await hashExclusion('gh.example-org.lint', {});
-  expect(status).toBe(64);
-  expect(stdout).toBe('');
+it('refuses to hash without a key and writes nothing', async () => {
+  const { status, written, stderr } = await addExclusion('gh.example-org.lint', {});
+  expect([status, written]).toEqual([64, undefined]);
   expect(stderr).toMatch(/EXCLUSIONS_KEY/);
 });
 
@@ -56,13 +51,12 @@ it('refuses a key other than the one of the entries in the file', async () => {
     keyCheck: '6dff3e273c8ce957d236e4400efe3ce0cc9cd9b4fe5ee08f2c9c59c950407f63',
     hashes: ['4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537'],
   };
-  const { status, stdout, stderr } = await hashExclusion(
+  const { status, written, stderr } = await addExclusion(
     'gh.example-org.other',
     { EXCLUSIONS_KEY: 'another-test-key-for-the-exclusion-hashes' },
     exclusions,
   );
-  expect(status).toBe(64);
-  expect(stdout).toBe('');
+  expect([status, written]).toEqual([64, undefined]);
   expect(stderr).toMatch(/does not match the keyCheck/);
 });
 
@@ -71,9 +65,8 @@ it('exits 65 on a v3 exclusions file with entries and no keyCheck before checkin
     schemaVersion: 3,
     hashes: ['4fb16c1b2387b692ab7bebd3a47d064be2650b071892da87ebd36b423bbf6537'],
   };
-  const { status, stdout, stderr } = await hashExclusion('gh.example-org.other', {}, exclusions);
-  expect(status).toBe(65);
-  expect(stdout).toBe('');
+  const { status, written, stderr } = await addExclusion('gh.example-org.other', {}, exclusions);
+  expect([status, written]).toEqual([65, undefined]);
   expect(stderr).toMatch(/keyCheck/);
 });
 
