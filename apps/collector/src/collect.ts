@@ -3,7 +3,7 @@ import { z, ZodError } from 'zod';
 import { type Candidate, joinRootPlugins, type Located, mergeCandidates, sole } from './candidate.ts';
 import { byCodeUnits } from './code-unit-order.ts';
 import { type DataFiles, dataFiles } from './data-files.ts';
-import { applyExclusions, type Exclusions } from './exclusions.ts';
+import { applyExclusions, type Exclusions, isExcluded } from './exclusions.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationId, repositoryId } from './github-location.ts';
 import { readCapabilities } from './cedarloom-capabilities.ts';
@@ -1273,7 +1273,12 @@ async function inspectAndSelect(
     skillsShRanks: matchSkillsSh(located, board).rankById,
     skillsShOnlyIds: merged.skillsShOnlyIds,
   });
-  return { all: merged.all, kept: merged.kept, built };
+  // A skill's record takes the name its SKILL.md gives, which a name exclusion matches too.
+  return {
+    all: merged.all,
+    kept: merged.kept,
+    built: built.filter((record) => !isExcluded(record.value, discovered.excluded)),
+  };
 }
 
 const previousSignals = z.looseObject({ signals: z.looseObject({ installs: count.optional() }) });
