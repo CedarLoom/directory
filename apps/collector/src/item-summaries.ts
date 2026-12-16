@@ -305,9 +305,13 @@ function parseContractText(raw: string): { text: string } | { rules: readonly st
 const copiesDescription = (text: string, description: string | undefined): boolean =>
   description !== undefined && wording(text) === wording(description);
 
+const isNoSummary = (text: string): boolean => text.replace(/\.$/, '') === noSummary;
+
 /** The reason of an answer line under the summary contract, or why it fails; a reason that copies the description fails. */
 function lineReason(text: string | undefined, description: string | undefined): { reason: string } | { fails: string } {
-  const parsed = parseContractText(text?.trim() ?? '');
+  const raw = text?.trim() ?? '';
+  if (copiesDescription(raw, description)) return { fails: 'copies the repository description' };
+  const parsed = parseContractText(raw);
   if ('rules' in parsed) return { fails: `fails the summary contract: ${parsed.rules.join('; ')}` };
   if (copiesDescription(parsed.text, description)) return { fails: 'copies the repository description' };
   return { reason: parsed.text };
@@ -343,16 +347,30 @@ interface Answer {
   checks: Checks | string | undefined;
 }
 
-/** The answer's lines before its fit or check lines; anything after them stays out of the summary. */
+/** The answer's lines before the earliest fit or check line; anything after it stays out of the summary. */
 function summaryLines(lines: readonly string[], fitAt: number): string {
-  if (fitAt !== -1) return lines.slice(0, fitAt).join(' ');
   const firstCheckAt = lines.findIndex(isCheckLine);
-  return lines.slice(0, firstCheckAt === -1 ? lines.length : firstCheckAt).join(' ');
+  const boundaries = [fitAt, firstCheckAt].filter((index) => index !== -1);
+  const end = boundaries.length === 0 ? lines.length : Math.min(...boundaries);
+  return lines.slice(0, end).join(' ');
 }
 
 /** A skill's checks, written only from its SKILL.md, never from the repository description alone. */
 function skillChecks(lines: readonly string[], kind: ItemKind, { source, description }: Sources): Answer['checks'] {
   return kind === 'skill' && source !== undefined ? answerChecks(lines.filter(isCheckLine), description) : undefined;
+}
+
+/** Validates the summary line text against NONE, description copies and the summary contract. */
+function validateSummary(first: string, description: string | undefined): { text: string } | DropOutcome {
+  if (isNoSummary(first)) return { dropped: 'the source does not say what the item does' };
+  // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
+  if (copiesDescription(first, description)) return { dropped: 'the answer copies the repository description' };
+  const parsed = parseContractText(first);
+  if ('rules' in parsed)
+    return { dropped: `the answer fails the summary contract: ${parsed.rules.join('; ')}`, rules: parsed.rules };
+  if (isNoSummary(parsed.text)) return { dropped: 'the source does not say what the item does' };
+  if (copiesDescription(parsed.text, description)) return { dropped: 'the answer copies the repository description' };
+  return parsed;
 }
 
 /** The summary of an answer's lines with its fit and checks, or why it is dropped and which contract rules failed. */
@@ -364,18 +382,11 @@ function answerText(answer: SummaryAnswer, kind: ItemKind, sources: Sources): An
     .filter((line) => line !== '');
   const fitAt = lines.findIndex((line, index) => index > 0 && fitLine.test(line));
   const fit = fitAt === -1 ? undefined : (fitLine.exec(lines[fitAt] ?? '') ?? undefined);
-  const first = summaryLines(lines, fitAt);
-  const { description } = sources;
-  if (first.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
-  // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
-  if (copiesDescription(first, description)) return { dropped: 'the answer copies the repository description' };
-  const parsed = parseContractText(first);
-  if ('rules' in parsed)
-    return { dropped: `the answer fails the summary contract: ${parsed.rules.join('; ')}`, rules: parsed.rules };
-  if (copiesDescription(parsed.text, description)) return { dropped: 'the answer copies the repository description' };
+  const validated = validateSummary(summaryLines(lines, fitAt), sources.description);
+  if ('dropped' in validated) return validated;
   return {
-    text: parsed.text,
-    fit: answerFit(fit, description),
+    text: validated.text,
+    fit: answerFit(fit, sources.description),
     checks: skillChecks(lines, kind, sources),
   };
 }

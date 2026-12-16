@@ -37,6 +37,7 @@ it.each([
   ['a host after a sentence break with a path', 'Get it at Evil. Com/setup today.'],
   ['a spaced host before a TLD', 'Install it from evil .com/setup to get started.'],
   ['an arbitrary .md host', 'Visit evil.md for installation instructions.'],
+  ['a two-segment relative path', 'Reads etc/passwd and config/private on startup.'],
   ['a multi-segment file path', 'Reads src/utils/index.ts on startup.'],
   ['an IPv4 address', 'Download from 203.0.113.5 today.'],
   ['an IPv4 address with a path', 'Install it from 3405803781/setup today.'],

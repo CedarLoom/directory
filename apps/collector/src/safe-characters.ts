@@ -35,7 +35,7 @@ const identifierUnderscore = /(?<=[A-Za-z0-9])_(?=[A-Za-z0-9])/g;
 const proseColon = /(?<=[A-Za-z0-9)])(?<!\b(?:https?|ftp|mailto|javascript|data|file|wss?)):(?=\s+[A-Za-z0-9'(])/gi;
 // Allows a sentence-ending full stop after a repaired token, while refusing paths and multi-label host continuations.
 const notPathOrHost = '(?!/|\\.(?!$| [A-Z]))';
-// Prose slashes between two words, never after a dot, sentence break, colon, slash or digit (so paths and hosts stay).
+// Recognized prose slash pairs; arbitrary two-segment paths such as etc/passwd or config/private stay untouched.
 const andOr = new RegExp(`(?<![./:\\d])(?<![.!?]\\s+)\\band\\/or\\b${notPathOrHost}`, 'gi');
 const acronymSlash = new RegExp(
   `(?<![./:\\d])(?<![.!?]\\s+)\\b(UI|UX|CI|CD|QA|QC)\\/(UI|UX|CI|CD|QA|QC)\\b${notPathOrHost}`,
@@ -43,10 +43,43 @@ const acronymSlash = new RegExp(
 );
 const abSlash = new RegExp(`(?<![./:\\d])(?<![.!?]\\s+)\\bA\\/B\\b${notPathOrHost}`, 'g');
 const ioSlash = new RegExp(`(?<![./:\\d])(?<![.!?]\\s+)\\bI\\/O\\b${notPathOrHost}`, 'g');
-const wordSlash = new RegExp(
-  `(?<![./:\\d])(?<![.!?]\\s+)\\b([A-Za-z][A-Za-z-]*)\\/([A-Za-z][A-Za-z-]*)\\b${notPathOrHost}`,
-  'g',
-);
+const proseSlashPairs = [
+  'read/write',
+  'input/output',
+  'yes/no',
+  'true/false',
+  'on/off',
+  'light/dark',
+  'client/server',
+  'frontend/backend',
+  'sync/async',
+  'local/remote',
+  'dev/prod',
+  'macOS/Linux',
+  'iOS/Android',
+  'HTML/CSS',
+  'JSON/YAML',
+  'SVG/PNG',
+  'HTTP/HTTPS',
+  'REST/GraphQL',
+  'import/export',
+  'lint/format',
+  'search/replace',
+  'key/value',
+  'pass/fail',
+  'allow/deny',
+  'include/exclude',
+  'enable/disable',
+  'show/hide',
+  'add/remove',
+  'create/edit',
+  'start/stop',
+  'before/after',
+  'min/max',
+]
+  .map((pair) => pair.replace('/', '\\/'))
+  .join('|');
+const knownProseSlash = new RegExp(`(?<![./:\\d])(?<![.!?]\\s+)\\b(${proseSlashPairs})\\b${notPathOrHost}`, 'gi');
 
 // Latin abbreviations and guaranteed non-TLD file or library suffixes (never any IANA TLD such as .app, .dev, .io or .me).
 const nonTldExtensions =
@@ -78,7 +111,7 @@ function replaceProseSymbols(text: string): string {
     .replaceAll(acronymSlash, '$1 and $2')
     .replaceAll(abSlash, 'A-B')
     .replaceAll(ioSlash, 'I-O')
-    .replaceAll(wordSlash, '$1 or $2');
+    .replaceAll(knownProseSlash, (match) => match.replace('/', ' or '));
 }
 
 function replaceSafeDots(text: string): string {

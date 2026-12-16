@@ -1129,6 +1129,41 @@ it('ignores lines after the fit line on a plugin and parses bold or bulleted fit
   ]);
 });
 
+it('stops the summary at the earliest check line, drops normalized NONE, and drops raw description copies on reasons', async () => {
+  const checkBeforeFit = await fitRun(
+    `Runs ESLint on each edited file.\nSteps: yes: Lists commands.\noverlaps: ${overlapReason}`,
+    undefined,
+  );
+  const backtickNone = await run([record('nonebt'), record('noneel')], ['a', 'b'], {
+    generate: (() => {
+      const answers = [{ text: '`NONE`' }, { text: 'NONE...' }];
+      let index = 0;
+      return async () => answers[index++] ?? written;
+    })(),
+  });
+  const copiedFit = await fitRun(
+    'Runs ESLint on each edited file.\ncomplements: Works with C++ files.',
+    undefined,
+    {},
+    'Works with C++ files.',
+  );
+  expect({
+    summary: checkBeforeFit.summary,
+    fit: checkBeforeFit.fit,
+    noneSummaries: backtickNone.summaries,
+    noneDropped: backtickNone.run.dropped,
+    copiedFit: copiedFit.fit,
+    copiedLogs: copiedFit.logs,
+  }).toEqual({
+    summary: 'Runs ESLint on each edited file.',
+    fit: { label: 'overlaps', tags: [], reason: overlapReason },
+    noneSummaries: [undefined, undefined],
+    noneDropped: 2,
+    copiedFit: { label: 'not-assessed', tags: [] },
+    copiedLogs: ['gh.example-org.lint: fit dropped: the reason copies the repository description'],
+  });
+});
+
 it('asks again for a dropped answer from prompt version 7', async () => {
   const generate = model(written);
   const result = await run([record('lint')], [source], {
