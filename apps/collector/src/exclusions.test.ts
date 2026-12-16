@@ -55,6 +55,31 @@ it('leaves out every item in an excluded repository', () => {
   expect(applyExclusions(candidates, excluded).map(({ id }) => id)).toEqual(['gh.acme.tools']);
 });
 
+it('leaves out every item of an excluded owner and every skill with an excluded name word', () => {
+  const location = { owner: 'acme', repo: 'market', ref: 'HEAD', path: '' };
+  const candidates = [
+    { ...candidate('plugin', 'gh.acme.market'), location },
+    candidate('skill', 'gh.acme.tools.skills.fmt'),
+    candidate('skill', 'gh.acme-labs.tools.skills.fmt'),
+    candidate('skill', 'gh.example-org.kit.skills.lint-fix'),
+    candidate('plugin', 'gh.example-org.kit.plugins.lint'),
+    candidate('skill', 'gh.example-org.kit.skills.linter'),
+  ];
+  // The keyed hashes of gh.acme and name:lint.
+  const excluded = parseExclusions(
+    exclusionsText(
+      '3595ef07842fae72fe5a54aea4ab8185d71b1f1d7b913cd34bbdbb416705ac57',
+      '8170a317daaa4e5a9d27a9414f9be020fc8d92cebb0f165270c6d6ec826aeeae',
+    ),
+    key,
+  );
+  expect(applyExclusions(candidates, excluded).map(({ id }) => id)).toEqual([
+    'gh.acme-labs.tools.skills.fmt',
+    'gh.example-org.kit.plugins.lint',
+    'gh.example-org.kit.skills.linter',
+  ]);
+});
+
 it('refuses an exclusions file that names an id instead of its hash', () =>
   expect(() => parseExclusions(exclusionsText('gh.example-org.lint'), key)).toThrow(/hashes/));
 

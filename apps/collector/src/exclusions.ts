@@ -9,6 +9,22 @@ export const exclusionsKeyVariable = 'EXCLUSIONS_KEY';
 /** Answers whether an id is excluded. */
 export type Exclusions = Pick<ReadonlySet<string>, 'has'>;
 
+/** The value a word of a skill's name is hashed as; no id holds a colon. */
+export const nameWordValue = (word: string) => `name:${word}`;
+
+/** The lowercase words of a name, split at every character that is no letter or digit. */
+const nameWords = (name: string) =>
+  name
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word !== '');
+
+/** An id and its leading runs of segments from `gh.<owner>` on: ids escape dots in names, so each is an owner, repository or folder. */
+function idPrefixes(id: string): string[] {
+  const segments = id.split('.');
+  return segments.map((_, end) => segments.slice(0, end + 1).join('.')).slice(Math.min(1, segments.length - 1));
+}
+
 /** The text whose hash under the key the file keeps as `keyCheck`; no id has this form. */
 const keyCheckText = 'exclusions';
 
@@ -45,21 +61,25 @@ export function parseExclusions(text: string, key: string): Exclusions {
   const hash = keyedHash(key);
   if (file.keyCheck === undefined) {
     throw new ExclusionsKeyError(
-      `exclusions: the file holds entries but no keyCheck; add the keyCheck that the hash-exclusion command printed with the hashes under ${exclusionsKeyVariable}`,
+      `exclusions: the file holds entries but no keyCheck, the hash of the text exclusions under ${exclusionsKeyVariable}`,
     );
   }
   if (file.keyCheck !== hash(keyCheckText)) {
     throw new ExclusionsKeyError(`exclusions: ${exclusionsKeyVariable} does not match the keyCheck of the file`);
   }
-  return { has: (id) => hashes.has(hash(id)) };
+  return { has: (id) => idPrefixes(id).some((prefix) => hashes.has(hash(prefix))) };
 }
 
-/** An excluded id, or an item whose container is one, such as a skill of an excluded plugin. */
+/** An excluded id, an item whose container is one, such as a skill of an excluded plugin, or a skill with an excluded name word. */
 export function isExcluded(
-  { id, container }: { id: string; container?: string | undefined },
+  { id, container, kind, name }: { id: string; container?: string | undefined; kind: string; name: string },
   excluded: Exclusions,
 ): boolean {
-  return excluded.has(id) || (container !== undefined && excluded.has(container));
+  return (
+    excluded.has(id) ||
+    (container !== undefined && excluded.has(container)) ||
+    (kind === 'skill' && nameWords(name).some((word) => excluded.has(nameWordValue(word))))
+  );
 }
 
 /** Leaves out the excluded ids, the items they contain and the items in an excluded repository. */

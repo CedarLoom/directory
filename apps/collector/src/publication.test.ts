@@ -55,7 +55,7 @@ const report: RunReport = {
 /** The files of one item: its record, which points to the popularity file of its repository, and its history. */
 function itemFiles(kind: string, id: string, repository: string, container?: string): [string, string][] {
   const stars = { signal: 'stars', ref: repository, scope: 'repository', source: 'github' };
-  const record = { id, kind, container, provenance: ['github'], popularity: [stars] };
+  const record = { id, kind, name: id.split('.').at(-1), container, provenance: ['github'], popularity: [stars] };
   return [
     [`records/${kind}/${id}.json`, JSON.stringify(record)],
     [`history/${kind}/${id}.json`, JSON.stringify({ id, kind, entries: [] })],

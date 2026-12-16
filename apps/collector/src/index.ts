@@ -1,7 +1,7 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, InvalidArgumentError, Option } from '@commander-js/extra-typings';
-import { categoriesFile, correctionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
+import { categoriesFile, correctionsFile, exclusionsFile, itemId, summaryModel, v1Kind } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
@@ -9,7 +9,13 @@ import { commitDataFolder } from './data-commit.ts';
 import { readDataFile, readDataFolder, updateDataFolder, writeDataFolder } from './data-folder.ts';
 import { auditProviders, auditSettings, saveAudits } from './audit-folder.ts';
 import { latestAuditRun, parseAudits } from './audits.ts';
-import { ExclusionsKeyError, exclusionEntry, exclusionsKeyVariable, parseExclusions } from './exclusions.ts';
+import {
+  ExclusionsKeyError,
+  exclusionEntry,
+  exclusionsKeyVariable,
+  nameWordValue,
+  parseExclusions,
+} from './exclusions.ts';
 import { gitHubHeaders } from './github-contents.ts';
 import { graphQlErrorAnswer } from './github-graphql.ts';
 import { createHttpClient, RequestError } from './http-client.ts';
@@ -117,10 +123,13 @@ function summarySettings(): SummarySettings {
   };
 }
 
-/** An item id as given, untrimmed: a trailing newline or an address would hash to an entry that matches nothing. */
-function exclusionId(value: string): string {
-  if (!itemId.safeParse(value).success) throw new InvalidArgumentError('not an item id');
-  return value;
+/** An id or `name:<word>` as given, untrimmed: a trailing newline or an address would hash to an entry that matches nothing. */
+function exclusionValue(value: string, previous: readonly string[] = []): string[] {
+  const word = /^name:([a-z0-9]+)$/.exec(value)?.[1];
+  if (word === undefined && !itemId.safeParse(value).success) {
+    throw new InvalidArgumentError('not an item id or name:<word>');
+  }
+  return [...previous, word === undefined ? value : nameWordValue(word)];
 }
 
 /**
@@ -140,26 +149,33 @@ function allowedKinds(value: string, previous: readonly string[]): string[] {
 
 const program = new Command()
   .name('refresh')
-  .description('The steps of the scheduled refresh: collect, validate and publish; and the hash of a new exclusion.')
+  .description('The steps of the scheduled refresh: collect, validate and publish; and the hashes of new exclusions.')
   .exitOverride();
 
 program
-  .command('hash-exclusion')
+  .command('add-exclusion')
   .description(
-    `Prints the hash of an item id as curation/exclusions.json holds it and the keyCheck, both under ${exclusionsKeyVariable}.`,
+    `Adds the hash of each value under ${exclusionsKeyVariable} to curation/exclusions.json, with the keyCheck of the key.`,
   )
   // Copied, not composed: ids escape `_`, `.` and `/` in owner, repository and path, as `_5f`, `_2e` and `_2f`.
   .argument(
-    '<id>',
-    'the id of the item, container or repository to exclude, exactly as its record holds it',
-    exclusionId,
+    '<values...>',
+    'the id of an owner (gh.<owner>), repository, container or item exactly as its record holds it, or name:<word> for skills whose name holds the lowercase word',
+    exclusionValue,
   )
-  .option('--exclusions <file>', 'the exclusions file whose keyCheck the key must match', defaultExclusions)
-  .action(async (id, { exclusions }) => {
-    // The key checks of collect and publish: under another key the hash would match nothing.
-    await readExclusions(exclusions);
-    const entry = exclusionEntry(id, exclusionsKey());
-    process.stdout.write(`${JSON.stringify(entry, null, 2)}\n`);
+  .option('--exclusions <file>', 'the exclusions file to add the hashes to', defaultExclusions)
+  .action(async (values, { exclusions }) => {
+    const text = await readFile(exclusions, 'utf8');
+    // The key checks of collect and publish: under another key the hashes would match nothing.
+    parseExclusions(text, exclusionsKey());
+    const { hashes } = exclusionsFile.parse(JSON.parse(text));
+    const added = values.map((value) => exclusionEntry(value, exclusionsKey()));
+    const file = {
+      schemaVersion: 3,
+      keyCheck: added[0]?.keyCheck,
+      hashes: [...new Set([...hashes, ...added.flatMap((entry) => entry.hashes)])],
+    };
+    await writeFile(exclusions, `${JSON.stringify(exclusionsFile.parse(file), null, 2)}\n`);
   });
 
 program

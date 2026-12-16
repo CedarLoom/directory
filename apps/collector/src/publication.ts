@@ -51,6 +51,8 @@ function metaText(report: RunReport, candidate: DataFiles): string {
 // What a record names of the files that belong to it.
 const recordLinks = z.looseObject({
   id: z.string(),
+  kind: z.string(),
+  name: z.string(),
   container: z.string().optional(),
   popularity: z.array(z.looseObject({ ref: z.string().optional() })),
 });
