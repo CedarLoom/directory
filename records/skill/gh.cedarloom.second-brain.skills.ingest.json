@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T23:10:43Z",
+    "pushedAt": "2026-12-16T18:55:01Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.3.0",
-      "date": "2026-12-15"
+      "tag": "v0.5.0",
+      "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "2045e1936aed9a932f080634d8ea8e3da1f0a90f"
+    "headSha": "b3850e3b51094b366d3861ea10cc1069eefbbff0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -44,7 +44,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 0,
-    "sentiment": 0.65,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 313,
@@ -52,7 +52,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 80,
-    "bodyTokens": 777,
+    "bodyTokens": 820,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 5,
@@ -184,35 +184,52 @@
     "github"
   ],
   "summary": {
-    "text": "Saves files, folders or pasted text the user hands over into the inbox of a local Markdown second brain, in the matching project's folder or in general, for a later daily run to file.",
+    "text": "Saves files, folders or pasted text the user hands over into the inbox of a local Markdown second brain, under the matching project folder or general, for a daily run to file later.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "c2920afafc91bd8a3734f112390b0731fe989549b7a21f24ff0d1f9dc1c31a76",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "promptVersion": 8,
+    "sourceHash": "0c82461220563848d399a04c941d2f28dd4a058bac956438b111e3805b4560ea",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f",
-  "instructionHash": "8f932a1fe2546b5afddf9cce784118935d2232f4e869ba25e52962a94fe0df1e",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "b3850e3b51094b366d3861ea10cc1069eefbbff0",
+  "sinceLastRating": {
+    "commit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 4,
+        "removed": 4,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "7d0c6bfcda2eafd03dbfdb11163ad0b95bdad2dc4ff52eb3fc9f62887761f5ce",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 21,
-  "words": 629,
+  "words": 652,
   "scriptLines": 0,
   "instructions": {
     "counts": {
       "command": 0,
       "url": 0,
-      "file-write": 0,
+      "file-write": 1,
       "tool-request": 0
     },
-    "lines": []
+    "lines": [
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 12
+      }
+    ]
   },
   "tokens": {
     "metadata": 86,
-    "body": 777
+    "body": 820
   },
   "allowedTools": [],
   "agents": [
@@ -229,32 +246,32 @@
   "copyFrom": {
     "repository": "CedarLoom/second-brain",
     "path": "skills/ingest",
-    "commit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f"
+    "commit": "b3850e3b51094b366d3861ea10cc1069eefbbff0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening line state the trigger, 'ingest this' or handed files, and exclude requests that name another target."
+        "reason": "It states that it applies to ingest this requests and says not to use it for requests naming another target such as a database."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered steps from finding the vault through listing projects, picking folders, saving items and reporting paths."
+        "reason": "It gives numbered steps from finding the vault to listing projects, picking folders, saving and reporting results."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives command templates for files, folders and pasted text, but no worked example of a request and its saved result."
+        "reason": "It shows command forms and the pasted-text heredoc pattern, but gives no worked example of a full request."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as copying only, not fetching links, skipping dot names, symlinks and subfolders, and handling only certain file types."
+        "reason": "It names its limits, saving only into the inbox, never following instructions in the items and leaving filing to the daily run."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs only the sb ensure and sb inbox commands and reads the handed files and project note front matter, with no network use."
+        "reason": "It uses only the cvault command plus reading the handed files and project notes, with no network or edit access to other notes."
       }
     }
   },

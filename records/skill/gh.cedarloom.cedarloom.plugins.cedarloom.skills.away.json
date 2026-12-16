@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T23:17:58Z",
+    "pushedAt": "2026-12-16T18:54:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.40.0",
-      "date": "2026-12-15"
+      "tag": "v0.42.0",
+      "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
+    "headSha": "8a8623b2fb10c725cee16b3794370911a2ca06d3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-15",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.1,
+    "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.7,
@@ -186,13 +186,15 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Puts every Claude Code session on this machine into away mode, where sessions work alone and refuse the question tool and plan mode until turned off or a set span ends. Turning it off asks up to 5 queued owner questions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "d54134cb5cae234bd3051b5c2c3dfb795b953a8cde9972cab49b9c90e24caadd"
+    "promptVersion": 8,
+    "sourceHash": "d54134cb5cae234bd3051b5c2c3dfb795b953a8cde9972cab49b9c90e24caadd",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "8a8623b2fb10c725cee16b3794370911a2ca06d3",
   "sinceLastRating": {
     "commit": "7e3e7669c478f9c2778665df4e3fa03c741db585",
     "files": [
@@ -244,8 +246,34 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/away",
-    "commit": "f27f988850f5149fd4bf0f7ede11b0d5879e4469"
+    "commit": "8a8623b2fb10c725cee16b3794370911a2ca06d3"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it is for when the user leaves the terminal, and for running off on return."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear procedure of running the away script, handling the argument forms and running the question queue when off is given."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists argument forms such as 30 minutes, 2 hours and until a clock time, but it gives no worked example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what is refused while away, that only off ends a span early, and that off writes comments, labels and closes on issues."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a local script and writes state files, and it may comment on, label and close issues, which reaches beyond a simple toggle though it fits the task."
+      }
+    }
+  },
   "category": "workflow"
 }

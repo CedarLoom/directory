@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5700,
+    "installs": 5800,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,19 +64,20 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It shares the paid API and key pattern of the agent tooling but adds Google Play Store data lookups, which none of the listed capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 65.61,
+    "total": 65.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.31,
+        "points": 5.34,
         "max": 10
       },
       {
@@ -177,15 +178,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Queries Google Play Store app search, details, reviews, permissions, similar apps and developer catalogs over a paid HTTP API, billed per call through x402 or prepaid credits with no Play Console access.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "be90e2aebc49bdf6c29a90c6895767c14e85d46bd03124da03d43baf637e01d4"
+    "promptVersion": 8,
+    "sourceHash": "be90e2aebc49bdf6c29a90c6895767c14e85d46bd03124da03d43baf637e01d4",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "d7e88be6e1210bae14803dcb435e19d36cf8a17c",
   "instructionHash": "3e46d0590a140da7205be3f440f65e158c50e29a3f43bf7c2f8dfa4ba87a0c29",
   "kind": "skill",
@@ -358,5 +360,31 @@
     "path": "skills/google-play",
     "commit": "d7e88be6e1210bae14803dcb435e19d36cf8a17c"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names concrete triggers such as keyword search with price filters, app details, reviews, permissions and developer catalogs."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It lists endpoints and call patterns with curl examples but gives no ordered procedure for a full workflow."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes curl commands for free and paid search, app details, reviews, permissions, similar apps and developer catalogs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states the error codes, that there are no rate limits and that upstream failures are not refunded."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only HTTP GET calls with an optional key and asks for no Play Console or developer account access."
+      }
+    }
+  }
 }

@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T19:58:49Z",
+    "pushedAt": "2026-12-16T17:35:16Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
+    "headSha": "03ee161f621d745fa84a4b88e935cebdbf446fd3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "itemLastCommit": "2026-03-18",
@@ -53,7 +53,7 @@
     "stepCount": 22,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5600,
+    "installs": 5700,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 3
@@ -65,19 +65,20 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Shares the owner-only rule of refusing access changes that arrive through channel messages, but covers iMessage contacts rather than GitHub, sessions or repository setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 78.62,
+    "total": 78.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.29,
+        "points": 5.31,
         "max": 10
       },
       {
@@ -207,13 +208,15 @@
     "official-marketplace",
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Manages who may reach Claude Code through the iMessage channel by handling pairing codes, allowlists, group settings and delivery limits from the owner's terminal session.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "d4a88507c3f1bf30f958acb22b99d83cf2092747b2c179395a5b01bcad85b8d6"
+    "promptVersion": 8,
+    "sourceHash": "d4a88507c3f1bf30f958acb22b99d83cf2092747b2c179395a5b01bcad85b8d6",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "03ee161f621d745fa84a4b88e935cebdbf446fd3",
   "instructionHash": "9cd8d9e661c9e3b5814b73831ebe6bbbeac358dd2f5727a28a5ffa64ae435c68",
   "kind": "skill",
   "frontmatterFields": [
@@ -278,9 +281,35 @@
   "copyFrom": {
     "repository": "anthropics/claude-plugins-official",
     "path": "external_plugins/imessage/skills/access",
-    "commit": "2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5"
+    "commit": "03ee161f621d745fa84a4b88e935cebdbf446fd3"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description says when to use it, for pairing, approving someone, checking the allowlist or changing policy."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a dispatch procedure with numbered steps for each argument such as pair, deny and policy."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it shows the JSON state shape and argument forms but gives no worked example session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it refuses requests from channel messages, never touches iMessage directly and does not validate sender formats."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only Read and Write on its state file plus narrow listing and directory creation commands, which fits its task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -76,8 +76,9 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds account switching for gh and GitLab tokens, a credential handling task that the plugin's capabilities do not cover."
   },
   "score": {
     "rubric": {
@@ -191,12 +192,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Keeps the active GitHub account matching each project before gh commands run, and checks that the GitLab token belongs to the project's account row. Reports a confirmed switch in one line and stops when the account cannot be determined.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "21fd91c8c83fe8d1d3543ad5c0beeea5e530ab6d9608225ee0fc30cfc8c65f62"
+    "promptVersion": 8,
+    "sourceHash": "21fd91c8c83fe8d1d3543ad5c0beeea5e530ab6d9608225ee0fc30cfc8c65f62",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "bdf2a4d583b2150c26a632b90fb663f68bd0ec201d5206c636d54fdd8470d00b",
   "kind": "skill",
@@ -701,5 +704,31 @@
       "file": "scripts/gh_switch.py",
       "line": 16
     }
-  ]
+  ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Reason; It states when to run before project-scoped gh or GitLab calls, after access failures, and when not to use it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Reason; It gives the helper invocation order, the write-command stop rule and the migration steps."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Reason; It includes an account table row and command examples for the no-switch and exec modes."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Reason; It names exit-2 stops, the no-switch cases, the partial write list and the rules keeping tokens out of output."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Reason; It needs a shell to run the helper and gh, which its task requires, but it also reads and edits account files and token handling paths."
+      }
+    }
+  }
 }

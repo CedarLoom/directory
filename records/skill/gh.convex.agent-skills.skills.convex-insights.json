@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T16:10:08Z",
+    "pushedAt": "2026-12-16T06:43:37Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
+    "headSha": "6ef621d63f099891628bb3ccb75403eddff69b20"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -62,8 +62,9 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds read-only querying of Convex deployment logs and health, which none of the listed capabilities cover, and defers performance and cost fixes to another skill."
   },
   "score": {
     "rubric": {
@@ -203,13 +204,15 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Answers natural-language questions about a running Convex app's logs and health by querying its read-only tools, returning scoped, evidence-backed findings with a dashboard link for checking.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "a78d1316c39a4768865c65556baa7fec123389eadf7b3679143efdc158bcc938"
+    "promptVersion": 8,
+    "sourceHash": "a78d1316c39a4768865c65556baa7fec123389eadf7b3679143efdc158bcc938",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "6ef621d63f099891628bb3ccb75403eddff69b20",
   "instructionHash": "8f74e419b60d0b3d0c0894d22056fc7e4525476f1a3130fa38304e7ef2c05380",
   "kind": "skill",
   "frontmatterFields": [
@@ -247,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-insights",
-    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
+    "commit": "6ef621d63f099891628bb3ccb75403eddff69b20"
   },
   "flagLines": [
     {
@@ -256,6 +259,32 @@
       "line": 6
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names the questions it answers, such as what is erroring, whether a deploy broke something and why one call failed."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from identifying the deployment through discovery, filtering, answering and handing off findings."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It quotes sample questions but gives no sample queries or outputs to follow."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that logs and insights lack server-side filters, that insights is cloud-only and that no tool returns a dashboard link."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses only read tools such as logs, insights, functionSpec and status and bars mutations and enabling production mutation flags."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

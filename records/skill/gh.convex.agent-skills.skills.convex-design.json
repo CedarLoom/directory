@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T16:10:08Z",
+    "pushedAt": "2026-12-16T06:43:37Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
+    "headSha": "6ef621d63f099891628bb3ccb75403eddff69b20"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
-  "itemLastCommit": "2026-11-30",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -46,7 +46,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 67,
-    "bodyTokens": 857,
+    "bodyTokens": 891,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 4,
@@ -65,7 +65,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Convex-specific design guidance and data access rules, while CedarLoom supplies the general risk, build, review and pull request flow."
+    "reason": "It adds Convex-specific backend design guidance beside the listed session, branch and repository workflows, and it does not run the review or pull request flow."
   },
   "score": {
     "rubric": {
@@ -174,67 +174,58 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "The Convex design skill guides an agent in building Convex backends from plain-English product ideas. It names the Convex primitives for schema, functions, indexes, auth, storage, scheduling and agent workflows, and hands the code to a subagent.",
+    "text": "Guides an agent to design and build Convex backends from plain-English product ideas, covering schema, functions, indexes, auth, file storage, scheduling and LLM agent workflows, and hands convex code to a subagent.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "70a436e270a903b7c3f03fe507561bd7385e076267ea6492c4ca813c7d82439d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "promptVersion": 8,
+    "sourceHash": "57690964243abbaebbe502556d2c9b13dab5062c4dd8c9bae330300515ab42a6",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
-  "instructionHash": "5189a54dbf3c1802c65ecc5b76d02569e44b6a5376126883f230e7e16a0be561",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "6ef621d63f099891628bb3ccb75403eddff69b20",
+  "sinceLastRating": {
+    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "51413bb607d69b90c7500951fbe8e0eb1ff6e22743ef0770a35330f72019a6e7",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 25,
-  "words": 528,
+  "words": 552,
   "scriptLines": 0,
   "instructions": {
     "counts": {
       "command": 0,
-      "url": 0,
+      "url": 1,
       "file-write": 0,
       "tool-request": 0
     },
-    "lines": []
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 29
+      }
+    ]
   },
   "tokens": {
     "metadata": 73,
-    "body": 857
+    "body": 891
   },
   "allowedTools": [],
   "agents": [
@@ -251,7 +242,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-design",
-    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
+    "commit": "6ef621d63f099891628bb3ccb75403eddff69b20"
   },
   "flagLines": [
     {
@@ -262,50 +253,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the triggers clearly, covering plain-English product asks, technical backend asks and pain-point asks."
+        "reason": "It names clear triggers, including plain-English product asks, technical backend asks and pain-point asks such as cache invalidation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow gives the sequence from recognizing the ask through design principles and delegation."
+        "reason": "It gives a numbered workflow from recognizing the ask through design principles and verification."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It mentions a five-line snippet and import rules, but it gives no complete worked example."
+        "reason": "It mentions a 5-line snippet to show but includes no concrete code examples itself."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It has rules such as not pushing Convex onto other stacks and a degradation rule, but no dedicated limits section."
+        "answer": "yes",
+        "reason": "It names limits such as no unbounded collect calls, not pushing Convex on users with a chosen stack, and local deployments running only on this machine."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Running type checks and Convex deploy commands fits the build task, but the anonymous deploy mode could rebind a signed-in user's deployment."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.576Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "no",
-        "reason": "The text leans on capitalised headers such as DEGRADATION RULE and SELF-VERIFY RULE and uses repeated NEVER and ALL-style emphasis. These are dated habits that current models do not need."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Step three sends convex code to a subagent while the degradation rule says to write the backend code directly. The workflow also cites fifteen design principles that are never listed."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Most rules carry real weight but the degradation and verification paragraphs are wordy. The generated-file note and the unlisted principles reference add little to the context window."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete task words such as auth, real-time and file uploads so matching is clear. Rules on imports, indexes and deployment checks add Convex-specific know-how beyond general practice."
+        "reason": "It needs shell commands and deployment pushes for its verify step, which fits a build task, but it also reaches into online deployment steps beyond the core job."
       }
     }
   }

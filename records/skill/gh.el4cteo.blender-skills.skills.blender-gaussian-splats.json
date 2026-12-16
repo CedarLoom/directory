@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T21:54:39Z",
+    "pushedAt": "2026-12-16T15:04:16Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.1.0",
-      "date": "2026-12-15"
+      "tag": "v2.1.1",
+      "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+    "headSha": "164b01d081a3a45920402b527c0dddb4b02a3b14"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
-  "itemLastCommit": "2026-12-15",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 6300,
-    "starTrend": 0.32,
+    "stars": 6500,
+    "starTrend": 0.39,
     "starsGained30d": 0,
-    "adoption": 580,
+    "adoption": 590,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 200,
+    "installs": 250,
     "testsShipped": false,
     "readMinutes": 32,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Blender import and inspection workflow for trained Gaussian splat scans that none of the listed capabilities cover."
+    "reason": "Adds Blender splat inspection, cropping and filtering, which none of the session, repository, GitHub or maintenance capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 76.23,
+    "total": 76.57,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.91,
+        "points": 1.2,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.37,
         "max": 10
       },
       {
@@ -202,26 +202,33 @@
     "github"
   ],
   "summary": {
-    "text": "Inspects and imports 3D Gaussian splat scans from PLY or SPZ files in Blender, checks point budgets and attributes, then previews a crop or creates a filtered copy.",
+    "text": "Inspects and imports 3D Gaussian splat scans from PLY or SPZ files in Blender, checks point budgets and attributes, and previews a cropped or filtered copy. Native import needs a recent Blender release.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "78d1d8d77c7b79f0bb8274bc0dffae22a64d998cb1878bff8d15eb5e6b5aea6d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "promptVersion": 8,
+    "sourceHash": "726e38e92cfb690fdb986f89609f31b24ea26c186cb4eaf1866556be1cac2dda",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
   "sinceLastRating": {
-    "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
         "added": 1,
         "removed": 1,
         "flagged": []
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "added": 8,
+        "removed": 0,
+        "flagged": []
       }
     ]
   },
-  "instructionHash": "f712b7149be4fb4c6848a3d88e60616bedf71bed52e053b71a84004917298744",
+  "instructionHash": "f596675d70e5c3f4912d0e16628b621c349b7178b91c361198fe333feb17d766",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -231,7 +238,7 @@
   ],
   "bodyLines": 35,
   "words": 564,
-  "scriptLines": 564,
+  "scriptLines": 570,
   "instructions": {
     "counts": {
       "command": 4,
@@ -291,7 +298,33 @@
   "copyFrom": {
     "repository": "el4cteo/blender-skills",
     "path": "skills/blender-gaussian-splats",
-    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+    "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states that it is for trained Gaussian splats and contrasts them with mesh PLY, LiDAR clouds and terrain splat maps."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives numbered steps for identifying the capture, importing it, measuring bounds, trimming and checking renders."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes runnable command lines for header inspection, import and filtered copies."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names header-only checks, invalid points, peak memory from spherical harmonics, unsupported attributes and the need for reopening saved files."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only the Blender runner script and saving files for the task, with no network or GitHub access."
+      }
+    }
+  }
 }

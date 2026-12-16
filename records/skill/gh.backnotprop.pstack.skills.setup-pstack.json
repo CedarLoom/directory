@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T13:55:42Z",
+    "pushedAt": "2026-12-16T05:40:16Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "cc58f4ecda4c3206af0026671521da066ff549f8"
+    "headSha": "6bece8d512647b86e9767a82d5ce79814c8fcd32"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-20",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 7700,
-    "starTrend": 0.32,
+    "stars": 7900,
+    "starTrend": 0.36,
     "starsGained30d": 0,
-    "adoption": 550,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -74,15 +74,16 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Shares CedarLoom's agent-setup and session-configuration ground, but it only sets pstack's model choices and adds nothing to the session rules, risk classes or review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 83.53,
+    "total": 83.56,
     "parts": [
       {
         "signal": "installs",
@@ -91,7 +92,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.62,
+        "points": 9.65,
         "max": 10
       },
       {
@@ -216,13 +217,15 @@
     "github",
     "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Configures which models the pstack skills use for each role and at what reasoning budget, detecting available models and writing a per-harness rule file that overrides the skill defaults.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "b6a252b27def6c8357d58907991771df8da0e4bb67247d184a5e83c00ce00b75"
+    "promptVersion": 8,
+    "sourceHash": "b6a252b27def6c8357d58907991771df8da0e4bb67247d184a5e83c00ce00b75",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "cc58f4ecda4c3206af0026671521da066ff549f8",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "6bece8d512647b86e9767a82d5ce79814c8fcd32",
   "instructionHash": "936d7670d69a77975ba9eaaa6f188109b7f5714bf5210c1ba45c63cf2182c582",
   "kind": "skill",
   "frontmatterFields": [
@@ -260,9 +263,35 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/setup-pstack",
-    "commit": "cc58f4ecda4c3206af0026671521da066ff549f8"
+    "commit": "6bece8d512647b86e9767a82d5ce79814c8fcd32"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the setup command and phrases such as configuring pstack models or changing its budget, so the trigger is clear."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives five numbered steps, from detecting models through budget choice, mapping, validation and writing the rule file."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the rule shape and how budgets shift effort for a few model slugs, but gives no complete worked session."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets validation rules, a reasoning ceiling, handling of retired roles and models without a fast variant, and asks the user before using unconfirmed slugs."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads and writes settings files in home config folders and runs model listing commands, which is broader than writing one file needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

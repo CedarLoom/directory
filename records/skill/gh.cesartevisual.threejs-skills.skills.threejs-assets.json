@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1300,
+    "installs": 1400,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -80,19 +80,20 @@
     "webxr"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds Three asset handling guidance, while CedarLoom's audit and maintenance passes could apply similar checks to a repository's code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 56.53,
+    "total": 56.62,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.37,
+        "points": 3.46,
         "max": 10
       },
       {
@@ -193,15 +194,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides a Three based app through loading, validating, compressing, caching and releasing glTF models, textures, HDR environments and user supplied 3D files. It also covers loader changes across revisions and glTF Transform optimization.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "6947b39059ae5080dd0495b03954f08033e3dea22c187b27783e924f8264e47e"
+    "promptVersion": 8,
+    "sourceHash": "6947b39059ae5080dd0495b03954f08033e3dea22c187b27783e924f8264e47e",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "aac7efe60433a501445440f0b7d6b5f5e353aaf30ccaad8573c9970994bb4180",
   "kind": "skill",
@@ -253,5 +255,31 @@
     "path": "skills/threejs-assets",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description names the tasks it covers, but no explicit when-to-use trigger is stated."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a checklist of rules for each area and an opening inspection list, but no ordered procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no code samples or worked cases, only links to outside references."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It flags revision-specific loader changes and says to check against the installed revision, but it does not state its own scope limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text asks for no tools; it describes checks and fetch handling that the app's own code performs."
+      }
+    }
+  }
 }

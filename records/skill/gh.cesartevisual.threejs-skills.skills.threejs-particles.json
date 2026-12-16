@@ -80,8 +80,9 @@
     "webxr"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds Three rendering guidance for particles and large datasets, which none of the workflow, review, or maintenance capabilities cover."
   },
   "score": {
     "rubric": {
@@ -193,15 +194,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Explains how to build Three particle systems, point clouds and Gaussian splats, with guidance on buffer reuse, GPU simulation, WebGPU compute, splat loader versions and performance checks.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "a651896d616d2f9ed99fbb1e86760811b400b37cb6b40d644bec4827a9c2ba2e"
+    "promptVersion": 8,
+    "sourceHash": "a651896d616d2f9ed99fbb1e86760811b400b37cb6b40d644bec4827a9c2ba2e",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "dbb668d879b6735197768549f2ac3076d654e51ccf23a281fb0c8f10acdfabf4",
   "kind": "skill",
@@ -253,5 +255,31 @@
     "path": "skills/threejs-particles",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The text names its topics and scope but has no explicit statement of when the skill should be invoked."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives considerations and checks in prose rather than an ordered procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It contains no code samples, sample inputs or worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as open global sorting for splats, the need for another library on WebGLRenderer, and checks against the installed revision."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests no tools or credentials and only describes design and verification work in code."
+      }
+    }
+  }
 }

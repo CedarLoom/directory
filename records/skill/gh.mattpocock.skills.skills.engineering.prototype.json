@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T13:20:28Z",
+    "pushedAt": "2026-12-16T08:07:36Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "4cf254eb8ad1036500595515332f8b3030c25cce"
+    "headSha": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-08-19",
@@ -65,8 +65,9 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds a prototyping workflow the plugin does not cover, though its capture step on a throwaway branch and issue pointer resembles the plugin's per-issue worker flow."
   },
   "score": {
     "rubric": {
@@ -209,12 +210,14 @@
     "github",
     "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Builds a throwaway prototype to answer one design question, either a single shareable HTML file for testing logic or several switchable UI variations on one route. The prototype stays out of main and is captured on its own branch.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "14f8b069b0c002bad1bff9f1354fd14d768c981fb090bc28e09617f4d7c135b4"
+    "promptVersion": 8,
+    "sourceHash": "14f8b069b0c002bad1bff9f1354fd14d768c981fb090bc28e09617f4d7c135b4",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "41bcda41710f21c327730d23e96645691fe5bdca257f3ecdfd63439949fe371c",
   "kind": "skill",
@@ -256,6 +259,32 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when the user wants to check a state model or explore what a UI should look like."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a branch-picking step, six numbered rules and a clear order for building, running, surfacing state and capturing the result."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists sample questions for each branch but includes no worked example of a finished prototype."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as no persistence by default, skipping polish and the risk of wasting the prototype if the wrong branch is picked."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests no specific tool access and only describes writing files, running a task runner command and creating a throwaway git branch, which the task needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

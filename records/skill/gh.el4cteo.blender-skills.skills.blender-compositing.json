@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T21:54:39Z",
+    "pushedAt": "2026-12-16T15:04:16Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.1.0",
-      "date": "2026-12-15"
+      "tag": "v2.1.1",
+      "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+    "headSha": "164b01d081a3a45920402b527c0dddb4b02a3b14"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
-  "itemLastCommit": "2026-12-15",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 6300,
-    "starTrend": 0.32,
+    "stars": 6500,
+    "starTrend": 0.39,
     "starsGained30d": 0,
-    "adoption": 580,
+    "adoption": 590,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 230,
+    "installs": 300,
     "testsShipped": false,
     "readMinutes": 30,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers Blender image finishing, which CedarLoom's repository, review and watcher workflow does not provide, so it adds a domain tool beside those capabilities."
+    "reason": "It adds Blender compositing and render finishing steps, which none of the directory's session, review, branch or GitHub capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 71.41,
+    "total": 71.81,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.09,
+        "points": 1.44,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.37,
         "max": 10
       },
       {
@@ -202,26 +202,33 @@
     "github"
   ],
   "summary": {
-    "text": "Finishes a Blender render in the compositor by adding a still background plate with alpha, scene-linear exposure, saturation and bloom, and by tracing differences between Viewer and final renders.",
+    "text": "Finishes Blender renders in the compositor by inspecting effects, placing a render over a still plate with alpha, grading exposure and saturation in scene-linear values, adding bloom and debugging Viewer differences.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "63317ba4e5e7956db35bc8872fe55b33dd9347fd3ac0eb33dac2f90770a5b7d3",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "promptVersion": 8,
+    "sourceHash": "a56ee2a2fa4e599a8a85774d8b39534fd7ab8d12b568b14f5e59f2abf59692e8",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
   "sinceLastRating": {
-    "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
         "added": 1,
         "removed": 1,
         "flagged": []
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "added": 8,
+        "removed": 0,
+        "flagged": []
       }
     ]
   },
-  "instructionHash": "0b94015ef62af95ce4eb9678e46452245975e379a0fba53d79f89840788074e3",
+  "instructionHash": "c314ca9d8e06cf35a417b85dfddf4fd7b4c6782f9b8118f4c4effef007f9a5eb",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -231,7 +238,7 @@
   ],
   "bodyLines": 37,
   "words": 580,
-  "scriptLines": 533,
+  "scriptLines": 539,
   "instructions": {
     "counts": {
       "command": 3,
@@ -281,32 +288,32 @@
   "copyFrom": {
     "repository": "el4cteo/blender-skills",
     "path": "skills/blender-compositing",
-    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+    "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text names the situations for use, such as finishing a render, adding a plate or debugging Viewer differences."
+        "reason": "It opens by stating that it finishes a Blender render in the compositor and explains which output to choose."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered inspect, build, render and verify procedure with the checks for each stage."
+        "reason": "It gives an ordered flow of inspect, build a reversible effect, then verify the handoff."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable command lines for inspecting, applying, removing and rendering an effect."
+        "reason": "It includes runnable command lines and a table of intents with their procedures."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits, such as the report listing only top-level nodes, File Output nodes writing during test renders and Fit leaving bars."
+        "answer": "partly",
+        "reason": "It names some risks, such as File Output nodes writing during test renders and top-level-only reports, but it does not state a clear scope boundary."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs the Blender helper script and saves files, which is what compositing a render needs, and it asks for no other access."
+        "answer": "partly",
+        "reason": "It runs Blender scripts that save files and write renders, which the task needs but goes beyond read-only inspection."
       }
     }
   }

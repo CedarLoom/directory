@@ -80,8 +80,9 @@
     "webxr"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It shares the agent-instruction focus of the plugin but adds Three-specific rendering guidance beside the plugin's general working rules and review flow."
   },
   "score": {
     "rubric": {
@@ -193,15 +194,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides building and fixing Three scene hierarchies, camera framing, coordinate transforms, and responsive renderer lifecycles, with notes on version-specific APIs and deprecations.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "8dafd0af83af10c3783806ba23857c67f11b330375d469320c731ea8ab2e2034"
+    "promptVersion": 8,
+    "sourceHash": "8dafd0af83af10c3783806ba23857c67f11b330375d469320c731ea8ab2e2034",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "2098819ca927361c35ee189ca755ad47bf122e4e02c6a5ef41ded623e6e12d4c",
   "kind": "skill",
@@ -248,5 +250,31 @@
     "path": "skills/threejs-scene",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it applies to building or correcting scene hierarchies, camera framing, transforms, and renderer lifecycles."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives an ordered set of rules for framing, resizing, and disposal, but reads as guidance rather than a full step-by-step procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text contains no code samples or worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names version-specific behavior and deprecations, such as Clock being deprecated from one revision and Timer being used from an earlier one."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests no tools or permissions and only advises on code and checks the installed type definitions and source."
+      }
+    }
+  }
 }

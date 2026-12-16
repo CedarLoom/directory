@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T16:10:08Z",
+    "pushedAt": "2026-12-16T06:43:37Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "4b0be08acd6af84b7eb754c77755da78d5adb049"
+    "headSha": "6ef621d63f099891628bb3ccb75403eddff69b20"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
   "itemLastCommit": "2026-08-01",
@@ -62,8 +62,9 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds staged schema change and data backfill steps for live Convex apps, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
@@ -203,13 +204,15 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Migrates a deployed Convex app's schema by adding new fields as optional, backfilling existing rows with a migration package, verifying row counts, and only then making the field required.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "401f8c293a8c4d6b95665b00d4beac31071c31adb8aa8edf684088b26f5fec09"
+    "promptVersion": 8,
+    "sourceHash": "401f8c293a8c4d6b95665b00d4beac31071c31adb8aa8edf684088b26f5fec09",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "4b0be08acd6af84b7eb754c77755da78d5adb049",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "6ef621d63f099891628bb3ccb75403eddff69b20",
   "instructionHash": "06c104cc56919b4101a9c7b0cd1ca6543de6d8e9c47cde87c4ccdc3749c40719",
   "kind": "skill",
   "frontmatterFields": [
@@ -247,7 +250,7 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-migrate",
-    "commit": "4b0be08acd6af84b7eb754c77755da78d5adb049"
+    "commit": "6ef621d63f099891628bb3ccb75403eddff69b20"
   },
   "flagLines": [
     {
@@ -256,6 +259,32 @@
       "line": 6
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and workflow clearly state it applies to changing a deployed schema and backfilling existing data."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered four-step procedure from optional field through backfill, verification and tightening the validator."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill includes no code samples or worked examples of a migration."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "Its rules warn against tightening validators early and call for verifying counts, but it names no other limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only to install a migration package and run a migration, which fits the task without extra access."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -41,7 +41,7 @@
     "stars": 7300,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 740,
+    "adoption": 750,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -83,8 +83,9 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "It shares the audit, fix and fresh-subagent review work with CedarLoom, but its focus is scoring skill files by real run outputs with git rollback."
   },
   "score": {
     "rubric": {
@@ -224,12 +225,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Darwin Skill evolves and scores skill files by running each skill against a bare-model baseline, blind-judging the real outputs, keeping only edits that measurably help and reverting the rest.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "400ac5b3cc611ff1df6ec25b69d8190cb2522723664daf75cf5582aedcfb9fd1"
+    "promptVersion": 8,
+    "sourceHash": "400ac5b3cc611ff1df6ec25b69d8190cb2522723664daf75cf5582aedcfb9fd1",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "92669bde044441ad025b7ea223ae5523b84642b9",
   "sinceLastRating": {
     "commit": "58ec983f095378868c77b28df5f72aad3a74c8c8",
@@ -356,6 +359,32 @@
       "line": 27
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body list trigger phrases and three clear usage modes, from a quick health check to a full optimization run."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives numbered phases with inputs, outputs and the commands to run at each step."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a JSON test format sample and a prompt reference file, but few fully worked examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its evidence levels, notes that real-environment checks are not done for system-operating skills, and warns about scoring noise."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs subagents, git branches, file copies and a Python script, which is broad for a skill that mainly edits one skill file."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

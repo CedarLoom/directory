@@ -74,8 +74,9 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Shares with the plugin its instruction audits and maintenance passes that apply owner-confirmed findings, though this skill only records and triages session lessons."
   },
   "score": {
     "rubric": {
@@ -189,12 +190,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Records lasting session lessons into a gitignored notes file without asking, then on request triages them into instruction files or stronger checks, applying only owner-confirmed edits.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "ba7c1130be76605e67cd7dcbe7b43a2856a1d00be8bc1e8b395d3aca957c54aa"
+    "promptVersion": 8,
+    "sourceHash": "ba7c1130be76605e67cd7dcbe7b43a2856a1d00be8bc1e8b395d3aca957c54aa",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "c534f9e7db1afb0e7d049cdfe6aec8f9a70df1203c3959c5b64c09760cb64731",
   "kind": "skill",
@@ -279,5 +282,31 @@
     "path": "skills/session-learnings",
     "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to run, covering pitfalls, corrections, conventions and workflow calls, and says it is not for auditing instruction files."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered record and triage pipelines with a defined procedure for each stage."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The shown text describes pipelines and a script, but it gives no worked example of a recorded note."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as requiring a verbatim quote, dropping low confidence candidates, editing only gitignored notes and launching no other workflow."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs file reads, a session events script and edits limited to gitignored notes and one-time setup, which fits its recording and triage task."
+      }
+    }
+  }
 }

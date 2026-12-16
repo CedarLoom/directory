@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1100,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -80,19 +80,20 @@
     "webxr"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds Three WebXR implementation guidance that none of the listed workflow capabilities covers, such as session entry, input and teardown."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 56.31,
+    "total": 56.42,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.15,
+        "points": 3.26,
         "max": 10
       },
       {
@@ -193,15 +194,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides building VR or AR sessions in Three with WebXR, covering session entry, reference spaces, controller and hand input, AR hit testing, session teardown and emulation-based testing.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "b2c81fbc8b2163f4f8eb529d0e475e51a0ccfff5f989dbc27441206b8eaf1b10"
+    "promptVersion": 8,
+    "sourceHash": "b2c81fbc8b2163f4f8eb529d0e475e51a0ccfff5f989dbc27441206b8eaf1b10",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "bb3806421938450ce98771513c679503fd0e8adbaf62f71c71e8e94f635c07bb",
   "kind": "skill",
@@ -268,5 +270,31 @@
     "path": "skills/threejs-xr",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names VR or AR sessions, XR input, reference spaces, hit testing and session lifecycle as its scope."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered sequence covering revision checks, session requests, the frame loop, input handling and teardown."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It cites version notes and reference links but includes no code samples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names affected Android Chrome 147 builds, requires hardware checks and says to confirm version-specific APIs against installed types."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The text requests no tools or permissions and asks only for checks of installed types and source."
+      }
+    }
+  }
 }

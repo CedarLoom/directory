@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T22:05:07Z",
+    "pushedAt": "2026-12-15T23:21:03Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -74,8 +74,9 @@
     "superpowers"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Shares the session-start context loading that CedarLoom does for its working rules, since both make the agent follow a fixed workflow before acting."
   },
   "score": {
     "rubric": {
@@ -218,12 +219,14 @@
     "github",
     "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "using-superpowers is a skill that tells an agent to check for and invoke relevant skills before any response, including clarifying questions, and points to platform-specific reference files for various coding harnesses. It also sets how user instructions rank against skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "b6ec03eb4404b442c1dd5912aacf9071940b242f0be06d06fb2c834c52b78e99"
+    "promptVersion": 8,
+    "sourceHash": "b6ec03eb4404b442c1dd5912aacf9071940b242f0be06d06fb2c834c52b78e99",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "a78f8daa5bc295e19399330df3f3c555c46a5704613e2559d9ce804578912b7c",
   "kind": "skill",
@@ -265,6 +268,32 @@
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states clearly that it applies when starting any conversation and before any response."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives ordered rules such as invoking skills first, announcing the skill, and creating todos, but no full procedure."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a table of thoughts paired with realities, which illustrates the rule, though it has no worked examples."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names exceptions such as subagent dispatch and explicit owner instructions, but does not state risks of over-invoking skills."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool access of its own and only directs the agent to read reference files and invoke other skills."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

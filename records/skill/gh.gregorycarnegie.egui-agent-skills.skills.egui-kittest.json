@@ -57,7 +57,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 64,
+    "installs": 65,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -79,8 +79,9 @@
     "ui-design"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds UI test writing and running for egui code, which the plugin's build and review flow could use but which none of its listed capabilities provide."
   },
   "score": {
     "rubric": {
@@ -192,15 +193,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Writes and runs UI tests for egui and eframe Rust code without opening a window. It covers harness setup, finding widgets by accessibility labels, simulated clicks and typing, frame stepping, and image snapshot comparison.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "b75e53616d4566ffaa0f813b727e40dbce579fb98fa719b18447a2e298f154bf"
+    "promptVersion": 8,
+    "sourceHash": "b75e53616d4566ffaa0f813b727e40dbce579fb98fa719b18447a2e298f154bf",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "82b329557a2921dd9c9455de1a87e76aea75abed",
   "instructionHash": "72c89b018f399fa92e59b4df903273893236748f27b50daa8aa3ff9465a7c5c8",
   "kind": "skill",
@@ -261,5 +263,31 @@
     "path": "skills/egui-kittest",
     "commit": "82b329557a2921dd9c9455de1a87e76aea75abed"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names trigger phrases such as test this widget and snapshot test, and says a UI change needs a test."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a setup check, a harness choice table, and ordered steps for writing, sending input and advancing frames, plus a checklist."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a complete Rust test that saves a document, along with code for clicks, key presses and repaint checks."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as absence checks that can pass for the wrong reason, repaint loops that panic, unlabelled widgets, and snapshot tolerance risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only to edit the manifest and ignore file and to run the cargo test command, which matches its task."
+      }
+    }
+  }
 }

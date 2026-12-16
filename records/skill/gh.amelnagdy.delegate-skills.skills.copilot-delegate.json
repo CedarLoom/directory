@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.07,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 270,
     "sentiment": 0.6,
@@ -79,8 +79,9 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "It shares the handoff of coding work to a separate implementer and the independent diff review that CedarLoom runs with fresh subagents and per-issue workers."
   },
   "score": {
     "rubric": {
@@ -220,12 +221,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Delegates a bounded coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff against the brief and commits the result yourself. Works through queues of tasks while the orchestrator stays the reviewer.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "49dabf1a0663ffe22e9e198c07383284fdbf3579616c9a5e485a3972d18b4fba"
+    "promptVersion": 8,
+    "sourceHash": "49dabf1a0663ffe22e9e198c07383284fdbf3579616c9a5e485a3972d18b4fba",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "226593c7ee5e418461120b8af11f71bbcfde147360747fe22bb06aee3e5fb2bc",
   "kind": "skill",
@@ -346,6 +349,32 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text names trigger phrasings and says when not to delegate, such as small inline tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives a five-step loop covering brief, dispatch, wait, review and landing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows relay command lines for flags and options, but no worked brief or full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names prerequisites, the Node versions, the missing hard sandbox and the limits of read-only mode."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs a shell and file reads for its task, and it treats full tool autonomy as an optional flag."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

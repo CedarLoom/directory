@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T21:54:39Z",
+    "pushedAt": "2026-12-16T15:04:16Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.1.0",
-      "date": "2026-12-15"
+      "tag": "v2.1.1",
+      "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+    "headSha": "164b01d081a3a45920402b527c0dddb4b02a3b14"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
-  "itemLastCommit": "2026-12-15",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 6300,
-    "starTrend": 0.32,
+    "stars": 6500,
+    "starTrend": 0.39,
     "starsGained30d": 0,
-    "adoption": 580,
+    "adoption": 590,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -57,9 +57,9 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2600,
+    "installs": 2700,
     "testsShipped": false,
-    "readMinutes": 56,
+    "readMinutes": 57,
     "toolClasses": 0
   },
   "flags": [
@@ -85,24 +85,25 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds Blender-specific material and texturing know-how that the plugin's general build, review and repository workflow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 74.6,
+    "total": 74.7,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.28,
+        "points": 4.33,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.32,
+        "points": 9.37,
         "max": 10
       },
       {
@@ -200,37 +201,34 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides building Blender PBR materials from texture maps or presets, with correct color spaces, normal and roughness wiring, edge wear, grime, decals, trim sheets and tileable surfaces.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "a2dd22b2cbe790ed68a537e0c8d38ea75934569785cb5137d13b348fffa692d8"
+    "promptVersion": 8,
+    "sourceHash": "83c1138a045041103f9bf2a135086ddfde1252ecb0712ab9511f8082c1358853",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
   "sinceLastRating": {
-    "commit": "ab56338e2c785a959d99fbaf31424e3dbae301fd",
+    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
-        "added": 18,
-        "removed": 4,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       },
       {
-        "path": "scripts/decal.py",
-        "added": 135,
-        "removed": 0,
-        "flagged": []
-      },
-      {
-        "path": "scripts/smart_material.py",
-        "added": 319,
+        "path": "scripts/_bpyx.py",
+        "added": 8,
         "removed": 0,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "1d79154a31eb6cd0b09fa16ba4e355d23392f69a402782fccddb5d3a2b749f12",
+  "instructionHash": "9a670d672ee2123ef53a7c533ad7972fc8975861bd0f340d675bc9de6c09af7b",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -240,7 +238,7 @@
   ],
   "bodyLines": 54,
   "words": 910,
-  "scriptLines": 1029,
+  "scriptLines": 1035,
   "instructions": {
     "counts": {
       "command": 3,
@@ -290,7 +288,33 @@
   "copyFrom": {
     "repository": "el4cteo/blender-skills",
     "path": "skills/blender-pbr-materials",
-    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073"
+    "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states when to apply it, such as building a material from maps, adding wear or placing a decal, and when to skip a rebuild of an existing shader."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering channel interpretation, light response, finish, and target verification, with commands to run."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes two build commands and a smart-material wear example with the expected returned fields to inspect."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names risks such as disconnecting an artist's setup, first-match texture selection, engine-specific alpha cutoffs and pipeline-specific channel expectations."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs Blender scripts that read and save blend files, which fits the task, but the run tool is broad and can write files."
+      }
+    }
+  }
 }

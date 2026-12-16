@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2800,
-    "starTrend": 0.07,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 270,
     "sentiment": 0.6,
@@ -79,8 +79,9 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "It shares the delegate-then-review-diff loop with CedarLoom's worker dispatch and branch diff review, but it targets an external CLI rather than CedarLoom's own agents."
   },
   "score": {
     "rubric": {
@@ -220,12 +221,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Hands a bounded coding task to the Grok Build CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "994c400b807e3ab673995aa6bcad4585c59dea4ad63044e881b6a8adc29b99a2"
+    "promptVersion": 8,
+    "sourceHash": "994c400b807e3ab673995aa6bcad4585c59dea4ad63044e881b6a8adc29b99a2",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "633214418f24293c48197db4df148e8d80ae4e86ab7f00b52ff954e139b89c5c",
   "kind": "skill",
@@ -321,6 +324,32 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists trigger phrases and clearly separates tasks that should be done inline or written directly."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a five-step procedure covering the brief, dispatch, waiting, review and landing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows shell invocations and flags, but it gives no worked example of a brief or a complete run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names prerequisites, the read-only sandbox caveat, the opt-in time limit and cases where the skill should not be used."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and file reading, which its task requires, but it also offers an optional full-access mode that removes the sandbox."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

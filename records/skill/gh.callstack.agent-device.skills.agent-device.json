@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T22:44:26Z",
+    "pushedAt": "2026-12-16T18:53:15Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.22.4",
-      "date": "2026-12-12"
+      "tag": "v0.22.5",
+      "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
+    "headSha": "bc3a7bb86594b0bbca7eadae70bf5f9f0ac1c9fd"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
-  "itemLastCommit": "2026-12-12",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 5800,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 460,
     "sentiment": 0.9,
@@ -50,7 +50,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 166,
-    "bodyTokens": 1134,
+    "bodyTokens": 1151,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -82,8 +82,9 @@
     "xcuitest"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds hands-on device and app driving beside CedarLoom's change workflow, sharing only the idea of running and checking an app build."
   },
   "score": {
     "rubric": {
@@ -192,52 +193,39 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Drives Apple, Android, HarmonyOS and Amazon Vega TV apps on devices and simulators through the agent-device CLI, covering navigation, taps, typing, scrolling, screenshots, app installs, cloud devices and React Native value lookups.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "eddac4d26310c571d3c6c2fc18287d5e70ad98d2a9179552b64d90e9700ea483"
+    "promptVersion": 8,
+    "sourceHash": "99fde84a37ec7fba157069b191a7288426fee101b5b35de9ef345cfee3e4e0f1",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
-  "instructionHash": "c2ea6d321dd454d3d9a25d9547c16bfaa6968b8af31d2cd4029b5899fcfe4ae9",
+  "changedAt": "2026-12-16",
+  "ratedCommit": "bc3a7bb86594b0bbca7eadae70bf5f9f0ac1c9fd",
+  "sinceLastRating": {
+    "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "11416f428e45c22d3f5cda8e1181e87e4b6a311c22fd59809556c50bd308d45c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 24,
-  "words": 784,
+  "words": 794,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -256,7 +244,7 @@
   },
   "tokens": {
     "metadata": 172,
-    "body": 1134
+    "body": 1151
   },
   "allowedTools": [],
   "agents": [
@@ -273,29 +261,32 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/agent-device",
-    "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca"
+    "commit": "bc3a7bb86594b0bbca7eadae70bf5f9f0ac1c9fd"
   },
   "flagLines": [],
-  "audit": {
+  "review": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.543Z",
-    "answers": {
-      "currentPractice": {
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
         "answer": "yes",
-        "reason": "The text gives direct task steps without capitals, repeated MUST or role-play preambles. It avoids dated model-era habits and reads as written for current models."
+        "reason": "The description lists the tasks and the commands it covers, and it says to use the skill for app driving and not for raw adb or hdc."
       },
-      "consistent": {
+      "steps": {
         "answer": "yes",
-        "reason": "No instruction conflicts with another or with the description. The steps on close, snapshots and refs agree throughout the body."
+        "reason": "The text gives a numbered loop of open, act, verify with a read-only command, and close, plus recovery steps for errors."
       },
-      "earnsContext": {
+      "examples": {
+        "answer": "yes",
+        "reason": "It shows concrete commands such as open, scroll down with a selector, screenshot and react-devtools find."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names failure cases such as sparse snapshots, device locks, denied shutdowns and chained commands in sandboxes."
+      },
+      "toolAccess": {
         "answer": "partly",
-        "reason": "The body packs many edge cases and cloud, React Native and remote capture details into one long file. Cloud booking and error handling could move to separate help files the agent reads only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete task triggers and the body adds specific CLI knowledge such as ref formats and close semantics. An agent would not reliably apply these without it."
+        "reason": "It needs a shell that can book cloud devices, release device locks and shut down emulators, which goes beyond reading the screen."
       }
     }
   }

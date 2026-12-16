@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T20:42:37Z",
+    "pushedAt": "2026-12-16T02:51:03Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 320000,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 47000,
     "sentiment": 0.95,
@@ -57,7 +57,7 @@
     "stepCount": 18,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 8100,
+    "installs": 8200,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -77,8 +77,9 @@
     "productivity"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds eval definitions, graders and reliability metrics that the plugin's build, review and fix flow does not provide."
   },
   "score": {
     "rubric": {
@@ -89,7 +90,7 @@
     "parts": [
       {
         "signal": "installs",
-        "points": 5.78,
+        "points": 5.79,
         "max": 10
       },
       {
@@ -216,14 +217,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Eval-driven development framework that defines capability and regression evals before coding, grades them with code, model, rule or human graders, and tracks pass at k reliability. Local utilities are included, with candidate execution disabled.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "e0e5b08b1ab694f6bca444a59ad1a991f378f216825fe1d0f9da1763059aa46b"
+    "promptVersion": 8,
+    "sourceHash": "e0e5b08b1ab694f6bca444a59ad1a991f378f216825fe1d0f9da1763059aa46b",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "bf100d562a6643406a67a0ec3c63a6b68058112f",
   "instructionHash": "d2d0b697aa11080a478a1da66188007c489e3306c0dfd87ff46930102ceae067",
   "kind": "skill",
@@ -303,6 +307,32 @@
     "commit": "bf100d562a6643406a67a0ec3c63a6b68058112f"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and activation list name clear triggers such as defining pass or fail criteria and building regression suites."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered define, implement, evaluate and report procedure with commands and report templates."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a worked authentication example and sample eval definitions and reports."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as disabled candidate execution, fail-closed fixtures, and a need for human review of security checks."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash and Write are broad for a skill that mainly defines and reports evals, though running eval commands needs some shell access."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

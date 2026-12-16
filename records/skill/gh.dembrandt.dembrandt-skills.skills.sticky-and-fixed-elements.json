@@ -83,8 +83,9 @@
     "wcag"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds UX layout guidance for sticky and fixed elements, a different domain from the CedarLoom session rules, change risk flow and GitHub automation it shares no capability with."
   },
   "score": {
     "rubric": {
@@ -196,15 +197,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Explains when to use position fixed versus sticky for headers, bottom toolbars, floating buttons and table headers, with z-index tokens and layer limits.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "83897e4de9997e956fa80cc96cd02e4396befea27815fe246ce6f3de6869e19a"
+    "promptVersion": 8,
+    "sourceHash": "83897e4de9997e956fa80cc96cd02e4396befea27815fe246ce6f3de6869e19a",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b58e530b3491f7872551b72199643ddacec14cce",
   "instructionHash": "ef195ad17cdc6efe5148d970c1de6df960513ac28050eb13411896fd25f0ef95",
   "kind": "skill",
@@ -247,5 +249,31 @@
     "path": "skills/sticky-and-fixed-elements",
     "commit": "b58e530b3491f7872551b72199643ddacec14cce"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and aliases state clearly when to use it, for deciding what stays on screen while scrolling."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a comparison table, CSS examples and a review checklist, but no ordered procedure for making the decision."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes CSS examples for the header, table header and z-index tokens."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes when fixed is too many layers and desktop caveats, but does not state scope limits or risks of the guidance."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It is guidance text that requests no tool access at all."
+      }
+    }
+  }
 }

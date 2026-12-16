@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9500,
-    "starTrend": 0.08,
+    "stars": 9600,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 570000,
+    "installs": 580000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -60,15 +60,16 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It covers external library documentation, which none of the listed capabilities do, though it sits beside the changelog reading capability by checking current upstream details."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 76.92,
+    "total": 76.94,
     "parts": [
       {
         "signal": "installs",
@@ -77,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.92,
+        "points": 9.94,
         "max": 10
       },
       {
@@ -202,12 +203,14 @@
     "github",
     "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Searches the Remotion documentation through its search index and reads matching pages as Markdown, so the agent can work from current API details.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "6be1c163c87060325c001c7198c389d3225ec7277b764b47ff1e5faa62d65041"
+    "promptVersion": 8,
+    "sourceHash": "6be1c163c87060325c001c7198c389d3225ec7277b764b47ff1e5faa62d65041",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -282,6 +285,32 @@
     "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it teaches how to find and read current documentation and names the other skill to load when it does not apply."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from searching to fetching each page and implementing against the result."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample search request and several example Markdown page addresses."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits, rate caps or risks, and mentions only the token saving as a benefit."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only calls a search service and fetches documentation pages, which is what the task needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

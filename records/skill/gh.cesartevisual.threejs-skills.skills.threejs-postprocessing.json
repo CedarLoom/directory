@@ -80,8 +80,9 @@
     "webxr"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds domain knowledge about Three postprocessing passes that the plugin's workflow and review capabilities do not cover, and it can guide work the plugin's flows perform."
   },
   "score": {
     "rubric": {
@@ -193,15 +194,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guidance skill for adding or debugging Three postprocessing pipelines, covering bloom, antialiasing, ambient occlusion, depth effects and render target composition across WebGL and WebGPU renderers, with version-specific API changes to check.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "77069e2a8de05e9002efc5c59f310b0a9f6c58f174c8b6de21a3ea5981bfe3ff"
+    "promptVersion": 8,
+    "sourceHash": "77069e2a8de05e9002efc5c59f310b0a9f6c58f174c8b6de21a3ea5981bfe3ff",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "1a918af32df956d5189d4cc88d0ae2f6c6a3a216d67af5a43f07b0c9a7c26c5b",
   "kind": "skill",
@@ -258,5 +260,31 @@
     "path": "skills/threejs-postprocessing",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening text state that it applies when adding or debugging bloom, antialiasing, depth effects and pipeline composition."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives an ordered set of checks, such as tracing pass order and comparing effects enabled and disabled, but not a numbered procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no code samples or worked examples, only links and API names."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes renderer requirements and revision-specific API changes to check, but has no explicit section on limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The frontmatter requests no tools, and the task is advisory text that needs none."
+      }
+    }
+  }
 }

@@ -74,8 +74,9 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Its audit mode reviews a project's TypeScript setup and applies hardening, like the audit capability, and it adds compiler-specific diagnosis beside the rest."
   },
   "score": {
     "rubric": {
@@ -189,12 +190,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides TypeScript setup and diagnosis, covering compiler errors, tsconfig and strictness flags, module resolution, type-check performance, framework checkers and migrations, with helper scripts and an audit mode.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "c6b6056be80c0f33bec535e19f105d8052b7450f4beeeec27b3165314add38bc"
+    "promptVersion": 8,
+    "sourceHash": "c6b6056be80c0f33bec535e19f105d8052b7450f4beeeec27b3165314add38bc",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "a8695bc3f9674e8d68483c3536236ce63a9e0269dd179af38d29287e7f218800",
   "kind": "skill",
@@ -440,5 +443,31 @@
     "path": "skills/typescript",
     "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "Its description and decision tree name clear triggers such as compiler errors, tsconfig and module resolution, and it excludes routine feature work."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered core workflow and a decision tree that maps each symptom to a procedure."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a table of framework typecheck commands and config guidance, but few worked input and output examples."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that it is not for routine work, warns against silencing diagnostics with any or suppression comments, and says not to run prepare itself."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs Python helper scripts and project checkers that read node-modules, which the task needs, but it can also run arbitrary project typecheck scripts."
+      }
+    }
+  }
 }

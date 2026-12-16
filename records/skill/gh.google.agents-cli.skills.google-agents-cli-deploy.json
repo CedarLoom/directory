@@ -78,8 +78,9 @@
     "google-cloud"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "it shares CedarLoom's rule of waiting for the owner's explicit yes before deploying and its setup of pipelines and infrastructure, while adding Google Cloud agent deployment."
   },
   "score": {
     "rubric": {
@@ -220,12 +221,14 @@
     "github",
     "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides deployment of an agent built with agents-cli to Google Cloud Agent Runtime, Cloud Run or GKE, covering target choice, owner sign off before each deploy, Terraform, secrets, IAM, pipelines, rollback and gateways.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "49c8aff2b56092249d0210dbaaade29c395fa449dc9fffdbee147d99481f0a72"
+    "promptVersion": 8,
+    "sourceHash": "49c8aff2b56092249d0210dbaaade29c395fa449dc9fffdbee147d99481f0a72",
+    "generatedAt": "2026-12-16T18:51:12.535Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-16",
   "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
   "instructionHash": "f6fee55ae008a3fe448fc188c73f86be61e82f2638204d1dd0a26d8740f06257",
   "kind": "skill",
@@ -305,6 +308,32 @@
       "line": 60
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear triggers such as deploying to production, adding pipelines, setting up Terraform and rolling back."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Sections 1 to 3 give a numbered procedure with checks, approval gates and ordered infrastructure steps."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible text includes no worked examples, only commands and tables."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets rules such as never deploying without an explicit yes and warns about identity choices, but it names no general limits in the visible text."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the agents-cli binary and runs deploys and Terraform applies on Google Cloud, which is broad but tied to its deployment task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",
