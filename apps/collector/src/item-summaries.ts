@@ -69,7 +69,7 @@ export const isClaudeModel = (model: string): boolean =>
   model.startsWith(claudePrefix) && model.length > claudePrefix.length;
 
 // Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
-const promptVersion = 7;
+const promptVersion = 8;
 // Summaries of this prompt version or later are reused while they pass today's checks; raise promptVersion and set this to it when every summary should be redone.
 const firstReusable = 1;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.
@@ -92,16 +92,20 @@ const summaryRules = [
   'sentence instead of a colon.',
   'Use a full stop, question or exclamation mark only at the end of a sentence, never inside a word, a number or',
   'parentheses or after an abbreviation such as etc, vs, e.g. or i.e., and start each sentence with a capital letter,',
-  'never with a digit or a lower-case name such as npm or iOS: write Node or Python 3 rather than Node.js or 3.12, for',
-  'example rather than e.g., the CLAUDE file, the skill file or the README rather than CLAUDE.md, SKILL.md or README.md,',
-  'and leave out any URL, host name, IP address, file name, mail address, hexadecimal number such as 0x1F and number of',
-  'seven or more digits.',
+  'never with a digit or a lower-case name such as npm or iOS: write Node, Three or Python 3 rather than Node.js,',
+  'Three.js, v2.1 or 3.12, never put a full stop inside a version or decimal number, write for example rather than e.g.,',
+  'write the CLAUDE file, the skill file or the README rather than CLAUDE.md, SKILL.md or README.md, and leave out any',
+  'URL, host name, IP address, file name, mail address, hexadecimal number such as 0x1F and number of seven or more',
+  'digits.',
   'Never state or suggest that the item is safe, secure, trusted, official, endorsed, certified, verified, vetted,',
   'audited, approved, guaranteed, harmless, recommended, popular, top-rated, the best or better than others, even',
-  'when the texts say so. So in any sense, even in a name or a phrase, never write a word that starts with safe, trust,',
-  'official, endors, recommend, certif or guarant, nor the words vet, vets, vetted, vetting, best, popular, verified,',
-  'approved, audited, harmless, malware-free or top-rated: write conventions for best practices, suggestions for',
-  'recommendations and checks for safety checks.',
+  'when the texts say so. So in any sense, even in a name, a phrase or part of a hyphenated word such as type-safe,',
+  'null-safe, safe-area or best-effort, never write a word that starts with safe, trust, official, endors, recommend,',
+  'certif or guarant, nor the words vet, vets, vetted, vetting, best, popular, verified, approved, audited, harmless,',
+  'malware-free or top-rated, also when naming the item topic: write security or precautions for safety, reliance or',
+  'known for trust, TLS credentials or keys for certificates, conventions for best practices, suggests for recommends,',
+  'suggestions for recommendations, checked for verified, confirmed for approved, reviewed for audited and assured for',
+  'guaranteed.',
   `When the texts do not say what the item does, answer ${noSummary}.`,
 ].join(' ');
 
@@ -112,16 +116,18 @@ function systemPrompt(capabilities: readonly string[]): string {
     'CedarLoom is a Claude Code plugin with these capabilities:',
     ...capabilities.map((capability) => `- ${capability}`),
     [
-      'Write the summary on the first line of your answer. On the second line, write overlaps when the item does what',
-      'one of these capabilities does, else complements, then a colon, a space and one sentence of at most 200',
-      'characters, under the same rules as the summary, that names what it shares with them or what it adds beside them.',
+      'Write only the summary on the first line of your answer, with no heading or label. On the second line, write',
+      'overlaps when the item does what one of these capabilities does, else complements, then a colon, a space and one',
+      'sentence of at most 200 characters that names what it shares with them or what it adds beside them. For a plugin,',
+      'stop after the second line and write no review lines.',
     ].join(' '),
     [
       'When the item is a skill, review its text on five more lines, one per check in this order: when to use (it states',
       'clearly when to use the skill), steps (it gives steps or a procedure), examples (it includes examples), limits (it',
       'names its limits or risks) and tool access (it asks for no more tool access than its task needs). Write each line',
       'as the check name, a colon, a space, yes, partly or no, a colon, a space and one sentence of at most 150',
-      'characters, under the same rules as the summary, that gives the reason.',
+      'characters that gives the reason. Follow the same plain-text, punctuation, full-stop and banned-word rules on the',
+      'fit line and every review line, including limits and tool access.',
     ].join(' '),
   ].join('\n');
 }
@@ -133,7 +139,11 @@ interface Fit {
 }
 
 const modelFit = z.object({ label: z.enum(['complements', 'overlaps']), reason: fitReason });
-const fitLine = /^\**(complements|overlaps)\**\s*:\s*(.+)$/i;
+const linePrefix = '(?:[-*]\\s+|\\d+[.)]\\s+)?';
+const fitLine = new RegExp(
+  `^${linePrefix}\\**(?:(?:cedarloom\\s+)?fit\\s*:\\s*\\**)?(complements|overlaps)\\**\\s*:\\s*\\**\\s*(.+)$`,
+  'i',
+);
 
 type Checks = ItemReview['checks'];
 
@@ -144,8 +154,11 @@ const checkNames: Record<keyof Checks, string> = {
   limits: 'limits',
   toolAccess: 'tool access',
 };
-const checkNamePattern = '(?:[-*]\\s+|\\d+[.)]\\s+)?\\**(when to use|steps|examples|limits|tool access)';
-const checkLine = new RegExp(`^${checkNamePattern}\\**\\s*:\\s*\\**\\s*(yes|partly|no)\\**\\s*[:.,-]\\s*(.+)$`, 'i');
+const checkNamePattern = `${linePrefix}\\**(when[- ]to[- ]use|steps|examples|limits|tool[- ]access)`;
+const checkLine = new RegExp(
+  `^${checkNamePattern}\\**\\s*:\\s*\\**\\s*(yes|partly|no)\\**\\s*[:.,\\u2013\\u2014-]\\s*\\**\\s*(.+)$`,
+  'i',
+);
 // A check name and a colon, which no summary text holds, keep a line out of the summary though the rest is unreadable.
 const checkStart = new RegExp(`^${checkNamePattern}\\**\\s*:`, 'i');
 // The first line is the summary, whatever it holds.
@@ -253,13 +266,55 @@ type DropOutcome = { dropped: string; rules?: readonly string[] };
 
 const ruleMessages = (error: z.ZodError) => [...new Set(error.issues.map(({ message }) => message))];
 
+const maxSummaryChars = 300;
+const maxSummarySentences = 2;
+const sentenceBreak = /(?<=[.!?]) (?=[A-Z])/;
+
+// Only clean prose exceeding length or sentence count is trimmed; any character, dot, IP or claim failure stays dropped.
+const lengthOrSentencesOnly = (error: z.ZodError): boolean =>
+  error.issues.every(
+    ({ code, message }) => code === 'too_big' || message === `more than ${maxSummarySentences} sentences`,
+  );
+
+/** Keeps the longest prefix of 1 to 2 complete sentences within the character cap, or undefined if none fits. */
+function trimCleanSentences(text: string): string | undefined {
+  const sentences = text.split(sentenceBreak);
+  if (sentences.length <= 1) return undefined;
+  for (let count = Math.min(maxSummarySentences, sentences.length); count >= 1; count -= 1) {
+    const candidate = sentences.slice(0, count).join(' ');
+    if (candidate.length <= maxSummaryChars && candidate !== text) return candidate;
+  }
+  return undefined;
+}
+
+/** Normalizes `raw` and validates it against `summaryText`, trimming clean trailing sentences when only length or sentence count fails. */
+function parseContractText(raw: string): { text: string } | { rules: readonly string[] } {
+  const normalized = withSafeCharacters(raw);
+  const parsed = summaryText.safeParse(normalized);
+  if (parsed.success) return { text: parsed.data };
+  if (lengthOrSentencesOnly(parsed.error)) {
+    const trimmed = trimCleanSentences(normalized);
+    if (trimmed !== undefined) {
+      const retry = summaryText.safeParse(trimmed);
+      if (retry.success) return { text: retry.data };
+    }
+  }
+  return { rules: ruleMessages(parsed.error) };
+}
+
+const copiesDescription = (text: string, description: string | undefined): boolean =>
+  description !== undefined && wording(text) === wording(description);
+
+const isNoSummary = (text: string): boolean => text.replace(/\.$/, '') === noSummary;
+
 /** The reason of an answer line under the summary contract, or why it fails; a reason that copies the description fails. */
 function lineReason(text: string | undefined, description: string | undefined): { reason: string } | { fails: string } {
-  const reason = fitReason.safeParse(withSafeCharacters(text?.trim() ?? ''));
-  if (!reason.success) return { fails: `fails the summary contract: ${ruleMessages(reason.error).join('; ')}` };
-  if (description !== undefined && wording(reason.data) === wording(description))
-    return { fails: 'copies the repository description' };
-  return { reason: reason.data };
+  const raw = text?.trim() ?? '';
+  if (copiesDescription(raw, description)) return { fails: 'copies the repository description' };
+  const parsed = parseContractText(raw);
+  if ('rules' in parsed) return { fails: `fails the summary contract: ${parsed.rules.join('; ')}` };
+  if (copiesDescription(parsed.text, description)) return { fails: 'copies the repository description' };
+  return { reason: parsed.text };
 }
 
 /** The fit of the answer's fit line, or why it has none. */
@@ -274,7 +329,9 @@ function answerFit(match: RegExpExecArray | undefined, description: string | und
 function answerChecks(lines: readonly string[], description: string | undefined): Checks | string {
   const checks: Record<string, { answer: string | undefined; reason: string }> = {};
   for (const [key, name] of Object.entries(checkNames)) {
-    const match = lines.map((line) => checkLine.exec(line)).find((found) => found?.[1]?.toLowerCase() === name);
+    const match = lines
+      .map((line) => checkLine.exec(line))
+      .find((found) => found?.[1]?.toLowerCase().replaceAll('-', ' ') === name);
     if (!match) return `no ${name} line`;
     const reason = lineReason(match[3], description);
     if ('fails' in reason) return `the ${name} reason ${reason.fails}`;
@@ -290,18 +347,30 @@ interface Answer {
   checks: Checks | string | undefined;
 }
 
-/** The answer's lines but its fit and check lines; a skill's check lines follow its fit line, so a check line the pattern misses stays out. */
-function summaryLines(lines: readonly string[], fitAt: number, kind: ItemKind): string {
-  const end = kind === 'skill' && fitAt !== -1 ? fitAt : lines.length;
-  return lines
-    .slice(0, end)
-    .filter((line, index) => index !== fitAt && !isCheckLine(line, index))
-    .join(' ');
+/** The answer's lines before the earliest fit or check line; anything after it stays out of the summary. */
+function summaryLines(lines: readonly string[], fitAt: number): string {
+  const firstCheckAt = lines.findIndex(isCheckLine);
+  const boundaries = [fitAt, firstCheckAt].filter((index) => index !== -1);
+  const end = boundaries.length === 0 ? lines.length : Math.min(...boundaries);
+  return lines.slice(0, end).join(' ');
 }
 
 /** A skill's checks, written only from its SKILL.md, never from the repository description alone. */
 function skillChecks(lines: readonly string[], kind: ItemKind, { source, description }: Sources): Answer['checks'] {
   return kind === 'skill' && source !== undefined ? answerChecks(lines.filter(isCheckLine), description) : undefined;
+}
+
+/** Validates the summary line text against NONE, description copies and the summary contract. */
+function validateSummary(first: string, description: string | undefined): { text: string } | DropOutcome {
+  if (isNoSummary(first)) return { dropped: 'the source does not say what the item does' };
+  // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
+  if (copiesDescription(first, description)) return { dropped: 'the answer copies the repository description' };
+  const parsed = parseContractText(first);
+  if ('rules' in parsed)
+    return { dropped: `the answer fails the summary contract: ${parsed.rules.join('; ')}`, rules: parsed.rules };
+  if (isNoSummary(parsed.text)) return { dropped: 'the source does not say what the item does' };
+  if (copiesDescription(parsed.text, description)) return { dropped: 'the answer copies the repository description' };
+  return parsed;
 }
 
 /** The summary of an answer's lines with its fit and checks, or why it is dropped and which contract rules failed. */
@@ -313,21 +382,13 @@ function answerText(answer: SummaryAnswer, kind: ItemKind, sources: Sources): An
     .filter((line) => line !== '');
   const fitAt = lines.findIndex((line, index) => index > 0 && fitLine.test(line));
   const fit = fitAt === -1 ? undefined : (fitLine.exec(lines[fitAt] ?? '') ?? undefined);
-  const first = summaryLines(lines, fitAt, kind);
-  const { description } = sources;
-  if (first.replace(/\.$/, '') === noSummary) return { dropped: 'the source does not say what the item does' };
-  // No record holds the repository description, so an answer that repeats it is no summary of the Directory's own.
-  if (description !== undefined && wording(first) === wording(description))
-    return { dropped: 'the answer copies the repository description' };
-  const parsed = summaryText.safeParse(withSafeCharacters(first));
-  if (parsed.success)
-    return {
-      text: parsed.data,
-      fit: answerFit(fit, description),
-      checks: skillChecks(lines, kind, sources),
-    };
-  const rules = ruleMessages(parsed.error);
-  return { dropped: `the answer fails the summary contract: ${rules.join('; ')}`, rules };
+  const validated = validateSummary(summaryLines(lines, fitAt), sources.description);
+  if ('dropped' in validated) return validated;
+  return {
+    text: validated.text,
+    fit: answerFit(fit, sources.description),
+    checks: skillChecks(lines, kind, sources),
+  };
 }
 
 interface SummaryStep {

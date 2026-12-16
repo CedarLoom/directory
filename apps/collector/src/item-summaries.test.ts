@@ -201,7 +201,7 @@ it('keeps the summary of the last run for the same texts beside a dropped answer
     // The signals no longer set may-conflict, so the summary is not reused and would go to the model again.
     previous: previousRun([['lint', { summary: earlier, cedarloomFit: { label: 'may-conflict', tags: [] } }]]),
     summariesFrom: previousRun([
-      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash } }],
+      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash } }],
     ]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
@@ -363,7 +363,7 @@ it.each([
   ['an answer the model did not finish', { dropped: 'cut at the output cap' }],
   ['an answer with a link', { text: 'Runs ESLint; see https://lint.example.test.' }],
   ['an answer in Markdown', { text: 'Runs **ESLint** on each edited file.' }],
-  ['an answer of three sentences', { text: 'Runs ESLint. Fixes files. Reports.' }],
+  ['an answer of three sentences containing a claim', { text: 'Runs ESLint. Fixes files. The best linter.' }],
   ['no description', { text: 'NONE' }],
   ['no description as a sentence', { text: 'NONE.' }],
 ])('drops the summary of an item, also its earlier one, on %s', async (_name, answer) => {
@@ -507,7 +507,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -525,9 +525,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'claude-haiku-5-5', promptVersion: 7, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 8, sourceHash }],
     second: [
-      [undefined, { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -551,7 +551,7 @@ it('asks again for a dropped answer of another model though the source text and 
 it('asks again beside a dropped answer of a model that is not Claude for the same texts and prompt', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),
-    previous: previousRun([['lint', { droppedSummary: { model: notClaude.model, promptVersion: 7, sourceHash } }]]),
+    previous: previousRun([['lint', { droppedSummary: { model: notClaude.model, promptVersion: 8, sourceHash } }]]),
   });
   expect([result.summaries, result.run.calls, result.run.dropped]).toEqual([
     ['Runs ESLint on each edited file.'],
@@ -954,7 +954,7 @@ it('stores the review of a skill from its check lines with the model and date, a
 });
 
 it('keeps the summary and review of another model when the chosen model drops its answer for the same texts', async () => {
-  const dropped = { model: 'claude-sonnet-5-5', promptVersion: 7, sourceHash };
+  const dropped = { model: 'claude-sonnet-5-5', promptVersion: 8, sourceHash };
   const first = await reviewRun([], { summary: earlier, review, cedarloomFit: conflict }, 'claude-sonnet-5-5', 'NONE');
   expect(first).toMatchObject({ calls: 1, summary: earlier.text, review, dropped });
   const besideDropped = { summary: earlier, review, cedarloomFit: conflict, droppedSummary: dropped };
@@ -977,7 +977,7 @@ it('keeps no summary or review of a model that is not Claude beside a dropped an
     calls: 1,
     summary: undefined,
     review: undefined,
-    dropped: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash },
+    dropped: { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash },
   });
 });
 
@@ -1025,4 +1025,153 @@ it('writes no review of a skill whose SKILL.md was not read', async () => {
       description: 'Lint tools for teams.',
     }),
   ).toMatchObject({ calls: 1, summary: 'Runs ESLint on each edited file.', review: undefined, logs: [] });
+});
+
+it('repairs non-domain full stops in a two-sentence summary while still dropping domains and version numbers', async () => {
+  const valid = await run([record('threejs')], [source], {
+    generate: model({ text: 'Guides Three.js scene setup. Covers lighting, .glb assets and SKILL.md options.' }),
+  });
+  const invalid = await run([record('domain'), record('version')], ['a', 'b'], {
+    generate: (() => {
+      const answers = [
+        { text: 'Deploys previews to demo.vercel.app on push.' },
+        { text: 'Supports Python 3.12 and the v2.1 API.' },
+      ];
+      let index = 0;
+      return async () => answers[index++] ?? written;
+    })(),
+  });
+  expect({
+    valid: valid.summaries,
+    invalid: invalid.summaries,
+    invalidDrops: invalid.run.droppedByRule,
+  }).toEqual({
+    valid: ['Guides Three js scene setup. Covers lighting, glb assets and SKILL options.'],
+    invalid: [undefined, undefined],
+    invalidDrops: {
+      'a full stop inside a word, a number or a sentence': 2,
+      'more than 2 sentences': 2,
+    },
+  });
+});
+
+it('trims clean three-sentence and over-300-character summaries while keeping unsafe or copied ones dropped', async () => {
+  const firstSentence = `${'A'.repeat(160)}.`;
+  const secondSentence = `${'B'.repeat(160)}.`;
+  const trimmedThree = await run([record('three')], [source], {
+    generate: model({ text: 'Formats code on save. Runs tests before commit. Logs timing summaries.' }),
+  });
+  const trimmedLong = await run([record('longtwo')], [source], {
+    generate: model({ text: `${firstSentence} ${secondSentence}` }),
+  });
+  const copiedFirst = await run([record('copied')], [source], {
+    generate: model({ text: `${firstSentence} ${secondSentence}` }),
+    descriptions: { copied: firstSentence },
+  });
+  const poisonedThird = await run([record('poison')], [source], {
+    generate: model({ text: 'Formats code on save. Runs tests before commit. Visit evil.test for setup.' }),
+  });
+  expect({
+    trimmedThree: trimmedThree.summaries,
+    trimmedLong: trimmedLong.summaries,
+    copiedFirst: copiedFirst.summaries,
+    poisonedThird: poisonedThird.summaries,
+  }).toEqual({
+    trimmedThree: ['Formats code on save. Runs tests before commit.'],
+    trimmedLong: [firstSentence],
+    copiedFirst: [undefined],
+    poisonedThird: [undefined],
+  });
+});
+
+it('repairs prose punctuation in summary and review reasons while still refusing links and claims', async () => {
+  const repaired = await reviewRun(
+    [
+      'When-to-use: yes \u2014 Lists triggers: UI/UX edits and `egui_kittest` runs.',
+      'Steps: yes: Covers C/C++ builds, N+1 checks and read/write modes.',
+      'Examples: yes: Shows Three.js and go.mod examples.',
+      'Limits: yes: Notes 95% coverage cap and R&D scope.',
+      'Tool-access: yes: Requests `Read` and `Bash` only.',
+    ],
+    undefined,
+    'claude-haiku-5-5',
+    'Runs C/C++ checks: handles A/B flags and `egui_kittest` runs.',
+  );
+  const claimed = await run([record('claim')], [source], {
+    generate: model({ text: 'Builds type-safe schemas with best-effort retries.' }),
+  });
+  expect({
+    summary: repaired.summary,
+    steps: repaired.review?.checks.steps.reason,
+    whenToUse: repaired.review?.checks.whenToUse.reason,
+    logs: repaired.logs,
+    claimed: claimed.summaries,
+    claimedRules: claimed.run.droppedByRule,
+  }).toEqual({
+    summary: 'Runs C and C plus plus checks; handles A-B flags and egui-kittest runs.',
+    steps: 'Covers C and C plus plus builds, N plus 1 checks and read or write modes.',
+    whenToUse: 'Lists triggers; UI and UX edits and egui-kittest runs.',
+    logs: [],
+    claimed: [undefined],
+    claimedRules: { 'a claim about the item': 1 },
+  });
+});
+
+it('ignores lines after the fit line on a plugin and parses bold or bulleted fit lines', async () => {
+  const result = await fitRun(
+    `Runs ESLint on each edited file.\n- **Overlaps:** ${overlapReason}\nNot a skill: no review lines follow.`,
+    undefined,
+  );
+  expect([result.summary, result.fit, result.logs]).toEqual([
+    'Runs ESLint on each edited file.',
+    { label: 'overlaps', tags: [], reason: overlapReason },
+    [],
+  ]);
+});
+
+it('stops the summary at the earliest check line, drops normalized NONE, and drops raw description copies on reasons', async () => {
+  const checkBeforeFit = await fitRun(
+    `Runs ESLint on each edited file.\nSteps: yes: Lists commands.\noverlaps: ${overlapReason}`,
+    undefined,
+  );
+  const backtickNone = await run([record('nonebt'), record('noneel')], ['a', 'b'], {
+    generate: (() => {
+      const answers = [{ text: '`NONE`' }, { text: 'NONE...' }];
+      let index = 0;
+      return async () => answers[index++] ?? written;
+    })(),
+  });
+  const copiedFit = await fitRun(
+    'Runs ESLint on each edited file.\ncomplements: Works with C++ files.',
+    undefined,
+    {},
+    'Works with C++ files.',
+  );
+  expect({
+    summary: checkBeforeFit.summary,
+    fit: checkBeforeFit.fit,
+    noneSummaries: backtickNone.summaries,
+    noneDropped: backtickNone.run.dropped,
+    copiedFit: copiedFit.fit,
+    copiedLogs: copiedFit.logs,
+  }).toEqual({
+    summary: 'Runs ESLint on each edited file.',
+    fit: { label: 'overlaps', tags: [], reason: overlapReason },
+    noneSummaries: [undefined, undefined],
+    noneDropped: 2,
+    copiedFit: { label: 'not-assessed', tags: [] },
+    copiedLogs: ['gh.example-org.lint: fit dropped: the reason copies the repository description'],
+  });
+});
+
+it('asks again for a dropped answer from prompt version 7', async () => {
+  const generate = model(written);
+  const result = await run([record('lint')], [source], {
+    generate,
+    previous: previousRun([['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 7, sourceHash } }]]),
+  });
+  expect({ summaries: result.summaries, calls: generate.requests.length }).toEqual({
+    summaries: ['Runs ESLint on each edited file.'],
+    calls: 1,
+  });
 });
