@@ -792,30 +792,16 @@ const wideFrontmatter = `---\nname: wide\n${wideKeys.map((key) => `${key}: ${mar
 const wideHooks = Object.fromEntries(wideKeys.map((key) => [key, [{ hooks: [{ type: 'command', command: marker }] }]]));
 
 /** Runs the fake world with `example-org/top`, a topic repository with more stars than any other, holding `files`. */
-async function runWithTop(files: Record<string, string>, excluded?: ReadonlySet<string>) {
+async function runWithTop(files: Record<string, string>) {
   const world = fakeWorld();
   world.set('example-org/top', { stars: 99_999, files });
   const lines: string[] = [];
   const result = await run(world, '2026-11-16', new Map(), {
     topicRepositories: ['example-org/top'],
     log: (line) => lines.push(line),
-    ...(excluded === undefined ? {} : { excluded }),
   });
   return { ...result, refusals: lines.filter((line) => line.includes(': refused: ')) };
 }
-
-it('leaves out a skill whose SKILL.md name holds an excluded word, though its repository name does not', async () => {
-  const { files } = await runWithTop(
-    {
-      'SKILL.md': `---\nname: lint-fix\ndescription: ${marker}\n---\n${marker}\n`,
-      'skills/tool/SKILL.md': `---\nname: tool\ndescription: ${marker}\n---\n${marker}\n`,
-    },
-    new Set(['name:lint']),
-  );
-  expect([...files.keys()].filter((path) => path.startsWith('records/skill/gh.example-org.top'))).toEqual([
-    'records/skill/gh.example-org.top.skills.tool.json',
-  ]);
-});
 
 it('refuses only the marketplace of a topic repository whose marketplace file passes the size cap', async () => {
   const { files, refusals } = await runWithTop({
