@@ -7,16 +7,15 @@ import {
   itemReview,
   type ItemSummary,
   itemSummary,
-  summaryText,
 } from '@directory/contracts';
 import { z } from 'zod';
 import { byCodeUnits } from './code-unit-order.ts';
+import { contractText } from './contract-text.ts';
 import type { DataFiles } from './data-files.ts';
 import { AnswerStatusError, RequestError } from './http-client.ts';
 import type { ItemKind, ItemRecord } from './records.ts';
 import type { RunReport } from './run-report.ts';
 import { cutToBytes } from './utf8-cut.ts';
-import { withSafeCharacters } from './safe-characters.ts';
 
 /** One request to the model: the system prompt, the user message that holds the source texts, and the output cap. */
 export interface SummaryRequest {
@@ -266,40 +265,10 @@ type DropOutcome = { dropped: string; rules?: readonly string[] };
 
 const ruleMessages = (error: z.ZodError) => [...new Set(error.issues.map(({ message }) => message))];
 
-const maxSummaryChars = 300;
-const maxSummarySentences = 2;
-const sentenceBreak = /(?<=[.!?]) (?=[A-Z])/;
-
-// Only clean prose exceeding length or sentence count is trimmed; any character, dot, IP or claim failure stays dropped.
-const lengthOrSentencesOnly = (error: z.ZodError): boolean =>
-  error.issues.every(
-    ({ code, message }) => code === 'too_big' || message === `more than ${maxSummarySentences} sentences`,
-  );
-
-/** Keeps the longest prefix of 1 to 2 complete sentences within the character cap, or undefined if none fits. */
-function trimCleanSentences(text: string): string | undefined {
-  const sentences = text.split(sentenceBreak);
-  if (sentences.length <= 1) return undefined;
-  for (let count = Math.min(maxSummarySentences, sentences.length); count >= 1; count -= 1) {
-    const candidate = sentences.slice(0, count).join(' ');
-    if (candidate.length <= maxSummaryChars && candidate !== text) return candidate;
-  }
-  return undefined;
-}
-
-/** Normalizes `raw` and validates it against `summaryText`, trimming clean trailing sentences when only length or sentence count fails. */
+/** `raw` as a summary text, or the rules it breaks. */
 function parseContractText(raw: string): { text: string } | { rules: readonly string[] } {
-  const normalized = withSafeCharacters(raw);
-  const parsed = summaryText.safeParse(normalized);
-  if (parsed.success) return { text: parsed.data };
-  if (lengthOrSentencesOnly(parsed.error)) {
-    const trimmed = trimCleanSentences(normalized);
-    if (trimmed !== undefined) {
-      const retry = summaryText.safeParse(trimmed);
-      if (retry.success) return { text: retry.data };
-    }
-  }
-  return { rules: ruleMessages(parsed.error) };
+  const parsed = contractText(raw);
+  return parsed.success ? { text: parsed.data } : { rules: ruleMessages(parsed.error) };
 }
 
 const copiesDescription = (text: string, description: string | undefined): boolean =>

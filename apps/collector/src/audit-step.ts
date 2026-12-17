@@ -1,6 +1,7 @@
-import { type AuditFile, contentHash, summaryText } from '@directory/contracts';
+import { type AuditFile, contentHash } from '@directory/contracts';
 import { currentRubric } from '@directory/scoring';
 import { currentAudit } from './audits.ts';
+import { contractText } from './contract-text.ts';
 import type {
   AuditAnswer,
   AuditRequest,
@@ -10,7 +11,6 @@ import type {
   Auditor,
 } from './providers/auditor/contract.ts';
 import type { ItemRecord } from './records.ts';
-import { withSafeCharacters } from './safe-characters.ts';
 
 export interface AuditSettings {
   auditor: Auditor;
@@ -96,7 +96,7 @@ function auditOf(record: Audited, inputHash: string, answer: AuditAnswer, judged
     rubric.judged.criteria.map(({ id }) => {
       const given = answer.answers[id];
       if (given === undefined) throw new Error(`the answer lacks ${id}`);
-      const reason = summaryText.safeParse(withSafeCharacters(given.reason));
+      const reason = contractText(given.reason);
       if (!reason.success)
         broken.push(`${id}: ${unique(reason.error.issues.map((issue) => ruleOf(issue, given.reason))).join(', ')}`);
       return [id, reason.success ? { answer: given.answer, reason: reason.data } : { answer: given.answer }];
