@@ -30,9 +30,8 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
       </Title>
       <Text size="lg" c="dimmed">
         <Trans id="home.lead">
-          Find skills and plugins for coding agents: Claude Code, Codex, Antigravity and OpenCode. Each item has a score
-          from 0 to 100, built from public facts such as how recently it was updated, its license and risky patterns in
-          its files, and names the agents it works in.
+          Find skills and plugins for coding agents. Each item has a score from 0 to 100, built from public facts such
+          as how recently it was updated, its license and risky patterns in its files, and names the agents it works in.
         </Trans>
       </Text>
       <Text>
