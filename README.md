@@ -17,22 +17,24 @@ The CedarLoom Directory helps you find skills and plugins for coding agents: [Cl
 
 1. Open [cedarloom.github.io/directory](https://cedarloom.github.io/directory/).
 2. Pick a kind of item, such as Skills (the kinds are explained below). The list starts with the highest score.
-3. Open an item. Its page shows where each point of its score came from, and for a skill or a plugin, the commands that install it.
+3. Open an item. Its page shows where each point of its score came from, the commands that install it, the agents it works in and its score history.
 
-The [Method page](https://cedarloom.github.io/directory/method/) explains how each score is built.
+The [Method page](https://cedarloom.github.io/directory/method/) explains how each score is built. [Check a file](https://cedarloom.github.io/directory/check/) scores a pasted SKILL.md or plugin.json in your browser, without uploading it. [Data for agents](https://cedarloom.github.io/directory/for-agents/) describes the published JSON files and the Atom feed of new and changed scores.
 
 ## What it lists
 
-| Kind   | What it is                                                                                   |
-| ------ | -------------------------------------------------------------------------------------------- |
-| Skill  | Instructions and files that Claude loads when a task needs them.                             |
-| Plugin | A package you install into Claude Code. It can bundle skills, agents, hooks and MCP servers. |
+| Kind   | What it is                                                                                      |
+| ------ | ----------------------------------------------------------------------------------------------- |
+| Skill  | Instructions and files that a coding agent loads when a task needs them.                        |
+| Plugin | A package you install into a coding agent. It can bundle skills, agents, hooks and MCP servers. |
 
 ## What the score means
 
 - It is computed the same way for every item of a kind, from public facts. Nobody sets a score by hand.
 - Nothing is installed or run, so the score does not say whether an item works.
-- Stars and their 30-day gain or loss count toward the score, beside maintenance, quality and safety. They count for the whole repository, not for one item inside it.
+- The score adds up points for reception, maintenance, license, quality, token cost, safety and content, and for a plugin a listing in an official marketplace.
+- Reception counts the stars of the item's repository, the stars it gained in 30 days and, for a skill, how often it was installed. Stars count for the whole repository, not for one item inside it.
+- A model writes an item's summary and, for a skill, a review of its SKILL.md, and grades its text in a prompt audit. The page marks each as written by a model that can be wrong; none of them changes the score.
 - Safety flags mark patterns that need care, such as a skill that allows any shell command without asking. They are not a security audit.
 - The collector runs every day. When a run fails, the site keeps the data of the last run that passed.
 
@@ -61,6 +63,8 @@ The repository holds:
 | `apps/collector`     | reads the sources and writes the records          |
 | `apps/site`          | the site                                          |
 | `rubrics`            | the released rubric of each kind and their hashes |
+| `curation`           | exclusions, categories and score corrections      |
+| `audits`             | the prompt audits the refresh attaches            |
 
 - Development: [AGENTS.md](AGENTS.md) lists the commands and rules
 - Licenses: [REUSE.toml](REUSE.toml)
