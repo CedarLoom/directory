@@ -95,8 +95,9 @@ function Fields() {
         <Trans id="agents.fieldsIntro">
           The index and each slice hold schemaVersion, which is 6, and items, the rows ordered by kind and id. A field
           the list marks as optional is left out where it has no value. The{' '}
-          <ExternalLink href={indexSchema}>JSON Schema</ExternalLink> states each field and its type; the Directory
-          checks some rules across fields, such as a reason's sentence count, only in its own parser.
+          <ExternalLink href={indexSchema}>JSON Schema</ExternalLink> states each field and its type; the Directory's
+          own parser also checks rules the JSON Schema does not hold, such as the sentence count of a summary or a
+          reason.
         </Trans>
       </Text>
       <List>
