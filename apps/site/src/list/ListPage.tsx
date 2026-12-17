@@ -287,13 +287,16 @@ function ListPagination({ pages, page, onChange }: { pages: number; page: number
   );
 }
 
+// Vite inlines the map at each use of import.meta.env.CODE_USES: read it once.
+const codeUses = import.meta.env.CODE_USES;
+
 /** A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. */
 export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: Props) {
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search, kind);
   const sort = effectiveSort(search.sort, kind);
-  const shown = useMemo(() => filterRows(rows, filters, runAt, import.meta.env.CODE_USES), [rows, filters, runAt]);
-  const counts = useMemo(() => choiceCounts(rows, filters, runAt, import.meta.env.CODE_USES), [rows, filters, runAt]);
+  const shown = useMemo(() => filterRows(rows, filters, runAt, codeUses), [rows, filters, runAt]);
+  const counts = useMemo(() => choiceCounts(rows, filters, runAt, codeUses), [rows, filters, runAt]);
   const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
   const pages = Math.max(1, Math.ceil(shown.length / pageSize));
   const page = Math.min(search.page, pages);

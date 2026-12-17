@@ -68,7 +68,7 @@ const previousFiles = new Map<string, string>([
 ]);
 
 it('derives folder names from location, resets listedIn/provenance, keeps unlicensed skills and marks shared-folder manifest skills', () => {
-  const { candidates, sharedManifestIds } = readPreviousSkills(previousFiles);
+  const { candidates, sharedManifestIds } = readPreviousSkills(previousFiles, () => undefined);
   expect({
     candidates: candidates.map(({ id, name, listedIn, provenance, location }) => ({
       id,
