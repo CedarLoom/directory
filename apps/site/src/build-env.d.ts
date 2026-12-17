@@ -11,6 +11,8 @@ interface ImportMetaEnv {
   readonly FRONT_TILES: import('./home/front-tiles.ts').FrontTiles;
   /** The related items of each listed item with any, by `kind/id`, from src/item/related-items.ts; read only by the item loader, so a page opened directly does not load it. */
   readonly RELATED_ITEMS: Readonly<Record<string, readonly import('./item/related-items.ts').RelatedItem[]>>;
+  /** The sorted tag names of the listed items, read from index.json at build time. */
+  readonly TAG_NAMES: readonly string[];
   /** `true` when the build shows the fixture data, as no collected data is published yet. */
   readonly VITE_FIXTURE_DATA?: string;
 }

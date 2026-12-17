@@ -1,7 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 import { Anchor, Code, List, Stack, Text, Title } from '@mantine/core';
 import type { ReactNode } from 'react';
-import type { Row } from '../data-types.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { kinds } from '../vocabulary.ts';
 import './catalog.ts';
@@ -232,8 +231,7 @@ function StateFields() {
 }
 
 /** The addresses and fields of the data files, for agents and programs that read the Directory. */
-export function AgentDataPage({ rows }: { rows: readonly Row[] }) {
-  const tags = [...new Set(rows.flatMap((row) => row.tags))].toSorted();
+export function AgentDataPage({ tags }: { tags: readonly string[] }) {
   return (
     <Stack gap="lg">
       <Title order={1}>
