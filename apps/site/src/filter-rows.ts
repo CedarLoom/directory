@@ -102,7 +102,7 @@ export function choiceCounts(
   runAt: string,
   codeUses: Readonly<Record<string, CodeUse>>,
 ): ChoiceCounts {
-  // The text filter runs once here, not once per option.
+  // A keystroke counts about 25 options: the text matches are shared by all of them.
   const matched = filters.q === '' ? rows : rows.filter((row) => matchesText(row, filters.q));
   const count = (key: ChoiceKey) => {
     const options: readonly string[] = choices[key];
