@@ -20,7 +20,7 @@ export function withPolicy(html: string): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "connect-src 'self'",
-    // Neither falls back to default-src, and no page has a base element or a form.
+    // Neither falls back to default-src; no page has a base element, and the home search form navigates in script.
     "base-uri 'none'",
     "form-action 'none'",
   ].join('; ');

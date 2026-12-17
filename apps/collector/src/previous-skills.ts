@@ -88,13 +88,16 @@ function toPreviousCandidate(record: StoredSkill, source: string, location: GitH
  * Folder names are derived from each skill's GitHub path (never from saved frontmatter names), and `listedIn` /
  * `provenance` are left fresh so delisted marketplace memberships never stick.
  */
-export function readPreviousSkills(previous: DataFiles): PreviousSkills {
+export function readPreviousSkills(previous: DataFiles, log: (line: string) => void): PreviousSkills {
   const candidates: Located[] = [];
   const sharedManifestIds = new Set<string>();
   for (const [file, text] of previous) {
     if (!file.startsWith(skillFilePrefix) || !file.endsWith('.json')) continue;
     const parsed = storedSkill.safeParse(text);
-    if (!parsed.success) continue;
+    if (!parsed.success) {
+      log(`${file}: not a skill record, left out of the previous skills`);
+      continue;
+    }
     const record = parsed.data;
     const source = record.links.source;
     if (source === undefined) continue;

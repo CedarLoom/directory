@@ -1175,7 +1175,7 @@ async function discoverRun(client: HttpClient, options: CollectOptions, refuse: 
   const { results, skillsSh } = await readAllSources(client, options);
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0) + skillsSh.refused;
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
-  const previousSkills = readPreviousSkills(options.previous);
+  const previousSkills = readPreviousSkills(options.previous, log);
   const topicRepositories = await topicSearch(client, options, refuse);
   const skillsShRepos = skillsSh.repositories.filter((repository) => !options.excluded.has(repositoryId(repository)));
   const factRepos = [...topicRepositories, ...skillsShRepos, ...repositoriesOf(previousSkills.candidates)];

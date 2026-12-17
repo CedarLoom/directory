@@ -23,6 +23,8 @@ export async function claudeProcess(): Promise<RunClaude> {
       child.on('close', (code) =>
         output.trim() === '' ? reject(new Error(`claude exited with ${code} and no output`)) : resolve(output),
       );
+      // A claude that exits before it reads the whole input closes the pipe: EPIPE then rejects instead of ending the run.
+      child.stdin.on('error', reject);
       child.stdin.end(input);
     });
 }

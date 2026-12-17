@@ -1,4 +1,4 @@
-export { canonicalJson, contentHash } from './content-hash.ts';
+export { contentHash } from './content-hash.ts';
 export { type CategoriesFile, categoriesFile } from './categories.ts';
 export { type CorrectionsFile, correctionsFile } from './corrections.ts';
 export { dataFileContract, isDroppedRecord, isIndexSlice, recordContracts } from './data-file.ts';
@@ -18,7 +18,6 @@ export {
   itemName,
   keyword,
   kind,
-  registryName,
   semver,
   type SourceId,
   sourceId,
@@ -37,7 +36,7 @@ export {
   pluginRecord,
   skillRecord,
 } from './item.ts';
-export { type AuditFile, auditFile, type ItemAudit, itemAudit } from './audit.ts';
+export { type AuditFile, auditFile, type ItemAudit } from './audit.ts';
 export { type AuditRunFile, auditRunFile } from './audit-run.ts';
 export { indexFile } from './listing.ts';
 export { gitSourceLocation, marketplaceEntry, marketplaceFile, relativePath } from './marketplace-file.ts';

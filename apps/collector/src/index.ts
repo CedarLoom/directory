@@ -162,7 +162,7 @@ program
 program
   .command('collect')
   .description('Reads the sources, skills.sh and GitHub, builds the records of every kind and prints the run report.')
-  .option('--dry-run', 'print the run report as JSON and write nothing')
+  .option('--dry-run', 'print the run report as JSON and write no data files; with --audit it still writes the audits')
   .option('--out <folder>', 'writes every data file of the run into this folder')
   .option(
     '--previous <folder>',
