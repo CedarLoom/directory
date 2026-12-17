@@ -1,8 +1,8 @@
 import type { FolderEntry } from '@directory/scoring';
 import { z } from 'zod';
-import { type AliasedQuery, queryEach } from './github-graphql.ts';
+import { type AliasedQuery, queryEach, queryEachApart } from './github-graphql.ts';
 import type { GitHubLocation } from './github-location.ts';
-import type { HttpClient } from './http-client.ts';
+import type { HttpClient, RequestError } from './http-client.ts';
 import { detectedLicenseFileNames, licenseFileNames } from './license-class.ts';
 import { blob, expression, type FileRead, fileRead } from './repository-tree.ts';
 import type { SkillFile } from './skill-safety.ts';
@@ -140,7 +140,20 @@ export function itemFile(raw: unknown): ItemFile {
 export async function readItemFiles(
   client: HttpClient,
   targets: readonly { location: GitHubLocation; file: string }[],
-  reads: 'file' | 'folders' | 'skill',
+  reads: 'file' | 'folders',
 ): Promise<ItemFile[]> {
   return (await queryEach(client, targets, itemFilesQuery(reads))).map(itemFile);
+}
+
+/**
+ * Reads each skill's SKILL.md, folders and scripts as `itemFilesQuery('skill')` names them; a skill whose own read fails,
+ * as with scripts whose answer passes the body cap, gives its error, and the other skills of its batch are read.
+ */
+export async function readSkillFiles(
+  client: HttpClient,
+  targets: readonly { location: GitHubLocation; file: string }[],
+): Promise<(ItemFile | RequestError)[]> {
+  return (await queryEachApart(client, targets, itemFilesQuery('skill'))).map((read) =>
+    'error' in read ? read.error : itemFile(read.field),
+  );
 }
