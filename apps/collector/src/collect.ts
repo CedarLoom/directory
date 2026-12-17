@@ -7,7 +7,7 @@ import { applyExclusions, type Exclusions } from './exclusions.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationId, repositoryId } from './github-location.ts';
 import { readCapabilities } from './cedarloom-capabilities.ts';
-import type { HttpClient } from './http-client.ts';
+import { type HttpClient, RequestError } from './http-client.ts';
 import { type InspectedPlace, inspectionCandidates, skillCandidates } from './inspection-candidates.ts';
 import {
   type ComponentItems,
@@ -20,7 +20,7 @@ import {
 } from './plugin-analyzer.ts';
 import { readComponentFiles, readComponents } from './component-reads.ts';
 import { issueSummary } from './issue-summary.ts';
-import { type ItemFile, readItemFiles } from './item-files.ts';
+import { type ItemFile, readItemFiles, readSkillFiles } from './item-files.ts';
 import { withLastCommits } from './item-last-commits.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
 import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
@@ -589,9 +589,13 @@ function pluginInput(
 
 function skillInput(
   { candidate, facts }: Ranked,
-  { location, read }: { location: GitHubLocation; read: ItemFile | undefined },
+  { location, read }: { location: GitHubLocation; read: ItemFile | RequestError | undefined },
   refuse: Refuse,
 ): Unbuilt | 'refused' | undefined {
+  if (read instanceof RequestError) {
+    refuse(candidate.id, read);
+    return 'refused';
+  }
   if (read?.file === 'too-large') {
     refuse(candidate.id, new Error(tooLarge));
     return 'refused';
@@ -660,15 +664,15 @@ function skillReader(reading: Reading) {
   return async (batch: readonly Ranked[]): Promise<Read[]> => {
     const reads = batch.map((item) => ({ item, location: ratedLocation(item) }));
     const [files] = await Promise.all([
-      readItemFiles(
+      readSkillFiles(
         reading.client,
         reads.map(({ location }) => ({ location, file: 'SKILL.md' })),
-        'skill',
       ),
       readManifestLicenses(reading, batch),
     ]);
     for (const [index, { candidate }] of batch.entries()) {
-      const file = files[index]?.file;
+      const read = files[index];
+      const file = read instanceof RequestError ? undefined : read?.file;
       if (file !== undefined && file !== 'too-large' && file.text !== undefined)
         reading.skillTexts.set(summarySourceKey('skill', candidate.id), file.text);
     }

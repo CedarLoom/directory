@@ -231,6 +231,12 @@ function graphql(world: World, body: string): unknown {
     Object.values(variables).some((value) => value?.endsWith(':huge') === true)
   )
     return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
+  // A skill whose scripts folder holds too much text for one answer.
+  if (
+    query.startsWith('query SkillFiles') &&
+    Object.values(variables).some((value) => value?.endsWith('/huge/scripts') === true)
+  )
+    return { errors: [{ type: 'RESOURCE_LIMITS_EXCEEDED' }] };
   const names = Object.keys(variables).flatMap((key) => (/^owner\d+$/.test(key) ? [key.slice(5)] : []));
   if (
     query.startsWith('query LastCommits') &&
@@ -652,6 +658,23 @@ it('refuses a skill whose SKILL.md is over 256 KB', async () => {
     skills: 58,
     record: false,
     lines: ['gh.example-org.plugin-0.skills.skill-0: refused: a file is cut by GitHub or over the size cap'],
+  });
+});
+
+it('refuses only the skill whose files GraphQL refuses to read and reads the others of its query', async () => {
+  const world = fakeWorld();
+  const files = world.get('example-org/plugin-0')?.files ?? {};
+  files['skills/huge/SKILL.md'] = `---\nname: huge\ndescription: Runs big scripts.\n---\n${marker}\n`;
+  const lines: string[] = [];
+  const { files: written } = await run(world, '2026-11-16', new Map(), { log: (line) => lines.push(line) });
+  expect({
+    skill0: written.has('records/skill/gh.example-org.plugin-0.skills.skill-0.json'),
+    huge: written.has('records/skill/gh.example-org.plugin-0.skills.huge.json'),
+    lines: lines.filter((line) => line.startsWith('gh.example-org.plugin-0.skills.huge')),
+  }).toEqual({
+    skill0: true,
+    huge: false,
+    lines: ['gh.example-org.plugin-0.skills.huge: refused: GraphQL answered RESOURCE_LIMITS_EXCEEDED at the query'],
   });
 });
 
