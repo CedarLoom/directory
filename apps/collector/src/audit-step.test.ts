@@ -79,6 +79,18 @@ it('keeps a current audit, asks for the others and leaves out a reason that brea
   expect(added !== undefined && 'answers' in added ? added.answers[ids[0] ?? ''] : undefined).toEqual({ answer: 'no' });
 });
 
+it('trims a clean reason of three sentences to its first two and asks no second time', async () => {
+  const answer = { answer: 'yes' as const, reason: 'It holds. It is clear. It is short.' };
+  const auditor = each(() => Promise.resolve({ answers: Object.fromEntries(ids.map((id) => [id, answer])) }));
+  const { audits, run } = await auditRecords([record('new')], new Map(), { auditor, now, log: () => undefined });
+  const added = audits.get(`skill/${record('new').id}`);
+  expect([run.retried, run.droppedReasons, added && 'answers' in added ? added.answers[ids[0] ?? ''] : null]).toEqual([
+    0,
+    0,
+    { answer: 'yes', reason: 'It holds. It is clear.' },
+  ]);
+});
+
 it('asks again for a current audit without a reason and keeps it unless an answer drops fewer', async () => {
   const answers = (reason: string) =>
     Promise.resolve({ answers: Object.fromEntries(ids.map((id) => [id, { answer: 'no' as const, reason }])) });
