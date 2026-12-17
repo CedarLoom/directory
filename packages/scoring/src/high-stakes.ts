@@ -92,7 +92,8 @@ function wordsOf(text: string): string {
 }
 
 // The body counts by its headings only: a passing mention, such as a password-protected PDF, names no topic of the item.
-const heading = /^ {0,3}#{1,6}[ \t](.*)$/;
+// `s` lets a line or paragraph separator or a lone carriage return in a heading's title count as the title, as in content-signals.ts.
+const heading = /^ {0,3}#{1,6}[ \t](.*)$/s;
 // A block quote or list item holds headings and fences as the top level does, so its markers are read past.
 const containerMarkers = /^(?: {0,3}(?:>[ \t]?|(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)))*/;
 

@@ -48,6 +48,7 @@ import skill500 from '../../../rubrics/skill/5.0.0.json' with { type: 'json' };
 import skill510 from '../../../rubrics/skill/5.1.0.json' with { type: 'json' };
 import skill520 from '../../../rubrics/skill/5.2.0.json' with { type: 'json' };
 import skill530 from '../../../rubrics/skill/5.3.0.json' with { type: 'json' };
+import skill540 from '../../../rubrics/skill/5.4.0.json' with { type: 'json' };
 
 /** `rubrics/lock.json`: the content hash of each released rubric file by its path under `rubrics/`. */
 const lock = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
@@ -118,6 +119,7 @@ const released = lockedRubrics(
     'skill/5.1.0.json': skill510,
     'skill/5.2.0.json': skill520,
     'skill/5.3.0.json': skill530,
+    'skill/5.4.0.json': skill540,
   },
   lockFile,
 );
