@@ -77,10 +77,11 @@ function validatedData() {
     summaries,
     uses: codeUses(records),
     installs: skillInstalls(items),
+    tags: [...new Set(items.flatMap((row) => row.tags))].toSorted(),
   };
 }
 
-const { items, records, tiles, related, summaries, uses, installs } = validatedData();
+const { items, records, tiles, related, summaries, uses, installs, tags } = validatedData();
 const pages = [
   '/',
   '/method/',
@@ -104,6 +105,7 @@ export default defineConfig({
     'import.meta.env.SKILL_INSTALLS': JSON.stringify(installs),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
     'import.meta.env.RELATED_ITEMS': JSON.stringify(related),
+    'import.meta.env.TAG_NAMES': JSON.stringify(tags),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.
   environments: { client: { build: { manifest: true } } },

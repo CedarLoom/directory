@@ -2353,8 +2353,8 @@ it('adds a history entry once the item age crosses a step and keeps the history 
       id: 'gh.example-org.plugin-0.skills.skill-0',
       kind: 'skill',
       entries: [
-        { date: '2026-11-16', rubric: '5.3.0', total: 36 },
-        { date: '2027-02-04', rubric: '5.3.0', total: 35 },
+        { date: '2026-11-16', rubric: '5.4.0', total: 36 },
+        { date: '2027-02-04', rubric: '5.4.0', total: 35 },
       ],
     },
   });
@@ -2392,7 +2392,7 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
     schemaVersions: { marketplace: 2, plugin: 13, skill: 18 },
-    rubricVersions: { marketplace: '1.1.0', plugin: '5.4.0', skill: '5.3.0' },
+    rubricVersions: { marketplace: '1.1.0', plugin: '5.4.0', skill: '5.4.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
       { id: 'community-marketplace', readAt: '2026-11-16T06:00:00Z' },
