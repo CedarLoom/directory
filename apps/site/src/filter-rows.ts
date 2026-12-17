@@ -12,10 +12,21 @@ export function maintenanceOf(row: Row, runAt: string): Maintenance {
   return Date.parse(runAt) - Date.parse(row.pushedAt) <= activeDays * day ? 'active' : 'inactive';
 }
 
-/** Each word of the query is in the name, the repository, a tag or the summary; an empty query matches. */
-function matchesText(row: Row, query: string): boolean {
+// Each row's search texts in lower case, made once per row object: a keystroke filters every row many times.
+const searchTexts = new WeakMap<Row, readonly string[]>();
+
+function textsOf(row: Row): readonly string[] {
+  const known = searchTexts.get(row);
+  if (known !== undefined) return known;
   const repository = [row.owner, row.repo].filter((part) => part !== undefined).join('/');
   const texts = [row.name, repository, ...row.tags, row.summary ?? ''].map((text) => text.toLowerCase());
+  searchTexts.set(row, texts);
+  return texts;
+}
+
+/** Each word of the query is in the name, the repository, a tag or the summary; an empty query matches. */
+function matchesText(row: Row, query: string): boolean {
+  const texts = textsOf(row);
   const words = query
     .toLowerCase()
     .split(/\s+/)
@@ -91,10 +102,15 @@ export function choiceCounts(
   runAt: string,
   codeUses: Readonly<Record<string, CodeUse>>,
 ): ChoiceCounts {
+  // The text filter runs once here, not once per option.
+  const matched = filters.q === '' ? rows : rows.filter((row) => matchesText(row, filters.q));
   const count = (key: ChoiceKey) => {
     const options: readonly string[] = choices[key];
     return new Map(
-      options.map((option) => [option, filterRows(rows, { ...filters, [key]: [option] }, runAt, codeUses).length]),
+      options.map((option) => [
+        option,
+        filterRows(matched, { ...filters, q: '', [key]: [option] }, runAt, codeUses).length,
+      ]),
     );
   };
   return {
