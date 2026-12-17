@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.16.2](https://github.com/CedarLoom/directory/compare/v0.16.1...v0.16.2) (2026-12-17)
+
+
+### Bug fixes
+
+* **site:** stop the home intro naming four of the six agents the Directory reads ([#377](https://github.com/CedarLoom/directory/issues/377)) ([646c907](https://github.com/CedarLoom/directory/commit/646c907d17343b91852851ce41c188bcdb56761c))
+
+
+### Documentation
+
+* final pass docs for the README ([#378](https://github.com/CedarLoom/directory/issues/378)) ([1a79779](https://github.com/CedarLoom/directory/commit/1a79779e4d03d79f2237cb1ef00356d3340048f0))
+
 ## [0.16.1](https://github.com/CedarLoom/directory/compare/v0.16.0...v0.16.1) (2026-12-16)
 
 
