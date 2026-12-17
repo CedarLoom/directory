@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T06:43:37Z",
+    "pushedAt": "2026-12-16T21:37:24Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "6ef621d63f099891628bb3ccb75403eddff69b20"
+    "headSha": "d06f2e4ec07e4db6369b23977b979fcbc16eba62"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/81530787?v=4",
-  "itemLastCommit": "2026-12-04",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -46,36 +46,37 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 119,
-    "bodyTokens": 1092,
+    "bodyTokens": 1096,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 9600,
+    "installs": 9900,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
   },
   "flags": [
-    "hidden-html-comment"
+    "hidden-html-comment",
+    "remote-instruction"
   ],
   "tags": [],
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a focused Convex bundle size workflow beside the plugin's general audit and maintenance passes, sharing only the habit of checking code before editing it."
+    "reason": "It adds Convex bundle size debugging and push size fixes that none of the plugin's capabilities cover, though it shares the measure before and after habit with the audit and maintenance pass."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.3.0"
     },
-    "total": 61.68,
+    "total": 51.72,
     "parts": [
       {
         "signal": "installs",
-        "points": 6,
+        "points": 6.04,
         "max": 10
       },
       {
@@ -145,7 +146,7 @@
       },
       {
         "signal": "safety",
-        "points": 20,
+        "points": 10,
         "max": 25
       },
       {
@@ -173,47 +174,45 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Diagnoses and shrinks a Convex deployment's code bundle with the bundle analyzer, finding duplicate packages, Node-only code leaking into the Convex runtime and dev or test files in deployed code, then measures before and after each fix.",
+    "text": "Guides an agent through shrinking a Convex deployment's code bundle with a bundle analyzer, finding duplicate packages, misplaced Node code and test files, then measuring each fix.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
-    "sourceHash": "0770b7c4a4e9313952acee9e0eb126bffd42999c8636800e4163f58bc1f14169",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "promptVersion": 8,
+    "sourceHash": "a3438bc4c41aeb56da12e038e0e3b5a0aa2ee66876ae1355056823126848cf43",
+    "generatedAt": "2026-12-17T09:57:54.979Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "6ef621d63f099891628bb3ccb75403eddff69b20",
-  "instructionHash": "139f5ae83b1110221f392a24dd711520f377e1ac7ee4b3ea7c97a0b7d1243e57",
+  "changedAt": "2026-12-17",
+  "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
+  "sinceLastRating": {
+    "commit": "6ef621d63f099891628bb3ccb75403eddff69b20",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 2,
+        "removed": 2,
+        "flagged": [
+          {
+            "line": 15,
+            "flags": [
+              "remote-instruction"
+            ]
+          },
+          {
+            "line": 16,
+            "flags": [
+              "remote-instruction"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "instructionHash": "756799e9282ccaafd2ae554aa81506642bd515007dfe88916eb3d24a8448204e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -239,7 +238,7 @@
   },
   "tokens": {
     "metadata": 125,
-    "body": 1092
+    "body": 1096
   },
   "allowedTools": [],
   "agents": [
@@ -256,61 +255,43 @@
   "copyFrom": {
     "repository": "convex/agent-skills",
     "path": "skills/convex-bundle-size",
-    "commit": "6ef621d63f099891628bb3ccb75403eddff69b20"
+    "commit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62"
   },
   "flagLines": [
     {
       "flag": "hidden-html-comment",
       "file": "SKILL.md",
       "line": 6
+    },
+    {
+      "flag": "remote-instruction",
+      "file": "SKILL.md",
+      "line": 15
     }
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-17T09:57:54.979Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists exact triggers such as the ModulesTooLarge error, out-of-memory pushes, slow Node cold starts and questions about large bundles."
+        "reason": "The description and trigger list name the exact error, out-of-memory pushes, slow Node cold starts and bundle size questions, and it names what to skip."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives numbered steps from prerequisites and baseline measurement through ranked planning, one fix at a time and a final push check."
+        "reason": "A numbered workflow runs from prerequisites and baseline through insights, a ranked plan, one fix at a time and a final push check."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives exact analyzer commands and flags with sample module and file fragments, but no full worked example of input and output."
+        "reason": "It gives exact analyzer commands and flags, but shows no sample output or worked before and after case."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what the skill does not cover, that insight savings are estimates, that limits change over time and that package and Node changes need the user's approval first."
+        "reason": "The rules name the limits, such as presenting a plan before edits, skipping slow queries and spend, and checking current code size limits online."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell to run the analyzer, codegen and a push, and asks before setting up a deployment, which matches the task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.576Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill gives a measured workflow with no capitals, repeated MUST or NEVER, role-play or step-by-step crutches. It avoids model-generation specifics and workarounds for old model weaknesses."
-      },
-      "consistent": {
         "answer": "partly",
-        "reason": "The rules say to present a plan before editing, while the workflow asks for a go-ahead only once. The source maps note on upgrading is also a specific claim that sits oddly with the general advice."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The workflow is dense and useful, but the analyzer subcommand listing and the file-path examples could be shortened. The generated-file comment and repeated before and after reporting add some bulk."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as ModulesTooLarge, out-of-memory during push and slow use node cold starts. It adds a specific analyzer procedure an agent would not know unprompted."
+        "reason": "It needs a shell and can push code to a deployment, though it asks the user before setting up a deployment."
       }
     }
   }

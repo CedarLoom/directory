@@ -1,7 +1,7 @@
 {
   "schemaVersion": 18,
   "id": "gh.kevinjkc.siee",
-  "name": "siie",
+  "name": "siee",
   "links": {
     "source": "https://github.com/kevinjkc/siee"
   },
@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:13:12Z",
+    "pushedAt": "2026-12-16T19:12:10Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.0.1",
+      "tag": "v2.1.0",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "dd976123e186435e280e96d38adf5f2e7a371a79"
+    "headSha": "1aea183f6a9796abdae09a15e27a1a667827b2e8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/335065138?v=4",
   "itemLastCommit": "2026-12-16",
@@ -56,7 +56,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 36,
+    "installs": 8,
     "testsShipped": false,
     "readMinutes": 208,
     "toolClasses": 0
@@ -81,7 +81,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the skill usage reporting and audit of instructions and code, but adds a skill registry, routing plans and outcome telemetry beside them."
+    "reason": "It shares skill routing, gap checks, run logging and workflow reuse with several capabilities, but works on the skill catalog rather than the working rules or the review flow."
   },
   "score": {
     "rubric": {
@@ -193,19 +193,35 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "SIEE turns installed agent skills into a capability registry that plans, routes, audits and measures which skill a task needs. It runs as a Python 3 script using only the standard library and makes no network calls.",
+    "text": "SIEE plans which installed agent skills a task needs, scores and routes them, records run outcomes and audits capability gaps and overlaps. It uses the Python 3 standard library only and needs no network.",
     "model": "claude-haiku-5-5",
     "promptVersion": 8,
-    "sourceHash": "38fc5186d65a8df548bf7d1a3adf18b4d61feb89beccfe7ece88ea302a5009f7",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "sourceHash": "92b7a4a0f7f2974267452bd511285b3dc042d60a8ba528ad03a57d0b4df4f875",
+    "generatedAt": "2026-12-17T09:57:54.979Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "dd976123e186435e280e96d38adf5f2e7a371a79",
-  "instructionHash": "acf7585229be7e26b8036d07eb62976aa8b18adfe1f4639d38f209619420c444",
+  "changedAt": "2026-12-17",
+  "ratedCommit": "1aea183f6a9796abdae09a15e27a1a667827b2e8",
+  "sinceLastRating": {
+    "commit": "dd976123e186435e280e96d38adf5f2e7a371a79",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/siee.py",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "9cd11feab6f1c97a19c7b6951b4244691a6c10a6b1f9ec409c82d35f77018f55",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -743,32 +759,32 @@
   "copyFrom": {
     "repository": "kevinjkc/siee",
     "path": "",
-    "commit": "dd976123e186435e280e96d38adf5f2e7a371a79"
+    "commit": "1aea183f6a9796abdae09a15e27a1a667827b2e8"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-17T09:57:54.979Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists clear triggers such as tasks with three or more steps, close choices between skills, gap checks and recording run outcomes."
+        "reason": "It states clearly when to use it, before multi-step tasks, when skills overlap, after runs and for gap audits."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered set of commands for building the registry, planning, recording runs and adding a capability."
+        "reason": "It gives numbered commands and a clear sequence for planning, recording and auditing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Each command appears with a concrete example request, and the run recording step shows a full sample call."
+        "reason": "It includes many command examples with sample requests and run arguments."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states honesty rules, notes that scores are never auto-promoted and that the graph is derived, and says cost figures are reported as unavailable."
+        "answer": "partly",
+        "reason": "It notes evidence levels, no invented costs and no automatic routing changes, but has no dedicated section on what it cannot do."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only runs its own local Python script and writes its state files, with no network access and no extra tools requested."
+        "reason": "It runs a local Python script and writes state files under its own home folder, which fits the stated task."
       }
     }
   }

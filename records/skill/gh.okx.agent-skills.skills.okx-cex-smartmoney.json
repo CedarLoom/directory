@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-11-25T03:53:21Z",
+    "pushedAt": "2026-12-17T03:51:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6"
+    "headSha": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/120148534?v=4",
-  "itemLastCommit": "2026-11-25",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -74,7 +74,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds OKX smart money leaderboard and consensus signal queries, which the working rules, review flow and repository tooling do not cover."
+    "reason": "It adds OKX trading data analytics beside CedarLoom's development workflow, sharing only its routing to a dedicated skill and its read-only checks."
   },
   "score": {
     "rubric": {
@@ -183,47 +183,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Read-only OKX skill that queries Smart Money leaderboard rankings, trader positions, closed-position history, order records and aggregated coin signals through the okx CLI. Use it when a user asks about smart money traders or signals on OKX.",
+    "text": "Read-only OKX Smart Money skill that lists leaderboard traders, their open and closed positions, order history and aggregated coin signals, using the okx CLI with the owner's credentials.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "5b060f3b8f3343af58c349fd5ad5b2e01436344fedf68ac9d749f859db1b496e",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 8,
+    "sourceHash": "02cffaff09dd47c04402565236fcfe5a867e3756f13ebb6a9c178fb3893aadc0",
+    "generatedAt": "2026-12-17T09:57:54.979Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6",
-  "instructionHash": "e72d17aad0ed5f1b609222972338bcc8589dcff6cdb2e7dc6ba6cc133e31cd0c",
+  "changedAt": "2026-12-17",
+  "ratedCommit": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b",
+  "sinceLastRating": {
+    "commit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 2,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "bfcae7bcf49817b6df27a9d9c9edff8b1aedc14bf8f6122f20512a5877f5a544",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -293,55 +278,32 @@
   "copyFrom": {
     "repository": "okx/agent-skills",
     "path": "skills/okx-cex-smartmoney",
-    "commit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6"
+    "commit": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-17T09:57:54.979Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and routing table state the trigger intents and which requests belong to other skills."
+        "reason": "The description and frontmatter list many trigger phrases and clearly name the user questions this skill answers."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "the preflight, credential check and prerequisite install steps are clear, but the full command procedure sits in a referenced file that is cut off."
+        "answer": "yes",
+        "reason": "It gives an ordered credential and profile check, with first match wins rules and clear follow-on routing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "command syntax and flag examples appear in the command index, but no worked end-to-end example is shown in the visible text."
+        "reason": "It shows a few command forms and a verification command, but has few worked examples in the part shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the text names its limits, including live-only data, no demo mode and exclusion of coin-margined contracts from signals."
+        "reason": "It names clear limits, including live-only data, no demo mode and exclusion of coin-margined contracts from signals."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it asks only for the okx CLI and uses read-only commands for its task, though it needs configured credentials."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.572Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "The file uses capitalised NEVER and Always emphasis plus bold warnings, which are dated habits. It avoids role-play preambles and step-by-step crutches."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "No instruction conflicts with another or with the description as far as checked. The time anchor rules and command routing agree across sections."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Long command tables and a routing table sit in the main file. The time anchor rule is repeated in three places, which is filler."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists many trigger phrases in English and Chinese that match user tasks well. The linear-only scope and credential detection quirk add knowledge an agent would not know otherwise."
+        "reason": "It runs only read-only commands, but needs an npm install and a logged-in or API-key session to work."
       }
     }
   }

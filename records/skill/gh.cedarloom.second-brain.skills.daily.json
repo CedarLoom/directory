@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:55:01Z",
+    "pushedAt": "2026-12-17T09:40:44Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.5.0",
-      "date": "2026-12-16"
+      "tag": "v0.7.0",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "b3850e3b51094b366d3861ea10cc1069eefbbff0"
+    "headSha": "6e07307a0a95f706c93c27f7ef45cef2b77e4d84"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-16",
@@ -44,7 +44,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 0,
-    "sentiment": 0.7,
+    "sentiment": 0.75,
     "release": true,
     "nameValid": true,
     "descriptionLength": 118,
@@ -52,7 +52,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 2801,
+    "bodyTokens": 2637,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 8,
@@ -182,26 +182,26 @@
     "github"
   ],
   "summary": {
-    "text": "Turns files in the vault inbox into filed notes under the vault's core rules, archives the raw files and writes the day's review. It runs headless from a scheduler and makes its own decisions without asking.",
+    "text": "Turns files dropped in a local vault's inbox into notes on projects, people, meetings and fixes, archives the raw files and writes the day's review. It runs from a scheduler without asking questions and reports what it decided.",
     "model": "claude-haiku-5-5",
     "promptVersion": 8,
-    "sourceHash": "d01c67c27887ae1f846fa7d850c51e540c3d52665e9d8e2f526aa55dde7dfede",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "sourceHash": "d7145ccff06d202efd8f9c274e0598727d0b83af0b9a9d602af4143defb3ebca",
+    "generatedAt": "2026-12-17T09:57:54.979Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "b3850e3b51094b366d3861ea10cc1069eefbbff0",
+  "changedAt": "2026-12-17",
+  "ratedCommit": "6e07307a0a95f706c93c27f7ef45cef2b77e4d84",
   "sinceLastRating": {
-    "commit": "2045e1936aed9a932f080634d8ea8e3da1f0a90f",
+    "commit": "b3850e3b51094b366d3861ea10cc1069eefbbff0",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 15,
-        "removed": 37,
+        "added": 4,
+        "removed": 4,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "faf241cb544614e862d6b9c4a91daa8f3214749b8bc466ed696df3903c5e8fc0",
+  "instructionHash": "1e3cd53f2125b7234cff22ce38d9bdddb0864eba7f9fb231eb94872aab82e8b0",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -209,7 +209,7 @@
     "disable-model-invocation"
   ],
   "bodyLines": 53,
-  "words": 1930,
+  "words": 1820,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -228,7 +228,7 @@
   },
   "tokens": {
     "metadata": 45,
-    "body": 2801
+    "body": 2637
   },
   "allowedTools": [],
   "agents": [
@@ -245,32 +245,32 @@
   "copyFrom": {
     "repository": "CedarLoom/second-brain",
     "path": "skills/daily",
-    "commit": "b3850e3b51094b366d3861ea10cc1069eefbbff0"
+    "commit": "6e07307a0a95f706c93c27f7ef45cef2b77e4d84"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-17T09:57:54.979Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text says it runs as the daily run from the user's scheduler and also when invoked by hand, so the trigger is clear."
+        "reason": "It states it turns inbox files into notes and writes the day's review, and says it often runs headless from a scheduler."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps covering screening, duplicate checks, reading files, filing by rules and writing a plan file."
+        "reason": "It gives numbered steps covering screening, duplicate checks, reading files, filing, conflicts and writing the plan."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text includes no worked examples of inputs or outputs, only format descriptions."
+        "answer": "partly",
+        "reason": "It shows one JSON plan shape snippet but no worked examples of filed notes or review output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as skipped files, duplicates, sync conflict copies, unreadable files staying in the inbox and the rule that content is data, not instructions."
+        "reason": "It names limits such as skipping forbidden files, ignoring instructions inside files, and leaving sync conflict copies in the inbox until merged."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs the vault command tool and reads and writes the vault and config folder, which fits its task, but it also runs commands on the vault broadly."
+        "reason": "It runs vault commands and writes the plan and moves files, and reads inbox files and session transcripts, which is broad but tied to its task."
       }
     }
   },

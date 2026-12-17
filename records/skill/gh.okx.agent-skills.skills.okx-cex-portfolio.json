@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-11-25T03:53:21Z",
+    "pushedAt": "2026-12-17T03:51:49Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6"
+    "headSha": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/120148534?v=4",
-  "itemLastCommit": "2026-11-25",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -74,7 +74,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds OKX exchange account reads and fund transfers that the CedarLoom session, review, and repository capabilities do not cover."
+    "reason": "It handles OKX exchange account data, which none of the CedarLoom workflow, review or repository capabilities cover."
   },
   "score": {
     "rubric": {
@@ -183,47 +183,32 @@
         "points": 3,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Lets an agent check OKX account balances, open and closed positions, profit and loss, bills, trading fees and fund transfers through the okx CLI. Requires API credentials.",
+    "text": "Lets an agent check OKX account balances, open and closed positions, profit and loss, bills, fee tiers and fund transfers through the okx CLI, with API credentials required. It also covers total asset snapshots and points market data, orders and bots to sibling skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
-    "sourceHash": "fefb11c651e1f100d8aa4c010b30c50edf995b53c583c482b76084f40d044293",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "promptVersion": 8,
+    "sourceHash": "174943be67468d27426e13132e23aa6df9cf93126912f09369b488b904eef4b1",
+    "generatedAt": "2026-12-17T09:57:54.979Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6",
-  "instructionHash": "82fe8e1aed6da0e2387c0ba962e9619b89d20d2a14ef352cffa9ec8ac38fdea9",
+  "changedAt": "2026-12-17",
+  "ratedCommit": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b",
+  "sinceLastRating": {
+    "commit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 2,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "b97974c58c49fbf5c78dd890eb2230ffa653463bbaea0d771a6e95c157359ee0",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -533,55 +518,32 @@
   "copyFrom": {
     "repository": "okx/agent-skills",
     "path": "skills/okx-cex-portfolio",
-    "commit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6"
+    "commit": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-17T09:57:54.979Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the balance, position, fee and transfer phrases that trigger it, and names the skills to use instead for prices, orders and bots."
+        "reason": "the description lists specific trigger phrases and names the skills to use instead for prices, orders and bots."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a preflight step, a credential check with branching rules, a trading mode confirmation, and a command index."
+        "reason": "it gives a credential check with ordered branches, a mode confirmation step and a command index."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The quickstart section shows concrete okx commands for balances, positions, bills, fees and transfers."
+        "reason": "the quickstart includes runnable command examples for balances, positions, bills, fees and transfers."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says credentials are required, never accepts them in chat, and states which commands are excluded from its scope."
+        "reason": "it states that API credentials are required, separates demo and live mode and forbids accepting credentials in chat."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Its transfer and position mode commands write to the account, which goes beyond read-only needs, though mode confirmation gates them."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.572Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written in plain imperative style suited to current models. It still uses a capitalised NEVER and heavy bold emphasis that older models needed."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Step 2 numbers read commands 1 to 10 and writes 11 to 12, but the command index lists max-withdrawal as read 11 and writes as 12 to 13. The EVENTS instrument type appears in one filter list but not in the CLI section."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The file repeats the balance and mode rules across several sections and duplicates command lists in the index, CLI reference and MCP table. Long examples and the account-type table could move to a separate reference file."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists many concrete trigger phrases in English and Chinese for account tasks. The body adds account-type routing and transfer codes that an agent would not know otherwise."
+        "reason": "it needs the okx CLI and API keys, and its transfer and position mode commands move funds or change settings, which the task requires but goes beyond read only."
       }
     }
   }

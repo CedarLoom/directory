@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T16:42:29Z",
+    "pushedAt": "2026-12-16T21:11:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "43ac9d1a33de484379ccd7fd9700fc38060667b4"
+    "headSha": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/856813?v=4",
-  "itemLastCommit": "2026-12-10",
+  "itemLastCommit": "2026-12-16",
   "popularity": [
     {
       "signal": "stars",
@@ -46,7 +46,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 237,
-    "bodyTokens": 1176,
+    "bodyTokens": 1210,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 0,
@@ -73,7 +73,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Stripe-based provisioning of outside services, which CedarLoom does not cover, beside its repository setup, review and maintenance flows."
+    "reason": "It adds service provisioning through Stripe, which none of the listed capabilities cover, though it shares account setup and environment configuration with them."
   },
   "score": {
     "rubric": {
@@ -185,19 +185,29 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides an agent to provision third-party services and fetch their API keys or credentials through Stripe MCP or the Stripe CLI, covering provider catalog lookup, domains, billing limits and project status.",
+    "text": "Guides an agent to provision third-party services, API keys and credentials through Stripe MCP or the Stripe CLI, checking the provider catalog before asking users to sign up manually. Covers billing, domains and project status.",
     "model": "claude-haiku-5-5",
     "promptVersion": 8,
-    "sourceHash": "e1602a1461978e8432fc20d78cd34da877619290a46d51ac5061738ac6c2760f",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "sourceHash": "ab04b81ea396dd70eb3e6ad51ae71e62e7bc68022ce2f191abf51d32978b506c",
+    "generatedAt": "2026-12-17T09:57:54.979Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "43ac9d1a33de484379ccd7fd9700fc38060667b4",
-  "instructionHash": "46151f04606a3f5df652151239456e24ae690c04bb0d7a5a8e1a96150d30e681",
+  "changedAt": "2026-12-17",
+  "ratedCommit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff",
+  "sinceLastRating": {
+    "commit": "43ac9d1a33de484379ccd7fd9700fc38060667b4",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "e6d7a5269b4a5a42a02bcf9d8ba67f73e4f2bbddb7cbfcea1f402fdb5600659f",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -205,12 +215,12 @@
     "allowed-tools"
   ],
   "bodyLines": 49,
-  "words": 842,
+  "words": 858,
   "scriptLines": 0,
   "instructions": {
     "counts": {
       "command": 0,
-      "url": 5,
+      "url": 6,
       "file-write": 0,
       "tool-request": 11
     },
@@ -283,6 +293,11 @@
       {
         "type": "url",
         "path": "SKILL.md",
+        "line": 57
+      },
+      {
+        "type": "url",
+        "path": "SKILL.md",
         "line": 58
       },
       {
@@ -299,7 +314,7 @@
   },
   "tokens": {
     "metadata": 327,
-    "body": 1176
+    "body": 1210
   },
   "allowedTools": [
     "read",
@@ -322,32 +337,32 @@
   "copyFrom": {
     "repository": "stripe/ai",
     "path": "skills/stripe-projects",
-    "commit": "43ac9d1a33de484379ccd7fd9700fc38060667b4"
+    "commit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-17T09:57:54.979Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many trigger phrases and states plainly when the skill applies."
+        "reason": "The description and trigger list state clearly when to use the skill, such as requests for a database, API key or service catalog."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It explains how to choose a workflow and gives onboarding and billing steps, but the CLI steps sit in a separate reference file."
+        "answer": "yes",
+        "reason": "It gives a workflow choice, then MCP and CLI procedures, with operation search, eligibility checks and provider listing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists trigger phrases but gives no worked example of a request and its result."
+        "reason": "It gives trigger phrases and operation names, but no complete worked example of a provisioning run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names pitfalls such as single card billing, provider catalog limits and not mixing workflows."
+        "reason": "It names pitfalls such as ineligible accounts, single-card billing, spend-limit behaviour and domain expiry after cancellation."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for Bash, WebFetch and Stripe write calls, which is wider than read only lookups would need."
+        "reason": "It requests shell, web fetch and write-capable Stripe tools that match provisioning, but it does not narrow read-only paths from write paths."
       }
     }
   }
