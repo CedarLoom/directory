@@ -18,6 +18,9 @@ it.each([
     skill('backend', 'Builds a backend.', '# Backend\r\n\r\n## Row-level security\r\n'),
   ],
   ['a heading in a block quote', skill('backend', 'Builds a backend.', '> ## Database\n')],
+  ['a heading with a line separator', skill('backend', 'Builds a backend.', '## Database setup\u2028\n')],
+  ['a heading with a paragraph separator inside', skill('backend', 'Builds a backend.', '## Database\u2029 setup\n')],
+  ['a heading with a lone carriage return', skill('backend', 'Builds a backend.', '## Database setup\rmore\n')],
   ['a phrase across separators', skill('rotate', 'Rotates an API_KEY.')],
 ])('labels a skill high stakes by %s', (_place, item) => expect(isHighStakes(item)).toBe(true));
 
