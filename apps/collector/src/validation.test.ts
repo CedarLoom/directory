@@ -108,6 +108,7 @@ it.each([1, 2])('refuses a run that emptied a kind of %i published skills', (cou
       reportedItems: {
         ...fixtureCounts,
         marketplace: 240,
+        extension: 0,
         plugin: 0,
         skill: 0,
       },
@@ -122,6 +123,7 @@ const sixtyToOne = {
   reportedItems: {
     ...fixtureCounts,
     marketplace: 240,
+    extension: 0,
     plugin: 0,
     skill: 1,
   },

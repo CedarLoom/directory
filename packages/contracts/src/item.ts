@@ -631,7 +631,11 @@ export const extensionRecord = z.strictObject({
   host: z
     .literal('cedarloom')
     .describe('The host that runs the extension: CedarLoom, through its `cedarloom ext` command.'),
-  version: versionLabel.describe('`version` of cedarloom-extension.json.'),
+  version: versionLabel
+    .optional()
+    .describe(
+      '`version` of cedarloom-extension.json; absent where it holds a character a version label does not allow.',
+    ),
   contributions: z
     .partialRecord(extensionPoint, count.min(1))
     .describe('The entries of each extension point the manifest fills, by point.'),

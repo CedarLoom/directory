@@ -11,6 +11,7 @@ import {
   type SourceId,
   type SourceKind,
   skillRecord,
+  versionLabel,
 } from '@directory/contracts';
 import {
   currentRubric,
@@ -375,7 +376,7 @@ function extension(input: InputOf<'extension'>, runDate: string) {
     schemaVersion: 1,
     kind: 'extension',
     host: 'cedarloom',
-    version: manifest.version,
+    ...(versionLabel.safeParse(manifest.version).success ? { version: manifest.version } : {}),
     contributions,
   });
 }
@@ -409,7 +410,7 @@ export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
 }
 
 /** The scored record with changed fields, scored again. */
-function rescored(record: ScoredRecord, changes: Record<string, unknown>, runDate: string): ScoredRecord {
+function rescored(record: ScoredRecord, changes: Partial<ScoredRecord['value']>, runDate: string): ScoredRecord {
   const value =
     record.value.kind === 'skill'
       ? scored(skillRecord, { ...record.value, ...changes }, runDate)
@@ -418,7 +419,11 @@ function rescored(record: ScoredRecord, changes: Record<string, unknown>, runDat
 }
 
 /** The record with changed fields, scored again where a rubric scores its kind. */
-function changed(record: ItemRecord, changes: Record<string, unknown>, runDate: string): ItemRecord {
+function changed(
+  record: ItemRecord,
+  changes: Pick<Partial<ItemRecord['value']>, 'itemLastCommit' | 'category'>,
+  runDate: string,
+): ItemRecord {
   if (record.kind === 'extension') return { ...record, value: extensionRecord.parse({ ...record.value, ...changes }) };
   return rescored(record, changes, runDate);
 }

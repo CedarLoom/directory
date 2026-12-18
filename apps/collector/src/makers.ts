@@ -23,14 +23,16 @@ const extensionRepositories: readonly Repository[] = [
   { owner: 'CedarLoom', repo: 'cedarloom-ponytail' },
 ];
 
-/** The repositories of the makers of this Directory, whose items are listed whatever their rank. */
-export const makersRepositories: readonly Repository[] = [
-  ...marketplaceRepositories,
-  ...orcaPluginRepositories,
-  ...extensionRepositories,
-];
+/**
+ * The repositories of the makers of this Directory that hold skills and plugins, which the run inspects and whose items
+ * are listed whatever their rank.
+ */
+export const makersRepositories: readonly Repository[] = [...marketplaceRepositories, ...orcaPluginRepositories];
 
-const makersIds: ReadonlySet<string> = new Set(makersRepositories.map((repository) => repositoryId(repository)));
+// An extension repository is the makers' too, though the run reads only its manifest.
+const makersIds: ReadonlySet<string> = new Set(
+  [...makersRepositories, ...extensionRepositories].map((repository) => repositoryId(repository)),
+);
 
 function isMakersRepository(repository: Repository): boolean {
   return makersIds.has(repositoryId(repository));

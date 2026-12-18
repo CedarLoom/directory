@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { dataFileContract, indexFile, isIndexSlice, kind, semver } from '@directory/contracts';
+import { dataFileContract, indexFile, isIndexSlice, kind, recordKind, semver } from '@directory/contracts';
 import { lockedRubrics } from '@directory/scoring';
 import { z } from 'zod';
 import { type DataFiles, indexSlices } from './data-files.ts';
@@ -112,7 +112,7 @@ function sliceRefusals(index: z.infer<typeof indexFile>, candidate: DataFiles): 
 
 /** Index counts per kind that differ from the run report's: the report and the files come from different runs. */
 function reportRefusals(items: readonly IndexRow[], reported: RunReport['items']): string[] {
-  return kind.options.flatMap((itemKind) => {
+  return recordKind.options.flatMap((itemKind) => {
     const listed = items.filter((item) => item.kind === itemKind).length;
     return listed === reported[itemKind]
       ? []

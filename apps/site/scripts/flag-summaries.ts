@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type ItemRecord, type Rubric, rubricFile } from '@directory/contracts';
+import { type Rubric, rubricFile } from '@directory/contracts';
+import type { ItemRecord } from '../src/data-types.ts';
 import { type TopSeverity, topSeverity } from '../src/flag-severity.ts';
 
 const rubricsFolder = join(import.meta.dirname, '../../../rubrics');
@@ -11,9 +12,7 @@ function readJson(folder: string, path: string): unknown {
 
 const rubrics = new Map<string, Rubric>();
 
-function scoringRubric(record: ItemRecord): Rubric | undefined {
-  // No rubric scores an extension.
-  const score = record.kind === 'extension' ? undefined : record.score;
+function scoringRubric({ score }: ItemRecord): Rubric | undefined {
   if (score === undefined) return undefined;
   const path = `${score.rubric.kind}/${score.rubric.version}.json`;
   const rubric = rubrics.get(path) ?? rubricFile.parse(readJson(rubricsFolder, path));
