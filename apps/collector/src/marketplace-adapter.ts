@@ -18,7 +18,7 @@ import {
   locationLink,
   repositoryId,
 } from './github-location.ts';
-import type { HttpClient } from './http-client.ts';
+import { AnswerStatusError, type HttpClient } from './http-client.ts';
 import { issueSummary } from './issue-summary.ts';
 import { jsonText } from './json-text.ts';
 import { licenseField } from './plugin-analyzer.ts';
@@ -130,13 +130,40 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   return [plugin, ...skills];
 }
 
+/** A missing marketplace file in a repository that still exists is an error; only a missing repository drops out. */
+async function repositoryIsGone(client: HttpClient, { owner, repo }: Repository): Promise<boolean> {
+  try {
+    await client.getText(`https://api.github.com/repos/${owner}/${repo}`, {
+      accept: 'application/vnd.github+json',
+      maxBytes: 1024 * 1024,
+    });
+    return false;
+  } catch (error) {
+    if (error instanceof AnswerStatusError && error.status === 404) return true;
+    throw error;
+  }
+}
+
 async function readMarketplace(
   client: HttpClient,
   repository: Repository,
   { source, format }: { source: SourceId; format: MarketplaceFormat },
   log: (line: string) => void,
 ): Promise<SourceResult> {
-  const text = await readRepositoryFile(client, repository, format.path, marketplaceMaxBytes);
+  let text: string;
+  try {
+    text = await readRepositoryFile(client, repository, format.path, marketplaceMaxBytes);
+  } catch (error) {
+    if (
+      !(error instanceof AnswerStatusError) ||
+      error.status !== 404 ||
+      !(await repositoryIsGone(client, repository))
+    ) {
+      throw error;
+    }
+    log(`${repository.owner}/${repository.repo}: repository not found, left out`);
+    return { candidates: [], refused: 0 };
+  }
   const marketplace = { ...repository, path: '', ref: 'HEAD' };
   const file = jsonText.pipe(marketplaceFile).parse(text);
   const listing = { source, marketplace, marketplaceId: locationId(marketplace), name: file.name, format };
