@@ -91,6 +91,8 @@ export type RecordInput = {
   containerLicense?: string | undefined;
   inContainerFolder?: boolean;
   folderLicenseText?: string | undefined;
+  /** The makers' repository ids under their current names after renames; defaults to the configured ids. */
+  makers?: ReadonlySet<string> | undefined;
 } & (
   | {
       kind: 'plugin';
@@ -142,11 +144,12 @@ function ratedCommit(ref: string, headSha: string | undefined) {
 
 /** The fields every kind shares; a release or a version label counts as a release. */
 function baseFields(
-  { candidate, facts, starTrend, starsGained30d, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
+  input: RecordInput,
   runDate: string,
   { signals, flags, version }: Assessment & { version?: string | undefined },
   license: Parameters<typeof licenseOf>[1] = {},
 ) {
+  const { candidate, facts } = input;
   const repository = repositoryId(candidate.location);
   const pointer = { ref: repository, scope: 'repository', source: 'github' } as const;
   const provenance = new Set<SourceId>([...candidate.provenance, 'github']);
@@ -156,12 +159,12 @@ function baseFields(
     links: candidate.links,
     ...(candidate.container === undefined ? {} : { container: candidate.container }),
     listedIn: candidate.listedIn,
-    ...(isFromMakers(candidate.location) ? { fromMakers: true as const } : {}),
+    ...(isFromMakers(candidate.location, input.makers) ? { fromMakers: true as const } : {}),
     license: licenseOf(facts.license, {
       ...license,
-      container: containerLicense,
-      containerFolder: inContainerFolder,
-      folderLicenseText,
+      container: input.containerLicense,
+      containerFolder: input.inContainerFolder,
+      folderLicenseText: input.folderLicenseText,
       rootLicenseText: facts.rootLicenseText,
     }),
     ...(facts.maintenance === undefined ? {} : { maintenance: facts.maintenance }),
@@ -174,8 +177,8 @@ function baseFields(
     signals: {
       // Self-hosted marketplaces (same repository id) do not count as independent catalog listings.
       ...receptionSignals(facts, candidate.listedIn.filter((listing) => listing !== repository).length, {
-        starTrend,
-        starsGained30d,
+        starTrend: input.starTrend,
+        starsGained30d: input.starsGained30d,
       }),
       release: facts.maintenance?.latestRelease !== undefined || version !== undefined,
       ...signals,
@@ -365,18 +368,20 @@ function extension(input: InputOf<'extension'>, runDate: string) {
       return Array.isArray(entries) && entries.length > 0 ? [[point, entries.length]] : [];
     }),
   );
+  const parsedVersion = versionLabel.safeParse(manifest.version);
+  const version = parsedVersion.success ? parsedVersion.data : undefined;
   // No rubric scores an extension, so it names no rated commit.
   const { ratedCommit: _ratedCommit, ...fields } = baseFields(input, runDate, {
     signals: {},
     flags: [],
-    version: manifest.version,
+    version,
   });
   return extensionRecord.parse({
     ...fields,
     schemaVersion: 1,
     kind: 'extension',
     host: 'cedarloom',
-    ...(versionLabel.safeParse(manifest.version).success ? { version: manifest.version } : {}),
+    ...(version === undefined ? {} : { version }),
     contributions,
   });
 }

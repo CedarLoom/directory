@@ -24,7 +24,7 @@ import { type ItemFile, readItemFiles, readSkillFiles } from './item-files.ts';
 import { withLastCommits } from './item-last-commits.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
 import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
-import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
+import { currentMakersIds, isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { starsGained30d, starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
@@ -111,10 +111,11 @@ function isLocated(candidate: Candidate): candidate is Located {
 }
 
 /** The candidates of the makers' repositories and the others, which alone compete for the places of each kind. */
-function byMakers(candidates: readonly Located[]): { makers: Located[]; others: Located[] } {
+function byMakers(candidates: readonly Located[], renames: Renames): { makers: Located[]; others: Located[] } {
+  const current = currentMakersIds(renames);
   return {
-    makers: candidates.filter(({ location }) => isFromMakers(location)),
-    others: candidates.filter(({ location }) => !isFromMakers(location)),
+    makers: candidates.filter(({ location }) => isFromMakers(location, current)),
+    others: candidates.filter(({ location }) => !isFromMakers(location, current)),
   };
 }
 
@@ -298,7 +299,11 @@ function starGrowth(previous: DataFiles, repository: string, stars: number, runD
  * Builds a record, with the manifest license of the plugin that holds the item, or logs a refusal when its facts do not
  * fit the record, its license is unknown or its plugin's manifest is too large or no JSON object.
  */
-function recordBuilder(runDate: string, refuse: Refuse, containers: Containers, previous: DataFiles): Build {
+function recordBuilder(
+  runDate: string,
+  refuse: Refuse,
+  { containers, previous, makers }: { containers: Containers; previous: DataFiles; makers: ReadonlySet<string> },
+): Build {
   return (input) => {
     const { id, location } = input.candidate;
     const holder = holderOf(input.candidate, containers);
@@ -312,10 +317,11 @@ function recordBuilder(runDate: string, refuse: Refuse, containers: Containers, 
       // An item lives in its plugin's repository, so the same path is the plugin's own folder.
       return buildRecord(
         holder === undefined
-          ? { ...input, ...growth }
+          ? { ...input, ...growth, makers }
           : {
               ...input,
               ...growth,
+              makers,
               containerLicense: manifest?.license,
               inContainerFolder: holder.location.path === location.path,
             },
@@ -995,6 +1001,7 @@ async function itemRecords(
     facts,
     plugins,
     board,
+    renames,
     previousIds,
     skillsShRanks,
     skillsShOnlyIds,
@@ -1003,6 +1010,7 @@ async function itemRecords(
     facts: ReadonlyMap<string, RepositoryFacts>;
     plugins: readonly ItemRecord[];
     board: SkillsShBoard;
+    renames: Renames;
     previousIds: ReadonlySet<string>;
     skillsShRanks: ReadonlyMap<string, number>;
     skillsShOnlyIds: ReadonlySet<string>;
@@ -1011,7 +1019,7 @@ async function itemRecords(
   // A plugin the final merge refused for its id loses the record built before items of the other kinds joined.
   const survivors = new Set(candidates.flatMap(({ kind, id }) => (kind === 'plugin' ? [id] : [])));
   const shown = plugins.filter(({ id }) => survivors.has(id));
-  const { makers, others } = byMakers(candidates);
+  const { makers, others } = byMakers(candidates, renames);
   const [skills, makersSkills, extensions] = await Promise.all([
     selectSkills(reading, { others, facts, board, previousIds, skillsShRanks, skillsShOnlyIds }),
     fill(ranked(makers, 'skill', facts), Number.POSITIVE_INFINITY, skillReader(reading)),
@@ -1315,6 +1323,7 @@ async function inspectAndSelect(
     facts,
     plugins,
     board,
+    renames,
     previousIds: merged.previousIds,
     skillsShRanks: matchSkillsSh(located, board).rankById,
     skillsShOnlyIds: merged.skillsShOnlyIds,
@@ -1432,7 +1441,7 @@ export async function collect(
   const reading: Reading = {
     client,
     refuse,
-    build: recordBuilder(runDate, refuse, containers, previous),
+    build: recordBuilder(runDate, refuse, { containers, previous, makers: currentMakersIds(discovered.renames) }),
     containers,
     skillTexts: new Map(),
   };

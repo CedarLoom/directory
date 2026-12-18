@@ -24,6 +24,8 @@ interface FakeRepository {
   unlicensed?: true;
   /** The license id GitHub detects at the repository root, MIT when not set. */
   license?: string;
+  /** GitHub reports no latest release for the repository. */
+  unreleased?: true;
   /** Files that differ at a commit other than HEAD and the head the facts name, by path. */
   pinned?: Record<string, string>;
   /** Files that differ at the head the facts name from those HEAD names later in the run, by path. */
@@ -185,7 +187,7 @@ function facts(repository: FakeRepository, name: string) {
     licenseInfo: repository.unlicensed === true ? null : { spdxId: repository.license ?? 'MIT' },
     owner: { kind: 'Organization', avatarUrl: 'https://avatars.githubusercontent.com/u/9919?v=4' },
     defaultBranchRef: { target: { oid: sha, history: { totalCount: 3 } } },
-    latestRelease: { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
+    latestRelease: repository.unreleased === true ? null : { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
     repositoryTopics: { nodes: (repository.topics ?? []).map((topic) => ({ topic: { name: topic } })) },
   };
 }
@@ -2691,6 +2693,50 @@ it("lists as extensions only the makers' repositories: extensions come from the 
     'records/extension/gh.cedarloom.cedarloom-cswap.json',
     'records/extension/gh.cedarloom.cedarloom-ponytail.json',
   ]);
+});
+
+it('keeps a renamed configured extension repository eligible under its current name with fromMakers', async () => {
+  const world = extensionWorld();
+  const cswap = repositoryOf(world, 'CedarLoom/cedarloom-cswap');
+  world.set('CedarLoom/new-cswap', { ...cswap });
+  world.set('CedarLoom/cedarloom-cswap', { ...cswap, renamedTo: 'CedarLoom/new-cswap' });
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    adapters: [makersAdapter],
+    topicRepositories: ['example-org/outside-extension'],
+  });
+  const extensionPaths = [...files.keys()].filter((path) => path.startsWith('records/extension/'));
+  const renamed = JSON.parse(files.get('records/extension/gh.cedarloom.new-cswap.json') ?? '');
+  expect({ extensionPaths, fromMakers: renamed.fromMakers }).toEqual({
+    extensionPaths: [
+      'records/extension/gh.cedarloom.cedarloom-ponytail.json',
+      'records/extension/gh.cedarloom.new-cswap.json',
+    ],
+    fromMakers: true,
+  });
+});
+
+it('omits an invalid extension version and leaves signals.release false without a GitHub release', async () => {
+  const world = extensionWorld();
+  world.set('CedarLoom/cedarloom-cswap', {
+    stars: 40,
+    unreleased: true,
+    files: { 'cedarloom-extension.json': JSON.stringify({ id: 'cswap', version: 'not a version' }) },
+  });
+  world.set('CedarLoom/cedarloom-ponytail', {
+    stars: 12,
+    unreleased: true,
+    files: { 'cedarloom-extension.json': JSON.stringify({ id: 'ponytail', version: '1.2.0' }) },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { adapters: [makersAdapter] });
+  const invalid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom-cswap.json') ?? '');
+  const valid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom-ponytail.json') ?? '');
+  expect({
+    invalid: { hasVersion: 'version' in invalid, release: invalid.signals.release },
+    valid: { version: valid.version, release: valid.signals.release },
+  }).toEqual({
+    invalid: { hasVersion: false, release: false },
+    valid: { version: '1.2.0', release: true },
+  });
 });
 
 it('takes no place from another item for an item of the makers', async () => {

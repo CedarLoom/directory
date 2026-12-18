@@ -6,6 +6,7 @@ import { kinds } from '../vocabulary.ts';
 import './catalog.ts';
 
 const dataPath = `${import.meta.env.BASE_URL}data/v1/`;
+const dataKinds = [...kinds, 'extension'] as const;
 const indexSchema = 'https://github.com/CedarLoom/directory/blob/main/packages/contracts/schemas/v1/index.schema.json';
 
 function DataLink({ path }: { path: string }) {
@@ -33,6 +34,22 @@ function Field({ name, children }: { name: string; children: ReactNode }) {
   );
 }
 
+function FeedFile() {
+  return (
+    <List.Item>
+      <Anchor href={`${import.meta.env.BASE_URL}feed.xml`} underline="always">
+        <Code>feed.xml</Code>
+      </Anchor>
+      :{' '}
+      <Trans id="agents.feed">
+        an Atom feed beside the data folder, at the site's root, with one entry for each scored item (skill or plugin)
+        added or whose score total changed since the previous published run: the item's name, kind, new score and rubric
+        version, and a link to its page.
+      </Trans>
+    </List.Item>
+  );
+}
+
 function Files({ tags }: { tags: readonly string[] }) {
   return (
     <section aria-labelledby="files-heading">
@@ -45,7 +62,7 @@ function Files({ tags }: { tags: readonly string[] }) {
         </List.Item>
         <List.Item>
           <Code>kinds/&lt;kind&gt;.json</Code>: <Trans id="agents.kinds">the rows of one kind, for each kind:</Trans>{' '}
-          <Links paths={kinds.map((kind) => `kinds/${kind}.json`)} />.
+          <Links paths={dataKinds.map((kind) => `kinds/${kind}.json`)} />.
         </List.Item>
         <List.Item>
           <Code>tags/&lt;tag&gt;.json</Code>:{' '}
@@ -61,24 +78,15 @@ function Files({ tags }: { tags: readonly string[] }) {
           <Code>records/&lt;kind&gt;/&lt;id&gt;.json</Code>:{' '}
           <Trans id="agents.records">
             the full record of one item, by the kind and id of its row: its score with each measurement, flags, license,
-            links and install facts; an extension's record holds its version and contributions instead of a score.
+            links and install facts; an extension's record holds its optional version and contributions instead of a
+            score.
           </Trans>
         </List.Item>
         <List.Item>
           <DataLink path="meta.json" />:{' '}
           <Trans id="agents.meta">the time of the run, the schema and rubric versions and the sources read.</Trans>
         </List.Item>
-        <List.Item>
-          <Anchor href={`${import.meta.env.BASE_URL}feed.xml`} underline="always">
-            <Code>feed.xml</Code>
-          </Anchor>
-          :{' '}
-          <Trans id="agents.feed">
-            an Atom feed beside the data folder, at the site's root, with one entry for each item added or whose score
-            total changed since the previous published run: the item's name, kind, new score and rubric version, and a
-            link to its page.
-          </Trans>
-        </List.Item>
+        <FeedFile />
       </List>
     </section>
   );

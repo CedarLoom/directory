@@ -2,6 +2,7 @@ import type { Candidate } from './candidate.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
 import { marketplaceAdapter } from './marketplace-adapter.ts';
+import { currentId, type Renames } from './repository-renames.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 
 /** The makers' repositories with a Claude Code marketplace file, which lists their plugins. */
@@ -34,13 +35,18 @@ const makersIds: ReadonlySet<string> = new Set(
   [...makersRepositories, ...extensionRepositories].map((repository) => repositoryId(repository)),
 );
 
-function isMakersRepository(repository: Repository): boolean {
-  return makersIds.has(repositoryId(repository));
+/** The ids of the makers' repositories under their current names after the renames GitHub answered with. */
+export function currentMakersIds(renames: Renames): ReadonlySet<string> {
+  return new Set([...makersIds].map((id) => currentId(id, renames)));
+}
+
+function isMakersRepository(repository: Repository, makers: ReadonlySet<string> = makersIds): boolean {
+  return makers.has(repositoryId(repository));
 }
 
 /** Whether a location is in a makers' repository at its default branch head, the only content the makers publish. */
-export function isFromMakers(location: GitHubLocation): boolean {
-  return isMakersRepository(location) && location.ref === 'HEAD';
+export function isFromMakers(location: GitHubLocation, makers: ReadonlySet<string> = makersIds): boolean {
+  return isMakersRepository(location, makers) && location.ref === 'HEAD';
 }
 
 /**

@@ -627,6 +627,9 @@ const { score: _score, ...unscored } = common;
 export const extensionRecord = z.strictObject({
   ...unscored,
   schemaVersion: z.literal(1).describe('The collector writes 1.'),
+  name: itemName.describe(
+    'The repository name of the extension (the `<repo>` segment of `<owner>/<repo>`), not a manifest or frontmatter identifier.',
+  ),
   kind: z.literal('extension'),
   host: z
     .literal('cedarloom')
