@@ -11,7 +11,9 @@ import type { z } from 'zod';
 
 // Types only: the build validates the data files, so the bundle ships no schema code.
 
-export type Kind = 'skill' | 'plugin';
+export type Kind = 'skill' | 'plugin' | 'extension';
+/** The kinds a rubric scores. */
+export type ScoredKind = Exclude<Kind, 'extension'>;
 export type IndexFile = z.infer<typeof indexFile>;
 type V3Row = Extract<IndexFile, { schemaVersion: 3 }>['items'][number];
 type V5Row = Extract<IndexFile, { schemaVersion: 5 }>['items'][number];
@@ -19,13 +21,27 @@ type V5Row = Extract<IndexFile, { schemaVersion: 5 }>['items'][number];
 type Later = Partial<Pick<Extract<V5Row, { kind: 'plugin' }>, 'agents' | 'category'>>;
 type SkillRow = Extract<V3Row, { kind: 'skill' }> & Later;
 type BaseRow = Omit<Exclude<V3Row, { kind: 'skill' | 'mcp-server' }>, 'kind'> & Later;
-export type Row = SkillRow | (BaseRow & { kind: 'plugin' });
+type V7Row = Extract<IndexFile, { schemaVersion: 7 }>['items'][number];
+// An extension's row has no agents, as no coding agent runs it.
+type ExtensionRow = Extract<V7Row, { kind: 'extension' }> & { agents?: undefined };
+export type Row = SkillRow | (BaseRow & { kind: 'plugin' }) | ExtensionRow;
 export type SkillInstalls = Pick<SkillRow, 'installs' | 'installs24h' | 'hotChange24h' | 'hotRank'>;
-export type ItemRecord = Extract<AnyRecord, { kind: Kind }>;
-export type Rubric = AnyRubric & { kind: Kind };
+/**
+ * An extension's record, with the fields of the scored kinds that it never has, so that a page reads every record
+ * alike: no rubric scores or audits an extension, and no coding agent runs it.
+ */
+type ExtensionRecord = Extract<AnyRecord, { kind: 'extension' }> & {
+  score?: undefined;
+  audit?: undefined;
+  agents?: undefined;
+  cedarloomFit: { reason?: undefined };
+};
+export type ItemRecord = Extract<AnyRecord, { kind: ScoredKind }> | ExtensionRecord;
+export type Rubric = AnyRubric & { kind: ScoredKind };
 export type LicenseClass = Row['licenseClass'];
 export type CodingAgent = NonNullable<Row['agents']>[number];
 export type Category = NonNullable<Row['category']>;
+export type ExtensionPoint = keyof Extract<ItemRecord, { kind: 'extension' }>['contributions'];
 export type MetaFile = z.infer<typeof metaFile>;
 export type Flag = ItemRecord['flags'][number];
 export type RecentCommits = NonNullable<ItemRecord['maintenance']>['recentCommits'];

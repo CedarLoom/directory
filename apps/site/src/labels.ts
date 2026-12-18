@@ -4,6 +4,7 @@ import { msg } from '@lingui/core/macro';
 import type {
   Category,
   CodeUse,
+  ExtensionPoint,
   Flag,
   InstructionType,
   ItemRecord,
@@ -23,11 +24,13 @@ import type { ScoreBand } from './score-band.ts';
 export const kindLabels = {
   skill: msg({ id: 'kind.skill', message: 'Skill' }),
   plugin: msg({ id: 'kind.plugin', message: 'Plugin' }),
+  extension: msg({ id: 'kind.extension', message: 'Extension' }),
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const kindPluralLabels = {
   skill: msg({ id: 'kinds.skill', message: 'Skills' }),
   plugin: msg({ id: 'kinds.plugin', message: 'Plugins' }),
+  extension: msg({ id: 'kinds.extension', message: 'Extensions' }),
 } satisfies Record<Kind, MessageDescriptor>;
 
 export const licenseClassLabels = {
@@ -92,6 +95,16 @@ export const categoryLabels = {
   'release-ci': msg({ id: 'category.release-ci', message: 'Release and CI' }),
   'domain-tools': msg({ id: 'category.domain-tools', message: 'Domain tools' }),
 } satisfies Record<Category, MessageDescriptor>;
+
+export const extensionPointLabels = {
+  commands: msg({ id: 'extensionPoint.commands', message: 'Commands' }),
+  views: msg({ id: 'extensionPoint.views', message: 'Views' }),
+  actions: msg({ id: 'extensionPoint.actions', message: 'Actions' }),
+  settings: msg({ id: 'extensionPoint.settings', message: 'Settings' }),
+  providers: msg({ id: 'extensionPoint.providers', message: 'Providers' }),
+  agentPlugins: msg({ id: 'extensionPoint.agentPlugins', message: 'Agent plugins' }),
+  checks: msg({ id: 'extensionPoint.checks', message: 'Flow checks' }),
+} satisfies Record<ExtensionPoint, MessageDescriptor>;
 
 export const codeUseLabels = {
   'no-code-found': msg({ id: 'codeUse.no-code-found', message: 'No code found' }),

@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import type { Kind, Row } from '../data-types.ts';
+import type { Row, ScoredKind } from '../data-types.ts';
 import { relatedByItem, relatedItems } from './related-items.ts';
 
-function row(kind: Kind, id: string, tags: string[], score?: number): Row {
+function row(kind: ScoredKind, id: string, tags: string[], score?: number): Row {
   const facts = { licenseClass: 'none', fit: 'overlaps', listedOfficial: false, archived: false } as const;
   return { kind, id, name: id, ...facts, flagCount: 0, tags, ...(score === undefined ? {} : { score }) };
 }

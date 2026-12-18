@@ -164,9 +164,10 @@ function InShort() {
     <List>
       <List.Item>
         <Trans id="method.short.rubric">
-          Every item in the Directory, a skill or plugin for coding agents, gets a score from 0 to 100. A program
-          computes it from public facts with the rubric of the item's kind: a published list of what is measured and how
-          many points each measurement is worth, shown below.
+          Every skill and plugin for coding agents in the Directory gets a score from 0 to 100. A program computes it
+          from public facts with the rubric of the item's kind: a published list of what is measured and how many points
+          each measurement is worth, shown below. A CedarLoom extension gets no score until a rubric for extensions
+          exists.
         </Trans>
       </List.Item>
       <List.Item>

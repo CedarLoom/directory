@@ -14,6 +14,8 @@ import { AiReview } from './AiReview.tsx';
 import { PromptAudit } from './PromptAudit.tsx';
 import { worksInCodex } from './codex-support.ts';
 import { CopyableCode } from './CopyableCode.tsx';
+import { ExtensionContents } from './ExtensionContents.tsx';
+import { ExtensionInstall } from './ExtensionInstall.tsx';
 import { GeneratedSummary } from './GeneratedSummary.tsx';
 import { Instructions } from './Instructions.tsx';
 import { ItemFacts } from './ItemFacts.tsx';
@@ -87,6 +89,8 @@ function Install({ item: { record, plugin } }: { item: Item }) {
     return <PluginInstalls installs={record.installs} pin={record.pin} codex={worksInCodex(record)} />;
   if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
     return <SkillInstall name={record.name} copyFrom={record.copyFrom} plugin={plugin} />;
+  if (record.kind === 'extension' && record.links.source !== undefined)
+    return <ExtensionInstall name={record.name} source={record.links.source} />;
   return null;
 }
 
@@ -157,6 +161,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         <Links links={record.links} />
         <Install item={item} />
         {record.kind === 'plugin' && <PluginContents record={record} />}
+        {record.kind === 'extension' && <ExtensionContents record={record} />}
         {record.kind === 'skill' && <Instructions record={record} />}
         <RatingChanges record={record} history={item.history} />
         {record.kind === 'skill' && record.review !== undefined && <AiReview review={record.review} />}

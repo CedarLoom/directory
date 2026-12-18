@@ -8,6 +8,7 @@ import { kindPluralLabels } from '../labels.ts';
 import { maxQueryLength } from '../list-search.ts';
 import { kindPaths, kinds } from '../vocabulary.ts';
 import type { FrontTiles } from './front-tiles.ts';
+import { kindCounts } from './kind-counts.ts';
 import { Tile } from './Tile.tsx';
 import './catalog.ts';
 
@@ -48,10 +49,10 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
         </Trans>
       </Text>
       <ul className="kind-counts">
-        {kinds.map((kind) => (
+        {kindCounts(meta).map(({ kind, count }) => (
           <li key={kind}>
             <AnchorLink to="/$kind/" params={{ kind: kindPaths[kind] }}>
-              <strong>{i18n.number(meta.stats.itemsByKind[kind])}</strong>&nbsp;{i18n._(kindPluralLabels[kind])}
+              <strong>{i18n.number(count)}</strong>&nbsp;{i18n._(kindPluralLabels[kind])}
             </AnchorLink>
           </li>
         ))}
