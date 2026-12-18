@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { kinds } from '../src/vocabulary.ts';
+import { scoredKinds } from '../src/vocabulary.ts';
 
 interface Chunk {
   readonly file: string;
@@ -61,7 +61,7 @@ for (const [route, { chunks, capKb }] of Object.entries(budget.routes)) {
   // The method and check pages always load the rubric version of each listed kind that scored the data.
   const keys =
     route === 'method' || route === 'check'
-      ? [...chunks, ...kinds.map((kind) => `../../rubrics/${kind}/${rubricVersions[kind]}.json`)]
+      ? [...chunks, ...scoredKinds.map((kind) => `../../rubrics/${kind}/${rubricVersions[kind]}.json`)]
       : chunks;
   const own = new Set<string>();
   for (const chunk of keys.flatMap((key) => Array.from(closure(key)))) if (!shared.has(chunk)) own.add(chunk);
