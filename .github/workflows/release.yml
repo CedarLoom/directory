@@ -5,9 +5,7 @@ name: Release
 # GitHub Release, which the job finish names "directory vX.Y.Z" with one flat list of notes. Nothing is published to a
 # package registry: the site deploys from main and the data branch.
 #
-# A push to main only releases a merged release pull request. The release pull request refreshes once a day and on a
-# manual run, so a busy main does not rewrite it after every merge; those runs also release a merged one that a failed
-# push run left.
+# A push only releases; the release pull request refreshes daily and on a manual run, so a busy main rewrites it less.
 #
 # The release pull request opens with a GitHub App token when one is configured, so that its required checks run without
 # approval (a pull request changed with GITHUB_TOKEN starts no runs until someone approves them). Without one the job
