@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import type { Kind } from '../data-types.ts';
-import { rows } from '../index-data.ts';
+import { globbed } from '../data-glob.ts';
+import type { IndexFile } from '../data-types.ts';
 import { type ListSearch, listSearch } from '../list-search.ts';
 import { runMeta } from '../meta-data.ts';
+import { isListedRow, kinds } from '../vocabulary.ts';
 import { ListPage } from './ListPage.tsx';
+
+// The stories read the fixture rows of each kind as the prerender does.
+const slices = await Promise.all(kinds.map((kind) => globbed.slice(kind)));
+const indexRows: readonly IndexFile['items'][number][] = slices.flatMap((slice) => slice?.items ?? []);
+const rows = indexRows.filter(isListedRow);
 
 // The route keeps the search in the URL; a story keeps it in state.
 function StatefulListPage({ initial, kind }: { initial: ListSearch; kind?: Kind }) {

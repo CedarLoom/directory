@@ -3,7 +3,7 @@ import { dataFiles } from '../data-files.ts';
 import type { IndexFile, Kind, Row } from '../data-types.ts';
 import { runMeta } from '../meta-data.ts';
 import { isListedRow } from '../vocabulary.ts';
-import { type ListPreview, listPreview } from './list-preview.ts';
+import { codeUses, type ListPreview, listPreview } from './list-preview.ts';
 
 // The rows of each kind this page has read, so a list opened again shows them at once.
 const loaded = new Map<Kind, readonly Row[]>();
@@ -36,7 +36,7 @@ function kindRows(kind: Kind): Promise<readonly Row[]> {
 
 /** The list route's loader data: the first page of a kind's list, which the prerendered page shows. */
 export async function loadKindList(kind: Kind): Promise<ListPreview> {
-  return listPreview(await kindRows(kind), runMeta.runAt, import.meta.env.CODE_USES);
+  return listPreview(await kindRows(kind), runMeta.runAt, codeUses);
 }
 
 /**
@@ -49,10 +49,11 @@ export function useKindRows(kind: Kind): readonly Row[] | undefined {
     () => loaded.get(kind),
     () => undefined,
   );
-  const [failure, setFailure] = useState<{ error: unknown }>();
+  const [failure, setFailure] = useState<{ kind: Kind; error: unknown }>();
   useEffect(() => {
-    kindRows(kind).catch((error: unknown) => setFailure({ error }));
+    kindRows(kind).catch((error: unknown) => setFailure({ kind, error }));
   }, [kind]);
-  if (failure !== undefined) throw failure.error;
+  // The page shows the router's error page: without the rows, no control of the list works.
+  if (failure?.kind === kind) throw failure.error;
   return rows;
 }

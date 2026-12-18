@@ -14,6 +14,8 @@ export const Route = createFileRoute('/$kind/')({
   validateSearch: listSearch,
   // Default values stay out of the address, so the plain list has a plain link.
   search: { middlewares: [stripSearchParams(defaultSearch)] },
+  // The rows of a kind do not change while the page is open, so a search change does not load them again.
+  staleTime: Number.POSITIVE_INFINITY,
   loader: async ({ params }) => {
     const kind = kindOfPath(params.kind);
     if (kind === undefined) throw notFound();
@@ -22,6 +24,18 @@ export const Route = createFileRoute('/$kind/')({
     return { kind, preview: await loadKindList(kind) };
   },
   head: ({ loaderData }) => ({
+    // The browser fetches the rows of the kind while it loads the page's code.
+    links:
+      loaderData === undefined
+        ? []
+        : [
+            {
+              rel: 'preload',
+              href: `${import.meta.env.BASE_URL}data/v1/kinds/${loaderData.kind}.json`,
+              as: 'fetch',
+              crossOrigin: 'anonymous',
+            },
+          ],
     meta: [
       {
         title:
