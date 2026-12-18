@@ -55,13 +55,15 @@ function KindItems() {
   const { i18n: active } = useLingui();
   const { kind, preview } = Route.useLoaderData();
   const rows = useKindRows(kind);
-  const search = useShownSearch(Route.useSearch(), defaultSearch, rows !== undefined);
+  // Until the rows load, the page shows the preview of the default search.
+  const shown = useShownSearch(Route.useSearch(), defaultSearch);
+  const search = rows === undefined ? defaultSearch : shown;
   const navigate = Route.useNavigate();
   return (
     <ListPage
       title={active._(kindPluralLabels[kind])}
       kind={kind}
-      rows={rows ?? preview.rows}
+      rows={rows}
       preview={rows === undefined ? preview : undefined}
       runAt={runMeta.runAt}
       search={search}

@@ -3,7 +3,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Badge, Button, Group, NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, type RefObject, useMemo, useRef, useState } from 'react';
 import type { Kind, Row } from '../data-types.ts';
-import { type ChoiceCounts, choiceCounts, filterRows } from '../filter-rows.ts';
+import type { ChoiceCounts } from '../filter-rows.ts';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import { skillBoardLabels, sortDirectionLabels, sortLabels } from '../labels.ts';
 import {
@@ -19,23 +19,21 @@ import {
   sortIds,
 } from '../list-search.ts';
 import { activePanelFilterCount, clearedPanelFilters } from '../panel-filters.ts';
-import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
-import { codeUses, type ListPreview } from './list-preview.ts';
+import { codeUses, type ListView, listView } from './list-view.ts';
 import { SearchInput } from './SearchInput.tsx';
 import './catalog.ts';
 
 const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
 
-type Preview = Omit<ListPreview, 'rows'>;
-
 interface Props {
   title: ReactNode;
   kind?: Kind;
-  rows: readonly Row[];
-  /** What the default search shows of the whole list, while `rows` holds only its first page. */
-  preview?: Preview | undefined;
+  /** All rows of the list; undefined while it shows its preview. */
+  rows: readonly Row[] | undefined;
+  /** What the default search shows of the list until its rows load. */
+  preview?: ListView | undefined;
   runAt: string;
   search: ListSearch;
   /** Sets search parameters; `replace` keeps typing in the search field out of the history. */
@@ -292,26 +290,6 @@ function ListPagination({ pages, page, onChange }: { pages: number; page: number
   );
 }
 
-/** What the list shows of its rows, or of the preview while `rows` holds only its first page. */
-function useListView(
-  { rows, preview }: { rows: readonly Row[]; preview: Preview | undefined },
-  filters: Filters,
-  sort: string,
-  runAt: string,
-) {
-  const tags = useMemo(
-    () => preview?.tags ?? [...new Set(rows.flatMap((row) => row.tags))].toSorted(),
-    [rows, preview],
-  );
-  const shown = useMemo(() => filterRows(rows, filters, runAt, codeUses), [rows, filters, runAt]);
-  const counts = useMemo(
-    () => preview?.counts ?? choiceCounts(rows, filters, runAt, codeUses),
-    [rows, preview, filters, runAt],
-  );
-  const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
-  return { tags, counts, sorted, shown: preview?.shown ?? shown.length, total: preview?.total ?? rows.length };
-}
-
 /**
  * A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. With a
  * preview, its controls wait, disabled, for the rows.
@@ -319,7 +297,10 @@ function useListView(
 export function ListPage({ title, kind, rows, preview, runAt, search, onSearchChange }: Props) {
   const filters = useFilters(search, kind);
   const sort = effectiveSort(search.sort, kind);
-  const view = useListView({ rows, preview }, filters, sort, runAt);
+  const view = useMemo(
+    () => preview ?? listView(rows ?? [], { filters, sort }, runAt, codeUses),
+    [preview, rows, filters, sort, runAt],
+  );
   const pages = Math.max(1, Math.ceil(view.shown / pageSize));
   const page = Math.min(search.page, pages);
   // A filter change returns to the first page.
