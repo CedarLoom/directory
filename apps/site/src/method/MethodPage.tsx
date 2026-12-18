@@ -1,4 +1,4 @@
-import fontLicense from '@cedarloom/design-tokens/fonts/OFL.txt?url';
+import fontLicense from '@cedarloom/brand/fonts/OFL.txt?url';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';

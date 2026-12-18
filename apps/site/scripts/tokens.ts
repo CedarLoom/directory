@@ -4,13 +4,13 @@ import { dirname, join } from 'node:path';
 import { colorsTuple } from '@mantine/core';
 import { z } from 'zod';
 
-// The shared CedarLoom design files come from @cedarloom/design-tokens, the package of the CedarLoom release the
-// workspace catalog pins; this script turns its tokens and site list into the site's Mantine theme and top bar.
+// The shared CedarLoom design files come from @cedarloom/brand at the version the workspace catalog pins; this script
+// turns its tokens and site list into the site's Mantine theme and top bar.
 // The package exports its files, not its manifest: the manifest sits beside them.
-const brand = dirname(createRequire(import.meta.url).resolve('@cedarloom/design-tokens/tokens.json'));
+const brand = dirname(createRequire(import.meta.url).resolve('@cedarloom/brand/tokens.json'));
 const readBrand = (path: string): string => readFileSync(join(brand, path), 'utf8');
 const { version } = z.object({ version: z.string() }).parse(JSON.parse(readBrand('package.json')));
-const source = `@cedarloom/design-tokens ${version}`;
+const source = `@cedarloom/brand ${version}`;
 const root = new URL('../', import.meta.url);
 
 function isGroup(value: unknown): value is Record<string, unknown> {

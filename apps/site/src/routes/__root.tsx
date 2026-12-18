@@ -1,5 +1,5 @@
 import '../styles.ts';
-import icon from '@cedarloom/design-tokens/cedarloom-icon.svg?no-inline';
+import icon from '@cedarloom/brand/cedarloom-icon.svg?no-inline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Anchor, ColorSchemeScript, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';

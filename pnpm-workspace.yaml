@@ -7,8 +7,10 @@ catalog:
   "@anthropic-ai/sdk": 1.20.0
   "@axe-core/playwright": 4.14.1
   "@biomejs/biome": 2.6.10
-  # the CedarLoom tokens, logos, site list and capability list: the package of a CedarLoom release
-  "@cedarloom/design-tokens": https://github.com/CedarLoom/cedarloom/releases/download/v0.52.0/cedarloom-design-tokens-0.52.0.tgz
+  # the CedarLoom tokens, logos and site list
+  "@cedarloom/brand": 1.0.0
+  # the CedarLoom capability list the collector sends: raise promptVersion in item-summaries.ts with this pin
+  "@cedarloom/cli": 0.53.0
   "@commander-js/extra-typings": 15.1.0
   "@lingui/cli": 6.13.0
   "@lingui/core": 6.13.0
@@ -53,6 +55,10 @@ strictPeerDependencies: true
 savePrefix: ""
 # Dependency cooldown of 3 days: pnpm resolves no version younger than this, transitive ones included.
 minimumReleaseAge: 4320
+# Our own packages at the one version each that may install before the cooldown; remove an entry once it is 3 days old.
+minimumReleaseAgeExclude:
+  - "@cedarloom/brand@1.0.0"
+  - "@cedarloom/cli@0.53.0"
 
 # glob 14 and its minimatch 11 fix GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249; @storybook/react-vite 10.6 keeps the docgen plugin at 0.7, which asks for glob 13.
 overrides:

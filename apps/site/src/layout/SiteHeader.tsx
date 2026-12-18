@@ -1,4 +1,4 @@
-import icon from '@cedarloom/design-tokens/cedarloom-icon.svg?no-inline';
+import icon from '@cedarloom/brand/cedarloom-icon.svg?no-inline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Burger, Group } from '@mantine/core';
 import { RepoWidget } from './RepoWidget.tsx';
