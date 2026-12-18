@@ -29,6 +29,6 @@ import '@mantine/core/styles/Table.css';
 import '@mantine/core/styles/ScrollArea.css';
 import '@mantine/core/styles/Title.css';
 import '@mantine/core/styles/VisuallyHidden.css';
-// The CedarLoom tokens and Albert Sans, from @cedarloom/design-tokens.
-import '@cedarloom/design-tokens/tokens.css';
+// The CedarLoom tokens and Albert Sans, from @cedarloom/brand.
+import '@cedarloom/brand/tokens.css';
 import './site.css';

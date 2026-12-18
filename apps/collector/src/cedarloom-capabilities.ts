@@ -1,8 +1,8 @@
-import capabilities from '@cedarloom/design-tokens/capabilities.json' with { type: 'json' };
+import capabilities from '@cedarloom/cli/capabilities.json' with { type: 'json' };
 import { z } from 'zod';
 
-// The capability list of @cedarloom/design-tokens, the package of the CedarLoom release the workspace catalog pins;
-// raise `promptVersion` in item-summaries.ts with that pin.
+// The capability list of @cedarloom/cli at the version the workspace catalog pins; raise `promptVersion` in
+// item-summaries.ts with that pin.
 const capabilitiesFile = z.object({
   version: z.literal(1),
   capabilities: z.array(z.object({ id: z.string(), text: z.string().min(1).max(300) })).min(1),
