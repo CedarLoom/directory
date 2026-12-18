@@ -232,6 +232,7 @@ declare module '@lingui/core' {
       | 'item.changedFile'
       | 'item.closedGate'
       | 'item.code'
+      | 'item.codeExtension'
       | 'item.codeSource'
       | 'item.codeUnknown'
       | 'item.commands'
