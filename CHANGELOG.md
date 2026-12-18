@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/CedarLoom/directory/compare/v0.18.0...v0.18.1) (2026-12-18)
+
+
+### Bug fixes
+
+* **collector:** leave a source repository that is gone out of the run ([#416](https://github.com/CedarLoom/directory/issues/416)) ([d1918bd](https://github.com/CedarLoom/directory/commit/d1918bd394fca668f8c93c1af3476f521571f8fc))
+
 ## [0.18.0](https://github.com/CedarLoom/directory/compare/v0.17.1...v0.18.0) (2026-12-18)
 
 
