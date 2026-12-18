@@ -27,17 +27,21 @@ it('writes the related items and plugin of each item with any, and removes the f
   mkdirSync(join(data, 'site/items/skill'), { recursive: true });
   writeFileSync(join(data, 'site/items/skill/gone.json'), '{}');
   const rows = [row('skill', 'a', ['docs']), row('plugin', 'b', ['docs']), row('skill', 'alone', ['x'])];
-  writeItemLinks(data, [...rows, row('skill', 'lost', ['y'])], [
-    record('skill', 'a', 'kit'),
-    record('plugin', 'b'),
-    record('skill', 'alone', 'kit'),
-    record('skill', 'lost', 'no-page'),
-  ]);
+  writeItemLinks(
+    data,
+    [...rows, row('skill', 'lost', ['y'])],
+    [
+      record('skill', 'a', 'kit'),
+      record('plugin', 'b'),
+      record('skill', 'alone', 'kit'),
+      record('skill', 'lost', 'no-page'),
+    ],
+  );
   const read = (path: string) => JSON.parse(readFileSync(join(data, 'site/items', path), 'utf8'));
-  expect([readdirSync(join(data, 'site/items/skill')).toSorted(), readdirSync(join(data, 'site/items/plugin'))]).toEqual([
-    ['a.json', 'alone.json'],
-    ['b.json'],
-  ]);
+  expect([
+    readdirSync(join(data, 'site/items/skill')).toSorted(),
+    readdirSync(join(data, 'site/items/plugin')),
+  ]).toEqual([['a.json', 'alone.json'], ['b.json']]);
   expect([read('skill/a.json'), read('plugin/b.json'), read('skill/alone.json')]).toEqual([
     { related: [{ kind: 'plugin', id: 'b', name: 'b' }], plugin: 'kit' },
     { related: [{ kind: 'skill', id: 'a', name: 'a' }] },
