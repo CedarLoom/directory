@@ -71,7 +71,7 @@ const data = Object.keys(manifest).filter((key) => dataChunk.test(key));
 if (data.length === 0) throw new Error('The manifest has no data chunks; has their path changed?');
 const largest = Math.max(...data.map((key) => chunksKb([key])));
 report(`largest of ${data.length} data chunks`, largest, budget.dataChunkKb, 'kB gzip');
-// GitHub Pages limits a published site to 1 GB unpacked, so the artifact counts raw bytes, not gzip; CI weighs only the fixtures, so the cap leaves headroom.
+// GitHub Pages limits a published site to 1 GB unpacked, so the artifact counts raw bytes, not gzip; the cap leaves headroom for the data to grow.
 const files = readdirSync(client, { recursive: true, encoding: 'utf8' }).filter((file) =>
   statSync(join(client, file)).isFile(),
 );

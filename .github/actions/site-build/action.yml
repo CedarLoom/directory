@@ -1,5 +1,5 @@
 name: Site build
-description: Builds the site for GitHub Pages under the given base URL, from the data branch or, on pull requests and before the first refresh, from the fixtures.
+description: Builds the site for GitHub Pages under the given base URL, from the data branch or, on pull requests and before the first refresh, from the fixtures, and checks its weight budget.
 inputs:
   base-url:
     description: The path the site is served under, with a leading and a trailing slash.
@@ -33,3 +33,6 @@ runs:
         PREVIOUS_INDEX: ${{ steps.published.outputs.previous-index }}
         VITE_FIXTURE_DATA: ${{ steps.data.outputs.exists != 'true' }}
         GITHUB_TOKEN: ${{ github.token }}
+    # A build over its weight budget on the data it publishes stops the deploy; the deployed site stays as it is.
+    - run: pnpm --filter @directory/site run weight
+      shell: bash
