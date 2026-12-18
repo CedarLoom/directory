@@ -5,12 +5,17 @@ name: Release
 # GitHub Release, which the job finish names "directory vX.Y.Z" with one flat list of notes. Nothing is published to a
 # package registry: the site deploys from main and the data branch.
 #
+# A push only releases; the release pull request refreshes daily and on a manual run, so a busy main rewrites it less.
+#
 # The release pull request opens with a GitHub App token when one is configured, so that its required checks run without
 # approval (a pull request changed with GITHUB_TOKEN starts no runs until someone approves them). Without one the job
 # falls back to GITHUB_TOKEN, and a maintainer approves the runs on the release pull request.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "7 6 * * *" # daily 06:07, the release pull request
+      timezone: Europe/Berlin
   workflow_dispatch:
 
 permissions: {}
@@ -47,6 +52,7 @@ jobs:
         uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          skip-github-pull-request: ${{ github.event_name == 'push' }}
 
   # Names the release "<repository> v<version>" and rewrites its notes as one flat list (LandinHaus/handbook decision
   # 0020). A job of its own, so a failed rename reruns alone and holds back nothing else.
