@@ -33,6 +33,6 @@ runs:
         PREVIOUS_INDEX: ${{ steps.published.outputs.previous-index }}
         VITE_FIXTURE_DATA: ${{ steps.data.outputs.exists != 'true' }}
         GITHUB_TOKEN: ${{ github.token }}
-    # A page over its weight budget on the data this build publishes stops the deploy; the deployed site stays as it is.
+    # A build over its weight budget on the data it publishes stops the deploy; the deployed site stays as it is.
     - run: pnpm --filter @directory/site run weight
       shell: bash
