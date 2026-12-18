@@ -31,13 +31,14 @@ function Intro({ meta, dataDate, hasTiles }: { meta: MetaFile; dataDate: string;
       </Title>
       <Text size="lg" c="dimmed">
         <Trans id="home.lead">
-          Find skills and plugins for coding agents. Each item has a score from 0 to 100, built from public facts such
-          as how recently it was updated, its license and risky patterns in its files, and names the agents it works in.
+          Find skills and plugins for coding agents, and CedarLoom extensions. Each skill and plugin has a score from 0
+          to 100, built from public facts such as how recently it was updated, its license and risky patterns in its
+          files, and names the agents it works in.
         </Trans>
       </Text>
       <Text>
         <Trans id="home.start">
-          Pick a kind below to see its items, highest score first, or read{' '}
+          Pick a kind below to see its items, highest score first where the kind is scored, or read{' '}
           <Anchor href={`${import.meta.env.BASE_URL}method/`} underline="always">
             how the score works
           </Anchor>{' '}

@@ -122,11 +122,11 @@ export default defineConfig({
       router: { addExtensions: true },
     }),
     {
-      // One badge per item of this index, so an item that left it has none in the build.
+      // One badge per scored item of this index, so an item that left it has none in the build; no rubric scores an extension.
       name: 'score-badges',
       applyToEnvironment: (environment) => environment.name === 'client',
       generateBundle() {
-        for (const record of records)
+        for (const record of records.filter((one) => one.kind !== 'extension'))
           this.emitFile({ type: 'asset', fileName: badgePath(record.kind, record.id), source: scoreBadge(record) });
       },
     },

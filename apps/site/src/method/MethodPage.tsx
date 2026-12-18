@@ -403,7 +403,8 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.sameRubric">
-            Every item of a kind is scored with the same published rubric. No entry, score or position is paid for.
+            Every item of a scored kind is scored with the same published rubric. No entry, score or position is paid
+            for.
           </Trans>
         </List.Item>
         <List.Item>
@@ -953,8 +954,8 @@ export function MethodPage({
       <Text>
         <Trans id="method.intro">
           The program, called the collector, reads the public sources below every day, records published facts about
-          each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is
-          not affiliated with or endorsed by Anthropic.
+          each item and scores each skill and plugin with the rubric of its kind. The last run was on {runDate}. The
+          CedarLoom Directory is not affiliated with or endorsed by Anthropic.
         </Trans>
       </Text>
       <Contents />

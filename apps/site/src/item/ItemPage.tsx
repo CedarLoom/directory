@@ -139,10 +139,11 @@ function BadgeSnippet({ record }: { record: ItemRecord }) {
 }
 
 /**
- * One item: its name, kind and generated summary, then its links, a plugin's install commands and contents or a skill's
- * install commands and instructions, what changed since its last rating, a skill's AI review, why it has its score, the
- * score breakdown and history, a skill's Adapt it prompt, the badge snippet and its related items, and the facts
- * sidebar, which a wide screen shows beside them and a narrow one after them, so the install commands come first.
+ * One item: its name, kind and generated summary, then its links, a plugin's install commands and contents, an
+ * extension's install line and contents or a skill's install commands and instructions, what changed since its last
+ * rating, a skill's AI review, why it has its score, the score breakdown and history, a skill's Adapt it prompt, the
+ * badge snippet of a scored item and its related items, and the facts sidebar, which a wide screen shows beside them and
+ * a narrow one after them, so the install commands come first.
  */
 export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
   const { i18n } = useLingui();
@@ -167,7 +168,7 @@ export function ItemPage({ item, runAt }: { item: Item; runAt: string }) {
         {record.kind === 'skill' && record.review !== undefined && <AiReview review={record.review} />}
         <ScoreParts item={item} />
         {record.kind === 'skill' && <AdaptIt record={record} />}
-        <BadgeSnippet record={record} />
+        {record.kind !== 'extension' && <BadgeSnippet record={record} />}
         <Related items={item.related} />
         <Text size="sm" c="dimmed">
           <Trans id="item.dataAsOf">
