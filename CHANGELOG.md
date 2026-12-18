@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.0](https://github.com/CedarLoom/directory/compare/v0.17.1...v0.18.0) (2026-12-18)
+
+
+### Features
+
+* **collector:** SUMMARY_REDO=1 asks the model for every summary in a local run ([#412](https://github.com/CedarLoom/directory/issues/412)) ([5022549](https://github.com/CedarLoom/directory/commit/5022549d7c5214e0e7bf31683fe8963c638559a1))
+
+
+### Documentation
+
+* load the README logos from CedarLoom/brand ([#414](https://github.com/CedarLoom/directory/issues/414)) ([873e340](https://github.com/CedarLoom/directory/commit/873e340c0c9b8943f9d702fa47786a86de7f3724))
+
 ## [0.17.1](https://github.com/CedarLoom/directory/compare/v0.17.0...v0.17.1) (2026-12-18)
 
 
