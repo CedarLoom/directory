@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { Category, CodeUse, CodingAgent, LicenseClass, Maintenance } from './data-types.ts';
-import { categories, codeUses, codingAgents, licenseClasses, maintenanceStates } from './vocabulary.ts';
+import type { Category, CodeUse, CodingAgent, Kind, LicenseClass, Maintenance } from './data-types.ts';
+import { categories, codeUses, codingAgents, licenseClasses, maintenanceStates, scoredKinds } from './vocabulary.ts';
 
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
@@ -17,9 +17,9 @@ export const boardDefaultSort: Readonly<Record<SkillBoard, string>> = {
 };
 
 /** Sort fields available only on the Skills list. */
-export const skillSortIds = ['installs', 'installs24h', 'hotRank'] as const;
+const skillSortIds = ['installs', 'installs24h', 'hotRank'] as const;
 
-export const sortIds = [
+const sortIds = [
   'score',
   'name',
   'repository',
@@ -101,3 +101,28 @@ export const listSearch = z.object({
 
 export type ListSearch = z.output<typeof listSearch>;
 export type ListFilters = Omit<ListSearch, 'sort' | 'page'>;
+
+const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
+
+/** Whether the items of a list have a score and name the agents they work in: every kind but extensions. */
+export function scoredList(kind: Kind | undefined): boolean {
+  return kind === undefined || scoredKinds.some((scored) => scored === kind);
+}
+
+/** The sorts a list of kind offers: the skills.sh ones on the Skills list only, and score on a scored list only. */
+export function kindSortIds(kind: Kind | undefined): readonly SortId[] {
+  return sortIds.filter((id) => (kind === 'skill' || !skillSortSet.has(id)) && (scoredList(kind) || id !== 'score'));
+}
+
+/** The sort a list of kind shows for sort: one it does not offer falls back to score, or to name on a list without one. */
+export function kindSort(sort: string, kind: Kind | undefined): string {
+  if (kindSortIds(kind).includes(sortField(sort))) return sort;
+  return scoredList(kind) ? 'score.desc' : 'name.asc';
+}
+
+/** The filters a list of kind applies: the skill board on the Skills list only, and score and agents on a scored list only. */
+export function kindFilters(filters: ListFilters, kind: Kind | undefined): ListFilters {
+  const board: SkillBoard = kind === 'skill' ? filters.board : 'all';
+  if (scoredList(kind)) return { ...filters, board };
+  return { ...filters, board, scoreMin: undefined, scoreMax: undefined, agent: [] };
+}

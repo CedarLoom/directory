@@ -36,7 +36,7 @@ function kindRows(kind: Kind): Promise<readonly Row[]> {
 
 /** The list route's loader data: the first page of a kind's list, which the prerendered page shows. */
 export async function loadKindList(kind: Kind): Promise<ListView> {
-  return listPreview(await kindRows(kind), runMeta.runAt, codeUses);
+  return listPreview(await kindRows(kind), kind, runMeta.runAt, codeUses);
 }
 
 /**

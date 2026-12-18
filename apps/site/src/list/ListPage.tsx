@@ -3,29 +3,27 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Badge, Button, Group, NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, type RefObject, useMemo, useRef, useState } from 'react';
 import type { Kind, Row } from '../data-types.ts';
-import type { ChoiceCounts } from '../filter-rows.ts';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import { skillBoardLabels, sortDirectionLabels, sortLabels } from '../labels.ts';
 import {
   boardDefaultSort,
   type ListFilters as Filters,
+  kindFilters,
+  kindSort,
+  kindSortIds,
   type ListSearch,
   pageSize,
   type SkillBoard,
   type SortId,
   skillBoards,
-  skillSortIds,
   sortField,
-  sortIds,
 } from '../list-search.ts';
 import { activePanelFilterCount, clearedPanelFilters } from '../panel-filters.ts';
 import { ItemCard } from './ItemCard.tsx';
-import { ListFilters } from './ListFilters.tsx';
+import { ListFilters, type ListFiltersProps } from './ListFilters.tsx';
 import { codeUses, type ListView, listView } from './list-view.ts';
 import { SearchInput } from './SearchInput.tsx';
 import './catalog.ts';
-
-const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
 
 interface Props {
   title: ReactNode;
@@ -50,28 +48,32 @@ const pageControlLabels = {
 /** The filter fields of the search, as an object that a sort or page change leaves as it is. */
 function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
   const { q, tag, category, agent, license, maintenance, code, noFlags, official, makers } = search;
-  const { scoreMin, scoreMax, starsMin, starsMax, gainMin } = search;
-  const board: SkillBoard = kind === 'skill' ? search.board : 'all';
+  const { board, scoreMin, scoreMax, starsMin, starsMax, gainMin } = search;
   return useMemo(
-    () => ({
-      q,
-      board,
-      tag,
-      category,
-      agent,
-      license,
-      maintenance,
-      code,
-      scoreMin,
-      scoreMax,
-      starsMin,
-      starsMax,
-      gainMin,
-      noFlags,
-      official,
-      makers,
-    }),
+    () =>
+      kindFilters(
+        {
+          q,
+          board,
+          tag,
+          category,
+          agent,
+          license,
+          maintenance,
+          code,
+          scoreMin,
+          scoreMax,
+          starsMin,
+          starsMax,
+          gainMin,
+          noFlags,
+          official,
+          makers,
+        },
+        kind,
+      ),
     [
+      kind,
       q,
       board,
       tag,
@@ -134,8 +136,7 @@ function SortSelect({
   onChange: (sort: string) => void;
 }) {
   const { t, i18n } = useLingui();
-  const available = kind === 'skill' ? sortIds : sortIds.filter((id) => !skillSortSet.has(id));
-  const options = available.flatMap((id) =>
+  const options = kindSortIds(kind).flatMap((id) =>
     (['desc', 'asc'] as const).map((direction) => {
       const field = i18n._(sortLabels[id]);
       const order = i18n._(sortDirectionLabels[direction]);
@@ -176,22 +177,15 @@ function ItemCards({ rows, sortBy }: { rows: readonly Row[]; sortBy: SortId }) {
 
 /** The Filters panel, opened when filters of it get set while none was, with the count of those set. */
 function FiltersPanel({
-  filters,
-  tags,
-  counts,
   count,
   clears,
   summaryRef,
-  onChange,
-}: {
-  filters: Filters;
-  tags: readonly string[];
-  counts: ChoiceCounts;
+  ...fields
+}: ListFiltersProps & {
   count: number;
   /** How often the panel was cleared: each clear renews the fields, so a bound drops text the search never took. */
   clears: number;
   summaryRef: RefObject<HTMLElement | null>;
-  onChange: (patch: Partial<Filters>) => void;
 }) {
   const [open, setOpen] = useState(count > 0);
   const [shownCount, setShownCount] = useState(count);
@@ -210,7 +204,7 @@ function FiltersPanel({
           </Badge>
         )}
       </summary>
-      <ListFilters key={clears} filters={filters} tags={tags} counts={counts} onChange={onChange} />
+      <ListFilters key={clears} {...fields} />
     </details>
   );
 }
@@ -218,26 +212,12 @@ function FiltersPanel({
 /**
  * The count of the items shown, a button that clears the Filters panel while filters of it are set, then the panel.
  */
-function FilterControls({
-  shown,
-  total,
-  filters,
-  tags,
-  counts,
-  onChange,
-}: {
-  shown: number;
-  total: number;
-  filters: Filters;
-  tags: readonly string[];
-  counts: ChoiceCounts;
-  onChange: (patch: Partial<Filters>) => void;
-}) {
-  const count = activePanelFilterCount(filters);
+function FilterControls({ shown, total, ...fields }: ListFiltersProps & { shown: number; total: number }) {
+  const count = activePanelFilterCount(fields.filters);
   const [clears, setClears] = useState(0);
   const summaryRef = useRef<HTMLElement>(null);
   const clear = () => {
-    onChange(clearedPanelFilters);
+    fields.onChange(clearedPanelFilters);
     setClears((previous) => previous + 1);
     // The button goes with the filters, so the focus moves to the panel it cleared.
     summaryRef.current?.focus();
@@ -256,22 +236,9 @@ function FilterControls({
           </Button>
         )}
       </Group>
-      <FiltersPanel
-        filters={filters}
-        tags={tags}
-        counts={counts}
-        count={count}
-        clears={clears}
-        summaryRef={summaryRef}
-        onChange={onChange}
-      />
+      <FiltersPanel {...fields} count={count} clears={clears} summaryRef={summaryRef} />
     </>
   );
-}
-
-/** Falls back to score descending when a non-skill URL carries a skills.sh-only sort. */
-function effectiveSort(sort: string, kind: Kind | undefined): string {
-  return kind !== 'skill' && skillSortSet.has(sortField(sort)) ? 'score.desc' : sort;
 }
 
 /** Page controls shown when the filtered list spans more than one page. */
@@ -296,7 +263,7 @@ function ListPagination({ pages, page, onChange }: { pages: number; page: number
  */
 export function ListPage({ title, kind, rows, preview, runAt, search, onSearchChange }: Props) {
   const filters = useFilters(search, kind);
-  const sort = effectiveSort(search.sort, kind);
+  const sort = kindSort(search.sort, kind);
   const view = useMemo(
     () => preview ?? listView(rows ?? [], { filters, sort }, runAt, codeUses),
     [preview, rows, filters, sort, runAt],
@@ -323,6 +290,7 @@ export function ListPage({ title, kind, rows, preview, runAt, search, onSearchCh
           />
         </div>
         <FilterControls
+          kind={kind}
           shown={view.shown}
           total={view.total}
           filters={filters}

@@ -2,14 +2,16 @@ import type { MessageDescriptor } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Checkbox, Group, NativeSelect, SimpleGrid, Stack, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
+import type { Kind } from '../data-types.ts';
 import type { ChoiceCounts } from '../filter-rows.ts';
 import { categoryLabels, codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
-import type { ListFilters as Filters } from '../list-search.ts';
+import { type ListFilters as Filters, scoredList } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
 import './catalog.ts';
 
-interface Props {
+export interface ListFiltersProps {
+  kind: Kind | undefined;
   filters: Filters;
   tags: readonly string[];
   counts: ChoiceCounts;
@@ -58,31 +60,39 @@ function Choices<T extends string>(props: {
   );
 }
 
-function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
+/** The score bounds of a scored list. */
+function ScoreBounds({ kind, filters, onChange }: Pick<ListFiltersProps, 'kind' | 'filters' | 'onChange'>) {
   const scoreInvalid = <Trans id="filter.scoreInvalid">Enter a number from 0 to 100.</Trans>;
+  if (!scoredList(kind)) return null;
+  return (
+    <Group grow align="start">
+      <BoundInput
+        label={<Trans id="filter.scoreMin">Score from</Trans>}
+        invalidText={scoreInvalid}
+        integer={false}
+        min={0}
+        max={100}
+        value={filters.scoreMin}
+        onChange={(scoreMin) => onChange({ scoreMin })}
+      />
+      <BoundInput
+        label={<Trans id="filter.scoreMax">Score to</Trans>}
+        invalidText={scoreInvalid}
+        integer={false}
+        min={0}
+        max={100}
+        value={filters.scoreMax}
+        onChange={(scoreMax) => onChange({ scoreMax })}
+      />
+    </Group>
+  );
+}
+
+function Bounds({ kind, filters, onChange }: Pick<ListFiltersProps, 'kind' | 'filters' | 'onChange'>) {
   const starsInvalid = <Trans id="filter.starsInvalid">Enter a whole number of 0 or more.</Trans>;
   return (
     <Stack gap="xs">
-      <Group grow align="start">
-        <BoundInput
-          label={<Trans id="filter.scoreMin">Score from</Trans>}
-          invalidText={scoreInvalid}
-          integer={false}
-          min={0}
-          max={100}
-          value={filters.scoreMin}
-          onChange={(scoreMin) => onChange({ scoreMin })}
-        />
-        <BoundInput
-          label={<Trans id="filter.scoreMax">Score to</Trans>}
-          invalidText={scoreInvalid}
-          integer={false}
-          min={0}
-          max={100}
-          value={filters.scoreMax}
-          onChange={(scoreMax) => onChange({ scoreMax })}
-        />
-      </Group>
+      <ScoreBounds kind={kind} filters={filters} onChange={onChange} />
       <Group grow align="start">
         <BoundInput
           label={<Trans id="filter.starsMin">Stars from</Trans>}
@@ -109,7 +119,7 @@ function Bounds({ filters, onChange }: Pick<Props, 'filters' | 'onChange'>) {
   );
 }
 
-function TagAndToggles({ filters, tags, onChange }: Props) {
+function TagAndToggles({ filters, tags, onChange }: Omit<ListFiltersProps, 'kind'>) {
   const { t } = useLingui();
   return (
     <Stack gap="xs">
@@ -146,7 +156,7 @@ function TagAndToggles({ filters, tags, onChange }: Props) {
 }
 
 /** The categories with items under the other filters, and any chosen one, so a choice from the address can be cleared. */
-function CategoryChoices({ filters, counts, onChange }: Pick<Props, 'filters' | 'counts' | 'onChange'>) {
+function CategoryChoices({ filters, counts, onChange }: Pick<ListFiltersProps, 'filters' | 'counts' | 'onChange'>) {
   const options = vocabulary.categories.filter(
     (option) => (counts.category.get(option) ?? 0) > 0 || filters.category.includes(option),
   );
@@ -164,20 +174,22 @@ function CategoryChoices({ filters, counts, onChange }: Pick<Props, 'filters' | 
 }
 
 /** The filter fields of the list; each change reports only the fields it sets. */
-export function ListFilters({ filters, tags, counts, onChange }: Props) {
+export function ListFilters({ kind, filters, tags, counts, onChange }: ListFiltersProps) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
       <CategoryChoices filters={filters} counts={counts} onChange={onChange} />
       <TagAndToggles filters={filters} tags={tags} counts={counts} onChange={onChange} />
-      <Bounds filters={filters} onChange={onChange} />
-      <Choices
-        label={<Trans id="filter.agent">Works in</Trans>}
-        options={vocabulary.codingAgents}
-        labels={vocabulary.agentNames}
-        counts={counts.agent}
-        value={filters.agent}
-        onChange={(agent) => onChange({ agent })}
-      />
+      <Bounds kind={kind} filters={filters} onChange={onChange} />
+      {scoredList(kind) && (
+        <Choices
+          label={<Trans id="filter.agent">Works in</Trans>}
+          options={vocabulary.codingAgents}
+          labels={vocabulary.agentNames}
+          counts={counts.agent}
+          value={filters.agent}
+          onChange={(agent) => onChange({ agent })}
+        />
+      )}
       <Choices
         label={<Trans id="filter.license">License</Trans>}
         options={vocabulary.licenseClasses}
