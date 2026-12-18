@@ -39,9 +39,11 @@ jobs:
           # The rubric-lock and changed-line coverage gates compare with the parent commit, the base branch of a pull request.
           fetch-depth: 2
       - uses: ./.github/actions/setup
+        with:
+          cache: "true"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          enable-cache: false
+          enable-cache: true
       - run: pnpm run check
   site:
     needs: release-pr
@@ -55,6 +57,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          cache: "true"
       # The data branch holds the collected data; the site tests run on the fixtures.
       - run: cp -R apps/site/fixtures/data apps/site/data
       - name: The message catalog and the theme match their sources
@@ -88,6 +92,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          cache: "true"
       - run: cp -R apps/site/fixtures/data apps/site/data
       - run: pnpm --filter @directory/site run build
       - run: pnpm --filter @directory/site run visual
