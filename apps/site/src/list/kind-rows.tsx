@@ -22,8 +22,8 @@ function kindRows(kind: Kind): Promise<readonly Row[]> {
   const rows = dataFiles()
     .then((files) => files.slice(kind))
     .then((slice) => {
-      if (slice === undefined) throw new Error(`The data has no ${kind} rows`);
-      const items: readonly IndexFile['items'][number][] = slice.items;
+      // A data run from before the Directory listed a kind has no slice for it yet.
+      const items: readonly IndexFile['items'][number][] = slice?.items ?? [];
       const listed = items.filter(isListedRow);
       loaded.set(kind, listed);
       for (const listener of listeners) listener();
