@@ -8,8 +8,20 @@ import { z } from 'zod';
 const v1Kinds = ['marketplace', 'plugin', 'skill', 'agent', 'hook', 'mcp-server', 'output-style'] as const;
 /** The kinds of the first published data, which earlier file versions, kept histories and released rubrics name. */
 export const v1Kind = z.enum(v1Kinds);
-/** The kinds the Directory writes records of. */
+/** The kinds the Directory writes scored records of, each with its rubric. */
 export const kind = v1Kind.extract(['marketplace', 'plugin', 'skill']);
+/** Every kind the Directory writes records of: the scored kinds and `extension`, a CedarLoom extension, which no rubric scores. */
+export const recordKind = z.enum([...kind.options, 'extension']);
+/** The extension points of a CedarLoom extension's `cedarloom-extension.json`. */
+export const extensionPoint = z.enum([
+  'commands',
+  'views',
+  'actions',
+  'settings',
+  'providers',
+  'agentPlugins',
+  'checks',
+]);
 
 /** The coding agents a skill or plugin works in, by the files it ships; Orca is the agent IDE that runs Orca plugins. */
 export const codingAgent = z.enum(['claude-code', 'codex', 'antigravity', 'opencode', 'copilot-cli', 'orca']);

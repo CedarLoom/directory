@@ -13,7 +13,7 @@ import { byCodeUnits } from './code-unit-order.ts';
 import { contractText } from './contract-text.ts';
 import type { DataFiles } from './data-files.ts';
 import { AnswerStatusError, RequestError } from './http-client.ts';
-import type { ItemKind, ItemRecord } from './records.ts';
+import type { ItemKind, ScoredRecord } from './records.ts';
 import type { RunReport } from './run-report.ts';
 import { cutToBytes } from './utf8-cut.ts';
 
@@ -180,7 +180,7 @@ function delimited(tag: 'source' | 'description', text: string): string {
 }
 
 /** The user message: the item's kind and name, then its own text and its repository's description where it has them. */
-function summaryPrompt({ kind, value }: ItemRecord, { source, truncated, description }: Sources): string {
+function summaryPrompt({ kind, value }: ScoredRecord, { source, truncated, description }: Sources): string {
   return [
     source === undefined
       ? `The ${kind} ${value.name}.`
@@ -214,7 +214,7 @@ interface Previous {
 
 const anyFit = z.object({ label: z.string() });
 
-function previousOutcome(previous: DataFiles, { kind, id }: ItemRecord): Previous {
+function previousOutcome(previous: DataFiles, { kind, id }: ScoredRecord): Previous {
   const text = previous.get(`records/${kind}/${id}.json`);
   if (text === undefined)
     return { summary: undefined, fit: undefined, conflicted: false, dropped: undefined, review: undefined };
@@ -236,7 +236,7 @@ interface Written {
 }
 
 /** The record with the summary, fit and review of one answer; a signal's `may-conflict` and the makers' own items stay. */
-function withSummary(record: ItemRecord, { summary, fit, review }: Written): ItemRecord {
+function withSummary(record: ScoredRecord, { summary, fit, review }: Written): ScoredRecord {
   if (summary === undefined) return record;
   const { cedarloomFit, fromMakers } = record.value;
   const placed =
@@ -247,7 +247,7 @@ function withSummary(record: ItemRecord, { summary, fit, review }: Written): Ite
   return { ...record, value: { ...record.value, summary, cedarloomFit: placed, ...reviewed } };
 }
 
-function withDropped(record: ItemRecord, dropped: DroppedSummary | undefined): ItemRecord {
+function withDropped(record: ScoredRecord, dropped: DroppedSummary | undefined): ScoredRecord {
   return dropped === undefined ? record : { ...record, value: { ...record.value, droppedSummary: dropped } };
 }
 
@@ -382,7 +382,7 @@ function stopReason({ settings, run, deadline }: SummaryStep): SummaryRun['stopp
 }
 
 /** The record with the last run's summary, fit and review, unchecked, once the step sends no further request. */
-function kept({ run }: SummaryStep, record: ItemRecord, written: Written) {
+function kept({ run }: SummaryStep, record: ScoredRecord, written: Written) {
   if (written.summary !== undefined) run.kept += 1;
   return withSummary(record, written);
 }
@@ -406,7 +406,7 @@ async function instructions(step: SummaryStep): Promise<string | undefined> {
 }
 
 /** The model's answer for the record, or undefined once a refused or failed request stops the step. */
-async function ask(step: SummaryStep, record: ItemRecord, sources: Sources, truncated: boolean) {
+async function ask(step: SummaryStep, record: ScoredRecord, sources: Sources, truncated: boolean) {
   const system = await instructions(step);
   if (system === undefined) return undefined;
   step.run.calls += 1;
@@ -425,7 +425,7 @@ async function ask(step: SummaryStep, record: ItemRecord, sources: Sources, trun
 }
 
 /** The last run's summary while it holds: from the current texts, by a Claude model, of a reusable prompt version and passing today's checks. */
-function reusable(record: ItemRecord, { summary, conflicted }: Previous, texts: Texts): ItemSummary | undefined {
+function reusable(record: ScoredRecord, { summary, conflicted }: Previous, texts: Texts): ItemSummary | undefined {
   // A summary written beside a `may-conflict` of the signals has no fit of the model, so it is asked again once they clear.
   if (conflicted && record.value.cedarloomFit.label !== 'may-conflict') return undefined;
   return sameTexts({ summary }, texts);
@@ -450,10 +450,10 @@ function sameWritten(previous: Previous, texts: Texts): Written {
 /** The record with the last run's summary when its texts and prompt are unchanged, or its dropped answer for the same model. */
 function unchanged(
   { settings, run }: SummaryStep,
-  record: ItemRecord,
+  record: ScoredRecord,
   previous: Previous,
   texts: Texts,
-): ItemRecord | undefined {
+): ScoredRecord | undefined {
   const { fit, dropped, review } = previous;
   const summary = reusable(record, previous, texts);
   if (summary !== undefined) {
@@ -473,7 +473,7 @@ function unchanged(
 }
 
 /** The record from `unchanged` with the last run's outcome, else with that of `summariesFrom`. */
-function unchangedHereOrThere(step: SummaryStep, record: ItemRecord, before: Previous, texts: Texts) {
+function unchangedHereOrThere(step: SummaryStep, record: ScoredRecord, before: Previous, texts: Texts) {
   const here = unchanged(step, record, before, texts);
   if (here !== undefined || step.summariesFrom === undefined) return here;
   const there = previousOutcome(step.summariesFrom, record);
@@ -516,10 +516,10 @@ function stillCurrent(summary: ItemSummary | undefined, { source }: Sources, sou
 /** The record with the summary, fit and review of an accepted answer; a failed fit or review is logged by why, never by its text. */
 function withAnswer(
   { settings, generatedAt, log }: SummaryStep,
-  record: ItemRecord,
+  record: ScoredRecord,
   { text, fit, checks }: Answer,
   sourceHash: string,
-): ItemRecord {
+): ScoredRecord {
   if (typeof fit === 'string') log(`${record.id}: fit dropped: ${fit}`);
   if (typeof checks === 'string') log(`${record.id}: review dropped: ${checks}`);
   const { model } = settings;
@@ -533,9 +533,9 @@ function withAnswer(
 /** The record with a summary reused, generated or kept, or without one when its answer is dropped. */
 async function summarizeOne(
   step: SummaryStep,
-  record: ItemRecord,
+  record: ScoredRecord,
   { text, description }: { text: string | undefined; description: string | undefined },
-): Promise<ItemRecord> {
+): Promise<ScoredRecord> {
   const { settings, run } = step;
   const before = previousOutcome(step.previous, record);
   const { sources, truncated, sourceHash } = readable(text, description);
@@ -569,7 +569,7 @@ async function summarizeOne(
 }
 
 /** The record with the last run's summary, fit, review and dropped answer, as a run without an API key keeps them. */
-function lastRun(record: ItemRecord, previous: Previous, run: SummaryRun): ItemRecord {
+function lastRun(record: ScoredRecord, previous: Previous, run: SummaryRun): ScoredRecord {
   if (previous.summary !== undefined) run.kept += 1;
   return withDropped(withSummary(record, previous), previous.dropped);
 }
@@ -583,9 +583,9 @@ export interface SummaryOptions {
   /** The run's start as an ISO date-time. */
   generatedAt: string;
   /** The source text of each record, undefined where it has none: its README or its SKILL.md. */
-  readSources: (records: readonly ItemRecord[]) => Promise<(string | undefined)[]>;
+  readSources: (records: readonly ScoredRecord[]) => Promise<(string | undefined)[]>;
   /** The description of the record's repository: third-party prose that the model reads and no record holds. */
-  describe: (record: ItemRecord) => string | undefined;
+  describe: (record: ScoredRecord) => string | undefined;
   /** CedarLoom's capability texts, which the model places the item beside. */
   readCapabilities: () => Promise<readonly string[]>;
   log: (line: string) => void;
@@ -601,9 +601,9 @@ export interface SummaryOptions {
  * text that did not change; without an API key, whose run reads no source text, every one stays.
  */
 export async function summarize(
-  records: readonly ItemRecord[],
+  records: readonly ScoredRecord[],
   { settings, previous, summariesFrom, generatedAt, readSources, describe, readCapabilities, log }: SummaryOptions,
-): Promise<{ records: ItemRecord[]; run: SummaryRun }> {
+): Promise<{ records: ScoredRecord[]; run: SummaryRun }> {
   const run: SummaryRun = {
     model: settings.model,
     calls: 0,
@@ -635,7 +635,7 @@ export async function summarize(
     deadline,
   };
   // One request at a time, so the call cap holds and the run stays within the rate limit.
-  const summarized = await records.reduce<Promise<ItemRecord[]>>(async (earlier, record, index) => {
+  const summarized = await records.reduce<Promise<ScoredRecord[]>>(async (earlier, record, index) => {
     const done = await earlier;
     const text = sources[index];
     const description = describe(record);

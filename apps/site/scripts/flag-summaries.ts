@@ -11,7 +11,9 @@ function readJson(folder: string, path: string): unknown {
 
 const rubrics = new Map<string, Rubric>();
 
-function scoringRubric({ score }: ItemRecord): Rubric | undefined {
+function scoringRubric(record: ItemRecord): Rubric | undefined {
+  // No rubric scores an extension.
+  const score = record.kind === 'extension' ? undefined : record.score;
   if (score === undefined) return undefined;
   const path = `${score.rubric.kind}/${score.rubric.version}.json`;
   const rubric = rubrics.get(path) ?? rubricFile.parse(readJson(rubricsFolder, path));

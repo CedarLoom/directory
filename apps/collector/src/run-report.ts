@@ -1,9 +1,9 @@
-import { auditRunFile, count, dateTime, itemId, kind, summaryModel } from '@directory/contracts';
+import { auditRunFile, count, dateTime, itemId, recordKind, summaryModel } from '@directory/contracts';
 import { z } from 'zod';
 import { instructionFlags } from './item-signals.ts';
 import { lineFlags } from './skill-safety.ts';
 
-const byKind = z.record(kind, count);
+const byKind = z.record(recordKind, count);
 
 /** What the summary step did in the run. */
 const summaryRun = z.strictObject({
@@ -63,7 +63,7 @@ export const lineFlagRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(15),
+  schemaVersion: z.literal(16),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and skills.sh, retries included. */

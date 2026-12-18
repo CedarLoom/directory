@@ -3,10 +3,10 @@ import {
   type AuditRunFile,
   historyFile,
   indexFile,
-  kind as itemKind,
   listedOfficially,
   type PopularityFile,
   popularityFile,
+  recordKind,
 } from '@directory/contracts';
 import { currentRubric, nextHistory, type Score, safetyFlags } from '@directory/scoring';
 import { z } from 'zod';
@@ -95,7 +95,7 @@ function indexRow(
     name: value.name,
     owner,
     repo: location.repo,
-    ...(value.score === undefined ? {} : { score: value.score.total }),
+    ...scoreFields(value),
     ...popularityFields(kind, popularity, skillsSh),
     licenseClass: value.license.withheld === true ? 'withheld' : value.license.class,
     fit: value.cedarloomFit.label,
@@ -106,11 +106,19 @@ function indexRow(
     ...(value.fromMakers === undefined ? {} : { fromMakers: value.fromMakers }),
     ...(value.maintenance === undefined ? {} : { pushedAt: value.maintenance.pushedAt }),
     archived: value.maintenance?.archived ?? false,
-    // A flag that costs no points is an information label, not counted here.
-    flagCount: safetyFlags(value.flags, currentRubric(value.kind)).length,
     tags: value.tags,
     ...(value.summary === undefined ? {} : { summary: value.summary.text }),
     ...facetFields(value),
+  };
+}
+
+/** The score total of a record and the count of its safety flags; no rubric scores an extension or weighs its flags. */
+function scoreFields(value: ItemRecord['value']) {
+  if (value.kind === 'extension') return { flagCount: 0 };
+  return {
+    ...(value.score === undefined ? {} : { score: value.score.total }),
+    // A flag that costs no points is an information label, not counted here.
+    flagCount: safetyFlags(value.flags, currentRubric(value.kind)).length,
   };
 }
 
@@ -130,7 +138,7 @@ export function indexSlices({ schemaVersion, items }: z.infer<typeof indexFile>)
   const slice = (keep: (row: IndexRow) => boolean) => jsonFile({ schemaVersion, items: rows.filter(keep) });
   const tags = new Set(rows.flatMap((row) => row.tags));
   return new Map([
-    ...itemKind.options.map((one) => [`kinds/${one}.json`, slice((row) => row.kind === one)] as const),
+    ...recordKind.options.map((one) => [`kinds/${one}.json`, slice((row) => row.kind === one)] as const),
     ...[...tags].map((one) => [`tags/${one}.json`, slice((row) => row.tags.includes(one))] as const),
   ]);
 }
@@ -157,13 +165,13 @@ export function dataFiles(
     files.set(path, recordText(record, previous.get(path)));
     const history = `history/${record.kind}/${record.id}.json`;
     // An unscored item has no history to add to.
-    const { score } = record.value;
+    const score = record.value.kind === 'extension' ? undefined : record.value.score;
     if (score !== undefined) files.set(history, historyText(record, score, previous.get(history), runDate));
   }
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 6,
+    schemaVersion: 7,
     items: sorted.map((record) =>
       indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
     ),

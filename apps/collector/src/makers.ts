@@ -17,8 +17,18 @@ const orcaPluginRepositories: readonly Repository[] = [
   { owner: 'CedarLoom', repo: 'orca-ponytail' },
 ];
 
+/** The makers' CedarLoom extensions, each with its `cedarloom-extension.json` at its repository's root. */
+const extensionRepositories: readonly Repository[] = [
+  { owner: 'CedarLoom', repo: 'cedarloom-cswap' },
+  { owner: 'CedarLoom', repo: 'cedarloom-ponytail' },
+];
+
 /** The repositories of the makers of this Directory, whose items are listed whatever their rank. */
-export const makersRepositories: readonly Repository[] = [...marketplaceRepositories, ...orcaPluginRepositories];
+export const makersRepositories: readonly Repository[] = [
+  ...marketplaceRepositories,
+  ...orcaPluginRepositories,
+  ...extensionRepositories,
+];
 
 const makersIds: ReadonlySet<string> = new Set(makersRepositories.map((repository) => repositoryId(repository)));
 
@@ -39,20 +49,24 @@ export function pinsMakersRepository({ location }: Candidate): boolean {
   return location !== undefined && isMakersRepository(location) && !isFromMakers(location);
 }
 
-/** The plugin an Orca plugin repository is, at its default branch head. */
-function orcaPlugin(repository: Repository): Candidate {
+/** The item of the given kind a repository is at its root, at its default branch head. */
+function rootItem(kind: 'plugin' | 'extension', repository: Repository): Candidate {
   const location = { ...repository, path: '', ref: 'HEAD' };
   return {
-    kind: 'plugin',
+    kind,
     id: repositoryId(repository),
     name: repository.repo,
     links: { source: locationLink(location) },
     location,
     listedIn: [],
     provenance: ['github'],
-    // `orca plugin install` reads the repository at its default branch, as an unpinned GitHub source of a marketplace.
-    source: { kind: 'github', pin: 'none' },
   };
+}
+
+/** The plugin an Orca plugin repository is. */
+function orcaPlugin(repository: Repository): Candidate {
+  // `orca plugin install` reads the repository at its default branch, as an unpinned GitHub source of a marketplace.
+  return { ...rootItem('plugin', repository), source: { kind: 'github', pin: 'none' } };
 }
 
 // The makers' marketplaces are read from GitHub like a topic repository, so they name no source of their own.
@@ -60,13 +74,14 @@ const makersMarketplaces = marketplaceAdapter('github', marketplaceRepositories)
 
 /**
  * The makers' marketplaces with only the entries in the makers' repositories, so they add no item that takes a place,
- * and the makers' Orca plugins.
+ * the makers' Orca plugins and the makers' CedarLoom extensions, the only extensions listed.
  */
 export const makersAdapter: SourceAdapter = {
   id: makersMarketplaces.id,
   async collect(client, log) {
     const result = await makersMarketplaces.collect(client, log);
     const candidates = result.candidates.filter(({ location }) => location !== undefined && isFromMakers(location));
-    return { ...result, candidates: [...candidates, ...orcaPluginRepositories.map(orcaPlugin)] };
+    const extensions = extensionRepositories.map((repository) => rootItem('extension', repository));
+    return { ...result, candidates: [...candidates, ...orcaPluginRepositories.map(orcaPlugin), ...extensions] };
   },
 };

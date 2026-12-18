@@ -15,7 +15,7 @@ export type Located = Candidate & { location: GitHubLocation };
 
 /** An item a source names, before analysis: ids, names, links and facts, no third-party text. */
 export interface Candidate {
-  kind: 'marketplace' | 'plugin' | 'skill';
+  kind: 'marketplace' | 'plugin' | 'skill' | 'extension';
   id: string;
   name: string;
   links: { source?: string; homepage?: string };

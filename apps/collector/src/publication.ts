@@ -2,6 +2,7 @@ import {
   type CorrectionsFile,
   departuresFile,
   isIndexSlice,
+  kind as scoredKind,
   metaFile,
   recordContracts,
   type SourceId,
@@ -32,15 +33,13 @@ function metaText(report: RunReport, candidate: DataFiles): string {
   }
   const kinds = Object.entries(recordContracts);
   const meta = metaFile.parse({
-    schemaVersion: 4,
+    schemaVersion: 5,
     runAt: report.runAt,
     license: 'MIT',
     schemaVersions: Object.fromEntries(
       kinds.map(([kind, contract]) => [kind, Math.max(...contract.shape.schemaVersion.values)]),
     ),
-    rubricVersions: Object.fromEntries(
-      kinds.map(([kind, contract]) => [kind, currentRubric(contract.shape.kind.value).version]),
-    ),
+    rubricVersions: Object.fromEntries(scoredKind.options.map((one) => [one, currentRubric(one).version])),
     sources: sourcesRead(report, provenance),
     // v1 meta.json requires otherSourceKinds; only marketplace records carried sourceKinds.
     stats: { requests: report.requests, itemsByKind: report.items, otherSourceKinds: 0 },

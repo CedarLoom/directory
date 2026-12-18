@@ -5,15 +5,15 @@ import { type ItemAnswer, queryEachApart } from './github-graphql.ts';
 import type { HttpClient } from './http-client.ts';
 import { instructionChanges } from './instruction-changes.ts';
 import { itemFile, itemFilesQuery } from './item-files.ts';
-import type { ItemRecord } from './records.ts';
+import type { ScoredRecord } from './records.ts';
 import { earlierNames, idsUnderEveryName, type Renames } from './repository-renames.ts';
 
 const contracts = { skill: skillRecord, plugin: pluginRecord } as const;
 
-type Rating = NonNullable<ItemRecord['value']['sinceLastRating']>;
+type Rating = NonNullable<ScoredRecord['value']['sinceLastRating']>;
 
 interface Earlier {
-  record: ItemRecord;
+  record: ScoredRecord;
   /** The rated commit of this run and of the earlier rating. */
   current: string;
   commit: string;
@@ -31,7 +31,7 @@ function ownerChanged(published: { popularity: readonly ({ ref: string } | objec
 }
 
 /** The earlier rating of each record that has one with a rated commit, while this one has a rated commit too. */
-function earlierRatings(records: readonly ItemRecord[], previous: DataFiles, renames: Renames): Earlier[] {
+function earlierRatings(records: readonly ScoredRecord[], previous: DataFiles, renames: Renames): Earlier[] {
   const earlier = earlierNames(renames);
   return records.flatMap((record) => {
     const text = idsUnderEveryName(record.id, record.repository, earlier)
@@ -74,7 +74,7 @@ const authoredAnswer = z.object({ object: z.object({ history: history(oidNode) }
 const historyDepth = 50;
 
 interface Located {
-  location: ItemRecord['location'];
+  location: ScoredRecord['location'];
   current: string;
   commit: string;
 }
@@ -199,13 +199,13 @@ async function earlierInstructions(client: HttpClient, changed: readonly Earlier
  */
 export async function withRatingChanges(
   client: HttpClient,
-  records: readonly ItemRecord[],
+  records: readonly ScoredRecord[],
   { previous, renames }: { previous: DataFiles; renames: Renames },
-): Promise<ItemRecord[]> {
+): Promise<ScoredRecord[]> {
   const ratings = earlierRatings(records, previous, renames);
   const changed = ratings.filter(textChanged);
   const [before, authors] = await Promise.all([earlierInstructions(client, changed), newAuthors(client, changed)]);
-  const found = new Map<ItemRecord, Rating | undefined>();
+  const found = new Map<ScoredRecord, Rating | undefined>();
   for (const earlier of ratings) {
     const index = changed.indexOf(earlier);
     const earlierFiles = before[index];

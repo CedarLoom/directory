@@ -13,6 +13,7 @@ import historyFixture from '../fixtures/history.json' with { type: 'json' };
 import indexFixture from '../fixtures/index.json' with { type: 'json' };
 import metaFixture from '../fixtures/meta.json' with { type: 'json' };
 import popularityFixture from '../fixtures/popularity.json' with { type: 'json' };
+import extension from '../fixtures/records/extension.json' with { type: 'json' };
 import marketplace from '../fixtures/records/marketplace.json' with { type: 'json' };
 import plugin from '../fixtures/records/plugin.json' with { type: 'json' };
 import skill from '../fixtures/records/skill.json' with { type: 'json' };
@@ -24,6 +25,7 @@ import {
   correctionsFile,
   departuresFile,
   exclusionsFile,
+  extensionRecord,
   historyFile,
   indexFile,
   isDroppedRecord,
@@ -43,6 +45,8 @@ const records = [
 
 const files = [
   ...records,
+  // No rubric scores an extension, so the record tests of the scored kinds do not apply to it.
+  ['extension', extensionRecord, extension],
   ['index', indexFile, indexFixture],
   ['meta', metaFile, metaFixture],
   ['rubric', rubricFile, rubricFixture],

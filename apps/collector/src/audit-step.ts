@@ -10,7 +10,7 @@ import type {
   AuditUsage,
   Auditor,
 } from './providers/auditor/contract.ts';
-import type { ItemRecord } from './records.ts';
+import type { ScoredRecord } from './records.ts';
 
 export interface AuditSettings {
   auditor: Auditor;
@@ -44,7 +44,7 @@ export interface AuditRun {
 type Judged = { audit: AuditFile; broken: string[] };
 
 /** What the step reads of a record. */
-type Audited = Pick<ItemRecord, 'kind' | 'id' | 'auditText'>;
+type Audited = Pick<ScoredRecord, 'kind' | 'id' | 'auditText'>;
 
 const unique = (values: readonly string[]): string[] => [...new Set(values)];
 

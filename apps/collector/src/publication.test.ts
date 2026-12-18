@@ -3,10 +3,10 @@ import { publication } from './publication.ts';
 import type { RunReport } from './run-report.ts';
 
 const license = 'MIT License';
-const none = { marketplace: 0, plugin: 0, skill: 0 };
+const none = { marketplace: 0, plugin: 0, skill: 0, extension: 0 };
 const report: RunReport = {
   format: 'directory-run-report',
-  schemaVersion: 15,
+  schemaVersion: 16,
   runAt: '2026-11-23T06:00:00Z',
   requests: 0,
   refused: 0,

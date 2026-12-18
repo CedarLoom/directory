@@ -1,6 +1,6 @@
 import type { HttpClient } from './http-client.ts';
 import { readItemFiles } from './item-files.ts';
-import type { ItemKind, ItemRecord } from './records.ts';
+import type { ItemKind, ScoredRecord } from './records.ts';
 
 // The file a summary is written from, relative to the item's location.
 const sourceFiles: Record<ItemKind, string> = {
@@ -16,7 +16,7 @@ export function summarySourceKey(kind: ItemKind, id: string): string {
 /** The source text of each record's summary; reuses texts already read (`known`, keyed by `summarySourceKey`) and reads only the rest. */
 export async function readSummarySources(
   client: HttpClient,
-  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'location'>[],
+  records: readonly Pick<ScoredRecord, 'kind' | 'id' | 'location'>[],
   known: ReadonlyMap<string, string> = new Map(),
 ): Promise<(string | undefined)[]> {
   const missing = records

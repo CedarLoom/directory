@@ -10,7 +10,8 @@ import { ListPage } from './ListPage.tsx';
 
 // The stories read the fixture rows of each kind as the prerender does.
 const slices = await Promise.all(kinds.map((kind) => globbed.slice(kind)));
-const indexRows: readonly IndexFile['items'][number][] = slices.flatMap((slice) => slice?.items ?? []);
+type IndexRow = IndexFile['items'][number];
+const indexRows = slices.flatMap((slice): readonly IndexRow[] => slice?.items ?? []);
 const rows = indexRows.filter(isListedRow);
 
 // The route keeps the search in the URL; a story keeps it in state.
